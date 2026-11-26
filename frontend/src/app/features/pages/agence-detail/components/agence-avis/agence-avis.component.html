@@ -1,0 +1,39 @@
+<section class="agence-avis" aria-labelledby="agence-avis-title">
+  <header class="agence-avis__heading">
+    <span class="agence-avis__eyebrow">
+      <span class="material-symbols-outlined" aria-hidden="true">reviews</span>
+      {{ 'avis.section.eyebrow' | translate }}
+    </span>
+    <h2 id="agence-avis-title" class="agence-avis__title">{{ 'avis.section.title' | translate }}</h2>
+    <p class="agence-avis__subtitle">{{ 'avis.section.subtitle' | translate }}</p>
+  </header>
+
+  @switch (store.status()) {
+    @case ('loading') {
+      <p class="agence-avis__status" aria-live="polite">{{ 'avis.section.loading' | translate }}</p>
+    }
+
+    @case ('error') {
+      <div class="agence-avis__error" role="alert">
+        <p>{{ 'avis.section.loadError' | translate }}</p>
+        <button type="button" class="agence-avis__retry" (click)="store.retry()">
+          {{ 'avis.section.retry' | translate }}
+        </button>
+      </div>
+    }
+
+    @case ('ready') {
+      @if (store.summary(); as summary) {
+        <app-avis-summary [summary]="summary" />
+        <app-avis-list
+          [reviews]="store.reviews()"
+          [reviewCount]="summary.reviewCount"
+          [hasMore]="store.hasMore()"
+          [loadingMore]="store.loadingMore()"
+          [loadMoreError]="store.loadMoreError()"
+          (loadMore)="store.loadMore()"
+        />
+      }
+    }
+  }
+</section>
