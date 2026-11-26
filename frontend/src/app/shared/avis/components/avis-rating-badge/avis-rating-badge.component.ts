@@ -20,11 +20,10 @@ export class AvisRatingBadgeComponent {
 
   readonly summary = input.required<AvisSummary>();
 
-  readonly average = computed(() => this.summary().averageRating);
-
-  readonly averageLabel = computed(() => {
-    const average = this.average();
-    return average === null ? '' : formatRating(average, this.translate.currentLang());
+  /** Note moyenne et sa mise en forme ; `null` sans avis. */
+  readonly score = computed(() => {
+    const average = this.summary().averageRating;
+    return average === null ? null : { value: average, label: formatRating(average, this.translate.currentLang()) };
   });
 
   readonly reviewsKey = computed(() => pluralKey('avis.badge.reviews', this.summary().reviewCount));

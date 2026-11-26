@@ -1,9 +1,9 @@
 <div class="avis-summary">
-  @if (average(); as average) {
+  @if (score(); as score) {
     <div class="avis-summary__score">
-      <p class="avis-summary__average">{{ averageLabel() }}</p>
-      <app-avis-stars class="avis-summary__stars" [rating]="average" size="large" />
-      <p class="avis-summary__reputation">{{ reputationKey() | translate }}</p>
+      <p class="avis-summary__average">{{ score.label }}</p>
+      <app-avis-stars class="avis-summary__stars" [rating]="score.value" size="large" />
+      <p class="avis-summary__reputation">{{ score.reputationKey | translate }}</p>
       <p class="avis-summary__count">{{ basedOnKey() | translate: { count: summary().reviewCount } }}</p>
     </div>
 

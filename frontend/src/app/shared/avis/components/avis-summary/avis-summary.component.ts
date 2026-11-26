@@ -21,16 +21,17 @@ export class AvisSummaryComponent {
 
   readonly summary = input.required<AvisSummary>();
 
-  readonly average = computed(() => this.summary().averageRating);
-
-  readonly averageLabel = computed(() => {
-    const average = this.average();
-    return average === null ? '' : formatRating(average, this.translate.currentLang());
-  });
-
-  readonly reputationKey = computed(() => {
-    const average = this.average();
-    return average === null ? '' : reputationKey(average);
+  /** Note moyenne et sa mise en forme ; `null` sans avis. */
+  readonly score = computed(() => {
+    const average = this.summary().averageRating;
+    if (average === null) {
+      return null;
+    }
+    return {
+      value: average,
+      label: formatRating(average, this.translate.currentLang()),
+      reputationKey: reputationKey(average),
+    };
   });
 
   readonly basedOnKey = computed(() => pluralKey('avis.summary.basedOn', this.summary().reviewCount));
