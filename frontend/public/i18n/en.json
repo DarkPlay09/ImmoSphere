@@ -394,5 +394,52 @@
       "button": "Contact us",
       "unavailable": "Coming soon"
     }
+  },
+  "avis": {
+    "stars": {
+      "label": "Rated {{rating}} out of 5"
+    },
+    "badge": {
+      "reviews": "{{count}} verified customer reviews",
+      "reviewsOne": "1 verified customer review",
+      "noRating": "No rating yet"
+    },
+    "summary": {
+      "basedOn": "Based on {{count}} verified customer reviews",
+      "basedOnOne": "Based on 1 verified customer review",
+      "noRating": "This agency has not been rated yet.",
+      "distributionLabel": "Rating breakdown",
+      "distributionRow": "{{rating}} stars: {{percent}}% of reviews ({{count}})",
+      "distributionRowOne": "1 star: {{percent}}% of reviews ({{count}})",
+      "reputation": {
+        "excellent": "Excellent reputation",
+        "veryGood": "Very good reputation",
+        "good": "Good reputation",
+        "average": "Average reputation",
+        "poor": "Reputation needs improvement"
+      }
+    },
+    "card": {
+      "comment": "“{{comment}}”",
+      "report": "Report",
+      "reportSoon": "Coming soon"
+    },
+    "list": {
+      "empty": "This agency has not received any reviews yet.",
+      "shown": "{{shown}} of {{total}} reviews shown",
+      "shownOne": "1 of 1 review shown",
+      "loadMore": "See more reviews",
+      "loadingMore": "Loading reviews…",
+      "loadMoreError": "The next reviews could not be loaded. Check your connection and try again.",
+      "retry": "Try again"
+    },
+    "section": {
+      "eyebrow": "Customer feedback",
+      "title": "Agency reviews",
+      "subtitle": "Reviews left by buyers, sellers and tenants verified by ImmoSphere.",
+      "loading": "Loading reviews…",
+      "loadError": "The reviews could not be loaded right now. Check your connection and try again.",
+      "retry": "Try again"
+    }
   }
 }

@@ -394,5 +394,52 @@
       "button": "Nous contacter",
       "unavailable": "Bientôt disponible"
     }
+  },
+  "avis": {
+    "stars": {
+      "label": "Note de {{rating}} sur 5"
+    },
+    "badge": {
+      "reviews": "{{count}} avis clients vérifiés",
+      "reviewsOne": "1 avis client vérifié",
+      "noRating": "Aucune note pour l’instant"
+    },
+    "summary": {
+      "basedOn": "Basé sur {{count}} avis clients vérifiés",
+      "basedOnOne": "Basé sur 1 avis client vérifié",
+      "noRating": "Aucune note n’a encore été attribuée à cette agence.",
+      "distributionLabel": "Répartition des notes",
+      "distributionRow": "{{rating}} étoiles : {{percent}} % des avis ({{count}})",
+      "distributionRowOne": "1 étoile : {{percent}} % des avis ({{count}})",
+      "reputation": {
+        "excellent": "Excellente réputation",
+        "veryGood": "Très bonne réputation",
+        "good": "Bonne réputation",
+        "average": "Réputation moyenne",
+        "poor": "Réputation à améliorer"
+      }
+    },
+    "card": {
+      "comment": "« {{comment}} »",
+      "report": "Signaler",
+      "reportSoon": "Bientôt disponible"
+    },
+    "list": {
+      "empty": "Cette agence n’a pas encore reçu d’avis.",
+      "shown": "{{shown}} avis affichés sur {{total}}",
+      "shownOne": "1 avis affiché sur 1",
+      "loadMore": "Voir plus d’avis",
+      "loadingMore": "Chargement des avis…",
+      "loadMoreError": "Impossible de charger les avis suivants. Vérifiez votre connexion puis réessayez.",
+      "retry": "Réessayer"
+    },
+    "section": {
+      "eyebrow": "Retours d’expérience",
+      "title": "Avis sur l’agence",
+      "subtitle": "Avis déposés par des acquéreurs, vendeurs et locataires authentifiés par ImmoSphere.",
+      "loading": "Chargement des avis…",
+      "loadError": "Impossible de charger les avis pour le moment. Vérifiez votre connexion puis réessayez.",
+      "retry": "Réessayer"
+    }
   }
 }

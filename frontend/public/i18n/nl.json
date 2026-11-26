@@ -394,5 +394,52 @@
       "button": "Contact opnemen",
       "unavailable": "Binnenkort beschikbaar"
     }
+  },
+  "avis": {
+    "stars": {
+      "label": "Beoordeling van {{rating}} op 5"
+    },
+    "badge": {
+      "reviews": "{{count}} geverifieerde klantbeoordelingen",
+      "reviewsOne": "1 geverifieerde klantbeoordeling",
+      "noRating": "Nog geen beoordeling"
+    },
+    "summary": {
+      "basedOn": "Gebaseerd op {{count}} geverifieerde klantbeoordelingen",
+      "basedOnOne": "Gebaseerd op 1 geverifieerde klantbeoordeling",
+      "noRating": "Dit kantoor heeft nog geen beoordeling gekregen.",
+      "distributionLabel": "Verdeling van de beoordelingen",
+      "distributionRow": "{{rating}} sterren: {{percent}}% van de beoordelingen ({{count}})",
+      "distributionRowOne": "1 ster: {{percent}}% van de beoordelingen ({{count}})",
+      "reputation": {
+        "excellent": "Uitstekende reputatie",
+        "veryGood": "Zeer goede reputatie",
+        "good": "Goede reputatie",
+        "average": "Gemiddelde reputatie",
+        "poor": "Reputatie voor verbetering vatbaar"
+      }
+    },
+    "card": {
+      "comment": "“{{comment}}”",
+      "report": "Melden",
+      "reportSoon": "Binnenkort beschikbaar"
+    },
+    "list": {
+      "empty": "Dit kantoor heeft nog geen beoordelingen ontvangen.",
+      "shown": "{{shown}} van {{total}} beoordelingen weergegeven",
+      "shownOne": "1 van 1 beoordeling weergegeven",
+      "loadMore": "Meer beoordelingen bekijken",
+      "loadingMore": "Beoordelingen laden…",
+      "loadMoreError": "De volgende beoordelingen konden niet worden geladen. Controleer uw verbinding en probeer het opnieuw.",
+      "retry": "Opnieuw proberen"
+    },
+    "section": {
+      "eyebrow": "Ervaringen van klanten",
+      "title": "Beoordelingen van het kantoor",
+      "subtitle": "Beoordelingen van kopers, verkopers en huurders die door ImmoSphere zijn geverifieerd.",
+      "loading": "Beoordelingen laden…",
+      "loadError": "De beoordelingen kunnen momenteel niet worden geladen. Controleer uw verbinding en probeer het opnieuw.",
+      "retry": "Opnieuw proberen"
+    }
   }
 }
