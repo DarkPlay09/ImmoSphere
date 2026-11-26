@@ -24,7 +24,9 @@
     },
     "logout": "Uitloggen",
     "loggingOut": "Bezig met uitloggen...",
-    "logoutError": "Uitloggen mislukt. Probeer opnieuw."
+    "logoutError": "Uitloggen mislukt. Probeer opnieuw.",
+    "openMenu": "Navigatiemenu openen",
+    "closeMenu": "Navigatiemenu sluiten"
   },
   "footer": {
     "description": "Het toonaangevende vastgoedplatform in België. Transparantie, notariële nauwkeurigheid en gecertificeerde transacties.",

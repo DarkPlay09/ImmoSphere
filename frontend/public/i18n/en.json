@@ -24,7 +24,9 @@
     },
     "logout": "Log out",
     "loggingOut": "Logging out...",
-    "logoutError": "Unable to log out. Please try again."
+    "logoutError": "Unable to log out. Please try again.",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
   },
   "footer": {
     "description": "Belgium’s leading real estate platform. Transparency, notarial accuracy and certified transactions.",

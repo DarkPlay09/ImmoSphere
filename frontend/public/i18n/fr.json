@@ -24,7 +24,9 @@
     },
     "logout": "Se déconnecter",
     "loggingOut": "Déconnexion...",
-    "logoutError": "Impossible de se déconnecter. Réessayez."
+    "logoutError": "Impossible de se déconnecter. Réessayez.",
+    "openMenu": "Ouvrir le menu de navigation",
+    "closeMenu": "Fermer le menu de navigation"
   },
   "footer": {
     "description": "L’écosystème immobilier de référence en Belgique. Transparence, précision notariale et transactions certifiées.",

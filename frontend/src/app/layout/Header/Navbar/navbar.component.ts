@@ -1,5 +1,6 @@
-import { Component, inject, input, output, signal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, ElementRef, inject, input, output, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, NavigationEnd } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { finalize } from 'rxjs';
 
@@ -21,9 +22,16 @@ import { AccountMenuComponent } from '../../../shared/auth/components/account-me
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
+  host: {
+    '(document:click)': 'onDocumentClick($event)',
+  },
 })
 export class NavbarComponent {
   private readonly router = inject(Router);
+
+  private readonly element = inject(ElementRef<HTMLElement>);
+
+  readonly isMobileMenuOpen = signal(false);
 
   readonly session = inject(AuthSessionService);
 
@@ -34,6 +42,44 @@ export class NavbarComponent {
   readonly publishRequested = output<void>();
   readonly favoritesCount = input(0);
   readonly navigationLinks = NAVBAR_LINKS;
+
+  constructor() {
+    this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        this.closeMobileMenu();
+      }
+    });
+  }
+
+  toggleMobileMenu(): void {
+    this.isMobileMenuOpen.update((open) => !open);
+  }
+
+  closeMobileMenu(): void {
+    this.isMobileMenuOpen.set(false);
+  }
+
+  closeMobileMenuOnEscape(event: Event, trigger: HTMLButtonElement): void {
+    if (!this.isMobileMenuOpen() || trigger.getClientRects().length === 0) {
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.closeMobileMenu();
+    trigger.focus();
+  }
+
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.isMobileMenuOpen()) {
+      return;
+    }
+
+    if (event.target instanceof Node && !this.element.nativeElement.contains(event.target)) {
+      this.closeMobileMenu();
+    }
+  }
 
   goToLogin(): void {
     void this.router.navigate(['/login']);
@@ -59,6 +105,9 @@ export class NavbarComponent {
         }),
       )
       .subscribe({
+        next: () => {
+          this.closeMobileMenu();
+        },
         error: () => {
           this.logoutFailed.set(true);
         },

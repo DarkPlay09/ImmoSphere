@@ -24,7 +24,9 @@
     },
     "logout": "Abmelden",
     "loggingOut": "Abmeldung läuft...",
-    "logoutError": "Abmeldung fehlgeschlagen. Bitte erneut versuchen."
+    "logoutError": "Abmeldung fehlgeschlagen. Bitte erneut versuchen.",
+    "openMenu": "Navigationsmenü öffnen",
+    "closeMenu": "Navigationsmenü schließen"
   },
   "footer": {
     "description": "Die Immobilienplattform für Belgien. Transparenz, notarielle Genauigkeit und zertifizierte Transaktionen.",

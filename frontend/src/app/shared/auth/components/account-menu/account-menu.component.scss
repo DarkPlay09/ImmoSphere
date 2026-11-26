@@ -18,6 +18,7 @@
     align-items: center;
     gap: 8px;
 
+    width: var(--account-menu-trigger-width, auto);
     min-height: 40px;
     max-width: 100%;
     padding: 4px 8px;
@@ -75,6 +76,7 @@
   &__chevron {
     font-size: 18px;
     transition: transform 150ms ease;
+    margin-left: auto;
 
     &--open {
       transform: rotate(180deg);
@@ -82,12 +84,17 @@
   }
 
   &__panel {
-    position: absolute;
+    position: var(--account-menu-panel-position, absolute);
     top: calc(100% + 10px);
     right: 0;
     z-index: 30;
 
-    width: 280px;
+    width: var(
+      --account-menu-panel-width,
+      min(280px, calc(100vw - 32px))
+    );
+
+    margin-top: var(--account-menu-panel-margin-top, 0);
     max-width: calc(100vw - 32px);
     padding: 8px;
 
