@@ -1,0 +1,13 @@
+<div class="avis-rating-badge">
+  @if (average(); as average) {
+    <!-- Valeur visible ; la note est annoncée par le nom accessible des étoiles. -->
+    <p class="avis-rating-badge__value" aria-hidden="true">
+      <span class="avis-rating-badge__average">{{ averageLabel() }}</span>
+      <span class="avis-rating-badge__max">/ 5</span>
+    </p>
+    <app-avis-stars [rating]="average" />
+    <p class="avis-rating-badge__count">{{ reviewsKey() | translate: { count: summary().reviewCount } }}</p>
+  } @else {
+    <p class="avis-rating-badge__no-rating">{{ 'avis.badge.noRating' | translate }}</p>
+  }
+</div>
