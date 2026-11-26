@@ -1,5 +1,7 @@
 {
   "navbar": {
+    "account": "My account",
+    "retrySession": "Retry session check",
     "navigationLabel": "Main navigation",
     "logoAlt": "ImmoSphere — property listings",
     "buy": "Buy",

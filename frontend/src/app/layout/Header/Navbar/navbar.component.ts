@@ -14,7 +14,6 @@ import { NAVBAR_LINKS } from './data/navbar-links.data';
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
 })
-
 export class NavbarComponent {
   private readonly router = inject(Router);
 
@@ -32,6 +31,10 @@ export class NavbarComponent {
     void this.router.navigate(['/login']);
   }
 
+  retrySession(): void {
+    this.session.refresh();
+  }
+
   logout(): void {
     if (this.isLoggingOut() || !this.isLoggedIn()) {
       return;
@@ -40,16 +43,17 @@ export class NavbarComponent {
     this.logoutFailed.set(false);
     this.isLoggingOut.set(true);
 
-    this.session.logout()
+    this.session
+      .logout()
       .pipe(
         finalize(() => {
           this.isLoggingOut.set(false);
-        })
+        }),
       )
       .subscribe({
         error: () => {
           this.logoutFailed.set(true);
-        }
+        },
       });
   }
 }

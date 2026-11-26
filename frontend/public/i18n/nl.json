@@ -1,5 +1,7 @@
 {
   "navbar": {
+    "account": "Mijn account",
+    "retrySession": "Opnieuw proberen",
     "navigationLabel": "Hoofdnavigatie",
     "logoAlt": "ImmoSphere — overzicht van het vastgoedaanbod",
     "buy": "Kopen",
