@@ -1,11 +1,15 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
-import { of, throwError } from 'rxjs';
+import { NEVER, Observable, of, throwError } from 'rxjs';
 
 import { MOCK_AGENCES } from '../../../shared/agences/data/agences.mock';
 import { Agence } from '../../../shared/agences/models/agence.model';
 import { AgencesService } from '../../../shared/agences/services/agences.service';
+import { buildAvisPage } from '../../../shared/avis/data/avis-mock-page';
+import { MOCK_AVIS_BY_AGENCE } from '../../../shared/avis/data/avis.mock';
+import { AvisPage } from '../../../shared/avis/models/avis.model';
+import { AVIS_PAGE_SIZE, AvisService } from '../../../shared/avis/services/avis.service';
 import { AgenceDetailComponent } from './agence-detail.component';
 
 describe('AgenceDetailComponent', () => {
@@ -151,24 +155,6 @@ describe('AgenceDetailComponent — éléments optionnels', () => {
       expect(element.querySelectorAll('.agence-about__text p')).toHaveLength(2);
       expect(element.querySelectorAll('.agence-about__text p')[1]?.textContent).toContain('vérification approfondie');
     });
-
-    it('affiche la note, cinq étoiles (dont une demie) et le nombre d’avis', () => {
-      expect(element.querySelector('.agence-header__rating-number')?.textContent).toContain('4,7');
-      expect(element.querySelectorAll('.agence-header__star')).toHaveLength(5);
-      expect(element.querySelectorAll('.agence-header__star--filled')).toHaveLength(5);
-      expect([...element.querySelectorAll('.agence-header__star')].map((star) => star.textContent?.trim())).toEqual([
-        'star', 'star', 'star', 'star', 'star_half',
-      ]);
-      expect(element.querySelector('.agence-header__reviews')?.textContent).toContain('agences.detail.reviews');
-    });
-
-    it('place la note au-dessus du bouton Contacter l’agence', () => {
-      const side = element.querySelector('.agence-header__side')!;
-      const rating = side.querySelector('.agence-header__rating')!;
-      const contact = side.querySelector('.agence-header__button')!;
-
-      expect(rating.compareDocumentPosition(contact) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    });
   });
 
   describe('jeu de données minimal', () => {
@@ -192,11 +178,6 @@ describe('AgenceDetailComponent — éléments optionnels', () => {
     it('n’affiche qu’un paragraphe de présentation', () => {
       expect(element.querySelectorAll('.agence-about__text p')).toHaveLength(1);
     });
-
-    it('masque le bloc de note sans note ni avis', () => {
-      expect(element.querySelector('.agence-header__rating')).toBeNull();
-      expect(element.querySelector('.agence-header__button')).not.toBeNull();
-    });
   });
 
   it('affiche le profil sans région, sans texte vide', async () => {
@@ -205,12 +186,6 @@ describe('AgenceDetailComponent — éléments optionnels', () => {
     expect(element.querySelector('.agence-header__name')?.textContent).toContain('Horizon Immo Liège');
     expect(element.querySelector('.agence-header__location')?.textContent).toContain('Liège');
     expect(element.textContent).not.toContain('undefined');
-  });
-
-  it('masque le bloc de note si le nombre d’avis manque', async () => {
-    const { element } = await render({ ...complete, reviewCount: undefined });
-
-    expect(element.querySelector('.agence-header__rating')).toBeNull();
   });
 
   it('bascule le favori localement au clic', async () => {
@@ -261,5 +236,123 @@ describe('AgenceDetailComponent — contact par e-mail', () => {
 
     expect(element.querySelector('.agence-header__button')).toBeNull();
     expect(element.querySelector('a[href^="mailto:"]')).toBeNull();
+  });
+});
+
+describe('AgenceDetailComponent — avis de l’agence (UC9)', () => {
+  let requestedAgenceIds: number[];
+
+  const render = async (
+    agence: Agence,
+    getByAgence: (agenceId: number, page?: number) => Observable<AvisPage>,
+  ): Promise<HTMLElement> => {
+    requestedAgenceIds = [];
+    await TestBed.configureTestingModule({
+      imports: [AgenceDetailComponent],
+      providers: [
+        provideRouter([]),
+        provideTranslateService(),
+        { provide: AgencesService, useValue: { getById: () => of(agence) } },
+        {
+          provide: AvisService,
+          useValue: {
+            getByAgence: (agenceId: number, page?: number) => {
+              requestedAgenceIds.push(agenceId);
+              return getByAgence(agenceId, page);
+            },
+          },
+        },
+        { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id: String(agence.id) })) } },
+      ],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(AgenceDetailComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  };
+
+  /** Simule l'API à partir des avis factices de chaque agence. */
+  const fromMock = (agenceId: number, page = 1): Observable<AvisPage> =>
+    of(buildAvisPage(MOCK_AVIS_BY_AGENCE[agenceId] ?? [], page, AVIS_PAGE_SIZE));
+
+  it('affiche dans l’en-tête la note moyenne calculée à partir des avis et leur nombre', async () => {
+    const element = await render(MOCK_AGENCES[0]!, fromMock);
+    const badge = element.querySelector('.agence-header__side app-avis-rating-badge')!;
+
+    expect(badge.querySelector('.avis-rating-badge__average')?.textContent?.trim()).toBe('4,3');
+    expect(badge.querySelectorAll('.avis-stars__star')).toHaveLength(5);
+    expect(badge.querySelector('.avis-rating-badge__count')?.textContent?.trim()).toBe('avis.badge.reviews');
+  });
+
+  it('place la note au-dessus du bouton Contacter l’agence', async () => {
+    const element = await render(MOCK_AGENCES[0]!, fromMock);
+    const side = element.querySelector('.agence-header__side')!;
+    const rating = side.querySelector('app-avis-rating-badge')!;
+    const contact = side.querySelector('.agence-header__button')!;
+
+    expect(rating.compareDocumentPosition(contact) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('affiche la section « Avis » avec les avis de l’agence consultée', async () => {
+    const element = await render(MOCK_AGENCES[1]!, fromMock);
+    const section = element.querySelector('app-agence-avis')!;
+
+    expect(requestedAgenceIds).toEqual([MOCK_AGENCES[1]!.id]);
+    expect([...section.querySelectorAll('.avis-card__author')].map((author) => author.textContent?.trim())).toEqual([
+      'Julie P.',
+    ]);
+  });
+
+  it('place la section « Avis » après la présentation de l’agence', async () => {
+    const element = await render(MOCK_AGENCES[0]!, fromMock);
+    const columns = element.querySelector('.agence-detail__columns')!;
+    const avis = element.querySelector('app-agence-avis')!;
+
+    expect(columns.compareDocumentPosition(avis) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('ne charge les avis qu’une fois pour l’en-tête et la section', async () => {
+    await render(MOCK_AGENCES[0]!, fromMock);
+
+    expect(requestedAgenceIds).toEqual([MOCK_AGENCES[0]!.id]);
+  });
+
+  it('indique l’absence de note dans l’en-tête et un message dans la section pour une agence sans avis', async () => {
+    const element = await render(MOCK_AGENCES[6]!, fromMock);
+
+    expect(element.querySelector('.avis-rating-badge__no-rating')?.textContent?.trim()).toBe('avis.badge.noRating');
+    expect(element.querySelector('.avis-summary__no-rating')).not.toBeNull();
+    expect(element.querySelector('.avis-list__empty')).not.toBeNull();
+  });
+
+  it('garde le profil visible et masque la note d’en-tête si les avis ne se chargent pas', async () => {
+    const element = await render(MOCK_AGENCES[0]!, () => throwError(() => new Error('réseau')));
+
+    expect(element.querySelector('.agence-header__name')?.textContent).toContain('Horizon Immo Liège');
+    expect(element.querySelector('app-avis-rating-badge')).toBeNull();
+    expect(element.querySelector('.agence-avis__error')).not.toBeNull();
+  });
+
+  it('ne charge aucun avis pour une agence introuvable', async () => {
+    requestedAgenceIds = [];
+    await TestBed.configureTestingModule({
+      imports: [AgenceDetailComponent],
+      providers: [
+        provideRouter([]),
+        provideTranslateService(),
+        { provide: AgencesService, useValue: { getById: () => of(null) } },
+        { provide: AvisService, useValue: { getByAgence: (agenceId: number) => (requestedAgenceIds.push(agenceId), NEVER) } },
+        { provide: ActivatedRoute, useValue: { paramMap: of(convertToParamMap({ id: '999' })) } },
+      ],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(AgenceDetailComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(requestedAgenceIds).toEqual([]);
+    expect((fixture.nativeElement as HTMLElement).querySelector('app-agence-avis')).toBeNull();
   });
 });

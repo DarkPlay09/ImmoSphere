@@ -141,6 +141,12 @@
     margin-top: 48px;
   }
 
+  // AVIS (UC9)
+  &__avis {
+    display: block;
+    margin-top: 64px;
+  }
+
   @media (max-width: 1024px) {
     &__columns {
       grid-template-columns: minmax(0, 1fr);

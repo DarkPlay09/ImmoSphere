@@ -36,12 +36,14 @@
           </ol>
         </nav>
 
-        <app-agence-header class="agence-detail__header" [agence]="agence" />
+        <app-agence-header class="agence-detail__header" [agence]="agence" [reviewSummary]="avisStore.summary()" />
 
         <div class="agence-detail__columns">
           <app-agence-about [agence]="agence" />
           <app-agence-specs [specifications]="agence.specifications" />
         </div>
+
+        <app-agence-avis class="agence-detail__avis" />
       }
     }
   }
