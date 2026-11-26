@@ -1,0 +1,85 @@
+// Liste de la section « Avis sur l'agence » (maquette Figma 183:2411) ; le bouton reprend le style
+// du bouton principal de la page (« Contacter l'agence »).
+
+.avis-list {
+  $primary: #521453;
+  $text-secondary: #4f434c;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-self: stretch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__empty,
+  &__status {
+    margin: 0;
+    color: $text-secondary;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: center;
+  }
+
+  &__empty {
+    align-self: stretch;
+    padding: 32px 24px;
+    background: #ffffff;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #93000a;
+    text-align: center;
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+  &__button {
+    padding: 8px 24px;
+
+    background: $primary;
+    border: 0;
+    border-radius: 8px;
+    color: #ffffff;
+    cursor: pointer;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+
+    &:hover {
+      background: #6c2d6b;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+
+    &[aria-disabled='true'] {
+      cursor: progress;
+      opacity: 0.7;
+    }
+  }
+}
