@@ -1,0 +1,30 @@
+<div class="avis-summary">
+  @if (average(); as average) {
+    <div class="avis-summary__score">
+      <p class="avis-summary__average">{{ averageLabel() }}</p>
+      <app-avis-stars class="avis-summary__stars" [rating]="average" size="large" />
+      <p class="avis-summary__reputation">{{ reputationKey() | translate }}</p>
+      <p class="avis-summary__count">{{ basedOnKey() | translate: { count: summary().reviewCount } }}</p>
+    </div>
+
+    <ul class="avis-summary__distribution" [attr.aria-label]="'avis.summary.distributionLabel' | translate">
+      @for (row of rows(); track row.rating) {
+        <li class="avis-summary__row">
+          <span class="avis-summary__level" aria-hidden="true">
+            {{ row.rating }}
+            <span class="material-symbols-outlined avis-summary__level-star">star</span>
+          </span>
+          <span class="avis-summary__bar" aria-hidden="true">
+            <span class="avis-summary__bar-fill avis-summary__bar-fill--{{ row.rating }}" [style.width.%]="row.percent"></span>
+          </span>
+          <span class="avis-summary__percent" aria-hidden="true">{{ row.percent }}%</span>
+          <span class="avis-summary__sr-only">
+            {{ row.labelKey | translate: { rating: row.rating, percent: row.percent, count: row.count } }}
+          </span>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="avis-summary__no-rating">{{ 'avis.summary.noRating' | translate }}</p>
+  }
+</div>
