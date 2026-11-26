@@ -7,10 +7,18 @@ import { LanguagePickerComponent } from '../../LanguagePicker/language-picker.co
 import { AuthSessionService } from '../../../features/auth/data-access/auth-session.service';
 import { NAVBAR_LINKS } from './data/navbar-links.data';
 
+import { AccountMenuComponent } from '../../../shared/auth/components/account-menu/account-menu.component';
+
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, TranslatePipe, LanguagePickerComponent],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    TranslatePipe,
+    LanguagePickerComponent,
+    AccountMenuComponent,
+  ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
 })

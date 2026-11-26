@@ -63,35 +63,12 @@
       <span class="navbar__divider" aria-hidden="true"></span>
 
       @if (isLoggedIn()) {
-        <span
-          class="navbar__login navbar__account"
-          [attr.title]="session.user()?.email"
-        >
-    {{ 'navbar.account' | translate }}
-  </span>
-
-        <button
-          class="navbar__login navbar__logout"
-          type="button"
-          (click)="logout()"
-          [disabled]="isLoggingOut()"
-          [attr.aria-busy]="isLoggingOut()"
-        >
-          {{
-            (isLoggingOut()
-              ? 'navbar.loggingOut'
-              : 'navbar.logout') | translate
-          }}
-        </button>
-
-        @if (logoutFailed()) {
-          <span
-            class="navbar__logout-error"
-            role="alert"
-          >
-      {{ 'navbar.logoutError' | translate }}
-    </span>
-        }
+        <app-account-menu
+          [email]="session.user()?.email ?? ''"
+          [isLoggingOut]="isLoggingOut()"
+          [logoutFailed]="logoutFailed()"
+          (logoutRequested)="logout()"
+        />
       } @else if (session.status() === 'anonymous') {
         <button
           class="navbar__login"
