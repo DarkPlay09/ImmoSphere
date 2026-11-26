@@ -1,0 +1,119 @@
+// Valeurs reprises de la maquette Figma (carte d'un avis 183:2412).
+
+.avis-card {
+  $primary: #521453;
+  $text: #1b1b20;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__identity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+
+    background: #eae7ee;
+    border-radius: 9999px;
+    color: $primary;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+
+  &__author {
+    margin: 0;
+    color: $text;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+  }
+
+  &__date {
+    display: block;
+    color: #635f4b;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+
+    // « septembre 2026 » → « Septembre 2026 », comme sur la maquette.
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  &__comment {
+    margin: 0;
+    color: $text;
+    font-size: 16px;
+    line-height: 26px;
+    overflow-wrap: anywhere;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 4px;
+  }
+
+  // Signalement pas encore disponible (US 9.3) : visible, focalisable, mais sans action.
+  &__report {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 4px;
+
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    color: #81737d;
+    cursor: not-allowed;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+
+    .material-symbols-outlined {
+      font-size: 14px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+  }
+
+  &__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
