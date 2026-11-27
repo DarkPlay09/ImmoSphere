@@ -8,6 +8,8 @@ public class DisponibiliteEntity
     public int Id { get; set; }
     public DateOnly Date { get; set; }
     public TimeOnly Heure { get; set; }
+    
+    public int DureeMinutes { get; set; } = 30;
 
     // Relations EF Core (choix à vérifier contre le MLD Looping)
     public int? BienId { get; set; }
@@ -15,4 +17,7 @@ public class DisponibiliteEntity
 
     public int? StatutDisponibiliteId { get; set; }
     public StatutDisponibiliteEntity? StatutDisponibilite { get; set; }
+    
+    public ICollection<RendezVousEntity> RendezVous { get; set; }
+        = new List<RendezVousEntity>();
 }

@@ -479,12 +479,54 @@ public static class DatabaseSeeder
         // créneau n'existe, pour ne pas créer de doublons à chaque démarrage.
         if (!await db.Disponibilites.AnyAsync())
         {
-            var libre = await db.StatutsDisponibilite.SingleAsync(x => x.Libelle == "Créneau non réservé");
-            var date = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(7));
+            var libre = await db.StatutsDisponibilite
+                .SingleAsync(
+                    x => x.Libelle == "Créneau non réservé");
+
+            var fuseauHoraire = TimeZoneInfo
+                .FindSystemTimeZoneById("Europe/Brussels");
+
+            var maintenant = TimeZoneInfo.ConvertTimeFromUtc(
+                DateTime.UtcNow,
+                fuseauHoraire);
+
+            var date = DateOnly
+                .FromDateTime(maintenant)
+                .AddDays(7);
+
             db.Disponibilites.AddRange(
-                new DisponibiliteEntity { Bien = maisonLiege, StatutDisponibilite = libre, Date = date, Heure = new TimeOnly(10, 0) },
-                new DisponibiliteEntity { Bien = maisonLiege, StatutDisponibilite = libre, Date = date, Heure = new TimeOnly(14, 0) },
-                new DisponibiliteEntity { Bien = studioLiege, StatutDisponibilite = libre, Date = date.AddDays(1), Heure = new TimeOnly(15, 0) }
+                new DisponibiliteEntity
+                {
+                    Bien = maisonLiege,
+                    StatutDisponibilite = libre,
+                    Date = date,
+                    Heure = new TimeOnly(10, 0),
+                    DureeMinutes = 30
+                },
+                new DisponibiliteEntity
+                {
+                    Bien = maisonLiege,
+                    StatutDisponibilite = libre,
+                    Date = date,
+                    Heure = new TimeOnly(14, 0),
+                    DureeMinutes = 60
+                },
+                new DisponibiliteEntity
+                {
+                    Bien = maisonLiege,
+                    StatutDisponibilite = libre,
+                    Date = date.AddDays(1),
+                    Heure = new TimeOnly(11, 30),
+                    DureeMinutes = 45
+                },
+                new DisponibiliteEntity
+                {
+                    Bien = studioLiege,
+                    StatutDisponibilite = libre,
+                    Date = date.AddDays(1),
+                    Heure = new TimeOnly(15, 0),
+                    DureeMinutes = 15
+                }
             );
         }
 

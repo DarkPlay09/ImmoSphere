@@ -8,12 +8,19 @@ public class DisponibiliteConfiguration : IEntityTypeConfiguration<Disponibilite
 {
     public void Configure(EntityTypeBuilder<DisponibiliteEntity> builder)
     {
-        builder.ToTable("disponibilite");
+        builder.ToTable("disponibilite", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_disponibilite_duree_positive",
+                "duree_minutes > 0");
+        });
 
         builder.HasKey(e => e.Id);
         builder.Property(e => e.Id).HasColumnName("id_disponibilite").ValueGeneratedOnAdd();
         builder.Property(e => e.Date).HasColumnName("date").HasColumnType("date").IsRequired();
         builder.Property(e => e.Heure).HasColumnName("heure").HasColumnType("time without time zone").IsRequired();
+        builder.Property(e => e.DureeMinutes).HasColumnName("duree_minutes").HasColumnType("integer").HasDefaultValue(30).IsRequired();
+        builder.HasIndex(e => new { e.BienId, e.Date, e.Heure }).IsUnique().HasDatabaseName("UX_disponibilite_bien_date_heure");
 
         // Associations et clés étrangères
         builder.Property(e => e.BienId).HasColumnName("id_bien");

@@ -582,6 +582,12 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("date")
                         .HasColumnName("date");
 
+                    b.Property<int>("DureeMinutes")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(30)
+                        .HasColumnName("duree_minutes");
+
                     b.Property<TimeOnly>("Heure")
                         .HasColumnType("time without time zone")
                         .HasColumnName("heure");
@@ -592,11 +598,16 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BienId");
-
                     b.HasIndex("StatutDisponibiliteId");
 
-                    b.ToTable("disponibilite", (string)null);
+                    b.HasIndex("BienId", "Date", "Heure")
+                        .IsUnique()
+                        .HasDatabaseName("UX_disponibilite_bien_date_heure");
+
+                    b.ToTable("disponibilite", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_disponibilite_duree_positive", "duree_minutes > 0");
+                        });
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.EmailConfirmationCodeEntity", b =>
@@ -858,6 +869,14 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("date_heure");
 
+                    b.Property<int?>("DisponibiliteId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_disponibilite");
+
+                    b.Property<int?>("DureeMinutes")
+                        .HasColumnType("integer")
+                        .HasColumnName("duree_minutes");
+
                     b.Property<int?>("ProposeParId")
                         .HasColumnType("integer")
                         .HasColumnName("id_utilisateur_proposeur");
@@ -870,11 +889,16 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("BienId");
 
+                    b.HasIndex("DisponibiliteId");
+
                     b.HasIndex("ProposeParId");
 
                     b.HasIndex("StatutRendezVousId");
 
-                    b.ToTable("rendez_vous", (string)null);
+                    b.ToTable("rendez_vous", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_rendez_vous_duree_positive", "duree_minutes > 0");
+                        });
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.RoleEntity", b =>
@@ -1515,6 +1539,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasForeignKey("BienId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.DisponibiliteEntity", "Disponibilite")
+                        .WithMany("RendezVous")
+                        .HasForeignKey("DisponibiliteId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "ProposePar")
                         .WithMany("RendezVousProposes")
                         .HasForeignKey("ProposeParId")
@@ -1526,6 +1555,8 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Bien");
+
+                    b.Navigation("Disponibilite");
 
                     b.Navigation("ProposePar");
 
@@ -1669,6 +1700,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.CategorieFaqEntity", b =>
                 {
                     b.Navigation("Faqs");
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.DisponibiliteEntity", b =>
+                {
+                    b.Navigation("RendezVous");
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.EmoticonEntity", b =>
