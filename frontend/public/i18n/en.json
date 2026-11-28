@@ -135,11 +135,13 @@
       },
       "passwordConfirmation": {
         "title": "Check your inbox",
-        "subtitle": "If an account exists for this email address, you will receive an email containing a secure password reset link.",
+        "subtitle": "Enter the 6-digit confirmation code sent to your email address to continue resetting your password.",
         "emailLabel": "Recovery email address",
-        "spamNotice": "Can't find the email? Check your spam folder or wait a few moments.",
-        "resend": "Resend email",
-        "backendPending": "Preview: no email has been sent. Email delivery will be available once the API is connected."
+        "codeLabel": "Confirmation code",
+        "digitLabel": "Digit {{index}} of {{total}}",
+        "submit": "Verify code",
+        "resend": "Resend code",
+        "previewNotice": "The code has been entered successfully. Server-side verification will be available soon."
       },
       "resetPassword": {
         "title": "Choose a new password",

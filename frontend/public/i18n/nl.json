@@ -134,12 +134,14 @@
         "backendPending": "Wachtwoordherstel is beschikbaar zodra de API is gekoppeld."
       },
       "passwordConfirmation": {
-        "title": "Controleer uw mailbox",
-        "subtitle": "Als er een account bestaat voor dit e-mailadres, ontvangt u een e-mail met een beveiligde link om uw wachtwoord opnieuw in te stellen.",
+        "title": "Controleer uw inbox",
+        "subtitle": "Voer de 6-cijferige bevestigingscode in die naar uw e-mailadres is verzonden om verder te gaan met het opnieuw instellen van uw wachtwoord.",
         "emailLabel": "E-mailadres voor herstel",
-        "spamNotice": "Vindt u de e-mail niet? Controleer ook uw spamfolder of wacht enkele ogenblikken.",
-        "resend": "E-mail opnieuw verzenden",
-        "backendPending": "Voorbeeldweergave: er is geen e-mail verzonden. Verzending is beschikbaar zodra de API is gekoppeld."
+        "codeLabel": "Bevestigingscode",
+        "digitLabel": "Cijfer {{index}} van {{total}}",
+        "submit": "Code verifiëren",
+        "resend": "Code opnieuw verzenden",
+        "previewNotice": "De code is succesvol ingevoerd. Verificatie via de server is binnenkort beschikbaar."
       },
       "resetPassword": {
         "title": "Kies een nieuw wachtwoord",

@@ -135,11 +135,13 @@
       },
       "passwordConfirmation": {
         "title": "Überprüfen Sie Ihren Posteingang",
-        "subtitle": "Wenn ein Konto mit dieser E-Mail-Adresse existiert, erhalten Sie eine E-Mail mit einem sicheren Link zum Zurücksetzen Ihres Passworts.",
+        "subtitle": "Geben Sie den 6-stelligen Bestätigungscode ein, der an Ihre E-Mail-Adresse gesendet wurde, um mit dem Zurücksetzen Ihres Passworts fortzufahren.",
         "emailLabel": "E-Mail-Adresse zur Wiederherstellung",
-        "spamNotice": "Sie finden die E-Mail nicht? Überprüfen Sie auch Ihren Spam-Ordner oder warten Sie einen Moment.",
-        "resend": "E-Mail erneut senden",
-        "backendPending": "Vorschau: Es wurde keine E-Mail versendet. Der Versand ist nach der API-Anbindung verfügbar."
+        "codeLabel": "Bestätigungscode",
+        "digitLabel": "Ziffer {{index}} von {{total}}",
+        "submit": "Code bestätigen",
+        "resend": "Code erneut senden",
+        "previewNotice": "Der Code wurde erfolgreich eingegeben. Die Überprüfung durch den Server wird in Kürze verfügbar sein."
       },
       "resetPassword": {
         "title": "Wählen Sie ein neues Passwort",
