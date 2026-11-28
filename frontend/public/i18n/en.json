@@ -573,6 +573,9 @@
       "profileMenu": "Profile menu for {{name}}",
       "myProfile": "My profile",
       "logout": "Log out"
+    },
+    "sidebar": {
+      "itemCount": "Number of items: {{count}}"
     }
   }
 }

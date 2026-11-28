@@ -573,6 +573,9 @@
       "profileMenu": "Profielmenu van {{name}}",
       "myProfile": "Mijn profiel",
       "logout": "Afmelden"
+    },
+    "sidebar": {
+      "itemCount": "Aantal items: {{count}}"
     }
   }
 }

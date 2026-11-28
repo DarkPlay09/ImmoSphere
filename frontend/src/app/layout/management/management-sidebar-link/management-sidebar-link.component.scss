@@ -1,0 +1,200 @@
+﻿:host {
+  display: block;
+  min-width: 0;
+}
+
+.management-sidebar-link {
+  display: flex;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  min-height: 40px;
+
+  padding: 10px 12px;
+
+  align-items: center;
+
+  gap: 10px;
+
+  border-radius:
+    var(--management-radius-md, 8px);
+
+  background: transparent;
+
+  color:
+    var(--management-muted, #655a64);
+
+  font-family: Manrope, Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+
+  &,
+  * {
+    box-sizing: border-box;
+  }
+
+  // ==========================================
+  // SURVOL
+  // ==========================================
+
+  &:hover:not(.is-disabled) {
+    background:
+      var(--management-background, #f5f2f9);
+
+    color:
+      var(--management-primary, #521453);
+  }
+
+  // ==========================================
+  // LIEN ACTIF
+  // ==========================================
+
+  &.is-active {
+    background:
+      var(--management-active, #eae5cc);
+
+    color:
+      var(--management-primary, #521453);
+
+    font-weight: 700;
+  }
+
+  &.is-active:hover {
+    background:
+      var(--management-active, #eae5cc);
+  }
+
+  // ==========================================
+  // LIEN DÉSACTIVÉ
+  // ==========================================
+
+  &.is-disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+  }
+
+  // ==========================================
+  // NAVIGATION AU CLAVIER
+  // ==========================================
+
+  &:focus-visible {
+    outline: 2px solid
+    var(--management-primary, #521453);
+
+    outline-offset: 2px;
+  }
+
+  // ==========================================
+  // ICÔNE
+  // ==========================================
+
+  &__icon {
+    display: inline-flex;
+
+    width: 20px;
+    height: 20px;
+
+    flex: 0 0 20px;
+
+    align-items: center;
+    justify-content: center;
+
+    img {
+      display: block;
+
+      width: 18px;
+      height: 18px;
+
+      object-fit: contain;
+    }
+  }
+
+  // ==========================================
+  // LIBELLÉ
+  // ==========================================
+
+  &__label {
+    min-width: 0;
+
+    flex: 1;
+
+    overflow-wrap: anywhere;
+  }
+
+  // ==========================================
+  // COMPTEUR
+  // ==========================================
+
+  &__badge {
+    display: inline-flex;
+
+    min-width: 22px;
+    height: 22px;
+
+    flex-shrink: 0;
+
+    padding: 0 6px;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 999px;
+
+    background:
+      var(--management-primary, #521453);
+
+    color: #fff;
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+
+    white-space: nowrap;
+
+    &.is-danger {
+      background: #fbd9d7;
+
+      color:
+        var(--management-danger, #b42318);
+    }
+  }
+
+  // ==========================================
+  // ACCESSIBILITÉ
+  // ==========================================
+
+  &__sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+
+    white-space: nowrap;
+
+    border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .management-sidebar-link {
+    transition: none;
+  }
+}

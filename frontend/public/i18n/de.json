@@ -573,6 +573,9 @@
       "profileMenu": "Profilmenü von {{name}}",
       "myProfile": "Mein Profil",
       "logout": "Abmelden"
+    },
+    "sidebar": {
+      "itemCount": "Anzahl der Elemente: {{count}}"
     }
   }
 }

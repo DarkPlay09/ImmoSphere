@@ -1,0 +1,53 @@
+﻿:host {
+  display: block;
+
+  min-width: 0;
+}
+
+.management-sidebar-section {
+  display: flex;
+
+  min-width: 0;
+
+  flex-direction: column;
+
+  gap: 6px;
+
+  // ==========================================
+  // TITRE DE LA SECTION
+  // ==========================================
+
+  &__title {
+    margin: 0;
+
+    padding: 0 12px;
+
+    color:
+      var(--management-muted, #655a64);
+
+    font-family: Manrope, Inter, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 16px;
+
+    letter-spacing: 0.6px;
+
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+  }
+
+  // ==========================================
+  // GROUPE DE LIENS
+  // ==========================================
+
+  &__links {
+    display: flex;
+
+    min-width: 0;
+
+    flex-direction: column;
+
+    gap: 3px;
+  }
+}

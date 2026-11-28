@@ -573,6 +573,9 @@
       "profileMenu": "Menu du profil de {{name}}",
       "myProfile": "Mon profil",
       "logout": "Déconnexion"
+    },
+    "sidebar": {
+      "itemCount": "Nombre d'éléments : {{count}}"
     }
   }
 }
