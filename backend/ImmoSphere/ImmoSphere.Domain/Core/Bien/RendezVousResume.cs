@@ -5,7 +5,7 @@ public sealed record RendezVousResume(
     int? BienId,
     string? TitreBien,
     int? DisponibiliteId,
-    DateTime? DateHeureUtc,
+    DateTime DateHeureUtc,
     int? DureeMinutes,
     string? Statut,
     string? PrenomDemandeur,
