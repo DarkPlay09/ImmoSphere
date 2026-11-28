@@ -551,5 +551,28 @@
     "updateFailed": "Dieser Favorit konnte nicht geändert werden. Versuchen Sie es erneut.",
     "openLogin": "Melden Sie sich an, um Ihre Favoriten aufzurufen",
     "pagePending": "Meine Favoriten: {{count}}. Die Favoritenseite ist bald verfügbar."
+  },
+  "management": {
+    "spaces": {
+      "admin": "Verwaltung",
+      "agency": "Professioneller Bereich",
+      "notary": "Notarbereich",
+      "client": "Persönlicher Bereich"
+    },
+    "roles": {
+      "admin": "Administrator",
+      "agencyManager": "Agenturleiter",
+      "realEstateAgent": "Immobilienmakler",
+      "notary": "Notar",
+      "owner": "Privateigentümer",
+      "client": "Kunde"
+    },
+    "header": {
+      "openMenu": "Navigationsmenü öffnen",
+      "closeMenu": "Navigationsmenü schließen",
+      "profileMenu": "Profilmenü von {{name}}",
+      "myProfile": "Mein Profil",
+      "logout": "Abmelden"
+    }
   }
 }

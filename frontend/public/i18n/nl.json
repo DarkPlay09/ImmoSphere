@@ -551,5 +551,28 @@
     "updateFailed": "Deze favoriet kon niet worden gewijzigd. Probeer opnieuw.",
     "openLogin": "Meld u aan om uw favorieten te bekijken",
     "pagePending": "Mijn favorieten: {{count}}. De favorietenpagina is binnenkort beschikbaar."
+  },
+  "management": {
+    "spaces": {
+      "admin": "Administratie",
+      "agency": "Professionele omgeving",
+      "notary": "Notarisomgeving",
+      "client": "Persoonlijke omgeving"
+    },
+    "roles": {
+      "admin": "Beheerder",
+      "agencyManager": "Kantoorbeheerder",
+      "realEstateAgent": "Vastgoedmakelaar",
+      "notary": "Notaris",
+      "owner": "Particuliere eigenaar",
+      "client": "Klant"
+    },
+    "header": {
+      "openMenu": "Navigatiemenu openen",
+      "closeMenu": "Navigatiemenu sluiten",
+      "profileMenu": "Profielmenu van {{name}}",
+      "myProfile": "Mijn profiel",
+      "logout": "Afmelden"
+    }
   }
 }

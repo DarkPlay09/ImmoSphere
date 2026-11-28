@@ -1,0 +1,453 @@
+﻿:host {
+  display: block;
+  min-width: 0;
+}
+
+.management-header {
+  display: flex;
+
+  box-sizing: border-box;
+
+  min-height: var(--management-header-height, 72px);
+
+  padding: 12px 32px;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  background: var(--management-surface, #fff);
+
+  color: var(--management-text, #1b1b20);
+
+  font-family: Manrope, Inter, sans-serif;
+  font-size: 14px;
+
+  &,
+  * {
+    box-sizing: border-box;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid
+    var(--management-primary, #521453);
+
+    outline-offset: 3px;
+  }
+
+  // ==========================================
+  // IDENTITÉ DE L'ESPACE
+  // ==========================================
+
+  &__identity {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: center;
+
+    gap: 18px;
+  }
+
+  &__logo {
+    display: inline-flex;
+
+    flex-shrink: 0;
+
+    align-items: center;
+
+    img {
+      display: block;
+
+      width: auto;
+      height: 38px;
+
+      max-width: 180px;
+
+      object-fit: contain;
+    }
+  }
+
+  &__divider {
+    width: 1px;
+    height: 26px;
+
+    flex-shrink: 0;
+
+    background:
+      var(--management-border, #e5dce6);
+  }
+
+  &__space {
+    display: inline-flex;
+
+    padding: 5px 10px;
+
+    align-items: center;
+
+    border-radius: 6px;
+
+    background:
+      var(--management-active, #eae5cc);
+
+    color:
+      var(--management-muted, #655a64);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+  }
+
+  // ==========================================
+  // ACTIONS DU HEADER
+  // ==========================================
+
+  &__actions {
+    display: flex;
+
+    min-width: 0;
+
+    flex-shrink: 0;
+
+    align-items: center;
+
+    gap: 16px;
+  }
+
+  // ==========================================
+  // MENU MOBILE
+  // ==========================================
+
+  &__menu-toggle {
+    display: none;
+
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    border-radius: 8px;
+
+    background:
+      var(--management-surface-alt, #f1e8f4);
+
+    color:
+      var(--management-primary, #521453);
+
+    cursor: pointer;
+
+    &:hover {
+      background: #e8ddec;
+    }
+  }
+
+  // ==========================================
+  // PROFIL
+  // ==========================================
+
+  &__profile {
+    position: relative;
+
+    min-width: 0;
+  }
+
+  &__profile-trigger {
+    display: flex;
+
+    max-width: 260px;
+
+    padding: 5px 8px;
+
+    align-items: center;
+
+    gap: 10px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: inherit;
+
+    cursor: pointer;
+
+    &:hover,
+    &.is-open {
+      background:
+        var(--management-background, #f5f2f9);
+    }
+  }
+
+  &__avatar {
+    display: inline-flex;
+
+    width: 34px;
+    height: 34px;
+
+    flex: 0 0 34px;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+      var(--management-primary, #521453);
+
+    color: #fff;
+
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  &__profile-name {
+    min-width: 0;
+
+    overflow: hidden;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__chevron {
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+
+    transition: transform 150ms ease;
+  }
+
+  &__profile-trigger.is-open
+  &__chevron {
+    transform: rotate(180deg);
+  }
+
+  // ==========================================
+  // MENU DÉROULANT
+  // ==========================================
+
+  &__dropdown {
+    position: absolute;
+
+    top: calc(100% + 10px);
+    right: 0;
+
+    z-index: 30;
+
+    display: flex;
+
+    width: 240px;
+
+    max-width: calc(100vw - 24px);
+
+    flex-direction: column;
+
+    padding: 6px;
+
+    border: 1px solid
+    var(--management-border, #e5dce6);
+
+    border-radius:
+      var(--management-radius-lg, 12px);
+
+    background:
+      var(--management-surface, #fff);
+
+    box-shadow:
+      0 8px 30px rgb(0 0 0 / 10%);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__dropdown-profile {
+    display: grid;
+
+    gap: 4px;
+
+    margin-bottom: 6px;
+
+    padding: 12px 10px;
+
+    border-bottom: 1px solid
+    var(--management-border, #e5dce6);
+
+    overflow-wrap: anywhere;
+
+    strong {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    span {
+      color:
+        var(--management-muted, #655a64);
+
+      font-size: 12px;
+    }
+  }
+
+  &__dropdown-action {
+    display: flex;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 10px;
+
+    align-items: center;
+
+    gap: 10px;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: transparent;
+
+    color:
+      var(--management-text, #1b1b20);
+
+    font-size: 13px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    svg {
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      background:
+        var(--management-background, #f5f2f9);
+    }
+  }
+
+  &__logout-action {
+    color:
+      var(--management-danger, #b42318);
+
+    &:hover {
+      background: #fef2f2;
+    }
+  }
+}
+
+// ==========================================
+// TABLETTE
+// ==========================================
+
+@media (max-width: 1200px) {
+  .management-header {
+    padding: 12px 24px;
+
+    gap: 16px;
+
+    &__identity {
+      gap: 12px;
+    }
+
+    &__actions {
+      gap: 12px;
+    }
+  }
+}
+
+// ==========================================
+// MOBILE
+// ==========================================
+
+@media (max-width: 900px) {
+  .management-header {
+    padding: 10px 16px;
+
+    &__menu-toggle {
+      display: inline-flex;
+    }
+
+    &__space,
+    &__divider--brand {
+      display: none;
+    }
+
+    &__logo img {
+      height: 32px;
+
+      max-width: 140px;
+    }
+  }
+}
+
+// ==========================================
+// PETITS ÉCRANS
+// ==========================================
+
+@media (max-width: 540px) {
+  .management-header {
+    padding: 10px 12px;
+
+    gap: 8px;
+
+    &__identity,
+    &__actions {
+      gap: 8px;
+    }
+
+    &__profile-name {
+      display: none;
+    }
+
+    &__actions > &__divider {
+      display: none;
+    }
+
+    &__profile-trigger {
+      padding: 4px;
+
+      gap: 4px;
+    }
+
+    &__logo img {
+      max-width: clamp(80px, 28vw, 110px);
+      height: 28px;
+    }
+
+    &__avatar {
+      width: 30px;
+      height: 30px;
+
+      flex-basis: 30px;
+    }
+  }
+}
+
+// ==========================================
+// ACCESSIBILITÉ
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .management-header__chevron {
+    transition: none;
+  }
+}

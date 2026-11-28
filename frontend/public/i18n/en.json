@@ -551,5 +551,28 @@
     "updateFailed": "Unable to update this favorite. Please try again.",
     "openLogin": "Sign in to access your favorites",
     "pagePending": "My favorites: {{count}}. The favorites page will be available soon."
+  },
+  "management": {
+    "spaces": {
+      "admin": "Administration",
+      "agency": "Professional area",
+      "notary": "Notary area",
+      "client": "Personal area"
+    },
+    "roles": {
+      "admin": "Administrator",
+      "agencyManager": "Agency manager",
+      "realEstateAgent": "Real estate agent",
+      "notary": "Notary",
+      "owner": "Private owner",
+      "client": "Client"
+    },
+    "header": {
+      "openMenu": "Open navigation menu",
+      "closeMenu": "Close navigation menu",
+      "profileMenu": "Profile menu for {{name}}",
+      "myProfile": "My profile",
+      "logout": "Log out"
+    }
   }
 }

@@ -551,5 +551,28 @@
     "updateFailed": "Impossible de modifier ce favori. Réessayez.",
     "openLogin": "Connectez-vous pour accéder à vos favoris",
     "pagePending": "Mes favoris : {{count}}. L’espace favoris sera bientôt disponible."
+  },
+  "management": {
+    "spaces": {
+      "admin": "Administration",
+      "agency": "Espace professionnel",
+      "notary": "Espace notaire",
+      "client": "Espace personnel"
+    },
+    "roles": {
+      "admin": "Administrateur",
+      "agencyManager": "Agent gestionnaire",
+      "realEstateAgent": "Agent immobilier",
+      "notary": "Notaire",
+      "owner": "Propriétaire particulier",
+      "client": "Client"
+    },
+    "header": {
+      "openMenu": "Ouvrir le menu de navigation",
+      "closeMenu": "Fermer le menu de navigation",
+      "profileMenu": "Menu du profil de {{name}}",
+      "myProfile": "Mon profil",
+      "logout": "Déconnexion"
+    }
   }
 }
