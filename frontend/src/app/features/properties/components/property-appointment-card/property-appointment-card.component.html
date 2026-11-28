@@ -1,30 +1,210 @@
-<section class="appointment-card" aria-labelledby="appointment-title">
+<section
+  class="appointment-card"
+  aria-labelledby="appointment-title"
+  [attr.aria-busy]="state() === 'loading'"
+>
+
   <header class="appointment-card__header">
-    <span class="appointment-card__icon" aria-hidden="true">
-      <img src="icons/property-detail/calendar.svg" alt="" />
+    <span
+      class="appointment-card__icon"
+      aria-hidden="true"
+    >
+      <img
+        src="icons/property-detail/calendar.svg"
+        alt=""
+      />
     </span>
+
     <div>
-      <h2 id="appointment-title">{{ 'propertyDetail.appointment.title' | translate }}</h2>
-      <p>{{ 'propertyDetail.appointment.description' | translate }}</p>
+      <h2 id="appointment-title">
+        {{ 'propertyDetail.appointment.title' | translate }}
+      </h2>
+
+      <p>
+        {{ 'propertyDetail.appointment.description' | translate }}
+      </p>
     </div>
   </header>
 
-  <div class="appointment-card__placeholder" aria-hidden="true">
-    <div class="appointment-card__agent">
-      <span class="appointment-card__avatar"></span>
-      <span class="appointment-card__line appointment-card__line--long"></span>
-      <span class="appointment-card__line appointment-card__line--short"></span>
-    </div>
-
-    <div class="appointment-card__dates">
-      @for (day of [1, 2, 3, 4, 5]; track day) {
-        <span></span>
+  @if (feedback(); as result) {
+    <div
+      class="appointment-card__notification"
+      [class.is-success]="result.type === 'success'"
+      [class.is-error]="result.type === 'error'"
+      [attr.role]="result.type === 'error' ? 'alert' : 'status'"
+    >
+    <span
+      class="appointment-card__notification-icon"
+      aria-hidden="true"
+    >
+      @if (result.type === 'success') {
+        ✓
+      } @else {
+        !
       }
+    </span>
+
+      <p>
+        {{ result.translationKey | translate }}
+      </p>
     </div>
+  }
 
-    <div class="appointment-card__time"></div>
-    <div class="appointment-card__action"></div>
-  </div>
+  @if (state() === 'loading') {
+    <div
+      class="appointment-card__feedback"
+      role="status"
+    >
+      <span
+        class="appointment-card__loader"
+        aria-hidden="true"
+      ></span>
 
-  <p class="appointment-card__status">{{ 'propertyDetail.common.comingSoon' | translate }}</p>
+      <p>
+        {{ 'propertyDetail.appointment.loading' | translate }}
+      </p>
+    </div>
+  } @else if (state() === 'error') {
+    <div class="appointment-card__feedback">
+      <p role="alert">
+        {{ 'propertyDetail.appointment.error' | translate }}
+      </p>
+
+      <button
+        type="button"
+        class="appointment-card__retry"
+        (click)="reload()"
+      >
+        {{ 'propertyDetail.appointment.retry' | translate }}
+      </button>
+    </div>
+  } @else if (availableDates().length === 0) {
+    <div
+      class="appointment-card__feedback"
+      role="status"
+    >
+      <p>
+        {{ 'propertyDetail.appointment.noAvailability' | translate }}
+      </p>
+    </div>
+  } @else {
+    <div class="appointment-card__content">
+
+      <div class="appointment-card__group">
+        <h3 id="appointment-dates-label">
+          {{ 'propertyDetail.appointment.selectDate' | translate }}
+        </h3>
+
+        <div
+          class="appointment-card__dates"
+          role="group"
+          aria-labelledby="appointment-dates-label"
+        >
+          @for (date of availableDates(); track date) {
+            <button
+              type="button"
+              class="appointment-card__date"
+              [class.is-selected]="selectedDate() === date"
+              [attr.aria-pressed]="selectedDate() === date"
+              [disabled]="isSubmitting()"
+              (click)="selectDate(date)"
+            >
+              <span class="appointment-card__weekday">
+                {{
+                  formatDate(
+                    date,
+                    ('propertyDetail.appointment.locale' | translate),
+                    'weekday'
+                  )
+                }}
+              </span>
+
+              <strong class="appointment-card__day">
+                {{
+                  formatDate(
+                    date,
+                    ('propertyDetail.appointment.locale' | translate),
+                    'day'
+                  )
+                }}
+              </strong>
+
+              <span class="appointment-card__month">
+                {{
+                  formatDate(
+                    date,
+                    ('propertyDetail.appointment.locale' | translate),
+                    'month'
+                  )
+                }}
+              </span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="appointment-card__group">
+        <h3 id="appointment-times-label">
+          {{ 'propertyDetail.appointment.selectTime' | translate }}
+        </h3>
+
+        <div
+          class="appointment-card__times"
+          role="group"
+          aria-labelledby="appointment-times-label"
+        >
+          @for (slot of availableSlots(); track slot.id) {
+            <button
+              type="button"
+              class="appointment-card__time"
+              [class.is-selected]="selectedSlotId() === slot.id"
+              [attr.aria-pressed]="selectedSlotId() === slot.id"
+              [disabled]="isSubmitting()"
+              (click)="selectSlot(slot.id)"
+            >
+              {{ formatTime(slot.heure) }}
+            </button>
+          }
+        </div>
+      </div>
+
+      @if (selectedSlot(); as slot) {
+        <div
+          class="appointment-card__duration"
+          aria-live="polite"
+        >
+          {{
+            'propertyDetail.appointment.duration'
+              | translate: { minutes: slot.dureeMinutes }
+          }}
+        </div>
+      } @else {
+        <p class="appointment-card__hint">
+          {{ 'propertyDetail.appointment.selectSlotHint' | translate }}
+        </p>
+      }
+
+      <button
+        type="button"
+        class="appointment-card__action"
+        [disabled]="isBookingDisabled()"
+        [attr.aria-busy]="isSubmitting()"
+        (click)="bookAppointment()"
+      >
+        @if (isSubmitting()) {
+          <span
+            class="appointment-card__button-loader"
+            aria-hidden="true"
+          ></span>
+        }
+
+        {{ bookingButtonLabel() | translate }}
+      </button>
+
+      <p class="appointment-card__hint">
+        {{ 'propertyDetail.appointment.confirmationHint' | translate }}
+      </p>
+
+    </div>
+  }
 </section>

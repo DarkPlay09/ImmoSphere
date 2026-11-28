@@ -366,8 +366,36 @@
       "showLess": "Show less"
     },
     "appointment": {
+      "locale": "en-GB",
       "title": "Schedule a viewing",
-      "description": "You will soon be able to choose a date to visit this property."
+      "description": "Choose a date to visit this property.",
+      "loading": "Loading available time slots...",
+      "error": "Unable to load available time slots.",
+      "retry": "Try again",
+      "noAvailability": "No viewing slots are currently available.",
+      "selectDate": "Choose a date",
+      "selectTime": "Available times",
+      "duration": "Viewing duration: {{minutes}} minutes",
+      "selectSlotHint": "Select an available time slot.",
+      "request": "Request a viewing",
+      "confirmationHint": "Your request will be submitted to the advertiser.",
+      "submitting": "Submitting your request...",
+      "checkingSession": "Checking your session...",
+      "retrySession": "Retry session check",
+      "loginRequired": "Log in to book a viewing",
+      "bookingSuccess": "Your request has been submitted successfully. Your time slot is reserved pending confirmation from the advertiser.",
+      "errors": {
+        "generic": "Unable to create the appointment. Please try again.",
+        "sessionExpired": "Your session has expired. Please log in again.",
+        "slotUnavailable": "This time slot is no longer available. Please select another one.",
+        "ownProperty": "You cannot book a viewing of your own property.",
+        "advertiserUnavailable": "Viewings cannot currently be booked for this property.",
+        "propertyNotFound": "This property is no longer available.",
+        "profileNotFound": "Your user profile could not be found.",
+        "invalidIdentifier": "The selected time slot is invalid.",
+        "accessDenied": "You are not authorised to make this booking.",
+        "uncertain": "Unable to confirm the result of your request. Check your appointments before trying again."
+      }
     },
     "virtualTour": {
       "title": "Immersive 360° tour",

@@ -366,8 +366,36 @@
       "showLess": "Weniger anzeigen"
     },
     "appointment": {
+      "locale": "de-DE",
       "title": "Besichtigung planen",
-      "description": "Bald können Sie einen Termin zur Besichtigung dieser Immobilie wählen."
+      "description": "Wählen Sie einen Termin zur Besichtigung dieser Immobilie.",
+      "loading": "Verfügbare Termine werden geladen...",
+      "error": "Die verfügbaren Termine konnten nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "noAvailability": "Derzeit sind keine Besichtigungstermine verfügbar.",
+      "selectDate": "Datum auswählen",
+      "selectTime": "Verfügbare Uhrzeiten",
+      "duration": "Besichtigungsdauer: {{minutes}} Minuten",
+      "selectSlotHint": "Wählen Sie eine verfügbare Uhrzeit.",
+      "request": "Besichtigung anfragen",
+      "confirmationHint": "Ihre Anfrage wird dem Anbieter vorgelegt.",
+      "submitting": "Anfrage wird gesendet...",
+      "checkingSession": "Sitzung wird überprüft...",
+      "retrySession": "Sitzung erneut überprüfen",
+      "loginRequired": "Melden Sie sich an, um zu buchen",
+      "bookingSuccess": "Ihre Anfrage wurde erfolgreich gesendet. Ihr Termin ist bis zur Bestätigung durch den Anbieter reserviert.",
+      "errors": {
+        "generic": "Der Termin konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+        "sessionExpired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+        "slotUnavailable": "Dieser Termin ist nicht mehr verfügbar. Bitte wählen Sie einen anderen.",
+        "ownProperty": "Sie können keine Besichtigung Ihrer eigenen Immobilie buchen.",
+        "advertiserUnavailable": "Für diese Immobilie können derzeit keine Besichtigungen gebucht werden.",
+        "propertyNotFound": "Diese Immobilie ist nicht mehr verfügbar.",
+        "profileNotFound": "Ihr Benutzerprofil wurde nicht gefunden.",
+        "invalidIdentifier": "Der ausgewählte Termin ist ungültig.",
+        "accessDenied": "Sie sind nicht berechtigt, diese Buchung vorzunehmen.",
+        "uncertain": "Das Ergebnis Ihrer Anfrage konnte nicht bestätigt werden. Überprüfen Sie Ihre Termine, bevor Sie es erneut versuchen."
+      }
     },
     "virtualTour": {
       "title": "Immersive 360°-Besichtigung",

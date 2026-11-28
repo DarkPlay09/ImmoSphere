@@ -366,8 +366,36 @@
       "showLess": "Réduire"
     },
     "appointment": {
+      "locale": "fr-BE",
       "title": "Planifier une visite",
-      "description": "Choisissez prochainement une date pour découvrir ce bien."
+      "description": "Choisissez une date pour découvrir ce bien.",
+      "loading": "Chargement des disponibilités...",
+      "error": "Impossible de charger les disponibilités.",
+      "retry": "Réessayer",
+      "noAvailability": "Aucun créneau de visite n'est disponible actuellement.",
+      "selectDate": "Choisissez une date",
+      "selectTime": "Horaires disponibles",
+      "duration": "Durée de la visite : {{minutes}} minutes",
+      "selectSlotHint": "Sélectionnez un horaire disponible.",
+      "request": "Demander une visite",
+      "confirmationHint": "Votre demande sera soumise à l'annonceur.",
+      "submitting": "Envoi de la demande...",
+      "checkingSession": "Vérification de la session...",
+      "retrySession": "Réessayer la connexion",
+      "loginRequired": "Connectez-vous pour réserver",
+      "bookingSuccess": "Votre demande a été envoyée avec succès. Votre créneau est réservé dans l'attente de la confirmation de l'annonceur.",
+      "errors": {
+        "generic": "Impossible de créer le rendez-vous. Veuillez réessayer.",
+        "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+        "slotUnavailable": "Ce créneau n'est plus disponible. Veuillez en sélectionner un autre.",
+        "ownProperty": "Vous ne pouvez pas réserver une visite de votre propre bien.",
+        "advertiserUnavailable": "Ce bien ne permet pas actuellement de réserver une visite.",
+        "propertyNotFound": "Ce bien n'est plus disponible.",
+        "profileNotFound": "Votre profil utilisateur est introuvable.",
+        "invalidIdentifier": "Le créneau sélectionné est invalide.",
+        "accessDenied": "Vous n'êtes pas autorisé à effectuer cette réservation.",
+        "uncertain": "Impossible de confirmer le résultat de votre demande. Vérifiez vos rendez-vous avant de réessayer."
+      }
     },
     "virtualTour": {
       "title": "Visite immersive 360°",
