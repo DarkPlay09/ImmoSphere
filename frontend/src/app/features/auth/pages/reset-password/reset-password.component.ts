@@ -13,6 +13,8 @@ import { Location } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { AuthApiService, ResetPasswordRequest } from '../../data-access/auth-api.service';
+
 import { AuthShellComponent } from '../../../../shared/auth/components/auth-shell/auth-shell.component';
 
 function samePasswordValidator(control: AbstractControl): ValidationErrors | null {
@@ -31,6 +33,7 @@ function samePasswordValidator(control: AbstractControl): ValidationErrors | nul
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResetPasswordComponent {
+  private readonly apiService = inject(AuthApiService)
   private readonly router = inject(Router);
   private readonly location = inject(Location);
 
@@ -114,14 +117,20 @@ export class ResetPasswordComponent {
       return;
     }
 
-    const data = {
+    const data: ResetPasswordRequest = {
       email: this.email,
       code: this.code,
       newPassword: this.form.controls.password.value,
     };
 
-    // TODO : Envoyer data au backend pour modifier le mot de passe.
-    // Le backend devra autoriser la réinitialisation
-    // uniquement si la vérification du code est valide.
+    // Envoyer au backend
+    this.apiService.postResetPassword(data).subscribe({
+      next: () => {
+        // Rediriger vers la page login
+        this.router.navigate(['/login']);
+      }, error: err => {
+        // Afficher un message d'erreur
+      }
+    })
   }
 }

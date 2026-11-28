@@ -15,6 +15,12 @@ export interface ResetPassowrdConfirmationEmail {
   code: string;
 }
 
+export interface ResetPasswordRequest {
+  email: string;
+  code: string;
+  newPassword: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -71,9 +77,15 @@ export class AuthApiService {
     );
   }
 
-  postForgotPasswordEmail(data: ResetPassowrdConfirmationEmail){
+  postForgotPasswordEmail(data: ResetPassowrdConfirmationEmail) {
     return this.http.post(`${environment.apiUrl}/api/auth/verify-reset-code`, data, {
       withCredentials: true,
     });
+  }
+
+  postResetPassword(data: ResetPasswordRequest) {
+    return this.http.post(`${environment.apiUrl}/api/auth/reset-password`, data, {
+      withCredentials: true,
+    })
   }
 }
