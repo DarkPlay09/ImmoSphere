@@ -201,6 +201,7 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAgenceRepository, AgenceRepository>();
 builder.Services.AddScoped<IFaqRepository, FaqRepository>();
 builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
+builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
 
 // ==========================================
 // Inscription des services
