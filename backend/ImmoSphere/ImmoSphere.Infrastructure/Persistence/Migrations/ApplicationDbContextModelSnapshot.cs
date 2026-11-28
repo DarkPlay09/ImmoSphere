@@ -433,10 +433,6 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("id_transaction");
 
-                    b.Property<string>("Vue360")
-                        .HasColumnType("text")
-                        .HasColumnName("vue_360");
-
                     b.HasKey("Id");
 
                     b.HasIndex("EtatId");
@@ -1204,6 +1200,51 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.ToTable("utilisateur", (string)null);
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.Vue360Entity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_vue_360");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BienId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_bien");
+
+                    b.Property<string>("Chemin")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("chemin");
+
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("libelle");
+
+                    b.Property<int>("Ordre")
+                        .HasColumnType("integer")
+                        .HasColumnName("ordre");
+
+                    b.Property<decimal?>("Surface")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("surface");
+
+                    b.Property<string>("TexteAlternatif")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("texte_alternatif");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BienId", "Ordre")
+                        .IsUnique();
+
+                    b.ToTable("vue_360", (string)null);
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -1645,6 +1686,17 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("IdentityUser");
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.Vue360Entity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", "Bien")
+                        .WithMany("Vues360")
+                        .HasForeignKey("BienId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Bien");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -1721,6 +1773,8 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("InformationsAnnexes");
 
                     b.Navigation("RendezVous");
+
+                    b.Navigation("Vues360");
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.CategorieFaqEntity", b =>

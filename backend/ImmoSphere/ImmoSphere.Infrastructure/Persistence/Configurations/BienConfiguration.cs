@@ -18,7 +18,6 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
         builder.Property(e => e.Numero).HasColumnName("numero");
         builder.Property(e => e.CodePostal).HasColumnName("code_postal");
         builder.Property(e => e.Localite).HasColumnName("localite");
-        builder.Property(e => e.Vue360).HasColumnName("vue_360");
         builder.Property(e => e.AnneeConstr).HasColumnName("annee_constr");
         builder.Property(e => e.ConsEnergie).HasColumnName("cons_energie").HasPrecision(18, 2);
         builder.Property(e => e.NumPeb).HasColumnName("num_peb");
