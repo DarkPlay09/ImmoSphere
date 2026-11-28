@@ -151,7 +151,9 @@
         "submit": "Mein Passwort ändern",
         "invalidLink": "Der Link zum Zurücksetzen des Passworts ist unvollständig. Bitte fordern Sie einen neuen Link an.",
         "requestNewLink": "Neuen Link anfordern",
-        "backendPending": "Das Formular ist gültig. Es wurde kein Passwort geändert: Die API-Anbindung steht noch aus."
+        "backendPending": "Das Formular ist gültig. Es wurde kein Passwort geändert: Die API-Anbindung steht noch aus.",
+        "missingCode": "Der Code zum Zurücksetzen fehlt. Bitte fordern Sie einen neuen Code an.",
+        "requestNewCode": "Neuen Code anfordern"
       },
       "errors": {
         "required": "Dieses Feld ist erforderlich.",

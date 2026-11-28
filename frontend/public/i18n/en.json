@@ -151,7 +151,9 @@
         "submit": "Change my password",
         "invalidLink": "The password reset link is incomplete. Please request a new link.",
         "requestNewLink": "Request a new link",
-        "backendPending": "The form is valid. No password has been changed: API integration is still pending."
+        "backendPending": "The form is valid. No password has been changed: API integration is still pending.",
+        "missingCode": "The reset code is missing. Please request a new code.",
+        "requestNewCode": "Request a new code"
       },
       "errors": {
         "required": "This field is required.",

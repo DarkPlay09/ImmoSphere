@@ -151,7 +151,9 @@
         "submit": "Mijn wachtwoord wijzigen",
         "invalidLink": "De herstellink is onvolledig. Vraag een nieuwe link aan.",
         "requestNewLink": "Een nieuwe link aanvragen",
-        "backendPending": "Het formulier is geldig. Er is geen wachtwoord gewijzigd: de API moet nog worden gekoppeld."
+        "backendPending": "Het formulier is geldig. Er is geen wachtwoord gewijzigd: de API moet nog worden gekoppeld.",
+        "missingCode": "De herstelcode ontbreekt. Vraag een nieuwe code aan.",
+        "requestNewCode": "Nieuwe code aanvragen"
       },
       "errors": {
         "required": "Dit veld is verplicht.",

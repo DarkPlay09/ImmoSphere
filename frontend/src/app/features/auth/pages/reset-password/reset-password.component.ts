@@ -9,9 +9,9 @@ import {
   Validators,
 } from '@angular/forms';
 
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Location } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { AuthShellComponent } from '../../../../shared/auth/components/auth-shell/auth-shell.component';
 
@@ -31,16 +31,23 @@ function samePasswordValidator(control: AbstractControl): ValidationErrors | nul
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResetPasswordComponent {
-  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly location = inject(Location);
 
-  private readonly token = signal<string | null>(null);
-  private readonly email = signal<string | null>(null);
+  // Récupérer les informations de la page précédente
+  private readonly state = (this.router.currentNavigation()?.extras.state ??
+    this.location.getState()) as { email?: unknown; code?: unknown } | null;
+
+  readonly email = typeof this.state?.email === 'string' ? this.state.email : '';
+
+  readonly code = typeof this.state?.code === 'string' ? this.state.code : '';
+
+  // Vérifier que les informations nécessaires sont présentes
+  readonly hasResetCode = Boolean(this.email.trim()) && /^\d{6}$/.test(this.code);
 
   readonly attemptedSubmit = signal(false);
   readonly isPasswordVisible = signal(false);
   readonly isConfirmationVisible = signal(false);
-  readonly integrationNoticeVisible = signal(false);
-  readonly hasResetLink = signal(false);
 
   readonly form = new FormGroup(
     {
@@ -62,23 +69,6 @@ export class ResetPasswordComponent {
       validators: samePasswordValidator,
     },
   );
-
-  constructor() {
-    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((params) => {
-      this.token.set(params.get('token'));
-      this.email.set(params.get('email'));
-
-      this.hasResetLink.set(Boolean(this.token() && this.email()));
-
-      this.form.reset();
-      this.attemptedSubmit.set(false);
-      this.integrationNoticeVisible.set(false);
-    });
-
-    this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
-      this.integrationNoticeVisible.set(false);
-    });
-  }
 
   get passwordRules() {
     const value = this.form.controls.password.value;
@@ -114,9 +104,8 @@ export class ResetPasswordComponent {
 
   submit(): void {
     this.attemptedSubmit.set(true);
-    this.integrationNoticeVisible.set(false);
 
-    if (!this.hasResetLink()) {
+    if (!this.hasResetCode) {
       return;
     }
 
@@ -125,6 +114,14 @@ export class ResetPasswordComponent {
       return;
     }
 
-    this.integrationNoticeVisible.set(true);
+    const data = {
+      email: this.email,
+      code: this.code,
+      newPassword: this.form.controls.password.value,
+    };
+
+    // TODO : Envoyer data au backend pour modifier le mot de passe.
+    // Le backend devra autoriser la réinitialisation
+    // uniquement si la vérification du code est valide.
   }
 }

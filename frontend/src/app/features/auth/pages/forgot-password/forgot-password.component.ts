@@ -5,6 +5,8 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { AuthApiService } from '../../data-access/auth-api.service';
+
 import { AuthShellComponent } from '../../../../shared/auth/components/auth-shell/auth-shell.component';
 
 @Component({
@@ -16,6 +18,7 @@ import { AuthShellComponent } from '../../../../shared/auth/components/auth-shel
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ForgotPasswordComponent {
+  readonly apiService = inject(AuthApiService);
   private readonly router = inject(Router);
 
   readonly attemptedSubmit = signal(false);
@@ -45,8 +48,15 @@ export class ForgotPasswordComponent {
       return;
     }
 
-    void this.router.navigate(['/forgot-password/confirmation'], {
-      state: { email },
-    });
+    // Envoyer au backend
+    this.apiService.postForgotPassword(email).subscribe({
+      next: () => {
+        void this.router.navigate(['/forgot-password/confirmation'], {
+          state: { email },
+        });
+      }, error: (e) => {
+        // TODO afficher une erreur
+      }
+    })
   }
 }

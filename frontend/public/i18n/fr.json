@@ -161,7 +161,9 @@
       "submit": "Modifier mon mot de passe",
       "invalidLink": "Le lien de réinitialisation est incomplet. Veuillez demander un nouveau lien.",
       "requestNewLink": "Demander un nouveau lien",
-      "backendPending": "Le formulaire est valide. Aucun mot de passe n’a été modifié : la connexion à l’API reste à réaliser."
+      "backendPending": "Le formulaire est valide. Aucun mot de passe n’a été modifié : la connexion à l’API reste à réaliser.",
+      "missingCode": "Le code de réinitialisation est manquant. Veuillez demander un nouveau code.",
+      "requestNewCode": "Demander un nouveau code"
     },
     "verifyEmail": {
       "eyebrow": "Dernière étape",
