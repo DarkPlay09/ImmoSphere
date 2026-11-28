@@ -157,8 +157,16 @@
       "codeLabel": "Code de confirmation",
       "digitLabel": "Chiffre {{index}} sur {{total}}",
       "submit": "Vérifier le code",
+      "submitting": "Vérification en cours...",
       "resend": "Renvoyer un code",
-      "previewNotice": "Le code a bien été saisi. La vérification auprès du serveur sera bientôt disponible."
+      "requestNewCode": "Demander un nouveau code",
+      "errors": {
+        "invalidCode": "Le code est invalide ou a expiré. Vérifiez le code saisi ou demandez-en un nouveau.",
+        "invalidData": "Les informations envoyées sont invalides. Veuillez recommencer la procédure.",
+        "missingEmail": "L'adresse e-mail de récupération est manquante. Veuillez recommencer la procédure.",
+        "network": "Impossible de contacter le serveur. Vérifiez votre connexion Internet.",
+        "server": "Une erreur est survenue lors de la vérification du code. Veuillez réessayer."
+      }
     },
     "resetPassword": {
       "title": "Choisissez un nouveau mot de passe",
@@ -166,11 +174,21 @@
       "password": "Nouveau mot de passe",
       "confirmPassword": "Confirmer le nouveau mot de passe",
       "submit": "Modifier mon mot de passe",
-      "invalidLink": "Le lien de réinitialisation est incomplet. Veuillez demander un nouveau lien.",
-      "requestNewLink": "Demander un nouveau lien",
-      "backendPending": "Le formulaire est valide. Aucun mot de passe n’a été modifié : la connexion à l’API reste à réaliser.",
+      "submitting": "Modification en cours...",
       "missingCode": "Le code de réinitialisation est manquant. Veuillez demander un nouveau code.",
-      "requestNewCode": "Demander un nouveau code"
+      "requestNewCode": "Demander un nouveau code",
+      "errors": {
+        "requiredPassword": "Veuillez saisir un nouveau mot de passe.",
+        "passwordRules": "Le mot de passe ne respecte pas tous les critères de sécurité.",
+        "requiredConfirmation": "Veuillez confirmer votre nouveau mot de passe.",
+        "mismatch": "Les mots de passe ne correspondent pas.",
+        "invalidCode": "Le code de réinitialisation est invalide ou a expiré. Veuillez demander un nouveau code.",
+        "invalidPassword": "Le nouveau mot de passe ne respecte pas les règles de sécurité du serveur.",
+        "invalidData": "Les informations envoyées sont invalides. Veuillez recommencer la procédure.",
+        "network": "Impossible de contacter le serveur. Vérifiez votre connexion Internet.",
+        "rateLimit": "Trop de tentatives. Veuillez patienter quelques minutes avant de réessayer.",
+        "server": "Une erreur est survenue lors de la réinitialisation du mot de passe. Veuillez réessayer."
+      }
     },
     "verifyEmail": {
       "eyebrow": "Dernière étape",

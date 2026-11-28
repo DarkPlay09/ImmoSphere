@@ -1,4 +1,9 @@
-﻿import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+﻿import { Location } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
+
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import {
   AbstractControl,
@@ -9,7 +14,6 @@ import {
   Validators,
 } from '@angular/forms';
 
-import { Location } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -33,24 +37,28 @@ function samePasswordValidator(control: AbstractControl): ValidationErrors | nul
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResetPasswordComponent {
-  private readonly apiService = inject(AuthApiService)
+  private readonly apiService = inject(AuthApiService);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
 
-  // Récupérer les informations de la page précédente
+  // Informations reçues depuis la page de confirmation
   private readonly state = (this.router.currentNavigation()?.extras.state ??
     this.location.getState()) as { email?: unknown; code?: unknown } | null;
 
-  readonly email = typeof this.state?.email === 'string' ? this.state.email : '';
+  readonly email = typeof this.state?.email === 'string' ? this.state.email.trim() : '';
 
   readonly code = typeof this.state?.code === 'string' ? this.state.code : '';
 
-  // Vérifier que les informations nécessaires sont présentes
-  readonly hasResetCode = Boolean(this.email.trim()) && /^\d{6}$/.test(this.code);
+  readonly hasResetCode = Boolean(this.email) && /^\d{6}$/.test(this.code);
 
+  // États du formulaire
   readonly attemptedSubmit = signal(false);
   readonly isPasswordVisible = signal(false);
   readonly isConfirmationVisible = signal(false);
+  readonly isSubmitting = signal(false);
+
+  // Message d'erreur provenant du backend
+  readonly serverErrorKey = signal<string | null>(null);
 
   readonly form = new FormGroup(
     {
@@ -73,6 +81,14 @@ export class ResetPasswordComponent {
     },
   );
 
+  constructor() {
+    // Effacer les erreurs serveur lorsqu'un champ est modifié
+    this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+      this.serverErrorKey.set(null);
+    });
+  }
+
+  // Règles de sécurité du mot de passe
   get passwordRules() {
     const value = this.form.controls.password.value;
 
@@ -84,6 +100,7 @@ export class ResetPasswordComponent {
     };
   }
 
+  // Erreurs des champs
   showError(field: 'password' | 'confirmPassword'): boolean {
     const control = this.form.controls[field];
 
@@ -97,6 +114,7 @@ export class ResetPasswordComponent {
     );
   }
 
+  // Visibilité des mots de passe
   togglePasswordVisibility(): void {
     this.isPasswordVisible.update((visible) => !visible);
   }
@@ -105,8 +123,14 @@ export class ResetPasswordComponent {
     this.isConfirmationVisible.update((visible) => !visible);
   }
 
+  // Réinitialisation du mot de passe
   submit(): void {
+    if (this.isSubmitting()) {
+      return;
+    }
+
     this.attemptedSubmit.set(true);
+    this.serverErrorKey.set(null);
 
     if (!this.hasResetCode) {
       return;
@@ -123,14 +147,41 @@ export class ResetPasswordComponent {
       newPassword: this.form.controls.password.value,
     };
 
-    // Envoyer au backend
+    this.isSubmitting.set(true);
+
     this.apiService.postResetPassword(data).subscribe({
       next: () => {
-        // Rediriger vers la page login
-        this.router.navigate(['/login']);
-      }, error: err => {
-        // Afficher un message d'erreur
-      }
-    })
+        this.isSubmitting.set(false);
+
+        // Réinitialisation réussie : retour à la connexion
+        void this.router.navigate(['/login']);
+      },
+
+      error: (error: HttpErrorResponse) => {
+        this.isSubmitting.set(false);
+
+        const message = error.error?.message;
+
+        if (error.status === 400) {
+          if (message === 'Code invalide ou expiré.') {
+            this.serverErrorKey.set('auth.resetPassword.errors.invalidCode');
+          } else if (
+            message === 'Le nouveau mot de passe ne respecte pas les règles de sécurité.'
+          ) {
+            this.serverErrorKey.set('auth.resetPassword.errors.invalidPassword');
+          } else if (message === 'Données invalides.') {
+            this.serverErrorKey.set('auth.resetPassword.errors.invalidData');
+          } else {
+            this.serverErrorKey.set('auth.resetPassword.errors.server');
+          }
+        } else if (error.status === 0) {
+          this.serverErrorKey.set('auth.resetPassword.errors.network');
+        } else if (error.status === 429) {
+          this.serverErrorKey.set('auth.resetPassword.errors.rateLimit');
+        } else {
+          this.serverErrorKey.set('auth.resetPassword.errors.server');
+        }
+      },
+    });
   }
 }

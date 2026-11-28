@@ -147,20 +147,38 @@
         "codeLabel": "Confirmation code",
         "digitLabel": "Digit {{index}} of {{total}}",
         "submit": "Verify code",
+        "submitting": "Verifying...",
         "resend": "Resend code",
-        "previewNotice": "The code has been entered successfully. Server-side verification will be available soon."
+        "requestNewCode": "Request a new code",
+        "errors": {
+          "invalidCode": "The code is invalid or has expired. Check the code you entered or request a new one.",
+          "invalidData": "The submitted information is invalid. Please restart the process.",
+          "missingEmail": "The recovery email address is missing. Please restart the process.",
+          "network": "Unable to connect to the server. Please check your internet connection.",
+          "server": "An error occurred while verifying the code. Please try again."
+        }
       },
       "resetPassword": {
         "title": "Choose a new password",
-        "subtitle": "For your account security, use a password that is different from your previous passwords.",
+        "subtitle": "For your account's security, use a password that is different from your previous passwords.",
         "password": "New password",
-        "confirmPassword": "Confirm your new password",
+        "confirmPassword": "Confirm new password",
         "submit": "Change my password",
-        "invalidLink": "The password reset link is incomplete. Please request a new link.",
-        "requestNewLink": "Request a new link",
-        "backendPending": "The form is valid. No password has been changed: API integration is still pending.",
+        "submitting": "Updating password...",
         "missingCode": "The reset code is missing. Please request a new code.",
-        "requestNewCode": "Request a new code"
+        "requestNewCode": "Request a new code",
+        "errors": {
+          "requiredPassword": "Please enter a new password.",
+          "passwordRules": "The password does not meet all security requirements.",
+          "requiredConfirmation": "Please confirm your new password.",
+          "mismatch": "The passwords do not match.",
+          "invalidCode": "The reset code is invalid or has expired. Please request a new code.",
+          "invalidPassword": "The new password does not meet the server's security requirements.",
+          "invalidData": "The submitted information is invalid. Please restart the process.",
+          "network": "Unable to connect to the server. Please check your internet connection.",
+          "rateLimit": "Too many attempts. Please wait a few minutes before trying again.",
+          "server": "An error occurred while resetting your password. Please try again."
+        }
       },
       "errors": {
         "required": "This field is required.",

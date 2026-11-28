@@ -147,20 +147,38 @@
         "codeLabel": "Bestätigungscode",
         "digitLabel": "Ziffer {{index}} von {{total}}",
         "submit": "Code bestätigen",
+        "submitting": "Code wird überprüft...",
         "resend": "Code erneut senden",
-        "previewNotice": "Der Code wurde erfolgreich eingegeben. Die Überprüfung durch den Server wird in Kürze verfügbar sein."
+        "requestNewCode": "Neuen Code anfordern",
+        "errors": {
+          "invalidCode": "Der Code ist ungültig oder abgelaufen. Überprüfen Sie den eingegebenen Code oder fordern Sie einen neuen an.",
+          "invalidData": "Die übermittelten Daten sind ungültig. Bitte starten Sie den Vorgang erneut.",
+          "missingEmail": "Die E-Mail-Adresse zur Wiederherstellung fehlt. Bitte starten Sie den Vorgang erneut.",
+          "network": "Verbindung zum Server nicht möglich. Überprüfen Sie Ihre Internetverbindung.",
+          "server": "Bei der Überprüfung des Codes ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+        }
       },
       "resetPassword": {
         "title": "Wählen Sie ein neues Passwort",
-        "subtitle": "Verwenden Sie zur Sicherheit Ihres Kontos ein anderes Passwort als Ihre bisherigen Passwörter.",
+        "subtitle": "Verwenden Sie zur Sicherheit Ihres Kontos ein Passwort, das sich von Ihren bisherigen Passwörtern unterscheidet.",
         "password": "Neues Passwort",
         "confirmPassword": "Neues Passwort bestätigen",
         "submit": "Mein Passwort ändern",
-        "invalidLink": "Der Link zum Zurücksetzen des Passworts ist unvollständig. Bitte fordern Sie einen neuen Link an.",
-        "requestNewLink": "Neuen Link anfordern",
-        "backendPending": "Das Formular ist gültig. Es wurde kein Passwort geändert: Die API-Anbindung steht noch aus.",
+        "submitting": "Passwort wird geändert...",
         "missingCode": "Der Code zum Zurücksetzen fehlt. Bitte fordern Sie einen neuen Code an.",
-        "requestNewCode": "Neuen Code anfordern"
+        "requestNewCode": "Neuen Code anfordern",
+        "errors": {
+          "requiredPassword": "Bitte geben Sie ein neues Passwort ein.",
+          "passwordRules": "Das Passwort erfüllt nicht alle Sicherheitsanforderungen.",
+          "requiredConfirmation": "Bitte bestätigen Sie Ihr neues Passwort.",
+          "mismatch": "Die Passwörter stimmen nicht überein.",
+          "invalidCode": "Der Code zum Zurücksetzen ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen Code an.",
+          "invalidPassword": "Das neue Passwort erfüllt nicht die Sicherheitsanforderungen des Servers.",
+          "invalidData": "Die übermittelten Daten sind ungültig. Bitte starten Sie den Vorgang erneut.",
+          "network": "Verbindung zum Server nicht möglich. Überprüfen Sie Ihre Internetverbindung.",
+          "rateLimit": "Zu viele Versuche. Bitte warten Sie einige Minuten, bevor Sie es erneut versuchen.",
+          "server": "Beim Zurücksetzen Ihres Passworts ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+        }
       },
       "errors": {
         "required": "Dieses Feld ist erforderlich.",

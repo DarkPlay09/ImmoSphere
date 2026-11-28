@@ -1,4 +1,6 @@
 ﻿import { Location } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
+
 import {
   ChangeDetectionStrategy,
   Component,
@@ -15,7 +17,6 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AuthApiService, ResetPassowrdConfirmationEmail } from '../../data-access/auth-api.service';
 
 import { AuthShellComponent } from '../../../../shared/auth/components/auth-shell/auth-shell.component';
-import { ResetPasswordComponent } from '../reset-password/reset-password.component';
 
 @Component({
   selector: 'app-forgot-password-confirmation',
@@ -33,35 +34,43 @@ export class ForgotPasswordConfirmationComponent {
   private readonly state = (this.router.currentNavigation()?.extras.state ??
     this.location.getState()) as { email?: unknown } | null;
 
-  readonly email = typeof this.state?.email === 'string' ? this.state.email : '';
+  readonly email = typeof this.state?.email === 'string' ? this.state.email.trim() : '';
 
   private readonly codeInputs = viewChildren<ElementRef<HTMLInputElement>>('codeInput');
 
   readonly codeDigits = signal<string[]>(Array(6).fill(''));
 
+  readonly code = computed(() => this.codeDigits().join(''));
+
   readonly isCodeComplete = computed(() =>
     this.codeDigits().every((digit) => /^[0-9]$/.test(digit)),
   );
 
-  // readonly submitted = signal(false);
+  // Gestion des erreurs et du chargement
+  readonly isSubmitting = signal(false);
+  readonly errorKey = signal<string | null>(null);
 
-  // Récupérer le code complet
-  readonly code = computed(() => this.codeDigits().join(''));
+  readonly isCodeError = computed(
+    () =>
+      this.errorKey() === 'auth.passwordConfirmation.errors.invalidCode' ||
+      this.errorKey() === 'auth.passwordConfirmation.errors.invalidData',
+  );
 
-  // Gérer la saisie d'un chiffre
+  // Saisie des chiffres
   onDigitInput(event: Event, index: number): void {
     const input = event.target as HTMLInputElement;
     const value = input.value.replace(/\D/g, '');
 
     if (!value) {
       this.updateDigit(index, '');
+      input.value = '';
       return;
     }
 
     this.fillDigits(value, index);
   }
 
-  // Gérer les touches du clavier
+  // Gestion du clavier
   onDigitKeydown(event: KeyboardEvent, index: number): void {
     if (event.key === 'Backspace' && !this.codeDigits()[index]) {
       event.preventDefault();
@@ -83,7 +92,7 @@ export class ForgotPasswordConfirmationComponent {
     }
   }
 
-  // Autoriser le copier-coller du code
+  // Copier-coller du code
   onPaste(event: ClipboardEvent, index: number): void {
     event.preventDefault();
 
@@ -106,7 +115,7 @@ export class ForgotPasswordConfirmationComponent {
     }
 
     this.codeDigits.set(updated);
-    // this.submitted.set(false);
+    this.errorKey.set(null);
 
     this.focusInput(Math.min(startIndex + digits.length, 5));
   }
@@ -116,29 +125,34 @@ export class ForgotPasswordConfirmationComponent {
     updated[index] = value;
 
     this.codeDigits.set(updated);
-    // this.submitted.set(false);
+    this.errorKey.set(null);
   }
 
   private focusInput(index: number): void {
     this.codeInputs()[index]?.nativeElement.focus();
   }
 
-  // Validation temporaire sans backend
+  // Vérification du code auprès du backend
   onSubmit(event: Event): void {
     event.preventDefault();
 
-    if (!this.isCodeComplete()) {
+    if (!this.isCodeComplete() || !this.email || this.isSubmitting()) {
       return;
     }
 
+    this.errorKey.set(null);
+    this.isSubmitting.set(true);
+
     const data: ResetPassowrdConfirmationEmail = {
-      email: this.email.trim(),
+      email: this.email,
       code: this.code(),
     };
 
-    // Envoi au backend
+    // Envoie au backend
     this.apiService.postForgotPasswordEmail(data).subscribe({
       next: () => {
+        this.isSubmitting.set(false);
+
         void this.router.navigate(['/reset-password'], {
           state: {
             email: data.email,
@@ -146,11 +160,26 @@ export class ForgotPasswordConfirmationComponent {
           },
         });
       },
-      error: (error) => {
-        // Todo afficher erreur une erreur
+
+      error: (error: HttpErrorResponse) => {
+        this.isSubmitting.set(false);
+
+        const message = error.error?.message;
+
+        if (error.status === 400) {
+          if (message === 'Code invalide ou expiré.') {
+            this.errorKey.set('auth.passwordConfirmation.errors.invalidCode');
+          } else if (message === 'Données invalides.') {
+            this.errorKey.set('auth.passwordConfirmation.errors.invalidData');
+          } else {
+            this.errorKey.set('auth.passwordConfirmation.errors.server');
+          }
+        } else if (error.status === 0) {
+          this.errorKey.set('auth.passwordConfirmation.errors.network');
+        } else {
+          this.errorKey.set('auth.passwordConfirmation.errors.server');
+        }
       },
     });
-
-    // this.submitted.set(true);
   }
 }

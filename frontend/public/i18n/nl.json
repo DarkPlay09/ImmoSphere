@@ -147,20 +147,38 @@
         "codeLabel": "Bevestigingscode",
         "digitLabel": "Cijfer {{index}} van {{total}}",
         "submit": "Code verifiëren",
+        "submitting": "Code wordt gecontroleerd...",
         "resend": "Code opnieuw verzenden",
-        "previewNotice": "De code is succesvol ingevoerd. Verificatie via de server is binnenkort beschikbaar."
+        "requestNewCode": "Nieuwe code aanvragen",
+        "errors": {
+          "invalidCode": "De code is ongeldig of verlopen. Controleer de ingevoerde code of vraag een nieuwe aan.",
+          "invalidData": "De verzonden gegevens zijn ongeldig. Begin de procedure opnieuw.",
+          "missingEmail": "Het e-mailadres voor herstel ontbreekt. Begin de procedure opnieuw.",
+          "network": "Kan geen verbinding maken met de server. Controleer uw internetverbinding.",
+          "server": "Er is een fout opgetreden bij het controleren van de code. Probeer het opnieuw."
+        }
       },
       "resetPassword": {
         "title": "Kies een nieuw wachtwoord",
-        "subtitle": "Gebruik voor de veiligheid van uw account een ander wachtwoord dan uw vorige wachtwoorden.",
+        "subtitle": "Gebruik voor de veiligheid van uw account een wachtwoord dat verschilt van uw vorige wachtwoorden.",
         "password": "Nieuw wachtwoord",
         "confirmPassword": "Bevestig het nieuwe wachtwoord",
         "submit": "Mijn wachtwoord wijzigen",
-        "invalidLink": "De herstellink is onvolledig. Vraag een nieuwe link aan.",
-        "requestNewLink": "Een nieuwe link aanvragen",
-        "backendPending": "Het formulier is geldig. Er is geen wachtwoord gewijzigd: de API moet nog worden gekoppeld.",
+        "submitting": "Wachtwoord wordt gewijzigd...",
         "missingCode": "De herstelcode ontbreekt. Vraag een nieuwe code aan.",
-        "requestNewCode": "Nieuwe code aanvragen"
+        "requestNewCode": "Nieuwe code aanvragen",
+        "errors": {
+          "requiredPassword": "Voer een nieuw wachtwoord in.",
+          "passwordRules": "Het wachtwoord voldoet niet aan alle beveiligingseisen.",
+          "requiredConfirmation": "Bevestig uw nieuwe wachtwoord.",
+          "mismatch": "De wachtwoorden komen niet overeen.",
+          "invalidCode": "De herstelcode is ongeldig of verlopen. Vraag een nieuwe code aan.",
+          "invalidPassword": "Het nieuwe wachtwoord voldoet niet aan de beveiligingseisen van de server.",
+          "invalidData": "De verzonden gegevens zijn ongeldig. Begin de procedure opnieuw.",
+          "network": "Kan geen verbinding maken met de server. Controleer uw internetverbinding.",
+          "rateLimit": "Te veel pogingen. Wacht enkele minuten voordat u het opnieuw probeert.",
+          "server": "Er is een fout opgetreden bij het opnieuw instellen van uw wachtwoord. Probeer het opnieuw."
+        }
       },
       "errors": {
         "required": "Dit veld is verplicht.",
