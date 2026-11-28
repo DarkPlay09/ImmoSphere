@@ -136,12 +136,19 @@
     },
     "forgotPassword": {
       "title": "Mot de passe oublié ?",
-      "subtitle": "Indiquez l’adresse e-mail associée à votre compte. Nous vous enverrons un lien sécurisé pour réinitialiser votre mot de passe.",
+      "subtitle": "Indiquez l’adresse e-mail associée à votre compte. Nous vous enverrons un code de confirmation à 6 chiffres pour réinitialiser votre mot de passe.",
       "email": "Adresse e-mail du compte",
       "emailPlaceholder": "email@exemple.be",
-      "submit": "Envoyer le lien",
+      "submit": "Envoyer le code",
+      "submitting": "Envoi en cours...",
       "backToLogin": "Retour à la connexion",
-      "backendPending": "La récupération du mot de passe sera disponible après l’intégration de l’API."
+      "errors": {
+        "required": "L'adresse e-mail est obligatoire.",
+        "email": "Veuillez saisir une adresse e-mail valide.",
+        "server": "Impossible d'envoyer le code pour le moment. Veuillez réessayer.",
+        "network": "Impossible de contacter le serveur. Vérifiez votre connexion Internet.",
+        "rateLimit": "Trop de demandes ont été effectuées. Veuillez patienter quelques minutes avant de réessayer."
+      }
     },
     "passwordConfirmation": {
       "title": "Vérifiez votre boîte mail",

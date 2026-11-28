@@ -1,5 +1,7 @@
 ﻿import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 
+import { HttpErrorResponse } from '@angular/common/http';
+
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { Router, RouterLink } from '@angular/router';
@@ -18,10 +20,14 @@ import { AuthShellComponent } from '../../../../shared/auth/components/auth-shel
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ForgotPasswordComponent {
-  readonly apiService = inject(AuthApiService);
+  private readonly apiService = inject(AuthApiService);
   private readonly router = inject(Router);
 
   readonly attemptedSubmit = signal(false);
+  readonly isSubmitting = signal(false);
+
+  // Clé de traduction du message d'erreur serveur
+  readonly serverErrorKey = signal<string | null>(null);
 
   readonly form = new FormGroup({
     email: new FormControl('', {
@@ -30,14 +36,21 @@ export class ForgotPasswordComponent {
     }),
   });
 
+  // Afficher les erreurs de validation
   showError(): boolean {
     const control = this.form.controls.email;
 
     return control.invalid && (control.touched || this.attemptedSubmit());
   }
 
+  // Envoyer la demande de réinitialisation
   submit(): void {
+    if (this.isSubmitting()) {
+      return;
+    }
+
     this.attemptedSubmit.set(true);
+    this.serverErrorKey.set(null);
 
     const email = this.form.controls.email.value.trim();
 
@@ -48,15 +61,28 @@ export class ForgotPasswordComponent {
       return;
     }
 
-    // Envoyer au backend
+    this.isSubmitting.set(true);
+
     this.apiService.postForgotPassword(email).subscribe({
       next: () => {
+        this.isSubmitting.set(false);
+
         void this.router.navigate(['/forgot-password/confirmation'], {
           state: { email },
         });
-      }, error: (e) => {
-        // TODO afficher une erreur
-      }
-    })
+      },
+
+      error: (error: HttpErrorResponse) => {
+        this.isSubmitting.set(false);
+
+        if (error.status === 429) {
+          this.serverErrorKey.set('auth.forgotPassword.errors.rateLimit');
+        } else if (error.status === 0) {
+          this.serverErrorKey.set('auth.forgotPassword.errors.network');
+        } else {
+          this.serverErrorKey.set('auth.forgotPassword.errors.server');
+        }
+      },
+    });
   }
 }

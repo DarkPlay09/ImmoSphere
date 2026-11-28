@@ -126,12 +126,19 @@
       },
       "forgotPassword": {
         "title": "Forgot your password?",
-        "subtitle": "Enter the email address associated with your account. We will send you a secure link to reset your password.",
+        "subtitle": "Enter the email address associated with your account. We will send you a 6-digit confirmation code to reset your password.",
         "email": "Account email address",
-        "emailPlaceholder": "email@example.be",
-        "submit": "Send the link",
-        "backToLogin": "Back to sign in",
-        "backendPending": "Password recovery will be available once the API is connected."
+        "emailPlaceholder": "email@example.com",
+        "submit": "Send code",
+        "submitting": "Sending...",
+        "backToLogin": "Back to login",
+        "errors": {
+          "required": "Email address is required.",
+          "email": "Please enter a valid email address.",
+          "server": "Unable to send the code at the moment. Please try again.",
+          "network": "Unable to connect to the server. Please check your internet connection.",
+          "rateLimit": "Too many requests have been made. Please wait a few minutes before trying again."
+        }
       },
       "passwordConfirmation": {
         "title": "Check your inbox",
