@@ -26,6 +26,30 @@
     </div>
   </header>
 
+  @if (feedback(); as result) {
+    <div
+      class="appointment-card__notification"
+      [class.is-success]="result.type === 'success'"
+      [class.is-error]="result.type === 'error'"
+      [attr.role]="result.type === 'error' ? 'alert' : 'status'"
+    >
+    <span
+      class="appointment-card__notification-icon"
+      aria-hidden="true"
+    >
+      @if (result.type === 'success') {
+        ✓
+      } @else {
+        !
+      }
+    </span>
+
+      <p>
+        {{ result.translationKey | translate }}
+      </p>
+    </div>
+  }
+
   @if (state() === 'loading') {
     <div
       class="appointment-card__feedback"
@@ -82,6 +106,7 @@
               class="appointment-card__date"
               [class.is-selected]="selectedDate() === date"
               [attr.aria-pressed]="selectedDate() === date"
+              [disabled]="isSubmitting()"
               (click)="selectDate(date)"
             >
               <span class="appointment-card__weekday">
@@ -134,6 +159,7 @@
               class="appointment-card__time"
               [class.is-selected]="selectedSlotId() === slot.id"
               [attr.aria-pressed]="selectedSlotId() === slot.id"
+              [disabled]="isSubmitting()"
               (click)="selectSlot(slot.id)"
             >
               {{ formatTime(slot.heure) }}
@@ -161,9 +187,18 @@
       <button
         type="button"
         class="appointment-card__action"
-        disabled
+        [disabled]="isBookingDisabled()"
+        [attr.aria-busy]="isSubmitting()"
+        (click)="bookAppointment()"
       >
-        {{ 'propertyDetail.appointment.request' | translate }}
+        @if (isSubmitting()) {
+          <span
+            class="appointment-card__button-loader"
+            aria-hidden="true"
+          ></span>
+        }
+
+        {{ bookingButtonLabel() | translate }}
       </button>
 
       <p class="appointment-card__hint">
