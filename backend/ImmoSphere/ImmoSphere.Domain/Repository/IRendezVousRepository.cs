@@ -9,4 +9,22 @@ public interface IRendezVousRepository
         int bienID,
         int disponibiliteId,
         CancellationToken cancellationToken = default);
+    
+    Task<int?> FindUtilisateurIdAsync(
+        string identityUserId,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<RendezVousResume>> GetMesDemandesAsync(
+        int utilisateurId,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<RendezVousResume>> GetDemandesRecuesAsync(
+        int utilisateurId,
+        CancellationToken cancellationToken = default);
+
+    Task<StatutTraitementRendezVous> TraiterAsync(
+        string identityUserId,
+        int rendezVousId,
+        bool accepter,
+        CancellationToken cancellationToken = default);
 }

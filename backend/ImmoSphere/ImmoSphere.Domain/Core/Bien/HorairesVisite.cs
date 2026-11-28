@@ -22,4 +22,17 @@ public static class HorairesVisite
         
         return TimeZoneInfo.ConvertTimeToUtc(dateHeureLocale, FuseauHoraire);
     }
+
+    public static bool Chevauche(
+        DateTime debutExistant,
+        int? dureeExistanteMinutes,
+        DateTime debutNouveau,
+        DateTime finNouveau)
+    {
+        return debutExistant < finNouveau
+               && (
+                   dureeExistanteMinutes is null
+                   || dureeExistanteMinutes <= 0
+                   || debutExistant.AddMinutes(dureeExistanteMinutes.Value) > debutNouveau);
+    }
 }

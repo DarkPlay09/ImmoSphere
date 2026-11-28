@@ -35,6 +35,7 @@ public class DisponibiliteRepository : IDisponibiliteRepository
                 && disponibilite.Bien != null
                 && disponibilite.Bien.EstVisible == true
                 && disponibilite.Bien.EstBrouillon == false
+                && disponibilite.Bien.PublieParId != null
                 && disponibilite.StatutDisponibilite != null
                 && disponibilite.StatutDisponibilite.Libelle == StatutsDisponibilite.Libre
                 && disponibilite.Date >= dateLocale
@@ -48,9 +49,53 @@ public class DisponibiliteRepository : IDisponibiliteRepository
                 disponibilite.DureeMinutes))
             .ToListAsync(cancellationToken);
 
-        return creneaux.Where(creneau =>
-                HorairesVisite.ConvertirEnUtc(creneau.Date, creneau.Heure) is DateTime debutUtc
-                && debutUtc > maintenant.UtcDateTime)
+        if (creneaux.Count == 0)
+        {
+            return creneaux;
+        }
+
+        var rendezVousActifs = await _context.RendezVous
+            .AsNoTracking()
+            .Where(r =>
+                r.BienId == bienId
+                && r.StatutRendezVous != null
+                && (
+                    r.StatutRendezVous.Libelle
+                    == StatutsRendezVous.Propose
+
+                    || r.StatutRendezVous.Libelle
+                    == StatutsRendezVous.Accepte
+                ))
+            .Select(r => new
+            {
+                r.DateHeure,
+                r.DureeMinutes
+            })
+            .ToListAsync(cancellationToken);
+
+        return creneaux
+            .Where(creneau =>
+            {
+                var debutUtc = HorairesVisite.ConvertirEnUtc(
+                    creneau.Date,
+                    creneau.Heure);
+
+                if (debutUtc is null
+                    || debutUtc.Value <= maintenant.UtcDateTime)
+                {
+                    return false;
+                }
+
+                var finUtc = debutUtc.Value.AddMinutes(
+                    creneau.DureeMinutes);
+
+                return !rendezVousActifs.Any(r =>
+                    HorairesVisite.Chevauche(
+                        r.DateHeure,
+                        r.DureeMinutes,
+                        debutUtc.Value,
+                        finUtc));
+            })
             .ToList();
     }
 }

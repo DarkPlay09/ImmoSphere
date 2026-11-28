@@ -28,11 +28,9 @@ public class RendezVousRepository : IRendezVousRepository
             await _context.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
         
         // 1. Identifier le demandeur
-        var utilisateurId = await _context.Utilisateurs
-            .AsNoTracking()
-            .Where(u => u.IdentityUserId == identityUserId)
-            .Select(u => (int?)u.Id)
-            .SingleOrDefaultAsync(cancellationToken);
+        var utilisateurId = await FindUtilisateurIdAsync(
+            identityUserId,
+            cancellationToken);
 
         if (utilisateurId is null)
         {
@@ -149,12 +147,11 @@ public class RendezVousRepository : IRendezVousRepository
             .ToListAsync(cancellationToken);
 
         var chevauchement = rendezVousActifs.Any(r =>
-            r.DateHeure < finUtc
-            && (
-                r.DureeMinutes is null
-                || r.DureeMinutes <= 0
-                || r.DateHeure.AddMinutes(r.DureeMinutes.Value)
-                    > debutUtc.Value
+            HorairesVisite.Chevauche(
+                r.DateHeure,
+                r.DureeMinutes,
+                debutUtc.Value,
+                finUtc
             ));
 
         if (chevauchement)
@@ -201,4 +198,253 @@ public class RendezVousRepository : IRendezVousRepository
             StatutCreationRendezVous.Cree,
             rendezVous.Id);
     }
+    
+    public Task<int?> FindUtilisateurIdAsync(
+        string identityUserId,
+        CancellationToken cancellationToken = default)
+    {
+        return _context.Utilisateurs
+            .AsNoTracking()
+            .Where(u => u.IdentityUserId == identityUserId)
+            .Select(u => (int?)u.Id)
+            .SingleOrDefaultAsync(cancellationToken);
+    }
+    
+    public Task<IReadOnlyList<RendezVousResume>> GetMesDemandesAsync(
+        int utilisateurId,
+        CancellationToken cancellationToken = default)
+    {
+        var query = _context.RendezVous
+            .AsNoTracking()
+            .Where(r => r.ProposeParId == utilisateurId);
+
+        return LireRendezVousAsync(query, cancellationToken);
+    }
+    
+    public Task<IReadOnlyList<RendezVousResume>> GetDemandesRecuesAsync(
+        int utilisateurId,
+        CancellationToken cancellationToken = default)
+    {
+        var query = _context.RendezVous
+            .AsNoTracking()
+            .Where(r =>
+                r.Bien != null
+                && r.Bien.PublieParId == utilisateurId);
+
+        return LireRendezVousAsync(query, cancellationToken);
+    }
+    
+    private static async Task<IReadOnlyList<RendezVousResume>>
+        LireRendezVousAsync(
+            IQueryable<RendezVousEntity> query,
+            CancellationToken cancellationToken)
+    {
+        return await query
+            .OrderByDescending(r => r.DateHeure)
+            .ThenByDescending(r => r.Id)
+            .Select(r => new RendezVousResume(
+                r.Id,
+                r.BienId,
+                r.Bien != null
+                    ? r.Bien.Titre
+                    : null,
+                r.DisponibiliteId,
+                r.DateHeure,
+                r.DureeMinutes,
+                r.StatutRendezVous != null
+                    ? r.StatutRendezVous.Libelle
+                    : null,
+                r.ProposePar != null
+                    ? r.ProposePar.Prenom
+                    : null,
+                r.ProposePar != null
+                    ? r.ProposePar.Nom
+                    : null))
+            .ToListAsync(cancellationToken);
+    }
+    
+    public async Task<StatutTraitementRendezVous> TraiterAsync(
+    string identityUserId,
+    int rendezVousId,
+    bool accepter,
+    CancellationToken cancellationToken = default)
+{
+    await using var transaction =
+        await _context.Database.BeginTransactionAsync(
+            IsolationLevel.ReadCommitted,
+            cancellationToken);
+
+    // 1. Identifier l'utilisateur
+    var utilisateurId = await FindUtilisateurIdAsync(
+        identityUserId,
+        cancellationToken);
+
+    if (utilisateurId is null)
+    {
+        return StatutTraitementRendezVous.DemandeurIntrouvable;
+    }
+
+    // 2. Identifier le bien concerné
+    var bienId = await _context.RendezVous
+        .AsNoTracking()
+        .Where(r => r.Id == rendezVousId)
+        .Select(r => r.BienId)
+        .SingleOrDefaultAsync(cancellationToken);
+
+    if (bienId is null)
+    {
+        return StatutTraitementRendezVous.Introuvable;
+    }
+
+    // 3. Verrouiller le bien
+    var biens = await _context.Biens
+        .FromSqlInterpolated(
+            $"""
+             SELECT *
+             FROM bien
+             WHERE id_bien = {bienId.Value}
+             FOR UPDATE
+             """)
+        .AsNoTracking()
+        .ToListAsync(cancellationToken);
+
+    var bien = biens.SingleOrDefault();
+
+    if (bien is null)
+    {
+        return StatutTraitementRendezVous.Introuvable;
+    }
+
+    // 4. Vérifier les droits de l'annonceur
+    if (bien.PublieParId != utilisateurId)
+    {
+        return StatutTraitementRendezVous.Interdit;
+    }
+
+    // 5. Relire le rendez-vous après verrouillage
+    var rendezVous = await _context.RendezVous
+        .SingleOrDefaultAsync(
+            r => r.Id == rendezVousId
+                && r.BienId == bien.Id,
+            cancellationToken);
+
+    if (rendezVous is null)
+    {
+        return StatutTraitementRendezVous.Introuvable;
+    }
+
+    // 6. Récupérer les statuts nécessaires
+    var statuts = await _context.StatutsRendezVous
+        .Where(s =>
+            s.Libelle == StatutsRendezVous.Propose
+            || s.Libelle == StatutsRendezVous.Accepte
+            || s.Libelle == StatutsRendezVous.Refuse)
+        .ToDictionaryAsync(
+            s => s.Libelle,
+            s => s.Id,
+            cancellationToken);
+
+    var statutProposeId =
+        statuts[StatutsRendezVous.Propose];
+
+    var statutCibleId = accepter
+        ? statuts[StatutsRendezVous.Accepte]
+        : statuts[StatutsRendezVous.Refuse];
+
+    // 7. Rendre l'opération idempotente
+    if (rendezVous.StatutRendezVousId == statutCibleId)
+    {
+        return StatutTraitementRendezVous.Traite;
+    }
+
+    // Seuls les rendez-vous proposés peuvent être traités
+    if (rendezVous.StatutRendezVousId != statutProposeId)
+    {
+        return StatutTraitementRendezVous.EtatInvalide;
+    }
+
+    // Une visite passée ne peut plus être acceptée
+    if (accepter
+        && rendezVous.DateHeure <=
+            _timeProvider.GetUtcNow().UtcDateTime)
+    {
+        return StatutTraitementRendezVous.EtatInvalide;
+    }
+
+    if (accepter && rendezVous.DureeMinutes is null or <= 0)
+    {
+        return StatutTraitementRendezVous.EtatInvalide;
+    }
+
+    // 8. Vérifier le créneau associé
+    if (rendezVous.DisponibiliteId is not int disponibiliteId)
+    {
+        return StatutTraitementRendezVous.CreneauIndisponible;
+    }
+
+    var disponibilites = await _context.Disponibilites
+        .FromSqlInterpolated(
+            $"""
+             SELECT *
+             FROM disponibilite
+             WHERE id_disponibilite = {disponibiliteId}
+               AND id_bien = {bien.Id}
+             FOR UPDATE
+             """)
+        .ToListAsync(cancellationToken);
+
+    var disponibilite = disponibilites.SingleOrDefault();
+
+    if (disponibilite is null)
+    {
+        return StatutTraitementRendezVous.CreneauIndisponible;
+    }
+
+    var statutReserveId = await _context.StatutsDisponibilite
+        .Where(s => s.Libelle == StatutsDisponibilite.Reserve)
+        .Select(s => s.Id)
+        .SingleAsync(cancellationToken);
+
+    if (disponibilite.StatutDisponibiliteId != statutReserveId)
+    {
+        return StatutTraitementRendezVous.CreneauIndisponible;
+    }
+
+    // Vérification supplémentaire de cohérence
+    var autreRendezVousActif = await _context.RendezVous
+        .AnyAsync(
+            r => r.Id != rendezVous.Id
+                && r.DisponibiliteId == disponibiliteId
+                && (
+                    r.StatutRendezVousId == statutProposeId
+                    || r.StatutRendezVousId ==
+                        statuts[StatutsRendezVous.Accepte]
+                ),
+            cancellationToken);
+
+    if (autreRendezVousActif)
+    {
+        return StatutTraitementRendezVous.CreneauIndisponible;
+    }
+
+    // 9. Libérer le créneau uniquement en cas de refus
+    if (!accepter)
+    {
+        var statutLibreId = await _context.StatutsDisponibilite
+            .Where(s => s.Libelle == StatutsDisponibilite.Libre)
+            .Select(s => s.Id)
+            .SingleAsync(cancellationToken);
+
+        disponibilite.StatutDisponibiliteId = statutLibreId;
+    }
+
+    // 10. Enregistrer la décision
+    rendezVous.StatutRendezVousId = statutCibleId;
+
+    await _context.SaveChangesAsync(cancellationToken);
+
+    await transaction.CommitAsync(cancellationToken);
+
+    return StatutTraitementRendezVous.Traite;
+}
 }
