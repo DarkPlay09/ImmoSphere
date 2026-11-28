@@ -10,6 +10,11 @@ export interface VerifyEmailRequest {
   code: string;
 }
 
+export interface ResetPassowrdConfirmationEmail {
+  email: string;
+  code: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -47,7 +52,7 @@ export class AuthApiService {
   postLoginForm(data: LoginFormValue) {
     return this.http.post(`${environment.apiUrl}/api/auth/login`, data, {
       withCredentials: true,
-    })
+    });
   }
 
   resendConfirmation(email: string) {
@@ -56,5 +61,19 @@ export class AuthApiService {
       { email },
       { withCredentials: true },
     );
+  }
+
+  postForgotPassword(email: string) {
+    return this.http.post<{ message: string }>(
+      `${environment.apiUrl}/api/auth/verify-email-pswd`,
+      { email },
+      { withCredentials: true },
+    );
+  }
+
+  postForgotPasswordEmail(data: ResetPassowrdConfirmationEmail){
+    return this.http.post(`${environment.apiUrl}/api/auth/verify-reset-code`, data, {
+      withCredentials: true,
+    });
   }
 }

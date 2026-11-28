@@ -12,7 +12,10 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { AuthApiService, ResetPassowrdConfirmationEmail } from '../../data-access/auth-api.service';
+
 import { AuthShellComponent } from '../../../../shared/auth/components/auth-shell/auth-shell.component';
+import { ResetPasswordComponent } from '../reset-password/reset-password.component';
 
 @Component({
   selector: 'app-forgot-password-confirmation',
@@ -23,6 +26,7 @@ import { AuthShellComponent } from '../../../../shared/auth/components/auth-shel
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ForgotPasswordConfirmationComponent {
+  private readonly apiService = inject(AuthApiService);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
 
@@ -39,7 +43,7 @@ export class ForgotPasswordConfirmationComponent {
     this.codeDigits().every((digit) => /^[0-9]$/.test(digit)),
   );
 
-  readonly submitted = signal(false);
+  // readonly submitted = signal(false);
 
   // Récupérer le code complet
   readonly code = computed(() => this.codeDigits().join(''));
@@ -102,7 +106,7 @@ export class ForgotPasswordConfirmationComponent {
     }
 
     this.codeDigits.set(updated);
-    this.submitted.set(false);
+    // this.submitted.set(false);
 
     this.focusInput(Math.min(startIndex + digits.length, 5));
   }
@@ -112,7 +116,7 @@ export class ForgotPasswordConfirmationComponent {
     updated[index] = value;
 
     this.codeDigits.set(updated);
-    this.submitted.set(false);
+    // this.submitted.set(false);
   }
 
   private focusInput(index: number): void {
@@ -127,10 +131,26 @@ export class ForgotPasswordConfirmationComponent {
       return;
     }
 
-    // TODO : Appeler le backend pour vérifier le code.
-    // Le code complet est disponible via this.code()
-    // L'adresse e-mail est disponible via this.email
+    const data: ResetPassowrdConfirmationEmail = {
+      email: this.email.trim(),
+      code: this.code(),
+    };
 
-    this.submitted.set(true);
+    // Envoi au backend
+    this.apiService.postForgotPasswordEmail(data).subscribe({
+      next: () => {
+        void this.router.navigate(['/reset-password'], {
+          state: {
+            email: data.email,
+            code: data.code,
+          },
+        });
+      },
+      error: (error) => {
+        // Todo afficher erreur une erreur
+      },
+    });
+
+    // this.submitted.set(true);
   }
 }
