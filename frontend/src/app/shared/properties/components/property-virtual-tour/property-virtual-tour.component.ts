@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+
+import type { Property360View } from '../../models/property-360-view.model';
 
 @Component({
   selector: 'app-property-virtual-tour',
@@ -8,4 +10,6 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrl: './property-virtual-tour.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PropertyVirtualTourComponent {}
+export class PropertyVirtualTourComponent {
+  readonly views = input.required<readonly Property360View[]>();
+}

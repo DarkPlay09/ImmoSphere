@@ -18,7 +18,7 @@ import { PropertyLoanSimulationComponent } from '../../components/property-loan-
 import { PropertyLocationComponent } from '../../components/property-location/property-location.component';
 import { PropertyReviewsComponent } from '../../components/property-reviews/property-reviews.component';
 import { PropertySummaryComponent } from '../../components/property-summary/property-summary.component';
-import { PropertyVirtualTourComponent } from '../../components/property-virtual-tour/property-virtual-tour.component';
+import { PropertyVirtualTourComponent } from '../../../../shared/properties/components/property-virtual-tour/property-virtual-tour.component';
 
 type PropertyDetailState =
   | { status: 'loading' }
