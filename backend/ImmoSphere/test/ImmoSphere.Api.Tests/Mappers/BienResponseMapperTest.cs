@@ -34,6 +34,13 @@ public sealed class BienResponseMapperTest
         Assert.AreEqual(0, response.Images[0].Ordre);
         Assert.AreEqual("Façade principale", response.Images[0].TexteAlternatif);
         Assert.AreEqual("/images/properties/demo/interieur.png", response.Images[1].Url);
+        Assert.AreEqual(2, response.Vues360.Count);
+        Assert.AreEqual("Séjour", response.Vues360[0].Libelle);
+        Assert.AreEqual("/images/properties/demo/360/sejour.jpg", response.Vues360[0].Url);
+        Assert.AreEqual(0, response.Vues360[0].Ordre);
+        Assert.AreEqual("Vue panoramique du séjour", response.Vues360[0].TexteAlternatif);
+        Assert.AreEqual(32d, response.Vues360[0].Surface);
+        Assert.AreEqual("Cuisine", response.Vues360[1].Libelle);
         Assert.AreEqual(7, response.NombreFavoris);
         CollectionAssert.AreEqual(
             new[] { "Proche des transports", "Quartier calme" },
@@ -121,6 +128,21 @@ public sealed class BienResponseMapperTest
                     "/images/properties/demo/maison.png",
                     0,
                     "Façade principale")
+            ],
+            Vues360 =
+            [
+                new Vue360Bien(
+                    "Cuisine",
+                    "/images/properties/demo/360/cuisine.jpg",
+                    1,
+                    "Vue panoramique de la cuisine",
+                    14),
+                new Vue360Bien(
+                    "Séjour",
+                    "/images/properties/demo/360/sejour.jpg",
+                    0,
+                    "Vue panoramique du séjour",
+                    32)
             ],
             nbFavori = 7,
             AnneeConstruction = 1998,

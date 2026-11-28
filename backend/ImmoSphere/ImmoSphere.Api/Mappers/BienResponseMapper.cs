@@ -40,6 +40,17 @@ public static class BienResponseMapper
                     TexteAlternatif = image.TexteAlternatif
                 })
                 .ToList(),
+            Vues360 = bien.Vues360
+                .OrderBy(vue => vue.Ordre)
+                .Select(vue => new Vue360ResponseDto
+                {
+                    Libelle = vue.Libelle,
+                    Url = vue.Chemin,
+                    Ordre = vue.Ordre,
+                    TexteAlternatif = vue.TexteAlternatif,
+                    Surface = vue.Surface
+                })
+                .ToList(),
             NombreFavoris = bien.nbFavori,
             InformationsAnnexes = bien.InformationAnnexes
                 .Select(information => information.Information)

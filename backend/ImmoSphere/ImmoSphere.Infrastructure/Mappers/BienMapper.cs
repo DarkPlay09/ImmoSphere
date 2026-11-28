@@ -94,6 +94,16 @@ public static class BienMapper
                 image.TexteAlternatif))
             .ToList();
 
+        result.Vues360 = entity.Vues360
+            .OrderBy(vue => vue.Ordre)
+            .Select(vue => new Vue360Bien(
+                vue.Libelle,
+                vue.Chemin,
+                vue.Ordre,
+                vue.TexteAlternatif,
+                vue.Surface is decimal surface ? (double)surface : null))
+            .ToList();
+
         // TODO : mapper RendezVousEntity vers RendezVous
         var allrdv = new List<RendezVous>();
         foreach (var rendezVous in entity.RendezVous)

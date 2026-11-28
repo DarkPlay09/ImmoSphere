@@ -350,6 +350,9 @@ public class BienRepository : IBienRepository
             // Images publiques, dans l'ordre de la galerie
             .Include(b => b.Images.OrderBy(image => image.Ordre))
 
+            // Panoramas publics, dans l'ordre de la visite 360°
+            .Include(b => b.Vues360.OrderBy(vue => vue.Ordre))
+
             // Rendez-vous et leur statut
             .Include(b => b.RendezVous)
             .ThenInclude(r => r.StatutRendezVous)
