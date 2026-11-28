@@ -21,6 +21,10 @@ export class PropertyDetailApiService {
           ...image,
           url: this.toAbsoluteImageUrl(image.url),
         })),
+        vues360: property.vues360.map((view) => ({
+          ...view,
+          url: this.toAbsoluteImageUrl(view.url),
+        })),
       })),
     );
   }

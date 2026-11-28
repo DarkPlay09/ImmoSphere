@@ -46,6 +46,15 @@ describe('PropertyDetailApiService', () => {
           texteAlternatif: 'Façade du bien',
         },
       ],
+      vues360: [
+        {
+          libelle: 'Séjour',
+          url: '/images/properties/12/360/sejour.jpg',
+          ordre: 1,
+          texteAlternatif: 'Vue panoramique du séjour',
+          surface: 32,
+        },
+      ],
       caracteristiques: {
         anneeConstruction: 2018,
         surfaceHabitable: 95,
@@ -87,6 +96,12 @@ describe('PropertyDetailApiService', () => {
           {
             ...expectedResponse.images[0],
             url: `${environment.apiUrl}/images/properties/12/facade.webp`,
+          },
+        ],
+        vues360: [
+          {
+            ...expectedResponse.vues360[0],
+            url: `${environment.apiUrl}/images/properties/12/360/sejour.jpg`,
           },
         ],
       });
