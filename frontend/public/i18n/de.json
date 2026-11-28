@@ -366,8 +366,19 @@
       "showLess": "Weniger anzeigen"
     },
     "appointment": {
+      "locale": "de-DE",
       "title": "Besichtigung planen",
-      "description": "Bald können Sie einen Termin zur Besichtigung dieser Immobilie wählen."
+      "description": "Wählen Sie einen Termin zur Besichtigung dieser Immobilie.",
+      "loading": "Verfügbare Termine werden geladen...",
+      "error": "Die verfügbaren Termine konnten nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "noAvailability": "Derzeit sind keine Besichtigungstermine verfügbar.",
+      "selectDate": "Datum auswählen",
+      "selectTime": "Verfügbare Uhrzeiten",
+      "duration": "Besichtigungsdauer: {{minutes}} Minuten",
+      "selectSlotHint": "Wählen Sie eine verfügbare Uhrzeit.",
+      "request": "Besichtigung anfragen",
+      "confirmationHint": "Ihre Anfrage wird dem Anbieter vorgelegt."
     },
     "virtualTour": {
       "title": "Immersive 360°-Besichtigung",

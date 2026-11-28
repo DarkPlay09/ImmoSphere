@@ -366,8 +366,19 @@
       "showLess": "Minder tonen"
     },
     "appointment": {
+      "locale": "nl-BE",
       "title": "Een bezoek plannen",
-      "description": "Binnenkort kunt u een datum kiezen om dit pand te bezoeken."
+      "description": "Kies een datum om dit pand te bezoeken.",
+      "loading": "Beschikbare tijdstippen laden...",
+      "error": "De beschikbare tijdstippen konden niet worden geladen.",
+      "retry": "Opnieuw proberen",
+      "noAvailability": "Er zijn momenteel geen tijdstippen beschikbaar.",
+      "selectDate": "Kies een datum",
+      "selectTime": "Beschikbare tijdstippen",
+      "duration": "Duur van het bezoek: {{minutes}} minuten",
+      "selectSlotHint": "Selecteer een beschikbaar tijdstip.",
+      "request": "Een bezoek aanvragen",
+      "confirmationHint": "Uw aanvraag wordt aan de adverteerder voorgelegd."
     },
     "virtualTour": {
       "title": "Meeslepende 360°-rondleiding",

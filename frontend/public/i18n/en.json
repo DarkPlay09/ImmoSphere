@@ -366,8 +366,19 @@
       "showLess": "Show less"
     },
     "appointment": {
+      "locale": "en-GB",
       "title": "Schedule a viewing",
-      "description": "You will soon be able to choose a date to visit this property."
+      "description": "Choose a date to visit this property.",
+      "loading": "Loading available time slots...",
+      "error": "Unable to load available time slots.",
+      "retry": "Try again",
+      "noAvailability": "No viewing slots are currently available.",
+      "selectDate": "Choose a date",
+      "selectTime": "Available times",
+      "duration": "Viewing duration: {{minutes}} minutes",
+      "selectSlotHint": "Select an available time slot.",
+      "request": "Request a viewing",
+      "confirmationHint": "Your request will be submitted to the advertiser."
     },
     "virtualTour": {
       "title": "Immersive 360° tour",

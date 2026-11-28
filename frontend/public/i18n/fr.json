@@ -366,8 +366,19 @@
       "showLess": "Réduire"
     },
     "appointment": {
+      "locale": "fr-BE",
       "title": "Planifier une visite",
-      "description": "Choisissez prochainement une date pour découvrir ce bien."
+      "description": "Choisissez une date pour découvrir ce bien.",
+      "loading": "Chargement des disponibilités...",
+      "error": "Impossible de charger les disponibilités.",
+      "retry": "Réessayer",
+      "noAvailability": "Aucun créneau de visite n'est disponible actuellement.",
+      "selectDate": "Choisissez une date",
+      "selectTime": "Horaires disponibles",
+      "duration": "Durée de la visite : {{minutes}} minutes",
+      "selectSlotHint": "Sélectionnez un horaire disponible.",
+      "request": "Demander une visite",
+      "confirmationHint": "Votre demande sera soumise à l'annonceur."
     },
     "virtualTour": {
       "title": "Visite immersive 360°",
