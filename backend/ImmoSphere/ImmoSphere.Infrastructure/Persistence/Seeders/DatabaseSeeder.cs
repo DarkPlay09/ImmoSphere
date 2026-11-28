@@ -464,6 +464,19 @@ public static class DatabaseSeeder
                 association.Value);
         }
 
+        var maison360 = await db.Biens.SingleAsync(
+            x => x.Titre == "Maison de standing avec piscine à Geraardsbergen (démo)");
+        await AddVues360IfMissingAsync(
+            db,
+            maison360,
+            [
+                ("Chambre principale", "/images/properties/demo/360/maison-geraardsbergen-chambre-principale.jpg", 0, "Vue panoramique à 360 degrés de la chambre principale", 36m),
+                ("Chambre avec dressing", "/images/properties/demo/360/maison-geraardsbergen-chambre-dressing.jpg", 1, "Vue panoramique à 360 degrés d'une chambre avec dressing", 29m),
+                ("Cuisine équipée", "/images/properties/demo/360/maison-geraardsbergen-cuisine.jpg", 2, "Vue panoramique à 360 degrés de la cuisine équipée", 19m),
+                ("Salle de bains", "/images/properties/demo/360/maison-geraardsbergen-salle-de-bains.jpg", 3, "Vue panoramique à 360 degrés de la salle de bains", 18.8m),
+                ("Chambre d'invités", "/images/properties/demo/360/maison-geraardsbergen-chambre-invites.jpg", 4, "Vue panoramique à 360 degrés de la chambre d'invités", 28m)
+            ]);
+
         var infoNegociable = await db.InformationsAnnexes.SingleAsync(x => x.Libelle == "Prix négociable");
         var infoFrais = await db.InformationsAnnexes.SingleAsync(x => x.Libelle == "Frais à charge de l'acquéreur");
         var infoRevenuCadastral = await db.InformationsAnnexes.SingleAsync(x => x.Libelle == "Revenu cadastral disponible");
@@ -584,6 +597,40 @@ public static class DatabaseSeeder
                 Chemin = image.Chemin,
                 Ordre = image.Ordre,
                 TexteAlternatif = image.TexteAlternatif
+            });
+        }
+    }
+
+    private static async Task AddVues360IfMissingAsync(
+        ApplicationDbContext db,
+        BienEntity bien,
+        IEnumerable<(string Libelle, string Chemin, int Ordre, string TexteAlternatif, decimal? Surface)> vues)
+    {
+        var vuesExistantes = await db.Vues360
+            .Where(vue => vue.BienId == bien.Id)
+            .Select(vue => new { vue.Chemin, vue.Ordre })
+            .ToListAsync();
+
+        var cheminsExistants = vuesExistantes
+            .Select(vue => vue.Chemin)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var ordresExistants = vuesExistantes
+            .Select(vue => vue.Ordre)
+            .ToHashSet();
+
+        foreach (var vue in vues)
+        {
+            if (!cheminsExistants.Add(vue.Chemin) || !ordresExistants.Add(vue.Ordre))
+                continue;
+
+            db.Vues360.Add(new Vue360Entity
+            {
+                Bien = bien,
+                Libelle = vue.Libelle,
+                Chemin = vue.Chemin,
+                Ordre = vue.Ordre,
+                TexteAlternatif = vue.TexteAlternatif,
+                Surface = vue.Surface
             });
         }
     }
