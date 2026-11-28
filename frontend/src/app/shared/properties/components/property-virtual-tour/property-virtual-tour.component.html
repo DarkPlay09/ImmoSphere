@@ -5,13 +5,24 @@
       <p>{{ 'propertyDetail.virtualTour.description' | translate }}</p>
     </div>
 
-    <span class="virtual-tour__status">{{ 'propertyDetail.common.comingSoon' | translate }}</span>
+    @if (views()[0]; as firstView) {
+      <span class="virtual-tour__status">{{ firstView.libelle }}</span>
+    }
   </header>
 
-  <div class="virtual-tour__preview">
-    <div class="virtual-tour__marker" aria-hidden="true">
-      <img src="icons/property-detail/virtual-tour.svg" alt="" />
+  @if (views()[0]; as firstView) {
+    <div
+      #viewerContainer
+      class="virtual-tour__viewer"
+      role="img"
+      [attr.aria-label]="firstView.texteAlternatif"
+    ></div>
+  } @else {
+    <div class="virtual-tour__empty">
+      <div class="virtual-tour__marker" aria-hidden="true">
+        <img src="icons/property-detail/virtual-tour.svg" alt="" />
+      </div>
+      <p>{{ 'propertyDetail.virtualTour.placeholder' | translate }}</p>
     </div>
-    <p>{{ 'propertyDetail.virtualTour.placeholder' | translate }}</p>
-  </div>
+  }
 </section>
