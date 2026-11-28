@@ -1,0 +1,22 @@
+﻿<div class="management-layout">
+
+  <div class="management-layout__header">
+    <ng-content select="[management-header]" />
+  </div>
+
+  <aside class="management-layout__sidebar">
+    <ng-content select="[management-sidebar]" />
+  </aside>
+
+  <main
+    id="management-main-content"
+    class="management-layout__content"
+  >
+    <ng-content />
+  </main>
+
+  <div class="management-layout__footer">
+    <ng-content select="[management-footer]" />
+  </div>
+
+</div>

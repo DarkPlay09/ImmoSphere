@@ -1,0 +1,175 @@
+﻿// ==========================================
+// CONFIGURATION DU LAYOUT
+// ==========================================
+
+:host {
+  display: block;
+  min-width: 0;
+
+  --management-header-height: 72px;
+  --management-sidebar-width: 280px;
+  --management-content-padding: 32px;
+
+  --management-primary: #521453;
+  --management-background: #f5f2f9;
+  --management-surface: #ffffff;
+  --management-surface-alt: #f1e8f4;
+  --management-active: #eae5cc;
+
+  --management-text: #1b1b20;
+  --management-muted: #655a64;
+  --management-border: #e5dce6;
+
+  --management-danger: #b42318;
+
+  --management-radius-sm: 6px;
+  --management-radius-md: 8px;
+  --management-radius-lg: 12px;
+
+  color: var(--management-text);
+  font-family: Manrope, Inter, sans-serif;
+}
+
+// ==========================================
+// STRUCTURE GÉNÉRALE
+// ==========================================
+
+.management-layout {
+  display: grid;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  grid-template-columns:
+    var(--management-sidebar-width)
+    minmax(0, 1fr);
+
+  grid-template-rows:
+    auto
+    1fr
+    auto;
+
+  grid-template-areas:
+    'header header'
+    'sidebar content'
+    'sidebar footer';
+
+  background: var(--management-background);
+
+  // ==========================================
+  // HEADER
+  // ==========================================
+
+  &__header {
+    grid-area: header;
+
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    min-width: 0;
+    min-height: var(--management-header-height);
+
+    background: var(--management-surface);
+
+    border-bottom: 1px solid
+    var(--management-border);
+  }
+
+  // ==========================================
+  // MENU LATÉRAL
+  // ==========================================
+
+  &__sidebar {
+    grid-area: sidebar;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    background: var(--management-surface);
+
+    border-right: 1px solid
+    var(--management-border);
+  }
+
+  // ==========================================
+  // CONTENU PRINCIPAL
+  // ==========================================
+
+  &__content {
+    grid-area: content;
+
+    box-sizing: border-box;
+
+    min-width: 0;
+
+    padding: var(--management-content-padding);
+  }
+
+  // ==========================================
+  // FOOTER
+  // ==========================================
+
+  &__footer {
+    grid-area: footer;
+
+    min-width: 0;
+  }
+}
+
+// ==========================================
+// TABLETTE
+// ==========================================
+
+@media (max-width: 1200px) {
+  :host {
+    --management-sidebar-width: 248px;
+    --management-content-padding: 24px;
+  }
+}
+
+// ==========================================
+// MOBILE
+// ==========================================
+
+@media (max-width: 900px) {
+  :host {
+    --management-header-height: 64px;
+    --management-content-padding: 16px;
+  }
+
+  .management-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-rows:
+      auto
+      auto
+      1fr
+      auto;
+
+    grid-template-areas:
+      'header'
+      'sidebar'
+      'content'
+      'footer';
+
+    &__sidebar {
+      border-right: 0;
+
+      border-bottom: 1px solid
+      var(--management-border);
+    }
+  }
+}
+
+// ==========================================
+// PETITS ÉCRANS
+// ==========================================
+
+@media (max-width: 480px) {
+  :host {
+    --management-content-padding: 12px;
+  }
+}
