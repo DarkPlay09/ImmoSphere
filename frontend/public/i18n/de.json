@@ -347,6 +347,19 @@
       "submit": "Suchen"
     },
 
+    "virtualTour": {
+      "eyebrow": "Anders entdecken",
+      "title": "Besichtigen Sie eine Immobilie, als wären Sie vor Ort.",
+      "description": "Erkunden Sie ein Zuhause in 360°, wechseln Sie den Raum und entdecken Sie den Grundriss genau, bevor Sie sich auf den Weg machen.",
+      "panorama": "360°-Panoramaansicht",
+      "counter": "Raum {{current}} von {{total}}",
+      "instructions": "Wählen Sie einen Raum, um die 360°-Kamera sofort zu wechseln.",
+      "tryComplete": "360°-Rundgang im Vollbild ausprobieren",
+      "viewProperty": "Immobilienanzeige ansehen",
+      "loading": "360°-Rundgang wird geladen...",
+      "error": "Der 360°-Rundgang kann derzeit nicht geladen werden."
+    },
+
     "latest": {
       "eyebrow": "Immobilienauswahl",
       "title": "Entdecken Sie die neuesten Angebote",

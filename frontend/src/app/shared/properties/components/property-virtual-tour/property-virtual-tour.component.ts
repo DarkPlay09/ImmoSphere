@@ -9,6 +9,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { events, Viewer } from '@photo-sphere-viewer/core';
 
@@ -16,13 +17,15 @@ import type { Property360View } from '../../models/property-360-view.model';
 
 @Component({
   selector: 'app-property-virtual-tour',
-  imports: [TranslatePipe],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './property-virtual-tour.component.html',
   styleUrl: './property-virtual-tour.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
   readonly views = input.required<readonly Property360View[]>();
+  readonly variant = input<'detail' | 'showcase'>('detail');
+  readonly propertyId = input<number | null>(null);
   readonly orderedViews = computed(() => [...this.views()].sort((a, b) => a.ordre - b.ordre));
   readonly selectedViewIndex = signal(0);
   readonly selectedView = computed(() => this.orderedViews()[this.selectedViewIndex()]);

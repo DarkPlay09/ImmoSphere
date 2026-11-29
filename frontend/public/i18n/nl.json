@@ -346,6 +346,19 @@
       "submit": "Zoeken"
     },
 
+    "virtualTour": {
+      "eyebrow": "Ontdek op een andere manier",
+      "title": "Bezoek een woning alsof u er zelf bent.",
+      "description": "Verken een woning in 360°, wissel van kamer en ontdek de indeling nauwkeurig voordat u zich verplaatst.",
+      "panorama": "Panoramisch 360°-beeld",
+      "counter": "Kamer {{current}} van {{total}}",
+      "instructions": "Selecteer een kamer om de 360°-camera meteen te verplaatsen.",
+      "tryComplete": "Probeer de 360°-rondleiding op volledig scherm",
+      "viewProperty": "Bekijk de woningfiche",
+      "loading": "360°-rondleiding laden...",
+      "error": "De 360°-rondleiding kan momenteel niet worden geladen."
+    },
+
     "latest": {
       "eyebrow": "Vastgoedselectie",
       "title": "Ontdek de nieuwste panden",

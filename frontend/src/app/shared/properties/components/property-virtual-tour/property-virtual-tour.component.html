@@ -1,10 +1,16 @@
-<section class="virtual-tour" aria-labelledby="virtual-tour-title">
-  <header class="virtual-tour__header">
-    <div>
-      <h2 id="virtual-tour-title">{{ 'propertyDetail.virtualTour.title' | translate }}</h2>
-      <p>{{ 'propertyDetail.virtualTour.description' | translate }}</p>
-    </div>
-  </header>
+<section
+  class="virtual-tour"
+  [class.virtual-tour--showcase]="variant() === 'showcase'"
+  [attr.aria-labelledby]="variant() === 'detail' ? 'virtual-tour-title' : null"
+>
+  @if (variant() === 'detail') {
+    <header class="virtual-tour__header">
+      <div>
+        <h2 id="virtual-tour-title">{{ 'propertyDetail.virtualTour.title' | translate }}</h2>
+        <p>{{ 'propertyDetail.virtualTour.description' | translate }}</p>
+      </div>
+    </header>
+  }
 
   @if (selectedView(); as currentView) {
     <div class="virtual-tour__content">
@@ -14,10 +20,24 @@
         role="group"
         [attr.aria-label]="currentView.texteAlternatif"
       >
-        @if (isFullscreen()) {
-          <div class="virtual-tour__current-room">
-            <span aria-hidden="true"></span>
-            {{ currentView.libelle }}
+        <div class="virtual-tour__current-room">
+          <span aria-hidden="true"></span>
+          {{ currentView.libelle }}
+          @if (!isFullscreen()) {
+            ({{ 'home.virtualTour.panorama' | translate }})
+          }
+        </div>
+
+        @if (!isFullscreen()) {
+          <div class="virtual-tour__counter">
+            {{
+              'home.virtualTour.counter'
+                | translate
+                  : {
+                      current: selectedViewIndex() + 1,
+                      total: orderedViews().length,
+                    }
+            }}
           </div>
         }
 
@@ -99,6 +119,23 @@
             </button>
           }
         </nav>
+
+        @if (variant() === 'showcase') {
+          <div class="virtual-tour__showcase-actions">
+            <p>{{ 'home.virtualTour.instructions' | translate }}</p>
+
+            <button type="button" class="virtual-tour__try" (click)="toggleFullscreen()">
+              <span class="material-symbols-outlined" aria-hidden="true">360</span>
+              {{ 'home.virtualTour.tryComplete' | translate }}
+            </button>
+
+            @if (propertyId(); as id) {
+              <a class="virtual-tour__details" [routerLink]="['/properties', id]">
+                {{ 'home.virtualTour.viewProperty' | translate }}
+              </a>
+            }
+          </div>
+        }
       </aside>
     </div>
   } @else {

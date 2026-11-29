@@ -8,6 +8,7 @@ import { LatestPropertiesComponent } from '../../components/latest-properties/la
 import { FeaturedNotariesComponent } from '../../components/featured-notaries/featured-notaries.component';
 import { HomeMapSectionComponent } from '../../components/home-map-section/home-map-section.component';
 import { PublishPropertyCtaComponent } from '../../components/publish-property-cta/publish-property-cta.component';
+import { HomeVirtualTourComponent } from '../../components/home-virtual-tour/home-virtual-tour.component';
 
 @Component({
   selector: 'app-home',
@@ -15,6 +16,7 @@ import { PublishPropertyCtaComponent } from '../../components/publish-property-c
   imports: [
     HomeHeroComponent,
     PropertySearchFormComponent,
+    HomeVirtualTourComponent,
     LatestPropertiesComponent,
     FeaturedNotariesComponent,
     HomeMapSectionComponent,

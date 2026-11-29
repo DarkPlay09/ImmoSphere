@@ -1,0 +1,29 @@
+<section class="home-virtual-tour" aria-labelledby="home-virtual-tour-title">
+  <div class="home-virtual-tour__container">
+    <header class="home-virtual-tour__header">
+      <span class="home-virtual-tour__eyebrow">
+        {{ 'home.virtualTour.eyebrow' | translate }}
+      </span>
+      <h2 id="home-virtual-tour-title">{{ 'home.virtualTour.title' | translate }}</h2>
+      <p>{{ 'home.virtualTour.description' | translate }}</p>
+    </header>
+
+    @if (property(); as featuredProperty) {
+      @if (featuredProperty.vues360.length > 0) {
+        <app-property-virtual-tour
+          variant="showcase"
+          [views]="featuredProperty.vues360"
+          [propertyId]="featuredProperty.id"
+        />
+      }
+    } @else if (loading()) {
+      <div class="home-virtual-tour__status">
+        {{ 'home.virtualTour.loading' | translate }}
+      </div>
+    } @else if (error()) {
+      <div class="home-virtual-tour__status home-virtual-tour__status--error">
+        {{ 'home.virtualTour.error' | translate }}
+      </div>
+    }
+  </div>
+</section>
