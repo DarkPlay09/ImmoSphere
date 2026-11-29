@@ -598,6 +598,13 @@
     "filterTabs": {
       "label": "Filters",
       "count": "Number of items: {{count}}"
+    },
+    "filterToolbar": {
+      "label": "Filter toolbar",
+      "reset": "Reset",
+      "sort": "Sort by",
+      "choose": "Select",
+      "all": "All"
     }
   }
 }
