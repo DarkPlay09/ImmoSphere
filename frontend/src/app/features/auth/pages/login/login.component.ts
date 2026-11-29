@@ -91,27 +91,28 @@ export class LoginComponent {
     const value = this.form.getRawValue();
 
     const data: LoginFormValue = {
-      email: value.email.trim(),
-      password: value.password.trim(),
+      email,
+      password: value.password,
       rememberMe: value.rememberMe,
     };
 
-    // A quoi sert ce morceau de code ? Je peux le supprimer ?
-    this.loginRequested.emit({
-      email: value.email,
-      password: value.password,
-      rememberMe: value.rememberMe,
-    });
+    // À conserver seulement si un parent écoute cet événement.
+    this.loginRequested.emit(data);
 
     this.apiService.postLoginForm(data).subscribe({
-      next: () => {
-        this.authSession.refresh();
-        this.router.navigateByUrl('/');
-      },
-      error: (error) => {}, // TODO Afficher message d'erreur
-    });
+      next: (response) => {
+        // Enregistrer le JWT en production,
+        // puis récupérer l'utilisateur avec /api/auth/me.
+        this.authSession.completeLogin(response.token, data.rememberMe);
 
-    // // En attente de l'intégration avec le backend.
-    // this.integrationNoticeVisible.set(true);
+        // Retourner à l'accueil.
+        void this.router.navigateByUrl('/');
+      },
+
+      error: (error) => {
+        // TODO : afficher un message d'erreur de connexion.
+        console.error('Échec de connexion :', error.status);
+      },
+    });
   }
 }
