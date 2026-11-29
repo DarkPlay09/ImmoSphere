@@ -214,6 +214,29 @@ public static class DatabaseSeeder
             },
             new BienEntity
             {
+                TypeBien = typesBien["Villa"],
+                TypeTransaction = typesTransactions["Vente"],
+                PebBien = pebs["C"],
+                Etat = etats["Bon état"],
+                EtatVente = etatsVente["À vendre"],
+                Province = provinces["Liège"],
+                TypeConfiguration = configurations["4 façades"],
+                TypeChauffage = chauffages["Gaz"],
+
+                Titre = "Villa de prestige au bord de l’eau à Liège (démo)",
+                Description = "Villa quatre façades de prestige organisée sur trois niveaux et un sous-sol aménagé, avec vue sur l’eau. Elle comprend quatre chambres disposant chacune de leur salle de bains, une cuisine équipée, de vastes espaces de réception, une piscine intérieure, un ascenseur, trois cheminées au gaz et un garage pour trois voitures.",
+                Rue = "Avenue du Lac", Numero = "38",
+                CodePostal = "4020", Localite = "Liège",
+                Prix = 1699000m, SurfaceHab = 428m, SurfaceTerrain = 1335m,
+                NbChambres = 4, NbSdb = 7, NbToilettes = 8, NbEtage = 3,
+                AnneeConstr = 2010, ConsEnergie = 190m,
+                NumPeb = "PEB-DEMO-LIEGE-2026-001",
+                AGarage = true, AParking = true, AJardin = true, ATerrasse = true,
+                ACave = true, AAscenseur = true, APiscine = true, ACheminee = true,
+                EstVisible = true, EstBrouillon = false, EstAdresseConfidentielle = false
+            },
+            new BienEntity
+            {
                 TypeBien = typesBien["Appartement"],
                 TypeTransaction = typesTransactions["Vente"],
                 PebBien = pebs["C"],
@@ -424,6 +447,14 @@ public static class DatabaseSeeder
                 ("/images/properties/demo/maison-geraardsbergen-hall-escalier.jpg", 4, "Hall d'entrée et escalier de la maison"),
                 ("/images/properties/demo/maison-geraardsbergen-couloir.jpg", 5, "Couloir desservant les pièces de la maison")
             ],
+            ["Villa de prestige au bord de l’eau à Liège (démo)"] =
+            [
+                ("/images/properties/demo/maison-liege-lac-facade.jpg", 0, "Vue aérienne de la villa et de son environnement au bord de l’eau"),
+                ("/images/properties/demo/maison-liege-lac-facade-nuit.jpg", 1, "Façade avant éclairée de la villa à la tombée de la nuit"),
+                ("/images/properties/demo/maison-liege-lac-cuisine.jpg", 2, "Cuisine équipée ouverte sur les espaces de vie"),
+                ("/images/properties/demo/maison-liege-lac-sejour.jpg", 3, "Séjour avec cheminée de la villa"),
+                ("/images/properties/demo/maison-liege-lac-salle-a-manger.jpg", 4, "Salle à manger et hall d’entrée de la villa")
+            ],
             ["Duplex 3 chambres à Namur (démo)"] =
             [
                 ("/images/properties/demo/duplex.png", 0, "Vue extérieure du duplex à Namur")
@@ -475,6 +506,19 @@ public static class DatabaseSeeder
                 ("Cuisine équipée", "/images/properties/demo/360/maison-geraardsbergen-cuisine.jpg", 2, "Vue panoramique à 360 degrés de la cuisine équipée"),
                 ("Salle de bains", "/images/properties/demo/360/maison-geraardsbergen-salle-de-bains.jpg", 3, "Vue panoramique à 360 degrés de la salle de bains"),
                 ("Chambre d'invités", "/images/properties/demo/360/maison-geraardsbergen-chambre-invites.jpg", 4, "Vue panoramique à 360 degrés de la chambre d'invités")
+            ]);
+
+        var villaLiege360 = await db.Biens.SingleAsync(
+            x => x.Titre == "Villa de prestige au bord de l’eau à Liège (démo)");
+        await AddVues360IfMissingAsync(
+            db,
+            villaLiege360,
+            [
+                ("Galerie", "/images/properties/demo/360/maison-liege-galerie.jpg", 0, "Vue panoramique à 360 degrés de la galerie"),
+                ("Salle à manger", "/images/properties/demo/360/maison-liege-salle-a-manger.jpg", 1, "Vue panoramique à 360 degrés de la salle à manger"),
+                ("Bureau", "/images/properties/demo/360/maison-liege-bureau.jpg", 2, "Vue panoramique à 360 degrés du bureau"),
+                ("Cuisine", "/images/properties/demo/360/maison-liege-cuisine.jpg", 3, "Vue panoramique à 360 degrés de la cuisine"),
+                ("Séjour", "/images/properties/demo/360/maison-liege-sejour.jpg", 4, "Vue panoramique à 360 degrés du séjour")
             ]);
 
         var infoNegociable = await db.InformationsAnnexes.SingleAsync(x => x.Libelle == "Prix négociable");
