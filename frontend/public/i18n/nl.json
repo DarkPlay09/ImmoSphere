@@ -633,6 +633,9 @@
     },
     "loadingState": {
       "label": "Gegevens laden..."
+    },
+    "modal": {
+      "close": "Venster sluiten"
     }
   }
 }

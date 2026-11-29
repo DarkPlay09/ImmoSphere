@@ -633,6 +633,9 @@
     },
     "loadingState": {
       "label": "Daten werden geladen..."
+    },
+    "modal": {
+      "close": "Dialog schließen"
     }
   }
 }

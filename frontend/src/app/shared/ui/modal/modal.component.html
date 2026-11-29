@@ -1,0 +1,50 @@
+﻿<dialog
+  #dialog
+  class="ui-modal"
+  [attr.data-size]="size()"
+  [attr.aria-labelledby]="titleId"
+  [attr.aria-describedby]="descriptionKey() ? descriptionId : null"
+  (cancel)="onCancel($event)"
+  (close)="onNativeClose()"
+  (pointerdown)="onPointerDown($event)"
+  (click)="onBackdropClick($event)"
+>
+  <div class="ui-modal__panel">
+    <header class="ui-modal__header">
+      <div class="ui-modal__header-icon">
+        <ng-content select="[modal-icon]" />
+      </div>
+      <div class="ui-modal__identity">
+        <h2 class="ui-modal__title" [id]="titleId">
+          {{ titleKey() | translate: titleParams() }}
+        </h2>
+        @if (descriptionKey(); as description) {
+          <p class="ui-modal__description" [id]="descriptionId">
+            {{ description | translate: descriptionParams() }}
+          </p>
+        }
+      </div>
+      @if (showClose()) {
+        <button
+          type="button"
+          class="ui-modal__close"
+          [disabled]="closeDisabled()"
+          [attr.aria-label]="'ui.modal.close' | translate"
+          (click)="requestClose('button')"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" />
+          </svg>
+        </button>
+      }
+    </header>
+    <div class="ui-modal__content">
+      <ng-content />
+    </div>
+    <footer class="ui-modal__footer">
+      <ng-content select="[modal-footer]" />
+    </footer>
+  </div>
+</dialog>

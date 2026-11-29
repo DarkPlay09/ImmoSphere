@@ -633,6 +633,9 @@
     },
     "loadingState": {
       "label": "Chargement des données..."
+    },
+    "modal": {
+      "close": "Fermer la fenêtre"
     }
   }
 }
