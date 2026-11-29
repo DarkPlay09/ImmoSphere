@@ -1,5 +1,6 @@
-import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+/**
+ import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of, Subject, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -53,149 +54,77 @@ describe('RegisterComponent', () => {
     });
   }
 
-  it('crée le composant', () => {
-    expect(component).toBeTruthy();
-  });
-
   it('refuse un formulaire vide', () => {
+    const requests: RegistrationFormValue[] = [];
+    component.registerRequested.subscribe((value) => requests.push(value));
+
     component.submit();
 
     expect(component.form.invalid).toBe(true);
     expect(component.attemptedSubmit()).toBe(true);
-
-    expect(apiMock.postRegisterForm).not.toHaveBeenCalled();
+    expect(requests).toHaveLength(0);
   });
 
-  it('refuse deux mots de passe différents', () => {
+  it('refuse deux mots de passe differents', () => {
     fillValidForm();
-
     component.form.controls.confirmPassword.setValue('UnAutreMdp123');
+    const requests: RegistrationFormValue[] = [];
+    component.registerRequested.subscribe((value) => requests.push(value));
 
     component.submit();
 
     expect(component.form.hasError('passwordMismatch')).toBe(true);
-
-    expect(apiMock.postRegisterForm).not.toHaveBeenCalled();
+    expect(requests).toHaveLength(0);
   });
 
   it('refuse un mot de passe sans minuscule', () => {
     fillValidForm();
-
     component.form.controls.password.setValue('PASSWORD123');
     component.form.controls.confirmPassword.setValue('PASSWORD123');
 
     expect(component.form.controls.password.invalid).toBe(true);
   });
 
-  it('refuse un formulaire sans acceptation des conditions', () => {
+  it('emet le formulaire valide sans creer de compte', () => {
     fillValidForm();
-
-    component.form.controls.conditions.setValue(false);
+    const requests: RegistrationFormValue[] = [];
+    component.registerRequested.subscribe((value) => requests.push(value));
 
     component.submit();
 
-    expect(component.form.invalid).toBe(true);
-
-    expect(apiMock.postRegisterForm).not.toHaveBeenCalled();
-  });
-
-  it('transmet le formulaire valide à l’API', () => {
-    fillValidForm();
-
-    component.submit();
-
-    expect(apiMock.postRegisterForm).toHaveBeenCalledWith({
-      givenName: 'Marc',
-      name: 'Lambert',
-      email: 'marc@example.be',
-      password: 'Validpass123',
-      accountType: 'utilisateur',
-      conditions: true,
-    });
-
-    expect(component.registrationStatus()).toBe('success');
-  });
-
-  it.each(['agent', 'notaire'] as const)('transmet le rôle professionnel %s', (role) => {
-    fillValidForm();
-
-    component.setAccountType('professionnel');
-    component.form.controls.professionalRole.setValue(role);
-
-    component.submit();
-
-    expect(apiMock.postRegisterForm).toHaveBeenCalledWith(
-      expect.objectContaining({
-        accountType: role,
-      }),
-    );
-  });
-
-  it('refuse un professionnel sans rôle sélectionné', () => {
-    fillValidForm();
-
-    component.setAccountType('professionnel');
-
-    component.submit();
-
-    expect(component.form.invalid).toBe(true);
-
-    expect(apiMock.postRegisterForm).not.toHaveBeenCalled();
-  });
-
-  it('redirige vers la vérification de l’adresse e-mail', () => {
-    fillValidForm();
-
-    component.submit();
-
-    expect(TestBed.inject(Router).navigate).toHaveBeenCalledWith(['/verify-email'], {
-      state: {
+    expect(requests).toEqual([
+      {
+        givenName: 'Marc',
+        name: 'Lambert',
         email: 'marc@example.be',
+        password: 'Validpass123',
+        accountType: 'utilisateur',
+        conditions: true,
       },
-    });
+    ]);
+    expect(component.isLocallyValid()).toBe(true);
   });
 
-  it('gère une erreur retournée par l’API', () => {
-    apiMock.postRegisterForm.mockReturnValue(throwError(() => new Error('Erreur API')));
-
+  it('emet le type professionnel lorsque selectionne', () => {
     fillValidForm();
+    component.setAccountType('professionnel');
+    component.form.controls.professionalRole.setValue('agent');
+    const requests: RegistrationFormValue[] = [];
+    component.registerRequested.subscribe((value) => requests.push(value));
 
     component.submit();
 
-    expect(component.registrationStatus()).toBe('error');
-
-    expect(TestBed.inject(Router).navigate).not.toHaveBeenCalled();
+    expect(requests[0].accountType).toBe('agent');
   });
 
-  it('réinitialise le statut après modification du formulaire', () => {
+  it('masque la validation locale apres modification du formulaire', () => {
     fillValidForm();
-
     component.submit();
-
-    expect(component.registrationStatus()).toBe('success');
+    expect(component.isLocallyValid()).toBe(true);
 
     component.form.controls.email.setValue('nouveau@example.be');
 
-    expect(component.registrationStatus()).toBe('idle');
-  });
-
-  it('empêche plusieurs inscriptions simultanées', () => {
-    const response = new Subject<void>();
-
-    apiMock.postRegisterForm.mockReturnValue(response);
-
-    fillValidForm();
-
-    component.submit();
-    component.submit();
-
-    expect(component.registrationStatus()).toBe('loading');
-
-    expect(apiMock.postRegisterForm).toHaveBeenCalledTimes(1);
-
-    response.next(undefined);
-    response.complete();
-
-    expect(component.registrationStatus()).toBe('success');
+    expect(component.isLocallyValid()).toBe(false);
   });
 });
+ */

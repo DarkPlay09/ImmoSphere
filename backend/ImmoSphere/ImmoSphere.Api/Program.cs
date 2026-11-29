@@ -201,6 +201,7 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAgenceRepository, AgenceRepository>();
 builder.Services.AddScoped<IPasswordResetRepository, PasswordResetRepository>();
 builder.Services.AddScoped<IFaqRepository, FaqRepository>();
+builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
 
 // ==========================================
 // Inscription des services
@@ -212,6 +213,7 @@ builder.Services.AddScoped<IEmailConfirmationService, EmailConfirmationService>(
 builder.Services.AddScoped<IAgenceService, AgenceService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IFaqService, FaqService>();
+builder.Services.AddScoped<IFavoriService, FavoriService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION
@@ -296,6 +298,9 @@ app.UseMiddleware<LogOriginMiddleware>();
 
 // Redirection HTTPS
 app.UseHttpsRedirection();
+
+// Images et autres fichiers publics servis depuis wwwroot
+app.UseStaticFiles();
 
 app.UseRouting();
 
