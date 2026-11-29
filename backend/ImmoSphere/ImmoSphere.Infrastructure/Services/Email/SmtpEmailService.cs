@@ -1,7 +1,9 @@
-using System.Net;
-using System.Net.Mail;
 using ImmoSphere.Domain.Services.Interfaces;
+using MailKit;
+using MailKit.Net.Smtp;
+using MailKit.Security;
 using Microsoft.Extensions.Configuration;
+using MimeKit;
 
 namespace ImmoSphere.Infrastructure.Services.Email;
 
@@ -20,8 +22,8 @@ public class SmtpEmailService : IEmailService
         string body)
     {
         var host = _configuration["Smtp:Host"]
-                   ?? throw new InvalidOperationException(
-                       "Hôte SMTP non configuré.");
+            ?? throw new InvalidOperationException(
+                "Hôte SMTP non configuré.");
 
         var port = _configuration.GetValue<int>("Smtp:Port");
         var enableSsl = _configuration.GetValue<bool>("Smtp:EnableSsl");
@@ -30,10 +32,10 @@ public class SmtpEmailService : IEmailService
         var password = _configuration["Smtp:Password"];
 
         var from = _configuration["Smtp:From"]
-                   ?? "noreply@immosphere.local";
+            ?? "noreply@immosphere.local";
 
         var fromName = _configuration["Smtp:FromName"]
-                       ?? "ImmoSphere";
+            ?? "ImmoSphere";
 
         if (string.IsNullOrWhiteSpace(username) !=
             string.IsNullOrWhiteSpace(password))
@@ -42,30 +44,36 @@ public class SmtpEmailService : IEmailService
                 "L'authentification SMTP est incomplète.");
         }
 
-        using var smtpClient = new SmtpClient(host, port)
+        var message = new MimeMessage();
+
+        message.From.Add(new MailboxAddress(fromName, from));
+        message.To.Add(MailboxAddress.Parse(to));
+        message.Subject = subject;
+
+        message.Body = new BodyBuilder
         {
-            EnableSsl = enableSsl,
-            UseDefaultCredentials = false,
-            DeliveryMethod = SmtpDeliveryMethod.Network
-        };
+            HtmlBody = body
+        }.ToMessageBody();
+
+        using var smtpClient = new SmtpClient();
+
+        await smtpClient.ConnectAsync(
+            host,
+            port,
+            enableSsl
+                ? SecureSocketOptions.StartTls
+                : SecureSocketOptions.None);
 
         if (!string.IsNullOrWhiteSpace(username) &&
             !string.IsNullOrWhiteSpace(password))
         {
-            smtpClient.Credentials =
-                new NetworkCredential(username, password);
+            // Authentification explicite AUTH LOGIN pour Brevo.
+            await smtpClient.AuthenticateAsync(
+                new SaslMechanismLogin(username, password));
         }
 
-        using var message = new MailMessage
-        {
-            From = new MailAddress(from, fromName),
-            Subject = subject,
-            Body = body,
-            IsBodyHtml = true
-        };
+        await smtpClient.SendAsync(message);
 
-        message.To.Add(to);
-
-        await smtpClient.SendMailAsync(message);
+        await smtpClient.DisconnectAsync(true);
     }
 }
