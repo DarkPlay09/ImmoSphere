@@ -588,5 +588,16 @@
     "footer": {
       "navigation": "Nützliche Links"
     }
+  },
+  "ui": {
+    "search": {
+      "placeholder": "Suchen...",
+      "label": "Suchen",
+      "clear": "Suche löschen"
+    },
+    "filterTabs": {
+      "label": "Filter",
+      "count": "Anzahl der Elemente: {{count}}"
+    }
   }
 }
