@@ -13,13 +13,13 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { LanguagePickerComponent } from '../../language-picker/language-picker.component';
-import { getProfileInitials } from '../../../shared/utils/profile-initials';
+import { AvatarComponent } from '../../../shared/ui/avatar/avatar.component';
 
 @Component({
   selector: 'app-management-header',
   standalone: true,
 
-  imports: [RouterLink, TranslatePipe, LanguagePickerComponent],
+  imports: [RouterLink, TranslatePipe, LanguagePickerComponent, AvatarComponent],
 
   templateUrl: './management-header.component.html',
   styleUrl: './management-header.component.scss',
@@ -70,12 +70,6 @@ export class ManagementHeaderComponent {
   readonly profileMenuOpen = signal(false);
 
   private readonly profileArea = viewChild<ElementRef<HTMLElement>>('profileArea');
-
-  // ==========================================
-  // INITIALES DU PROFIL
-  // ==========================================
-
-  readonly initials = computed(() => getProfileInitials(this.profileName()));
 
   // ==========================================
   // GESTION DU MENU

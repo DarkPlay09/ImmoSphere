@@ -1,0 +1,123 @@
+﻿:host {
+  display: inline-flex;
+
+  min-width: 0;
+  max-width: 100%;
+
+  vertical-align: middle;
+}
+
+.status-badge {
+  display: inline-flex;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+  max-width: 100%;
+
+  padding: 4px 9px;
+
+  align-items: center;
+
+  gap: 5px;
+
+  border-radius: 999px;
+
+  font-family: Manrope, Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+
+  line-height: 16px;
+
+  // ==========================================
+  // TAILLES
+  // ==========================================
+
+  &--medium {
+    padding: 5px 12px;
+
+    gap: 6px;
+
+    font-size: 12px;
+
+    line-height: 18px;
+  }
+
+  // ==========================================
+  // VARIANTES
+  // ==========================================
+
+  &[data-tone='primary'] {
+    background: #f1e8f4;
+
+    color:
+      var(--management-primary, #521453);
+  }
+
+  &[data-tone='neutral'] {
+    background: #eeeaf0;
+
+    color: #655a64;
+  }
+
+  &[data-tone='success'] {
+    background: #e5f5eb;
+
+    color: #21633f;
+  }
+
+  &[data-tone='warning'] {
+    background: #eae5cc;
+
+    color: #716533;
+  }
+
+  &[data-tone='danger'] {
+    background: #fbd9d7;
+
+    color:
+      var(--management-danger, #b42318);
+  }
+
+  // ==========================================
+  // INDICATEUR
+  // ==========================================
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+
+    flex: 0 0 6px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+  }
+
+  // ==========================================
+  // ICÔNE
+  // ==========================================
+
+  &__icon {
+    width: 13px;
+    height: 13px;
+
+    flex: 0 0 13px;
+
+    background: currentColor;
+
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+
+  // ==========================================
+  // LIBELLÉ
+  // ==========================================
+
+  &__label {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,117 @@
+﻿:host {
+  display: inline-flex;
+
+  --avatar-default-size: 32px;
+  --avatar-default-font-size: 11px;
+
+  width:
+    var(--avatar-size, var(--avatar-default-size));
+
+  height:
+    var(--avatar-size, var(--avatar-default-size));
+
+  flex-shrink: 0;
+
+  vertical-align: middle;
+}
+
+// ==========================================
+// TAILLES
+// ==========================================
+
+:host([data-size='sm']) {
+  --avatar-default-size: 24px;
+  --avatar-default-font-size: 9px;
+}
+
+:host([data-size='md']) {
+  --avatar-default-size: 32px;
+  --avatar-default-font-size: 11px;
+}
+
+:host([data-size='lg']) {
+  --avatar-default-size: 44px;
+  --avatar-default-font-size: 14px;
+}
+
+:host([data-size='xl']) {
+  --avatar-default-size: 56px;
+  --avatar-default-font-size: 18px;
+}
+
+// ==========================================
+// AVATAR
+// ==========================================
+
+.avatar {
+  display: flex;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  height: 100%;
+
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border-radius: 50%;
+
+  background:
+    var(--avatar-background, var(--management-primary, #521453));
+
+  color:
+    var(--avatar-color, #fff);
+
+  font-family: Manrope, Inter, sans-serif;
+
+  font-size:
+    var(--avatar-font-size, var(--avatar-default-font-size));
+
+  font-weight: 700;
+
+  line-height: 1;
+
+  // ==========================================
+  // IMAGE
+  // ==========================================
+
+  &__image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+  }
+
+  // ==========================================
+  // INITIALES
+  // ==========================================
+
+  &__initials {
+    max-width: 100%;
+
+    overflow: hidden;
+
+    white-space: nowrap;
+
+    text-overflow: clip;
+  }
+}
+
+// ==========================================
+// FORME CARRÉE
+// ==========================================
+
+:host(.is-square) {
+  .avatar {
+    border-radius:
+      var(--management-radius-md, 8px);
+  }
+
+  .avatar__image {
+    object-fit: contain;
+  }
+}

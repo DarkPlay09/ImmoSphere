@@ -1,0 +1,33 @@
+﻿<span
+  class="status-badge"
+
+  [attr.data-tone]="tone()"
+
+  [class.status-badge--medium]="size() === 'md'"
+>
+
+  @if (iconSrc(); as icon) {
+
+    <span
+      class="status-badge__icon"
+
+      [style.mask-image]="'url(' + icon + ')'"
+
+      aria-hidden="true"
+    ></span>
+
+  } @else if (showDot()) {
+
+    <span
+      class="status-badge__dot"
+
+      aria-hidden="true"
+    ></span>
+
+  }
+
+  <span class="status-badge__label">
+    {{ labelKey() | translate: labelParams() }}
+  </span>
+
+</span>

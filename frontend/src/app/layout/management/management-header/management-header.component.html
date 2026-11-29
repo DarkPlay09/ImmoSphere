@@ -87,12 +87,13 @@
         (click)="toggleProfileMenu()"
       >
 
-        <span
+        <app-avatar
           class="management-header__avatar"
-          aria-hidden="true"
-        >
-          {{ initials() }}
-        </span>
+
+          [name]="profileName()"
+
+          size="md"
+        />
 
         <span class="management-header__profile-name">
           {{ profileName() }}
