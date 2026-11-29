@@ -1,0 +1,370 @@
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+
+  container-type: inline-size;
+}
+
+.pagination {
+  display: flex;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 16px;
+
+  color:
+    var(--management-text, #1b1b20);
+
+  font-family: Manrope, Inter, sans-serif;
+
+  // ==========================================
+  // RÉSUMÉ DES RÉSULTATS
+  // ==========================================
+
+  &__summary {
+    margin: 0;
+
+    color:
+      var(--management-muted, #655a64);
+
+    font-size: 12px;
+    font-weight: 500;
+
+    line-height: 18px;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+  }
+
+  // ==========================================
+  // NAVIGATION
+  // ==========================================
+
+  &__navigation {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 4px;
+  }
+
+  // ==========================================
+  // BOUTONS
+  // ==========================================
+
+  &__button {
+    display: inline-flex;
+
+    box-sizing: border-box;
+
+    min-width: 32px;
+    height: 32px;
+
+    padding: 0 8px;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border: 1px solid
+    var(--management-border, #e5dce6);
+
+    border-radius:
+      var(--management-radius-md, 8px);
+
+    background:
+      var(--management-surface, #fff);
+
+    color:
+      var(--management-primary, #521453);
+
+    font: inherit;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    line-height: 18px;
+
+    font-variant-numeric: tabular-nums;
+
+    cursor: pointer;
+
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+
+    svg {
+      flex-shrink: 0;
+    }
+
+    &:hover:not(:disabled):not(.is-active) {
+
+      border-color:
+        var(--management-primary, #521453);
+
+      background:
+        var(--management-surface-alt, #f1e8f4);
+
+      color:
+        var(--management-primary, #521453);
+    }
+
+    &:focus-visible {
+      outline: 2px solid
+      var(--management-primary, #521453);
+
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+
+      cursor: not-allowed;
+    }
+  }
+
+  // ==========================================
+  // NUMÉROS DE PAGES
+  // ==========================================
+
+  &__button--number {
+    color:
+      var(--management-text, #1b1b20);
+  }
+
+  // ==========================================
+  // PAGE ACTIVE
+  // ==========================================
+
+  &__button.is-active {
+    border-color:
+      var(--management-primary, #521453);
+
+    background:
+      var(--management-primary, #521453);
+
+    color: #fff;
+
+    font-weight: 700;
+
+    cursor: default;
+  }
+
+  &__button.is-active:disabled {
+    opacity: 0.8;
+  }
+
+  // ==========================================
+  // ELLIPSES
+  // ==========================================
+
+  &__ellipsis {
+    display: inline-flex;
+
+    min-width: 20px;
+    height: 32px;
+
+    align-items: center;
+    justify-content: center;
+
+    color:
+      var(--management-muted, #655a64);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    user-select: none;
+  }
+
+  // ==========================================
+  // NOMBRE DE RÉSULTATS PAR PAGE
+  // ==========================================
+
+  &__page-size {
+    display: flex;
+
+    flex-shrink: 0;
+
+    align-items: center;
+
+    gap: 8px;
+  }
+
+  &__page-size-label {
+    color:
+      var(--management-muted, #655a64);
+
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  // ==========================================
+  // SELECT
+  // ==========================================
+
+  &__select {
+    min-width: 64px;
+
+    border: 1px solid
+    var(--management-border, #e5dce6);
+
+    border-radius:
+      var(--management-radius-md, 8px);
+
+    background:
+      var(--management-surface, #fff);
+
+    --select-trigger-padding: 6px 10px;
+
+    --select-trigger-gap: 8px;
+
+    --select-trigger-min-height: 30px;
+
+    --select-trigger-color:
+      var(--management-text, #1b1b20);
+
+    --select-trigger-font:
+      600 12px / 18px Manrope, Inter, sans-serif;
+
+    --select-options-min-width: 80px;
+
+    --select-options-z-index: 10;
+
+    --select-options-font:
+      500 12px / 18px Manrope, Inter, sans-serif;
+
+    --select-option-active-background:
+      var(--management-primary, #521453);
+
+    --select-option-hover-background:
+      var(--management-surface-alt, #f1e8f4);
+
+    --select-option-hover-color:
+      var(--management-primary, #521453);
+
+    --select-focus-color:
+      var(--management-primary, #521453);
+
+    &:hover {
+      border-color:
+        var(--management-primary, #521453);
+    }
+  }
+
+  // ==========================================
+  // SELECT DÉSACTIVÉ
+  // ==========================================
+
+  &__size-disabled {
+    display: inline-flex;
+
+    box-sizing: border-box;
+
+    min-width: 64px;
+    min-height: 32px;
+
+    padding: 6px 10px;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    border: 1px solid
+    var(--management-border, #e5dce6);
+
+    border-radius:
+      var(--management-radius-md, 8px);
+
+    background:
+      var(--management-surface, #fff);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    opacity: 0.5;
+
+    cursor: not-allowed;
+  }
+}
+
+// ==========================================
+// CONTENEUR DE LARGEUR RÉDUITE
+// ==========================================
+
+@container (max-width: 850px) {
+  .pagination {
+
+    justify-content: space-between;
+
+    &__navigation {
+      order: 3;
+
+      width: 100%;
+    }
+
+    &__page-size {
+      margin-left: auto;
+    }
+  }
+}
+
+// ==========================================
+// MOBILE
+// ==========================================
+
+@container (max-width: 480px) {
+  .pagination {
+
+    justify-content: center;
+
+    gap: 12px;
+
+    &__summary {
+      width: 100%;
+
+      text-align: center;
+    }
+
+    &__page-size {
+      margin-left: 0;
+    }
+
+    &__button--edge {
+      display: none;
+    }
+
+    &__button {
+      min-width: 36px;
+      height: 36px;
+    }
+  }
+}
+
+// ==========================================
+// ACCESSIBILITÉ
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .pagination__button {
+    transition: none;
+  }
+}

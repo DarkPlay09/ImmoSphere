@@ -611,6 +611,17 @@
       "loading": "Loading data...",
       "emptyTitle": "No results",
       "emptyDescription": "No data to display."
+    },
+    "pagination": {
+      "label": "Pagination",
+      "summary": "Showing {{first}} to {{last}} of {{total}} results",
+      "noResults": "No results",
+      "perPage": "Per page",
+      "first": "First page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "last": "Last page",
+      "goToPage": "Go to page {{page}}"
     }
   }
 }

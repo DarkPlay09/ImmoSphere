@@ -611,6 +611,17 @@
       "loading": "Gegevens laden...",
       "emptyTitle": "Geen resultaten",
       "emptyDescription": "Geen gegevens om weer te geven."
+    },
+    "pagination": {
+      "label": "Paginering",
+      "summary": "{{first}} tot {{last}} van {{total}} resultaten",
+      "noResults": "Geen resultaten",
+      "perPage": "Per pagina",
+      "first": "Eerste pagina",
+      "previous": "Vorige pagina",
+      "next": "Volgende pagina",
+      "last": "Laatste pagina",
+      "goToPage": "Ga naar pagina {{page}}"
     }
   }
 }
