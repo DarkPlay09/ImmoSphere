@@ -42,7 +42,9 @@
               class="property-detail__sidebar"
               [attr.aria-label]="'propertyDetail.page.servicesLabel' | translate"
             >
-              <app-property-appointment-card />
+              <app-property-appointment-card
+                [propertyId]="currentState.property.id"
+              />
               <app-property-loan-simulation />
             </aside>
           </div>

@@ -7,6 +7,12 @@ public class RendezVousEntity
 {
     public int Id { get; set; }
     public DateTime DateHeure { get; set; }
+    
+    public int? DureeMinutes { get; set; }
+    
+    public int? DisponibiliteId { get; set; }
+
+    public DisponibiliteEntity? Disponibilite { get; set; }
 
     // Relations EF Core (choix à vérifier contre le MLD Looping)
     public int? BienId { get; set; }

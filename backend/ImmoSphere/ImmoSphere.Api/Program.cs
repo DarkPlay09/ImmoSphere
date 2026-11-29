@@ -202,6 +202,11 @@ builder.Services.AddScoped<IAgenceRepository, AgenceRepository>();
 builder.Services.AddScoped<IPasswordResetRepository, PasswordResetRepository>();
 builder.Services.AddScoped<IFaqRepository, FaqRepository>();
 builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
+builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
+builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
+builder.Services.AddScoped<IRendezVousService, RendezVousService>();
+
+builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
 
 // ==========================================
 // Inscription des services

@@ -446,8 +446,36 @@
       "showLess": "Minder tonen"
     },
     "appointment": {
+      "locale": "nl-BE",
       "title": "Een bezoek plannen",
-      "description": "Binnenkort kunt u een datum kiezen om dit pand te bezoeken."
+      "description": "Kies een datum om dit pand te bezoeken.",
+      "loading": "Beschikbare tijdstippen laden...",
+      "error": "De beschikbare tijdstippen konden niet worden geladen.",
+      "retry": "Opnieuw proberen",
+      "noAvailability": "Er zijn momenteel geen tijdstippen beschikbaar.",
+      "selectDate": "Kies een datum",
+      "selectTime": "Beschikbare tijdstippen",
+      "duration": "Duur van het bezoek: {{minutes}} minuten",
+      "selectSlotHint": "Selecteer een beschikbaar tijdstip.",
+      "request": "Een bezoek aanvragen",
+      "confirmationHint": "Uw aanvraag wordt aan de adverteerder voorgelegd.",
+      "submitting": "Aanvraag verzenden...",
+      "checkingSession": "Sessie controleren...",
+      "retrySession": "Sessie opnieuw controleren",
+      "loginRequired": "Meld u aan om te reserveren",
+      "bookingSuccess": "Uw aanvraag is succesvol verzonden. Uw tijdstip is gereserveerd in afwachting van de bevestiging door de adverteerder.",
+      "errors": {
+        "generic": "De afspraak kon niet worden gemaakt. Probeer het opnieuw.",
+        "sessionExpired": "Uw sessie is verlopen. Meld u opnieuw aan.",
+        "slotUnavailable": "Dit tijdstip is niet meer beschikbaar. Kies een ander tijdstip.",
+        "ownProperty": "U kunt geen bezoek aan uw eigen pand reserveren.",
+        "advertiserUnavailable": "Voor dit pand kan momenteel geen bezoek worden gereserveerd.",
+        "propertyNotFound": "Dit pand is niet meer beschikbaar.",
+        "profileNotFound": "Uw gebruikersprofiel kon niet worden gevonden.",
+        "invalidIdentifier": "Het geselecteerde tijdstip is ongeldig.",
+        "accessDenied": "U bent niet gemachtigd om deze reservering te maken.",
+        "uncertain": "Het resultaat van uw aanvraag kon niet worden bevestigd. Controleer uw afspraken voordat u het opnieuw probeert."
+      }
     },
     "virtualTour": {
       "title": "Meeslepende 360°-rondleiding",
