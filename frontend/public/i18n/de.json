@@ -1,5 +1,7 @@
 {
   "navbar": {
+    "account": "Mein Konto",
+    "retrySession": "Erneut versuchen",
     "navigationLabel": "Hauptnavigation",
     "logoAlt": "ImmoSphere — Immobilienübersicht",
     "buy": "Kaufen",
@@ -22,7 +24,9 @@
     },
     "logout": "Abmelden",
     "loggingOut": "Abmeldung läuft...",
-    "logoutError": "Abmeldung fehlgeschlagen. Bitte erneut versuchen."
+    "logoutError": "Abmeldung fehlgeschlagen. Bitte erneut versuchen.",
+    "openMenu": "Navigationsmenü öffnen",
+    "closeMenu": "Navigationsmenü schließen"
   },
   "footer": {
     "description": "Die Immobilienplattform für Belgien. Transparenz, notarielle Genauigkeit und zertifizierte Transaktionen.",
@@ -63,6 +67,26 @@
       "privacy": "Datenschutz",
       "locale": "Belgien (DE)"
     },
+    "login": {
+      "title": "Willkommen zurück!",
+      "subtitle": "Melden Sie sich bei ImmoSphere an, um Ihre Immobilien und Favoriten zu sehen.",
+      "email": "E-Mail-Adresse",
+      "emailPlaceholder": "sie@beispiel.be",
+      "password": "Passwort",
+      "passwordPlaceholder": "Ihr Passwort",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen",
+      "forgotPassword": "Passwort vergessen?",
+      "rememberMe": "Angemeldet bleiben",
+      "submit": "Anmelden",
+      "noAccount": "Noch kein Konto?",
+      "createAccount": "Konto erstellen",
+      "backendPending": "Das Formular ist bereit. Die Anmeldung wird nach der API-Anbindung verfügbar sein.",
+      "errors": {
+        "required": "Dieses Feld ist erforderlich.",
+        "email": "Geben Sie eine gültige E-Mail-Adresse ein."
+      }
+    },
     "register": {
       "title": "Konto erstellen",
       "subtitle": "Werden Sie Teil von ImmoSphere und verwalten Sie Ihr Immobilienvorhaben mit wenigen Klicks.",
@@ -99,6 +123,62 @@
         "upper": "Ein Großbuchstabe",
         "digit": "Eine Zahl",
         "lower": "Ein Kleinbuchstabe"
+      },
+      "forgotPassword": {
+        "title": "Passwort vergessen?",
+        "subtitle": "Geben Sie die E-Mail-Adresse ein, die mit Ihrem Konto verknüpft ist. Wir senden Ihnen einen 6-stelligen Bestätigungscode, um Ihr Passwort zurückzusetzen.",
+        "email": "E-Mail-Adresse des Kontos",
+        "emailPlaceholder": "email@beispiel.be",
+        "submit": "Code senden",
+        "submitting": "Wird gesendet...",
+        "backToLogin": "Zurück zur Anmeldung",
+        "errors": {
+          "required": "Die E-Mail-Adresse ist erforderlich.",
+          "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+          "server": "Der Code kann derzeit nicht gesendet werden. Bitte versuchen Sie es erneut.",
+          "network": "Verbindung zum Server nicht möglich. Überprüfen Sie Ihre Internetverbindung.",
+          "rateLimit": "Es wurden zu viele Anfragen gestellt. Bitte warten Sie einige Minuten, bevor Sie es erneut versuchen."
+        }
+      },
+      "passwordConfirmation": {
+        "title": "Überprüfen Sie Ihren Posteingang",
+        "subtitle": "Geben Sie den 6-stelligen Bestätigungscode ein, der an Ihre E-Mail-Adresse gesendet wurde, um mit dem Zurücksetzen Ihres Passworts fortzufahren.",
+        "emailLabel": "E-Mail-Adresse zur Wiederherstellung",
+        "codeLabel": "Bestätigungscode",
+        "digitLabel": "Ziffer {{index}} von {{total}}",
+        "submit": "Code bestätigen",
+        "submitting": "Code wird überprüft...",
+        "resend": "Code erneut senden",
+        "requestNewCode": "Neuen Code anfordern",
+        "errors": {
+          "invalidCode": "Der Code ist ungültig oder abgelaufen. Überprüfen Sie den eingegebenen Code oder fordern Sie einen neuen an.",
+          "invalidData": "Die übermittelten Daten sind ungültig. Bitte starten Sie den Vorgang erneut.",
+          "missingEmail": "Die E-Mail-Adresse zur Wiederherstellung fehlt. Bitte starten Sie den Vorgang erneut.",
+          "network": "Verbindung zum Server nicht möglich. Überprüfen Sie Ihre Internetverbindung.",
+          "server": "Bei der Überprüfung des Codes ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+        }
+      },
+      "resetPassword": {
+        "title": "Wählen Sie ein neues Passwort",
+        "subtitle": "Verwenden Sie zur Sicherheit Ihres Kontos ein Passwort, das sich von Ihren bisherigen Passwörtern unterscheidet.",
+        "password": "Neues Passwort",
+        "confirmPassword": "Neues Passwort bestätigen",
+        "submit": "Mein Passwort ändern",
+        "submitting": "Passwort wird geändert...",
+        "missingCode": "Der Code zum Zurücksetzen fehlt. Bitte fordern Sie einen neuen Code an.",
+        "requestNewCode": "Neuen Code anfordern",
+        "errors": {
+          "requiredPassword": "Bitte geben Sie ein neues Passwort ein.",
+          "passwordRules": "Das Passwort erfüllt nicht alle Sicherheitsanforderungen.",
+          "requiredConfirmation": "Bitte bestätigen Sie Ihr neues Passwort.",
+          "mismatch": "Die Passwörter stimmen nicht überein.",
+          "invalidCode": "Der Code zum Zurücksetzen ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen Code an.",
+          "invalidPassword": "Das neue Passwort erfüllt nicht die Sicherheitsanforderungen des Servers.",
+          "invalidData": "Die übermittelten Daten sind ungültig. Bitte starten Sie den Vorgang erneut.",
+          "network": "Verbindung zum Server nicht möglich. Überprüfen Sie Ihre Internetverbindung.",
+          "rateLimit": "Zu viele Versuche. Bitte warten Sie einige Minuten, bevor Sie es erneut versuchen.",
+          "server": "Beim Zurücksetzen Ihres Passworts ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+        }
       },
       "errors": {
         "required": "Dieses Feld ist erforderlich.",

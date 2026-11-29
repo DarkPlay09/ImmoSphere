@@ -25,6 +25,39 @@ export const routes: Routes = [
       import('./features/auth/pages/register/register.component').then((m) => m.RegisterComponent),
   },
   {
+    path: 'login',
+    loadComponent: () =>
+      import('./features/auth/pages/login/login.component').then((m) => m.LoginComponent),
+  },
+  {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./features/auth/pages/forgot-password/forgot-password.component').then(
+        (m) => m.ForgotPasswordComponent,
+      ),
+  },
+  {
+    path: 'forgot-password/confirmation',
+    loadComponent: () =>
+      import('./features/auth/pages/forgot-password-confirmation/forgot-password-confirmation.component').then(
+        (m) => m.ForgotPasswordConfirmationComponent,
+      ),
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./features/auth/pages/reset-password/reset-password.component').then(
+        (m) => m.ResetPasswordComponent,
+      ),
+  },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./features/auth/pages/login/login.component').then(
+        (m) => m.LoginComponent,
+      ),
+  },
+  {
     path: '',
     component: MainLayoutComponent,
     children: [

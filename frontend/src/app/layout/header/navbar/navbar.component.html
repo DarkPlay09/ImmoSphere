@@ -3,13 +3,47 @@
   <nav
     class="navbar__navigation"
     [attr.aria-label]="'navbar.navigationLabel' | translate"
+    (keydown.escape)="closeMobileMenuOnEscape($event, mobileToggle)"
   >
-    <a class="navbar__logo" routerLink="/">
+    <a
+      class="navbar__logo"
+      routerLink="/"
+      (click)="closeMobileMenu()"
+    >
       <img
         src="logo/logo-immosphere.png"
         [alt]="'navbar.logoAlt' | translate"
       />
     </a>
+
+    <button
+      #mobileToggle
+      class="navbar__mobile-toggle"
+      type="button"
+      aria-controls="navbar-menu"
+      [attr.aria-expanded]="isMobileMenuOpen()"
+      [attr.aria-label]="
+    (
+      isMobileMenuOpen()
+        ? 'navbar.closeMenu'
+        : 'navbar.openMenu'
+    ) | translate
+  "
+      (click)="toggleMobileMenu()"
+    >
+  <span
+    class="material-symbols-outlined"
+    aria-hidden="true"
+  >
+    {{ isMobileMenuOpen() ? 'close' : 'menu' }}
+  </span>
+    </button>
+
+    <div
+      id="navbar-menu"
+      class="navbar__menu"
+      [class.navbar__menu--open]="isMobileMenuOpen()"
+    >
 
     <ul class="navbar__links">
       @for (link of navigationLinks; track link.id) {
@@ -21,6 +55,7 @@
               [queryParams]="link.queryParams"
               routerLinkActive="navbar__link--active"
               ariaCurrentWhenActive="page"
+              (click)="closeMobileMenu()"
             >
               {{ ('navbar.' + link.id) | translate }}
             </a>
@@ -70,55 +105,40 @@
 
       <span class="navbar__divider" aria-hidden="true"></span>
 
-      @if (session.status() !== 'loading') {
-        @if (isLoggedIn()) {
-          <span
-            class="navbar__login navbar__account"
-            [attr.title]="session.user()?.email"
-          >
-            {{ 'navbar.account' | translate }}
-          </span>
-
-          <button
-            class="navbar__login navbar__logout"
-            type="button"
-            (click)="logout()"
-            [disabled]="isLoggingOut()"
-            [attr.aria-busy]="isLoggingOut()"
-          >
-            {{
-              (isLoggingOut()
-                ? 'navbar.loggingOut'
-                : 'navbar.logout') | translate
-            }}
-          </button>
-
-          @if (logoutFailed()) {
-            <span
-              class="navbar__logout-error"
-              role="alert"
-            >
-              {{ 'navbar.logoutError' | translate }}
-            </span>
-          }
-        } @else {
-          <button
-            class="navbar__login"
-            type="button"
-            (click)="goToLogin()"
-          >
-            {{ 'navbar.login' | translate }}
-          </button>
-        }
+      @if (isLoggedIn()) {
+        <app-account-menu
+          [email]="session.user()?.email ?? ''"
+          [isLoggingOut]="isLoggingOut()"
+          [logoutFailed]="logoutFailed()"
+          (logoutRequested)="logout()"
+        />
+      } @else if (session.status() === 'anonymous') {
+        <button
+          class="navbar__login"
+          type="button"
+          (click)="goToLogin()"
+        >
+          {{ 'navbar.login' | translate }}
+        </button>
+      } @else if (session.status() === 'error') {
+        <button
+          class="navbar__login"
+          type="button"
+          (click)="retrySession()"
+        >
+          {{ 'navbar.retrySession' | translate }}
+        </button>
       }
 
       <button
         class="navbar__publish"
         type="button"
-        (click)="publishRequested.emit()"
+        (click)="closeMobileMenu(); publishRequested.emit()"
       >
         {{ 'navbar.publish' | translate }}
       </button>
+    </div>
+
     </div>
   </nav>
 </header>

@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, computed, inject, output, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { finalize } from 'rxjs';
@@ -6,13 +6,20 @@ import { finalize } from 'rxjs';
 import { LanguagePickerComponent } from '../../language-picker/language-picker.component';
 import { AuthSessionService } from '../../../features/auth/data-access/auth-session.service';
 import { NAVBAR_LINKS } from './data/navbar-links.data';
-
 import { PropertyFavoritesStore } from '../../../shared/properties/data-access/property-favorites.store';
+import { AccountMenuComponent } from '../../../shared/auth/components/account-menu/account-menu.component';
+
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, TranslatePipe, LanguagePickerComponent],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    TranslatePipe,
+    LanguagePickerComponent,
+    AccountMenuComponent,
+  ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
 })
@@ -25,6 +32,9 @@ export class NavbarComponent {
   readonly isLoggedIn = this.session.isAuthenticated;
   readonly isLoggingOut = signal(false);
   readonly logoutFailed = signal(false);
+
+  // Menu mobile
+  readonly isMobileMenuOpen = signal(false);
 
   readonly publishRequested = output<void>();
   readonly navigationLinks = NAVBAR_LINKS;
@@ -67,8 +77,35 @@ export class NavbarComponent {
     return 'favorites.pagePending';
   });
 
+  // Gestion du menu mobile
+  toggleMobileMenu(): void {
+    this.isMobileMenuOpen.update((open) => !open);
+  }
+
+  closeMobileMenu(): void {
+    this.isMobileMenuOpen.set(false);
+  }
+
+  closeMobileMenuOnEscape(event: Event, trigger: HTMLButtonElement): void {
+    if (!this.isMobileMenuOpen()) {
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.closeMobileMenu();
+    trigger.focus();
+  }
+
+  // Authentification
   goToLogin(): void {
-    void this.router.navigate(['/register']);
+    this.closeMobileMenu();
+    void this.router.navigate(['/login']);
+  }
+
+  retrySession(): void {
+    this.session.refresh();
   }
 
   logout(): void {
@@ -93,6 +130,7 @@ export class NavbarComponent {
       });
   }
 
+  // Favoris
   onFavoritesRequested(): void {
     if (this.favoritesDisabled()) {
       return;

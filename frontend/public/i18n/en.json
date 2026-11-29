@@ -1,5 +1,7 @@
 {
   "navbar": {
+    "account": "My account",
+    "retrySession": "Retry session check",
     "navigationLabel": "Main navigation",
     "logoAlt": "ImmoSphere — property listings",
     "buy": "Buy",
@@ -22,7 +24,9 @@
     },
     "logout": "Log out",
     "loggingOut": "Logging out...",
-    "logoutError": "Unable to log out. Please try again."
+    "logoutError": "Unable to log out. Please try again.",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
   },
   "footer": {
     "description": "Belgium’s leading real estate platform. Transparency, notarial accuracy and certified transactions.",
@@ -63,6 +67,26 @@
       "privacy": "Privacy",
       "locale": "Belgium (EN)"
     },
+    "login": {
+      "title": "Welcome back!",
+      "subtitle": "Sign in to ImmoSphere to find your properties and favorites.",
+      "email": "Email address",
+      "emailPlaceholder": "you@example.be",
+      "password": "Password",
+      "passwordPlaceholder": "Your password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "forgotPassword": "Forgot your password?",
+      "rememberMe": "Keep me signed in",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account yet?",
+      "createAccount": "Create an account",
+      "backendPending": "The form is ready. Sign-in will be available once the API is connected.",
+      "errors": {
+        "required": "This field is required.",
+        "email": "Enter a valid email address."
+      }
+    },
     "register": {
       "title": "Create your account",
       "subtitle": "Join ImmoSphere and manage your property journey in just a few clicks.",
@@ -99,6 +123,62 @@
         "upper": "One uppercase",
         "digit": "One number",
         "lower": "One lowercase"
+      },
+      "forgotPassword": {
+        "title": "Forgot your password?",
+        "subtitle": "Enter the email address associated with your account. We will send you a 6-digit confirmation code to reset your password.",
+        "email": "Account email address",
+        "emailPlaceholder": "email@example.com",
+        "submit": "Send code",
+        "submitting": "Sending...",
+        "backToLogin": "Back to login",
+        "errors": {
+          "required": "Email address is required.",
+          "email": "Please enter a valid email address.",
+          "server": "Unable to send the code at the moment. Please try again.",
+          "network": "Unable to connect to the server. Please check your internet connection.",
+          "rateLimit": "Too many requests have been made. Please wait a few minutes before trying again."
+        }
+      },
+      "passwordConfirmation": {
+        "title": "Check your inbox",
+        "subtitle": "Enter the 6-digit confirmation code sent to your email address to continue resetting your password.",
+        "emailLabel": "Recovery email address",
+        "codeLabel": "Confirmation code",
+        "digitLabel": "Digit {{index}} of {{total}}",
+        "submit": "Verify code",
+        "submitting": "Verifying...",
+        "resend": "Resend code",
+        "requestNewCode": "Request a new code",
+        "errors": {
+          "invalidCode": "The code is invalid or has expired. Check the code you entered or request a new one.",
+          "invalidData": "The submitted information is invalid. Please restart the process.",
+          "missingEmail": "The recovery email address is missing. Please restart the process.",
+          "network": "Unable to connect to the server. Please check your internet connection.",
+          "server": "An error occurred while verifying the code. Please try again."
+        }
+      },
+      "resetPassword": {
+        "title": "Choose a new password",
+        "subtitle": "For your account's security, use a password that is different from your previous passwords.",
+        "password": "New password",
+        "confirmPassword": "Confirm new password",
+        "submit": "Change my password",
+        "submitting": "Updating password...",
+        "missingCode": "The reset code is missing. Please request a new code.",
+        "requestNewCode": "Request a new code",
+        "errors": {
+          "requiredPassword": "Please enter a new password.",
+          "passwordRules": "The password does not meet all security requirements.",
+          "requiredConfirmation": "Please confirm your new password.",
+          "mismatch": "The passwords do not match.",
+          "invalidCode": "The reset code is invalid or has expired. Please request a new code.",
+          "invalidPassword": "The new password does not meet the server's security requirements.",
+          "invalidData": "The submitted information is invalid. Please restart the process.",
+          "network": "Unable to connect to the server. Please check your internet connection.",
+          "rateLimit": "Too many attempts. Please wait a few minutes before trying again.",
+          "server": "An error occurred while resetting your password. Please try again."
+        }
       },
       "errors": {
         "required": "This field is required.",

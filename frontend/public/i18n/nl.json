@@ -1,5 +1,7 @@
 {
   "navbar": {
+    "account": "Mijn account",
+    "retrySession": "Opnieuw proberen",
     "navigationLabel": "Hoofdnavigatie",
     "logoAlt": "ImmoSphere — overzicht van het vastgoedaanbod",
     "buy": "Kopen",
@@ -22,7 +24,9 @@
     },
     "logout": "Uitloggen",
     "loggingOut": "Bezig met uitloggen...",
-    "logoutError": "Uitloggen mislukt. Probeer opnieuw."
+    "logoutError": "Uitloggen mislukt. Probeer opnieuw.",
+    "openMenu": "Navigatiemenu openen",
+    "closeMenu": "Navigatiemenu sluiten"
   },
   "footer": {
     "description": "Het toonaangevende vastgoedplatform in België. Transparantie, notariële nauwkeurigheid en gecertificeerde transacties.",
@@ -63,6 +67,26 @@
       "privacy": "Privacy",
       "locale": "België (NL)"
     },
+    "login": {
+      "title": "Welkom terug!",
+      "subtitle": "Meld u aan bij ImmoSphere om uw panden en favorieten terug te vinden.",
+      "email": "E-mailadres",
+      "emailPlaceholder": "u@voorbeeld.be",
+      "password": "Wachtwoord",
+      "passwordPlaceholder": "Uw wachtwoord",
+      "showPassword": "Wachtwoord tonen",
+      "hidePassword": "Wachtwoord verbergen",
+      "forgotPassword": "Wachtwoord vergeten?",
+      "rememberMe": "Aangemeld blijven",
+      "submit": "Aanmelden",
+      "noAccount": "Nog geen account?",
+      "createAccount": "Een account aanmaken",
+      "backendPending": "Het formulier is klaar. Aanmelden is beschikbaar zodra de API is gekoppeld.",
+      "errors": {
+        "required": "Dit veld is verplicht.",
+        "email": "Voer een geldig e-mailadres in."
+      }
+    },
     "register": {
       "title": "Maak uw account aan",
       "subtitle": "Word lid van ImmoSphere en beheer uw vastgoedtraject in enkele klikken.",
@@ -99,6 +123,62 @@
         "upper": "Een hoofdletter",
         "digit": "Een cijfer",
         "lower": "Een kleine letter"
+      },
+      "forgotPassword": {
+        "title": "Wachtwoord vergeten?",
+        "subtitle": "Voer het e-mailadres in dat aan uw account is gekoppeld. Wij sturen u een 6-cijferige bevestigingscode om uw wachtwoord opnieuw in te stellen.",
+        "email": "E-mailadres van uw account",
+        "emailPlaceholder": "email@voorbeeld.be",
+        "submit": "Code verzenden",
+        "submitting": "Bezig met verzenden...",
+        "backToLogin": "Terug naar inloggen",
+        "errors": {
+          "required": "Het e-mailadres is verplicht.",
+          "email": "Voer een geldig e-mailadres in.",
+          "server": "De code kan momenteel niet worden verzonden. Probeer het opnieuw.",
+          "network": "Kan geen verbinding maken met de server. Controleer uw internetverbinding.",
+          "rateLimit": "Er zijn te veel verzoeken ingediend. Wacht enkele minuten voordat u het opnieuw probeert."
+        }
+      },
+      "passwordConfirmation": {
+        "title": "Controleer uw inbox",
+        "subtitle": "Voer de 6-cijferige bevestigingscode in die naar uw e-mailadres is verzonden om verder te gaan met het opnieuw instellen van uw wachtwoord.",
+        "emailLabel": "E-mailadres voor herstel",
+        "codeLabel": "Bevestigingscode",
+        "digitLabel": "Cijfer {{index}} van {{total}}",
+        "submit": "Code verifiëren",
+        "submitting": "Code wordt gecontroleerd...",
+        "resend": "Code opnieuw verzenden",
+        "requestNewCode": "Nieuwe code aanvragen",
+        "errors": {
+          "invalidCode": "De code is ongeldig of verlopen. Controleer de ingevoerde code of vraag een nieuwe aan.",
+          "invalidData": "De verzonden gegevens zijn ongeldig. Begin de procedure opnieuw.",
+          "missingEmail": "Het e-mailadres voor herstel ontbreekt. Begin de procedure opnieuw.",
+          "network": "Kan geen verbinding maken met de server. Controleer uw internetverbinding.",
+          "server": "Er is een fout opgetreden bij het controleren van de code. Probeer het opnieuw."
+        }
+      },
+      "resetPassword": {
+        "title": "Kies een nieuw wachtwoord",
+        "subtitle": "Gebruik voor de veiligheid van uw account een wachtwoord dat verschilt van uw vorige wachtwoorden.",
+        "password": "Nieuw wachtwoord",
+        "confirmPassword": "Bevestig het nieuwe wachtwoord",
+        "submit": "Mijn wachtwoord wijzigen",
+        "submitting": "Wachtwoord wordt gewijzigd...",
+        "missingCode": "De herstelcode ontbreekt. Vraag een nieuwe code aan.",
+        "requestNewCode": "Nieuwe code aanvragen",
+        "errors": {
+          "requiredPassword": "Voer een nieuw wachtwoord in.",
+          "passwordRules": "Het wachtwoord voldoet niet aan alle beveiligingseisen.",
+          "requiredConfirmation": "Bevestig uw nieuwe wachtwoord.",
+          "mismatch": "De wachtwoorden komen niet overeen.",
+          "invalidCode": "De herstelcode is ongeldig of verlopen. Vraag een nieuwe code aan.",
+          "invalidPassword": "Het nieuwe wachtwoord voldoet niet aan de beveiligingseisen van de server.",
+          "invalidData": "De verzonden gegevens zijn ongeldig. Begin de procedure opnieuw.",
+          "network": "Kan geen verbinding maken met de server. Controleer uw internetverbinding.",
+          "rateLimit": "Te veel pogingen. Wacht enkele minuten voordat u het opnieuw probeert.",
+          "server": "Er is een fout opgetreden bij het opnieuw instellen van uw wachtwoord. Probeer het opnieuw."
+        }
       },
       "errors": {
         "required": "Dit veld is verplicht.",

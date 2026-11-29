@@ -3,10 +3,22 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../../environments/environments';
 
 import type { RegistrationFormValue } from '../pages/register/register.component';
+import { LoginFormValue } from '../pages/login/login.component';
 
 export interface VerifyEmailRequest {
   email: string;
   code: string;
+}
+
+export interface ResetPassowrdConfirmationEmail {
+  email: string;
+  code: string;
+}
+
+export interface ResetPasswordRequest {
+  email: string;
+  code: string;
+  newPassword: string;
 }
 
 @Injectable({
@@ -43,11 +55,37 @@ export class AuthApiService {
     });
   }
 
+  postLoginForm(data: LoginFormValue) {
+    return this.http.post(`${environment.apiUrl}/api/auth/login`, data, {
+      withCredentials: true,
+    });
+  }
+
   resendConfirmation(email: string) {
     return this.http.post<{ message: string }>(
       `${environment.apiUrl}/api/auth/resend-confirmation`,
       { email },
       { withCredentials: true },
     );
+  }
+
+  postForgotPassword(email: string) {
+    return this.http.post<{ message: string }>(
+      `${environment.apiUrl}/api/auth/verify-email-pswd`,
+      { email },
+      { withCredentials: true },
+    );
+  }
+
+  postForgotPasswordEmail(data: ResetPassowrdConfirmationEmail) {
+    return this.http.post(`${environment.apiUrl}/api/auth/verify-reset-code`, data, {
+      withCredentials: true,
+    });
+  }
+
+  postResetPassword(data: ResetPasswordRequest) {
+    return this.http.post(`${environment.apiUrl}/api/auth/reset-password`, data, {
+      withCredentials: true,
+    })
   }
 }

@@ -20,7 +20,7 @@
   <section class="auth-shell__panel">
 
     <header class="auth-shell__topbar">
-      <a routerLink="/properties" class="auth-shell__back-link">
+      <a routerLink="/" class="auth-shell__back-link">
         <span aria-hidden="true">
           <!-- insérer le logo -->
         </span>
@@ -41,7 +41,7 @@
         <span aria-hidden="true">·</span>
         <span>{{ 'auth.shell.privacy' | translate }}</span>
         <span aria-hidden="true">·</span>
-        <span>{{ 'auth.shell.locale' | translate }}</span>
+        <app-language-picker variant="footer" />
       </footer>
     }
 
