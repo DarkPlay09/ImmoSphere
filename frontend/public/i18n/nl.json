@@ -494,6 +494,7 @@
       "title": "Meeslepende 360°-rondleiding",
       "description": "Ontdek de ruimtes en indeling vanuit huis.",
       "roomsTitle": "Kamers van het pand",
+      "loadingView": "Kamer laden...",
       "enterFullscreen": "Op volledig scherm weergeven",
       "exitFullscreen": "Volledig scherm afsluiten",
       "placeholder": "De ruimte voor de meeslepende rondleiding is klaar."

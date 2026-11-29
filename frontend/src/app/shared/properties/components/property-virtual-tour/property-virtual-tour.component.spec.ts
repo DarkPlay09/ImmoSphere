@@ -139,6 +139,71 @@ describe('PropertyVirtualTourComponent', () => {
     expect(fixture.componentInstance.selectedView()).toBe(views[1]);
   });
 
+  it('met immédiatement à jour la pièce pendant le chargement du panorama', async () => {
+    const views = [
+      {
+        libelle: 'Séjour',
+        url: '/images/properties/1/360/sejour.jpg',
+        ordre: 1,
+        texteAlternatif: 'Vue panoramique du séjour',
+      },
+      {
+        libelle: 'Cuisine',
+        url: '/images/properties/1/360/cuisine.jpg',
+        ordre: 2,
+        texteAlternatif: 'Vue panoramique de la cuisine',
+      },
+    ];
+    let finishLoading!: (changed: boolean) => void;
+
+    setPanorama.mockReturnValueOnce(
+      new Promise<boolean>((resolve) => {
+        finishLoading = resolve;
+      }),
+    );
+    fixture.componentRef.setInput('views', views);
+    fixture.detectChanges();
+
+    const roomButtons = fixture.nativeElement.querySelectorAll('.virtual-tour__rooms button');
+    roomButtons[1].click();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.selectedView()).toBe(views[1]);
+    expect(fixture.componentInstance.isChangingView()).toBe(true);
+    expect(fixture.nativeElement.querySelector('.virtual-tour__loading')).not.toBeNull();
+
+    finishLoading(true);
+    await fixture.whenStable();
+  });
+
+  it('revient à la pièce précédente si le panorama ne charge pas', async () => {
+    const views = [
+      {
+        libelle: 'Séjour',
+        url: '/images/properties/1/360/sejour.jpg',
+        ordre: 1,
+        texteAlternatif: 'Vue panoramique du séjour',
+      },
+      {
+        libelle: 'Cuisine',
+        url: '/images/properties/1/360/cuisine.jpg',
+        ordre: 2,
+        texteAlternatif: 'Vue panoramique de la cuisine',
+      },
+    ];
+
+    setPanorama.mockResolvedValueOnce(false);
+    fixture.componentRef.setInput('views', views);
+    fixture.detectChanges();
+
+    const roomButtons = fixture.nativeElement.querySelectorAll('.virtual-tour__rooms button');
+    roomButtons[1].click();
+    await fixture.whenStable();
+
+    expect(fixture.componentInstance.selectedView()).toBe(views[0]);
+    expect(fixture.componentInstance.isChangingView()).toBe(false);
+  });
+
   it('affiche la navigation entre les vues uniquement en plein écran', async () => {
     const views = [
       {

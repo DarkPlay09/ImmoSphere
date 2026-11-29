@@ -494,6 +494,7 @@
       "title": "Visite immersive 360°",
       "description": "Explorez les volumes et l’agencement depuis chez vous.",
       "roomsTitle": "Pièces du bien",
+      "loadingView": "Chargement de la pièce...",
       "enterFullscreen": "Afficher en plein écran",
       "exitFullscreen": "Quitter le plein écran",
       "placeholder": "L’emplacement de la visite immersive est prêt."

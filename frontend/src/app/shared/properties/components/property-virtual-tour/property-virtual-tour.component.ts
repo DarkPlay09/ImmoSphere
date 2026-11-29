@@ -62,14 +62,20 @@ export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
+    const previousIndex = this.selectedViewIndex();
+
+    this.selectedViewIndex.set(index);
     this.isChangingView.set(true);
 
     try {
       const panoramaChanged = await this.viewer.setPanorama(view.url);
 
-      if (panoramaChanged) {
-        this.selectedViewIndex.set(index);
+      if (!panoramaChanged) {
+        this.selectedViewIndex.set(previousIndex);
       }
+    } catch (error) {
+      console.error('Impossible de charger la vue 360° sélectionnée :', error);
+      this.selectedViewIndex.set(previousIndex);
     } finally {
       this.isChangingView.set(false);
     }

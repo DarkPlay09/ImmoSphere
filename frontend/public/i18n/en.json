@@ -494,6 +494,7 @@
       "title": "Immersive 360° tour",
       "description": "Explore the space and layout from home.",
       "roomsTitle": "Property rooms",
+      "loadingView": "Loading room...",
       "enterFullscreen": "View in fullscreen",
       "exitFullscreen": "Exit fullscreen",
       "placeholder": "The immersive tour area is ready."

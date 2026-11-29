@@ -93,6 +93,13 @@
             <span aria-hidden="true">›</span>
           </button>
         }
+
+        @if (isChangingView()) {
+          <div class="virtual-tour__loading" role="status" aria-live="polite">
+            <span class="virtual-tour__spinner" aria-hidden="true"></span>
+            {{ 'propertyDetail.virtualTour.loadingView' | translate }}
+          </div>
+        }
       </div>
 
       <aside class="virtual-tour__rooms-panel">
