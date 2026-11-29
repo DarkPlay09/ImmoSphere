@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { FooterComponent } from '../footer/footer.component';
-import { NavbarComponent } from '../Header/Navbar/navbar.component';
+import { NavbarComponent } from '../header/navbar/navbar.component';
 
 @Component({
   selector: 'app-main-layout',
