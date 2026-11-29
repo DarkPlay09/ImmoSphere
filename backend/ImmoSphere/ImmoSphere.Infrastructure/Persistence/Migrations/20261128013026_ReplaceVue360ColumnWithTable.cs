@@ -25,7 +25,6 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     chemin = table.Column<string>(type: "text", nullable: false),
                     ordre = table.Column<int>(type: "integer", nullable: false),
                     texte_alternatif = table.Column<string>(type: "text", nullable: false),
-                    surface = table.Column<decimal>(type: "numeric(10,2)", precision: 10, scale: 2, nullable: true),
                     id_bien = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>

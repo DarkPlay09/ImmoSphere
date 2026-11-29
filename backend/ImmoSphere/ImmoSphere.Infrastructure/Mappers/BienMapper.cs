@@ -100,8 +100,7 @@ public static class BienMapper
                 vue.Libelle,
                 vue.Chemin,
                 vue.Ordre,
-                vue.TexteAlternatif,
-                vue.Surface is decimal surface ? (double)surface : null))
+                vue.TexteAlternatif))
             .ToList();
 
         // TODO : mapper RendezVousEntity vers RendezVous

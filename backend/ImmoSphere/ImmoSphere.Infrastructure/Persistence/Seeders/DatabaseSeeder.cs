@@ -470,11 +470,11 @@ public static class DatabaseSeeder
             db,
             maison360,
             [
-                ("Chambre principale", "/images/properties/demo/360/maison-geraardsbergen-chambre-principale.jpg", 0, "Vue panoramique à 360 degrés de la chambre principale", 36m),
-                ("Chambre avec dressing", "/images/properties/demo/360/maison-geraardsbergen-chambre-dressing.jpg", 1, "Vue panoramique à 360 degrés d'une chambre avec dressing", 29m),
-                ("Cuisine équipée", "/images/properties/demo/360/maison-geraardsbergen-cuisine.jpg", 2, "Vue panoramique à 360 degrés de la cuisine équipée", 19m),
-                ("Salle de bains", "/images/properties/demo/360/maison-geraardsbergen-salle-de-bains.jpg", 3, "Vue panoramique à 360 degrés de la salle de bains", 18.8m),
-                ("Chambre d'invités", "/images/properties/demo/360/maison-geraardsbergen-chambre-invites.jpg", 4, "Vue panoramique à 360 degrés de la chambre d'invités", 28m)
+                ("Chambre principale", "/images/properties/demo/360/maison-geraardsbergen-chambre-principale.jpg", 0, "Vue panoramique à 360 degrés de la chambre principale"),
+                ("Chambre avec dressing", "/images/properties/demo/360/maison-geraardsbergen-chambre-dressing.jpg", 1, "Vue panoramique à 360 degrés d'une chambre avec dressing"),
+                ("Cuisine équipée", "/images/properties/demo/360/maison-geraardsbergen-cuisine.jpg", 2, "Vue panoramique à 360 degrés de la cuisine équipée"),
+                ("Salle de bains", "/images/properties/demo/360/maison-geraardsbergen-salle-de-bains.jpg", 3, "Vue panoramique à 360 degrés de la salle de bains"),
+                ("Chambre d'invités", "/images/properties/demo/360/maison-geraardsbergen-chambre-invites.jpg", 4, "Vue panoramique à 360 degrés de la chambre d'invités")
             ]);
 
         var infoNegociable = await db.InformationsAnnexes.SingleAsync(x => x.Libelle == "Prix négociable");
@@ -604,7 +604,7 @@ public static class DatabaseSeeder
     private static async Task AddVues360IfMissingAsync(
         ApplicationDbContext db,
         BienEntity bien,
-        IEnumerable<(string Libelle, string Chemin, int Ordre, string TexteAlternatif, decimal? Surface)> vues)
+        IEnumerable<(string Libelle, string Chemin, int Ordre, string TexteAlternatif)> vues)
     {
         var vuesExistantes = await db.Vues360
             .Where(vue => vue.BienId == bien.Id)
@@ -629,8 +629,7 @@ public static class DatabaseSeeder
                 Libelle = vue.Libelle,
                 Chemin = vue.Chemin,
                 Ordre = vue.Ordre,
-                TexteAlternatif = vue.TexteAlternatif,
-                Surface = vue.Surface
+                TexteAlternatif = vue.TexteAlternatif
             });
         }
     }

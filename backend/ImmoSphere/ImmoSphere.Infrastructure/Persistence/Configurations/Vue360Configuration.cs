@@ -26,9 +26,6 @@ public class Vue360Configuration : IEntityTypeConfiguration<Vue360Entity>
         builder.Property(e => e.TexteAlternatif)
             .HasColumnName("texte_alternatif")
             .IsRequired();
-        builder.Property(e => e.Surface)
-            .HasColumnName("surface")
-            .HasPrecision(10, 2);
 
         builder.Property(e => e.BienId)
             .HasColumnName("id_bien")

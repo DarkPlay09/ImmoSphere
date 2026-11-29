@@ -7,5 +7,4 @@ public sealed class Vue360ResponseDto
     public string Url { get; init; } = string.Empty;
     public int Ordre { get; init; }
     public string TexteAlternatif { get; init; } = string.Empty;
-    public double? Surface { get; init; }
 }

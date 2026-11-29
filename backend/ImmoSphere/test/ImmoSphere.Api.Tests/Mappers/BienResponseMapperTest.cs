@@ -39,7 +39,6 @@ public sealed class BienResponseMapperTest
         Assert.AreEqual("/images/properties/demo/360/sejour.jpg", response.Vues360[0].Url);
         Assert.AreEqual(0, response.Vues360[0].Ordre);
         Assert.AreEqual("Vue panoramique du séjour", response.Vues360[0].TexteAlternatif);
-        Assert.AreEqual(32d, response.Vues360[0].Surface);
         Assert.AreEqual("Cuisine", response.Vues360[1].Libelle);
         Assert.AreEqual(7, response.NombreFavoris);
         CollectionAssert.AreEqual(
@@ -135,14 +134,12 @@ public sealed class BienResponseMapperTest
                     "Cuisine",
                     "/images/properties/demo/360/cuisine.jpg",
                     1,
-                    "Vue panoramique de la cuisine",
-                    14),
+                    "Vue panoramique de la cuisine"),
                 new Vue360Bien(
                     "Séjour",
                     "/images/properties/demo/360/sejour.jpg",
                     0,
-                    "Vue panoramique du séjour",
-                    32)
+                    "Vue panoramique du séjour")
             ],
             nbFavori = 7,
             AnneeConstruction = 1998,

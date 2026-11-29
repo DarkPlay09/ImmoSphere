@@ -11,7 +11,6 @@ public class Vue360Entity
     public string Chemin { get; set; } = string.Empty;
     public int Ordre { get; set; }
     public string TexteAlternatif { get; set; } = string.Empty;
-    public decimal? Surface { get; set; }
 
     public int BienId { get; set; }
     public BienEntity Bien { get; set; } = null!;

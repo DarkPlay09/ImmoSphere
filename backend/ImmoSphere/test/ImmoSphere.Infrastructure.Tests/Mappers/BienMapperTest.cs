@@ -55,7 +55,6 @@ public sealed class BienMapperTest
         Assert.AreEqual("/images/properties/demo/360/sejour.jpg", bien.Vues360[0].Chemin);
         Assert.AreEqual(0, bien.Vues360[0].Ordre);
         Assert.AreEqual("Vue panoramique du séjour", bien.Vues360[0].TexteAlternatif);
-        Assert.AreEqual(32d, bien.Vues360[0].Surface);
         Assert.AreEqual("Cuisine", bien.Vues360[1].Libelle);
         Assert.AreEqual(1, bien.RendezVous.Count);
         Assert.AreEqual("Confirmé", bien.RendezVous[0].Statut);
@@ -164,16 +163,14 @@ public sealed class BienMapperTest
                     Libelle = "Cuisine",
                     Chemin = "/images/properties/demo/360/cuisine.jpg",
                     Ordre = 1,
-                    TexteAlternatif = "Vue panoramique de la cuisine",
-                    Surface = 14m
+                    TexteAlternatif = "Vue panoramique de la cuisine"
                 },
                 new Vue360Entity
                 {
                     Libelle = "Séjour",
                     Chemin = "/images/properties/demo/360/sejour.jpg",
                     Ordre = 0,
-                    TexteAlternatif = "Vue panoramique du séjour",
-                    Surface = 32m
+                    TexteAlternatif = "Vue panoramique du séjour"
                 }
             ],
             RendezVous =

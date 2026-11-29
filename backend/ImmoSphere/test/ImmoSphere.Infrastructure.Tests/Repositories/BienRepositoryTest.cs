@@ -104,8 +104,7 @@ public sealed class BienRepositoryTest
                 Libelle = "Séjour",
                 Chemin = "/images/properties/demo/360/sejour.jpg",
                 Ordre = 0,
-                TexteAlternatif = "Vue panoramique du séjour",
-                Surface = 32m
+                TexteAlternatif = "Vue panoramique du séjour"
             });
         entity.InformationsAnnexes.Add(
             new BienInformationAnnexeEntity

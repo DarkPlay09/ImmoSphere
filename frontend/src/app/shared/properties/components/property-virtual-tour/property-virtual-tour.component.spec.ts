@@ -70,7 +70,6 @@ describe('PropertyVirtualTourComponent', () => {
         url: '/images/properties/1/360/sejour.jpg',
         ordre: 1,
         texteAlternatif: 'Vue panoramique du séjour',
-        surface: 32,
       },
     ] as const;
 
@@ -103,7 +102,6 @@ describe('PropertyVirtualTourComponent', () => {
         url: '/images/properties/1/360/sejour.jpg',
         ordre: 1,
         texteAlternatif: 'Vue panoramique du séjour',
-        surface: 32,
       },
     ]);
     fixture.detectChanges();
@@ -120,14 +118,12 @@ describe('PropertyVirtualTourComponent', () => {
         url: '/images/properties/1/360/sejour.jpg',
         ordre: 1,
         texteAlternatif: 'Vue panoramique du séjour',
-        surface: 32,
       },
       {
         libelle: 'Cuisine',
         url: '/images/properties/1/360/cuisine.jpg',
         ordre: 2,
         texteAlternatif: 'Vue panoramique de la cuisine',
-        surface: 14,
       },
     ];
 
@@ -150,14 +146,12 @@ describe('PropertyVirtualTourComponent', () => {
         url: '/images/properties/1/360/sejour.jpg',
         ordre: 1,
         texteAlternatif: 'Vue panoramique du séjour',
-        surface: 32,
       },
       {
         libelle: 'Cuisine',
         url: '/images/properties/1/360/cuisine.jpg',
         ordre: 2,
         texteAlternatif: 'Vue panoramique de la cuisine',
-        surface: 14,
       },
     ];
 
@@ -188,7 +182,6 @@ describe('PropertyVirtualTourComponent', () => {
         url: '/images/properties/1/360/sejour.jpg',
         ordre: 1,
         texteAlternatif: 'Vue panoramique du séjour',
-        surface: 32,
       },
     ]);
     fixture.detectChanges();

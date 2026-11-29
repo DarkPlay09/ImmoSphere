@@ -5,6 +5,5 @@ public sealed record Vue360Bien(
     string Libelle,
     string Chemin,
     int Ordre,
-    string TexteAlternatif,
-    double? Surface
+    string TexteAlternatif
 );

@@ -47,8 +47,7 @@ public static class BienResponseMapper
                     Libelle = vue.Libelle,
                     Url = vue.Chemin,
                     Ordre = vue.Ordre,
-                    TexteAlternatif = vue.TexteAlternatif,
-                    Surface = vue.Surface
+                    TexteAlternatif = vue.TexteAlternatif
                 })
                 .ToList(),
             NombreFavoris = bien.nbFavori,

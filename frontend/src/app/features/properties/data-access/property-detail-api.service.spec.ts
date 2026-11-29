@@ -52,7 +52,6 @@ describe('PropertyDetailApiService', () => {
           url: '/images/properties/12/360/sejour.jpg',
           ordre: 1,
           texteAlternatif: 'Vue panoramique du séjour',
-          surface: 32,
         },
       ],
       caracteristiques: {

@@ -3,5 +3,4 @@ export interface Property360View {
   url: string;
   ordre: number;
   texteAlternatif: string;
-  surface: number | null;
 }

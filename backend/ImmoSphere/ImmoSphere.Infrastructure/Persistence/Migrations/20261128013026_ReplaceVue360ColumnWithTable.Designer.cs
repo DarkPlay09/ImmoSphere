@@ -1180,11 +1180,6 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("ordre");
 
-                    b.Property<decimal?>("Surface")
-                        .HasPrecision(10, 2)
-                        .HasColumnType("numeric(10,2)")
-                        .HasColumnName("surface");
-
                     b.Property<string>("TexteAlternatif")
                         .IsRequired()
                         .HasColumnType("text")
