@@ -1,0 +1,63 @@
+<button
+  class="action-button"
+
+  [type]="type()"
+
+  [attr.data-variant]="variant()"
+
+  [attr.data-size]="size()"
+
+  [disabled]="isDisabled()"
+
+  [attr.aria-busy]="loading()"
+
+  (click)="onClick()"
+>
+
+  @if (loading()) {
+
+    <span
+      class="action-button__spinner"
+
+      aria-hidden="true"
+    ></span>
+
+  } @else if (
+    iconSrc() &&
+    iconPosition() === 'start'
+    ) {
+
+    <span
+      class="action-button__icon"
+
+      [style.mask-image]="'url(' + iconSrc() + ')'"
+
+      aria-hidden="true"
+    ></span>
+
+  }
+
+  <span class="action-button__label">
+    {{
+      displayedLabelKey()
+        | translate: labelParams()
+    }}
+  </span>
+
+  @if (
+    !loading() &&
+    iconSrc() &&
+    iconPosition() === 'end'
+    ) {
+
+    <span
+      class="action-button__icon"
+
+      [style.mask-image]="'url(' + iconSrc() + ')'"
+
+      aria-hidden="true"
+    ></span>
+
+  }
+
+</button>
