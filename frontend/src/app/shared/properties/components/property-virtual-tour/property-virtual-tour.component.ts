@@ -4,12 +4,14 @@ import {
   Component,
   computed,
   ElementRef,
+  inject,
   OnDestroy,
   input,
   signal,
   viewChild,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ViewportScroller } from '@angular/common';
+import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { events, Viewer } from '@photo-sphere-viewer/core';
 
@@ -17,12 +19,15 @@ import type { Property360View } from '../../models/property-360-view.model';
 
 @Component({
   selector: 'app-property-virtual-tour',
-  imports: [RouterLink, TranslatePipe],
+  imports: [TranslatePipe],
   templateUrl: './property-virtual-tour.component.html',
   styleUrl: './property-virtual-tour.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
+  private readonly router = inject(Router);
+  private readonly viewportScroller = inject(ViewportScroller);
+
   readonly views = input.required<readonly Property360View[]>();
   readonly variant = input<'detail' | 'showcase'>('detail');
   readonly propertyId = input<number | null>(null);
@@ -99,6 +104,16 @@ export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
 
   toggleFullscreen(): void {
     this.viewer?.toggleFullscreen();
+  }
+
+  async openPropertyDetails(propertyId: number): Promise<void> {
+    const navigationSucceeded = await this.router.navigate(['/properties', propertyId]);
+
+    if (navigationSucceeded) {
+      requestAnimationFrame(() => {
+        this.viewportScroller.scrollToPosition([0, 0]);
+      });
+    }
   }
 
   ngOnDestroy(): void {

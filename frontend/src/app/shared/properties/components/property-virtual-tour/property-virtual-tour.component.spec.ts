@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 
 import { PropertyVirtualTourComponent } from './property-virtual-tour.component';
@@ -57,7 +58,7 @@ describe('PropertyVirtualTourComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [PropertyVirtualTourComponent],
-      providers: [provideTranslateService()],
+      providers: [provideRouter([]), provideTranslateService()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PropertyVirtualTourComponent);

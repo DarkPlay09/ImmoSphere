@@ -137,9 +137,13 @@
             </button>
 
             @if (propertyId(); as id) {
-              <a class="virtual-tour__details" [routerLink]="['/properties', id]">
+              <button
+                type="button"
+                class="virtual-tour__details"
+                (click)="openPropertyDetails(id)"
+              >
                 {{ 'home.virtualTour.viewProperty' | translate }}
-              </a>
+              </button>
             }
           </div>
         }
