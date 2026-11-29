@@ -577,7 +577,10 @@
     "sidebar": {
       "itemCount": "Anzahl der Elemente: {{count}}",
       "verifiedProfile": "Verifiziertes Profil",
-      "managementArea": "Verwaltungsbereich"
+      "managementArea": "Verwaltungsbereich",
+      "navigation": "Navigation",
+      "backToPublic": "Zurück zur öffentlichen Website",
+      "loggingOut": "Abmeldung läuft..."
     }
   }
 }

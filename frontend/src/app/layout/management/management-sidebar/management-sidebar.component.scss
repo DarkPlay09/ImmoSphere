@@ -1,0 +1,173 @@
+﻿:host {
+  display: flex;
+
+  min-width: 0;
+
+  flex: 1;
+  flex-direction: column;
+}
+
+.management-sidebar {
+  display: flex;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+
+  flex: 1;
+  flex-direction: column;
+
+  padding: 20px 16px 16px;
+
+  background:
+    var(--management-surface, #fff);
+
+  color:
+    var(--management-text, #1b1b20);
+
+  font-family: Manrope, Inter, sans-serif;
+
+  &,
+  * {
+    box-sizing: border-box;
+  }
+
+  // ==========================================
+  // PROFIL
+  // ==========================================
+
+  &__profile {
+    margin-bottom: 24px;
+  }
+
+  // ==========================================
+  // NAVIGATION
+  // ==========================================
+
+  &__navigation {
+    display: flex;
+
+    min-width: 0;
+
+    flex: 1;
+    flex-direction: column;
+
+    gap: 20px;
+
+    padding-bottom: 24px;
+  }
+
+  // ==========================================
+  // ACTIONS INFÉRIEURES
+  // ==========================================
+
+  &__actions {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    margin-top: auto;
+
+    padding-top: 16px;
+
+    border-top: 1px solid
+    var(--management-border, #e5dce6);
+  }
+
+  &__action {
+    display: flex;
+
+    width: 100%;
+    min-height: 40px;
+
+    padding: 10px 12px;
+
+    align-items: center;
+
+    gap: 10px;
+
+    border: 0;
+
+    border-radius:
+      var(--management-radius-md, 8px);
+
+    background: transparent;
+
+    color:
+      var(--management-muted, #655a64);
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    line-height: 20px;
+
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+
+    svg {
+      flex-shrink: 0;
+    }
+
+    &:hover:not(:disabled) {
+      background:
+        var(--management-background, #f5f2f9);
+
+      color:
+        var(--management-primary, #521453);
+    }
+
+    &:focus-visible {
+      outline: 2px solid
+      var(--management-primary, #521453);
+
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+
+      cursor: wait;
+    }
+  }
+
+  // ==========================================
+  // DÉCONNEXION
+  // ==========================================
+
+  &__logout {
+    color:
+      var(--management-danger, #b42318);
+
+    &:hover:not(:disabled) {
+      background: #fef2f2;
+
+      color:
+        var(--management-danger, #b42318);
+    }
+  }
+}
+
+// ==========================================
+// RESPONSIVE
+// ==========================================
+
+@media (max-width: 1200px) {
+  .management-sidebar {
+    padding: 16px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .management-sidebar__action {
+    transition: none;
+  }
+}

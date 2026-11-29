@@ -577,7 +577,10 @@
     "sidebar": {
       "itemCount": "Aantal items: {{count}}",
       "verifiedProfile": "Geverifieerd profiel",
-      "managementArea": "Beheeromgeving"
+      "managementArea": "Beheeromgeving",
+      "navigation": "Navigatie",
+      "backToPublic": "Terug naar de openbare website",
+      "loggingOut": "Afmelden..."
     }
   }
 }

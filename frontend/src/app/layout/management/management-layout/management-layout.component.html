@@ -1,21 +1,135 @@
 ﻿<div class="management-layout">
 
-  <div class="management-layout__header">
+  <div
+    #headerArea
+
+    class="management-layout__header"
+
+    [attr.inert]="mobileDrawerOpen() ? '' : null"
+  >
     <ng-content select="[management-header]" />
   </div>
 
-  <aside class="management-layout__sidebar">
-    <ng-content select="[management-sidebar]" />
+  @if (mobileDrawerOpen()) {
+
+    <div
+      class="management-layout__backdrop"
+
+      aria-hidden="true"
+
+      (click)="requestSidebarClose()"
+    ></div>
+
+  }
+
+  <aside
+    id="management-sidebar"
+
+    class="management-layout__sidebar"
+
+    [class.is-open]="mobileDrawerOpen()"
+
+    [attr.role]="isMobile() ? 'presentation' : null"
+
+    [attr.inert]="
+      isMobile() && !mobileDrawerOpen()
+        ? ''
+        : null
+    "
+  >
+
+    <div
+      #sidebarPanel
+
+      class="management-layout__sidebar-panel"
+
+      [attr.role]="
+        mobileDrawerOpen()
+          ? 'dialog'
+          : null
+      "
+
+      [attr.aria-modal]="
+        mobileDrawerOpen()
+          ? 'true'
+          : null
+      "
+
+      [attr.aria-label]="
+        mobileDrawerOpen()
+          ? ('management.sidebar.navigation' | translate)
+          : null
+      "
+
+      (keydown)="onDrawerKeydown($event)"
+    >
+
+      @if (isMobile()) {
+
+        <div class="management-layout__drawer-header">
+
+          <span>
+            {{
+              'management.sidebar.navigation'
+                | translate
+            }}
+          </span>
+
+          <button
+            #closeButton
+
+            type="button"
+
+            class="management-layout__drawer-close"
+
+            [attr.aria-label]="
+              'management.header.closeMenu'
+                | translate
+            "
+
+            (click)="requestSidebarClose()"
+          >
+
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6L18 18M18 6L6 18" />
+            </svg>
+
+          </button>
+
+        </div>
+
+      }
+
+      <ng-content select="[management-sidebar]" />
+
+    </div>
+
   </aside>
 
   <main
     id="management-main-content"
+
     class="management-layout__content"
+
+    [attr.inert]="mobileDrawerOpen() ? '' : null"
   >
     <ng-content />
   </main>
 
-  <div class="management-layout__footer">
+  <div
+    class="management-layout__footer"
+
+    [attr.inert]="mobileDrawerOpen() ? '' : null"
+  >
     <ng-content select="[management-footer]" />
   </div>
 

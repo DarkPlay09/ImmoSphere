@@ -1,0 +1,147 @@
+﻿<div class="management-sidebar">
+
+  <div class="management-sidebar__profile">
+
+    <app-management-sidebar-profile
+      [name]="profile().name"
+      [roleKey]="profile().roleKey"
+      [subtitleKey]="profile().subtitleKey ?? null"
+      [imageSrc]="profile().imageSrc ?? null"
+      [avatarShape]="profile().avatarShape ?? 'circle'"
+      [verified]="profile().verified ?? false"
+    />
+
+  </div>
+
+  <nav
+    class="management-sidebar__navigation"
+
+    [attr.aria-label]="
+      'management.sidebar.navigation' | translate
+    "
+  >
+
+    @for (section of sections(); track section.id) {
+
+      <app-management-sidebar-section
+        [titleKey]="section.titleKey"
+      >
+
+        @for (link of section.links; track link.id) {
+
+          <app-management-sidebar-link
+            [labelKey]="link.labelKey"
+            [route]="link.route"
+            [iconSrc]="link.iconSrc ?? null"
+            [exact]="link.exact ?? true"
+            [disabled]="link.disabled ?? false"
+            [count]="link.count ?? null"
+            [badgeTone]="link.badgeTone ?? 'primary'"
+            (linkSelected)="onLinkSelected()"
+          />
+
+        }
+
+      </app-management-sidebar-section>
+
+    }
+
+  </nav>
+
+  @if (showPublicLink() || showLogout()) {
+
+    <div class="management-sidebar__actions">
+
+      @if (showPublicLink()) {
+
+        <a
+          class="
+            management-sidebar__action
+            management-sidebar__public-link
+          "
+
+          [routerLink]="publicRoute()"
+
+          (click)="onPublicLinkClick($event)"
+        >
+
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M19 12H5" />
+            <path d="M12 19L5 12L12 5" />
+          </svg>
+
+          <span>
+            {{
+              'management.sidebar.backToPublic'
+                | translate
+            }}
+          </span>
+
+        </a>
+
+      }
+
+      @if (showLogout()) {
+
+        <button
+          type="button"
+
+          class="
+            management-sidebar__action
+            management-sidebar__logout
+          "
+
+          [disabled]="logoutPending()"
+
+          [attr.aria-busy]="logoutPending()"
+
+          (click)="requestLogout()"
+        >
+
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 17L15 12L10 7" />
+            <path d="M15 12H3" />
+            <path
+              d="M14 3H19A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H14"
+            />
+          </svg>
+
+          <span>
+            {{
+              (
+                logoutPending()
+                  ? 'management.sidebar.loggingOut'
+                  : 'management.header.logout'
+              ) | translate
+            }}
+          </span>
+
+        </button>
+
+      }
+
+    </div>
+
+  }
+
+</div>

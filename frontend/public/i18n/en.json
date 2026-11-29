@@ -577,7 +577,10 @@
     "sidebar": {
       "itemCount": "Number of items: {{count}}",
       "verifiedProfile": "Verified profile",
-      "managementArea": "Management area"
+      "managementArea": "Management area",
+      "navigation": "Navigation",
+      "backToPublic": "Back to the public website",
+      "loggingOut": "Logging out..."
     }
   }
 }
