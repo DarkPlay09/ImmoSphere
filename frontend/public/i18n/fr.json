@@ -581,6 +581,12 @@
       "navigation": "Navigation",
       "backToPublic": "Retour au site public",
       "loggingOut": "Déconnexion en cours..."
+    },
+    "pageHeader": {
+      "breadcrumb": "Fil d'Ariane"
+    },
+    "footer": {
+      "navigation": "Liens utiles"
     }
   }
 }

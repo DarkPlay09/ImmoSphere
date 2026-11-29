@@ -581,6 +581,12 @@
       "navigation": "Navigation",
       "backToPublic": "Zurück zur öffentlichen Website",
       "loggingOut": "Abmeldung läuft..."
+    },
+    "pageHeader": {
+      "breadcrumb": "Brotkrümelnavigation"
+    },
+    "footer": {
+      "navigation": "Nützliche Links"
     }
   }
 }

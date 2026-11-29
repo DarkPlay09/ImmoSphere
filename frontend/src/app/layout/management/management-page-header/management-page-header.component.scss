@@ -1,0 +1,266 @@
+﻿:host {
+  display: block;
+
+  min-width: 0;
+}
+
+.management-page-header {
+  display: flex;
+
+  min-width: 0;
+
+  flex-direction: column;
+
+  gap: 16px;
+
+  margin-bottom: 24px;
+
+  font-family: Manrope, Inter, sans-serif;
+
+  &,
+  * {
+    box-sizing: border-box;
+  }
+
+  // ==========================================
+  // BREADCRUMBS
+  // ==========================================
+
+  &__breadcrumbs {
+    min-width: 0;
+
+    color:
+      var(--management-muted, #655a64);
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+
+    ol {
+      display: flex;
+
+      flex-wrap: wrap;
+      align-items: center;
+
+      gap: 6px;
+
+      margin: 0;
+      padding: 0;
+
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+
+      text-decoration: none;
+
+      overflow-wrap: anywhere;
+
+      &:hover {
+        color:
+          var(--management-primary, #521453);
+
+        text-decoration: underline;
+
+        text-underline-offset: 3px;
+      }
+
+      &:focus-visible {
+        outline: 2px solid
+        var(--management-primary, #521453);
+
+        outline-offset: 3px;
+
+        border-radius: 2px;
+      }
+    }
+  }
+
+  &__breadcrumb {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: center;
+
+    gap: 6px;
+
+    span {
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__separator {
+    flex-shrink: 0;
+
+    color:
+      var(--management-muted, #655a64);
+  }
+
+  &__current {
+    color:
+      var(--management-primary, #521453);
+
+    font-weight: 600;
+  }
+
+  // ==========================================
+  // STRUCTURE PRINCIPALE
+  // ==========================================
+
+  &__main {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 24px;
+  }
+
+  &__identity {
+    display: flex;
+
+    min-width: 0;
+
+    flex: 1;
+    flex-direction: column;
+
+    gap: 8px;
+  }
+
+  // ==========================================
+  // TITRE
+  // ==========================================
+
+  &__title {
+    margin: 0;
+
+    color:
+      var(--management-primary, #521453);
+
+    font-size: 28px;
+    font-weight: 700;
+
+    line-height: 36px;
+
+    letter-spacing: -0.6px;
+
+    overflow-wrap: anywhere;
+  }
+
+  // ==========================================
+  // DESCRIPTION
+  // ==========================================
+
+  &__description {
+    max-width: 800px;
+
+    margin: 0;
+
+    color:
+      var(--management-muted, #655a64);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    line-height: 22px;
+
+    overflow-wrap: anywhere;
+  }
+
+  // ==========================================
+  // ACTIONS
+  // ==========================================
+
+  &__actions {
+    display: flex;
+
+    min-width: 0;
+    max-width: 100%;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+// ==========================================
+// TABLETTE
+// ==========================================
+
+@media (max-width: 1200px) {
+  .management-page-header {
+
+    &__main {
+      gap: 16px;
+    }
+
+    &__title {
+      font-size: 26px;
+      line-height: 34px;
+    }
+  }
+}
+
+// ==========================================
+// MOBILE
+// ==========================================
+
+@media (max-width: 900px) {
+  .management-page-header {
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+    &__main {
+      flex-direction: column;
+
+      gap: 16px;
+    }
+
+    &__title {
+      font-size: 24px;
+      line-height: 32px;
+    }
+
+    &__description {
+      font-size: 13px;
+      line-height: 20px;
+    }
+
+    &__actions {
+      width: 100%;
+
+      justify-content: flex-start;
+    }
+  }
+}
+
+// ==========================================
+// PETITS ÉCRANS
+// ==========================================
+
+@media (max-width: 480px) {
+  .management-page-header {
+
+    &__title {
+      font-size: 22px;
+      line-height: 30px;
+    }
+
+    &__actions {
+      gap: 8px;
+    }
+  }
+}

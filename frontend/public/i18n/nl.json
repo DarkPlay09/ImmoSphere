@@ -581,6 +581,12 @@
       "navigation": "Navigatie",
       "backToPublic": "Terug naar de openbare website",
       "loggingOut": "Afmelden..."
+    },
+    "pageHeader": {
+      "breadcrumb": "Kruimelpad"
+    },
+    "footer": {
+      "navigation": "Nuttige links"
     }
   }
 }
