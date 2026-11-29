@@ -1,0 +1,115 @@
+﻿<article class="stat-card">
+
+  <div class="stat-card__header">
+
+    <h2 class="stat-card__label">
+      {{ labelKey() | translate }}
+    </h2>
+
+    @if (iconSrc(); as icon) {
+
+      <span
+        class="stat-card__icon"
+
+        [attr.data-tone]="iconTone()"
+
+        aria-hidden="true"
+      >
+
+        <span
+          class="stat-card__icon-image"
+          [style.mask-image]="'url(' + icon + ')'"
+        ></span>
+
+      </span>
+
+    }
+
+  </div>
+
+  <p class="stat-card__value">
+    {{ value() }}
+  </p>
+
+  @if (detailKey(); as detail) {
+
+    <p
+      class="stat-card__detail"
+
+      [attr.data-tone]="detailTone()"
+    >
+      {{ detail | translate: detailParams() }}
+    </p>
+
+  }
+
+  @if (actionLabelKey(); as actionLabel) {
+
+    <div class="stat-card__footer">
+
+      @if (actionRoute(); as route) {
+
+        <a
+          class="stat-card__action"
+
+          [routerLink]="route"
+        >
+          <ng-container
+            *ngTemplateOutlet="
+              actionContent;
+              context: { $implicit: actionLabel }
+            "
+          />
+        </a>
+
+      } @else {
+
+        <button
+          type="button"
+
+          class="stat-card__action"
+
+          (click)="actionRequested.emit()"
+        >
+          <ng-container
+            *ngTemplateOutlet="
+              actionContent;
+              context: { $implicit: actionLabel }
+            "
+          />
+        </button>
+
+      }
+
+    </div>
+
+  }
+
+</article>
+
+<ng-template #actionContent let-label>
+
+  <span>
+    {{ label | translate }}
+  </span>
+
+  <svg
+    width="16"
+    height="16"
+
+    viewBox="0 0 24 24"
+
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+
+    stroke-linecap="round"
+    stroke-linejoin="round"
+
+    aria-hidden="true"
+  >
+    <path d="M5 12H19" />
+    <path d="M12 5L19 12L12 19" />
+  </svg>
+
+</ng-template>
