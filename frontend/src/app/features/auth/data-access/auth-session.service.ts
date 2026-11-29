@@ -1,53 +1,58 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import {
-  computed,
-  inject,
-  Injectable,
-  signal,
-} from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
+
+import { of, tap } from 'rxjs';
 
 import { environment } from '../../../../../environments/environments';
 import { AuthApiService } from './auth-api.service';
-import { tap } from 'rxjs';
+import { AuthTokenService } from './auth-token.service';
 
 export interface AuthenticatedUser {
   id: string;
   email: string;
 }
 
-export type AuthSessionStatus =
-  | 'idle'
-  | 'loading'
-  | 'authenticated'
-  | 'anonymous'
-  | 'error';
+export type AuthSessionStatus = 'idle' | 'loading' | 'authenticated' | 'anonymous' | 'error';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthSessionService {
   private readonly api = inject(AuthApiService);
+  private readonly tokenService = inject(AuthTokenService);
 
   private readonly userState = signal<AuthenticatedUser | null>(null);
-
   private readonly statusState = signal<AuthSessionStatus>('idle');
 
   readonly user = this.userState.asReadonly();
   readonly status = this.statusState.asReadonly();
 
-  readonly isAuthenticated = computed(
-    () => this.status() === 'authenticated'
-  );
+  readonly isAuthenticated = computed(() => this.status() === 'authenticated');
 
-  // Vérifie si l'utilisateur possède une session valide côté backend.
-  refresh(): void {
+  constructor() {
+    // Vérifier la session au chargement de l'application.
+    this.refresh();
+  }
+
+  // Appeler cette méthode après une connexion réussie.
+  completeLogin(token: string, rememberMe: boolean): void {
     if (!environment.authSessionCookiesEnabled) {
+      this.tokenService.saveToken(token, rememberMe);
+    }
+
+    this.statusState.set('idle');
+    this.refresh();
+  }
+
+  // Vérifier la session auprès du backend.
+  refresh(): void {
+    // Production JWT : ne pas appeler /me sans token.
+    if (!environment.authSessionCookiesEnabled && !this.tokenService.getToken()) {
       this.userState.set(null);
       this.statusState.set('anonymous');
       return;
     }
 
-    // Evite les requêtes simultanées.
     if (this.status() === 'loading') {
       return;
     }
@@ -64,6 +69,10 @@ export class AuthSessionService {
         this.userState.set(null);
 
         if (error.status === 401) {
+          if (!environment.authSessionCookiesEnabled) {
+            this.tokenService.clearToken();
+          }
+
           this.statusState.set('anonymous');
         } else {
           this.statusState.set('error');
@@ -72,18 +81,24 @@ export class AuthSessionService {
     });
   }
 
-  /**
-   * Réinitialise l'état local de la session.
-   */
   clear(): void {
+    this.tokenService.clearToken();
     this.userState.set(null);
     this.statusState.set('anonymous');
   }
 
   logout() {
+    // En mode JWT, déconnexion locale : suppression du token.
+    if (!environment.authSessionCookiesEnabled) {
+      this.clear();
+      return of(void 0);
+    }
+
+    // En mode cookie, demander au backend de supprimer la session.
     return this.api.logout().pipe(
       tap(() => {
         this.clear();
-      }))
+      }),
+    );
   }
 }
