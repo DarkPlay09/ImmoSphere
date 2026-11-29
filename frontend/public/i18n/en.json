@@ -575,7 +575,9 @@
       "logout": "Log out"
     },
     "sidebar": {
-      "itemCount": "Number of items: {{count}}"
+      "itemCount": "Number of items: {{count}}",
+      "verifiedProfile": "Verified profile",
+      "managementArea": "Management area"
     }
   }
 }

@@ -575,7 +575,9 @@
       "logout": "Abmelden"
     },
     "sidebar": {
-      "itemCount": "Anzahl der Elemente: {{count}}"
+      "itemCount": "Anzahl der Elemente: {{count}}",
+      "verifiedProfile": "Verifiziertes Profil",
+      "managementArea": "Verwaltungsbereich"
     }
   }
 }

@@ -13,6 +13,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { LanguagePickerComponent } from '../../language-picker/language-picker.component';
+import { getProfileInitials } from '../../../shared/utils/profile-initials';
 
 @Component({
   selector: 'app-management-header',
@@ -74,19 +75,7 @@ export class ManagementHeaderComponent {
   // INITIALES DU PROFIL
   // ==========================================
 
-  readonly initials = computed(() => {
-    const words = this.profileName().trim().split(/\s+/).filter(Boolean);
-
-    if (words.length === 0) {
-      return '?';
-    }
-
-    if (words.length === 1) {
-      return words[0].slice(0, 2).toUpperCase();
-    }
-
-    return (words[0][0] + words[words.length - 1][0]).toUpperCase();
-  });
+  readonly initials = computed(() => getProfileInitials(this.profileName()));
 
   // ==========================================
   // GESTION DU MENU

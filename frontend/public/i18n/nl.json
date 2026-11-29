@@ -575,7 +575,9 @@
       "logout": "Afmelden"
     },
     "sidebar": {
-      "itemCount": "Aantal items: {{count}}"
+      "itemCount": "Aantal items: {{count}}",
+      "verifiedProfile": "Geverifieerd profiel",
+      "managementArea": "Beheeromgeving"
     }
   }
 }

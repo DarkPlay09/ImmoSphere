@@ -575,7 +575,9 @@
       "logout": "Déconnexion"
     },
     "sidebar": {
-      "itemCount": "Nombre d'éléments : {{count}}"
+      "itemCount": "Nombre d'éléments : {{count}}",
+      "verifiedProfile": "Profil vérifié",
+      "managementArea": "Espace de gestion"
     }
   }
 }
