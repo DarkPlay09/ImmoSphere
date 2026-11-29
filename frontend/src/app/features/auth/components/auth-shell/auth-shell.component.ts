@@ -2,7 +2,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { LanguagePickerComponent } from '../../../../layout/LanguagePicker/language-picker.component';
+import { LanguagePickerComponent } from '../../../../layout/language-picker/language-picker.component';
 
 /**
  * Enveloppe visuelle commune aux pages d'authentification.

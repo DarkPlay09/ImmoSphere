@@ -18,8 +18,8 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { AuthApiService, ResetPasswordRequest } from '../../data-access/auth-api.service';
+import { AuthShellComponent } from '../../components/auth-shell/auth-shell.component';
 
-import { AuthShellComponent } from '../../../../shared/auth/components/auth-shell/auth-shell.component';
 
 function samePasswordValidator(control: AbstractControl): ValidationErrors | null {
   const password = control.get('password')?.value ?? '';

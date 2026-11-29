@@ -15,8 +15,8 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { AuthApiService, ResetPassowrdConfirmationEmail } from '../../data-access/auth-api.service';
+import { AuthShellComponent } from '../../components/auth-shell/auth-shell.component';
 
-import { AuthShellComponent } from '../../../../shared/auth/components/auth-shell/auth-shell.component';
 
 @Component({
   selector: 'app-forgot-password-confirmation',

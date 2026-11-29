@@ -9,11 +9,12 @@ import { Router } from '@angular/router';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { AuthShellComponent } from '../../../../shared/auth/components/auth-shell/auth-shell.component';
+
 
 import { AuthApiService } from '../../data-access/auth-api.service';
 
 import { AuthSessionService } from '../../data-access/auth-session.service';
+import { AuthShellComponent } from '../../components/auth-shell/auth-shell.component';
 
 
 export interface LoginFormValue {
