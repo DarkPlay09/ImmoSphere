@@ -3,12 +3,14 @@ import { provideTranslateService } from '@ngx-translate/core';
 
 import { PropertyVirtualTourComponent } from './property-virtual-tour.component';
 
-const { addEventListener, destroyViewer, setPanorama, viewerConstructor } = vi.hoisted(() => ({
-  addEventListener: vi.fn(),
-  destroyViewer: vi.fn(),
-  setPanorama: vi.fn(),
-  viewerConstructor: vi.fn(),
-}));
+const { addEventListener, destroyViewer, setPanorama, toggleFullscreen, viewerConstructor } =
+  vi.hoisted(() => ({
+    addEventListener: vi.fn(),
+    destroyViewer: vi.fn(),
+    setPanorama: vi.fn(),
+    toggleFullscreen: vi.fn(),
+    viewerConstructor: vi.fn(),
+  }));
 
 vi.mock('@photo-sphere-viewer/core', () => ({
   events: {
@@ -35,6 +37,10 @@ vi.mock('@photo-sphere-viewer/core', () => ({
     setPanorama(url: string): Promise<boolean> {
       return setPanorama(url);
     }
+
+    toggleFullscreen(): void {
+      toggleFullscreen();
+    }
   },
 }));
 
@@ -46,6 +52,7 @@ describe('PropertyVirtualTourComponent', () => {
     addEventListener.mockClear();
     setPanorama.mockReset();
     setPanorama.mockResolvedValue(true);
+    toggleFullscreen.mockClear();
     viewerConstructor.mockClear();
 
     await TestBed.configureTestingModule({
@@ -75,6 +82,8 @@ describe('PropertyVirtualTourComponent', () => {
     expect(viewerConstructor).toHaveBeenCalledWith(
       expect.objectContaining({
         panorama: views[0].url,
+        navbar: false,
+        canvasBackground: '#f4f0f5',
       }),
     );
   });
@@ -170,5 +179,25 @@ describe('PropertyVirtualTourComponent', () => {
     await fixture.whenStable();
 
     expect(setPanorama).toHaveBeenCalledWith(views[1].url);
+  });
+
+  it('utilise le bouton plein écran personnalisé', () => {
+    fixture.componentRef.setInput('views', [
+      {
+        libelle: 'Séjour',
+        url: '/images/properties/1/360/sejour.jpg',
+        ordre: 1,
+        texteAlternatif: 'Vue panoramique du séjour',
+        surface: 32,
+      },
+    ]);
+    fixture.detectChanges();
+
+    const fullscreenButton: HTMLButtonElement = fixture.nativeElement.querySelector(
+      '.virtual-tour__fullscreen',
+    );
+    fullscreenButton.click();
+
+    expect(toggleFullscreen).toHaveBeenCalledTimes(1);
   });
 });

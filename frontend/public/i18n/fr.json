@@ -479,7 +479,10 @@
     },
     "virtualTour": {
       "title": "Visite immersive 360°",
-      "description": "Explorez les volumes et l’agencement depuis chez vous en ultra-haute définition.",
+      "description": "Explorez les volumes et l’agencement depuis chez vous.",
+      "roomsTitle": "Pièces du bien",
+      "enterFullscreen": "Afficher en plein écran",
+      "exitFullscreen": "Quitter le plein écran",
       "placeholder": "L’emplacement de la visite immersive est prêt."
     },
     "loanSimulation": {

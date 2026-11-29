@@ -35,39 +35,157 @@
 
   &__rooms {
     display: flex;
-    max-width: 100%;
-    flex: 0 0 auto;
-    overflow-x: auto;
-    padding: 4px;
-    border-radius: 8px;
-    background: #f4f0f5;
+    gap: 4px;
+    flex-direction: column;
 
     button {
-      padding: 6px 12px;
+      display: flex;
+      width: 100%;
+      min-height: 32px;
+      padding: 6px 10px;
       border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: #40383f;
+      border-radius: 8px;
+      background: #f5f2f9;
+      color: #1b1b20;
       cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
     }
   }
 
   &__room--active {
-    background: #fbf4ff !important;
-    color: #521453;
+    background: rgb(255 214 247 / 30%) !important;
+    color: #37003a !important;
+    font-weight: 600 !important;
+
+    .virtual-tour__room-dot {
+      background: #521453;
+    }
+  }
+
+  &__room-label {
+    display: flex;
+    min-width: 0;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__room-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #958d98;
+    flex: 0 0 8px;
+  }
+
+  &__content {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+    grid-template-columns: minmax(0, 7fr) minmax(240px, 3fr);
+  }
+
+  &__rooms-panel {
+    min-width: 0;
+  }
+
+  &__rooms-header {
+    display: flex;
+    min-height: 32px;
+    margin-bottom: 8px;
+    align-items: center;
+
+    h3 {
+      margin: 0;
+      color: #1b1b20;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 28px;
+    }
   }
 
   &__viewer,
   &__empty {
-    height: 360px;
-    margin-top: 24px;
+    height: 400px;
     border-radius: 12px;
   }
 
   &__viewer {
     position: relative;
     overflow: hidden;
-    background: #181818;
+    background: #f4f0f5;
+  }
+
+  &__current-room {
+    position: absolute;
+    z-index: 10;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    min-height: 32px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgb(27 27 32 / 88%);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    align-items: center;
+    gap: 8px;
+
+    span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f097e8;
+      flex: 0 0 8px;
+    }
+  }
+
+  &__fullscreen {
+    position: absolute;
+    z-index: 10;
+    right: 16px;
+    bottom: 16px;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 10px;
+    background: rgb(82 20 83 / 92%);
+    box-shadow: 0 4px 14px rgb(23 5 24 / 22%);
+    color: #fff;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      transform 160ms ease;
+    place-items: center;
+
+    &:hover {
+      background: #6d2d70;
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 3px solid #f0d7f2;
+      outline-offset: 2px;
+    }
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentcolor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
   }
 
   &__arrow {
@@ -97,6 +215,7 @@
 
   &__empty {
     display: flex;
+    margin-top: 24px;
     padding: 24px;
     border: 1px dashed #cbbdce;
     background:
@@ -146,6 +265,10 @@
     &__viewer,
     &__empty {
       height: 280px;
+    }
+
+    &__content {
+      grid-template-columns: 1fr;
     }
   }
 }

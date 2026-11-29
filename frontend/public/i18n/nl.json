@@ -479,7 +479,10 @@
     },
     "virtualTour": {
       "title": "Meeslepende 360°-rondleiding",
-      "description": "Ontdek de ruimtes en indeling thuis in ultrahoge definitie.",
+      "description": "Ontdek de ruimtes en indeling vanuit huis.",
+      "roomsTitle": "Kamers van het pand",
+      "enterFullscreen": "Op volledig scherm weergeven",
+      "exitFullscreen": "Volledig scherm afsluiten",
       "placeholder": "De ruimte voor de meeslepende rondleiding is klaar."
     },
     "loanSimulation": {

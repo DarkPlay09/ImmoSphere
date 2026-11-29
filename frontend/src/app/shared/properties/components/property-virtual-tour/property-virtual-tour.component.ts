@@ -43,6 +43,8 @@ export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
     this.viewer = new Viewer({
       container,
       panorama: firstView.url,
+      navbar: false,
+      canvasBackground: '#f4f0f5',
     });
 
     this.viewer.addEventListener(events.FullscreenEvent.type, (event) => {
@@ -84,6 +86,10 @@ export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
     if (viewCount > 1) {
       void this.selectView((this.selectedViewIndex() + 1) % viewCount);
     }
+  }
+
+  toggleFullscreen(): void {
+    this.viewer?.toggleFullscreen();
   }
 
   ngOnDestroy(): void {

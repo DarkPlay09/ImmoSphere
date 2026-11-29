@@ -479,7 +479,10 @@
     },
     "virtualTour": {
       "title": "Immersive 360° tour",
-      "description": "Explore the space and layout from home in ultra-high definition.",
+      "description": "Explore the space and layout from home.",
+      "roomsTitle": "Property rooms",
+      "enterFullscreen": "View in fullscreen",
+      "exitFullscreen": "Exit fullscreen",
       "placeholder": "The immersive tour area is ready."
     },
     "loanSimulation": {
