@@ -32,8 +32,15 @@
             ],
             "styles": ["src/styles.scss"]
           },
+
           "configurations": {
             "production": {
+              "fileReplacements": [
+                {
+                  "replace": "environments/environments.ts",
+                  "with": "environments/environments.production.ts"
+                }
+              ],
               "optimization": {
                 "scripts": true,
                 "styles": true,
