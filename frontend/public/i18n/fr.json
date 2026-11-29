@@ -605,6 +605,12 @@
       "sort": "Trier",
       "choose": "Sélectionner",
       "all": "Tous"
+    },
+    "dataTable": {
+      "label": "Tableau de données",
+      "loading": "Chargement des données...",
+      "emptyTitle": "Aucun résultat",
+      "emptyDescription": "Aucune donnée à afficher."
     }
   }
 }

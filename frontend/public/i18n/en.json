@@ -605,6 +605,12 @@
       "sort": "Sort by",
       "choose": "Select",
       "all": "All"
+    },
+    "dataTable": {
+      "label": "Data table",
+      "loading": "Loading data...",
+      "emptyTitle": "No results",
+      "emptyDescription": "No data to display."
     }
   }
 }

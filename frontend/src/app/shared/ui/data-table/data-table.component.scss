@@ -1,0 +1,382 @@
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.data-table {
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 0;
+
+  color:
+    var(--management-text, #1b1b20);
+
+  font-family: Manrope, Inter, sans-serif;
+
+  font-size: 13px;
+  line-height: 20px;
+
+  // ==========================================
+  // DÉFILEMENT HORIZONTAL
+  // ==========================================
+
+  &__scroll {
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+
+    overscroll-behavior-x: contain;
+
+    border-radius:
+      var(--management-radius-md, 8px);
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+      #d9c9dc transparent;
+
+    &:focus-visible {
+      outline: 2px solid
+      var(--management-primary, #521453);
+
+      outline-offset: 2px;
+    }
+  }
+
+  // ==========================================
+  // TABLEAU
+  // ==========================================
+
+  &__table {
+    width: 100%;
+
+    min-width:
+      var(--data-table-min-width, 560px);
+
+    border-spacing: 0;
+
+    border-collapse: separate;
+
+    background:
+      var(--management-surface, #fff);
+  }
+
+  // ==========================================
+  // EN-TÊTE
+  // ==========================================
+
+  thead {
+    background:
+      var(--management-background, #f5f2f9);
+
+    color:
+      var(--management-muted, #655a64);
+  }
+
+  th {
+    box-sizing: border-box;
+
+    padding: 14px 16px;
+
+    border-bottom: 1px solid
+    var(--management-border, #e5dce6);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    line-height: 18px;
+
+    letter-spacing: 0.4px;
+
+    text-transform: uppercase;
+
+    overflow-wrap: anywhere;
+  }
+
+  th:first-child {
+    border-top-left-radius: 8px;
+  }
+
+  th:last-child {
+    border-top-right-radius: 8px;
+  }
+
+  // ==========================================
+  // CELLULES
+  // ==========================================
+
+  td {
+    box-sizing: border-box;
+
+    padding: 14px 16px;
+
+    border-bottom: 1px solid
+    var(--management-border, #e5dce6);
+
+    vertical-align: middle;
+
+    overflow-wrap: anywhere;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody tr {
+    transition:
+      background-color 150ms ease;
+  }
+
+  // ==========================================
+  // VARIANTE ALTERNÉE
+  // ==========================================
+
+  &.is-striped tbody tr:nth-child(even) {
+    background: #faf8fb;
+  }
+
+  // ==========================================
+  // SURVOL DES LIGNES
+  // ==========================================
+
+  tbody tr:hover,
+  tbody tr:focus-within {
+    background:
+      var(--management-background, #f5f2f9);
+  }
+
+  // ==========================================
+  // ALIGNEMENT
+  // ==========================================
+
+  th[data-align='start'],
+  td[data-align='start'] {
+    text-align: start;
+  }
+
+  th[data-align='center'],
+  td[data-align='center'] {
+    text-align: center;
+  }
+
+  th[data-align='end'],
+  td[data-align='end'] {
+    text-align: end;
+  }
+
+  // ==========================================
+  // BOUTON DE TRI
+  // ==========================================
+
+  &__sort {
+    display: inline-flex;
+
+    max-width: 100%;
+
+    padding: 0;
+
+    align-items: center;
+
+    gap: 6px;
+
+    border: 0;
+
+    border-radius: 3px;
+
+    background: transparent;
+
+    color: inherit;
+
+    font: inherit;
+
+    letter-spacing: inherit;
+
+    text-transform: inherit;
+
+    text-align: inherit;
+
+    cursor: pointer;
+
+    span {
+      min-width: 0;
+
+      overflow-wrap: anywhere;
+    }
+
+    &:hover,
+    &.is-active {
+      color:
+        var(--management-primary, #521453);
+    }
+
+    &:focus-visible {
+      outline: 2px solid
+      var(--management-primary, #521453);
+
+      outline-offset: 3px;
+    }
+  }
+
+  &__sort-icon {
+    flex-shrink: 0;
+
+    opacity: 0.55;
+  }
+
+  &__sort.is-active &__sort-icon {
+    opacity: 1;
+  }
+
+  // ==========================================
+  // VARIANTE COMPACTE
+  // ==========================================
+
+  &.is-compact {
+
+    th,
+    td {
+      padding: 10px 12px;
+    }
+  }
+
+  // ==========================================
+  // ÉTATS DU TABLEAU
+  // ==========================================
+
+  &__state {
+    display: flex;
+
+    box-sizing: border-box;
+
+    min-height: 200px;
+
+    padding: 32px 16px;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    background:
+      var(--management-surface, #fff);
+
+    color:
+      var(--management-muted, #655a64);
+
+    text-align: center;
+
+    p {
+      margin: 0;
+
+      font-size: 13px;
+
+      line-height: 20px;
+    }
+  }
+
+  // ==========================================
+  // CHARGEMENT
+  // ==========================================
+
+  &__spinner {
+    box-sizing: border-box;
+
+    width: 28px;
+    height: 28px;
+
+    border: 3px solid
+    var(--management-surface-alt, #f1e8f4);
+
+    border-top-color:
+      var(--management-primary, #521453);
+
+    border-radius: 50%;
+
+    animation:
+      data-table-spin 700ms linear infinite;
+  }
+
+  // ==========================================
+  // AUCUN RÉSULTAT
+  // ==========================================
+
+  &__empty-icon {
+    display: grid;
+
+    width: 52px;
+    height: 52px;
+
+    place-items: center;
+
+    margin-bottom: 4px;
+
+    border-radius: 12px;
+
+    background:
+      var(--management-surface-alt, #f1e8f4);
+
+    color:
+      var(--management-primary, #521453);
+  }
+
+  &__empty-title {
+    color:
+      var(--management-text, #1b1b20);
+
+    font-size: 15px;
+    font-weight: 700;
+  }
+}
+
+// ==========================================
+// ANIMATION
+// ==========================================
+
+@keyframes data-table-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==========================================
+// RESPONSIVE
+// ==========================================
+
+@media (max-width: 900px) {
+  .data-table {
+
+    th,
+    td {
+      padding: 12px;
+
+      font-size: 12px;
+    }
+
+    th {
+      font-size: 10px;
+    }
+  }
+}
+
+// ==========================================
+// ACCESSIBILITÉ
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .data-table {
+
+    tbody tr {
+      transition: none;
+    }
+
+    &__spinner {
+      animation: none;
+    }
+  }
+}

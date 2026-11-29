@@ -1,0 +1,221 @@
+<div
+  class="data-table"
+  [class.is-compact]="compact()"
+  [class.is-striped]="striped()"
+>
+
+  @if (columns().length > 0) {
+
+    <div
+      class="data-table__scroll"
+      role="region"
+      tabindex="0"
+      [attr.aria-label]="labelKey() | translate"
+    >
+
+      <table
+        class="data-table__table"
+        [attr.aria-label]="labelKey() | translate"
+        [attr.aria-busy]="loading()"
+      >
+
+        <thead>
+
+        <tr>
+
+          @for (column of columns(); track column.id) {
+
+            <th
+              scope="col"
+              [style.width]="column.width ?? null"
+              [attr.data-align]="column.align ?? 'start'"
+              [attr.aria-sort]="getAriaSort(column)"
+            >
+
+              @if (column.sortKey) {
+
+                <button
+                  type="button"
+                  class="data-table__sort"
+                  [class.is-active]="getSortDirection(column) !== null"
+                  (click)="requestSort(column)"
+                >
+
+                    <span>
+                      {{ column.labelKey | translate }}
+                    </span>
+
+                  <svg
+                    class="data-table__sort-icon"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+
+                    @switch (getSortDirection(column)) {
+
+                      @case ('asc') {
+                        <path d="M12 19V5" />
+                        <path d="M5 12L12 5L19 12" />
+                      }
+
+                      @case ('desc') {
+                        <path d="M12 5V19" />
+                        <path d="M5 12L12 19L19 12" />
+                      }
+
+                      @default {
+                        <path d="M8 9L12 5L16 9" />
+                        <path d="M8 15L12 19L16 15" />
+                      }
+
+                    }
+
+                  </svg>
+
+                </button>
+
+              } @else {
+
+                <span>
+                    {{ column.labelKey | translate }}
+                  </span>
+
+              }
+
+            </th>
+
+          }
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+          @if (!loading()) {
+
+            @for (row of rows(); track rowKey()(row)) {
+
+              <tr>
+
+                @for (column of columns(); track column.id) {
+
+                  <td
+                    [attr.data-align]="column.align ?? 'start'"
+                  >
+
+                    @if (column.template; as cellTemplate) {
+
+                      <ng-container
+                        [ngTemplateOutlet]="cellTemplate"
+
+                        [ngTemplateOutletContext]="{
+                          $implicit: row,
+                          row: row,
+                          column: column
+                        }"
+                      />
+
+                    } @else {
+
+                      {{ getCellValue(row, column) }}
+
+                    }
+
+                  </td>
+
+                }
+
+              </tr>
+
+            }
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    @if (loading()) {
+
+      <div
+        class="data-table__state"
+        role="status"
+      >
+
+        <span
+          class="data-table__spinner"
+          aria-hidden="true"
+        ></span>
+
+        <p>
+          {{ loadingLabelKey() | translate }}
+        </p>
+
+      </div>
+
+    } @else if (rows().length === 0) {
+
+      <div
+        class="data-table__state"
+        role="status"
+      >
+
+        <span
+          class="data-table__empty-icon"
+          aria-hidden="true"
+        >
+
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect
+              x="3"
+              y="4"
+              width="18"
+              height="16"
+              rx="2"
+            />
+
+            <path d="M3 9H21" />
+            <path d="M3 14H21" />
+            <path d="M9 9V20" />
+          </svg>
+
+        </span>
+
+        <strong class="data-table__empty-title">
+          {{ emptyTitleKey() | translate }}
+        </strong>
+
+        @if (emptyDescriptionKey(); as description) {
+
+          <p>
+            {{ description | translate }}
+          </p>
+
+        }
+
+      </div>
+
+    }
+
+  }
+
+</div>

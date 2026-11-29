@@ -605,6 +605,12 @@
       "sort": "Sorteren",
       "choose": "Selecteren",
       "all": "Alle"
+    },
+    "dataTable": {
+      "label": "Gegevenstabel",
+      "loading": "Gegevens laden...",
+      "emptyTitle": "Geen resultaten",
+      "emptyDescription": "Geen gegevens om weer te geven."
     }
   }
 }
