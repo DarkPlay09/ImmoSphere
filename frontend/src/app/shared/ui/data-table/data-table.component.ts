@@ -6,11 +6,15 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import type { DataTableColumn, DataTableSort, DataTableSortDirection } from './data-table.model';
 
+import { EmptyStateComponent } from '../empty-state/empty-state.component';
+
+import { LoadingStateComponent } from '../loading-state/loading-state.component';
+
 @Component({
   selector: 'app-data-table',
   standalone: true,
 
-  imports: [NgTemplateOutlet, TranslatePipe],
+  imports: [NgTemplateOutlet, TranslatePipe, EmptyStateComponent, LoadingStateComponent],
 
   templateUrl: './data-table.component.html',
   styleUrl: './data-table.component.scss',

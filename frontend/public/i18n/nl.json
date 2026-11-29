@@ -622,6 +622,17 @@
       "next": "Volgende pagina",
       "last": "Laatste pagina",
       "goToPage": "Ga naar pagina {{page}}"
+    },
+    "alert": {
+      "dismiss": "Melding sluiten",
+      "retry": "Opnieuw proberen"
+    },
+    "emptyState": {
+      "title": "Geen resultaten",
+      "description": "Geen gegevens om weer te geven."
+    },
+    "loadingState": {
+      "label": "Gegevens laden..."
     }
   }
 }

@@ -622,6 +622,17 @@
       "next": "Next page",
       "last": "Last page",
       "goToPage": "Go to page {{page}}"
+    },
+    "alert": {
+      "dismiss": "Dismiss alert",
+      "retry": "Try again"
+    },
+    "emptyState": {
+      "title": "No results",
+      "description": "No data to display."
+    },
+    "loadingState": {
+      "label": "Loading data..."
     }
   }
 }

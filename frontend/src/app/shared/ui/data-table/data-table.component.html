@@ -146,74 +146,16 @@
     </div>
 
     @if (loading()) {
-
-      <div
-        class="data-table__state"
-        role="status"
-      >
-
-        <span
-          class="data-table__spinner"
-          aria-hidden="true"
-        ></span>
-
-        <p>
-          {{ loadingLabelKey() | translate }}
-        </p>
-
-      </div>
-
+      <app-loading-state
+        [labelKey]="loadingLabelKey()"
+        [compact]="true"
+      />
     } @else if (rows().length === 0) {
-
-      <div
-        class="data-table__state"
-        role="status"
-      >
-
-        <span
-          class="data-table__empty-icon"
-          aria-hidden="true"
-        >
-
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <rect
-              x="3"
-              y="4"
-              width="18"
-              height="16"
-              rx="2"
-            />
-
-            <path d="M3 9H21" />
-            <path d="M3 14H21" />
-            <path d="M9 9V20" />
-          </svg>
-
-        </span>
-
-        <strong class="data-table__empty-title">
-          {{ emptyTitleKey() | translate }}
-        </strong>
-
-        @if (emptyDescriptionKey(); as description) {
-
-          <p>
-            {{ description | translate }}
-          </p>
-
-        }
-
-      </div>
-
+      <app-empty-state
+        [titleKey]="emptyTitleKey()"
+        [descriptionKey]="emptyDescriptionKey()"
+        [compact]="true"
+      />
     }
 
   }

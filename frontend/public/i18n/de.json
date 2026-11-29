@@ -622,6 +622,17 @@
       "next": "Nächste Seite",
       "last": "Letzte Seite",
       "goToPage": "Zu Seite {{page}} wechseln"
+    },
+    "alert": {
+      "dismiss": "Meldung schließen",
+      "retry": "Erneut versuchen"
+    },
+    "emptyState": {
+      "title": "Keine Ergebnisse",
+      "description": "Keine Daten zum Anzeigen vorhanden."
+    },
+    "loadingState": {
+      "label": "Daten werden geladen..."
     }
   }
 }

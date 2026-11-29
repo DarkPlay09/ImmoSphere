@@ -242,106 +242,6 @@
       padding: 10px 12px;
     }
   }
-
-  // ==========================================
-  // ÉTATS DU TABLEAU
-  // ==========================================
-
-  &__state {
-    display: flex;
-
-    box-sizing: border-box;
-
-    min-height: 200px;
-
-    padding: 32px 16px;
-
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    gap: 10px;
-
-    background:
-      var(--management-surface, #fff);
-
-    color:
-      var(--management-muted, #655a64);
-
-    text-align: center;
-
-    p {
-      margin: 0;
-
-      font-size: 13px;
-
-      line-height: 20px;
-    }
-  }
-
-  // ==========================================
-  // CHARGEMENT
-  // ==========================================
-
-  &__spinner {
-    box-sizing: border-box;
-
-    width: 28px;
-    height: 28px;
-
-    border: 3px solid
-    var(--management-surface-alt, #f1e8f4);
-
-    border-top-color:
-      var(--management-primary, #521453);
-
-    border-radius: 50%;
-
-    animation:
-      data-table-spin 700ms linear infinite;
-  }
-
-  // ==========================================
-  // AUCUN RÉSULTAT
-  // ==========================================
-
-  &__empty-icon {
-    display: grid;
-
-    width: 52px;
-    height: 52px;
-
-    place-items: center;
-
-    margin-bottom: 4px;
-
-    border-radius: 12px;
-
-    background:
-      var(--management-surface-alt, #f1e8f4);
-
-    color:
-      var(--management-primary, #521453);
-  }
-
-  &__empty-title {
-    color:
-      var(--management-text, #1b1b20);
-
-    font-size: 15px;
-    font-weight: 700;
-  }
-}
-
-// ==========================================
-// ANIMATION
-// ==========================================
-
-@keyframes data-table-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 // ==========================================
@@ -369,14 +269,7 @@
 // ==========================================
 
 @media (prefers-reduced-motion: reduce) {
-  .data-table {
-
-    tbody tr {
-      transition: none;
-    }
-
-    &__spinner {
-      animation: none;
-    }
+  .data-table tbody tr {
+    transition: none;
   }
 }
