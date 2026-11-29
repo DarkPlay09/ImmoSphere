@@ -10,7 +10,12 @@
     min-height: 64px;
     gap: 24px;
     align-items: flex-start;
+    flex-wrap: wrap;
     justify-content: space-between;
+
+    > div {
+      flex: 1 1 320px;
+    }
 
     h2 {
       margin: 0 0 4px;
@@ -28,15 +33,28 @@
     }
   }
 
-  &__status {
+  &__rooms {
+    display: flex;
+    max-width: 100%;
     flex: 0 0 auto;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: #f1e8f4;
+    overflow-x: auto;
+    padding: 4px;
+    border-radius: 8px;
+    background: #f4f0f5;
+
+    button {
+      padding: 6px 12px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #40383f;
+      cursor: pointer;
+    }
+  }
+
+  &__room--active {
+    background: #fbf4ff !important;
     color: #521453;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 18px;
   }
 
   &__viewer,
@@ -47,8 +65,34 @@
   }
 
   &__viewer {
+    position: relative;
     overflow: hidden;
     background: #181818;
+  }
+
+  &__arrow {
+    position: absolute;
+    z-index: 10;
+    top: 50%;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(82 20 83 / 85%);
+    color: #fff;
+    cursor: pointer;
+    font-size: 36px;
+    transform: translateY(-50%);
+    place-items: center;
+
+    &--previous {
+      left: 24px;
+    }
+
+    &--next {
+      right: 24px;
+    }
   }
 
   &__empty {

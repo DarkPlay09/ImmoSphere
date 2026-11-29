@@ -3,12 +3,19 @@ import { provideTranslateService } from '@ngx-translate/core';
 
 import { PropertyVirtualTourComponent } from './property-virtual-tour.component';
 
-const { destroyViewer, viewerConstructor } = vi.hoisted(() => ({
+const { addEventListener, destroyViewer, setPanorama, viewerConstructor } = vi.hoisted(() => ({
+  addEventListener: vi.fn(),
   destroyViewer: vi.fn(),
+  setPanorama: vi.fn(),
   viewerConstructor: vi.fn(),
 }));
 
 vi.mock('@photo-sphere-viewer/core', () => ({
+  events: {
+    FullscreenEvent: {
+      type: 'fullscreen',
+    },
+  },
   Viewer: class {
     constructor(config: unknown) {
       viewerConstructor(config);
@@ -16,6 +23,17 @@ vi.mock('@photo-sphere-viewer/core', () => ({
 
     destroy(): void {
       destroyViewer();
+    }
+
+    addEventListener(
+      type: string,
+      listener: (event: { fullscreenEnabled: boolean }) => void,
+    ): void {
+      addEventListener(type, listener);
+    }
+
+    setPanorama(url: string): Promise<boolean> {
+      return setPanorama(url);
     }
   },
 }));
@@ -25,6 +43,9 @@ describe('PropertyVirtualTourComponent', () => {
 
   beforeEach(async () => {
     destroyViewer.mockClear();
+    addEventListener.mockClear();
+    setPanorama.mockReset();
+    setPanorama.mockResolvedValue(true);
     viewerConstructor.mockClear();
 
     await TestBed.configureTestingModule({
@@ -81,5 +102,73 @@ describe('PropertyVirtualTourComponent', () => {
     fixture.destroy();
 
     expect(destroyViewer).toHaveBeenCalledTimes(1);
+  });
+
+  it('change le panorama depuis la barre des pièces', async () => {
+    const views = [
+      {
+        libelle: 'Séjour',
+        url: '/images/properties/1/360/sejour.jpg',
+        ordre: 1,
+        texteAlternatif: 'Vue panoramique du séjour',
+        surface: 32,
+      },
+      {
+        libelle: 'Cuisine',
+        url: '/images/properties/1/360/cuisine.jpg',
+        ordre: 2,
+        texteAlternatif: 'Vue panoramique de la cuisine',
+        surface: 14,
+      },
+    ];
+
+    fixture.componentRef.setInput('views', views);
+    fixture.detectChanges();
+
+    const roomButtons = fixture.nativeElement.querySelectorAll('.virtual-tour__rooms button');
+    roomButtons[1].click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(setPanorama).toHaveBeenCalledWith(views[1].url);
+    expect(fixture.componentInstance.selectedView()).toBe(views[1]);
+  });
+
+  it('affiche la navigation entre les vues uniquement en plein écran', async () => {
+    const views = [
+      {
+        libelle: 'Séjour',
+        url: '/images/properties/1/360/sejour.jpg',
+        ordre: 1,
+        texteAlternatif: 'Vue panoramique du séjour',
+        surface: 32,
+      },
+      {
+        libelle: 'Cuisine',
+        url: '/images/properties/1/360/cuisine.jpg',
+        ordre: 2,
+        texteAlternatif: 'Vue panoramique de la cuisine',
+        surface: 14,
+      },
+    ];
+
+    fixture.componentRef.setInput('views', views);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.virtual-tour__arrow')).toBeNull();
+
+    const fullscreenListener = addEventListener.mock.calls[0][1] as (event: {
+      fullscreenEnabled: boolean;
+    }) => void;
+    fullscreenListener({ fullscreenEnabled: true });
+    fixture.detectChanges();
+
+    const nextButton: HTMLButtonElement = fixture.nativeElement.querySelector(
+      '.virtual-tour__arrow--next',
+    );
+    nextButton.click();
+    await fixture.whenStable();
+
+    expect(setPanorama).toHaveBeenCalledWith(views[1].url);
   });
 });

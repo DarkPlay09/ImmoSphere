@@ -2,13 +2,15 @@ import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  computed,
   ElementRef,
   OnDestroy,
   input,
+  signal,
   viewChild,
 } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { Viewer } from '@photo-sphere-viewer/core';
+import { events, Viewer } from '@photo-sphere-viewer/core';
 
 import type { Property360View } from '../../models/property-360-view.model';
 
@@ -21,13 +23,18 @@ import type { Property360View } from '../../models/property-360-view.model';
 })
 export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
   readonly views = input.required<readonly Property360View[]>();
+  readonly orderedViews = computed(() => [...this.views()].sort((a, b) => a.ordre - b.ordre));
+  readonly selectedViewIndex = signal(0);
+  readonly selectedView = computed(() => this.orderedViews()[this.selectedViewIndex()]);
+  readonly isFullscreen = signal(false);
+  readonly isChangingView = signal(false);
 
   private readonly viewerContainer = viewChild<ElementRef<HTMLDivElement>>('viewerContainer');
   private viewer?: Viewer;
 
   ngAfterViewInit(): void {
     const container = this.viewerContainer()?.nativeElement;
-    const firstView = this.views()[0];
+    const firstView = this.orderedViews()[0];
 
     if (!container || !firstView) {
       return;
@@ -37,6 +44,46 @@ export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
       container,
       panorama: firstView.url,
     });
+
+    this.viewer.addEventListener(events.FullscreenEvent.type, (event) => {
+      this.isFullscreen.set(event.fullscreenEnabled);
+    });
+  }
+
+  async selectView(index: number): Promise<void> {
+    const view = this.orderedViews()[index];
+
+    if (!this.viewer || !view || index === this.selectedViewIndex() || this.isChangingView()) {
+      return;
+    }
+
+    this.isChangingView.set(true);
+
+    try {
+      const panoramaChanged = await this.viewer.setPanorama(view.url);
+
+      if (panoramaChanged) {
+        this.selectedViewIndex.set(index);
+      }
+    } finally {
+      this.isChangingView.set(false);
+    }
+  }
+
+  showPreviousView(): void {
+    const viewCount = this.orderedViews().length;
+
+    if (viewCount > 1) {
+      void this.selectView((this.selectedViewIndex() - 1 + viewCount) % viewCount);
+    }
+  }
+
+  showNextView(): void {
+    const viewCount = this.orderedViews().length;
+
+    if (viewCount > 1) {
+      void this.selectView((this.selectedViewIndex() + 1) % viewCount);
+    }
   }
 
   ngOnDestroy(): void {

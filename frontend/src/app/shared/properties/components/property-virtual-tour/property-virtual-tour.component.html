@@ -5,18 +5,54 @@
       <p>{{ 'propertyDetail.virtualTour.description' | translate }}</p>
     </div>
 
-    @if (views()[0]; as firstView) {
-      <span class="virtual-tour__status">{{ firstView.libelle }}</span>
+    @if (orderedViews().length > 0) {
+      <nav
+        class="virtual-tour__rooms"
+        [attr.aria-label]="'propertyDetail.virtualTour.title' | translate"
+      >
+        @for (view of orderedViews(); track view.url; let index = $index) {
+          <button
+            type="button"
+            [class.virtual-tour__room--active]="index === selectedViewIndex()"
+            [attr.aria-pressed]="index === selectedViewIndex()"
+            [disabled]="isChangingView()"
+            (click)="selectView(index)"
+          >
+            {{ view.libelle }}
+          </button>
+        }
+      </nav>
     }
   </header>
 
-  @if (views()[0]; as firstView) {
+  @if (selectedView(); as currentView) {
     <div
       #viewerContainer
       class="virtual-tour__viewer"
       role="img"
-      [attr.aria-label]="firstView.texteAlternatif"
-    ></div>
+      [attr.aria-label]="currentView.texteAlternatif"
+    >
+      @if (isFullscreen() && orderedViews().length > 1) {
+        <button
+          type="button"
+          class="virtual-tour__arrow virtual-tour__arrow--previous"
+          aria-label="Vue précédente"
+          [disabled]="isChangingView()"
+          (click)="showPreviousView()"
+        >
+          <span aria-hidden="true">‹</span>
+        </button>
+        <button
+          type="button"
+          class="virtual-tour__arrow virtual-tour__arrow--next"
+          aria-label="Vue suivante"
+          [disabled]="isChangingView()"
+          (click)="showNextView()"
+        >
+          <span aria-hidden="true">›</span>
+        </button>
+      }
+    </div>
   } @else {
     <div class="virtual-tour__empty">
       <div class="virtual-tour__marker" aria-hidden="true">
