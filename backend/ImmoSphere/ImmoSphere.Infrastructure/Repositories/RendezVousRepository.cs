@@ -259,6 +259,12 @@ public class RendezVousRepository : IRendezVousRepository
                     : null,
                 r.ProposePar != null
                     ? r.ProposePar.Nom
+                    : null,
+                r.Bien != null && r.Bien.PubliePar != null
+                ? r.Bien.PubliePar.Prenom
+                : null,
+                r.Bien != null && r.Bien.PubliePar != null
+                    ? r.Bien.PubliePar.Nom
                     : null))
             .ToListAsync(cancellationToken);
     }

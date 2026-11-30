@@ -1,5 +1,6 @@
 ﻿import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -10,7 +11,7 @@ export type StatCardTone = 'primary' | 'neutral' | 'success' | 'warning' | 'dang
 
   standalone: true,
 
-  imports: [RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, NgTemplateOutlet],
 
   templateUrl: './stat-card.component.html',
   styleUrl: './stat-card.component.scss',
