@@ -299,7 +299,11 @@ await using (var scope = app.Services.CreateAsyncScope())
 
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
         await IdentitySeeder.SeedDemoUsersAsync(userManager, db, demoPassword);
-        await AvisSeeder.SeedDemoAvisAsync(db);
+        // Avis de démonstration (UC9) : jamais hors Development.
+        if (app.Environment.IsDevelopment())
+        {
+            await AvisSeeder.SeedDemoAvisAsync(db);
+        }
         app.Logger.LogWarning("Des comptes de démonstration ont été initialisés.");
     }
 }
