@@ -51,6 +51,11 @@ public class AgenceRepository : IAgenceRepository
         return ligne is null ? null : AgenceMapper.AgenceToDomain(ligne);
     }
 
+    public Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default)
+    {
+        return _context.Agences.AsNoTracking().AnyAsync(a => a.Id == id, cancellationToken);
+    }
+
     // ==========================================
     // FILTRES
     // ==========================================
