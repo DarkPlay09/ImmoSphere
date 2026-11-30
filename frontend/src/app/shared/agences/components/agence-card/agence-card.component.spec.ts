@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 
 import { MOCK_AGENCES } from '../../data/agences.mock';
 import { Agence } from '../../models/agence.model';
@@ -21,6 +21,18 @@ describe('AgenceCardComponent', () => {
       imports: [AgenceCardComponent],
       providers: [provideRouter([]), provideTranslateService()],
     }).compileComponents();
+
+    TestBed.inject(TranslateService).setTranslation('fr', {
+      agences: { card: { rating: '{{rating}} / 5' } },
+      avis: {
+        badge: {
+          reviews: '{{count}} avis clients vérifiés',
+          reviewsOne: '1 avis client vérifié',
+          noRating: 'Aucune note pour l’instant',
+        },
+      },
+    });
+    TestBed.inject(TranslateService).use('fr');
 
     fixture = TestBed.createComponent(AgenceCardComponent);
   });
@@ -46,7 +58,21 @@ describe('AgenceCardComponent', () => {
     expect(element.querySelector('img.agence-card__logo')?.getAttribute('src')).toBe('/logo.png');
   });
 
-  it('masque la note, les avis et les biens quand ils ne sont pas fournis', async () => {
+  it('affiche la note sur 5 et le nombre d’avis calculés à partir des avis, au pluriel', async () => {
+    const element = await render({ ...MOCK_AGENCES[0]!, rating: 4.7, reviewCount: 3 });
+
+    expect(element.querySelector('.agence-card__rating')?.textContent?.trim()).toBe('star 4,7 / 5');
+    expect(element.querySelector('.agence-card__review-count')?.textContent?.trim()).toBe('3 avis clients vérifiés');
+    expect(element.querySelector('.agence-card__no-rating')).toBeNull();
+  });
+
+  it('accorde le nombre d’avis au singulier pour un seul avis', async () => {
+    const element = await render({ ...MOCK_AGENCES[0]!, rating: 4, reviewCount: 1 });
+
+    expect(element.querySelector('.agence-card__review-count')?.textContent?.trim()).toBe('1 avis client vérifié');
+  });
+
+  it('affiche « aucune note » à la place de la note pour une agence sans avis, sans les biens absents', async () => {
     const element = await render({
       ...MOCK_AGENCES[0]!,
       rating: undefined,
@@ -54,24 +80,36 @@ describe('AgenceCardComponent', () => {
       propertyCount: undefined,
     });
 
-    expect(element.querySelector('.agence-card__stats')).toBeNull();
+    expect(element.querySelector('.agence-card__reviews .agence-card__no-rating')?.textContent?.trim()).toBe(
+      'Aucune note pour l’instant',
+    );
+    expect(element.querySelector('.agence-card__rating')).toBeNull();
+    expect(element.querySelector('.agence-card__dot')).toBeNull();
+    expect(element.querySelector('.agence-card__available')).toBeNull();
     expect(element.querySelector('.agence-card__button--muted')).toBeNull();
   });
 
   it('masque la ligne et le bouton « biens en vente » quand l’API renvoie 0 bien sans avis', async () => {
     const element = await render({ ...MOCK_AGENCES[0]!, rating: undefined, reviewCount: undefined, propertyCount: 0 });
 
-    expect(element.querySelector('.agence-card__stats')).toBeNull();
+    expect(element.querySelector('.agence-card__no-rating')).not.toBeNull();
+    expect(element.querySelector('.agence-card__available')).toBeNull();
     expect(element.querySelector('.agence-card__button--muted')).toBeNull();
   });
 
-  it('n’affiche que les biens disponibles quand il n’y a pas d’avis', async () => {
+  it('affiche « aucune note » et les biens disponibles quand il n’y a pas d’avis', async () => {
     const element = await render({ ...MOCK_AGENCES[0]!, rating: undefined, reviewCount: undefined, propertyCount: 3 });
 
-    expect(element.querySelector('.agence-card__stats')).not.toBeNull();
-    expect(element.querySelector('.agence-card__reviews')).toBeNull();
+    expect(element.querySelector('.agence-card__no-rating')).not.toBeNull();
     expect(element.querySelector('.agence-card__available')).not.toBeNull();
     expect(element.querySelector('.agence-card__button--muted')).not.toBeNull();
+  });
+
+  it('traite une note sans aucun avis comme « aucune note »', async () => {
+    const element = await render({ ...MOCK_AGENCES[0]!, rating: 4.7, reviewCount: 0 });
+
+    expect(element.querySelector('.agence-card__no-rating')).not.toBeNull();
+    expect(element.querySelector('.agence-card__rating')).toBeNull();
   });
 
   it('masque le bouton Contacter sans adresse e-mail', async () => {
