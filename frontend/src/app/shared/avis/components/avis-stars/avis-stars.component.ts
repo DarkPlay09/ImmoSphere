@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { formatRating } from '../../../../features/agencies/utils/format-rating';
+import { formatRating } from '../../../utils/format-rating';
 import { toStarFills } from '../../utils/avis-rating';
 
 /**

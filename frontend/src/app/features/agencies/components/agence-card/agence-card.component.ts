@@ -3,9 +3,9 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { pluralKey } from '../../../../shared/avis/utils/avis-format';
+import { formatRating } from '../../../../shared/utils/format-rating';
 import { Agence } from '../../models/agence.model';
 import { AgenceMailtoPipe } from '../../pipes/agence-mailto.pipe';
-import { formatRating } from '../../utils/format-rating';
 
 @Component({
   selector: 'app-agence-card',
