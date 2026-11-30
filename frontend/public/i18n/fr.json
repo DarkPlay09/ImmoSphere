@@ -31,14 +31,21 @@
   },
   "footer": {
     "description": "L’écosystème immobilier de référence en Belgique. Transparence, précision notariale et transactions certifiées.",
-    "regions": { "brussels": "Bruxelles", "flanders": "Vlaanderen", "wallonia": "Wallonie" },
+    "regions": {
+      "brussels": "Bruxelles",
+      "flanders": "Vlaanderen",
+      "wallonia": "Wallonie"
+    },
     "about": {
       "title": "ImmoSphere",
       "aboutUs": "À propos",
       "howItWorks": "Comment ça fonctionne",
       "faq": "FAQ"
     },
-    "properties": { "title": "Immobilier", "mapSearch": "Recherche sur la carte" },
+    "properties": {
+      "title": "Immobilier",
+      "mapSearch": "Recherche sur la carte"
+    },
     "professionals": {
       "title": "Professionnels",
       "agencies": "Agences immobilières",
@@ -322,7 +329,6 @@
       "title": "Trouvez le bien qui vous ressemble.",
       "description": "Maisons, appartements, terrains et bien plus encore, partout en Belgique avec visites virtuelles et diagnostics PEB certifiés."
     },
-
     "search": {
       "buy": "Acheter",
       "rent": "Louer",
@@ -347,7 +353,6 @@
       "mapUnavailable": "La vue carte n'est pas encore disponible.",
       "submit": "Rechercher"
     },
-
     "virtualTour": {
       "eyebrow": "Découvrez autrement",
       "title": "Visitez un bien comme si vous y étiez.",
@@ -360,7 +365,6 @@
       "loading": "Chargement de la visite 360°...",
       "error": "Impossible de charger la visite 360° pour le moment."
     },
-
     "latest": {
       "eyebrow": "Sélection immobilière",
       "title": "Découvrez les dernières annonces",
@@ -375,7 +379,6 @@
       "loading": "Chargement des annonces immobilières...",
       "apiError": "Impossible de charger les annonces pour le moment."
     },
-
     "notaries": {
       "eyebrow": "Accompagnement immobilier",
       "title": "Trouvez le notaire qui vous accompagne.",
@@ -395,7 +398,6 @@
         "sophieSecondary": "Accompagnement bilingue et investissements"
       }
     },
-
     "map": {
       "eyebrow": "Cartographie intelligente",
       "title": "Explorez les biens autour de vous",
@@ -421,7 +423,6 @@
       "apiError": "Impossible de charger les biens pour le moment.",
       "noProperties": "Aucun bien localisable dans cette région."
     },
-
     "publish": {
       "badge": "Particuliers & Bailleurs",
       "title": "Vous souhaitez vendre ou louer un bien ?",
@@ -692,9 +693,80 @@
   },
   "appointments": {
     "title": "Mes rendez-vous",
-    "description": "Consultez et gérez vos visites immobilières.",
+    "description": "Consultez et gérez vos demandes de visite.",
     "upcoming": {
       "title": "Mes prochaines visites"
+    },
+    "stats": {
+      "upcoming": "À venir",
+      "confirmed": "Confirmés",
+      "pending": "En attente"
+    },
+    "filters": {
+      "all": "Tous",
+      "confirmed": "Confirmés",
+      "pending": "En attente",
+      "upcoming": "À venir",
+      "past": "Passés",
+      "closed": "Annulés / refusés"
+    },
+    "list": {
+      "loading": "Chargement des rendez-vous...",
+      "error": "Impossible de charger les rendez-vous.",
+      "emptyTitle": "Aucun rendez-vous",
+      "emptyDescription": "Vous n’avez aucun rendez-vous de visite correspondant à ce filtre."
+    },
+    "card": {
+      "property": "Bien immobilier",
+      "advertiser": "Annonceur",
+      "client": "Client",
+      "unknownName": "Nom non disponible",
+      "viewProperty": "Voir le bien",
+      "unknownDate": "Date non disponible",
+      "viewAppointment": "Voir le rendez-vous",
+      "requestDetails": "Détails de la demande"
+    },
+    "status": {
+      "confirmed": "Confirmé",
+      "pending": "En attente de confirmation",
+      "refused": "Refusé",
+      "cancelled": "Annulé",
+      "unknown": "Statut inconnu"
+    },
+    "direction": {
+      "sent": "Demandes envoyées",
+      "received": "Demandes reçues"
+    },
+    "monthly": {
+      "count": "{{count}} visites programmées ce mois",
+      "countOne": "{{count}} visite programmée ce mois"
+    },
+    "details": {
+      "title": "Détails du rendez-vous",
+      "close": "Fermer"
+    },
+    "propertyTypes": {
+      "maison": "Maison",
+      "appartement": "Appartement",
+      "terrain": "Terrain",
+      "villa": "Villa",
+      "duplex": "Duplex",
+      "studio": "Studio",
+      "penthouse": "Penthouse"
+    },
+    "view": {
+      "calendar": "Vue calendrier",
+      "list": "Vue liste"
+    },
+    "calendar": {
+      "previous": "Mois précédent",
+      "next": "Mois suivant",
+      "today": "Aujourd’hui",
+      "allDays": "Afficher toutes les dates",
+      "dayLabel": "{{date}} : {{count}} rendez-vous",
+      "selectedDate": "Rendez-vous du {{date}}",
+      "more": "+{{count}} autres",
+      "empty": "Aucun rendez-vous pour cette date."
     }
   },
   "management": {

@@ -1,0 +1,86 @@
+<div class="appointment-calendar">
+  <div class="appointment-calendar__header">
+    <div class="appointment-calendar__navigation">
+      <button
+        type="button"
+        class="appointment-calendar__navigation-button"
+        [attr.aria-label]="'appointments.calendar.previous' | translate"
+        (click)="changeMonth(-1)"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+      </button>
+      <h3 class="appointment-calendar__month" aria-live="polite">
+        {{ monthLabel() }}
+      </h3>
+      <button
+        type="button"
+        class="appointment-calendar__navigation-button"
+        [attr.aria-label]="'appointments.calendar.next' | translate"
+        (click)="changeMonth(1)"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+    <button
+      type="button"
+      class="appointment-calendar__today-button"
+      (click)="goToToday()"
+    >
+      {{ 'appointments.calendar.today' | translate }}
+    </button>
+  </div>
+  <div class="appointment-calendar__weekdays">
+    @for (weekday of weekdays(); track $index) {
+      <span>{{ weekday }}</span>
+    }
+  </div>
+  <div class="appointment-calendar__grid">
+    @for (day of days(); track day.key) {
+      <button
+        type="button"
+        class="appointment-calendar__day"
+        [class.appointment-calendar__day--outside]="!day.currentMonth"
+        [class.appointment-calendar__day--today]="day.key === todayKey"
+        [class.appointment-calendar__day--selected]="selectedDay() === day.key"
+        [attr.aria-pressed]="selectedDay() === day.key"
+        [attr.aria-label]="'appointments.calendar.dayLabel' | translate: { date: day.label, count: day.appointments.length }"
+        [disabled]="!day.currentMonth"
+        (click)="selectDay(day.key)"
+      >
+        <span class="appointment-calendar__day-number">{{ day.number }}</span>
+        <div class="appointment-calendar__events">
+          @for (appointment of day.appointments.slice(0, 2); track appointment.id) {
+            <span
+              class="appointment-calendar__event"
+              [attr.data-status]="getStatus(appointment)"
+            >
+              <strong>{{ formatTime(appointment.dateHeureUtc) }}</strong>
+              <span class="appointment-calendar__event-title">
+                {{ appointment.titreBien || ('appointments.card.property' | translate) }}
+              </span>
+            </span>
+          }
+          @if (day.appointments.length > 2) {
+            <span class="appointment-calendar__more">
+              {{ 'appointments.calendar.more' | translate: { count: day.appointments.length - 2 } }}
+            </span>
+          }
+        </div>
+        @if (day.appointments.length > 0) {
+          <span class="appointment-calendar__count">
+            {{ day.appointments.length }}
+          </span>
+        }
+      </button>
+    }
+  </div>
+  @if (selectedDay()) {
+    <button
+      type="button"
+      class="appointment-calendar__reset"
+      (click)="daySelected.emit(null)"
+    >
+      {{ 'appointments.calendar.allDays' | translate }}
+    </button>
+  }
+</div>

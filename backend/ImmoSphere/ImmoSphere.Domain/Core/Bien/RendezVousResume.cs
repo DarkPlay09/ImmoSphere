@@ -11,4 +11,10 @@ public sealed record RendezVousResume(
     string? PrenomDemandeur,
     string? NomDemandeur,
     string? PrenomAnnonceur = null,
-    string? NomAnnonceur = null);
+    string? NomAnnonceur = null,
+    string? ImagePrincipale = null,
+    string? TypeBien = null,
+    string? Localite = null,
+    string? CodePostal = null,
+    string? Rue = null,
+    string? Numero = null);

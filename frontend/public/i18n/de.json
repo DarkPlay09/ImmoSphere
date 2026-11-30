@@ -31,14 +31,21 @@
   },
   "footer": {
     "description": "Die Immobilienplattform für Belgien. Transparenz, notarielle Genauigkeit und zertifizierte Transaktionen.",
-    "regions": { "brussels": "Brüssel", "flanders": "Flandern", "wallonia": "Wallonien" },
+    "regions": {
+      "brussels": "Brüssel",
+      "flanders": "Flandern",
+      "wallonia": "Wallonien"
+    },
     "about": {
       "title": "ImmoSphere",
       "aboutUs": "Über uns",
       "howItWorks": "So funktioniert es",
       "faq": "Häufige Fragen"
     },
-    "properties": { "title": "Immobilien", "mapSearch": "Auf der Karte suchen" },
+    "properties": {
+      "title": "Immobilien",
+      "mapSearch": "Auf der Karte suchen"
+    },
     "professionals": {
       "title": "Für Fachleute",
       "agencies": "Immobilienagenturen",
@@ -322,7 +329,6 @@
       "title": "Finden Sie die Immobilie, die zu Ihnen passt.",
       "description": "Häuser, Wohnungen, Grundstücke und vieles mehr in ganz Belgien, mit virtuellen Besichtigungen und zertifizierten Energieausweisen."
     },
-
     "search": {
       "buy": "Kaufen",
       "rent": "Mieten",
@@ -347,7 +353,6 @@
       "mapUnavailable": "Die Kartenansicht ist noch nicht verfügbar.",
       "submit": "Suchen"
     },
-
     "virtualTour": {
       "eyebrow": "Anders entdecken",
       "title": "Besichtigen Sie eine Immobilie, als wären Sie vor Ort.",
@@ -360,7 +365,6 @@
       "loading": "360°-Rundgang wird geladen...",
       "error": "Der 360°-Rundgang kann derzeit nicht geladen werden."
     },
-
     "latest": {
       "eyebrow": "Immobilienauswahl",
       "title": "Entdecken Sie die neuesten Angebote",
@@ -375,7 +379,6 @@
       "loading": "Immobilienangebote werden geladen...",
       "apiError": "Die Immobilienangebote können derzeit nicht geladen werden."
     },
-
     "notaries": {
       "eyebrow": "Immobilienbegleitung",
       "title": "Finden Sie den Notar, der Sie begleitet.",
@@ -395,7 +398,6 @@
         "sophieSecondary": "Zweisprachige Beratung & Investitionen"
       }
     },
-
     "map": {
       "eyebrow": "Intelligente Kartendarstellung",
       "title": "Entdecken Sie Immobilien in Ihrer Nähe",
@@ -421,7 +423,6 @@
       "apiError": "Die Immobilien können derzeit nicht geladen werden.",
       "noProperties": "Keine Immobilien mit verfügbarer Position in dieser Region."
     },
-
     "publish": {
       "badge": "Privatpersonen & Vermieter",
       "title": "Möchten Sie eine Immobilie verkaufen oder vermieten?",
@@ -692,9 +693,80 @@
   },
   "appointments": {
     "title": "Meine Termine",
-    "description": "Verwalten Sie Ihre Immobilienbesichtigungen.",
+    "description": "Verwalten Sie Ihre Besichtigungsanfragen.",
     "upcoming": {
       "title": "Meine bevorstehenden Besichtigungen"
+    },
+    "stats": {
+      "upcoming": "Bevorstehend",
+      "confirmed": "Bestätigt",
+      "pending": "Ausstehend"
+    },
+    "filters": {
+      "all": "Alle",
+      "confirmed": "Bestätigt",
+      "pending": "Ausstehend",
+      "upcoming": "Bevorstehend",
+      "past": "Vergangen",
+      "closed": "Storniert / abgelehnt"
+    },
+    "list": {
+      "loading": "Termine werden geladen...",
+      "error": "Die Termine konnten nicht geladen werden.",
+      "emptyTitle": "Keine Termine",
+      "emptyDescription": "Sie haben keine Besichtigungstermine, die diesem Filter entsprechen."
+    },
+    "card": {
+      "property": "Immobilie",
+      "advertiser": "Anbieter",
+      "client": "Kunde",
+      "unknownName": "Name nicht verfügbar",
+      "viewProperty": "Immobilie ansehen",
+      "unknownDate": "Datum nicht verfügbar",
+      "viewAppointment": "Termin ansehen",
+      "requestDetails": "Anfragedetails"
+    },
+    "status": {
+      "confirmed": "Bestätigt",
+      "pending": "Warten auf Bestätigung",
+      "refused": "Abgelehnt",
+      "cancelled": "Storniert",
+      "unknown": "Unbekannter Status"
+    },
+    "direction": {
+      "sent": "Gesendete Anfragen",
+      "received": "Erhaltene Anfragen"
+    },
+    "monthly": {
+      "count": "{{count}} Besichtigungen in diesem Monat geplant",
+      "countOne": "{{count}} Besichtigung in diesem Monat geplant"
+    },
+    "details": {
+      "title": "Termindetails",
+      "close": "Schließen"
+    },
+    "propertyTypes": {
+      "maison": "Haus",
+      "appartement": "Wohnung",
+      "terrain": "Grundstück",
+      "villa": "Villa",
+      "duplex": "Maisonette",
+      "studio": "Studio",
+      "penthouse": "Penthouse"
+    },
+    "view": {
+      "calendar": "Kalenderansicht",
+      "list": "Listenansicht"
+    },
+    "calendar": {
+      "previous": "Vorheriger Monat",
+      "next": "Nächster Monat",
+      "today": "Heute",
+      "allDays": "Alle Termine anzeigen",
+      "dayLabel": "{{date}}: {{count}} Termine",
+      "selectedDate": "Termine am {{date}}",
+      "more": "+{{count}} weitere",
+      "empty": "Keine Termine an diesem Datum."
     }
   },
   "management": {

@@ -1,0 +1,99 @@
+@let item = appointment();
+@let locale = 'propertyDetail.appointment.locale' | translate;
+<article class="appointment-card" [class.appointment-card--details]="!showDetails()">
+  <div class="appointment-card__media">
+    @if (imageUrl() && !imageFailed()) {
+      <img
+        class="appointment-card__image"
+        [src]="imageUrl()"
+        [alt]="item.titreBien || ('appointments.card.property' | translate)"
+        loading="lazy"
+        (error)="imageFailed.set(true)"
+      />
+    } @else {
+      <div class="appointment-card__placeholder">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+      </div>
+    }
+    <span class="appointment-card__type">
+      {{ propertyTypeKey() | translate }}
+    </span>
+  </div>
+  <div class="appointment-card__content">
+    <div class="appointment-card__status">
+      <app-status-badge
+        [labelKey]="statusLabelKey()"
+        [tone]="statusTone()"
+      />
+    </div>
+    <h3 class="appointment-card__title">
+      {{ item.titreBien || ('appointments.card.property' | translate) }}
+    </h3>
+    @if (location()) {
+      <div class="appointment-card__location">
+        <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+        {{ location() }}
+      </div>
+    }
+    <div class="appointment-card__metadata">
+      <div
+        class="appointment-card__date"
+        [class.appointment-card__date--confirmed]="status() === 'confirmed'"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+        <span>
+          {{ formatDate(startDate(), locale) || ('appointments.card.unknownDate' | translate) }}
+          @if (formatTime(startDate(), locale); as startTime) {
+            · {{ startTime }}
+            @if (endDate(); as end) {
+              – {{ formatTime(end, locale) }}
+            }
+          }
+        </span>
+      </div>
+      <span class="appointment-card__contact">
+        {{ contactName() || ('appointments.card.unknownName' | translate) }}
+      </span>
+    </div>
+    @if (!showDetails()) {
+      <div class="appointment-card__location">
+        {{ contactLabelKey() | translate }} : {{ contactName() || ('appointments.card.unknownName' | translate) }}
+      </div>
+      @if (item.dureeMinutes; as duration) {
+        <div class="appointment-card__location">
+          {{ 'propertyDetail.appointment.duration' | translate: { minutes: duration } }}
+        </div>
+      }
+    }
+  </div>
+  <div class="appointment-card__actions">
+    @if (showDetails()) {
+      <app-action-button
+        [labelKey]="detailsLabelKey()"
+        variant="primary"
+        [fullWidth]="true"
+        (actionRequested)="detailsRequested.emit(item)"
+      />
+      <div class="appointment-card__secondary-actions">
+        @if (item.bienId !== null) {
+          <a
+            class="appointment-card__property-link"
+            [routerLink]="['/properties', item.bienId]"
+          >
+            {{ 'appointments.card.viewProperty' | translate }}
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+        }
+        <ng-content select="[appointment-actions]" />
+      </div>
+    } @else if (item.bienId !== null) {
+      <a
+        class="appointment-card__property-link"
+        [routerLink]="['/properties', item.bienId]"
+      >
+        {{ 'appointments.card.viewProperty' | translate }}
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+    }
+  </div>
+</article>

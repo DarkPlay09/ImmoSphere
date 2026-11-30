@@ -347,6 +347,12 @@ public sealed class RendezVousController : ControllerBase
             rendezVous.PrenomDemandeur,
             rendezVous.NomDemandeur,
             rendezVous.PrenomAnnonceur,
-            rendezVous.NomAnnonceur);
+            rendezVous.NomAnnonceur,
+            rendezVous.ImagePrincipale,
+            rendezVous.TypeBien,
+            rendezVous.Localite,
+            rendezVous.CodePostal,
+            rendezVous.Rue,
+            rendezVous.Numero);
     }
 }
