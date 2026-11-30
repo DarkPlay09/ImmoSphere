@@ -213,3 +213,84 @@
     animation: none;
   }
 }
+
+.ui-modal {
+  &[data-position='start'],
+  &[data-position='end'] {
+    --modal-max-height: 100dvh;
+
+    position: fixed;
+    width: min(var(--modal-width), 100%);
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+  }
+
+  &[data-position='start'] {
+    inset: 0 auto 0 0;
+    border-radius: 0 12px 12px 0;
+    box-shadow: 12px 0 48px rgb(0 0 0 / 16%);
+
+    &[open] {
+      animation: drawer-enter-start 220ms ease-out;
+    }
+  }
+
+  &[data-position='end'] {
+    inset: 0 0 0 auto;
+    border-radius: 12px 0 0 12px;
+    box-shadow: -12px 0 48px rgb(0 0 0 / 16%);
+
+    &[open] {
+      animation: drawer-enter-end 220ms ease-out;
+    }
+  }
+
+  &[data-position='start'] &__panel,
+  &[data-position='end'] &__panel {
+    height: 100%;
+    max-height: 100%;
+  }
+}
+
+@keyframes drawer-enter-start {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-enter-end {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .ui-modal {
+    &[data-position='start'],
+    &[data-position='end'] {
+      width: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-modal {
+    &[data-position='start'][open],
+    &[data-position='end'][open] {
+      animation: none;
+    }
+  }
+}

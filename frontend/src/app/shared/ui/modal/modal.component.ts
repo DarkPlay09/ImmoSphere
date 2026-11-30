@@ -9,7 +9,7 @@
 } from '@angular/core';
 
 import { TranslatePipe } from '@ngx-translate/core';
-import type { ModalCloseReason, ModalSize } from './modal.model';
+import type { ModalCloseReason, ModalPosition, ModalSize } from './modal.model';
 
 let nextModalId = 0;
 
@@ -107,8 +107,14 @@ export class ModalComponent {
     }
   }
 
+  get panelPosition(): ModalPosition {
+    return 'center';
+  }
+
   private focusInitialElement(dialog: HTMLDialogElement): void {
-    const marker = dialog.querySelector<HTMLElement>('[data-modal-initial-focus]');
+    const marker = dialog.querySelector<HTMLElement>(
+      '[data-modal-initial-focus], [data-drawer-initial-focus]',
+    );
 
     if (!marker) {
       return;
