@@ -1,0 +1,81 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.home-virtual-tour {
+  padding: 40px 0;
+  background: #f5f2f9;
+  color: #1b1b20;
+  font-family: Manrope, Inter, sans-serif;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &__container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  &__header {
+    width: min(672px, 100%);
+    margin-bottom: 16px;
+
+    h2 {
+      margin: 6px 0;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 44px;
+      letter-spacing: -0.54px;
+    }
+
+    p {
+      margin: 0;
+      color: #4f434c;
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+
+  &__eyebrow {
+    color: #521453;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+  }
+
+  &__status {
+    display: grid;
+    min-height: 240px;
+    border-radius: 12px;
+    background: #fff;
+    color: #655a64;
+    place-items: center;
+
+    &--error {
+      color: #8a2531;
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  .home-virtual-tour {
+    padding: 40px 0;
+
+    &__container {
+      padding: 0 24px;
+    }
+
+    &__header h2 {
+      font-size: 30px;
+      line-height: 38px;
+    }
+  }
+}

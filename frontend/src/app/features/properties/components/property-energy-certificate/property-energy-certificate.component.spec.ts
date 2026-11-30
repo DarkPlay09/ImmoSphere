@@ -20,6 +20,7 @@ const PROPERTY: BienDetailResponseDto = {
   typeTransaction: 'Vente',
   peb: 'B',
   images: [],
+  vues360: [],
   caracteristiques: {
     anneeConstruction: 2000,
     surfaceHabitable: 90,
@@ -72,9 +73,7 @@ describe('PropertyEnergyCertificateComponent', () => {
 
     const element = fixture.nativeElement as HTMLElement;
 
-    expect(fixture.componentInstance.certificateNumber()).toBe(
-      PROPERTY.caracteristiques.numeroPeb,
-    );
+    expect(fixture.componentInstance.certificateNumber()).toBe(PROPERTY.caracteristiques.numeroPeb);
     expect(fixture.componentInstance.consumption()).toBe(
       PROPERTY.caracteristiques.consommationEnergie,
     );

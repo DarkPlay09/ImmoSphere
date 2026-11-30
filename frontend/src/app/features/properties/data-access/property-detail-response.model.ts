@@ -1,3 +1,5 @@
+import type { Property360View } from '../../../shared/properties/models/property-360-view.model';
+
 export interface BienDetailResponseDto {
   id: number;
   titre: string;
@@ -18,12 +20,15 @@ export interface BienDetailResponseDto {
   peb: string;
 
   images: readonly ImageBienResponseDto[];
+  vues360: readonly Vue360ResponseDto[];
   caracteristiques: CaracteristiquesBienResponseDto;
   equipements: EquipementsBienResponseDto;
 
   nombreFavoris: number;
   informationsAnnexes: readonly string[];
 }
+
+export type Vue360ResponseDto = Property360View;
 
 export interface ImageBienResponseDto {
   url: string;

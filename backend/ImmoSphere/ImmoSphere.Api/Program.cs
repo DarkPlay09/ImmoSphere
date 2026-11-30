@@ -325,13 +325,13 @@ app.UseMiddleware<LogOriginMiddleware>();
 // Redirection HTTPS
 app.UseHttpsRedirection();
 
-// Images et autres fichiers publics servis depuis wwwroot
-app.UseStaticFiles();
-
 app.UseRouting();
 
 // Autoriser le front Angular
 app.UseCors("AngularDev");
+
+// Images et autres fichiers publics servis depuis wwwroot
+app.UseStaticFiles();
 
 app.UseRateLimiter();
 

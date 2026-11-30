@@ -66,8 +66,7 @@ public sealed class BiensListeController : ControllerBase
                 NombreSallesDeBain = b.NbSdb ?? 0,
                 SurfaceHabitable = b.SurfaceHab ?? 0m,
 
-                Visite360 =
-                    b.Vue360 != null && b.Vue360 != ""
+                Visite360 = b.Vues360.Any()
             })
             .ToListAsync(cancellationToken);
 

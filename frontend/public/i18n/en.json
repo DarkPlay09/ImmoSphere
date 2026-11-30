@@ -347,6 +347,19 @@
       "submit": "Search"
     },
 
+    "virtualTour": {
+      "eyebrow": "Discover differently",
+      "title": "Tour a property as if you were there.",
+      "description": "Explore a home in 360°, switch rooms and discover its layout accurately before you even travel.",
+      "panorama": "360° panoramic view",
+      "counter": "Room {{current}} of {{total}}",
+      "instructions": "Select a room to switch the 360° camera instantly.",
+      "tryComplete": "Try the 360° tour in full screen",
+      "viewProperty": "View property details",
+      "loading": "Loading the 360° tour...",
+      "error": "Unable to load the 360° tour at the moment."
+    },
+
     "latest": {
       "eyebrow": "Property selection",
       "title": "Discover the latest listings",
@@ -479,7 +492,11 @@
     },
     "virtualTour": {
       "title": "Immersive 360° tour",
-      "description": "Explore the space and layout from home in ultra-high definition.",
+      "description": "Explore the space and layout from home.",
+      "roomsTitle": "Property rooms",
+      "loadingView": "Loading room...",
+      "enterFullscreen": "View in fullscreen",
+      "exitFullscreen": "Exit fullscreen",
       "placeholder": "The immersive tour area is ready."
     },
     "loanSimulation": {

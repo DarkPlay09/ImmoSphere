@@ -34,6 +34,9 @@ public sealed class BienDetailResponseDto
     public IReadOnlyList<ImageBienResponseDto> Images { get; init; }
         = Array.Empty<ImageBienResponseDto>();
 
+    public IReadOnlyList<Vue360ResponseDto> Vues360 { get; init; }
+        = Array.Empty<Vue360ResponseDto>();
+
     public CaracteristiquesBienResponseDto Caracteristiques { get; init; } = new();
 
     public EquipementsBienResponseDto Equipements { get; init; } = new();
