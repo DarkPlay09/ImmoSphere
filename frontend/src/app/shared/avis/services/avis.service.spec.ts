@@ -1,7 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 
-import { MOCK_AGENCE_ID_ONE_REVIEW, MOCK_AGENCE_ID_WITH_REVIEWS } from '../data/avis.mock';
+import {
+  MOCK_AGENCE_ID_CAPITAL_HABITAT,
+  MOCK_AGENCE_ID_HORIZON_IMMO_LIEGE,
+  MOCK_AGENCE_ID_UCCLE_PATRIMOINE,
+} from '../data/avis.mock';
 import { AVIS_PAGE_SIZE, AvisService } from './avis.service';
 
 describe('AvisService (données factices)', () => {
@@ -11,41 +15,38 @@ describe('AvisService (données factices)', () => {
     service = TestBed.inject(AvisService);
   });
 
-  it('renvoie la première page de 10 avis par défaut, avec les agrégats de tous les avis', async () => {
-    const page = await firstValueFrom(service.getByAgence(MOCK_AGENCE_ID_WITH_REVIEWS));
+  // Mêmes chiffres que la liste des agences (`GET /api/agences`, calculés en base locale).
+  it.each([
+    [MOCK_AGENCE_ID_UCCLE_PATRIMOINE, 3, 4.7],
+    [MOCK_AGENCE_ID_HORIZON_IMMO_LIEGE, 5, 4.6],
+    [MOCK_AGENCE_ID_CAPITAL_HABITAT, 4, 4],
+  ])('donne pour l’agence %s le même nombre d’avis (%s) et la même moyenne (%s) que la liste', async (id, count, average) => {
+    const page = await firstValueFrom(service.getByAgence(id));
+
+    expect(page.reviewCount).toBe(count);
+    expect(page.averageRating).toBe(average);
+    expect(page.reviews).toHaveLength(count);
+  });
+
+  it('renvoie la première page de 10 avis par défaut', async () => {
+    const page = await firstValueFrom(service.getByAgence(MOCK_AGENCE_ID_HORIZON_IMMO_LIEGE));
 
     expect(AVIS_PAGE_SIZE).toBe(10);
     expect(page.page).toBe(1);
     expect(page.pageSize).toBe(AVIS_PAGE_SIZE);
-    expect(page.reviews).toHaveLength(10);
-    expect(page.reviewCount).toBe(12);
-    expect(page.averageRating).toBe(4.3);
   });
 
-  it('renvoie la page demandée (dernière page incomplète)', async () => {
-    const page = await firstValueFrom(service.getByAgence(MOCK_AGENCE_ID_WITH_REVIEWS, 2));
+  it('renvoie la page et la taille demandées (dernière page incomplète)', async () => {
+    const page = await firstValueFrom(service.getByAgence(MOCK_AGENCE_ID_HORIZON_IMMO_LIEGE, 3, 2));
 
-    expect(page.page).toBe(2);
-    expect(page.reviews).toHaveLength(2);
-  });
-
-  it('respecte la taille de page demandée', async () => {
-    const page = await firstValueFrom(service.getByAgence(MOCK_AGENCE_ID_WITH_REVIEWS, 1, 5));
-
-    expect(page.pageSize).toBe(5);
-    expect(page.reviews).toHaveLength(5);
-  });
-
-  it('ne renvoie que les avis de l’agence demandée', async () => {
-    const page = await firstValueFrom(service.getByAgence(MOCK_AGENCE_ID_ONE_REVIEW));
-
-    expect(page.reviewCount).toBe(1);
+    expect(page.page).toBe(3);
+    expect(page.pageSize).toBe(2);
     expect(page.reviews).toHaveLength(1);
-    expect(page.averageRating).toBe(page.reviews[0]!.rating);
+    expect(page.reviewCount).toBe(5);
   });
 
-  it('renvoie une page vide et une note `null` pour une agence sans avis', async () => {
-    const page = await firstValueFrom(service.getByAgence(999));
+  it.each([1, 2, 999])('renvoie une page vide et une note `null` pour l’agence %s, sans avis', async (id) => {
+    const page = await firstValueFrom(service.getByAgence(id));
 
     expect(page.reviewCount).toBe(0);
     expect(page.averageRating).toBeNull();

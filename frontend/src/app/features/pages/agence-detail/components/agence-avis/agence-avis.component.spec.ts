@@ -3,7 +3,7 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { NEVER, Observable, of, throwError } from 'rxjs';
 
 import { buildAvisPage } from '../../../../../shared/avis/data/avis-mock-page';
-import { MOCK_AGENCE_ID_WITH_REVIEWS, MOCK_AVIS_BY_AGENCE } from '../../../../../shared/avis/data/avis.mock';
+import { MOCK_AVIS_SEVERAL_PAGES } from '../../../../../shared/avis/data/avis.mock';
 import { AvisPage } from '../../../../../shared/avis/models/avis.model';
 import { AvisAgenceStore } from '../../../../../shared/avis/services/avis-agence.store';
 import { AvisService } from '../../../../../shared/avis/services/avis.service';
@@ -14,7 +14,8 @@ describe('AgenceAvisComponent', () => {
   let requestedPages: number[];
   let respond: (page: number) => Observable<AvisPage>;
 
-  const reviews = MOCK_AVIS_BY_AGENCE[MOCK_AGENCE_ID_WITH_REVIEWS]!;
+  const agenceId = 1;
+  const reviews = MOCK_AVIS_SEVERAL_PAGES;
   const element = (): HTMLElement => fixture.nativeElement as HTMLElement;
 
   const render = async (): Promise<void> => {
@@ -36,7 +37,7 @@ describe('AgenceAvisComponent', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(AgenceAvisComponent);
-    TestBed.inject(AvisAgenceStore).load(MOCK_AGENCE_ID_WITH_REVIEWS);
+    TestBed.inject(AvisAgenceStore).load(agenceId);
     fixture.detectChanges();
   };
 

@@ -7,8 +7,8 @@ import { MOCK_AGENCES } from '../../../shared/agences/data/agences.mock';
 import { Agence } from '../../../shared/agences/models/agence.model';
 import { AgencesService } from '../../../shared/agences/services/agences.service';
 import { buildAvisPage } from '../../../shared/avis/data/avis-mock-page';
-import { MOCK_AVIS_BY_AGENCE } from '../../../shared/avis/data/avis.mock';
-import { AvisPage } from '../../../shared/avis/models/avis.model';
+import { MOCK_AVIS_SEVERAL_PAGES } from '../../../shared/avis/data/avis.mock';
+import { Avis, AvisPage } from '../../../shared/avis/models/avis.model';
 import { AVIS_PAGE_SIZE, AvisService } from '../../../shared/avis/services/avis.service';
 import { AgenceDetailComponent } from './agence-detail.component';
 
@@ -273,9 +273,22 @@ describe('AgenceDetailComponent — avis de l’agence (UC9)', () => {
     return fixture.nativeElement as HTMLElement;
   };
 
-  /** Simule l'API à partir des avis factices de chaque agence. */
+  const singleReview: Avis = {
+    id: 1,
+    authorName: 'Julie P.',
+    rating: 4,
+    comment: 'Accueil chaleureux.',
+    publishedAt: '2026-10-05T09:00:00Z',
+  };
+
+  /** Avis simulés par agence de `agences.mock.ts` : 12 avis (4,3) pour la première, un seul pour la deuxième, aucun sinon. */
+  const reviewsByAgence: Record<number, readonly Avis[]> = {
+    [MOCK_AGENCES[0]!.id]: MOCK_AVIS_SEVERAL_PAGES,
+    [MOCK_AGENCES[1]!.id]: [singleReview],
+  };
+
   const fromMock = (agenceId: number, page = 1): Observable<AvisPage> =>
-    of(buildAvisPage(MOCK_AVIS_BY_AGENCE[agenceId] ?? [], page, AVIS_PAGE_SIZE));
+    of(buildAvisPage(reviewsByAgence[agenceId] ?? [], page, AVIS_PAGE_SIZE));
 
   it('affiche dans l’en-tête la note moyenne calculée à partir des avis et leur nombre', async () => {
     const element = await render(MOCK_AGENCES[0]!, fromMock);
