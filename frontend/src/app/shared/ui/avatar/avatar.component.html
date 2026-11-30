@@ -1,0 +1,23 @@
+﻿<div class="avatar">
+
+  @if (avatarImage(); as src) {
+
+    <img
+      class="avatar__image"
+
+      [src]="src"
+
+      alt=""
+
+      (error)="onImageError(src)"
+    />
+
+  } @else {
+
+    <span class="avatar__initials">
+      {{ initials() }}
+    </span>
+
+  }
+
+</div>

@@ -1,0 +1,76 @@
+<section
+  class="section-card"
+
+  [attr.data-padding]="padding()"
+
+  [class.is-bordered]="bordered()"
+
+  [class.is-divided]="divided()"
+
+  [attr.aria-label]="
+    titleKey()
+      ? (titleKey()! | translate: titleParams())
+      : null
+  "
+>
+
+  <header class="section-card__header">
+
+    @if (titleKey() || descriptionKey()) {
+
+      <div class="section-card__identity">
+
+        @if (titleKey(); as title) {
+
+          <div class="section-card__heading">
+
+            @if (iconSrc(); as icon) {
+
+              <span
+                class="section-card__icon"
+
+                [style.mask-image]="'url(' + icon + ')'"
+
+                aria-hidden="true"
+              ></span>
+
+            }
+
+            <h2 class="section-card__title">
+              {{ title | translate: titleParams() }}
+            </h2>
+
+          </div>
+
+        }
+
+        @if (descriptionKey(); as description) {
+
+          <p class="section-card__description">
+            {{
+              description
+                | translate: descriptionParams()
+            }}
+          </p>
+
+        }
+
+      </div>
+
+    }
+
+    <div class="section-card__actions">
+      <ng-content select="[section-card-actions]" />
+    </div>
+
+  </header>
+
+  <div class="section-card__content">
+    <ng-content />
+  </div>
+
+  <footer class="section-card__footer">
+    <ng-content select="[section-card-footer]" />
+  </footer>
+
+</section>

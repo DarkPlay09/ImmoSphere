@@ -1,0 +1,30 @@
+<div class="empty-state" [class.is-compact]="compact()">
+  @if (showIcon()) {
+    <div class="empty-state__icon" aria-hidden="true">
+      @if (iconSrc(); as icon) {
+        <span class="empty-state__icon-image"
+              [style.mask-image]="'url(' + icon + ')'"></span>
+      } @else {
+        <svg width="28" height="28" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 12H16L14 15H10L8 12H2" />
+          <path d="M5.5 4H18.5L22 12V19A2 2 0 0 1 20 21H4A2 2 0 0 1 2 19V12Z" />
+        </svg>
+      }
+    </div>
+  }
+  <div class="empty-state__content" role="status">
+    <strong class="empty-state__title">
+      {{ titleKey() | translate: titleParams() }}
+    </strong>
+    @if (descriptionKey(); as description) {
+      <p class="empty-state__description">
+        {{ description | translate: descriptionParams() }}
+      </p>
+    }
+  </div>
+  <div class="empty-state__actions">
+    <ng-content select="[empty-state-actions]" />
+  </div>
+</div>

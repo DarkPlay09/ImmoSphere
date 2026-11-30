@@ -1,0 +1,303 @@
+:host {
+  display: inline-flex;
+
+  min-width: 0;
+  max-width: 100%;
+
+  vertical-align: middle;
+}
+
+:host(.is-full-width) {
+  display: flex;
+
+  width: 100%;
+
+  .action-button {
+    width: 100%;
+  }
+}
+
+.action-button {
+  display: inline-flex;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+  max-width: 100%;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  border: 1px solid transparent;
+
+  border-radius:
+    var(--management-radius-md, 8px);
+
+  font-family: Manrope, Inter, sans-serif;
+  font-weight: 600;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+
+  // ==========================================
+  // TAILLE SMALL
+  // ==========================================
+
+  &[data-size='sm'] {
+    min-height: 32px;
+
+    padding: 6px 12px;
+
+    gap: 6px;
+
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  // ==========================================
+  // TAILLE MEDIUM
+  // ==========================================
+
+  &[data-size='md'] {
+    min-height: 40px;
+
+    padding: 10px 16px;
+
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  // ==========================================
+  // TAILLE LARGE
+  // ==========================================
+
+  &[data-size='lg'] {
+    min-height: 48px;
+
+    padding: 12px 20px;
+
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  // ==========================================
+  // PRIMARY
+  // ==========================================
+
+  &[data-variant='primary'] {
+    border-color:
+      var(--management-primary, #521453);
+
+    background:
+      var(--management-primary, #521453);
+
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      border-color: #6c2d6b;
+
+      background: #6c2d6b;
+    }
+
+    &:active:not(:disabled) {
+      border-color: #421043;
+
+      background: #421043;
+    }
+  }
+
+  // ==========================================
+  // SECONDARY
+  // ==========================================
+
+  &[data-variant='secondary'] {
+    border-color:
+      var(--management-primary, #521453);
+
+    background:
+      var(--management-surface, #fff);
+
+    color:
+      var(--management-primary, #521453);
+
+    &:hover:not(:disabled) {
+      background:
+        var(--management-surface-alt, #f1e8f4);
+    }
+
+    &:active:not(:disabled) {
+      background: #e5d6e9;
+    }
+  }
+
+  // ==========================================
+  // GHOST
+  // ==========================================
+
+  &[data-variant='ghost'] {
+    background: transparent;
+
+    color:
+      var(--management-primary, #521453);
+
+    &:hover:not(:disabled) {
+      background:
+        var(--management-surface-alt, #f1e8f4);
+    }
+
+    &:active:not(:disabled) {
+      background: #e5d6e9;
+    }
+  }
+
+  // ==========================================
+  // DANGER
+  // ==========================================
+
+  &[data-variant='danger'] {
+    border-color:
+      var(--management-danger, #b42318);
+
+    background:
+      var(--management-danger, #b42318);
+
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      border-color: #912018;
+
+      background: #912018;
+    }
+
+    &:active:not(:disabled) {
+      border-color: #791a14;
+
+      background: #791a14;
+    }
+  }
+
+  // ==========================================
+  // DÉSACTIVÉ
+  // ==========================================
+
+  &:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+  }
+
+  // ==========================================
+  // CHARGEMENT
+  // ==========================================
+
+  &[aria-busy='true'] {
+    opacity: 0.8;
+
+    cursor: wait;
+  }
+
+  // ==========================================
+  // ACCESSIBILITÉ
+  // ==========================================
+
+  &:focus-visible {
+    outline: 2px solid
+    var(--management-primary, #521453);
+
+    outline-offset: 3px;
+  }
+
+  // ==========================================
+  // LIBELLÉ
+  // ==========================================
+
+  &__label {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+  }
+
+  // ==========================================
+  // ICÔNE
+  // ==========================================
+
+  &__icon {
+    width: 18px;
+    height: 18px;
+
+    flex: 0 0 18px;
+
+    background: currentColor;
+
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+
+  &[data-size='sm'] &__icon {
+    width: 15px;
+    height: 15px;
+
+    flex-basis: 15px;
+  }
+
+  &[data-size='lg'] &__icon {
+    width: 20px;
+    height: 20px;
+
+    flex-basis: 20px;
+  }
+
+  // ==========================================
+  // SPINNER
+  // ==========================================
+
+  &__spinner {
+    box-sizing: border-box;
+
+    width: 16px;
+    height: 16px;
+
+    flex: 0 0 16px;
+
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+
+    border-radius: 50%;
+
+    animation:
+      action-button-spin 700ms linear infinite;
+  }
+}
+
+// ==========================================
+// ANIMATION
+// ==========================================
+
+@keyframes action-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==========================================
+// ACCESSIBILITÉ
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .action-button {
+    transition: none;
+
+    &__spinner {
+      animation: none;
+    }
+  }
+}

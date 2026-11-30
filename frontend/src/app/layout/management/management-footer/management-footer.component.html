@@ -1,0 +1,41 @@
+﻿<footer class="management-footer">
+
+  <p class="management-footer__copyright">
+    {{
+      'footer.copyright'
+        | translate: { year: year() }
+    }}
+  </p>
+
+  @if (links().length > 0) {
+
+    <nav
+      class="management-footer__navigation"
+
+      [attr.aria-label]="
+        'management.footer.navigation'
+          | translate
+      "
+    >
+
+      <ul>
+
+        @for (link of links(); track link.id) {
+
+          <li>
+
+            <a [routerLink]="link.route">
+              {{ link.labelKey | translate }}
+            </a>
+
+          </li>
+
+        }
+
+      </ul>
+
+    </nav>
+
+  }
+
+</footer>

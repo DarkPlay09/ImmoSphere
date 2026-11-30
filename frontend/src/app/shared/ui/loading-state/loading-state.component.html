@@ -1,0 +1,7 @@
+<div class="loading-state" [class.is-compact]="compact()"
+     role="status" aria-atomic="true">
+  <span class="loading-state__spinner" aria-hidden="true"></span>
+  <span class="loading-state__label" [class.is-hidden]="!showLabel()">
+    {{ labelKey() | translate: labelParams() }}
+  </span>
+</div>

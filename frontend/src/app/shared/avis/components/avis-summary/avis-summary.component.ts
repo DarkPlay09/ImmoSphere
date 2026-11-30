@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { formatRating } from '../../../agences/utils/format-rating';
+import { formatRating } from '../../../../features/agencies/utils/format-rating';
 import { AvisSummary } from '../../models/avis.model';
 import { pluralKey } from '../../utils/avis-format';
 import { reputationKey, toDistributionRows } from '../../utils/avis-rating';

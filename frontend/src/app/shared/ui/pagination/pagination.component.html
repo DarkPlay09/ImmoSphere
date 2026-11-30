@@ -1,0 +1,247 @@
+<div
+  class="pagination"
+  [attr.aria-busy]="loading()"
+>
+
+  @if (showSummary()) {
+
+    <p
+      class="pagination__summary"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+
+      @if (safeTotalItems() === 0) {
+
+        {{ 'ui.pagination.noResults' | translate }}
+
+      } @else {
+
+        {{
+          'ui.pagination.summary'
+            | translate: {
+            first: firstItem(),
+            last: lastItem(),
+            total: safeTotalItems()
+          }
+        }}
+
+      }
+
+    </p>
+
+  }
+
+  @if (showNavigation()) {
+
+    <nav
+      class="pagination__navigation"
+      [attr.aria-label]="'ui.pagination.label' | translate"
+    >
+
+      @if (showFirstLast()) {
+
+        <button
+          type="button"
+          class="
+            pagination__button
+            pagination__button--edge"
+          [disabled]="!canGoPrevious()"
+          [attr.aria-label]="'ui.pagination.first' | translate"
+          [title]="'ui.pagination.first' | translate"
+          (click)="goToFirst()"
+        >
+
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M11 18L5 12L11 6" />
+            <path d="M19 18L13 12L19 6" />
+          </svg>
+
+        </button>
+
+      }
+
+      <button
+        type="button"
+        class="pagination__button"
+        [disabled]="!canGoPrevious()"
+        [attr.aria-label]="'ui.pagination.previous' | translate"
+        [title]="'ui.pagination.previous' | translate"
+        (click)="goToPrevious()"
+      >
+
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M15 18L9 12L15 6" />
+        </svg>
+
+      </button>
+
+      @for (item of items(); track item.id) {
+
+        @if (item.type === 'page') {
+
+          <button
+            type="button"
+            class="
+              pagination__button
+              pagination__button--number"
+            [class.is-active]="item.page === currentPage()"
+            [attr.aria-current]="
+              item.page === currentPage()
+                ? 'page'
+                : null"
+            [attr.aria-label]="
+              'ui.pagination.goToPage'
+                | translate: { page: item.page }"
+            [disabled]="isDisabled()"
+            (click)="goToPage(item.page)"
+          >
+
+            {{ item.page }}
+
+          </button>
+
+        } @else {
+
+          <span
+            class="pagination__ellipsis"
+            aria-hidden="true"
+          >
+            …
+          </span>
+
+        }
+
+      }
+
+      <button
+        type="button"
+        class="pagination__button"
+        [disabled]="!canGoNext()"
+        [attr.aria-label]="'ui.pagination.next' | translate"
+        [title]="'ui.pagination.next' | translate"
+        (click)="goToNext()"
+      >
+
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 18L15 12L9 6" />
+        </svg>
+
+      </button>
+      @if (showFirstLast()) {
+
+        <button
+          type="button"
+          class="
+            pagination__button
+            pagination__button--edge"
+          [disabled]="!canGoNext()"
+          [attr.aria-label]="'ui.pagination.last' | translate"
+          [title]="'ui.pagination.last' | translate"
+          (click)="goToLast()"
+        >
+
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 18L11 12L5 6" />
+            <path d="M13 18L19 12L13 6" />
+          </svg>
+
+        </button>
+
+      }
+
+    </nav>
+
+  }
+
+  @if (showPageSize()) {
+
+    <div class="pagination__page-size">
+
+      <span class="pagination__page-size-label">
+        {{ 'ui.pagination.perPage' | translate }}
+      </span>
+
+      @if (isDisabled()) {
+
+        <span
+          class="pagination__size-disabled"
+          aria-disabled="true"
+        >
+
+          {{ safePageSize() }}
+
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 9L12 15L18 9" />
+          </svg>
+
+        </span>
+
+      } @else {
+
+        <app-select
+          class="pagination__select"
+          [options]="sizeOptions()"
+          [value]="safePageSize()"
+          [label]="'ui.pagination.perPage' | translate"
+          placement="above"
+          (valueChange)="changePageSize($event)"
+        />
+
+      }
+
+    </div>
+
+  }
+
+</div>

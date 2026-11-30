@@ -1,0 +1,121 @@
+﻿<header class="management-page-header">
+
+  @if (breadcrumbs().length > 0) {
+
+    <nav
+      class="management-page-header__breadcrumbs"
+
+      [attr.aria-label]="
+        'management.pageHeader.breadcrumb'
+          | translate
+      "
+    >
+
+      <ol>
+
+        @for (
+          breadcrumb of breadcrumbs();
+          track breadcrumb.id;
+          let last = $last;
+          let first = $first
+          ) {
+
+          <li class="management-page-header__breadcrumb">
+
+            @if (!first) {
+
+              <svg
+                class="management-page-header__separator"
+
+                width="14"
+                height="14"
+
+                viewBox="0 0 24 24"
+
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+
+                stroke-linecap="round"
+                stroke-linejoin="round"
+
+                aria-hidden="true"
+              >
+                <path d="M9 18L15 12L9 6" />
+              </svg>
+
+            }
+
+            @if (last) {
+
+              <span
+                class="management-page-header__current"
+
+                aria-current="page"
+              >
+                {{
+                  breadcrumb.translate === false
+                    ? breadcrumb.label
+                    : (breadcrumb.label | translate)
+                }}
+              </span>
+
+            } @else if (breadcrumb.route) {
+
+              <a [routerLink]="breadcrumb.route">
+                {{
+                  breadcrumb.translate === false
+                    ? breadcrumb.label
+                    : (breadcrumb.label | translate)
+                }}
+              </a>
+
+            } @else {
+
+              <span>
+                {{
+                  breadcrumb.translate === false
+                    ? breadcrumb.label
+                    : (breadcrumb.label | translate)
+                }}
+              </span>
+
+            }
+
+          </li>
+
+        }
+
+      </ol>
+
+    </nav>
+
+  }
+
+  <div class="management-page-header__main">
+
+    <div class="management-page-header__identity">
+
+      <h1 class="management-page-header__title">
+        {{ titleKey() | translate }}
+      </h1>
+
+      @if (descriptionKey(); as description) {
+
+        <p class="management-page-header__description">
+          {{ description | translate }}
+        </p>
+
+      }
+
+    </div>
+
+    <div class="management-page-header__actions">
+
+      <ng-content select="[management-page-actions]" />
+
+    </div>
+
+  </div>
+
+</header>

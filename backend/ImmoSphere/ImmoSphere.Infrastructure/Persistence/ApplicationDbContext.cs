@@ -14,6 +14,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<TypeTransactionEntity> TypesTransaction => Set<TypeTransactionEntity>();
     public DbSet<PebBienEntity> PebBiens => Set<PebBienEntity>();
     public DbSet<ImageEntity> Images => Set<ImageEntity>();
+    public DbSet<Vue360Entity> Vues360 => Set<Vue360Entity>();
     public DbSet<EtatEntity> Etats => Set<EtatEntity>();
     public DbSet<EtatVenteEntity> EtatsVente => Set<EtatVenteEntity>();
     public DbSet<UtilisateurEntity> Utilisateurs => Set<UtilisateurEntity>();
@@ -41,6 +42,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<BienInformationAnnexeEntity> BiensInformationsAnnexes => Set<BienInformationAnnexeEntity>();
     public DbSet<EmailConfirmationCodeEntity> EmailConfirmationCodes
         => Set<EmailConfirmationCodeEntity>();
+    public DbSet<PasswordResetCodeEntity> PasswordResetCodes
+        => Set<PasswordResetCodeEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

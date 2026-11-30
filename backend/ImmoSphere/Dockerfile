@@ -1,0 +1,29 @@
+# En UTF8
+# Compilation ASP.NET Core 10
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+
+WORKDIR /src
+COPY . .
+
+RUN dotnet restore ImmoSphere.Api/ImmoSphere.Api.csproj
+
+RUN dotnet publish ImmoSphere.Api/ImmoSphere.Api.csproj \
+    -c Release \
+    -o /app/publish \
+    --no-restore
+
+# Image de production
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+
+WORKDIR /app
+
+ENV ASPNETCORE_ENVIRONMENT=Production
+ENV ASPNETCORE_HTTP_PORTS=8080
+
+COPY --from=build /app/publish .
+
+USER $APP_UID
+
+EXPOSE 8080
+
+ENTRYPOINT ["dotnet", "ImmoSphere.Api.dll"]

@@ -1,4 +1,4 @@
-import { toLocale } from '../../agences/utils/format-rating';
+import { toLocale } from '../../../features/agencies/utils/format-rating';
 
 /** Suffixe des clés de traduction au singulier (`…basedOn` / `…basedOnOne`), comme dans la FAQ. */
 const SINGULAR_SUFFIX = 'One';

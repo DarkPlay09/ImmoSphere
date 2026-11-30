@@ -86,7 +86,22 @@ public static class BienMapper
         result.TypeChauffage = entity.TypeChauffage?.Libelle ?? string.Empty;
 
         // result.Publicator = ...
-        // result.Images = ...
+        result.Images = entity.Images
+            .OrderBy(image => image.Ordre)
+            .Select(image => new ImageBien(
+                image.Chemin,
+                image.Ordre,
+                image.TexteAlternatif))
+            .ToList();
+
+        result.Vues360 = entity.Vues360
+            .OrderBy(vue => vue.Ordre)
+            .Select(vue => new Vue360Bien(
+                vue.Libelle,
+                vue.Chemin,
+                vue.Ordre,
+                vue.TexteAlternatif))
+            .ToList();
 
         // TODO : mapper RendezVousEntity vers RendezVous
         var allrdv = new List<RendezVous>();

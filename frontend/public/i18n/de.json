@@ -1,5 +1,7 @@
 {
   "navbar": {
+    "account": "Mein Konto",
+    "retrySession": "Erneut versuchen",
     "navigationLabel": "Hauptnavigation",
     "logoAlt": "ImmoSphere — Immobilienübersicht",
     "buy": "Kaufen",
@@ -22,7 +24,9 @@
     },
     "logout": "Abmelden",
     "loggingOut": "Abmeldung läuft...",
-    "logoutError": "Abmeldung fehlgeschlagen. Bitte erneut versuchen."
+    "logoutError": "Abmeldung fehlgeschlagen. Bitte erneut versuchen.",
+    "openMenu": "Navigationsmenü öffnen",
+    "closeMenu": "Navigationsmenü schließen"
   },
   "footer": {
     "description": "Die Immobilienplattform für Belgien. Transparenz, notarielle Genauigkeit und zertifizierte Transaktionen.",
@@ -63,6 +67,26 @@
       "privacy": "Datenschutz",
       "locale": "Belgien (DE)"
     },
+    "login": {
+      "title": "Willkommen zurück!",
+      "subtitle": "Melden Sie sich bei ImmoSphere an, um Ihre Immobilien und Favoriten zu sehen.",
+      "email": "E-Mail-Adresse",
+      "emailPlaceholder": "sie@beispiel.be",
+      "password": "Passwort",
+      "passwordPlaceholder": "Ihr Passwort",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen",
+      "forgotPassword": "Passwort vergessen?",
+      "rememberMe": "Angemeldet bleiben",
+      "submit": "Anmelden",
+      "noAccount": "Noch kein Konto?",
+      "createAccount": "Konto erstellen",
+      "backendPending": "Das Formular ist bereit. Die Anmeldung wird nach der API-Anbindung verfügbar sein.",
+      "errors": {
+        "required": "Dieses Feld ist erforderlich.",
+        "email": "Geben Sie eine gültige E-Mail-Adresse ein."
+      }
+    },
     "register": {
       "title": "Konto erstellen",
       "subtitle": "Werden Sie Teil von ImmoSphere und verwalten Sie Ihr Immobilienvorhaben mit wenigen Klicks.",
@@ -99,6 +123,62 @@
         "upper": "Ein Großbuchstabe",
         "digit": "Eine Zahl",
         "lower": "Ein Kleinbuchstabe"
+      },
+      "forgotPassword": {
+        "title": "Passwort vergessen?",
+        "subtitle": "Geben Sie die E-Mail-Adresse ein, die mit Ihrem Konto verknüpft ist. Wir senden Ihnen einen 6-stelligen Bestätigungscode, um Ihr Passwort zurückzusetzen.",
+        "email": "E-Mail-Adresse des Kontos",
+        "emailPlaceholder": "email@beispiel.be",
+        "submit": "Code senden",
+        "submitting": "Wird gesendet...",
+        "backToLogin": "Zurück zur Anmeldung",
+        "errors": {
+          "required": "Die E-Mail-Adresse ist erforderlich.",
+          "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+          "server": "Der Code kann derzeit nicht gesendet werden. Bitte versuchen Sie es erneut.",
+          "network": "Verbindung zum Server nicht möglich. Überprüfen Sie Ihre Internetverbindung.",
+          "rateLimit": "Es wurden zu viele Anfragen gestellt. Bitte warten Sie einige Minuten, bevor Sie es erneut versuchen."
+        }
+      },
+      "passwordConfirmation": {
+        "title": "Überprüfen Sie Ihren Posteingang",
+        "subtitle": "Geben Sie den 6-stelligen Bestätigungscode ein, der an Ihre E-Mail-Adresse gesendet wurde, um mit dem Zurücksetzen Ihres Passworts fortzufahren.",
+        "emailLabel": "E-Mail-Adresse zur Wiederherstellung",
+        "codeLabel": "Bestätigungscode",
+        "digitLabel": "Ziffer {{index}} von {{total}}",
+        "submit": "Code bestätigen",
+        "submitting": "Code wird überprüft...",
+        "resend": "Code erneut senden",
+        "requestNewCode": "Neuen Code anfordern",
+        "errors": {
+          "invalidCode": "Der Code ist ungültig oder abgelaufen. Überprüfen Sie den eingegebenen Code oder fordern Sie einen neuen an.",
+          "invalidData": "Die übermittelten Daten sind ungültig. Bitte starten Sie den Vorgang erneut.",
+          "missingEmail": "Die E-Mail-Adresse zur Wiederherstellung fehlt. Bitte starten Sie den Vorgang erneut.",
+          "network": "Verbindung zum Server nicht möglich. Überprüfen Sie Ihre Internetverbindung.",
+          "server": "Bei der Überprüfung des Codes ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+        }
+      },
+      "resetPassword": {
+        "title": "Wählen Sie ein neues Passwort",
+        "subtitle": "Verwenden Sie zur Sicherheit Ihres Kontos ein Passwort, das sich von Ihren bisherigen Passwörtern unterscheidet.",
+        "password": "Neues Passwort",
+        "confirmPassword": "Neues Passwort bestätigen",
+        "submit": "Mein Passwort ändern",
+        "submitting": "Passwort wird geändert...",
+        "missingCode": "Der Code zum Zurücksetzen fehlt. Bitte fordern Sie einen neuen Code an.",
+        "requestNewCode": "Neuen Code anfordern",
+        "errors": {
+          "requiredPassword": "Bitte geben Sie ein neues Passwort ein.",
+          "passwordRules": "Das Passwort erfüllt nicht alle Sicherheitsanforderungen.",
+          "requiredConfirmation": "Bitte bestätigen Sie Ihr neues Passwort.",
+          "mismatch": "Die Passwörter stimmen nicht überein.",
+          "invalidCode": "Der Code zum Zurücksetzen ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen Code an.",
+          "invalidPassword": "Das neue Passwort erfüllt nicht die Sicherheitsanforderungen des Servers.",
+          "invalidData": "Die übermittelten Daten sind ungültig. Bitte starten Sie den Vorgang erneut.",
+          "network": "Verbindung zum Server nicht möglich. Überprüfen Sie Ihre Internetverbindung.",
+          "rateLimit": "Zu viele Versuche. Bitte warten Sie einige Minuten, bevor Sie es erneut versuchen.",
+          "server": "Beim Zurücksetzen Ihres Passworts ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+        }
       },
       "errors": {
         "required": "Dieses Feld ist erforderlich.",
@@ -197,6 +277,7 @@
       "favoriteAdd": "Agentur zu den Favoriten hinzufügen",
       "favoriteRemove": "Agentur aus den Favoriten entfernen",
       "breadcrumbLabel": "Brotkrümelnavigation",
+      "servicesLabel": "Dienstleistungen zur Immobilie",
       "home": "Startseite",
       "agencies": "Agenturen",
       "loading": "Agentur wird geladen…",
@@ -264,6 +345,19 @@
       "viewMap": "Auf Karte ansehen",
       "mapUnavailable": "Die Kartenansicht ist noch nicht verfügbar.",
       "submit": "Suchen"
+    },
+
+    "virtualTour": {
+      "eyebrow": "Anders entdecken",
+      "title": "Besichtigen Sie eine Immobilie, als wären Sie vor Ort.",
+      "description": "Erkunden Sie ein Zuhause in 360°, wechseln Sie den Raum und entdecken Sie den Grundriss genau, bevor Sie sich auf den Weg machen.",
+      "panorama": "360°-Panoramaansicht",
+      "counter": "Raum {{current}} von {{total}}",
+      "instructions": "Wählen Sie einen Raum, um die 360°-Kamera sofort zu wechseln.",
+      "tryComplete": "360°-Rundgang im Vollbild ausprobieren",
+      "viewProperty": "Immobilienanzeige ansehen",
+      "loading": "360°-Rundgang wird geladen...",
+      "error": "Der 360°-Rundgang kann derzeit nicht geladen werden."
     },
 
     "latest": {
@@ -338,6 +432,183 @@
       "unavailable": "Das Veröffentlichen von Immobilien ist noch nicht verfügbar."
     }
   },
+  "propertyDetail": {
+    "page": {
+      "loadingTitle": "Immobilie wird geladen",
+      "loadingText": "Die Informationen zur Anzeige sind in Kürze verfügbar.",
+      "breadcrumbLabel": "Brotkrümelnavigation",
+      "home": "Startseite",
+      "properties": "Immobilien",
+      "description": "Beschreibung",
+      "notFound": {
+        "title": "Immobilie nicht gefunden",
+        "text": "Diese Immobilie existiert nicht oder ist nicht veröffentlicht.",
+        "action": "Verfügbare Immobilien ansehen"
+      },
+      "error": {
+        "title": "Ein Fehler ist aufgetreten",
+        "text": "Diese Immobilie kann derzeit nicht geladen werden.",
+        "action": "Zurück zur Startseite"
+      }
+    },
+    "common": {
+      "comingSoon": "Demnächst verfügbar"
+    },
+    "description": {
+      "readMore": "Weiterlesen",
+      "showLess": "Weniger anzeigen"
+    },
+    "appointment": {
+      "locale": "de-DE",
+      "title": "Besichtigung planen",
+      "description": "Wählen Sie einen Termin zur Besichtigung dieser Immobilie.",
+      "loading": "Verfügbare Termine werden geladen...",
+      "error": "Die verfügbaren Termine konnten nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "noAvailability": "Derzeit sind keine Besichtigungstermine verfügbar.",
+      "selectDate": "Datum auswählen",
+      "selectTime": "Verfügbare Uhrzeiten",
+      "duration": "Besichtigungsdauer: {{minutes}} Minuten",
+      "selectSlotHint": "Wählen Sie eine verfügbare Uhrzeit.",
+      "request": "Besichtigung anfragen",
+      "confirmationHint": "Ihre Anfrage wird dem Anbieter vorgelegt.",
+      "submitting": "Anfrage wird gesendet...",
+      "checkingSession": "Sitzung wird überprüft...",
+      "retrySession": "Sitzung erneut überprüfen",
+      "loginRequired": "Melden Sie sich an, um zu buchen",
+      "bookingSuccess": "Ihre Anfrage wurde erfolgreich gesendet. Ihr Termin ist bis zur Bestätigung durch den Anbieter reserviert.",
+      "errors": {
+        "generic": "Der Termin konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+        "sessionExpired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+        "slotUnavailable": "Dieser Termin ist nicht mehr verfügbar. Bitte wählen Sie einen anderen.",
+        "ownProperty": "Sie können keine Besichtigung Ihrer eigenen Immobilie buchen.",
+        "advertiserUnavailable": "Für diese Immobilie können derzeit keine Besichtigungen gebucht werden.",
+        "propertyNotFound": "Diese Immobilie ist nicht mehr verfügbar.",
+        "profileNotFound": "Ihr Benutzerprofil wurde nicht gefunden.",
+        "invalidIdentifier": "Der ausgewählte Termin ist ungültig.",
+        "accessDenied": "Sie sind nicht berechtigt, diese Buchung vorzunehmen.",
+        "uncertain": "Das Ergebnis Ihrer Anfrage konnte nicht bestätigt werden. Überprüfen Sie Ihre Termine, bevor Sie es erneut versuchen."
+      }
+    },
+    "virtualTour": {
+      "title": "Immersive 360°-Besichtigung",
+      "description": "Erkunden Sie Räume und Aufteilung von zu Hause aus.",
+      "roomsTitle": "Räume der Immobilie",
+      "loadingView": "Raum wird geladen...",
+      "enterFullscreen": "Im Vollbild anzeigen",
+      "exitFullscreen": "Vollbild beenden",
+      "placeholder": "Der Bereich für die immersive Besichtigung ist vorbereitet."
+    },
+    "loanSimulation": {
+      "title": "Kreditsimulation",
+      "description": "Bald können Sie die monatliche Rate für diese Immobilie schätzen."
+    },
+    "location": {
+      "title": "Lage & Umgebung",
+      "description": "Die Adresse und nahegelegene Einrichtungen werden hier angezeigt.",
+      "mapPlaceholder": "Bereich für die Umgebungskarte"
+    },
+    "connectivity": {
+      "title": "Konnektivität & Highspeed-Internet",
+      "description": "Informationen zu Glasfaser und Internetabdeckung der Immobilie werden hier angezeigt."
+    },
+    "energyCertificate": {
+      "title": "Energiezertifikat (wallonischer PEB)",
+      "certificateNumber": "Zertifikatsnummer: {{number}}",
+      "ratingLabel": "Energieklasse {{rating}}",
+      "specificConsumption": "Spezifischer Energieverbrauch"
+    },
+    "agent": {
+      "title": "Immobilienmakler",
+      "description": "Kontakt- und Berufsinformationen des Maklers werden hier angezeigt."
+    },
+    "reviews": {
+      "title": "Aktuelle Käuferbewertungen"
+    },
+    "gallery": {
+      "label": "Fotos der Immobilie",
+      "photoCountOne": "{{count}} Foto",
+      "photoCount": "{{count}} Fotos",
+      "empty": "Keine Fotos verfügbar",
+      "share": "Diese Immobilie teilen",
+      "favorite": "Diese Immobilie zu Favoriten hinzufügen oder entfernen",
+      "openImage": "Bild {{index}} vergrößern",
+      "lightboxLabel": "Fotobetrachter der Immobilie",
+      "previous": "Vorheriges Bild anzeigen",
+      "next": "Nächstes Bild anzeigen",
+      "close": "Fotobetrachter schließen",
+      "imageCounter": "{{current}} / {{total}}"
+    },
+    "summary": {
+      "eyebrow": "{{type}} · {{transaction}}",
+      "box": "Wohnung",
+      "priceNote": "Angebotspreis · Regionale Registrierungsgebühren gelten",
+      "favoriteCountOne": "Bereits zu {{count}} Favoritenliste hinzugefügt",
+      "favoriteCount": "Bereits zu {{count}} Favoritenlisten hinzugefügt",
+      "facts": {
+        "bedrooms": "Schlafzimmer",
+        "bathrooms": "Badezimmer",
+        "livingArea": "Wohnfläche",
+        "terrace": "Terrasse",
+        "floor": "Etage",
+        "elevator": "Aufzug",
+        "landArea": "Grundstücksfläche",
+        "usableArea": "Nutzfläche",
+        "peb": "Energieausweis",
+        "consumption": "Verbrauch"
+      }
+    },
+    "values": {
+      "area": "{{value}} m²",
+      "energyConsumption": "{{value}} kWh/m²/Jahr",
+      "yes": "Ja",
+      "no": "Nein"
+    },
+    "characteristics": {
+      "title": "Eigenschaften",
+      "groups": {
+        "general": "Allgemein",
+        "areas": "Flächen",
+        "rooms": "Räume und Sanitäranlagen",
+        "energy": "Energie",
+        "outdoor": "Außenbereich & Nebenräume",
+        "equipment": "Ausstattung & Kosten"
+      },
+      "labels": {
+        "constructionYear": "Baujahr",
+        "condition": "Zustand der Immobilie",
+        "saleStatus": "Anzeigenstatus",
+        "configuration": "Konfiguration",
+        "floorCount": "Anzahl der Etagen",
+        "livingArea": "Wohnfläche",
+        "landArea": "Grundstücksfläche",
+        "gardenArea": "Gartenfläche",
+        "terraceArea": "Terrassenfläche",
+        "bedrooms": "Schlafzimmer",
+        "bathrooms": "Badezimmer",
+        "toilets": "Toiletten",
+        "floor": "Etage der Immobilie",
+        "heatingType": "Heizungsart",
+        "energyConsumption": "Energieverbrauch",
+        "pebNumber": "Energieausweisnummer",
+        "energyClass": "Energieklasse"
+      },
+      "equipmentTitle": "Ausstattung und Nebenräume",
+      "equipment": {
+        "garage": "Garage",
+        "parking": "Stellplatz",
+        "garden": "Garten",
+        "balcony": "Balkon",
+        "cellar": "Keller",
+        "terrace": "Terrasse",
+        "attic": "Dachboden",
+        "elevator": "Aufzug",
+        "pool": "Swimmingpool",
+        "fireplace": "Kamin"
+      },
+      "additionalTitle": "Zusätzliche Informationen"
+    }
+  },
   "faq": {
     "breadcrumb": {
       "label": "Brotkrümelnavigation",
@@ -393,6 +664,108 @@
       "note": "Senden Sie uns Ihre Anfrage über ein sicheres Online-Formular.",
       "button": "Kontakt aufnehmen",
       "unavailable": "Demnächst verfügbar"
+    }
+  },
+  "favorites": {
+    "add": "Zu Favoriten hinzufügen",
+    "remove": "Aus Favoriten entfernen",
+    "loading": "Favoriten werden geladen",
+    "loginRequired": "Melden Sie sich an, um diese Immobilie zu Ihren Favoriten hinzuzufügen",
+    "retryLoad": "Favoriten erneut laden",
+    "retrySession": "Anmeldestatus erneut prüfen",
+    "updateFailed": "Dieser Favorit konnte nicht geändert werden. Versuchen Sie es erneut.",
+    "openLogin": "Melden Sie sich an, um Ihre Favoriten aufzurufen",
+    "pagePending": "Meine Favoriten: {{count}}. Die Favoritenseite ist bald verfügbar."
+  },
+  "management": {
+    "spaces": {
+      "admin": "Verwaltung",
+      "agency": "Professioneller Bereich",
+      "notary": "Notarbereich",
+      "client": "Persönlicher Bereich"
+    },
+    "roles": {
+      "admin": "Administrator",
+      "agencyManager": "Agenturleiter",
+      "realEstateAgent": "Immobilienmakler",
+      "notary": "Notar",
+      "owner": "Privateigentümer",
+      "client": "Kunde"
+    },
+    "header": {
+      "openMenu": "Navigationsmenü öffnen",
+      "closeMenu": "Navigationsmenü schließen",
+      "profileMenu": "Profilmenü von {{name}}",
+      "myProfile": "Mein Profil",
+      "logout": "Abmelden"
+    },
+    "sidebar": {
+      "itemCount": "Anzahl der Elemente: {{count}}",
+      "verifiedProfile": "Verifiziertes Profil",
+      "managementArea": "Verwaltungsbereich",
+      "navigation": "Navigation",
+      "backToPublic": "Zurück zur öffentlichen Website",
+      "loggingOut": "Abmeldung läuft..."
+    },
+    "pageHeader": {
+      "breadcrumb": "Brotkrümelnavigation"
+    },
+    "footer": {
+      "navigation": "Nützliche Links"
+    }
+  },
+  "ui": {
+    "search": {
+      "placeholder": "Suchen...",
+      "label": "Suchen",
+      "clear": "Suche löschen"
+    },
+    "filterTabs": {
+      "label": "Filter",
+      "count": "Anzahl der Elemente: {{count}}"
+    },
+    "filterToolbar": {
+      "label": "Filterleiste",
+      "reset": "Zurücksetzen",
+      "sort": "Sortieren",
+      "choose": "Auswählen",
+      "all": "Alle"
+    },
+    "dataTable": {
+      "label": "Datentabelle",
+      "loading": "Daten werden geladen...",
+      "emptyTitle": "Keine Ergebnisse",
+      "emptyDescription": "Keine Daten zum Anzeigen vorhanden."
+    },
+    "pagination": {
+      "label": "Seitennavigation",
+      "summary": "{{first}} bis {{last}} von {{total}} Ergebnissen",
+      "noResults": "Keine Ergebnisse",
+      "perPage": "Pro Seite",
+      "first": "Erste Seite",
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite",
+      "last": "Letzte Seite",
+      "goToPage": "Zu Seite {{page}} wechseln"
+    },
+    "alert": {
+      "dismiss": "Meldung schließen",
+      "retry": "Erneut versuchen"
+    },
+    "emptyState": {
+      "title": "Keine Ergebnisse",
+      "description": "Keine Daten zum Anzeigen vorhanden."
+    },
+    "loadingState": {
+      "label": "Daten werden geladen..."
+    },
+    "modal": {
+      "close": "Dialog schließen"
+    },
+    "confirmDialog": {
+      "confirm": "Bestätigen",
+      "cancel": "Abbrechen",
+      "loading": "Wird verarbeitet..."
     }
   },
   "avis": {

@@ -1,5 +1,7 @@
 {
   "navbar": {
+    "account": "My account",
+    "retrySession": "Retry session check",
     "navigationLabel": "Main navigation",
     "logoAlt": "ImmoSphere — property listings",
     "buy": "Buy",
@@ -22,7 +24,9 @@
     },
     "logout": "Log out",
     "loggingOut": "Logging out...",
-    "logoutError": "Unable to log out. Please try again."
+    "logoutError": "Unable to log out. Please try again.",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
   },
   "footer": {
     "description": "Belgium’s leading real estate platform. Transparency, notarial accuracy and certified transactions.",
@@ -63,6 +67,26 @@
       "privacy": "Privacy",
       "locale": "Belgium (EN)"
     },
+    "login": {
+      "title": "Welcome back!",
+      "subtitle": "Sign in to ImmoSphere to find your properties and favorites.",
+      "email": "Email address",
+      "emailPlaceholder": "you@example.be",
+      "password": "Password",
+      "passwordPlaceholder": "Your password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "forgotPassword": "Forgot your password?",
+      "rememberMe": "Keep me signed in",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account yet?",
+      "createAccount": "Create an account",
+      "backendPending": "The form is ready. Sign-in will be available once the API is connected.",
+      "errors": {
+        "required": "This field is required.",
+        "email": "Enter a valid email address."
+      }
+    },
     "register": {
       "title": "Create your account",
       "subtitle": "Join ImmoSphere and manage your property journey in just a few clicks.",
@@ -99,6 +123,62 @@
         "upper": "One uppercase",
         "digit": "One number",
         "lower": "One lowercase"
+      },
+      "forgotPassword": {
+        "title": "Forgot your password?",
+        "subtitle": "Enter the email address associated with your account. We will send you a 6-digit confirmation code to reset your password.",
+        "email": "Account email address",
+        "emailPlaceholder": "email@example.com",
+        "submit": "Send code",
+        "submitting": "Sending...",
+        "backToLogin": "Back to login",
+        "errors": {
+          "required": "Email address is required.",
+          "email": "Please enter a valid email address.",
+          "server": "Unable to send the code at the moment. Please try again.",
+          "network": "Unable to connect to the server. Please check your internet connection.",
+          "rateLimit": "Too many requests have been made. Please wait a few minutes before trying again."
+        }
+      },
+      "passwordConfirmation": {
+        "title": "Check your inbox",
+        "subtitle": "Enter the 6-digit confirmation code sent to your email address to continue resetting your password.",
+        "emailLabel": "Recovery email address",
+        "codeLabel": "Confirmation code",
+        "digitLabel": "Digit {{index}} of {{total}}",
+        "submit": "Verify code",
+        "submitting": "Verifying...",
+        "resend": "Resend code",
+        "requestNewCode": "Request a new code",
+        "errors": {
+          "invalidCode": "The code is invalid or has expired. Check the code you entered or request a new one.",
+          "invalidData": "The submitted information is invalid. Please restart the process.",
+          "missingEmail": "The recovery email address is missing. Please restart the process.",
+          "network": "Unable to connect to the server. Please check your internet connection.",
+          "server": "An error occurred while verifying the code. Please try again."
+        }
+      },
+      "resetPassword": {
+        "title": "Choose a new password",
+        "subtitle": "For your account's security, use a password that is different from your previous passwords.",
+        "password": "New password",
+        "confirmPassword": "Confirm new password",
+        "submit": "Change my password",
+        "submitting": "Updating password...",
+        "missingCode": "The reset code is missing. Please request a new code.",
+        "requestNewCode": "Request a new code",
+        "errors": {
+          "requiredPassword": "Please enter a new password.",
+          "passwordRules": "The password does not meet all security requirements.",
+          "requiredConfirmation": "Please confirm your new password.",
+          "mismatch": "The passwords do not match.",
+          "invalidCode": "The reset code is invalid or has expired. Please request a new code.",
+          "invalidPassword": "The new password does not meet the server's security requirements.",
+          "invalidData": "The submitted information is invalid. Please restart the process.",
+          "network": "Unable to connect to the server. Please check your internet connection.",
+          "rateLimit": "Too many attempts. Please wait a few minutes before trying again.",
+          "server": "An error occurred while resetting your password. Please try again."
+        }
       },
       "errors": {
         "required": "This field is required.",
@@ -197,6 +277,7 @@
       "favoriteAdd": "Add the agency to favourites",
       "favoriteRemove": "Remove the agency from favourites",
       "breadcrumbLabel": "Breadcrumb",
+      "servicesLabel": "Property services",
       "home": "Home",
       "agencies": "Agencies",
       "loading": "Loading agency…",
@@ -264,6 +345,19 @@
       "viewMap": "View on map",
       "mapUnavailable": "Map view is not yet available.",
       "submit": "Search"
+    },
+
+    "virtualTour": {
+      "eyebrow": "Discover differently",
+      "title": "Tour a property as if you were there.",
+      "description": "Explore a home in 360°, switch rooms and discover its layout accurately before you even travel.",
+      "panorama": "360° panoramic view",
+      "counter": "Room {{current}} of {{total}}",
+      "instructions": "Select a room to switch the 360° camera instantly.",
+      "tryComplete": "Try the 360° tour in full screen",
+      "viewProperty": "View property details",
+      "loading": "Loading the 360° tour...",
+      "error": "Unable to load the 360° tour at the moment."
     },
 
     "latest": {
@@ -338,6 +432,183 @@
       "unavailable": "Property publishing is not available yet."
     }
   },
+  "propertyDetail": {
+    "page": {
+      "loadingTitle": "Loading property",
+      "loadingText": "The listing information will be available shortly.",
+      "breadcrumbLabel": "Breadcrumb",
+      "home": "Home",
+      "properties": "Properties",
+      "description": "Description",
+      "notFound": {
+        "title": "Property not found",
+        "text": "This property does not exist or is not published.",
+        "action": "View available properties"
+      },
+      "error": {
+        "title": "Something went wrong",
+        "text": "This property cannot be loaded at the moment.",
+        "action": "Return to home"
+      }
+    },
+    "common": {
+      "comingSoon": "Coming soon"
+    },
+    "description": {
+      "readMore": "Read more",
+      "showLess": "Show less"
+    },
+    "appointment": {
+      "locale": "en-GB",
+      "title": "Schedule a viewing",
+      "description": "Choose a date to visit this property.",
+      "loading": "Loading available time slots...",
+      "error": "Unable to load available time slots.",
+      "retry": "Try again",
+      "noAvailability": "No viewing slots are currently available.",
+      "selectDate": "Choose a date",
+      "selectTime": "Available times",
+      "duration": "Viewing duration: {{minutes}} minutes",
+      "selectSlotHint": "Select an available time slot.",
+      "request": "Request a viewing",
+      "confirmationHint": "Your request will be submitted to the advertiser.",
+      "submitting": "Submitting your request...",
+      "checkingSession": "Checking your session...",
+      "retrySession": "Retry session check",
+      "loginRequired": "Log in to book a viewing",
+      "bookingSuccess": "Your request has been submitted successfully. Your time slot is reserved pending confirmation from the advertiser.",
+      "errors": {
+        "generic": "Unable to create the appointment. Please try again.",
+        "sessionExpired": "Your session has expired. Please log in again.",
+        "slotUnavailable": "This time slot is no longer available. Please select another one.",
+        "ownProperty": "You cannot book a viewing of your own property.",
+        "advertiserUnavailable": "Viewings cannot currently be booked for this property.",
+        "propertyNotFound": "This property is no longer available.",
+        "profileNotFound": "Your user profile could not be found.",
+        "invalidIdentifier": "The selected time slot is invalid.",
+        "accessDenied": "You are not authorised to make this booking.",
+        "uncertain": "Unable to confirm the result of your request. Check your appointments before trying again."
+      }
+    },
+    "virtualTour": {
+      "title": "Immersive 360° tour",
+      "description": "Explore the space and layout from home.",
+      "roomsTitle": "Property rooms",
+      "loadingView": "Loading room...",
+      "enterFullscreen": "View in fullscreen",
+      "exitFullscreen": "Exit fullscreen",
+      "placeholder": "The immersive tour area is ready."
+    },
+    "loanSimulation": {
+      "title": "Mortgage simulation",
+      "description": "You will soon be able to estimate the monthly payment for this property."
+    },
+    "location": {
+      "title": "Location & Neighbourhood",
+      "description": "The address and nearby points of interest will be displayed here.",
+      "mapPlaceholder": "Neighbourhood map area"
+    },
+    "connectivity": {
+      "title": "Connectivity & High-speed Internet",
+      "description": "Fibre and internet coverage information for the property will be displayed here."
+    },
+    "energyCertificate": {
+      "title": "Energy certificate (Walloon PEB)",
+      "certificateNumber": "Certificate number: {{number}}",
+      "ratingLabel": "Energy rating {{rating}}",
+      "specificConsumption": "Specific energy consumption"
+    },
+    "agent": {
+      "title": "Property agent",
+      "description": "The agent’s contact and professional information will be displayed here."
+    },
+    "reviews": {
+      "title": "Recent buyer reviews"
+    },
+    "gallery": {
+      "label": "Property photos",
+      "photoCountOne": "{{count}} photo",
+      "photoCount": "{{count}} photos",
+      "empty": "No photos available",
+      "share": "Share this property",
+      "favorite": "Add or remove this property from favourites",
+      "openImage": "Enlarge image {{index}}",
+      "lightboxLabel": "Property photo viewer",
+      "previous": "Show previous image",
+      "next": "Show next image",
+      "close": "Close photo viewer",
+      "imageCounter": "{{current}} / {{total}}"
+    },
+    "summary": {
+      "eyebrow": "{{type}} · {{transaction}}",
+      "box": "unit",
+      "priceNote": "Asking price · Regional registration duties apply",
+      "favoriteCountOne": "Already added to {{count}} favourites list",
+      "favoriteCount": "Already added to {{count}} favourites lists",
+      "facts": {
+        "bedrooms": "Bedrooms",
+        "bathrooms": "Bathrooms",
+        "livingArea": "Living area",
+        "terrace": "Terrace",
+        "floor": "Floor",
+        "elevator": "Lift",
+        "landArea": "Land area",
+        "usableArea": "Usable area",
+        "peb": "EPC",
+        "consumption": "Consumption"
+      }
+    },
+    "values": {
+      "area": "{{value}} m²",
+      "energyConsumption": "{{value}} kWh/m²/year",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "characteristics": {
+      "title": "Characteristics",
+      "groups": {
+        "general": "General",
+        "areas": "Areas",
+        "rooms": "Rooms and bathrooms",
+        "energy": "Energy",
+        "outdoor": "Outdoor & Annexes",
+        "equipment": "Features & Charges"
+      },
+      "labels": {
+        "constructionYear": "Year built",
+        "condition": "Property condition",
+        "saleStatus": "Listing status",
+        "configuration": "Configuration",
+        "floorCount": "Number of floors",
+        "livingArea": "Living area",
+        "landArea": "Land area",
+        "gardenArea": "Garden area",
+        "terraceArea": "Terrace area",
+        "bedrooms": "Bedrooms",
+        "bathrooms": "Bathrooms",
+        "toilets": "Toilets",
+        "floor": "Property floor",
+        "heatingType": "Heating type",
+        "energyConsumption": "Energy consumption",
+        "pebNumber": "EPC number",
+        "energyClass": "Energy rating"
+      },
+      "equipmentTitle": "Features and annexes",
+      "equipment": {
+        "garage": "Garage",
+        "parking": "Parking",
+        "garden": "Garden",
+        "balcony": "Balcony",
+        "cellar": "Cellar",
+        "terrace": "Terrace",
+        "attic": "Attic",
+        "elevator": "Lift",
+        "pool": "Swimming pool",
+        "fireplace": "Fireplace"
+      },
+      "additionalTitle": "Additional information"
+    }
+  },
   "faq": {
     "breadcrumb": {
       "label": "Breadcrumb",
@@ -393,6 +664,108 @@
       "note": "Send us your request through a secure online form.",
       "button": "Contact us",
       "unavailable": "Coming soon"
+    }
+  },
+  "favorites": {
+    "add": "Add to favorites",
+    "remove": "Remove from favorites",
+    "loading": "Loading favorites",
+    "loginRequired": "Sign in to add this property to your favorites",
+    "retryLoad": "Retry loading favorites",
+    "retrySession": "Retry checking your session",
+    "updateFailed": "Unable to update this favorite. Please try again.",
+    "openLogin": "Sign in to access your favorites",
+    "pagePending": "My favorites: {{count}}. The favorites page will be available soon."
+  },
+  "management": {
+    "spaces": {
+      "admin": "Administration",
+      "agency": "Professional area",
+      "notary": "Notary area",
+      "client": "Personal area"
+    },
+    "roles": {
+      "admin": "Administrator",
+      "agencyManager": "Agency manager",
+      "realEstateAgent": "Real estate agent",
+      "notary": "Notary",
+      "owner": "Private owner",
+      "client": "Client"
+    },
+    "header": {
+      "openMenu": "Open navigation menu",
+      "closeMenu": "Close navigation menu",
+      "profileMenu": "Profile menu for {{name}}",
+      "myProfile": "My profile",
+      "logout": "Log out"
+    },
+    "sidebar": {
+      "itemCount": "Number of items: {{count}}",
+      "verifiedProfile": "Verified profile",
+      "managementArea": "Management area",
+      "navigation": "Navigation",
+      "backToPublic": "Back to the public website",
+      "loggingOut": "Logging out..."
+    },
+    "pageHeader": {
+      "breadcrumb": "Breadcrumb"
+    },
+    "footer": {
+      "navigation": "Useful links"
+    }
+  },
+  "ui": {
+    "search": {
+      "placeholder": "Search...",
+      "label": "Search",
+      "clear": "Clear search"
+    },
+    "filterTabs": {
+      "label": "Filters",
+      "count": "Number of items: {{count}}"
+    },
+    "filterToolbar": {
+      "label": "Filter toolbar",
+      "reset": "Reset",
+      "sort": "Sort by",
+      "choose": "Select",
+      "all": "All"
+    },
+    "dataTable": {
+      "label": "Data table",
+      "loading": "Loading data...",
+      "emptyTitle": "No results",
+      "emptyDescription": "No data to display."
+    },
+    "pagination": {
+      "label": "Pagination",
+      "summary": "Showing {{first}} to {{last}} of {{total}} results",
+      "noResults": "No results",
+      "perPage": "Per page",
+      "first": "First page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "last": "Last page",
+      "goToPage": "Go to page {{page}}"
+    },
+    "alert": {
+      "dismiss": "Dismiss alert",
+      "retry": "Try again"
+    },
+    "emptyState": {
+      "title": "No results",
+      "description": "No data to display."
+    },
+    "loadingState": {
+      "label": "Loading data..."
+    },
+    "modal": {
+      "close": "Close dialog"
+    },
+    "confirmDialog": {
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "loading": "Processing..."
     }
   },
   "avis": {

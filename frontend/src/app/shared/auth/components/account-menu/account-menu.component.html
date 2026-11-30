@@ -1,0 +1,112 @@
+﻿<div
+  class="account-menu"
+  (keydown.escape)="closeOnEscape($event, trigger)"
+>
+  <button
+    #trigger
+    class="account-menu__trigger"
+    [class.account-menu__trigger--active]="isOpen()"
+    type="button"
+    [attr.aria-expanded]="isOpen()"
+    (click)="toggle()"
+  >
+    <span class="account-menu__avatar">
+      <span
+        class="material-symbols-outlined"
+        aria-hidden="true"
+      >
+        person
+      </span>
+    </span>
+
+    <span class="account-menu__label">
+      {{ displayName() || ('navbar.account' | translate) }}
+    </span>
+
+    <span
+      class="material-symbols-outlined account-menu__chevron"
+      [class.account-menu__chevron--open]="isOpen()"
+      aria-hidden="true"
+    >
+      expand_more
+    </span>
+  </button>
+
+  @if (isOpen()) {
+    <div class="account-menu__panel">
+      <div class="account-menu__identity">
+        <span
+          class="account-menu__avatar account-menu__avatar--large"
+        >
+          <span
+            class="material-symbols-outlined"
+            aria-hidden="true"
+          >
+            person
+          </span>
+        </span>
+
+        <div class="account-menu__identity-content">
+          <span class="account-menu__name">
+            {{ displayName() || ('navbar.account' | translate) }}
+          </span>
+
+          <span class="account-menu__email">
+            {{ email() }}
+          </span>
+        </div>
+      </div>
+
+      <div class="account-menu__divider"></div>
+
+      @if (accountRoute(); as route) {
+        <a
+          class="account-menu__item"
+          [routerLink]="route"
+          (click)="close()"
+        >
+          <span
+            class="material-symbols-outlined"
+            aria-hidden="true"
+          >
+            manage_accounts
+          </span>
+
+          {{ 'navbar.mySpace' | translate }}
+        </a>
+      }
+
+      <button
+        class="account-menu__item account-menu__item--danger"
+        type="button"
+        [attr.aria-disabled]="isLoggingOut()"
+        [attr.aria-busy]="isLoggingOut()"
+        (click)="requestLogout()"
+      >
+        <span
+          class="material-symbols-outlined"
+          aria-hidden="true"
+        >
+          logout
+        </span>
+
+        {{
+          (
+            isLoggingOut()
+              ? 'navbar.loggingOut'
+              : 'navbar.logout'
+          ) | translate
+        }}
+      </button>
+
+      @if (logoutFailed()) {
+        <p
+          class="account-menu__error"
+          role="alert"
+        >
+          {{ 'navbar.logoutError' | translate }}
+        </p>
+      }
+    </div>
+  }
+</div>

@@ -1,5 +1,7 @@
 {
   "navbar": {
+    "account": "Mijn account",
+    "retrySession": "Opnieuw proberen",
     "navigationLabel": "Hoofdnavigatie",
     "logoAlt": "ImmoSphere — overzicht van het vastgoedaanbod",
     "buy": "Kopen",
@@ -22,7 +24,9 @@
     },
     "logout": "Uitloggen",
     "loggingOut": "Bezig met uitloggen...",
-    "logoutError": "Uitloggen mislukt. Probeer opnieuw."
+    "logoutError": "Uitloggen mislukt. Probeer opnieuw.",
+    "openMenu": "Navigatiemenu openen",
+    "closeMenu": "Navigatiemenu sluiten"
   },
   "footer": {
     "description": "Het toonaangevende vastgoedplatform in België. Transparantie, notariële nauwkeurigheid en gecertificeerde transacties.",
@@ -63,6 +67,26 @@
       "privacy": "Privacy",
       "locale": "België (NL)"
     },
+    "login": {
+      "title": "Welkom terug!",
+      "subtitle": "Meld u aan bij ImmoSphere om uw panden en favorieten terug te vinden.",
+      "email": "E-mailadres",
+      "emailPlaceholder": "u@voorbeeld.be",
+      "password": "Wachtwoord",
+      "passwordPlaceholder": "Uw wachtwoord",
+      "showPassword": "Wachtwoord tonen",
+      "hidePassword": "Wachtwoord verbergen",
+      "forgotPassword": "Wachtwoord vergeten?",
+      "rememberMe": "Aangemeld blijven",
+      "submit": "Aanmelden",
+      "noAccount": "Nog geen account?",
+      "createAccount": "Een account aanmaken",
+      "backendPending": "Het formulier is klaar. Aanmelden is beschikbaar zodra de API is gekoppeld.",
+      "errors": {
+        "required": "Dit veld is verplicht.",
+        "email": "Voer een geldig e-mailadres in."
+      }
+    },
     "register": {
       "title": "Maak uw account aan",
       "subtitle": "Word lid van ImmoSphere en beheer uw vastgoedtraject in enkele klikken.",
@@ -99,6 +123,62 @@
         "upper": "Een hoofdletter",
         "digit": "Een cijfer",
         "lower": "Een kleine letter"
+      },
+      "forgotPassword": {
+        "title": "Wachtwoord vergeten?",
+        "subtitle": "Voer het e-mailadres in dat aan uw account is gekoppeld. Wij sturen u een 6-cijferige bevestigingscode om uw wachtwoord opnieuw in te stellen.",
+        "email": "E-mailadres van uw account",
+        "emailPlaceholder": "email@voorbeeld.be",
+        "submit": "Code verzenden",
+        "submitting": "Bezig met verzenden...",
+        "backToLogin": "Terug naar inloggen",
+        "errors": {
+          "required": "Het e-mailadres is verplicht.",
+          "email": "Voer een geldig e-mailadres in.",
+          "server": "De code kan momenteel niet worden verzonden. Probeer het opnieuw.",
+          "network": "Kan geen verbinding maken met de server. Controleer uw internetverbinding.",
+          "rateLimit": "Er zijn te veel verzoeken ingediend. Wacht enkele minuten voordat u het opnieuw probeert."
+        }
+      },
+      "passwordConfirmation": {
+        "title": "Controleer uw inbox",
+        "subtitle": "Voer de 6-cijferige bevestigingscode in die naar uw e-mailadres is verzonden om verder te gaan met het opnieuw instellen van uw wachtwoord.",
+        "emailLabel": "E-mailadres voor herstel",
+        "codeLabel": "Bevestigingscode",
+        "digitLabel": "Cijfer {{index}} van {{total}}",
+        "submit": "Code verifiëren",
+        "submitting": "Code wordt gecontroleerd...",
+        "resend": "Code opnieuw verzenden",
+        "requestNewCode": "Nieuwe code aanvragen",
+        "errors": {
+          "invalidCode": "De code is ongeldig of verlopen. Controleer de ingevoerde code of vraag een nieuwe aan.",
+          "invalidData": "De verzonden gegevens zijn ongeldig. Begin de procedure opnieuw.",
+          "missingEmail": "Het e-mailadres voor herstel ontbreekt. Begin de procedure opnieuw.",
+          "network": "Kan geen verbinding maken met de server. Controleer uw internetverbinding.",
+          "server": "Er is een fout opgetreden bij het controleren van de code. Probeer het opnieuw."
+        }
+      },
+      "resetPassword": {
+        "title": "Kies een nieuw wachtwoord",
+        "subtitle": "Gebruik voor de veiligheid van uw account een wachtwoord dat verschilt van uw vorige wachtwoorden.",
+        "password": "Nieuw wachtwoord",
+        "confirmPassword": "Bevestig het nieuwe wachtwoord",
+        "submit": "Mijn wachtwoord wijzigen",
+        "submitting": "Wachtwoord wordt gewijzigd...",
+        "missingCode": "De herstelcode ontbreekt. Vraag een nieuwe code aan.",
+        "requestNewCode": "Nieuwe code aanvragen",
+        "errors": {
+          "requiredPassword": "Voer een nieuw wachtwoord in.",
+          "passwordRules": "Het wachtwoord voldoet niet aan alle beveiligingseisen.",
+          "requiredConfirmation": "Bevestig uw nieuwe wachtwoord.",
+          "mismatch": "De wachtwoorden komen niet overeen.",
+          "invalidCode": "De herstelcode is ongeldig of verlopen. Vraag een nieuwe code aan.",
+          "invalidPassword": "Het nieuwe wachtwoord voldoet niet aan de beveiligingseisen van de server.",
+          "invalidData": "De verzonden gegevens zijn ongeldig. Begin de procedure opnieuw.",
+          "network": "Kan geen verbinding maken met de server. Controleer uw internetverbinding.",
+          "rateLimit": "Te veel pogingen. Wacht enkele minuten voordat u het opnieuw probeert.",
+          "server": "Er is een fout opgetreden bij het opnieuw instellen van uw wachtwoord. Probeer het opnieuw."
+        }
       },
       "errors": {
         "required": "Dit veld is verplicht.",
@@ -266,6 +346,19 @@
       "submit": "Zoeken"
     },
 
+    "virtualTour": {
+      "eyebrow": "Ontdek op een andere manier",
+      "title": "Bezoek een woning alsof u er zelf bent.",
+      "description": "Verken een woning in 360°, wissel van kamer en ontdek de indeling nauwkeurig voordat u zich verplaatst.",
+      "panorama": "Panoramisch 360°-beeld",
+      "counter": "Kamer {{current}} van {{total}}",
+      "instructions": "Selecteer een kamer om de 360°-camera meteen te verplaatsen.",
+      "tryComplete": "Probeer de 360°-rondleiding op volledig scherm",
+      "viewProperty": "Bekijk de woningfiche",
+      "loading": "360°-rondleiding laden...",
+      "error": "De 360°-rondleiding kan momenteel niet worden geladen."
+    },
+
     "latest": {
       "eyebrow": "Vastgoedselectie",
       "title": "Ontdek de nieuwste panden",
@@ -338,6 +431,184 @@
       "unavailable": "Panden publiceren is nog niet beschikbaar."
     }
   },
+  "propertyDetail": {
+    "page": {
+      "loadingTitle": "Pand laden",
+      "loadingText": "De informatie van de advertentie is zo meteen beschikbaar.",
+      "breadcrumbLabel": "Broodkruimelpad",
+      "servicesLabel": "Diensten voor het pand",
+      "home": "Home",
+      "properties": "Panden",
+      "description": "Beschrijving",
+      "notFound": {
+        "title": "Pand niet gevonden",
+        "text": "Dit pand bestaat niet of is niet gepubliceerd.",
+        "action": "Beschikbare panden bekijken"
+      },
+      "error": {
+        "title": "Er is iets misgegaan",
+        "text": "Dit pand kan momenteel niet worden geladen.",
+        "action": "Terug naar home"
+      }
+    },
+    "common": {
+      "comingSoon": "Binnenkort beschikbaar"
+    },
+    "description": {
+      "readMore": "Lees meer",
+      "showLess": "Minder tonen"
+    },
+    "appointment": {
+      "locale": "nl-BE",
+      "title": "Een bezoek plannen",
+      "description": "Kies een datum om dit pand te bezoeken.",
+      "loading": "Beschikbare tijdstippen laden...",
+      "error": "De beschikbare tijdstippen konden niet worden geladen.",
+      "retry": "Opnieuw proberen",
+      "noAvailability": "Er zijn momenteel geen tijdstippen beschikbaar.",
+      "selectDate": "Kies een datum",
+      "selectTime": "Beschikbare tijdstippen",
+      "duration": "Duur van het bezoek: {{minutes}} minuten",
+      "selectSlotHint": "Selecteer een beschikbaar tijdstip.",
+      "request": "Een bezoek aanvragen",
+      "confirmationHint": "Uw aanvraag wordt aan de adverteerder voorgelegd.",
+      "submitting": "Aanvraag verzenden...",
+      "checkingSession": "Sessie controleren...",
+      "retrySession": "Sessie opnieuw controleren",
+      "loginRequired": "Meld u aan om te reserveren",
+      "bookingSuccess": "Uw aanvraag is succesvol verzonden. Uw tijdstip is gereserveerd in afwachting van de bevestiging door de adverteerder.",
+      "errors": {
+        "generic": "De afspraak kon niet worden gemaakt. Probeer het opnieuw.",
+        "sessionExpired": "Uw sessie is verlopen. Meld u opnieuw aan.",
+        "slotUnavailable": "Dit tijdstip is niet meer beschikbaar. Kies een ander tijdstip.",
+        "ownProperty": "U kunt geen bezoek aan uw eigen pand reserveren.",
+        "advertiserUnavailable": "Voor dit pand kan momenteel geen bezoek worden gereserveerd.",
+        "propertyNotFound": "Dit pand is niet meer beschikbaar.",
+        "profileNotFound": "Uw gebruikersprofiel kon niet worden gevonden.",
+        "invalidIdentifier": "Het geselecteerde tijdstip is ongeldig.",
+        "accessDenied": "U bent niet gemachtigd om deze reservering te maken.",
+        "uncertain": "Het resultaat van uw aanvraag kon niet worden bevestigd. Controleer uw afspraken voordat u het opnieuw probeert."
+      }
+    },
+    "virtualTour": {
+      "title": "Meeslepende 360°-rondleiding",
+      "description": "Ontdek de ruimtes en indeling vanuit huis.",
+      "roomsTitle": "Kamers van het pand",
+      "loadingView": "Kamer laden...",
+      "enterFullscreen": "Op volledig scherm weergeven",
+      "exitFullscreen": "Volledig scherm afsluiten",
+      "placeholder": "De ruimte voor de meeslepende rondleiding is klaar."
+    },
+    "loanSimulation": {
+      "title": "Lening simuleren",
+      "description": "Binnenkort kunt u de maandelijkse afbetaling voor dit pand schatten."
+    },
+    "location": {
+      "title": "Ligging & Buurt",
+      "description": "Het adres en de nabijgelegen voorzieningen worden hier weergegeven.",
+      "mapPlaceholder": "Ruimte voor de buurtkaart"
+    },
+    "connectivity": {
+      "title": "Connectiviteit & Snel Internet",
+      "description": "Informatie over glasvezel en internetdekking voor het pand wordt hier weergegeven."
+    },
+    "energyCertificate": {
+      "title": "Energiecertificaat (Waals PEB)",
+      "certificateNumber": "Certificaatnummer: {{number}}",
+      "ratingLabel": "Energieklasse {{rating}}",
+      "specificConsumption": "Specifiek energieverbruik"
+    },
+    "agent": {
+      "title": "Makelaar van het pand",
+      "description": "De contact- en beroepsgegevens van de makelaar worden hier weergegeven."
+    },
+    "reviews": {
+      "title": "Recente beoordelingen van kopers"
+    },
+    "gallery": {
+      "label": "Foto’s van het pand",
+      "photoCountOne": "{{count}} foto",
+      "photoCount": "{{count}} foto’s",
+      "empty": "Geen foto’s beschikbaar",
+      "share": "Dit pand delen",
+      "favorite": "Dit pand toevoegen aan of verwijderen uit favorieten",
+      "openImage": "Afbeelding {{index}} vergroten",
+      "lightboxLabel": "Fotoviewer van het pand",
+      "previous": "Vorige afbeelding tonen",
+      "next": "Volgende afbeelding tonen",
+      "close": "Fotoviewer sluiten",
+      "imageCounter": "{{current}} / {{total}}"
+    },
+    "summary": {
+      "eyebrow": "{{type}} · {{transaction}}",
+      "box": "bus",
+      "priceNote": "Vraagprijs · Regionale registratierechten van toepassing",
+      "favoriteCountOne": "Al toegevoegd aan {{count}} favorietenlijst",
+      "favoriteCount": "Al toegevoegd aan {{count}} favorietenlijsten",
+      "facts": {
+        "bedrooms": "Slaapkamers",
+        "bathrooms": "Badkamers",
+        "livingArea": "Bewoonbare oppervlakte",
+        "terrace": "Terras",
+        "floor": "Verdieping",
+        "elevator": "Lift",
+        "landArea": "Perceeloppervlakte",
+        "usableArea": "Bruikbare oppervlakte",
+        "peb": "EPC",
+        "consumption": "Verbruik"
+      }
+    },
+    "values": {
+      "area": "{{value}} m²",
+      "energyConsumption": "{{value}} kWh/m²/jaar",
+      "yes": "Ja",
+      "no": "Nee"
+    },
+    "characteristics": {
+      "title": "Kenmerken",
+      "groups": {
+        "general": "Algemeen",
+        "areas": "Oppervlakten",
+        "rooms": "Kamers en sanitair",
+        "energy": "Energie",
+        "outdoor": "Buitenruimte & Bijgebouwen",
+        "equipment": "Uitrusting & Kosten"
+      },
+      "labels": {
+        "constructionYear": "Bouwjaar",
+        "condition": "Staat van het pand",
+        "saleStatus": "Status van de advertentie",
+        "configuration": "Configuratie",
+        "floorCount": "Aantal verdiepingen",
+        "livingArea": "Bewoonbare oppervlakte",
+        "landArea": "Oppervlakte van het perceel",
+        "gardenArea": "Oppervlakte van de tuin",
+        "terraceArea": "Oppervlakte van het terras",
+        "bedrooms": "Slaapkamers",
+        "bathrooms": "Badkamers",
+        "toilets": "Toiletten",
+        "floor": "Verdieping van het pand",
+        "heatingType": "Type verwarming",
+        "energyConsumption": "Energieverbruik",
+        "pebNumber": "EPC-nummer",
+        "energyClass": "Energieklasse"
+      },
+      "equipmentTitle": "Uitrusting en bijgebouwen",
+      "equipment": {
+        "garage": "Garage",
+        "parking": "Parkeerplaats",
+        "garden": "Tuin",
+        "balcony": "Balkon",
+        "cellar": "Kelder",
+        "terrace": "Terras",
+        "attic": "Zolder",
+        "elevator": "Lift",
+        "pool": "Zwembad",
+        "fireplace": "Open haard"
+      },
+      "additionalTitle": "Aanvullende informatie"
+    }
+  },
   "faq": {
     "breadcrumb": {
       "label": "Kruimelpad",
@@ -393,6 +664,108 @@
       "note": "Bezorg ons uw vraag via een beveiligd online formulier.",
       "button": "Contact opnemen",
       "unavailable": "Binnenkort beschikbaar"
+    }
+  },
+  "favorites": {
+    "add": "Toevoegen aan favorieten",
+    "remove": "Verwijderen uit favorieten",
+    "loading": "Favorieten laden",
+    "loginRequired": "Meld u aan om dit pand aan uw favorieten toe te voegen",
+    "retryLoad": "Favorieten opnieuw laden",
+    "retrySession": "Aanmeldstatus opnieuw controleren",
+    "updateFailed": "Deze favoriet kon niet worden gewijzigd. Probeer opnieuw.",
+    "openLogin": "Meld u aan om uw favorieten te bekijken",
+    "pagePending": "Mijn favorieten: {{count}}. De favorietenpagina is binnenkort beschikbaar."
+  },
+  "management": {
+    "spaces": {
+      "admin": "Administratie",
+      "agency": "Professionele omgeving",
+      "notary": "Notarisomgeving",
+      "client": "Persoonlijke omgeving"
+    },
+    "roles": {
+      "admin": "Beheerder",
+      "agencyManager": "Kantoorbeheerder",
+      "realEstateAgent": "Vastgoedmakelaar",
+      "notary": "Notaris",
+      "owner": "Particuliere eigenaar",
+      "client": "Klant"
+    },
+    "header": {
+      "openMenu": "Navigatiemenu openen",
+      "closeMenu": "Navigatiemenu sluiten",
+      "profileMenu": "Profielmenu van {{name}}",
+      "myProfile": "Mijn profiel",
+      "logout": "Afmelden"
+    },
+    "sidebar": {
+      "itemCount": "Aantal items: {{count}}",
+      "verifiedProfile": "Geverifieerd profiel",
+      "managementArea": "Beheeromgeving",
+      "navigation": "Navigatie",
+      "backToPublic": "Terug naar de openbare website",
+      "loggingOut": "Afmelden..."
+    },
+    "pageHeader": {
+      "breadcrumb": "Kruimelpad"
+    },
+    "footer": {
+      "navigation": "Nuttige links"
+    }
+  },
+  "ui": {
+    "search": {
+      "placeholder": "Zoeken...",
+      "label": "Zoeken",
+      "clear": "Zoekopdracht wissen"
+    },
+    "filterTabs": {
+      "label": "Filters",
+      "count": "Aantal items: {{count}}"
+    },
+    "filterToolbar": {
+      "label": "Filterbalk",
+      "reset": "Opnieuw instellen",
+      "sort": "Sorteren",
+      "choose": "Selecteren",
+      "all": "Alle"
+    },
+    "dataTable": {
+      "label": "Gegevenstabel",
+      "loading": "Gegevens laden...",
+      "emptyTitle": "Geen resultaten",
+      "emptyDescription": "Geen gegevens om weer te geven."
+    },
+    "pagination": {
+      "label": "Paginering",
+      "summary": "{{first}} tot {{last}} van {{total}} resultaten",
+      "noResults": "Geen resultaten",
+      "perPage": "Per pagina",
+      "first": "Eerste pagina",
+      "previous": "Vorige pagina",
+      "next": "Volgende pagina",
+      "last": "Laatste pagina",
+      "goToPage": "Ga naar pagina {{page}}"
+    },
+    "alert": {
+      "dismiss": "Melding sluiten",
+      "retry": "Opnieuw proberen"
+    },
+    "emptyState": {
+      "title": "Geen resultaten",
+      "description": "Geen gegevens om weer te geven."
+    },
+    "loadingState": {
+      "label": "Gegevens laden..."
+    },
+    "modal": {
+      "close": "Venster sluiten"
+    },
+    "confirmDialog": {
+      "confirm": "Bevestigen",
+      "cancel": "Annuleren",
+      "loading": "Bezig met verwerken..."
     }
   },
   "avis": {

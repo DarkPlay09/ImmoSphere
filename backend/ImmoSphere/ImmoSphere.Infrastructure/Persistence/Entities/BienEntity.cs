@@ -10,7 +10,6 @@ public class BienEntity
     public string? Numero { get; set; }
     public string? CodePostal { get; set; }
     public string? Localite { get; set; }
-    public string? Vue360 { get; set; }
     public int? AnneeConstr { get; set; }
     public decimal? ConsEnergie { get; set; }
     public string? NumPeb { get; set; }
@@ -69,6 +68,8 @@ public class BienEntity
     public UtilisateurEntity? PubliePar { get; set; }
 
     public ICollection<ImageEntity> Images { get; set; } = new List<ImageEntity>();
+
+    public ICollection<Vue360Entity> Vues360 { get; set; } = new List<Vue360Entity>();
 
     public ICollection<RendezVousEntity> RendezVous { get; set; } = new List<RendezVousEntity>();
 

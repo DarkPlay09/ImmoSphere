@@ -199,7 +199,14 @@ builder.Services.AddCors(options =>
 builder.Services.AddScoped<IBienRepository, BienRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAgenceRepository, AgenceRepository>();
+builder.Services.AddScoped<IPasswordResetRepository, PasswordResetRepository>();
 builder.Services.AddScoped<IFaqRepository, FaqRepository>();
+builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
+builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
+builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
+builder.Services.AddScoped<IRendezVousService, RendezVousService>();
+
+builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
 
 // ==========================================
 // Inscription des services
@@ -209,7 +216,9 @@ builder.Services.AddScoped<IBienService, BienService>();
 builder.Services.AddScoped<IRegisterService, RegisterService>();
 builder.Services.AddScoped<IEmailConfirmationService, EmailConfirmationService>();
 builder.Services.AddScoped<IAgenceService, AgenceService>();
+builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IFaqService, FaqService>();
+builder.Services.AddScoped<IFavoriService, FavoriService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION
@@ -218,7 +227,7 @@ builder.Services.AddScoped<IFaqService, FaqService>();
 var app = builder.Build();
 
 // ==========================================
-// ENVIRONNEMENT DEVELOPMENT
+// ENDPOINTS DISPONIBLES EN DEVELOPMENT
 // ==========================================
 
 if (app.Environment.IsDevelopment())
@@ -237,38 +246,59 @@ if (app.Environment.IsDevelopment())
                     "Connexion PostgreSQL impossible",
                     statusCode: 503);
         });
+}
 
-    // ==========================================
-    // SEEDERS (DONNÉES DE DÉMONSTRATION)
-    // ==========================================
+// ==========================================
+// INITIALISATION DES RÔLES ET DONNÉES
+// ==========================================
 
-    // IMPORTANT :
-    // Exécuter ce bloc uniquement après avoir
-    // appliqué les migrations EF Core.
+// Les migrations EF Core doivent avoir été appliquées avant le démarrage.
+// Les rôles fonctionnels sont nécessaires dans TOUS les environnements.
+// Les données de démonstration sont optionnelles en production.
+var seedDemoData = app.Environment.IsDevelopment() ||
+                   app.Configuration.GetValue<bool>("Seed:DemoData");
 
-    using var scope = app.Services.CreateScope();
+// Les comptes de démonstration sont désactivés par défaut, y compris en production.
+// Si activés, leur mot de passe doit venir de DemoSeed:Password.
+var seedDemoUsers = app.Configuration.GetValue<bool>("Seed:DemoUsers");
 
-    var db = scope.ServiceProvider
-        .GetRequiredService<ApplicationDbContext>();
+if (seedDemoUsers && !seedDemoData)
+{
+    throw new InvalidOperationException(
+        "Seed:DemoUsers nécessite Seed:DemoData=true.");
+}
 
-    var roleManager = scope.ServiceProvider
-        .GetRequiredService<RoleManager<IdentityRole>>();
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var services = scope.ServiceProvider;
+    var db = services.GetRequiredService<ApplicationDbContext>();
+    var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
 
-    var userManager = scope.ServiceProvider
-        .GetRequiredService<UserManager<ApplicationUser>>();
-
-    // 1. Création des rôles Identity
+    // 1. Toujours créer les rôles manquants (idempotent).
     await IdentitySeeder.SeedRolesAsync(roleManager);
+    app.Logger.LogInformation("Rôles Identity initialisés.");
 
-    // 2. Création des données immobilières
-    await DatabaseSeeder.SeedAsync(db);
+    // 2. Tables de référence + annonces, agences et autres données de démonstration.
+    if (seedDemoData)
+    {
+        await DatabaseSeeder.SeedAsync(db);
+        app.Logger.LogInformation("Données immobilières de démonstration initialisées.");
+    }
 
-    // 3. Création des utilisateurs de démonstration
-    await IdentitySeeder.SeedDemoUsersAsync(
-        userManager,
-        db,
-        "Password1234$"
-    );
+    // 3. Comptes de démonstration : uniquement sur activation explicite.
+    if (seedDemoUsers)
+    {
+        var demoPassword = app.Configuration["DemoSeed:Password"];
+        if (string.IsNullOrWhiteSpace(demoPassword))
+        {
+            throw new InvalidOperationException(
+                "DemoSeed:Password est requis lorsque Seed:DemoUsers=true.");
+        }
+
+        var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
+        await IdentitySeeder.SeedDemoUsersAsync(userManager, db, demoPassword);
+        app.Logger.LogWarning("Des comptes de démonstration ont été initialisés.");
+    }
 }
 
 // ==========================================
@@ -299,6 +329,9 @@ app.UseRouting();
 
 // Autoriser le front Angular
 app.UseCors("AngularDev");
+
+// Images et autres fichiers publics servis depuis wwwroot
+app.UseStaticFiles();
 
 app.UseRateLimiter();
 

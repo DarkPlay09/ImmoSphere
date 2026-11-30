@@ -1,0 +1,15 @@
+﻿<div
+  class="management-sidebar-section"
+  role="group"
+  [attr.aria-label]="titleKey() | translate"
+>
+
+  <p class="management-sidebar-section__title">
+    {{ titleKey() | translate }}
+  </p>
+
+  <div class="management-sidebar-section__links">
+    <ng-content />
+  </div>
+
+</div>

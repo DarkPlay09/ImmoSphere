@@ -1,5 +1,7 @@
 {
   "navbar": {
+    "account": "Mon compte",
+    "retrySession": "Réessayer",
     "navigationLabel": "Navigation principale",
     "logoAlt": "ImmoSphere — accueil des biens",
     "buy": "Acheter",
@@ -22,7 +24,9 @@
     },
     "logout": "Se déconnecter",
     "loggingOut": "Déconnexion...",
-    "logoutError": "Impossible de se déconnecter. Réessayez."
+    "logoutError": "Impossible de se déconnecter. Réessayez.",
+    "openMenu": "Ouvrir le menu de navigation",
+    "closeMenu": "Fermer le menu de navigation"
   },
   "footer": {
     "description": "L’écosystème immobilier de référence en Belgique. Transparence, précision notariale et transactions certifiées.",
@@ -62,6 +66,26 @@
       "terms": "Conditions d’utilisation",
       "privacy": "Confidentialité",
       "locale": "Belgique (FR)"
+    },
+    "login": {
+      "title": "Heureux de vous retrouver !",
+      "subtitle": "Connectez-vous à votre espace ImmoSphere pour retrouver vos biens et vos favoris.",
+      "email": "Adresse e-mail",
+      "emailPlaceholder": "vous@exemple.be",
+      "password": "Mot de passe",
+      "passwordPlaceholder": "Votre mot de passe",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe",
+      "forgotPassword": "Mot de passe oublié ?",
+      "rememberMe": "Rester connecté",
+      "submit": "Se connecter",
+      "noAccount": "Vous n'avez pas encore de compte ?",
+      "createAccount": "Créer un compte",
+      "backendPending": "Le formulaire est prêt. La connexion sera disponible après l'intégration de l'API.",
+      "errors": {
+        "required": "Ce champ est obligatoire.",
+        "email": "Saisissez une adresse e-mail valide."
+      }
     },
     "register": {
       "title": "Créez votre compte",
@@ -108,6 +132,62 @@
         "mismatch": "Les mots de passe ne correspondent pas.",
         "conditions": "Vous devez accepter les conditions pour continuer.",
         "server": "Une erreur est survenue lors de l'inscription. Veuillez réessayer."
+      }
+    },
+    "forgotPassword": {
+      "title": "Mot de passe oublié ?",
+      "subtitle": "Indiquez l’adresse e-mail associée à votre compte. Nous vous enverrons un code de confirmation à 6 chiffres pour réinitialiser votre mot de passe.",
+      "email": "Adresse e-mail du compte",
+      "emailPlaceholder": "email@exemple.be",
+      "submit": "Envoyer le code",
+      "submitting": "Envoi en cours...",
+      "backToLogin": "Retour à la connexion",
+      "errors": {
+        "required": "L'adresse e-mail est obligatoire.",
+        "email": "Veuillez saisir une adresse e-mail valide.",
+        "server": "Impossible d'envoyer le code pour le moment. Veuillez réessayer.",
+        "network": "Impossible de contacter le serveur. Vérifiez votre connexion Internet.",
+        "rateLimit": "Trop de demandes ont été effectuées. Veuillez patienter quelques minutes avant de réessayer."
+      }
+    },
+    "passwordConfirmation": {
+      "title": "Vérifiez votre boîte mail",
+      "subtitle": "Saisissez le code de confirmation à 6 chiffres envoyé à votre adresse e-mail pour continuer la réinitialisation de votre mot de passe.",
+      "emailLabel": "Adresse de récupération",
+      "codeLabel": "Code de confirmation",
+      "digitLabel": "Chiffre {{index}} sur {{total}}",
+      "submit": "Vérifier le code",
+      "submitting": "Vérification en cours...",
+      "resend": "Renvoyer un code",
+      "requestNewCode": "Demander un nouveau code",
+      "errors": {
+        "invalidCode": "Le code est invalide ou a expiré. Vérifiez le code saisi ou demandez-en un nouveau.",
+        "invalidData": "Les informations envoyées sont invalides. Veuillez recommencer la procédure.",
+        "missingEmail": "L'adresse e-mail de récupération est manquante. Veuillez recommencer la procédure.",
+        "network": "Impossible de contacter le serveur. Vérifiez votre connexion Internet.",
+        "server": "Une erreur est survenue lors de la vérification du code. Veuillez réessayer."
+      }
+    },
+    "resetPassword": {
+      "title": "Choisissez un nouveau mot de passe",
+      "subtitle": "Pour la sécurité de votre compte, utilisez un mot de passe différent de vos anciens mots de passe.",
+      "password": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le nouveau mot de passe",
+      "submit": "Modifier mon mot de passe",
+      "submitting": "Modification en cours...",
+      "missingCode": "Le code de réinitialisation est manquant. Veuillez demander un nouveau code.",
+      "requestNewCode": "Demander un nouveau code",
+      "errors": {
+        "requiredPassword": "Veuillez saisir un nouveau mot de passe.",
+        "passwordRules": "Le mot de passe ne respecte pas tous les critères de sécurité.",
+        "requiredConfirmation": "Veuillez confirmer votre nouveau mot de passe.",
+        "mismatch": "Les mots de passe ne correspondent pas.",
+        "invalidCode": "Le code de réinitialisation est invalide ou a expiré. Veuillez demander un nouveau code.",
+        "invalidPassword": "Le nouveau mot de passe ne respecte pas les règles de sécurité du serveur.",
+        "invalidData": "Les informations envoyées sont invalides. Veuillez recommencer la procédure.",
+        "network": "Impossible de contacter le serveur. Vérifiez votre connexion Internet.",
+        "rateLimit": "Trop de tentatives. Veuillez patienter quelques minutes avant de réessayer.",
+        "server": "Une erreur est survenue lors de la réinitialisation du mot de passe. Veuillez réessayer."
       }
     },
     "verifyEmail": {
@@ -197,6 +277,7 @@
       "favoriteAdd": "Ajouter l’agence aux favoris",
       "favoriteRemove": "Retirer l’agence des favoris",
       "breadcrumbLabel": "Fil d’Ariane",
+      "servicesLabel": "Services liés au bien",
       "home": "Accueil",
       "agencies": "Agences",
       "loading": "Chargement de l’agence…",
@@ -264,6 +345,19 @@
       "viewMap": "Voir sur la carte",
       "mapUnavailable": "La vue carte n'est pas encore disponible.",
       "submit": "Rechercher"
+    },
+
+    "virtualTour": {
+      "eyebrow": "Découvrez autrement",
+      "title": "Visitez un bien comme si vous y étiez.",
+      "description": "Explorez un logement à 360°, changez de pièce et découvrez ses volumes avec exactitude avant même de vous déplacer.",
+      "panorama": "Vue panoramique 360°",
+      "counter": "Pièce {{current}} sur {{total}}",
+      "instructions": "Sélectionnez une pièce pour basculer instantanément la caméra 360°.",
+      "tryComplete": "Essayer la visite 360° en plein écran",
+      "viewProperty": "Consulter la fiche du bien",
+      "loading": "Chargement de la visite 360°...",
+      "error": "Impossible de charger la visite 360° pour le moment."
     },
 
     "latest": {
@@ -338,6 +432,183 @@
       "unavailable": "La publication de biens n'est pas encore disponible."
     }
   },
+  "propertyDetail": {
+    "page": {
+      "loadingTitle": "Chargement du bien",
+      "loadingText": "Les informations de l’annonce arrivent dans un instant.",
+      "breadcrumbLabel": "Fil d’Ariane",
+      "home": "Accueil",
+      "properties": "Biens",
+      "description": "Description",
+      "notFound": {
+        "title": "Bien introuvable",
+        "text": "Ce bien n’existe pas ou n’est pas publié.",
+        "action": "Voir les biens disponibles"
+      },
+      "error": {
+        "title": "Une erreur est survenue",
+        "text": "Impossible de charger ce bien pour le moment.",
+        "action": "Revenir à l’accueil"
+      }
+    },
+    "common": {
+      "comingSoon": "Bientôt disponible"
+    },
+    "description": {
+      "readMore": "Lire la suite",
+      "showLess": "Réduire"
+    },
+    "appointment": {
+      "locale": "fr-BE",
+      "title": "Planifier une visite",
+      "description": "Choisissez une date pour découvrir ce bien.",
+      "loading": "Chargement des disponibilités...",
+      "error": "Impossible de charger les disponibilités.",
+      "retry": "Réessayer",
+      "noAvailability": "Aucun créneau de visite n'est disponible actuellement.",
+      "selectDate": "Choisissez une date",
+      "selectTime": "Horaires disponibles",
+      "duration": "Durée de la visite : {{minutes}} minutes",
+      "selectSlotHint": "Sélectionnez un horaire disponible.",
+      "request": "Demander une visite",
+      "confirmationHint": "Votre demande sera soumise à l'annonceur.",
+      "submitting": "Envoi de la demande...",
+      "checkingSession": "Vérification de la session...",
+      "retrySession": "Réessayer la connexion",
+      "loginRequired": "Connectez-vous pour réserver",
+      "bookingSuccess": "Votre demande a été envoyée avec succès. Votre créneau est réservé dans l'attente de la confirmation de l'annonceur.",
+      "errors": {
+        "generic": "Impossible de créer le rendez-vous. Veuillez réessayer.",
+        "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+        "slotUnavailable": "Ce créneau n'est plus disponible. Veuillez en sélectionner un autre.",
+        "ownProperty": "Vous ne pouvez pas réserver une visite de votre propre bien.",
+        "advertiserUnavailable": "Ce bien ne permet pas actuellement de réserver une visite.",
+        "propertyNotFound": "Ce bien n'est plus disponible.",
+        "profileNotFound": "Votre profil utilisateur est introuvable.",
+        "invalidIdentifier": "Le créneau sélectionné est invalide.",
+        "accessDenied": "Vous n'êtes pas autorisé à effectuer cette réservation.",
+        "uncertain": "Impossible de confirmer le résultat de votre demande. Vérifiez vos rendez-vous avant de réessayer."
+      }
+    },
+    "virtualTour": {
+      "title": "Visite immersive 360°",
+      "description": "Explorez les volumes et l’agencement depuis chez vous.",
+      "roomsTitle": "Pièces du bien",
+      "loadingView": "Chargement de la pièce...",
+      "enterFullscreen": "Afficher en plein écran",
+      "exitFullscreen": "Quitter le plein écran",
+      "placeholder": "L’emplacement de la visite immersive est prêt."
+    },
+    "loanSimulation": {
+      "title": "Simulation de prêt",
+      "description": "Estimez prochainement votre mensualité pour ce bien."
+    },
+    "location": {
+      "title": "Localisation & Quartier",
+      "description": "L’adresse et les points d’intérêt du quartier seront affichés ici.",
+      "mapPlaceholder": "Emplacement de la carte du quartier"
+    },
+    "connectivity": {
+      "title": "Connectivité & Très Haut Débit",
+      "description": "Les informations sur la fibre et la couverture internet du bien seront affichées ici."
+    },
+    "energyCertificate": {
+      "title": "Certificat Énergétique (PEB Wallonie)",
+      "certificateNumber": "Numéro de certificat : {{number}}",
+      "ratingLabel": "Classe énergétique {{rating}}",
+      "specificConsumption": "Consommation spécifique"
+    },
+    "agent": {
+      "title": "Agent du bien",
+      "description": "Les coordonnées et informations professionnelles de l’agent seront affichées ici."
+    },
+    "reviews": {
+      "title": "Avis récents des acquéreurs"
+    },
+    "gallery": {
+      "label": "Photos du bien",
+      "photoCountOne": "{{count}} photo",
+      "photoCount": "{{count}} photos",
+      "empty": "Aucune photo disponible",
+      "share": "Partager ce bien",
+      "favorite": "Ajouter ou retirer ce bien des favoris",
+      "openImage": "Agrandir l’image {{index}}",
+      "lightboxLabel": "Visionneuse des photos du bien",
+      "previous": "Afficher l’image précédente",
+      "next": "Afficher l’image suivante",
+      "close": "Fermer la visionneuse",
+      "imageCounter": "{{current}} / {{total}}"
+    },
+    "summary": {
+      "eyebrow": "{{type}} · {{transaction}}",
+      "box": "boîte",
+      "priceNote": "Prix demandé · Droits d'enregistrement régionaux applicables",
+      "favoriteCountOne": "Déjà ajouté à {{count}} liste de favoris",
+      "favoriteCount": "Déjà ajouté à {{count}} listes de favoris",
+      "facts": {
+        "bedrooms": "Chambres",
+        "bathrooms": "Salles de bain",
+        "livingArea": "Surface habitable",
+        "terrace": "Terrasse",
+        "floor": "Étage",
+        "elevator": "Ascenseur",
+        "landArea": "Surface du terrain",
+        "usableArea": "Surface utile",
+        "peb": "PEB",
+        "consumption": "Consommation"
+      }
+    },
+    "values": {
+      "area": "{{value}} m²",
+      "energyConsumption": "{{value}} kWh/m²/an",
+      "yes": "Oui",
+      "no": "Non"
+    },
+    "characteristics": {
+      "title": "Caractéristiques",
+      "groups": {
+        "general": "Général",
+        "areas": "Surfaces",
+        "rooms": "Pièces et sanitaires",
+        "energy": "Énergie",
+        "outdoor": "Extérieur & Annexes",
+        "equipment": "Équipements & Charges"
+      },
+      "labels": {
+        "constructionYear": "Année de construction",
+        "condition": "État du bien",
+        "saleStatus": "État de la vente",
+        "configuration": "Configuration",
+        "floorCount": "Nombre d’étages",
+        "livingArea": "Surface habitable",
+        "landArea": "Surface du terrain",
+        "gardenArea": "Surface du jardin",
+        "terraceArea": "Surface de la terrasse",
+        "bedrooms": "Chambres",
+        "bathrooms": "Salles de bain",
+        "toilets": "Toilettes",
+        "floor": "Étage du bien",
+        "heatingType": "Type de chauffage",
+        "energyConsumption": "Consommation énergétique",
+        "pebNumber": "Numéro PEB",
+        "energyClass": "Classe énergétique"
+      },
+      "equipmentTitle": "Équipements et annexes",
+      "equipment": {
+        "garage": "Garage",
+        "parking": "Parking",
+        "garden": "Jardin",
+        "balcony": "Balcon",
+        "cellar": "Cave",
+        "terrace": "Terrasse",
+        "attic": "Grenier",
+        "elevator": "Ascenseur",
+        "pool": "Piscine",
+        "fireplace": "Cheminée"
+      },
+      "additionalTitle": "Informations complémentaires"
+    }
+  },
   "faq": {
     "breadcrumb": {
       "label": "Fil d'Ariane",
@@ -393,6 +664,108 @@
       "note": "Transmettez-nous votre demande par formulaire électronique sécurisé.",
       "button": "Nous contacter",
       "unavailable": "Bientôt disponible"
+    }
+  },
+  "favorites": {
+    "add": "Ajouter aux favoris",
+    "remove": "Retirer des favoris",
+    "loading": "Chargement des favoris",
+    "loginRequired": "Connectez-vous pour ajouter ce bien aux favoris",
+    "retryLoad": "Réessayer de charger les favoris",
+    "retrySession": "Réessayer de vérifier la connexion",
+    "updateFailed": "Impossible de modifier ce favori. Réessayez.",
+    "openLogin": "Connectez-vous pour accéder à vos favoris",
+    "pagePending": "Mes favoris : {{count}}. L’espace favoris sera bientôt disponible."
+  },
+  "management": {
+    "spaces": {
+      "admin": "Administration",
+      "agency": "Espace professionnel",
+      "notary": "Espace notaire",
+      "client": "Espace personnel"
+    },
+    "roles": {
+      "admin": "Administrateur",
+      "agencyManager": "Agent gestionnaire",
+      "realEstateAgent": "Agent immobilier",
+      "notary": "Notaire",
+      "owner": "Propriétaire particulier",
+      "client": "Client"
+    },
+    "header": {
+      "openMenu": "Ouvrir le menu de navigation",
+      "closeMenu": "Fermer le menu de navigation",
+      "profileMenu": "Menu du profil de {{name}}",
+      "myProfile": "Mon profil",
+      "logout": "Déconnexion"
+    },
+    "sidebar": {
+      "itemCount": "Nombre d'éléments : {{count}}",
+      "verifiedProfile": "Profil vérifié",
+      "managementArea": "Espace de gestion",
+      "navigation": "Navigation",
+      "backToPublic": "Retour au site public",
+      "loggingOut": "Déconnexion en cours..."
+    },
+    "pageHeader": {
+      "breadcrumb": "Fil d'Ariane"
+    },
+    "footer": {
+      "navigation": "Liens utiles"
+    }
+  },
+  "ui": {
+    "search": {
+      "placeholder": "Rechercher...",
+      "label": "Rechercher",
+      "clear": "Effacer la recherche"
+    },
+    "filterTabs": {
+      "label": "Filtres",
+      "count": "Nombre d'éléments : {{count}}"
+    },
+    "filterToolbar": {
+      "label": "Barre de filtres",
+      "reset": "Réinitialiser",
+      "sort": "Trier",
+      "choose": "Sélectionner",
+      "all": "Tous"
+    },
+    "dataTable": {
+      "label": "Tableau de données",
+      "loading": "Chargement des données...",
+      "emptyTitle": "Aucun résultat",
+      "emptyDescription": "Aucune donnée à afficher."
+    },
+    "pagination": {
+      "label": "Pagination",
+      "summary": "Affichage de {{first}} à {{last}} sur {{total}} résultats",
+      "noResults": "Aucun résultat",
+      "perPage": "Par page",
+      "first": "Première page",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "last": "Dernière page",
+      "goToPage": "Accéder à la page {{page}}"
+    },
+    "alert": {
+      "dismiss": "Fermer l'alerte",
+      "retry": "Réessayer"
+    },
+    "emptyState": {
+      "title": "Aucun résultat",
+      "description": "Aucune donnée à afficher."
+    },
+    "loadingState": {
+      "label": "Chargement des données..."
+    },
+    "modal": {
+      "close": "Fermer la fenêtre"
+    },
+    "confirmDialog": {
+      "confirm": "Confirmer",
+      "cancel": "Annuler",
+      "loading": "Traitement en cours..."
     }
   },
   "avis": {

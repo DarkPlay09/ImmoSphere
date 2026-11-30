@@ -1,0 +1,215 @@
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.search-input {
+  display: flex;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  min-height: 40px;
+
+  padding: 0 12px;
+
+  align-items: center;
+
+  gap: 10px;
+
+  border: 1px solid
+  var(--management-border, #e5dce6);
+
+  border-radius:
+    var(--management-radius-md, 8px);
+
+  background:
+    var(--management-surface, #fff);
+
+  color:
+    var(--management-muted, #655a64);
+
+  font-family: Manrope, Inter, sans-serif;
+
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+
+  // ==========================================
+  // SURVOL ET FOCUS
+  // ==========================================
+
+  &:hover:not(.is-disabled) {
+    border-color: #b8a5ba;
+  }
+
+  &:focus-within:not(.is-disabled) {
+    border-color:
+      var(--management-primary, #521453);
+
+    box-shadow:
+      0 0 0 3px
+      var(--management-surface-alt, #f1e8f4);
+  }
+
+  // ==========================================
+  // ICÔNE
+  // ==========================================
+
+  &__icon {
+    flex: 0 0 18px;
+  }
+
+  // ==========================================
+  // CHAMP DE SAISIE
+  // ==========================================
+
+  &__field {
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+
+    flex: 1;
+
+    padding: 8px 0;
+
+    border: 0;
+
+    outline: none;
+
+    background: transparent;
+
+    color:
+      var(--management-text, #1b1b20);
+
+    font: inherit;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    line-height: 20px;
+
+    appearance: none;
+
+    &::placeholder {
+      color:
+        var(--management-muted, #655a64);
+
+      opacity: 1;
+    }
+
+    &::-webkit-search-cancel-button,
+    &::-webkit-search-decoration {
+      appearance: none;
+    }
+  }
+
+  // ==========================================
+  // BOUTON D'EFFACEMENT
+  // ==========================================
+
+  &__clear {
+    display: grid;
+
+    width: 26px;
+    height: 26px;
+
+    flex: 0 0 26px;
+
+    padding: 0;
+
+    place-items: center;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: inherit;
+
+    cursor: pointer;
+
+    &:hover {
+      background:
+        var(--management-surface-alt, #f1e8f4);
+
+      color:
+        var(--management-primary, #521453);
+    }
+
+    &:focus-visible {
+      outline: 2px solid
+      var(--management-primary, #521453);
+
+      outline-offset: 2px;
+    }
+  }
+
+  // ==========================================
+  // CHARGEMENT
+  // ==========================================
+
+  &__spinner {
+    box-sizing: border-box;
+
+    width: 16px;
+    height: 16px;
+
+    flex: 0 0 16px;
+
+    border: 2px solid
+    var(--management-primary, #521453);
+
+    border-right-color: transparent;
+
+    border-radius: 50%;
+
+    animation:
+      search-input-spin 700ms linear infinite;
+  }
+
+  // ==========================================
+  // DÉSACTIVÉ
+  // ==========================================
+
+  &.is-disabled {
+    background:
+      var(--management-background, #f5f2f9);
+
+    opacity: 0.65;
+
+    cursor: not-allowed;
+  }
+
+  &.is-disabled &__field {
+    cursor: not-allowed;
+  }
+}
+
+@keyframes search-input-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Évite le zoom automatique de Safari iOS.
+
+@media (max-width: 600px) {
+  .search-input__field {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-input {
+    transition: none;
+  }
+
+  .search-input__spinner {
+    animation: none;
+  }
+}

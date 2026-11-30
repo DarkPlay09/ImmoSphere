@@ -1,0 +1,58 @@
+<div
+  class="filter-tabs"
+
+  role="group"
+
+  [attr.aria-label]="labelKey() | translate"
+>
+
+  @for (tab of tabs(); track tab.id) {
+
+    <button
+      type="button"
+
+      class="filter-tabs__item"
+
+      [class.is-active]="
+        selected() === tab.id
+      "
+
+      [attr.aria-pressed]="
+        selected() === tab.id
+      "
+
+      [disabled]="
+        disabled() || tab.disabled
+      "
+
+      (click)="select(tab)"
+    >
+
+      <span class="filter-tabs__label">
+        {{ tab.labelKey | translate }}
+      </span>
+
+      @if (hasCount(tab)) {
+
+        <span
+          class="filter-tabs__count"
+
+          aria-hidden="true"
+        >
+          {{ formatCount(tab.count!) }}
+        </span>
+
+        <span class="filter-tabs__sr-only">
+          {{
+            'ui.filterTabs.count'
+              | translate: { count: tab.count }
+          }}
+        </span>
+
+      }
+
+    </button>
+
+  }
+
+</div>

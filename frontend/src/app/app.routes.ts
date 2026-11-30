@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { MainLayoutComponent } from './layout/MainLayout/main-layout.component';
+import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 
 export const routes: Routes = [
   {
@@ -22,8 +22,39 @@ export const routes: Routes = [
   {
     path: 'register',
     loadComponent: () =>
-      import('./features/auth/pages/register/register.component').then(
-        (m) => m.RegisterComponent,
+      import('./features/auth/pages/register/register.component').then((m) => m.RegisterComponent),
+  },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./features/auth/pages/login/login.component').then((m) => m.LoginComponent),
+  },
+  {
+    path: 'forgot-password',
+    loadComponent: () =>
+      import('./features/auth/pages/forgot-password/forgot-password.component').then(
+        (m) => m.ForgotPasswordComponent,
+      ),
+  },
+  {
+    path: 'forgot-password/confirmation',
+    loadComponent: () =>
+      import('./features/auth/pages/forgot-password-confirmation/forgot-password-confirmation.component').then(
+        (m) => m.ForgotPasswordConfirmationComponent,
+      ),
+  },
+  {
+    path: 'reset-password',
+    loadComponent: () =>
+      import('./features/auth/pages/reset-password/reset-password.component').then(
+        (m) => m.ResetPasswordComponent,
+      ),
+  },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./features/auth/pages/login/login.component').then(
+        (m) => m.LoginComponent,
       ),
   },
   {
@@ -33,41 +64,48 @@ export const routes: Routes = [
       {
         path: '',
         loadComponent: () =>
-          import('./features/pages/home/home.component').then(
+          import('./features/home/pages/home/home.component').then(
             (m) => m.HomeComponent),
       },
       {
         path: 'properties',
         loadComponent: () =>
-          import('./features/pages/properties-list/properties-list.component').then(
+          import('./features/properties/pages/list/properties-list.component').then(
             (m) => m.PropertiesListComponent,
+          ),
+      },
+      {
+        path: 'properties/:id',
+        loadComponent: () =>
+          import('./features/properties/pages/detail/property-detail.component').then(
+            (m) => m.PropertyDetailComponent,
           ),
       },
       {
         path: 'search',
         loadComponent: () =>
-          import('./features/pages/properties-search/properties-search').then(
+          import('./features/properties/pages/search/properties-search').then(
             (m) => m.PropertiesSearchComponent,
           ),
       },
       {
         path: 'agences',
         loadComponent: () =>
-          import('./features/pages/agences-list/agences-list.component').then(
+          import('./features/agencies/pages/list/agences-list.component').then(
             (m) => m.AgencesListComponent,
           ),
       },
       {
         path: 'agences/:id',
         loadComponent: () =>
-          import('./features/pages/agence-detail/agence-detail.component').then(
+          import('./features/agencies/pages/detail/agence-detail.component').then(
             (m) => m.AgenceDetailComponent,
           ),
       },
       {
         path: 'faq',
         loadComponent: () =>
-          import('./features/pages/faq/faq.component').then(
+          import('./features/faq/pages/faq/faq.component').then(
             (m) => m.FaqComponent,
           ),
       },

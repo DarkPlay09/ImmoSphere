@@ -1,0 +1,160 @@
+<section
+  class="virtual-tour"
+  [class.virtual-tour--showcase]="variant() === 'showcase'"
+  [attr.aria-labelledby]="variant() === 'detail' ? 'virtual-tour-title' : null"
+>
+  @if (variant() === 'detail') {
+    <header class="virtual-tour__header">
+      <div>
+        <h2 id="virtual-tour-title">{{ 'propertyDetail.virtualTour.title' | translate }}</h2>
+        <p>{{ 'propertyDetail.virtualTour.description' | translate }}</p>
+      </div>
+    </header>
+  }
+
+  @if (selectedView(); as currentView) {
+    <div class="virtual-tour__content">
+      <div
+        #viewerContainer
+        class="virtual-tour__viewer"
+        role="group"
+        [attr.aria-label]="currentView.texteAlternatif"
+      >
+        <div class="virtual-tour__current-room">
+          <span aria-hidden="true"></span>
+          {{ currentView.libelle }}
+          @if (!isFullscreen()) {
+            ({{ 'home.virtualTour.panorama' | translate }})
+          }
+        </div>
+
+        @if (!isFullscreen()) {
+          <div class="virtual-tour__counter">
+            {{
+              'home.virtualTour.counter'
+                | translate
+                  : {
+                      current: selectedViewIndex() + 1,
+                      total: orderedViews().length,
+                    }
+            }}
+          </div>
+        }
+
+        <button
+          type="button"
+          class="virtual-tour__fullscreen"
+          [attr.aria-label]="
+            (isFullscreen()
+              ? 'propertyDetail.virtualTour.exitFullscreen'
+              : 'propertyDetail.virtualTour.enterFullscreen'
+            ) | translate
+          "
+          [attr.title]="
+            (isFullscreen()
+              ? 'propertyDetail.virtualTour.exitFullscreen'
+              : 'propertyDetail.virtualTour.enterFullscreen'
+            ) | translate
+          "
+          (click)="toggleFullscreen()"
+        >
+          @if (isFullscreen()) {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9 4v3a2 2 0 0 1-2 2H4M15 4v3a2 2 0 0 0 2 2h3M9 20v-3a2 2 0 0 0-2-2H4M15 20v-3a2 2 0 0 1 2-2h3"
+              />
+            </svg>
+          } @else {
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9 4H6a2 2 0 0 0-2 2v3M15 4h3a2 2 0 0 1 2 2v3M9 20H6a2 2 0 0 1-2-2v-3M15 20h3a2 2 0 0 0 2-2v-3"
+              />
+            </svg>
+          }
+        </button>
+
+        @if (isFullscreen() && orderedViews().length > 1) {
+          <button
+            type="button"
+            class="virtual-tour__arrow virtual-tour__arrow--previous"
+            aria-label="Vue précédente"
+            [disabled]="isChangingView()"
+            (click)="showPreviousView()"
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <button
+            type="button"
+            class="virtual-tour__arrow virtual-tour__arrow--next"
+            aria-label="Vue suivante"
+            [disabled]="isChangingView()"
+            (click)="showNextView()"
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        }
+
+        @if (isChangingView()) {
+          <div class="virtual-tour__loading" role="status" aria-live="polite">
+            <span class="virtual-tour__spinner" aria-hidden="true"></span>
+            {{ 'propertyDetail.virtualTour.loadingView' | translate }}
+          </div>
+        }
+      </div>
+
+      <aside class="virtual-tour__rooms-panel">
+        <div class="virtual-tour__rooms-header">
+          <h3>{{ 'propertyDetail.virtualTour.roomsTitle' | translate }}</h3>
+        </div>
+
+        <nav
+          class="virtual-tour__rooms"
+          [attr.aria-label]="'propertyDetail.virtualTour.roomsTitle' | translate"
+        >
+          @for (view of orderedViews(); track view.url; let index = $index) {
+            <button
+              type="button"
+              [class.virtual-tour__room--active]="index === selectedViewIndex()"
+              [attr.aria-pressed]="index === selectedViewIndex()"
+              [disabled]="isChangingView()"
+              (click)="selectView(index)"
+            >
+              <span class="virtual-tour__room-label">
+                <span class="virtual-tour__room-dot" aria-hidden="true"></span>
+                {{ view.libelle }}
+              </span>
+            </button>
+          }
+        </nav>
+
+        @if (variant() === 'showcase') {
+          <div class="virtual-tour__showcase-actions">
+            <p>{{ 'home.virtualTour.instructions' | translate }}</p>
+
+            <button type="button" class="virtual-tour__try" (click)="toggleFullscreen()">
+              <span class="material-symbols-outlined" aria-hidden="true">360</span>
+              {{ 'home.virtualTour.tryComplete' | translate }}
+            </button>
+
+            @if (propertyId(); as id) {
+              <button
+                type="button"
+                class="virtual-tour__details"
+                (click)="openPropertyDetails(id)"
+              >
+                {{ 'home.virtualTour.viewProperty' | translate }}
+              </button>
+            }
+          </div>
+        }
+      </aside>
+    </div>
+  } @else {
+    <div class="virtual-tour__empty">
+      <div class="virtual-tour__marker" aria-hidden="true">
+        <img src="icons/property-detail/virtual-tour.svg" alt="" />
+      </div>
+      <p>{{ 'propertyDetail.virtualTour.placeholder' | translate }}</p>
+    </div>
+  }
+</section>

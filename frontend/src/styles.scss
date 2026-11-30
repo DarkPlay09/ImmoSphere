@@ -29,3 +29,7 @@
 body {
   margin: 0;
 }
+
+html:has(dialog.ui-modal[open]) {
+  overflow: hidden;
+}
