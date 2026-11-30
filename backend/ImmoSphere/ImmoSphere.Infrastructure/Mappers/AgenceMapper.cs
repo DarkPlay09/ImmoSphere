@@ -1,4 +1,5 @@
 using ImmoSphere.Domain.Core.Agence;
+using ImmoSphere.Domain.Core.Avis;
 using ImmoSphere.Infrastructure.Repositories;
 
 namespace ImmoSphere.Infrastructure.Mappers;
@@ -63,7 +64,7 @@ internal static class AgenceMapper
                 Langues = Langues(Valeur(specifications, CleLangues)),
             },
 
-            Note = ligne.Note is { } note ? Math.Round(note, 1) : null,
+            Note = NoteMoyenne.Arrondir(ligne.Note),
             NombreAvis = ligne.NombreAvis,
             NombreBiens = ligne.NombreBiens,
         };
