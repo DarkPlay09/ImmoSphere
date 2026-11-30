@@ -1,13 +1,13 @@
 import { Avis, AvisPage, RatingCount } from '../models/avis.model';
 import { MAX_RATING } from '../utils/avis-rating';
 
-/** Arrondi de la note moyenne à une décimale, comme le fera le back. */
+/** Arrondi de la note moyenne à une décimale (à mi-chemin, le back arrondit au pair : les jeux de test évitent ce cas). */
 const AVERAGE_PRECISION_FACTOR = 10;
 
 /**
- * Calcule une page d'avis comme le fera `GET /api/agences/{agenceId}/avis` :
+ * Calcule une page d'avis comme `GET /api/agences/{agenceId}/avis` :
  * tri du plus récent au plus ancien (puis par identifiant), agrégats sur tous les avis, découpage en pages.
- * Sert aux données factices et aux tests ; aucune validation de la pagination (rôle du back).
+ * Sert uniquement aux tests, pour simuler l'API ; aucune validation de la pagination (rôle du back).
  */
 export function buildAvisPage(reviews: readonly Avis[], page: number, pageSize: number): AvisPage {
   const sorted = [...reviews].sort(

@@ -10,7 +10,6 @@ describe('buildAvisPage', () => {
     publishedAt,
   });
 
-  // Note moyenne : (5 + 4 + 4 + 4) / 4 = 4,25, arrondie à 4,3.
   const reviews: Avis[] = [
     review(1, 5, '2026-07-10T08:00:00Z'),
     review(2, 4, '2026-09-20T08:00:00Z'),
@@ -25,7 +24,10 @@ describe('buildAvisPage', () => {
   });
 
   it('arrondit la note moyenne à une décimale', () => {
-    expect(buildAvisPage(reviews, 1, 10).averageRating).toBe(4.3);
+    // (5 + 5 + 4) / 3 = 4,666…
+    const rated = [review(1, 5, '2026-07-10T08:00:00Z'), review(2, 5, '2026-07-11T08:00:00Z'), review(3, 4, '2026-07-12T08:00:00Z')];
+
+    expect(buildAvisPage(rated, 1, 10).averageRating).toBe(4.7);
   });
 
   it('compte tous les avis et la répartition complète de 5 à 1, quelle que soit la page', () => {

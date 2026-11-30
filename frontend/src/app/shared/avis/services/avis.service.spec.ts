@@ -1,55 +1,92 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 
-import {
-  MOCK_AGENCE_ID_CAPITAL_HABITAT,
-  MOCK_AGENCE_ID_HORIZON_IMMO_LIEGE,
-  MOCK_AGENCE_ID_UCCLE_PATRIMOINE,
-} from '../data/avis.mock';
+import { environment } from '../../../../../environments/environments';
+import { AvisPage } from '../models/avis.model';
 import { AVIS_PAGE_SIZE, AvisService } from './avis.service';
 
-describe('AvisService (données factices)', () => {
+describe('AvisService', () => {
+  const url = `${environment.apiUrl}/api/agences/33/avis`;
   let service: AvisService;
+  let http: HttpTestingController;
+
+  const page: AvisPage = {
+    averageRating: 4.7,
+    reviewCount: 3,
+    ratingDistribution: [
+      { rating: 5, count: 2 },
+      { rating: 4, count: 1 },
+      { rating: 3, count: 0 },
+      { rating: 2, count: 0 },
+      { rating: 1, count: 0 },
+    ],
+    page: 1,
+    pageSize: AVIS_PAGE_SIZE,
+    reviews: [
+      { id: 12, authorName: 'Karim E.', rating: 5, comment: 'Excellent.', publishedAt: '2026-10-25T10:40:00Z' },
+    ],
+  };
 
   beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
     service = TestBed.inject(AvisService);
+    http = TestBed.inject(HttpTestingController);
   });
 
-  // Mêmes chiffres que la liste des agences (`GET /api/agences`, calculés en base locale).
-  it.each([
-    [MOCK_AGENCE_ID_UCCLE_PATRIMOINE, 3, 4.7],
-    [MOCK_AGENCE_ID_HORIZON_IMMO_LIEGE, 5, 4.6],
-    [MOCK_AGENCE_ID_CAPITAL_HABITAT, 4, 4],
-  ])('donne pour l’agence %s le même nombre d’avis (%s) et la même moyenne (%s) que la liste', async (id, count, average) => {
-    const page = await firstValueFrom(service.getByAgence(id));
+  afterEach(() => http.verify());
 
-    expect(page.reviewCount).toBe(count);
-    expect(page.averageRating).toBe(average);
-    expect(page.reviews).toHaveLength(count);
-  });
+  it('appelle GET /api/agences/{agenceId}/avis avec la première page de 10 avis par défaut', async () => {
+    const result = firstValueFrom(service.getByAgence(33));
 
-  it('renvoie la première page de 10 avis par défaut', async () => {
-    const page = await firstValueFrom(service.getByAgence(MOCK_AGENCE_ID_HORIZON_IMMO_LIEGE));
-
+    const request = http.expectOne((req) => req.url === url);
+    expect(request.request.method).toBe('GET');
     expect(AVIS_PAGE_SIZE).toBe(10);
-    expect(page.page).toBe(1);
-    expect(page.pageSize).toBe(AVIS_PAGE_SIZE);
+    expect(request.request.params.get('page')).toBe('1');
+    expect(request.request.params.get('pageSize')).toBe('10');
+    request.flush(page);
+
+    expect(await result).toEqual(page);
   });
 
-  it('renvoie la page et la taille demandées (dernière page incomplète)', async () => {
-    const page = await firstValueFrom(service.getByAgence(MOCK_AGENCE_ID_HORIZON_IMMO_LIEGE, 3, 2));
+  it('envoie la page et la taille demandées', () => {
+    service.getByAgence(33, 2, 5).subscribe();
 
-    expect(page.page).toBe(3);
-    expect(page.pageSize).toBe(2);
-    expect(page.reviews).toHaveLength(1);
-    expect(page.reviewCount).toBe(5);
+    const params = http.expectOne((req) => req.url === url).request.params;
+    expect(params.keys()).toEqual(['page', 'pageSize']);
+    expect(params.get('page')).toBe('2');
+    expect(params.get('pageSize')).toBe('5');
   });
 
-  it.each([1, 2, 999])('renvoie une page vide et une note `null` pour l’agence %s, sans avis', async (id) => {
-    const page = await firstValueFrom(service.getByAgence(id));
+  it('transmet une agence sans avis telle quelle (note `null`)', async () => {
+    const empty: AvisPage = { ...page, averageRating: null, reviewCount: 0, reviews: [] };
+    const result = firstValueFrom(service.getByAgence(33));
 
-    expect(page.reviewCount).toBe(0);
-    expect(page.averageRating).toBeNull();
-    expect(page.reviews).toEqual([]);
+    http.expectOne((req) => req.url === url).flush(empty);
+
+    expect(await result).toEqual(empty);
+  });
+
+  it('propage les erreurs de pagination, d’agence inconnue, serveur et réseau', async () => {
+    const invalidPage = firstValueFrom(service.getByAgence(33, 0));
+    http
+      .expectOne((req) => req.url === url)
+      .flush({ code: 'INVALID_PAGE', message: 'Page' }, { status: 400, statusText: 'Bad Request' });
+    await expect(invalidPage).rejects.toMatchObject({ status: 400 });
+
+    const unknown = firstValueFrom(service.getByAgence(33));
+    http
+      .expectOne((req) => req.url === url)
+      .flush({ code: 'AGENCE_NOT_FOUND', message: 'Inconnue' }, { status: 404, statusText: 'Not Found' });
+    await expect(unknown).rejects.toMatchObject({ status: 404 });
+
+    const serverError = firstValueFrom(service.getByAgence(33));
+    http.expectOne((req) => req.url === url).flush(null, { status: 500, statusText: 'Server Error' });
+    await expect(serverError).rejects.toMatchObject({ status: 500 });
+
+    const networkError = firstValueFrom(service.getByAgence(33));
+    http.expectOne((req) => req.url === url).error(new ProgressEvent('error'));
+    await expect(networkError).rejects.toMatchObject({ status: 0 });
   });
 });
