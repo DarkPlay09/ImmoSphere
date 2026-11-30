@@ -73,6 +73,41 @@
           }
         </button>
 
+        @if (gyroscopeSupport() === 'supported') {
+          <button
+            type="button"
+            class="virtual-tour__gyroscope"
+            [class.virtual-tour__gyroscope--active]="isGyroscopeEnabled()"
+            [disabled]="isGyroscopeRequesting() || isChangingView()"
+            [attr.aria-pressed]="isGyroscopeEnabled()"
+            [attr.aria-label]="
+              (isGyroscopeEnabled()
+                ? 'propertyDetail.virtualTour.disableGyroscope'
+                : 'propertyDetail.virtualTour.enableGyroscope'
+              ) | translate
+            "
+            [attr.title]="
+              (isGyroscopeEnabled()
+                ? 'propertyDetail.virtualTour.disableGyroscope'
+                : 'propertyDetail.virtualTour.enableGyroscope'
+              ) | translate
+            "
+            (click)="toggleGyroscope()"
+          >
+            @if (isGyroscopeRequesting()) {
+              <span class="virtual-tour__spinner virtual-tour__spinner--small" aria-hidden="true"></span>
+            } @else {
+              <span class="material-symbols-outlined" aria-hidden="true">screen_rotation</span>
+            }
+          </button>
+        }
+
+        @if (gyroscopePermissionDenied()) {
+          <div class="virtual-tour__gyroscope-error" role="alert">
+            {{ 'propertyDetail.virtualTour.gyroscopePermissionDenied' | translate }}
+          </div>
+        }
+
         @if (isFullscreen() && orderedViews().length > 1) {
           <button
             type="button"

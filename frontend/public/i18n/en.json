@@ -492,6 +492,9 @@
       "description": "Explore the space and layout from home.",
       "roomsTitle": "Property rooms",
       "loadingView": "Loading room...",
+      "enableGyroscope": "Enable phone motion",
+      "disableGyroscope": "Disable phone motion",
+      "gyroscopePermissionDenied": "Access to phone motion was denied. Allow it in your browser settings.",
       "enterFullscreen": "View in fullscreen",
       "exitFullscreen": "Exit fullscreen",
       "placeholder": "The immersive tour area is ready."

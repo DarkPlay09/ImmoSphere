@@ -204,6 +204,65 @@
     }
   }
 
+  &__gyroscope {
+    position: absolute;
+    z-index: 10;
+    right: 68px;
+    bottom: 16px;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 10px;
+    background: rgb(48 48 53 / 88%);
+    color: #fff;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      transform 160ms ease;
+    place-items: center;
+
+    &:hover:not(:disabled) {
+      background: #6d2d70;
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 3px solid #f0d7f2;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: wait;
+      opacity: 0.75;
+    }
+
+    &--active {
+      background: #6c2d6b;
+      box-shadow: 0 4px 14px rgb(23 5 24 / 22%);
+    }
+
+    .material-symbols-outlined {
+      font-size: 23px;
+    }
+  }
+
+  &__gyroscope-error {
+    position: absolute;
+    z-index: 11;
+    right: 16px;
+    bottom: 72px;
+    max-width: min(320px, calc(100% - 32px));
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgb(55 0 58 / 92%);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+
   &__arrow {
     position: absolute;
     z-index: 10;
@@ -251,6 +310,12 @@
     border-top-color: #fff;
     border-radius: 50%;
     animation: virtual-tour-spin 700ms linear infinite;
+
+    &--small {
+      width: 18px;
+      height: 18px;
+      border-width: 2px;
+    }
   }
 
   &__empty {

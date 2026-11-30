@@ -14,6 +14,10 @@ import { ViewportScroller } from '@angular/common';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { events, Viewer } from '@photo-sphere-viewer/core';
+import {
+  events as gyroscopeEvents,
+  GyroscopePlugin,
+} from '@photo-sphere-viewer/gyroscope-plugin';
 
 import type { Property360View } from '../../models/property-360-view.model';
 
@@ -36,9 +40,14 @@ export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
   readonly selectedView = computed(() => this.orderedViews()[this.selectedViewIndex()]);
   readonly isFullscreen = signal(false);
   readonly isChangingView = signal(false);
+  readonly gyroscopeSupport = signal<'checking' | 'supported' | 'unsupported'>('checking');
+  readonly isGyroscopeEnabled = signal(false);
+  readonly isGyroscopeRequesting = signal(false);
+  readonly gyroscopePermissionDenied = signal(false);
 
   private readonly viewerContainer = viewChild<ElementRef<HTMLDivElement>>('viewerContainer');
   private viewer?: Viewer;
+  private gyroscopePlugin?: GyroscopePlugin;
 
   ngAfterViewInit(): void {
     const container = this.viewerContainer()?.nativeElement;
@@ -53,7 +62,33 @@ export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
       panorama: firstView.url,
       navbar: false,
       canvasBackground: '#f4f0f5',
+      plugins: [
+        GyroscopePlugin.withConfig({
+          touchmove: true,
+          roll: false,
+          absolutePosition: false,
+          moveMode: 'smooth',
+        }),
+      ],
     });
+
+    this.gyroscopePlugin = this.viewer.getPlugin<GyroscopePlugin>(GyroscopePlugin);
+
+    void this.gyroscopePlugin
+      .isSupported()
+      .then((supported) => {
+        this.gyroscopeSupport.set(supported ? 'supported' : 'unsupported');
+      })
+      .catch(() => {
+        this.gyroscopeSupport.set('unsupported');
+      });
+
+    this.gyroscopePlugin.addEventListener(
+      gyroscopeEvents.GyroscopeUpdatedEvent.type,
+      (event) => {
+        this.isGyroscopeEnabled.set(event.gyroscopeEnabled);
+      },
+    );
 
     this.viewer.addEventListener(events.FullscreenEvent.type, (event) => {
       this.isFullscreen.set(event.fullscreenEnabled);
@@ -104,6 +139,29 @@ export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
 
   toggleFullscreen(): void {
     this.viewer?.toggleFullscreen();
+  }
+
+  async toggleGyroscope(): Promise<void> {
+    if (!this.gyroscopePlugin || this.isGyroscopeRequesting()) {
+      return;
+    }
+
+    this.gyroscopePermissionDenied.set(false);
+
+    if (this.gyroscopePlugin.isEnabled()) {
+      this.gyroscopePlugin.stop();
+      return;
+    }
+
+    this.isGyroscopeRequesting.set(true);
+
+    try {
+      await this.gyroscopePlugin.start('smooth');
+    } catch {
+      this.gyroscopePermissionDenied.set(true);
+    } finally {
+      this.isGyroscopeRequesting.set(false);
+    }
   }
 
   async openPropertyDetails(propertyId: number): Promise<void> {

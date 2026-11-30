@@ -492,6 +492,9 @@
       "description": "Ontdek de ruimtes en indeling vanuit huis.",
       "roomsTitle": "Kamers van het pand",
       "loadingView": "Kamer laden...",
+      "enableGyroscope": "Telefoonbeweging inschakelen",
+      "disableGyroscope": "Telefoonbeweging uitschakelen",
+      "gyroscopePermissionDenied": "Toegang tot de beweging van de telefoon is geweigerd. Sta dit toe in de browserinstellingen.",
       "enterFullscreen": "Op volledig scherm weergeven",
       "exitFullscreen": "Volledig scherm afsluiten",
       "placeholder": "De ruimte voor de meeslepende rondleiding is klaar."
