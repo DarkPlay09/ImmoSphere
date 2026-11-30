@@ -636,6 +636,11 @@
     },
     "modal": {
       "close": "Close dialog"
+    },
+    "confirmDialog": {
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "loading": "Processing..."
     }
   }
 }

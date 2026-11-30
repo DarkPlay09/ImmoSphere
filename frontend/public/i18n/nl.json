@@ -636,6 +636,11 @@
     },
     "modal": {
       "close": "Venster sluiten"
+    },
+    "confirmDialog": {
+      "confirm": "Bevestigen",
+      "cancel": "Annuleren",
+      "loading": "Bezig met verwerken..."
     }
   }
 }

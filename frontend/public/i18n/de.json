@@ -636,6 +636,11 @@
     },
     "modal": {
       "close": "Dialog schließen"
+    },
+    "confirmDialog": {
+      "confirm": "Bestätigen",
+      "cancel": "Abbrechen",
+      "loading": "Wird verarbeitet..."
     }
   }
 }
