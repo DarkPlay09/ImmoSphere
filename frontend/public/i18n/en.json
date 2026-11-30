@@ -257,7 +257,6 @@
       "logoAlt": "{{name}} logo",
       "ipiApproved": "IPI licensed",
       "rating": "{{rating}} / 5",
-      "reviews": "{{count}} verified client reviews",
       "available": "{{count}} properties available",
       "forSale": "{{count}} properties for sale",
       "view": "View agency",
@@ -272,8 +271,6 @@
       "unavailable": "Coming soon"
     },
     "detail": {
-      "reviews": "{{count}} verified customer reviews",
-      "ratingAria": "Average rating: {{rating}} out of 5",
       "favoriteAdd": "Add the agency to favourites",
       "favoriteRemove": "Remove the agency from favourites",
       "breadcrumbLabel": "Breadcrumb",

@@ -257,7 +257,6 @@
       "logoAlt": "Logo van {{name}}",
       "ipiApproved": "BIV-erkend",
       "rating": "{{rating}} / 5",
-      "reviews": "{{count}} geverifieerde klantbeoordelingen",
       "available": "{{count}} panden beschikbaar",
       "forSale": "{{count}} panden te koop",
       "view": "Kantoor bekijken",
@@ -272,8 +271,6 @@
       "unavailable": "Binnenkort beschikbaar"
     },
     "detail": {
-      "reviews": "{{count}} geverifieerde klantbeoordelingen",
-      "ratingAria": "Gemiddelde score: {{rating}} op 5",
       "favoriteAdd": "Agentschap toevoegen aan favorieten",
       "favoriteRemove": "Agentschap verwijderen uit favorieten",
       "breadcrumbLabel": "Kruimelpad",

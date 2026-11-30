@@ -257,7 +257,6 @@
       "logoAlt": "Logo de {{name}}",
       "ipiApproved": "Agréée IPI",
       "rating": "{{rating}} / 5",
-      "reviews": "{{count}} avis clients vérifiés",
       "available": "{{count}} biens disponibles",
       "forSale": "{{count}} biens en vente",
       "view": "Voir l’agence",
@@ -272,8 +271,6 @@
       "unavailable": "Bientôt disponible"
     },
     "detail": {
-      "reviews": "{{count}} avis clients vérifiés",
-      "ratingAria": "Note moyenne : {{rating}} sur 5",
       "favoriteAdd": "Ajouter l’agence aux favoris",
       "favoriteRemove": "Retirer l’agence des favoris",
       "breadcrumbLabel": "Fil d’Ariane",
