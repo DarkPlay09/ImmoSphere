@@ -215,7 +215,7 @@
     padding: 0;
     border: 1px solid rgb(255 255 255 / 35%);
     border-radius: 10px;
-    background: rgb(48 48 53 / 88%);
+    background: rgb(255 255 255 / 28%);
     color: #fff;
     cursor: pointer;
     transition:
@@ -224,7 +224,7 @@
     place-items: center;
 
     &:hover:not(:disabled) {
-      background: #6d2d70;
+      background: rgb(48 48 53 / 88%);
       transform: translateY(-1px);
     }
 
@@ -238,9 +238,22 @@
       opacity: 0.75;
     }
 
-    &--active {
+    &--active,
+    &--active:hover:not(:disabled) {
       background: #6c2d6b;
       box-shadow: 0 4px 14px rgb(23 5 24 / 22%);
+    }
+
+    &--unavailable {
+      border-color: rgb(255 255 255 / 20%);
+      background: rgb(86 86 90 / 55%);
+      color: rgb(255 255 255 / 70%);
+      opacity: 0.55;
+
+      &:hover:not(:disabled) {
+        background: rgb(86 86 90 / 55%);
+        transform: none;
+      }
     }
 
     .material-symbols-outlined {
@@ -261,6 +274,7 @@
     font-size: 12px;
     font-weight: 600;
     line-height: 18px;
+    animation: gyroscope-message-fade-out 300ms ease 3s forwards;
   }
 
   &__arrow {
@@ -458,6 +472,13 @@
   }
 }
 
+@keyframes gyroscope-message-fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
 @keyframes virtual-tour-spin {
   to {
     transform: rotate(360deg);
@@ -465,6 +486,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .virtual-tour__gyroscope-error,
   .virtual-tour__spinner {
     animation: none;
   }

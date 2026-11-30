@@ -495,6 +495,7 @@
       "enableGyroscope": "Handybewegung aktivieren",
       "disableGyroscope": "Handybewegung deaktivieren",
       "gyroscopePermissionDenied": "Der Zugriff auf die Handybewegung wurde verweigert. Erlauben Sie ihn in den Browsereinstellungen.",
+      "gyroscopeDataUnavailable": "Auf diesem Gerät sind keine Bewegungsdaten verfügbar.",
       "enterFullscreen": "Im Vollbild anzeigen",
       "exitFullscreen": "Vollbild beenden",
       "placeholder": "Der Bereich für die immersive Besichtigung ist vorbereitet."

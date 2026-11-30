@@ -495,6 +495,7 @@
       "enableGyroscope": "Activer le mouvement du téléphone",
       "disableGyroscope": "Désactiver le mouvement du téléphone",
       "gyroscopePermissionDenied": "L’accès aux mouvements du téléphone a été refusé. Autorisez-le dans les réglages du navigateur.",
+      "gyroscopeDataUnavailable": "Aucune donnée de mouvement n’est disponible sur cet appareil.",
       "enterFullscreen": "Afficher en plein écran",
       "exitFullscreen": "Quitter le plein écran",
       "placeholder": "L’emplacement de la visite immersive est prêt."
