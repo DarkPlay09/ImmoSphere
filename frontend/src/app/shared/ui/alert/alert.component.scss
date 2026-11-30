@@ -1,0 +1,121 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.alert {
+  display: flex;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 16px;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid transparent;
+  border-radius: var(--management-radius-md, 8px);
+  font-family: Manrope, Inter, sans-serif;
+
+  &[data-tone='primary'] {
+    background: #f1e8f4;
+    border-color: #e5d6e9;
+    color: var(--management-primary, #521453);
+  }
+
+  &[data-tone='neutral'] {
+    background: #eeeaf0;
+    border-color: #e5dce6;
+    color: #655a64;
+  }
+
+  &[data-tone='success'] {
+    background: #e5f5eb;
+    border-color: #c5e5d0;
+    color: #21633f;
+  }
+
+  &[data-tone='warning'] {
+    background: #eae5cc;
+    border-color: #ddd5ad;
+    color: #716533;
+  }
+
+  &[data-tone='danger'] {
+    background: #fbd9d7;
+    border-color: #f3bdb9;
+    color: var(--management-danger, #b42318);
+  }
+
+  &__icon {
+    flex: 0 0 22px;
+    margin-top: 1px;
+  }
+
+  &__content {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__message {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  &__description {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__close {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: rgb(0 0 0 / 6%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .alert {
+    padding: 12px;
+    gap: 8px;
+  }
+}

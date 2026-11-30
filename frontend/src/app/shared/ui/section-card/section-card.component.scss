@@ -1,0 +1,248 @@
+:host {
+  display: block;
+
+  min-width: 0;
+}
+
+.section-card {
+  display: flex;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+
+  flex-direction: column;
+
+  --section-card-padding: 24px;
+
+  padding: var(--section-card-padding);
+
+  gap: 20px;
+
+  border-radius:
+    var(--management-radius-lg, 12px);
+
+  background:
+    var(--management-surface, #fff);
+
+  color:
+    var(--management-text, #1b1b20);
+
+  font-family: Manrope, Inter, sans-serif;
+
+  // ==========================================
+  // VARIANTES
+  // ==========================================
+
+  &[data-padding='none'] {
+    --section-card-padding: 0px;
+  }
+
+  &[data-padding='compact'] {
+    --section-card-padding: 16px;
+
+    gap: 12px;
+  }
+
+  &.is-bordered {
+    border: 1px solid
+    var(--management-border, #e5dce6);
+  }
+
+  // ==========================================
+  // EN-TÊTE
+  // ==========================================
+
+  &__header {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    &:not(:has(
+      .section-card__identity,
+      .section-card__actions > *
+    )) {
+      display: none;
+    }
+  }
+
+  &__identity {
+    display: flex;
+
+    min-width: 0;
+
+    flex: 1;
+    flex-direction: column;
+
+    gap: 6px;
+  }
+
+  &__heading {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: center;
+
+    gap: 10px;
+  }
+
+  &__title {
+    margin: 0;
+
+    color:
+      var(--management-text, #1b1b20);
+
+    font-size: 18px;
+    font-weight: 700;
+
+    line-height: 26px;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__description {
+    margin: 0;
+
+    color:
+      var(--management-muted, #655a64);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    line-height: 20px;
+
+    overflow-wrap: anywhere;
+  }
+
+  // ==========================================
+  // ICÔNE
+  // ==========================================
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+
+    flex: 0 0 20px;
+
+    background:
+      var(--management-primary, #521453);
+
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+
+  // ==========================================
+  // ACTIONS
+  // ==========================================
+
+  &__actions {
+    display: flex;
+
+    min-width: 0;
+    max-width: 100%;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  // ==========================================
+  // CONTENU
+  // ==========================================
+
+  &__content {
+    min-width: 0;
+  }
+
+  // ==========================================
+  // FOOTER
+  // ==========================================
+
+  &__footer {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  // ==========================================
+  // SÉPARATEURS
+  // ==========================================
+
+  &.is-divided &__header {
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid
+    var(--management-border, #e5dce6);
+  }
+
+  &.is-divided &__footer {
+    padding-top: 16px;
+
+    border-top: 1px solid
+    var(--management-border, #e5dce6);
+  }
+}
+
+// ==========================================
+// TABLETTE
+// ==========================================
+
+@media (max-width: 1200px) {
+  .section-card[data-padding='normal'] {
+    --section-card-padding: 20px;
+  }
+}
+
+// ==========================================
+// MOBILE
+// ==========================================
+
+@media (max-width: 900px) {
+  .section-card {
+    gap: 16px;
+
+    &[data-padding='normal'] {
+      --section-card-padding: 16px;
+    }
+
+    &__header {
+      flex-direction: column;
+
+      gap: 12px;
+    }
+
+    &__actions {
+      justify-content: flex-start;
+    }
+
+    &__title {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<app-modal
+  [open]="open()"
+  [titleKey]="titleKey()"
+  [descriptionKey]="descriptionKey()"
+  [titleParams]="titleParams()"
+  [descriptionParams]="descriptionParams()"
+  [showClose]="showClose()"
+  [closeDisabled]="loading()"
+  [closeOnBackdrop]="false"
+  [closeOnEscape]="closeOnEscape()"
+  size="sm"
+  (closeRequested)="cancel()"
+>
+  @if (showIcon()) {
+    <span modal-icon class="confirm-dialog__icon" [attr.data-variant]="variant()">
+      <svg width="24" height="24" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        @if (variant() === 'danger') {
+          <path d="M10.3 4.5L2.8 18A2 2 0 0 0 4.5 21H19.5A2 2 0 0 0 21.2 18L13.7 4.5A2 2 0 0 0 10.3 4.5Z" />
+          <path d="M12 9V13M12 17H12.01" />
+        } @else {
+          <circle cx="12" cy="12" r="9" />
+          <path d="M8 12L11 15L16 9" />
+        }
+      </svg>
+    </span>
+  }
+  <ng-content />
+  <app-action-button
+    modal-footer
+    data-modal-initial-focus
+    [labelKey]="cancelLabelKey()"
+    [disabled]="loading()"
+    variant="secondary"
+    (actionRequested)="cancel()"
+  />
+  <app-action-button
+    modal-footer
+    [labelKey]="confirmLabelKey()"
+    [loadingLabelKey]="loadingLabelKey()"
+    [variant]="variant()"
+    [loading]="loading()"
+    [disabled]="confirmDisabled()"
+    (actionRequested)="confirm()"
+  />
+</app-modal>

@@ -676,5 +676,96 @@
     "updateFailed": "Unable to update this favorite. Please try again.",
     "openLogin": "Sign in to access your favorites",
     "pagePending": "My favorites: {{count}}. The favorites page will be available soon."
+  },
+  "management": {
+    "spaces": {
+      "admin": "Administration",
+      "agency": "Professional area",
+      "notary": "Notary area",
+      "client": "Personal area"
+    },
+    "roles": {
+      "admin": "Administrator",
+      "agencyManager": "Agency manager",
+      "realEstateAgent": "Real estate agent",
+      "notary": "Notary",
+      "owner": "Private owner",
+      "client": "Client"
+    },
+    "header": {
+      "openMenu": "Open navigation menu",
+      "closeMenu": "Close navigation menu",
+      "profileMenu": "Profile menu for {{name}}",
+      "myProfile": "My profile",
+      "logout": "Log out"
+    },
+    "sidebar": {
+      "itemCount": "Number of items: {{count}}",
+      "verifiedProfile": "Verified profile",
+      "managementArea": "Management area",
+      "navigation": "Navigation",
+      "backToPublic": "Back to the public website",
+      "loggingOut": "Logging out..."
+    },
+    "pageHeader": {
+      "breadcrumb": "Breadcrumb"
+    },
+    "footer": {
+      "navigation": "Useful links"
+    }
+  },
+  "ui": {
+    "search": {
+      "placeholder": "Search...",
+      "label": "Search",
+      "clear": "Clear search"
+    },
+    "filterTabs": {
+      "label": "Filters",
+      "count": "Number of items: {{count}}"
+    },
+    "filterToolbar": {
+      "label": "Filter toolbar",
+      "reset": "Reset",
+      "sort": "Sort by",
+      "choose": "Select",
+      "all": "All"
+    },
+    "dataTable": {
+      "label": "Data table",
+      "loading": "Loading data...",
+      "emptyTitle": "No results",
+      "emptyDescription": "No data to display."
+    },
+    "pagination": {
+      "label": "Pagination",
+      "summary": "Showing {{first}} to {{last}} of {{total}} results",
+      "noResults": "No results",
+      "perPage": "Per page",
+      "first": "First page",
+      "previous": "Previous page",
+      "next": "Next page",
+      "last": "Last page",
+      "goToPage": "Go to page {{page}}"
+    },
+    "alert": {
+      "dismiss": "Dismiss alert",
+      "retry": "Try again"
+    },
+    "emptyState": {
+      "title": "No results",
+      "description": "No data to display."
+    },
+    "loadingState": {
+      "label": "Loading data..."
+    },
+    "modal": {
+      "close": "Close dialog"
+    },
+    "confirmDialog": {
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "loading": "Processing..."
+    }
   }
 }

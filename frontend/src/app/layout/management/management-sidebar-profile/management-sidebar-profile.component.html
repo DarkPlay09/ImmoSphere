@@ -1,0 +1,105 @@
+﻿<div class="management-sidebar-profile">
+
+  <app-avatar
+    class="management-sidebar-profile__avatar"
+
+    [name]="name()"
+
+    [imageSrc]="imageSrc()"
+
+    [shape]="avatarShape()"
+
+    size="lg"
+  />
+
+  <div class="management-sidebar-profile__identity">
+
+    <div class="management-sidebar-profile__heading">
+
+      <strong class="management-sidebar-profile__name">
+        {{ name() }}
+      </strong>
+
+      @if (verified()) {
+
+        <span
+          class="management-sidebar-profile__verified"
+
+          [title]="
+            'management.sidebar.verifiedProfile'
+              | translate
+          "
+        >
+
+          <svg
+            width="16"
+            height="16"
+
+            viewBox="0 0 24 24"
+
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+
+            stroke-linecap="round"
+            stroke-linejoin="round"
+
+            aria-hidden="true"
+          >
+            <path
+              d="
+                M12 2
+                L15 5
+                L19 5
+                L19 9
+                L22 12
+                L19 15
+                L19 19
+                L15 19
+                L12 22
+                L9 19
+                L5 19
+                L5 15
+                L2 12
+                L5 9
+                L5 5
+                L9 5
+                Z
+              "
+            />
+
+            <path d="M8 12L11 15L16 9" />
+          </svg>
+
+          <span class="management-sidebar-profile__sr-only">
+            {{
+              'management.sidebar.verifiedProfile'
+                | translate
+            }}
+          </span>
+
+        </span>
+
+      }
+
+    </div>
+
+    @if (subtitleKey(); as subtitle) {
+
+      <span class="management-sidebar-profile__subtitle">
+        {{ subtitle | translate }}
+      </span>
+
+    }
+
+    <span
+      class="management-sidebar-profile__role"
+
+      [class.has-subtitle]="subtitleKey() !== null"
+    >
+      {{ roleKey() | translate }}
+    </span>
+
+  </div>
+
+</div>

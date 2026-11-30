@@ -1,0 +1,358 @@
+:host {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.filter-toolbar {
+  display: flex;
+
+  box-sizing: border-box;
+
+  min-width: 0;
+
+  flex-direction: column;
+
+  gap: 16px;
+
+  font-family: Manrope, Inter, sans-serif;
+
+  color:
+    var(--management-text, #1b1b20);
+
+  &,
+  * {
+    box-sizing: border-box;
+  }
+
+  // ==========================================
+  // PREMIÈRE LIGNE
+  // ==========================================
+
+  &__primary {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+  }
+
+  &__primary:has(
+    > .filter-toolbar__search:empty
+  ):has(
+    > .filter-toolbar__tabs:empty
+  ) {
+    display: none;
+  }
+
+  // ==========================================
+  // RECHERCHE
+  // ==========================================
+
+  &__search {
+    min-width: 0;
+
+    flex: 1 1 280px;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  // ==========================================
+  // ONGLETS
+  // ==========================================
+
+  &__tabs {
+    display: flex;
+
+    min-width: 0;
+    max-width: 100%;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  // ==========================================
+  // DEUXIÈME LIGNE
+  // ==========================================
+
+  &__secondary {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px 16px;
+  }
+
+  &.is-divided &__primary:not(:has(
+    > .filter-toolbar__search:empty
+  ):has(
+    > .filter-toolbar__tabs:empty
+  )) + &__secondary {
+
+    padding-top: 16px;
+
+    border-top: 1px solid
+    var(--management-border, #e5dce6);
+  }
+
+  // ==========================================
+  // GROUPE DE FILTRES
+  // ==========================================
+
+  &__filters {
+    display: flex;
+
+    min-width: 0;
+
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 8px;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  // ==========================================
+  // LISTES DÉROULANTES
+  // ==========================================
+
+  &__select {
+    min-width: 0;
+    max-width: 100%;
+
+    flex-shrink: 1;
+
+    border: 1px solid
+    var(--management-border, #e5dce6);
+
+    border-radius:
+      var(--management-radius-md, 8px);
+
+    background:
+      var(--management-surface, #fff);
+
+    // Personnalisation du SelectComponent.
+
+    --select-trigger-padding: 8px 12px;
+
+    --select-trigger-gap: 8px;
+
+    --select-trigger-min-height: 38px;
+
+    --select-trigger-color:
+      var(--management-text, #1b1b20);
+
+    --select-trigger-font:
+      500 13px / 20px Manrope, Inter, sans-serif;
+
+    --select-options-min-width: 160px;
+
+    --select-options-z-index: 10;
+
+    --select-options-font:
+      500 13px / 20px Manrope, Inter, sans-serif;
+
+    --select-option-active-background:
+      var(--management-primary, #521453);
+
+    --select-option-hover-background:
+      var(--management-surface-alt, #f1e8f4);
+
+    --select-option-hover-color:
+      var(--management-primary, #521453);
+
+    --select-focus-color:
+      var(--management-primary, #521453);
+
+    &:hover {
+      border-color: #b8a5ba;
+    }
+  }
+
+  &__select-trigger {
+    display: inline-flex;
+
+    min-width: 0;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  &__select-label {
+    color:
+      var(--management-muted, #655a64);
+
+    overflow-wrap: anywhere;
+  }
+
+  &__select-value {
+    color:
+      var(--management-text, #1b1b20);
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+  }
+
+  // ==========================================
+  // RÉINITIALISATION
+  // ==========================================
+
+  &__reset {
+    display: inline-flex;
+
+    min-height: 40px;
+
+    padding: 8px 10px;
+
+    align-items: center;
+
+    border: 0;
+
+    border-radius: 6px;
+
+    background: transparent;
+
+    color:
+      var(--management-primary, #521453);
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background:
+        var(--management-surface-alt, #f1e8f4);
+    }
+
+    &:focus-visible {
+      outline: 2px solid
+      var(--management-primary, #521453);
+
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+
+      cursor: not-allowed;
+    }
+  }
+
+  // ==========================================
+  // TRI
+  // ==========================================
+
+  &__sort {
+    display: flex;
+
+    min-width: 0;
+    max-width: 100%;
+
+    margin-left: auto;
+
+    align-items: center;
+  }
+
+  &__select--sort {
+    border-color: transparent;
+
+    background: transparent;
+  }
+
+  &__sort-label {
+    color:
+      var(--management-muted, #655a64);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+  }
+}
+
+// ==========================================
+// TABLETTE ET MOBILE
+// ==========================================
+
+@media (max-width: 900px) {
+  .filter-toolbar {
+    gap: 12px;
+
+    &__primary {
+      flex-direction: column;
+
+      align-items: stretch;
+
+      gap: 12px;
+    }
+
+    &__search {
+      flex-basis: auto;
+    }
+
+    &__tabs {
+      justify-content: flex-start;
+    }
+
+    &__secondary {
+      align-items: flex-start;
+
+      gap: 12px;
+    }
+  }
+}
+
+// ==========================================
+// PETITS ÉCRANS
+// ==========================================
+
+@media (max-width: 600px) {
+  .filter-toolbar {
+
+    &__secondary {
+      flex-direction: column;
+    }
+
+    &__filters {
+      width: 100%;
+    }
+
+    &__sort {
+      margin-left: 0;
+    }
+  }
+}

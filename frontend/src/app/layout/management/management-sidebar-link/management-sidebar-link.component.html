@@ -1,0 +1,75 @@
+﻿@if (linkRoute(); as target) {
+
+  <a
+    class="management-sidebar-link"
+
+    [routerLink]="target"
+
+    routerLinkActive="is-active"
+
+    [routerLinkActiveOptions]="activeMatchOptions()"
+
+    ariaCurrentWhenActive="page"
+
+    (click)="onLinkClick($event)"
+  >
+    <ng-container
+      [ngTemplateOutlet]="linkContent"
+    ></ng-container>
+  </a>
+
+} @else {
+
+  <span
+    class="
+      management-sidebar-link
+      is-disabled
+    "
+    role="link"
+    aria-disabled="true"
+  >
+    <ng-container
+      [ngTemplateOutlet]="linkContent"
+    ></ng-container>
+  </span>
+
+}
+
+<ng-template #linkContent>
+
+  <span
+    class="management-sidebar-link__icon"
+    aria-hidden="true"
+  >
+    @if (iconSrc(); as icon) {
+      <img
+        [src]="icon"
+        alt=""
+      />
+    }
+  </span>
+
+  <span class="management-sidebar-link__label">
+    {{ labelKey() | translate }}
+  </span>
+
+  @if (badgeCount() > 0) {
+
+    <span
+      class="management-sidebar-link__badge"
+      [class.is-danger]="badgeTone() === 'danger'"
+      aria-hidden="true"
+    >
+      {{ badgeLabel() }}
+    </span>
+
+    <span class="management-sidebar-link__sr-only">
+      {{
+        'management.sidebar.itemCount'
+          | translate: { count: badgeCount() }
+      }}
+    </span>
+
+  }
+
+</ng-template>

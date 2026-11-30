@@ -1,0 +1,351 @@
+﻿// ==========================================
+// VARIABLES COMMUNES
+// ==========================================
+
+:host {
+  display: block;
+
+  min-width: 0;
+
+  --management-header-height: 72px;
+  --management-sidebar-width: 280px;
+  --management-content-padding: 32px;
+
+  --management-primary: #521453;
+  --management-background: #f5f2f9;
+  --management-surface: #ffffff;
+  --management-surface-alt: #f1e8f4;
+  --management-active: #eae5cc;
+
+  --management-text: #1b1b20;
+  --management-muted: #655a64;
+  --management-border: #e5dce6;
+
+  --management-danger: #b42318;
+
+  --management-radius-sm: 6px;
+  --management-radius-md: 8px;
+  --management-radius-lg: 12px;
+
+  color: var(--management-text);
+
+  font-family: Manrope, Inter, sans-serif;
+}
+
+// ==========================================
+// STRUCTURE GÉNÉRALE
+// ==========================================
+
+.management-layout {
+  display: grid;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  grid-template-columns:
+    var(--management-sidebar-width)
+    minmax(0, 1fr);
+
+  grid-template-rows:
+    auto
+    1fr
+    auto;
+
+  grid-template-areas:
+    'header header'
+    'sidebar content'
+    'sidebar footer';
+
+  background: var(--management-background);
+
+  // ==========================================
+  // HEADER
+  // ==========================================
+
+  &__header {
+    grid-area: header;
+
+    position: sticky;
+
+    top: 0;
+    z-index: 20;
+
+    min-width: 0;
+
+    min-height:
+      var(--management-header-height);
+
+    background:
+      var(--management-surface);
+
+    border-bottom: 1px solid
+    var(--management-border);
+  }
+
+  // ==========================================
+  // SIDEBAR
+  // ==========================================
+
+  &__sidebar {
+    grid-area: sidebar;
+
+    display: flex;
+
+    min-width: 0;
+
+    flex-direction: column;
+
+    background:
+      var(--management-surface);
+
+    border-right: 1px solid
+    var(--management-border);
+  }
+
+  &__sidebar-panel {
+    display: flex;
+
+    min-width: 0;
+    min-height: 0;
+
+    flex: 1;
+    flex-direction: column;
+  }
+
+  // ==========================================
+  // CONTENU
+  // ==========================================
+
+  &__content {
+    grid-area: content;
+
+    box-sizing: border-box;
+
+    min-width: 0;
+
+    padding:
+      var(--management-content-padding);
+  }
+
+  // ==========================================
+  // FOOTER
+  // ==========================================
+
+  &__footer {
+    grid-area: footer;
+
+    min-width: 0;
+  }
+
+  // ==========================================
+  // ÉLÉMENTS MOBILES
+  // ==========================================
+
+  &__backdrop,
+  &__drawer-header {
+    display: none;
+  }
+}
+
+// ==========================================
+// TABLETTE
+// ==========================================
+
+@media (max-width: 1200px) {
+  :host {
+    --management-sidebar-width: 248px;
+    --management-content-padding: 24px;
+  }
+}
+
+// ==========================================
+// MOBILE
+// ==========================================
+
+@media (max-width: 900px) {
+  :host {
+    --management-header-height: 64px;
+    --management-content-padding: 16px;
+  }
+
+  .management-layout {
+
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    grid-template-rows:
+      auto
+      1fr
+      auto;
+
+    grid-template-areas:
+      'header'
+      'content'
+      'footer';
+
+    // ==========================================
+    // ARRIÈRE-PLAN
+    // ==========================================
+
+    &__backdrop {
+      display: block;
+
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 100;
+
+      background: rgb(25 15 29 / 45%);
+
+      touch-action: none;
+    }
+
+    // ==========================================
+    // MENU COULISSANT
+    // ==========================================
+
+    &__sidebar {
+      position: fixed;
+
+      inset: 0 auto 0 0;
+
+      z-index: 110;
+
+      box-sizing: border-box;
+
+      width: min(
+        320px,
+        calc(100vw - 48px)
+      );
+
+      height: 100vh;
+      height: 100dvh;
+
+      border: 0;
+
+      overflow-y: auto;
+
+      overscroll-behavior: contain;
+
+      visibility: hidden;
+
+      pointer-events: none;
+
+      transform: translateX(-100%);
+
+      transition:
+        transform 220ms ease,
+        visibility 220ms;
+
+      &.is-open {
+        visibility: visible;
+
+        pointer-events: auto;
+
+        transform: translateX(0);
+
+        box-shadow:
+          8px 0 30px rgb(0 0 0 / 12%);
+      }
+    }
+
+    // ==========================================
+    // EN-TÊTE DU PANNEAU
+    // ==========================================
+
+    &__drawer-header {
+      display: flex;
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 1;
+
+      min-height: 64px;
+
+      padding: 12px 16px;
+
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 12px;
+
+      background:
+        var(--management-surface);
+
+      border-bottom: 1px solid
+      var(--management-border);
+
+      span {
+        color:
+          var(--management-primary);
+
+        font-size: 15px;
+        font-weight: 700;
+      }
+    }
+
+    // ==========================================
+    // BOUTON DE FERMETURE
+    // ==========================================
+
+    &__drawer-close {
+      display: grid;
+
+      width: 36px;
+      height: 36px;
+
+      flex-shrink: 0;
+
+      padding: 0;
+
+      place-items: center;
+
+      border: 0;
+
+      border-radius:
+        var(--management-radius-md);
+
+      background:
+        var(--management-surface-alt);
+
+      color:
+        var(--management-primary);
+
+      cursor: pointer;
+
+      &:hover {
+        background: #e8ddec;
+      }
+
+      &:focus-visible {
+        outline: 2px solid
+        var(--management-primary);
+
+        outline-offset: 2px;
+      }
+    }
+  }
+}
+
+// ==========================================
+// PETITS ÉCRANS
+// ==========================================
+
+@media (max-width: 480px) {
+  :host {
+    --management-content-padding: 12px;
+  }
+}
+
+// ==========================================
+// ACCESSIBILITÉ
+// ==========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .management-layout__sidebar {
+    transition: none;
+  }
+}

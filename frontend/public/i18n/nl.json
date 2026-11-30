@@ -676,5 +676,96 @@
     "updateFailed": "Deze favoriet kon niet worden gewijzigd. Probeer opnieuw.",
     "openLogin": "Meld u aan om uw favorieten te bekijken",
     "pagePending": "Mijn favorieten: {{count}}. De favorietenpagina is binnenkort beschikbaar."
+  },
+  "management": {
+    "spaces": {
+      "admin": "Administratie",
+      "agency": "Professionele omgeving",
+      "notary": "Notarisomgeving",
+      "client": "Persoonlijke omgeving"
+    },
+    "roles": {
+      "admin": "Beheerder",
+      "agencyManager": "Kantoorbeheerder",
+      "realEstateAgent": "Vastgoedmakelaar",
+      "notary": "Notaris",
+      "owner": "Particuliere eigenaar",
+      "client": "Klant"
+    },
+    "header": {
+      "openMenu": "Navigatiemenu openen",
+      "closeMenu": "Navigatiemenu sluiten",
+      "profileMenu": "Profielmenu van {{name}}",
+      "myProfile": "Mijn profiel",
+      "logout": "Afmelden"
+    },
+    "sidebar": {
+      "itemCount": "Aantal items: {{count}}",
+      "verifiedProfile": "Geverifieerd profiel",
+      "managementArea": "Beheeromgeving",
+      "navigation": "Navigatie",
+      "backToPublic": "Terug naar de openbare website",
+      "loggingOut": "Afmelden..."
+    },
+    "pageHeader": {
+      "breadcrumb": "Kruimelpad"
+    },
+    "footer": {
+      "navigation": "Nuttige links"
+    }
+  },
+  "ui": {
+    "search": {
+      "placeholder": "Zoeken...",
+      "label": "Zoeken",
+      "clear": "Zoekopdracht wissen"
+    },
+    "filterTabs": {
+      "label": "Filters",
+      "count": "Aantal items: {{count}}"
+    },
+    "filterToolbar": {
+      "label": "Filterbalk",
+      "reset": "Opnieuw instellen",
+      "sort": "Sorteren",
+      "choose": "Selecteren",
+      "all": "Alle"
+    },
+    "dataTable": {
+      "label": "Gegevenstabel",
+      "loading": "Gegevens laden...",
+      "emptyTitle": "Geen resultaten",
+      "emptyDescription": "Geen gegevens om weer te geven."
+    },
+    "pagination": {
+      "label": "Paginering",
+      "summary": "{{first}} tot {{last}} van {{total}} resultaten",
+      "noResults": "Geen resultaten",
+      "perPage": "Per pagina",
+      "first": "Eerste pagina",
+      "previous": "Vorige pagina",
+      "next": "Volgende pagina",
+      "last": "Laatste pagina",
+      "goToPage": "Ga naar pagina {{page}}"
+    },
+    "alert": {
+      "dismiss": "Melding sluiten",
+      "retry": "Opnieuw proberen"
+    },
+    "emptyState": {
+      "title": "Geen resultaten",
+      "description": "Geen gegevens om weer te geven."
+    },
+    "loadingState": {
+      "label": "Gegevens laden..."
+    },
+    "modal": {
+      "close": "Venster sluiten"
+    },
+    "confirmDialog": {
+      "confirm": "Bevestigen",
+      "cancel": "Annuleren",
+      "loading": "Bezig met verwerken..."
+    }
   }
 }

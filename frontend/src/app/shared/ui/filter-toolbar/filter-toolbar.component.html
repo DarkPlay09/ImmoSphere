@@ -1,0 +1,178 @@
+<div
+  class="filter-toolbar"
+
+  role="group"
+
+  [class.is-divided]="divided()"
+
+  [attr.aria-label]="labelKey() | translate"
+>
+
+  <div class="filter-toolbar__primary">
+
+    <div class="filter-toolbar__search">
+
+      <ng-content select="[filter-toolbar-search]" />
+
+    </div>
+
+    <div class="filter-toolbar__tabs">
+
+      <ng-content select="[filter-toolbar-tabs]" />
+
+    </div>
+
+  </div>
+
+  @if (hasSecondaryRow()) {
+
+    <div class="filter-toolbar__secondary">
+
+      <div class="filter-toolbar__filters">
+
+        @for (
+          control of filterControls();
+          track control.id
+          ) {
+
+          <app-select
+            class="filter-toolbar__select"
+
+            [options]="control.translatedOptions"
+
+            [value]="control.value"
+
+            [label]="
+              (control.labelKey | translate)
+              + ': '
+              + (
+                control.selectedLabel
+                ?? ('ui.filterToolbar.choose' | translate)
+              )
+            "
+
+            (valueChange)="
+              selectFilter(control.id, $event)
+            "
+          >
+
+            <span
+              selectTrigger
+
+              class="filter-toolbar__select-trigger"
+            >
+
+              <span class="filter-toolbar__select-label">
+                {{ control.labelKey | translate }} :
+              </span>
+
+              <span class="filter-toolbar__select-value">
+                {{
+                  control.selectedLabel
+                  ?? ('ui.filterToolbar.choose' | translate)
+                }}
+              </span>
+
+            </span>
+
+          </app-select>
+
+        }
+
+        @if (showReset()) {
+
+          <button
+            type="button"
+
+            class="filter-toolbar__reset"
+
+            [disabled]="resetDisabled()"
+
+            (click)="requestReset()"
+          >
+            {{ 'ui.filterToolbar.reset' | translate }}
+          </button>
+
+        }
+
+      </div>
+
+      @if (sortControl(); as control) {
+
+        <div class="filter-toolbar__sort">
+
+          <app-select
+            class="
+              filter-toolbar__select
+              filter-toolbar__select--sort
+            "
+
+            [options]="control.translatedOptions"
+
+            [value]="control.value"
+
+            [label]="
+              (control.labelKey | translate)
+              + ': '
+              + (
+                control.selectedLabel
+                ?? ('ui.filterToolbar.choose' | translate)
+              )
+            "
+
+            (valueChange)="selectSort($event)"
+          >
+
+            <span
+              selectTrigger
+
+              class="filter-toolbar__select-trigger"
+            >
+
+              <svg
+                width="16"
+                height="16"
+
+                viewBox="0 0 24 24"
+
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+
+                stroke-linecap="round"
+                stroke-linejoin="round"
+
+                aria-hidden="true"
+              >
+                <path d="M4 6H16" />
+                <path d="M4 12H12" />
+                <path d="M4 18H8" />
+
+                <path d="M19 6V18" />
+                <path d="M16 15L19 18L22 15" />
+              </svg>
+
+              <span class="filter-toolbar__sort-label">
+                {{ control.labelKey | translate }} :
+              </span>
+
+              <span class="filter-toolbar__select-value">
+                {{
+                  control.selectedLabel
+                  ?? ('ui.filterToolbar.choose' | translate)
+                }}
+              </span>
+
+            </span>
+
+          </app-select>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</div>

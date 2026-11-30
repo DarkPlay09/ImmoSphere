@@ -676,5 +676,96 @@
     "updateFailed": "Dieser Favorit konnte nicht geändert werden. Versuchen Sie es erneut.",
     "openLogin": "Melden Sie sich an, um Ihre Favoriten aufzurufen",
     "pagePending": "Meine Favoriten: {{count}}. Die Favoritenseite ist bald verfügbar."
+  },
+  "management": {
+    "spaces": {
+      "admin": "Verwaltung",
+      "agency": "Professioneller Bereich",
+      "notary": "Notarbereich",
+      "client": "Persönlicher Bereich"
+    },
+    "roles": {
+      "admin": "Administrator",
+      "agencyManager": "Agenturleiter",
+      "realEstateAgent": "Immobilienmakler",
+      "notary": "Notar",
+      "owner": "Privateigentümer",
+      "client": "Kunde"
+    },
+    "header": {
+      "openMenu": "Navigationsmenü öffnen",
+      "closeMenu": "Navigationsmenü schließen",
+      "profileMenu": "Profilmenü von {{name}}",
+      "myProfile": "Mein Profil",
+      "logout": "Abmelden"
+    },
+    "sidebar": {
+      "itemCount": "Anzahl der Elemente: {{count}}",
+      "verifiedProfile": "Verifiziertes Profil",
+      "managementArea": "Verwaltungsbereich",
+      "navigation": "Navigation",
+      "backToPublic": "Zurück zur öffentlichen Website",
+      "loggingOut": "Abmeldung läuft..."
+    },
+    "pageHeader": {
+      "breadcrumb": "Brotkrümelnavigation"
+    },
+    "footer": {
+      "navigation": "Nützliche Links"
+    }
+  },
+  "ui": {
+    "search": {
+      "placeholder": "Suchen...",
+      "label": "Suchen",
+      "clear": "Suche löschen"
+    },
+    "filterTabs": {
+      "label": "Filter",
+      "count": "Anzahl der Elemente: {{count}}"
+    },
+    "filterToolbar": {
+      "label": "Filterleiste",
+      "reset": "Zurücksetzen",
+      "sort": "Sortieren",
+      "choose": "Auswählen",
+      "all": "Alle"
+    },
+    "dataTable": {
+      "label": "Datentabelle",
+      "loading": "Daten werden geladen...",
+      "emptyTitle": "Keine Ergebnisse",
+      "emptyDescription": "Keine Daten zum Anzeigen vorhanden."
+    },
+    "pagination": {
+      "label": "Seitennavigation",
+      "summary": "{{first}} bis {{last}} von {{total}} Ergebnissen",
+      "noResults": "Keine Ergebnisse",
+      "perPage": "Pro Seite",
+      "first": "Erste Seite",
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite",
+      "last": "Letzte Seite",
+      "goToPage": "Zu Seite {{page}} wechseln"
+    },
+    "alert": {
+      "dismiss": "Meldung schließen",
+      "retry": "Erneut versuchen"
+    },
+    "emptyState": {
+      "title": "Keine Ergebnisse",
+      "description": "Keine Daten zum Anzeigen vorhanden."
+    },
+    "loadingState": {
+      "label": "Daten werden geladen..."
+    },
+    "modal": {
+      "close": "Dialog schließen"
+    },
+    "confirmDialog": {
+      "confirm": "Bestätigen",
+      "cancel": "Abbrechen",
+      "loading": "Wird verarbeitet..."
+    }
   }
 }
