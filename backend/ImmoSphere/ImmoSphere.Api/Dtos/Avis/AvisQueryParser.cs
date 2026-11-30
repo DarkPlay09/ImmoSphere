@@ -7,7 +7,7 @@ namespace ImmoSphere.Api.Dtos.Avis;
 
 /// <summary>
 /// Convertit les paramètres HTTP des avis en entiers. Seul le format est vérifié ici :
-/// les limites (page ≥ 1, taille de 1 à <see cref="PaginationAvis.TailleMax"/>) sont vérifiées par le service.
+/// les limites (<see cref="PaginationAvis.PageMin"/>, taille de <see cref="PaginationAvis.TailleMin"/> à <see cref="PaginationAvis.TailleMax"/>) sont vérifiées par le service.
 /// </summary>
 public static class AvisQueryParser
 {
@@ -21,7 +21,9 @@ public static class AvisQueryParser
 
         if (!TryEntier(query.Page, PaginationAvis.PageParDefaut, out page))
         {
-            erreur = new ApiError(ApiErrorCodes.InvalidPage, "La page doit être un entier supérieur ou égal à 1.");
+            erreur = new ApiError(
+                ApiErrorCodes.InvalidPage,
+                $"La page doit être un entier supérieur ou égal à {PaginationAvis.PageMin}.");
             return false;
         }
 
@@ -29,7 +31,7 @@ public static class AvisQueryParser
         {
             erreur = new ApiError(
                 ApiErrorCodes.InvalidPageSize,
-                $"La taille de page doit être un entier entre 1 et {PaginationAvis.TailleMax}.");
+                $"La taille de page doit être un entier entre {PaginationAvis.TailleMin} et {PaginationAvis.TailleMax}.");
             return false;
         }
 

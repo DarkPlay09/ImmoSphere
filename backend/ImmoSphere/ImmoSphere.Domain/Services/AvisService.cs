@@ -50,18 +50,18 @@ public class AvisService : IAvisService
 
     private static void ValiderPagination(int page, int taillePage)
     {
-        if (page < PaginationAvis.PageParDefaut)
+        if (page < PaginationAvis.PageMin)
         {
             throw new PaginationAvisInvalideException(
                 ParametrePaginationAvis.Page,
-                "La page doit être un entier supérieur ou égal à 1.");
+                $"La page doit être un entier supérieur ou égal à {PaginationAvis.PageMin}.");
         }
 
-        if (taillePage < 1 || taillePage > PaginationAvis.TailleMax)
+        if (taillePage < PaginationAvis.TailleMin || taillePage > PaginationAvis.TailleMax)
         {
             throw new PaginationAvisInvalideException(
                 ParametrePaginationAvis.TaillePage,
-                $"La taille de page doit être un entier entre 1 et {PaginationAvis.TailleMax}.");
+                $"La taille de page doit être un entier entre {PaginationAvis.TailleMin} et {PaginationAvis.TailleMax}.");
         }
     }
 
