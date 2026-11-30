@@ -1,6 +1,7 @@
 {
   "navbar": {
     "account": "My account",
+    "mySpace": "My area",
     "retrySession": "Retry session check",
     "navigationLabel": "Main navigation",
     "logoAlt": "ImmoSphere — property listings",
@@ -677,6 +678,25 @@
     "openLogin": "Sign in to access your favorites",
     "pagePending": "My favorites: {{count}}. The favorites page will be available soon."
   },
+  "account": {
+    "space": "Personal area",
+    "navigation": {
+      "personal": "My account"
+    },
+    "authentication": {
+      "title": "Sign-in required",
+      "description": "Sign in to access your personal area.",
+      "loading": "Checking your session...",
+      "error": "Unable to verify your session."
+    }
+  },
+  "appointments": {
+    "title": "My appointments",
+    "description": "View and manage your property visits.",
+    "upcoming": {
+      "title": "My upcoming visits"
+    }
+  },
   "management": {
     "spaces": {
       "admin": "Administration",
@@ -747,6 +767,9 @@
       "next": "Next page",
       "last": "Last page",
       "goToPage": "Go to page {{page}}"
+    },
+    "dropdown": {
+      "actions": "Actions"
     },
     "alert": {
       "dismiss": "Dismiss alert",

@@ -1,6 +1,7 @@
 {
   "navbar": {
     "account": "Mijn account",
+    "mySpace": "Mijn omgeving",
     "retrySession": "Opnieuw proberen",
     "navigationLabel": "Hoofdnavigatie",
     "logoAlt": "ImmoSphere — overzicht van het vastgoedaanbod",
@@ -677,6 +678,25 @@
     "openLogin": "Meld u aan om uw favorieten te bekijken",
     "pagePending": "Mijn favorieten: {{count}}. De favorietenpagina is binnenkort beschikbaar."
   },
+  "account": {
+    "space": "Persoonlijke omgeving",
+    "navigation": {
+      "personal": "Mijn account"
+    },
+    "authentication": {
+      "title": "Aanmelden vereist",
+      "description": "Meld u aan om toegang te krijgen tot uw persoonlijke omgeving.",
+      "loading": "Uw sessie controleren...",
+      "error": "Uw sessie kan niet worden gecontroleerd."
+    }
+  },
+  "appointments": {
+    "title": "Mijn afspraken",
+    "description": "Bekijk en beheer uw vastgoedbezichtigingen.",
+    "upcoming": {
+      "title": "Mijn geplande bezichtigingen"
+    }
+  },
   "management": {
     "spaces": {
       "admin": "Administratie",
@@ -747,6 +767,9 @@
       "next": "Volgende pagina",
       "last": "Laatste pagina",
       "goToPage": "Ga naar pagina {{page}}"
+    },
+    "dropdown": {
+      "actions": "Acties"
     },
     "alert": {
       "dismiss": "Melding sluiten",

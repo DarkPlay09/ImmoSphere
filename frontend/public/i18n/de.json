@@ -1,6 +1,7 @@
 {
   "navbar": {
     "account": "Mein Konto",
+    "mySpace": "Mein Bereich",
     "retrySession": "Erneut versuchen",
     "navigationLabel": "Hauptnavigation",
     "logoAlt": "ImmoSphere — Immobilienübersicht",
@@ -677,6 +678,25 @@
     "openLogin": "Melden Sie sich an, um Ihre Favoriten aufzurufen",
     "pagePending": "Meine Favoriten: {{count}}. Die Favoritenseite ist bald verfügbar."
   },
+  "account": {
+    "space": "Persönlicher Bereich",
+    "navigation": {
+      "personal": "Mein Konto"
+    },
+    "authentication": {
+      "title": "Anmeldung erforderlich",
+      "description": "Melden Sie sich an, um auf Ihren persönlichen Bereich zuzugreifen.",
+      "loading": "Ihre Sitzung wird überprüft...",
+      "error": "Ihre Sitzung konnte nicht überprüft werden."
+    }
+  },
+  "appointments": {
+    "title": "Meine Termine",
+    "description": "Verwalten Sie Ihre Immobilienbesichtigungen.",
+    "upcoming": {
+      "title": "Meine bevorstehenden Besichtigungen"
+    }
+  },
   "management": {
     "spaces": {
       "admin": "Verwaltung",
@@ -747,6 +767,9 @@
       "next": "Nächste Seite",
       "last": "Letzte Seite",
       "goToPage": "Zu Seite {{page}} wechseln"
+    },
+    "dropdown": {
+      "actions": "Aktionen"
     },
     "alert": {
       "dismiss": "Meldung schließen",

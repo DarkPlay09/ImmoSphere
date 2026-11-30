@@ -1,0 +1,91 @@
+﻿:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.account-layout {
+  &__alert {
+    margin-bottom: 16px;
+  }
+
+  &__session {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 100dvh;
+    padding: 24px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background: var(--management-background, #f5f2f9);
+    font-family: Manrope, Inter, sans-serif;
+  }
+
+  &__logo {
+    display: block;
+
+    img {
+      display: block;
+      width: 180px;
+      height: auto;
+    }
+  }
+
+  &__session-card {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
+    padding: 32px;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    border: 1px solid var(--management-border, #e5dce6);
+    border-radius: var(--management-radius-lg, 12px);
+    background: var(--management-surface, #fff);
+    text-align: center;
+
+    h1 {
+      margin: 0;
+      color: var(--management-text, #1b1b20);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: var(--management-muted, #655a64);
+      font-size: 14px;
+      line-height: 22px;
+    }
+  }
+
+  &__login {
+    display: inline-flex;
+    min-height: 40px;
+    padding: 8px 20px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--management-primary, #521453);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      background: #431044;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--management-primary, #521453);
+      outline-offset: 3px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .account-layout__session-card {
+    padding: 24px;
+  }
+}

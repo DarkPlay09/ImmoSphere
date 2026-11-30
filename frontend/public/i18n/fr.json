@@ -1,6 +1,7 @@
 {
   "navbar": {
     "account": "Mon compte",
+    "mySpace": "Mon espace",
     "retrySession": "Réessayer",
     "navigationLabel": "Navigation principale",
     "logoAlt": "ImmoSphere — accueil des biens",
@@ -677,6 +678,25 @@
     "openLogin": "Connectez-vous pour accéder à vos favoris",
     "pagePending": "Mes favoris : {{count}}. L’espace favoris sera bientôt disponible."
   },
+  "account": {
+    "space": "Espace personnel",
+    "navigation": {
+      "personal": "Mon espace"
+    },
+    "authentication": {
+      "title": "Connexion requise",
+      "description": "Connectez-vous pour accéder à votre espace personnel.",
+      "loading": "Vérification de votre session...",
+      "error": "Impossible de vérifier votre session."
+    }
+  },
+  "appointments": {
+    "title": "Mes rendez-vous",
+    "description": "Consultez et gérez vos visites immobilières.",
+    "upcoming": {
+      "title": "Mes prochaines visites"
+    }
+  },
   "management": {
     "spaces": {
       "admin": "Administration",
@@ -747,6 +767,9 @@
       "next": "Page suivante",
       "last": "Dernière page",
       "goToPage": "Accéder à la page {{page}}"
+    },
+    "dropdown": {
+      "actions": "Actions"
     },
     "alert": {
       "dismiss": "Fermer l'alerte",
