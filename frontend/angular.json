@@ -100,6 +100,14 @@
               "buildTarget": "frontend:build:mobile",
               "host": "0.0.0.0",
               "proxyConfig": "proxy.mobile.json"
+            },
+            "mobile-https": {
+              "buildTarget": "frontend:build:mobile",
+              "host": "0.0.0.0",
+              "proxyConfig": "proxy.mobile.json",
+              "ssl": true,
+              "sslCert": "certificates/immosphere-mobile.pem",
+              "sslKey": "certificates/immosphere-mobile-key.pem"
             }
           },
           "defaultConfiguration": "development"
