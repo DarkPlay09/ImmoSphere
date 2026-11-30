@@ -14,6 +14,11 @@ public class AvisConfiguration : IEntityTypeConfiguration<AvisEntity>
         builder.Property(e => e.Id).HasColumnName("id_avis").ValueGeneratedOnAdd();
         builder.Property(e => e.Libelle).HasColumnName("libelle");
         builder.Property(e => e.NbEtoiles).HasColumnName("nb_etoiles");
+        builder.Property(e => e.DatePublication)
+            .HasColumnName("date_publication")
+            .HasColumnType("timestamp with time zone")
+            .HasDefaultValueSql("now()")
+            .IsRequired();
 
         // Associations et clés étrangères
         builder.Property(e => e.AuteurId).HasColumnName("id_utilisateur_auteur");
