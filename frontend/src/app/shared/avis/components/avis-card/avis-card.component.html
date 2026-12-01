@@ -1,0 +1,29 @@
+<article class="avis-card" [attr.aria-labelledby]="idPrefix() + '-author'">
+  <header class="avis-card__header">
+    <div class="avis-card__identity">
+      <span class="avis-card__avatar" aria-hidden="true">{{ initials() }}</span>
+      <div>
+        <h3 class="avis-card__author" [id]="idPrefix() + '-author'">{{ avis().authorName }}</h3>
+        <time class="avis-card__date" [attr.datetime]="avis().publishedAt">{{ date() }}</time>
+      </div>
+    </div>
+
+    <app-avis-stars [rating]="avis().rating" />
+  </header>
+
+  <p class="avis-card__comment">{{ 'avis.card.comment' | translate: { comment: avis().comment } }}</p>
+
+  <footer class="avis-card__footer">
+    <button
+      type="button"
+      class="avis-card__report"
+      aria-disabled="true"
+      [attr.title]="'avis.card.reportSoon' | translate"
+      [attr.aria-describedby]="idPrefix() + '-report-soon'"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">flag</span>
+      {{ 'avis.card.report' | translate }}
+    </button>
+    <span class="avis-card__sr-only" [id]="idPrefix() + '-report-soon'">{{ 'avis.card.reportSoon' | translate }}</span>
+  </footer>
+</article>

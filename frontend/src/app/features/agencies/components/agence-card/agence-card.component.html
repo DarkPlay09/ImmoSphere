@@ -46,40 +46,32 @@
 
     </header>
 
-    <!-- NOTE, AVIS, BIENS (optionnels) -->
-    @if (hasStats()) {
-      <div class="agence-card__stats">
+    <!-- NOTE ET AVIS (ou « aucune note »), BIENS (optionnels) -->
+    <div class="agence-card__stats">
 
-        @if (hasReviews()) {
-          <div class="agence-card__reviews">
-            @if (rating(); as rating) {
-              <span class="agence-card__rating">
-                <span class="material-symbols-outlined" aria-hidden="true">star</span>
-                {{ 'agences.card.rating' | translate: { rating } }}
-              </span>
-            }
-
-            @if (rating() && reviewCount()) {
-              <span class="agence-card__dot" aria-hidden="true">•</span>
-            }
-
-            @if (reviewCount(); as reviewCount) {
-              <span class="agence-card__review-count">
-                {{ 'agences.card.reviews' | translate: { count: reviewCount } }}
-              </span>
-            }
-          </div>
-        }
-
-        @if (propertyCount(); as propertyCount) {
-          <span class="agence-card__available">
-            <span class="agence-card__available-dot" aria-hidden="true"></span>
-            {{ 'agences.card.available' | translate: { count: propertyCount } }}
+      <div class="agence-card__reviews">
+        @if (reviews(); as reviews) {
+          <span class="agence-card__rating">
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            {{ 'agences.card.rating' | translate: { rating: reviews.rating } }}
           </span>
+          <span class="agence-card__dot" aria-hidden="true">•</span>
+          <span class="agence-card__review-count">
+            {{ reviews.countKey | translate: { count: reviews.count } }}
+          </span>
+        } @else {
+          <span class="agence-card__no-rating">{{ 'avis.badge.noRating' | translate }}</span>
         }
-
       </div>
-    }
+
+      @if (propertyCount(); as propertyCount) {
+        <span class="agence-card__available">
+          <span class="agence-card__available-dot" aria-hidden="true"></span>
+          {{ 'agences.card.available' | translate: { count: propertyCount } }}
+        </span>
+      }
+
+    </div>
 
     <p class="agence-card__description">{{ agence().description }}</p>
 

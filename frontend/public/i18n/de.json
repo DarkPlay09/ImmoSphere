@@ -257,7 +257,6 @@
       "logoAlt": "Logo von {{name}}",
       "ipiApproved": "IPI-zugelassen",
       "rating": "{{rating}} / 5",
-      "reviews": "{{count}} geprüfte Kundenbewertungen",
       "available": "{{count}} Immobilien verfügbar",
       "forSale": "{{count}} Immobilien zu verkaufen",
       "view": "Agentur ansehen",
@@ -272,8 +271,6 @@
       "unavailable": "Demnächst verfügbar"
     },
     "detail": {
-      "reviews": "{{count}} verifizierte Kundenbewertungen",
-      "ratingAria": "Durchschnittliche Bewertung: {{rating}} von 5",
       "favoriteAdd": "Agentur zu den Favoriten hinzufügen",
       "favoriteRemove": "Agentur aus den Favoriten entfernen",
       "breadcrumbLabel": "Brotkrümelnavigation",
@@ -766,6 +763,53 @@
       "confirm": "Bestätigen",
       "cancel": "Abbrechen",
       "loading": "Wird verarbeitet..."
+    }
+  },
+  "avis": {
+    "stars": {
+      "label": "Bewertung: {{rating}} von 5"
+    },
+    "badge": {
+      "reviews": "{{count}} verifizierte Kundenbewertungen",
+      "reviewsOne": "1 verifizierte Kundenbewertung",
+      "noRating": "Noch keine Bewertung"
+    },
+    "summary": {
+      "basedOn": "Basierend auf {{count}} verifizierten Kundenbewertungen",
+      "basedOnOne": "Basierend auf 1 verifizierten Kundenbewertung",
+      "noRating": "Für diese Agentur wurde noch keine Bewertung abgegeben.",
+      "distributionLabel": "Verteilung der Bewertungen",
+      "distributionRow": "{{rating}} Sterne: {{percent}} % der Bewertungen ({{count}})",
+      "distributionRowOne": "1 Stern: {{percent}} % der Bewertungen ({{count}})",
+      "reputation": {
+        "excellent": "Ausgezeichneter Ruf",
+        "veryGood": "Sehr guter Ruf",
+        "good": "Guter Ruf",
+        "average": "Durchschnittlicher Ruf",
+        "poor": "Ausbaufähiger Ruf"
+      }
+    },
+    "card": {
+      "comment": "„{{comment}}“",
+      "report": "Melden",
+      "reportSoon": "Bald verfügbar"
+    },
+    "list": {
+      "empty": "Diese Agentur hat noch keine Bewertungen erhalten.",
+      "shown": "{{shown}} von {{total}} Bewertungen angezeigt",
+      "shownOne": "1 von 1 Bewertung angezeigt",
+      "loadMore": "Weitere Bewertungen anzeigen",
+      "loadingMore": "Bewertungen werden geladen…",
+      "loadMoreError": "Die weiteren Bewertungen konnten nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "retry": "Erneut versuchen"
+    },
+    "section": {
+      "eyebrow": "Erfahrungsberichte",
+      "title": "Bewertungen der Agentur",
+      "subtitle": "Bewertungen von Käufern, Verkäufern und Mietern, die von ImmoSphere verifiziert wurden.",
+      "loading": "Bewertungen werden geladen…",
+      "loadError": "Die Bewertungen können derzeit nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "retry": "Erneut versuchen"
     }
   }
 }

@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
+import { pluralKey } from '../../../../shared/avis/utils/avis-format';
+import { formatRating } from '../../../../shared/utils/format-rating';
 import { Agence } from '../../models/agence.model';
 import { AgenceMailtoPipe } from '../../pipes/agence-mailto.pipe';
-import { formatRating } from '../../utils/format-rating';
 
 @Component({
   selector: 'app-agence-card',
@@ -24,22 +25,25 @@ export class AgenceCardComponent {
     return district ? `${city} · ${district}` : city;
   });
 
-  readonly rating = computed(() => {
-    const rating = this.agence().rating;
-    return rating === undefined ? null : formatRating(rating, this.translate.currentLang());
+  /**
+   * Note et nombre d'avis, calculés en base à partir des avis (même source et même format que la page
+   * de l'agence) ; `null` sans avis : la carte affiche alors « aucune note ».
+   */
+  readonly reviews = computed(() => {
+    const { rating, reviewCount } = this.agence();
+    if (rating == null || !reviewCount) {
+      return null;
+    }
+    return {
+      rating: formatRating(rating, this.translate.currentLang()),
+      count: reviewCount,
+      countKey: pluralKey('avis.badge.reviews', reviewCount),
+    };
   });
 
   /** Première lettre du nom, affichée dans le placeholder du logo. */
   readonly initial = computed(() => this.agence().name.charAt(0).toUpperCase());
 
-  /** Nombre d'avis affiché seulement s'il est renseigné et non nul. */
-  readonly reviewCount = computed(() => this.agence().reviewCount || null);
-
   /** Nombre de biens affiché seulement s'il est renseigné et non nul (l'API renvoie 0 sans bien). */
   readonly propertyCount = computed(() => this.agence().propertyCount || null);
-
-  readonly hasReviews = computed(() => this.rating() !== null || this.reviewCount() !== null);
-
-  /** La ligne note / avis / biens n'est affichée que si au moins une donnée est présente. */
-  readonly hasStats = computed(() => this.hasReviews() || this.propertyCount() !== null);
 }

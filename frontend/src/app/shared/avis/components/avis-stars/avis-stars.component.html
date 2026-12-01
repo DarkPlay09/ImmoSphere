@@ -1,0 +1,13 @@
+<span
+  class="avis-stars avis-stars--{{ size() }}"
+  role="img"
+  [attr.aria-label]="'avis.stars.label' | translate: { rating: label() }"
+>
+  @for (fill of fills(); track $index) {
+    <span
+      class="material-symbols-outlined avis-stars__star"
+      [class.avis-stars__star--filled]="fill !== 'empty'"
+      aria-hidden="true"
+    >{{ fill === 'half' ? 'star_half' : 'star' }}</span>
+  }
+</span>

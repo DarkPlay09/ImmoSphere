@@ -1,0 +1,36 @@
+<div class="avis-list" [attr.aria-busy]="loadingMore()">
+  @if (reviews().length) {
+    <ul class="avis-list__items">
+      @for (avis of reviews(); track avis.id) {
+        <li><app-avis-card [avis]="avis" /></li>
+      }
+    </ul>
+  } @else {
+    <p class="avis-list__empty">{{ 'avis.list.empty' | translate }}</p>
+  }
+
+  <!-- Zone toujours présente pour que le nouvel effectif soit annoncé après « Voir plus d'avis ». -->
+  <p class="avis-list__status" aria-live="polite">
+    @if (reviews().length) {
+      {{ shownKey() | translate: { shown: reviews().length, total: reviewCount() } }}
+    }
+  </p>
+
+  @if (loadMoreError()) {
+    <div class="avis-list__error" role="alert">
+      <p>{{ 'avis.list.loadMoreError' | translate }}</p>
+      <button type="button" class="avis-list__button avis-list__retry" (click)="requestMore()">
+        {{ 'avis.list.retry' | translate }}
+      </button>
+    </div>
+  } @else if (hasMore()) {
+    <button
+      type="button"
+      class="avis-list__button avis-list__more"
+      [attr.aria-disabled]="loadingMore()"
+      (click)="requestMore()"
+    >
+      {{ (loadingMore() ? 'avis.list.loadingMore' : 'avis.list.loadMore') | translate }}
+    </button>
+  }
+</div>

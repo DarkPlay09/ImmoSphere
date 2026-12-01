@@ -1,14 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, catchError, map, of, startWith, switchMap } from 'rxjs';
 
-import { Agence } from '../../models/agence.model';
-import { AgencesService } from '../../data-access/agences.service';
+import { AvisAgenceStore } from '../../../../shared/avis/services/avis-agence.store';
 import { AgenceAboutComponent } from '../../components/agence-about/agence-about.component';
+import { AgenceAvisComponent } from '../../components/agence-avis/agence-avis.component';
 import { AgenceHeaderComponent } from '../../components/agence-header/agence-header.component';
 import { AgenceSpecsComponent } from '../../components/agence-specs/agence-specs.component';
+import { AgencesService } from '../../data-access/agences.service';
+import { Agence } from '../../models/agence.model';
 
 type AgenceDetailState =
   | { status: 'loading' }
@@ -19,7 +21,9 @@ type AgenceDetailState =
 @Component({
   selector: 'app-agence-detail',
   standalone: true,
-  imports: [AgenceAboutComponent, AgenceHeaderComponent, AgenceSpecsComponent, RouterLink, TranslatePipe],
+  imports: [AgenceAboutComponent, AgenceAvisComponent, AgenceHeaderComponent, AgenceSpecsComponent, RouterLink, TranslatePipe],
+  // Un chargement des avis par page : partagé entre la note d'en-tête et la section « Avis ».
+  providers: [AvisAgenceStore],
   templateUrl: './agence-detail.component.html',
   styleUrl: './agence-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -27,6 +31,7 @@ type AgenceDetailState =
 export class AgenceDetailComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly agencesService = inject(AgencesService);
+  readonly avisStore = inject(AvisAgenceStore);
 
   readonly state = toSignal(
     this.route.paramMap.pipe(
@@ -52,4 +57,14 @@ export class AgenceDetailComponent {
     const state = this.state();
     return state.status === 'found' ? state.agence : null;
   });
+
+  constructor() {
+    // Charge les avis dès que l'agence est trouvée, et à nouveau si l'identifiant de la route change.
+    effect(() => {
+      const agence = this.agence();
+      if (agence) {
+        untracked(() => this.avisStore.load(agence.id));
+      }
+    });
+  }
 }

@@ -224,6 +224,12 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("id_utilisateur_auteur");
 
+                    b.Property<DateTime>("DatePublication")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_publication")
+                        .HasDefaultValueSql("now()");
+
                     b.Property<string>("Libelle")
                         .HasColumnType("text")
                         .HasColumnName("libelle");

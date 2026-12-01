@@ -67,11 +67,13 @@ export interface Agence {
    */
   specifications: AgenceSpecifications;
 
-  // Hors périmètre UC37 (avis : autre UC, biens : autre UC). Affichés seulement s'ils sont fournis.
-  /** Absent de AgenceEntity : note moyenne sur 5. */
+  // Avis (UC9) : calculés en base par `GET /api/agences` à partir des avis reçus par les agents
+  // de l'agence (même source que la page de l'agence). Absents sans avis : la carte affiche « aucune note ».
+  /** Note moyenne sur 5, arrondie à une décimale. */
   rating?: number;
-  /** Absent de AgenceEntity : nombre d'avis clients vérifiés. */
+  /** Nombre d'avis clients vérifiés. */
   reviewCount?: number;
+  // Hors périmètre UC37 (biens : autre UC). Affiché seulement s'il est fourni.
   /** Absent de AgenceEntity : nombre de biens disponibles. */
   propertyCount?: number;
 }

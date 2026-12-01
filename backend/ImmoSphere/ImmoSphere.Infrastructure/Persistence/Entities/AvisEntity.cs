@@ -7,6 +7,9 @@ public class AvisEntity
     public string? Libelle { get; set; }
     public int? NbEtoiles { get; set; }
 
+    /// <summary>Date de publication de l'avis, toujours en UTC.</summary>
+    public DateTime DatePublication { get; set; }
+
     // Relations EF Core (choix à vérifier contre le MLD Looping)
     public int? AuteurId { get; set; }
     public UtilisateurEntity? Auteur { get; set; }

@@ -1,0 +1,96 @@
+// Valeurs reprises de la maquette Figma (section « Avis sur l'agence » 183:2277).
+
+.agence-avis {
+  $primary: #521453;
+  $text-secondary: #4f434c;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    color: $primary;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+
+    .material-symbols-outlined {
+      font-size: 16px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 44px;
+    letter-spacing: -0.54px;
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: $text-secondary;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__status {
+    margin: 0;
+    padding: 32px 0;
+    color: $text-secondary;
+    text-align: center;
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 32px 24px;
+
+    background: #ffffff;
+    border-radius: 12px;
+    color: #93000a;
+    text-align: center;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__retry {
+    padding: 8px 24px;
+
+    background: $primary;
+    border: 0;
+    border-radius: 8px;
+    color: #ffffff;
+    cursor: pointer;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+
+    &:hover {
+      background: #6c2d6b;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+  }
+}
