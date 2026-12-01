@@ -47,4 +47,5 @@ public sealed class BienDetailResponseDto
         = Array.Empty<string>();
 
     public string? EmailContact { get; init; }
+    public string? TelephoneContact { get; init; }
 }

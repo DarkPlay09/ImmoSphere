@@ -85,8 +85,13 @@ public static class BienMapper
         result.Province = entity.Province?.Libelle ?? string.Empty;
         result.TypeChauffage = entity.TypeChauffage?.Libelle ?? string.Empty;
 
-        // Adresse e-mail du compte ayant publié le bien.
+        // ==========================================
+        // VENDEUR
+        // ==========================================
+
         result.EmailContact = entity.PubliePar?.IdentityUser?.Email;
+        result.TelephoneContact = entity.PubliePar?.Telephone;
+
         result.Images = entity.Images
             .OrderBy(image => image.Ordre)
             .Select(image => new ImageBien(
