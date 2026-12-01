@@ -1,4 +1,4 @@
-﻿using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,11 +13,14 @@ internal static class OccupationCreneaux
     internal static async Task<IReadOnlyList<Occupation>> ChargerAsync(
         ApplicationDbContext context,
         int bienId,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        int? rendezVousExcluId = null,
+        int? demandeExclueId = null)
     {
         var rendezVousActifs = context.RendezVous
             .AsNoTracking()
             .Where(r => r.BienId == bienId
+                && (rendezVousExcluId == null || r.Id != rendezVousExcluId)
                 && r.StatutRendezVous != null
                 && (r.StatutRendezVous.Libelle == StatutsRendezVous.Propose
                     || r.StatutRendezVous.Libelle == StatutsRendezVous.Accepte))
@@ -30,6 +33,7 @@ internal static class OccupationCreneaux
         var reservationsProvisoires = context.DemandesModificationRendezVous
             .AsNoTracking()
             .Where(d => d.RendezVous.BienId == bienId
+                && (demandeExclueId == null || d.Id != demandeExclueId)
                 && d.Statut == StatutDemandeModificationRendezVous.EnAttente)
             .Select(d => new
             {

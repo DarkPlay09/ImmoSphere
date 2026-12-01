@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ImmoSphere.Infrastructure.Repositories;
 
-public class RendezVousRepository : IRendezVousRepository
+public partial class RendezVousRepository : IRendezVousRepository
 {
     private readonly ApplicationDbContext _context;
     private readonly TimeProvider _timeProvider;

@@ -1,6 +1,7 @@
 using Serilog;
 using ImmoSphere.Api.Middlewares;
 using ImmoSphere.Api.Security;
+using ImmoSphere.Api.Services;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Services;
@@ -221,6 +222,8 @@ var advertisementConfiguration =
 builder.Services.AddSingleton(advertisementConfiguration);
 builder.Services.AddScoped<IPhotoStorage, LocalPhotoStorage>();
 builder.Services.AddScoped<IBienAssetStorage, LocalBienAssetStorage>();
+
+builder.Services.AddHostedService<ExpirationModificationsRendezVousService>();
 
 // ==========================================
 // Inscription des services

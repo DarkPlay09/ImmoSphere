@@ -12,7 +12,7 @@ public sealed record DemandeModificationRendezVous
     int AncienneDureeMinutes,
     DateTime NouvelleDateHeureUtc,
     int NouvelleDureeMinutes,
-    DateTime CreerLeUtc,
+    DateTime CreeLeUtc,
     DateTime ExpireLeUtc,
     StatutDemandeModificationRendezVous Statut = StatutDemandeModificationRendezVous.EnAttente,
     DateTime? TraiteeLeUtc = null

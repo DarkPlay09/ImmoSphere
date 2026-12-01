@@ -165,6 +165,40 @@ public class RendezVousService : IRendezVousService
 
         return utilisateurId.Value;
     }
+    
+    public Task<ConsultationModificationsRendezVous> ConsulterModificationsAsync(
+        string identityUserId,
+        int rendezVousId,
+        CancellationToken cancellationToken = default)
+    {
+        ValidateIdentity(identityUserId);
+        ValidateId(rendezVousId, nameof(rendezVousId));
+
+        return _rendezVousRepository.ConsulterModificationsAsync(
+            identityUserId,
+            rendezVousId,
+            cancellationToken);
+    }
+
+    public Task<StatutTraitementModification> TraiterModificationAsync(
+        string identityUserId,
+        int rendezVousId,
+        int modificationId,
+        bool accepter,
+        CancellationToken cancellationToken = default)
+    {
+        ValidateIdentity(identityUserId);
+
+        ValidateId(rendezVousId, nameof(rendezVousId));
+        ValidateId(modificationId, nameof(modificationId));
+
+        return _rendezVousRepository.TraiterModificationAsync(
+            identityUserId,
+            rendezVousId,
+            modificationId,
+            accepter,
+            cancellationToken);
+    }
 
     private static void ValidateIdentity(
         string identityUserId)
