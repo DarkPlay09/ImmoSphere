@@ -524,7 +524,8 @@
     "agent": {
       "title": "Agent du bien",
       "description": "Les coordonnées et informations professionnelles de l’agent seront affichées ici.",
-      "sendEmail": "Contacter vendeur"
+      "sendEmail": "Contacter vendeur",
+      "showPhone": "Afficher le numéro"
     },
     "reviews": {
       "title": "Avis récents des acquéreurs"
