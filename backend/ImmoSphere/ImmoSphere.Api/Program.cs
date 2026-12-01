@@ -303,6 +303,7 @@ await using (var scope = app.Services.CreateAsyncScope())
         if (app.Environment.IsDevelopment())
         {
             await AvisSeeder.SeedDemoAvisAsync(db);
+            await VenteSeeder.SeedDemoVentesAsync(db);
         }
         app.Logger.LogWarning("Des comptes de démonstration ont été initialisés.");
     }
