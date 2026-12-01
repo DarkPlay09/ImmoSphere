@@ -11,10 +11,10 @@ namespace ImmoSphere.Infrastructure.Tests.Repositories;
 public sealed class BienRepositoryTest
 {
     [TestMethod]
-    public async Task VisiblePublishedBienShouldBeReturned()
+    public async Task PublishedBienShouldBeReturned()
     {
         await using var context = CreateContext();
-        context.Biens.Add(BienEntityWithStatus(1, true, false));
+        context.Biens.Add(BienEntityWithStatus(1, StatutAnnonce.Publiee));
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
 
@@ -23,20 +23,18 @@ public sealed class BienRepositoryTest
             CancellationToken.None);
 
         Assert.AreEqual(1, bien.Id);
-        Assert.IsTrue(bien.IsVisible);
-        Assert.IsFalse(bien.IsBrouillon);
+        Assert.AreEqual(StatutAnnonce.Publiee, bien.StatutPublication);
     }
 
     [TestMethod]
-    [DataRow(false, false)]
-    [DataRow(true, true)]
-    [DataRow(false, true)]
+    [DataRow(StatutAnnonce.Brouillon)]
+    [DataRow(StatutAnnonce.Retiree)]
+    [DataRow(StatutAnnonce.RetireeParModeration)]
     public async Task UnpublishedBienShouldNotBeReturnedPublicly(
-        bool isVisible,
-        bool isDraft)
+        StatutAnnonce statut)
     {
         await using var context = CreateContext();
-        context.Biens.Add(BienEntityWithStatus(2, isVisible, isDraft));
+        context.Biens.Add(BienEntityWithStatus(2, statut));
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
 
@@ -50,7 +48,7 @@ public sealed class BienRepositoryTest
     public async Task UnrestrictedQueryShouldReturnDraftBien()
     {
         await using var context = CreateContext();
-        context.Biens.Add(BienEntityWithStatus(3, false, true));
+        context.Biens.Add(BienEntityWithStatus(3, StatutAnnonce.Brouillon));
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
 
@@ -59,7 +57,7 @@ public sealed class BienRepositoryTest
             CancellationToken.None);
 
         Assert.AreEqual(3, bien.Id);
-        Assert.IsTrue(bien.IsBrouillon);
+        Assert.AreEqual(StatutAnnonce.Brouillon, bien.StatutPublication);
     }
 
     [TestMethod]
@@ -84,7 +82,7 @@ public sealed class BienRepositoryTest
             Id = 1,
             Libelle = "Quartier calme"
         };
-        var entity = BienEntityWithStatus(5, true, false);
+        var entity = BienEntityWithStatus(5, StatutAnnonce.Publiee);
         entity.TypeBien = typeBien;
         entity.TypeBienId = typeBien.Id;
         entity.Images.Add(
@@ -157,15 +155,13 @@ public sealed class BienRepositoryTest
 
     private static BienEntity BienEntityWithStatus(
         int id,
-        bool isVisible,
-        bool isDraft)
+        StatutAnnonce statut)
     {
         return new BienEntity
         {
             Id = id,
             Titre = $"Bien {id}",
-            EstVisible = isVisible,
-            EstBrouillon = isDraft
+            StatutPublication = statut
         };
     }
 }

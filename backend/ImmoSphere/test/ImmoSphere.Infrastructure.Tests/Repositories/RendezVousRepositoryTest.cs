@@ -565,8 +565,7 @@ public sealed class RendezVousRepositoryTest
         var bien = new BienEntity
         {
             Titre = "Maison de test",
-            EstVisible = true,
-            EstBrouillon = false,
+            StatutPublication = StatutAnnonce.Publiee,
             PubliePar = owner
         };
 

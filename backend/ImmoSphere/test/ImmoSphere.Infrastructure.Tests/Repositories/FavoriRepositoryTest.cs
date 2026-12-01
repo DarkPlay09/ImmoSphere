@@ -1,4 +1,5 @@
 ﻿using ImmoSphere.Infrastructure.Persistence;
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using ImmoSphere.Infrastructure.Repositories;
 
@@ -111,13 +112,12 @@ public sealed class FavoriRepositoryTest
     }
 
     [TestMethod]
-    [DataRow(true, false, true)]
-    [DataRow(false, false, false)]
-    [DataRow(true, true, false)]
-    [DataRow(false, true, false)]
+    [DataRow(StatutAnnonce.Publiee, true)]
+    [DataRow(StatutAnnonce.Brouillon, false)]
+    [DataRow(StatutAnnonce.Retiree, false)]
+    [DataRow(StatutAnnonce.RetireeParModeration, false)]
     public async Task ShouldCheckPropertyPublicationStatus(
-        bool isVisible,
-        bool isDraft,
+        StatutAnnonce statut,
         bool expected)
     {
         await using var context = CreateContext();
@@ -126,8 +126,7 @@ public sealed class FavoriRepositoryTest
         {
             Id = 1,
             Titre = "Maison de test",
-            EstVisible = isVisible,
-            EstBrouillon = isDraft
+            StatutPublication = statut
         });
 
         await context.SaveChangesAsync();
