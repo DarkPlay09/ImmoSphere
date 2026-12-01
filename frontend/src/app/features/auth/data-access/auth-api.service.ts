@@ -5,6 +5,8 @@ import { environment } from '../../../../../environments/environments';
 import type { RegistrationFormValue } from '../pages/register/register.component';
 import { LoginFormValue } from '../pages/login/login.component';
 
+import type { AuthenticatedUser } from './auth-session.service';
+
 export interface LoginResponse {
   token: string;
 }
@@ -45,11 +47,8 @@ export class AuthApiService {
 
   // Récupération de l'utilisateur connecté
   getCurrentUser() {
-    return this.http.get<{
-      id: string;
-      email: string;
-    }>(`${environment.apiUrl}/api/auth/me`, {
-      withCredentials: environment.authSessionCookiesEnabled,
+    return this.http.get<AuthenticatedUser>(`${environment.apiUrl}/api/auth/me`, {
+      withCredentials: true,
     });
   }
 

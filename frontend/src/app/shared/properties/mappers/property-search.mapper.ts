@@ -21,10 +21,6 @@ function mapImageUrl(path: string | null): string {
     return normalizedPath;
   }
 
-  if (normalizedPath.startsWith('/images/')) {
-    return normalizedPath;
-  }
-
   return `${environment.apiUrl}/${normalizedPath.replace(/^\/+/, '')}`;
 }
 

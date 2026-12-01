@@ -134,7 +134,8 @@ public class BienRepository : IBienRepository
                     NombreSallesDeBain = b.NbSdb,
 
                     ImagePrincipale = b.Images
-                        .OrderBy(i => i.Id)
+                        .OrderBy(i => i.Ordre)
+                        .ThenBy(i => i.Id)
                         .Select(i => i.Chemin)
                         .FirstOrDefault(),
 

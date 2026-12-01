@@ -1,0 +1,118 @@
+﻿<div class="my-appointments">
+  <app-management-page-header
+    titleKey="appointments.title"
+    descriptionKey="appointments.description"
+    [breadcrumbs]="breadcrumbs"
+  />
+  @if (!loading() && !error()) {
+    <div class="my-appointments__stats">
+      <app-stat-card
+        labelKey="appointments.stats.upcoming"
+        [value]="upcomingCount()"
+        iconSrc="icons/property-detail/calendar.svg"
+      />
+      <app-stat-card
+        labelKey="appointments.stats.confirmed"
+        [value]="confirmedCount()"
+        iconSrc="icons/property-detail/calendar.svg"
+        iconTone="success"
+      />
+      <app-stat-card
+        labelKey="appointments.stats.pending"
+        [value]="pendingCount()"
+        iconSrc="icons/property-detail/calendar.svg"
+        iconTone="warning"
+      />
+    </div>
+  }
+  @if (loading()) {
+    <app-section-card>
+      <app-loading-state labelKey="appointments.list.loading" />
+    </app-section-card>
+  } @else if (error()) {
+    <app-alert titleKey="appointments.list.error" tone="danger">
+      <app-action-button
+        alert-actions
+        labelKey="ui.alert.retry"
+        variant="secondary"
+        (actionRequested)="loadAppointments()"
+      />
+    </app-alert>
+  } @else {
+    <app-section-card>
+      <div class="my-appointments__toolbar">
+        <app-filter-tabs
+          [tabs]="tabs()"
+          [selected]="selectedFilter()"
+          (selectedChange)="selectFilter($event)"
+        />
+        <div class="my-appointments__view-switch">
+          <button
+            type="button"
+            class="my-appointments__view-button"
+            [class.my-appointments__view-button--active]="view() === 'list'"
+            [attr.aria-pressed]="view() === 'list'"
+            (click)="setView('list')"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">view_list</span>
+            {{ 'appointments.view.list' | translate }}
+          </button>
+          <button
+            type="button"
+            class="my-appointments__view-button"
+            [class.my-appointments__view-button--active]="view() === 'calendar'"
+            [attr.aria-pressed]="view() === 'calendar'"
+            (click)="setView('calendar')"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+            {{ 'appointments.view.calendar' | translate }}
+          </button>
+        </div>
+      </div>
+    </app-section-card>
+    @if (view() === 'calendar') {
+      <app-section-card>
+        <app-appointment-calendar
+          [appointments]="filteredAppointments()"
+          [locale]="'propertyDetail.appointment.locale' | translate"
+          [selectedDay]="selectedDay()"
+          (daySelected)="selectedDay.set($event)"
+        />
+      </app-section-card>
+    }
+    <div class="my-appointments__list">
+      @for (appointment of visibleAppointments(); track appointment.id) {
+        <app-appointment-card
+          [appointment]="appointment"
+          (detailsRequested)="openDetails($event)"
+        />
+      } @empty {
+        <app-section-card>
+          <app-empty-state
+            titleKey="appointments.list.emptyTitle"
+            [descriptionKey]="selectedDay() ? 'appointments.calendar.empty' : 'appointments.list.emptyDescription'"
+          />
+        </app-section-card>
+      }
+    </div>
+  }
+</div>
+<app-modal
+  [open]="selectedAppointment() !== null"
+  titleKey="appointments.details.title"
+  size="lg"
+  (closeRequested)="closeDetails()"
+>
+  @if (selectedAppointment(); as appointment) {
+    <app-appointment-card
+      [appointment]="appointment"
+      [showDetails]="false"
+    />
+  }
+  <app-action-button
+    modal-footer
+    labelKey="appointments.details.close"
+    variant="secondary"
+    (actionRequested)="closeDetails()"
+  />
+</app-modal>

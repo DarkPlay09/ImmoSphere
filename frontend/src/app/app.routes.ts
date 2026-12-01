@@ -53,9 +53,28 @@ export const routes: Routes = [
   {
     path: 'login',
     loadComponent: () =>
-      import('./features/auth/pages/login/login.component').then(
-        (m) => m.LoginComponent,
+      import('./features/auth/pages/login/login.component').then((m) => m.LoginComponent),
+  },
+  {
+    path: 'account',
+    loadComponent: () =>
+      import('./layout/account-layout/account-layout.component').then(
+        (m) => m.AccountLayoutComponent,
       ),
+    children: [
+      {
+        path: '',
+        redirectTo: 'appointments',
+        pathMatch: 'full',
+      },
+      {
+        path: 'appointments',
+        loadComponent: () =>
+          import('./features/appointments/pages/my-appointments/my-appointments.component').then(
+            (m) => m.MyAppointmentsComponent,
+          ),
+      },
+    ],
   },
   {
     path: '',
@@ -64,8 +83,7 @@ export const routes: Routes = [
       {
         path: '',
         loadComponent: () =>
-          import('./features/home/pages/home/home.component').then(
-            (m) => m.HomeComponent),
+          import('./features/home/pages/home/home.component').then((m) => m.HomeComponent),
       },
       {
         path: 'properties',
@@ -105,9 +123,7 @@ export const routes: Routes = [
       {
         path: 'faq',
         loadComponent: () =>
-          import('./features/faq/pages/faq/faq.component').then(
-            (m) => m.FaqComponent,
-          ),
+          import('./features/faq/pages/faq/faq.component').then((m) => m.FaqComponent),
       },
       {
         path: 'mon-espace/avis',

@@ -22,7 +22,10 @@
         </nav>
 
         <div class="property-detail__content">
-          <app-property-gallery [images]="currentState.property.images" />
+          <app-property-gallery
+            [propertyId]="currentState.property.id"
+            [images]="currentState.property.images"
+          />
           <app-property-summary [property]="currentState.property" />
 
           <div class="property-detail__details-layout">

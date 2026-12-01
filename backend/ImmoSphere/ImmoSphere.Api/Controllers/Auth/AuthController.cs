@@ -356,15 +356,12 @@ public class AuthController : ControllerBase
 
     [HttpGet("me")]
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-    public IActionResult GetCurrentUser()
+    public async Task<IActionResult> GetCurrentUser(
+        [FromServices] IUserRepository userRepository,
+        CancellationToken cancellationToken)
     {
-        string? userId = User.FindFirst(
-            JwtRegisteredClaimNames.Sub
-        )?.Value;
-
-        string? email = User.FindFirst(
-            JwtRegisteredClaimNames.Email
-        )?.Value;
+        string? userId = User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
+        string? email = User.FindFirst(JwtRegisteredClaimNames.Email)?.Value;
 
         if (string.IsNullOrWhiteSpace(userId) ||
             string.IsNullOrWhiteSpace(email))
@@ -375,10 +372,16 @@ public class AuthController : ControllerBase
             });
         }
 
+        var profil = await userRepository.GetProfileNameAsync(
+            userId,
+            cancellationToken);
+
         return Ok(new
         {
             id = userId,
-            email = email
+            email,
+            givenName = profil?.Prenom,
+            name = profil?.Nom
         });
     }
 

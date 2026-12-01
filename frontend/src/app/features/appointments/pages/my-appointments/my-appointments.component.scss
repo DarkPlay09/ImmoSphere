@@ -1,0 +1,109 @@
+﻿:host {
+  display: block;
+  min-width: 0;
+}
+
+.my-appointments {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 24px;
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  &__toolbar {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  &__view-switch {
+    display: flex;
+    padding: 4px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-radius: 8px;
+    background: #f5f2f9;
+  }
+
+  &__view-button {
+    display: inline-flex;
+    min-height: 34px;
+    padding: 6px 12px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #655a64;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+
+    .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    &:hover {
+      color: #521453;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+    }
+
+    &--active {
+      background: #fff;
+      color: #521453;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+    }
+  }
+
+  &__list {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .my-appointments {
+    gap: 16px;
+
+    &__stats {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    &__toolbar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    &__view-switch {
+      flex-wrap: nowrap;
+    }
+
+    &__view-button {
+      flex: 1;
+    }
+
+    &__list {
+      gap: 12px;
+    }
+  }
+}

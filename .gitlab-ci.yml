@@ -29,6 +29,17 @@ build-backend:
     - dotnet restore ImmoSphere.sln
     - dotnet build ImmoSphere.sln --configuration Release --no-restore
 
+    # Installer EF Core CLI
+    - dotnet tool install --tool-path /tmp/ef-tools dotnet-ef --version 10.0.0
+
+    # Vérifier que le modèle EF correspond aux migrations committées
+    - >
+      /tmp/ef-tools/dotnet-ef migrations has-pending-model-changes
+      --project ImmoSphere.Infrastructure
+      --startup-project ImmoSphere.Api
+      --context ApplicationDbContext
+      --configuration Release
+
 # ==========================================
 # BUILD FRONTEND
 # ==========================================

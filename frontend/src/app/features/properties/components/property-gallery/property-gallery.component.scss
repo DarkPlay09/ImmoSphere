@@ -89,8 +89,8 @@
 
   &__action {
     display: grid;
-    width: 37px;
-    height: 37px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 0;
     border-radius: 50%;
@@ -100,21 +100,11 @@
     backdrop-filter: blur(6px);
     cursor: pointer;
 
-    &--active .gallery__favorite-icon {
-      background-image: url('/icons/property-detail/favorite-filled.svg');
-    }
-
     &:focus-visible,
     &:hover {
       outline: 2px solid #6c2d6b;
       outline-offset: 2px;
     }
-  }
-
-  &__favorite-icon {
-    width: 17px;
-    height: 16px;
-    background: url('/icons/property-detail/favorite.svg') center / contain no-repeat;
   }
 
   &__count {

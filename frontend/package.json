@@ -6,7 +6,9 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "mobile": "ng serve --configuration mobile",
+    "mobile:https": "ng serve --configuration mobile-https"
   },
   "private": true,
   "packageManager": "npm@11.19.1",

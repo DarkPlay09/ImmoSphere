@@ -28,16 +28,11 @@
       >
         <img src="icons/property-detail/share.svg" alt="" />
       </button>
-      <button
-        type="button"
-        class="gallery__action"
-        [class.gallery__action--active]="favorite()"
-        [attr.aria-pressed]="favorite()"
-        [attr.aria-label]="'propertyDetail.gallery.favorite' | translate"
-        (click)="toggleFavorite()"
-      >
-        <span class="gallery__favorite-icon" aria-hidden="true"></span>
-      </button>
+      <app-property-favorite-button
+        [propertyId]="propertyId()"
+        size="large"
+        (loginRequested)="onLoginRequested()"
+      />
     </div>
 
     <button type="button" class="gallery__count" (click)="openImage(0)">

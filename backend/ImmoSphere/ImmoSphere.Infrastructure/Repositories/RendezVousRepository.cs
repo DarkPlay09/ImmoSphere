@@ -259,7 +259,31 @@ public class RendezVousRepository : IRendezVousRepository
                     : null,
                 r.ProposePar != null
                     ? r.ProposePar.Nom
-                    : null))
+                    : null,
+                r.Bien != null && r.Bien.PubliePar != null
+                ? r.Bien.PubliePar.Prenom
+                : null,
+                r.Bien != null && r.Bien.PubliePar != null
+                    ? r.Bien.PubliePar.Nom
+                    : null, 
+                r.Bien != null
+                    ? r.Bien.Images
+                        .OrderBy(i => i.Ordre)
+                        .ThenBy(i => i.Id)
+                        .Select(i => i.Chemin)
+                        .FirstOrDefault()
+                    : null,
+                r.Bien != null && r.Bien.TypeBien != null
+                    ? r.Bien.TypeBien.Libelle
+                    : null,
+                r.Bien != null ? r.Bien.Localite : null,
+                r.Bien != null ? r.Bien.CodePostal : null,
+                r.Bien != null && r.Bien.EstAdresseConfidentielle == false
+                    ? r.Bien.Rue
+                    : null,
+                r.Bien != null && r.Bien.EstAdresseConfidentielle == false
+                        ? r.Bien.Numero
+                        : null))
             .ToListAsync(cancellationToken);
     }
     
