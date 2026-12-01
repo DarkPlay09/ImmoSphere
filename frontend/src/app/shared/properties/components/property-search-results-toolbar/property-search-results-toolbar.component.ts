@@ -92,6 +92,8 @@ export class PropertySearchResultsToolbarComponent implements OnInit {
     this.transactionType.set(type);
 
     this.form.controls.budgetMax.setValue('');
+
+    this.submit();
   }
 
   formatBudget(amount: number): string {
