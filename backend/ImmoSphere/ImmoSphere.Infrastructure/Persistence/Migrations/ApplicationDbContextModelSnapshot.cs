@@ -242,11 +242,18 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("id_utilisateur_evalue");
 
+                    b.Property<int?>("VenteId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_vente");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AuteurId");
 
                     b.HasIndex("UtilisateurEvalueId");
+
+                    b.HasIndex("VenteId")
+                        .IsUnique();
 
                     b.ToTable("avis", (string)null);
                 });
@@ -1206,6 +1213,44 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.ToTable("utilisateur", (string)null);
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.VenteEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_vente");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AcheteurId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_acheteur");
+
+                    b.Property<int>("BienId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_bien");
+
+                    b.Property<DateTime>("DateVente")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_vente")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<int>("VendeurId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_vendeur");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AcheteurId");
+
+                    b.HasIndex("BienId");
+
+                    b.HasIndex("VendeurId");
+
+                    b.ToTable("vente", (string)null);
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.Vue360Entity", b =>
                 {
                     b.Property<int>("Id")
@@ -1428,9 +1473,16 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasForeignKey("UtilisateurEvalueId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.VenteEntity", "Vente")
+                        .WithMany()
+                        .HasForeignKey("VenteId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Auteur");
 
                     b.Navigation("UtilisateurEvalue");
+
+                    b.Navigation("Vente");
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", b =>
@@ -1685,6 +1737,33 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Agence");
 
                     b.Navigation("IdentityUser");
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.VenteEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Acheteur")
+                        .WithMany()
+                        .HasForeignKey("AcheteurId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", "Bien")
+                        .WithMany()
+                        .HasForeignKey("BienId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Vendeur")
+                        .WithMany()
+                        .HasForeignKey("VendeurId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Acheteur");
+
+                    b.Navigation("Bien");
+
+                    b.Navigation("Vendeur");
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.Vue360Entity", b =>

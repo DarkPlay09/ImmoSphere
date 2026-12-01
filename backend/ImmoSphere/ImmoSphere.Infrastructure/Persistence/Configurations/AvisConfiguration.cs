@@ -32,5 +32,13 @@ public class AvisConfiguration : IEntityTypeConfiguration<AvisEntity>
             .WithMany(e => e.AvisRecus)
             .HasForeignKey(e => e.UtilisateurEvalueId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // Un seul avis par vente : l'index unique protège aussi contre deux publications simultanées.
+        builder.Property(e => e.VenteId).HasColumnName("id_vente");
+        builder.HasIndex(e => e.VenteId).IsUnique();
+        builder.HasOne(e => e.Vente)
+            .WithMany()
+            .HasForeignKey(e => e.VenteId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }
