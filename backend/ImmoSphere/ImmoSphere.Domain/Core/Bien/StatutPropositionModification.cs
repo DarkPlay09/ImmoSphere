@@ -7,5 +7,12 @@ public enum StatutPropositionModification
     DemandeDejaEnCours,
     DelaiModificationDepasse,
     CreneauIdentique,
-    NouveauCreneauTropProche
+    NouveauCreneauTropProche,
+    Creee,
+    DemandeurIntrouvable,
+    RendezVousIntrouvable,
+    Interdit,
+    EtatInvalide,
+    CreneauIntrouvable,
+    CreneauIndisponible
 }

@@ -125,6 +125,26 @@ public class RendezVousService : IRendezVousService
             false,
             cancellationToken);
     }
+    
+    public Task<ResultatPropositionModification> ProposerModificationAsync(
+        string identityUserId,
+        int rendezVousId,
+        int nouvelleDisponibiliteId,
+        CancellationToken cancellationToken = default)
+    {
+        ValidateIdentity(identityUserId);
+
+        ValidateId(rendezVousId, nameof(rendezVousId));
+        ValidateId(
+            nouvelleDisponibiliteId,
+            nameof(nouvelleDisponibiliteId));
+
+        return _rendezVousRepository.ProposerModificationAsync(
+            identityUserId,
+            rendezVousId,
+            nouvelleDisponibiliteId,
+            cancellationToken);
+    }
 
     private async Task<int> GetUtilisateurIdAsync(
         string identityUserId,

@@ -31,4 +31,10 @@ public interface IRendezVousService
         string identityUserId,
         int rendezVousId,
         CancellationToken cancellationToken = default);
+    
+    Task<ResultatPropositionModification> ProposerModificationAsync(
+        string identityUserId,
+        int rendezVousId,
+        int nouvelleDisponibiliteId,
+        CancellationToken cancellationToken = default);
 }

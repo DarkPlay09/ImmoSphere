@@ -129,6 +129,24 @@ public sealed class RendezVousController : ControllerBase
             return MapTraitementResult(result);
         });
     }
+    
+    [HttpPost("{id:int}/modifications")]
+    public Task<IActionResult> ProposerModificationAsync(
+        int id,
+        [FromBody] PropositionModificationRendezVousRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        return ExecuteAsync(async identityUserId =>
+        {
+            var result = await _service.ProposerModificationAsync(
+                identityUserId,
+                id,
+                request.NouvelleDisponibiliteId,
+                cancellationToken);
+
+            return MapPropositionModificationResult(result);
+        });
+    }
 
     private static IEnumerable<RendezVousResume> FiltrerRendezVous(
         IEnumerable<RendezVousResume> rendezVous,
@@ -355,4 +373,88 @@ public sealed class RendezVousController : ControllerBase
             rendezVous.Rue,
             rendezVous.Numero);
     }
+    
+    private IActionResult MapPropositionModificationResult(
+    ResultatPropositionModification result)
+{
+    if (result.Statut == StatutPropositionModification.Creee
+        && result.Demande is not null)
+    {
+        return StatusCode(
+            StatusCodes.Status201Created,
+            ToModificationDto(result.Demande));
+    }
+
+    var (statusCode, code, message) = result.Statut switch
+    {
+        StatutPropositionModification.DemandeurIntrouvable =>
+            (403, "user_profile_not_found",
+                "Profil utilisateur introuvable."),
+
+        StatutPropositionModification.RendezVousIntrouvable =>
+            (404, "appointment_not_found",
+                "Le rendez-vous est introuvable."),
+
+        StatutPropositionModification.Interdit =>
+            (403, "access_denied",
+                "Vous ne pouvez pas modifier ce rendez-vous."),
+
+        StatutPropositionModification.RendezVousNonConfirme =>
+            (409, "appointment_not_confirmed",
+                "Seul un rendez-vous confirmé peut être modifié."),
+
+        StatutPropositionModification.DemandeDejaEnCours =>
+            (409, "modification_already_pending",
+                "Une demande de modification est déjà en cours."),
+
+        StatutPropositionModification.DelaiModificationDepasse =>
+            (409, "modification_deadline_exceeded",
+                "Il est trop tard pour modifier ce rendez-vous."),
+
+        StatutPropositionModification.CreneauIdentique =>
+            (409, "same_slot",
+                "Veuillez sélectionner un autre créneau."),
+
+        StatutPropositionModification.NouveauCreneauTropProche =>
+            (409, "new_slot_too_close",
+                "Le nouveau créneau est trop proche."),
+
+        StatutPropositionModification.CreneauIntrouvable =>
+            (404, "slot_not_found",
+                "Le créneau est introuvable pour ce bien."),
+
+        StatutPropositionModification.CreneauIndisponible =>
+            (409, "slot_unavailable",
+                "Ce créneau n'est plus disponible."),
+
+        StatutPropositionModification.EtatInvalide =>
+            (409, "invalid_appointment_state",
+                "Le rendez-vous ne peut pas être modifié."),
+
+        _ => throw new InvalidOperationException(
+            "Résultat de modification inattendu.")
+    };
+
+    return StatusCode(statusCode, new { code, message });
+}
+
+private static DemandeModificationRendezVousResponseDto ToModificationDto(
+    DemandeModificationRendezVous demande)
+{
+    return new DemandeModificationRendezVousResponseDto(
+        demande.Id,
+        demande.RendezVousId,
+        demande.InitiateurId,
+        demande.DestinataireId,
+        demande.AncienneDisponibiliteId,
+        demande.NouvelleDisponibiliteId,
+        demande.AncienneDateHeureUtc,
+        demande.AncienneDureeMinutes,
+        demande.NouvelleDateHeureUtc,
+        demande.NouvelleDureeMinutes,
+        demande.CreeLeUtc,
+        demande.ExpireLeUtc,
+        demande.Statut.ToString(),
+        demande.TraiteeLeUtc);
+}
 }

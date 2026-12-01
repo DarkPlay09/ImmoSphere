@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Infrastructure.Persistence;
@@ -120,34 +120,15 @@ public class RendezVousRepository : IRendezVousRepository
             disponibilite.DureeMinutes);
 
         // 6. Vérifier les chevauchements
-        var rendezVousActifs = await _context.RendezVous
-            .AsNoTracking()
-            .Where(r =>
-                r.BienId == bienId
-                && r.StatutRendezVous != null
-                && (
-                    r.StatutRendezVous.Libelle
-                        == StatutsRendezVous.Propose
+        var occupations = await OccupationCreneaux.ChargerAsync(
+            _context,
+            bienId,
+            cancellationToken);
 
-                    || r.StatutRendezVous.Libelle
-                        == StatutsRendezVous.Accepte
-                ))
-            .Select(r => new
-            {
-                r.DateHeure,
-                r.DureeMinutes
-            })
-            .ToListAsync(cancellationToken);
-
-        var chevauchement = rendezVousActifs.Any(r =>
-            HorairesVisite.Chevauche(
-                r.DateHeure,
-                r.DureeMinutes,
+        if (OccupationCreneaux.Chevauche(
+                occupations,
                 debutUtc.Value,
-                finUtc
-            ));
-
-        if (chevauchement)
+                finUtc))
         {
             return new(
                 StatutCreationRendezVous.CreneauIndisponible);
@@ -464,4 +445,279 @@ public class RendezVousRepository : IRendezVousRepository
 
     return StatutTraitementRendezVous.Traite;
 }
+
+    public async Task<ResultatPropositionModification> ProposerModificationAsync(
+        string identityUserId,
+        int rendezVousId,
+        int nouvelleDisponibiliteId,
+        CancellationToken cancellationToken = default)
+    {
+        await using var transaction =
+            await _context.Database.BeginTransactionAsync(
+                IsolationLevel.ReadCommitted,
+                cancellationToken);
+
+        var utilisateurId = await FindUtilisateurIdAsync(
+            identityUserId,
+            cancellationToken);
+
+        if (utilisateurId is null)
+        {
+            return new(StatutPropositionModification.DemandeurIntrouvable);
+        }
+
+        var bienId = await _context.RendezVous
+            .AsNoTracking()
+            .Where(r => r.Id == rendezVousId)
+            .Select(r => r.BienId)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (bienId is null)
+        {
+            return new(StatutPropositionModification.RendezVousIntrouvable);
+        }
+
+        var biens = await _context.Biens
+            .FromSqlInterpolated(
+                $"""
+                 SELECT *
+                 FROM bien
+                 WHERE id_bien = {bienId.Value}
+                 FOR UPDATE
+                 """)
+            .AsNoTracking()
+            .ToListAsync(cancellationToken);
+
+        var bien = biens.SingleOrDefault();
+
+        if (bien is null)
+        {
+            return new(StatutPropositionModification.RendezVousIntrouvable);
+        }
+
+        var rendezVous = await _context.RendezVous
+            .Include(r => r.StatutRendezVous)
+            .SingleOrDefaultAsync(
+                r => r.Id == rendezVousId && r.BienId == bien.Id,
+                cancellationToken);
+
+        if (rendezVous is null)
+        {
+            return new(StatutPropositionModification.RendezVousIntrouvable);
+        }
+
+        if (utilisateurId != rendezVous.ProposeParId
+            && utilisateurId != bien.PublieParId)
+        {
+            return new(StatutPropositionModification.Interdit);
+        }
+
+        if (rendezVous.ProposeParId is not int clientId
+            || bien.PublieParId is not int annonceurId
+            || clientId == annonceurId)
+        {
+            return new(StatutPropositionModification.EtatInvalide);
+        }
+
+        var initiateurId = utilisateurId.Value;
+        var destinataireId = initiateurId == clientId
+            ? annonceurId
+            : clientId;
+
+        if (rendezVous.StatutRendezVous?.Libelle != StatutsRendezVous.Accepte)
+        {
+            return new(StatutPropositionModification.RendezVousNonConfirme);
+        }
+
+        if (rendezVous.DisponibiliteId is not int ancienneDisponibiliteId
+            || rendezVous.DureeMinutes is not int ancienneDuree
+            || ancienneDuree <= 0)
+        {
+            return new(StatutPropositionModification.EtatInvalide);
+        }
+
+        var maintenantUtc = _timeProvider.GetUtcNow().UtcDateTime;
+
+        if (rendezVous.DateHeure - maintenantUtc
+            <= ReglesModificationRendezVous.DelaiMinimumAvantVisite)
+        {
+            return new(StatutPropositionModification.DelaiModificationDepasse);
+        }
+
+        var demandeEnCours = await _context.DemandesModificationRendezVous
+            .AnyAsync(d =>
+                d.RendezVousId == rendezVousId
+                && d.Statut == StatutDemandeModificationRendezVous.EnAttente,
+                cancellationToken);
+
+        if (demandeEnCours)
+        {
+            return new(StatutPropositionModification.DemandeDejaEnCours);
+        }
+
+        if (ancienneDisponibiliteId == nouvelleDisponibiliteId)
+        {
+            return new(StatutPropositionModification.CreneauIdentique);
+        }
+
+        var disponibilites = await _context.Disponibilites
+            .FromSqlInterpolated(
+                $"""
+                 SELECT *
+                 FROM disponibilite
+                 WHERE id_bien = {bien.Id}
+                   AND (
+                       id_disponibilite = {ancienneDisponibiliteId}
+                       OR id_disponibilite = {nouvelleDisponibiliteId}
+                   )
+                 ORDER BY id_disponibilite
+                 FOR UPDATE
+                 """)
+            .ToListAsync(cancellationToken);
+
+        var ancienneDisponibilite = disponibilites
+            .SingleOrDefault(d => d.Id == ancienneDisponibiliteId);
+
+        var nouvelleDisponibilite = disponibilites
+            .SingleOrDefault(d => d.Id == nouvelleDisponibiliteId);
+
+        if (ancienneDisponibilite is null)
+        {
+            return new(StatutPropositionModification.EtatInvalide);
+        }
+
+        if (nouvelleDisponibilite is null)
+        {
+            return new(StatutPropositionModification.CreneauIntrouvable);
+        }
+
+        var statutsDisponibilite = await _context.StatutsDisponibilite
+            .Where(s => s.Libelle == StatutsDisponibilite.Libre
+                        || s.Libelle == StatutsDisponibilite.Reserve)
+            .ToDictionaryAsync(s => s.Libelle, s => s.Id, cancellationToken);
+
+        var statutLibreId = statutsDisponibilite[StatutsDisponibilite.Libre];
+        var statutReserveId = statutsDisponibilite[StatutsDisponibilite.Reserve];
+
+        if (ancienneDisponibilite.StatutDisponibiliteId != statutReserveId)
+        {
+            return new(StatutPropositionModification.EtatInvalide);
+        }
+
+        if (nouvelleDisponibilite.StatutDisponibiliteId != statutLibreId
+            || nouvelleDisponibilite.DureeMinutes <= 0)
+        {
+            return new(StatutPropositionModification.CreneauIndisponible);
+        }
+
+        var ancienDebutUtc = HorairesVisite.ConvertirEnUtc(
+            ancienneDisponibilite.Date,
+            ancienneDisponibilite.Heure);
+
+        if (ancienDebutUtc != rendezVous.DateHeure
+            || ancienneDisponibilite.DureeMinutes != ancienneDuree)
+        {
+            return new(StatutPropositionModification.EtatInvalide);
+        }
+
+        var nouveauDebutUtc = HorairesVisite.ConvertirEnUtc(
+            nouvelleDisponibilite.Date,
+            nouvelleDisponibilite.Heure);
+
+        if (nouveauDebutUtc is null)
+        {
+            return new(StatutPropositionModification.CreneauIndisponible);
+        }
+
+        var nouvelleDuree = nouvelleDisponibilite.DureeMinutes;
+        var nouvelleFinUtc = nouveauDebutUtc.Value.AddMinutes(nouvelleDuree);
+
+        var validation = ReglesModificationRendezVous.VerifierProposition(
+            rendezVous.StatutRendezVous?.Libelle,
+            demandeEnCours,
+            ancienneDisponibiliteId,
+            nouvelleDisponibiliteId,
+            rendezVous.DateHeure,
+            nouveauDebutUtc.Value,
+            maintenantUtc);
+
+        if (validation != StatutPropositionModification.Autorisee)
+        {
+            return new(validation);
+        }
+
+        var occupations = await OccupationCreneaux.ChargerAsync(
+            _context,
+            bien.Id,
+            cancellationToken);
+
+        if (OccupationCreneaux.Chevauche(
+                occupations,
+                nouveauDebutUtc.Value,
+                nouvelleFinUtc))
+        {
+            return new(StatutPropositionModification.CreneauIndisponible);
+        }
+
+        maintenantUtc = _timeProvider.GetUtcNow().UtcDateTime;
+
+        validation = ReglesModificationRendezVous.VerifierProposition(
+            rendezVous.StatutRendezVous?.Libelle,
+            demandeEnCours,
+            ancienneDisponibiliteId,
+            nouvelleDisponibiliteId,
+            rendezVous.DateHeure,
+            nouveauDebutUtc.Value,
+            maintenantUtc);
+
+        if (validation != StatutPropositionModification.Autorisee)
+        {
+            return new(validation);
+        }
+
+        var expirationUtc = ReglesModificationRendezVous.CalculerExpiration(
+            rendezVous.DateHeure,
+            nouveauDebutUtc.Value,
+            maintenantUtc);
+
+        var demande = new DemandeModificationRendezVousEntity
+        {
+            RendezVousId = rendezVous.Id,
+            InitiateurId = initiateurId,
+            DestinataireId = destinataireId,
+            AncienneDisponibiliteId = ancienneDisponibiliteId,
+            NouvelleDisponibiliteId = nouvelleDisponibiliteId,
+            AncienneDateHeureUtc = rendezVous.DateHeure,
+            AncienneDureeMinutes = ancienneDuree,
+            NouvelleDateHeureUtc = nouveauDebutUtc.Value,
+            NouvelleDureeMinutes = nouvelleDuree,
+            CreeLeUtc = maintenantUtc,
+            ExpireLeUtc = expirationUtc,
+            Statut = StatutDemandeModificationRendezVous.EnAttente
+        };
+
+        _context.DemandesModificationRendezVous.Add(demande);
+        nouvelleDisponibilite.StatutDisponibiliteId = statutReserveId;
+
+        await _context.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+
+        return new(
+            StatutPropositionModification.Creee,
+            new DemandeModificationRendezVous(
+                demande.Id,
+                demande.RendezVousId,
+                demande.InitiateurId,
+                demande.DestinataireId,
+                demande.AncienneDisponibiliteId,
+                demande.NouvelleDisponibiliteId,
+                demande.AncienneDateHeureUtc,
+                demande.AncienneDureeMinutes,
+                demande.NouvelleDateHeureUtc,
+                demande.NouvelleDureeMinutes,
+                demande.CreeLeUtc,
+                demande.ExpireLeUtc,
+                demande.Statut,
+                demande.TraiteeLeUtc));
+    }
 }

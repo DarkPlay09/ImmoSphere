@@ -27,4 +27,10 @@ public interface IRendezVousRepository
         int rendezVousId,
         bool accepter,
         CancellationToken cancellationToken = default);
+    
+    Task<ResultatPropositionModification> ProposerModificationAsync(
+        string identityUserId,
+        int rendezVousId,
+        int nouvelleDisponibiliteId,
+        CancellationToken cancellationToken = default);
 }
