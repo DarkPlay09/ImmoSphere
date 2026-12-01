@@ -126,7 +126,10 @@ public sealed class FavoriRepositoryTest
         {
             Id = 1,
             Titre = "Maison de test",
-            StatutPublication = statut
+            StatutPublication = statut,
+            DatePublication = statut == StatutAnnonce.Publiee
+                ? new DateTime(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc)
+                : null
         });
 
         await context.SaveChangesAsync();

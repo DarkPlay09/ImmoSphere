@@ -35,6 +35,9 @@ public sealed class BienMapperTest
         Assert.IsTrue(bien.Jardin);
         Assert.IsFalse(bien.Parking);
         Assert.AreEqual(StatutAnnonce.Publiee, bien.StatutPublication);
+        Assert.AreEqual(
+            new DateTime(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc),
+            bien.DatePublication);
         Assert.IsTrue(bien.AdresseConfidentielle);
         Assert.AreEqual("Maison", bien.TypeBien);
         Assert.AreEqual("B", bien.Peb);
@@ -85,6 +88,7 @@ public sealed class BienMapperTest
         Assert.AreEqual(0d, bien.Prix);
         Assert.IsFalse(bien.Garage);
         Assert.AreEqual(StatutAnnonce.Brouillon, bien.StatutPublication);
+        Assert.IsNull(bien.DatePublication);
         Assert.AreEqual(string.Empty, bien.TypeBien);
         Assert.AreEqual(string.Empty, bien.Etat);
         Assert.AreEqual(0, bien.Images.Count);
@@ -130,6 +134,8 @@ public sealed class BienMapperTest
             APiscine = false,
             ACheminee = true,
             StatutPublication = StatutAnnonce.Publiee,
+            DatePublication =
+                new DateTime(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc),
             EstAdresseConfidentielle = true,
             TypeBien = new TypeBienEntity { Libelle = "Maison" },
             PebBien = new PebBienEntity { Libelle = "B" },

@@ -566,6 +566,8 @@ public sealed class RendezVousRepositoryTest
         {
             Titre = "Maison de test",
             StatutPublication = StatutAnnonce.Publiee,
+            DatePublication =
+                new DateTime(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc),
             PubliePar = owner
         };
 

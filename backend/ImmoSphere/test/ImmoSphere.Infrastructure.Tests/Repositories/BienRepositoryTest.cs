@@ -61,6 +61,33 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
+    public async Task DefaultSearchShouldOrderByPublicationDateThenId()
+    {
+        await using var context = CreateContext();
+
+        var ancienneDate =
+            new DateTime(2026, 11, 10, 10, 0, 0, DateTimeKind.Utc);
+        var dateRecente =
+            new DateTime(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc);
+
+        context.Biens.AddRange(
+            BienEntityWithStatus(99, StatutAnnonce.Publiee, ancienneDate),
+            BienEntityWithStatus(2, StatutAnnonce.Publiee, dateRecente),
+            BienEntityWithStatus(5, StatutAnnonce.Publiee, dateRecente));
+
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        ResultatRechercheBiens resultat = await repository.SearchAsync(
+            new CriteresRechercheBiens(),
+            CancellationToken.None);
+
+        CollectionAssert.AreEqual(
+            new[] { 5, 2, 99 },
+            resultat.Biens.Select(b => b.Id).ToArray());
+    }
+
+    [TestMethod]
     public async Task MissingBienShouldBeRejected()
     {
         await using var context = CreateContext();
@@ -155,13 +182,18 @@ public sealed class BienRepositoryTest
 
     private static BienEntity BienEntityWithStatus(
         int id,
-        StatutAnnonce statut)
+        StatutAnnonce statut,
+        DateTime? datePublication = null)
     {
         return new BienEntity
         {
             Id = id,
             Titre = $"Bien {id}",
-            StatutPublication = statut
+            StatutPublication = statut,
+            DatePublication = statut == StatutAnnonce.Publiee
+                ? datePublication
+                    ?? new DateTime(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc)
+                : datePublication
         };
     }
 }
