@@ -10,7 +10,7 @@ import { HttpClient } from '@angular/common/http';
   template: `
     @if (version()) {
       <div class="school-footer">
-        <span>{{ 'version()' }}</span>
+        <span>{{ version() }}</span>
 
         <span class="school-footer__subtitle"> Projet Scolaire HELMo </span>
         <span class="school-footer__subtitle">
