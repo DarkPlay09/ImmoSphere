@@ -18,4 +18,11 @@ public static class ApiErrorCodes
     public const string InvalidPageSize = "INVALID_PAGE_SIZE";
     public const string SearchTooLong = "SEARCH_TOO_LONG";
     public const string FaqCategoryUnknown = "FAQ_CATEGORY_UNKNOWN";
+    public const string AuthenticationRequired = "AUTHENTICATION_REQUIRED";
+    public const string AvisCommentRequired = "AVIS_COMMENT_REQUIRED";
+    public const string AvisCommentTooLong = "AVIS_COMMENT_TOO_LONG";
+    public const string AvisRatingInvalid = "AVIS_RATING_INVALID";
+    public const string VenteNotFound = "VENTE_NOT_FOUND";
+    public const string AvisAlreadyExists = "AVIS_ALREADY_EXISTS";
+    public const string AvisNotFound = "AVIS_NOT_FOUND";
 }

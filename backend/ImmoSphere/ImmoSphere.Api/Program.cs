@@ -206,6 +206,7 @@ builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
 builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
 builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
 builder.Services.AddScoped<IRendezVousService, RendezVousService>();
+builder.Services.AddScoped<IAvisVenteRepository, AvisVenteRepository>();
 
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
 
@@ -221,6 +222,7 @@ builder.Services.AddScoped<IAvisService, AvisService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IFaqService, FaqService>();
 builder.Services.AddScoped<IFavoriService, FavoriService>();
+builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION
