@@ -15,5 +15,26 @@
       </div>
     </div>
   </div>
-  <div class="agent__actions" aria-hidden="true"><span></span><span></span></div>
+
+
+  <div class="agent__actions">
+    <span aria-hidden="true"></span>
+    @if (mailtoHref(); as href) {
+      <a class="agent__contact-button" [href]="href">
+        <svg
+          class="agent__contact-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M4 6.75A1.75 1.75 0 0 1 5.75 5h12.5A1.75 1.75 0 0 1 20 6.75v10.5A1.75 1.75 0 0 1 18.25 19H5.75A1.75 1.75 0 0 1 4 17.25V6.75Zm1.62-.25 6.38 5.04 6.38-5.04H5.62Zm12.88 1.92-5.57 4.4a1.5 1.5 0 0 1-1.86 0L5.5 8.42v8.83c0 .14.11.25.25.25h12.5c.14 0 .25-.11.25-.25V8.42Z"
+          />
+        </svg>
+        <span>{{ 'propertyDetail.agent.sendEmail' | translate }}</span>
+      </a>
+    } @else {
+      <span aria-hidden="true"></span>
+    }
+  </div>
 </section>

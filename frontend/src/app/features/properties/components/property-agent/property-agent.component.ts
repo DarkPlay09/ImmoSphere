@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
@@ -8,4 +8,12 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrl: './property-agent.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PropertyAgentComponent {}
+export class PropertyAgentComponent {
+  readonly contactEmail = input<string | null>(null);
+
+  readonly mailtoHref = computed(() => {
+    const email = this.contactEmail()?.trim();
+
+    return email ? `mailto:${email}` : null;
+  });
+}
