@@ -41,6 +41,12 @@ import {
 import type { AppointmentModificationConsultation } from '../../models/appointment-modification.model';
 
 type DrawerView = 'details' | 'reschedule';
+type ModificationAction = 'accepter' | 'refuser';
+
+interface ModificationResponseChoice {
+  modificationId: number;
+  action: ModificationAction;
+}
 
 const MINIMUM_DELAY_MS = 24 * 60 * 60 * 1000;
 
@@ -100,6 +106,10 @@ export class AppointmentDetailsDrawerComponent implements OnInit {
   readonly errorKey = signal<string | null>(null);
   readonly success = signal(false);
 
+  readonly responseChoice = signal<ModificationResponseChoice | null>(null);
+
+  readonly responseResult = signal<'Acceptee' | 'Refusee' | null>(null);
+
   readonly status = computed(() => getAppointmentStatus(this.appointment().statut));
 
   readonly statusTone = computed(() => STATUS_TONES[this.status()]);
@@ -156,6 +166,31 @@ export class AppointmentDetailsDrawerComponent implements OnInit {
 
   readonly pendingModification = computed(
     () => this.modifications().find((item) => item.modification.statut === 'EnAttente') ?? null,
+  );
+
+  readonly canRespond = computed(() => {
+    const pending = this.pendingModification();
+
+    return (
+      pending !== null &&
+      pending.peutRepondre &&
+      !pending.estInitiateur &&
+      Date.parse(pending.modification.expireLeUtc) > Date.now() &&
+      !this.modificationsLoading() &&
+      !this.modificationsError() &&
+      !this.submitting()
+    );
+  });
+
+  readonly latestProcessedModification = computed(
+    () =>
+      this.modifications()
+        .filter((item) => item.modification.statut !== 'EnAttente')
+        .sort(
+          (first, second) =>
+            Date.parse(second.modification.creeLeUtc) - Date.parse(first.modification.creeLeUtc) ||
+            second.modification.id - first.modification.id,
+        )[0] ?? null,
   );
 
   readonly respectsDeadline = computed(
@@ -244,6 +279,7 @@ export class AppointmentDetailsDrawerComponent implements OnInit {
 
     this.errorKey.set(null);
     this.success.set(false);
+    this.responseResult.set(null);
     this.view.set('reschedule');
     this.loadSlots();
   }
@@ -453,6 +489,143 @@ export class AppointmentDetailsDrawerComponent implements OnInit {
   close(): void {
     if (!this.submitting()) {
       this.closeRequested.emit();
+    }
+  }
+
+  chooseResponse(action: ModificationAction): void {
+    const pending = this.pendingModification();
+
+    if (!pending || !this.canRespond()) {
+      return;
+    }
+
+    if (!(Date.parse(pending.modification.expireLeUtc) > Date.now())) {
+      this.refreshModificationState();
+      this.errorKey.set('appointments.response.errorExpired');
+      return;
+    }
+
+    this.errorKey.set(null);
+    this.success.set(false);
+    this.responseResult.set(null);
+
+    this.responseChoice.set({
+      modificationId: pending.modification.id,
+      action,
+    });
+  }
+
+  cancelResponse(): void {
+    if (this.submitting()) {
+      return;
+    }
+
+    this.responseChoice.set(null);
+    this.errorKey.set(null);
+  }
+
+  refreshModificationState(): void {
+    if (this.submitting() || this.modificationsLoading()) {
+      return;
+    }
+
+    this.responseChoice.set(null);
+    this.loadModifications();
+    this.changed.emit();
+  }
+
+  submitResponse(): void {
+    const choice = this.responseChoice();
+    const pending = this.pendingModification();
+
+    if (
+      !choice ||
+      !pending ||
+      this.submitting() ||
+      this.modificationsLoading() ||
+      this.modificationsError()
+    ) {
+      return;
+    }
+
+    if (
+      pending.modification.id !== choice.modificationId ||
+      !pending.peutRepondre ||
+      pending.estInitiateur ||
+      !(Date.parse(pending.modification.expireLeUtc) > Date.now())
+    ) {
+      this.refreshModificationState();
+      this.errorKey.set('appointments.response.errorConflict');
+      return;
+    }
+
+    this.submitting.set(true);
+    this.errorKey.set(null);
+    this.success.set(false);
+    this.responseResult.set(null);
+
+    const appointmentId = this.appointment().id;
+
+    const request =
+      choice.action === 'accepter'
+        ? this.api.acceptModification(appointmentId, choice.modificationId)
+        : this.api.refuseModification(appointmentId, choice.modificationId);
+
+    request
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.submitting.set(false)),
+      )
+      .subscribe({
+        next: () => {
+          this.responseChoice.set(null);
+
+          this.responseResult.set(choice.action === 'accepter' ? 'Acceptee' : 'Refusee');
+
+          this.loadModifications();
+          this.changed.emit();
+        },
+        error: (error: HttpErrorResponse) => {
+          this.responseChoice.set(null);
+          this.handleResponseError(error);
+        },
+      });
+  }
+
+  private handleResponseError(error: HttpErrorResponse): void {
+    const code = error.error?.code;
+
+    switch (code) {
+      case 'modification_expired':
+        this.errorKey.set('appointments.response.errorExpired');
+        break;
+
+      case 'modification_already_processed':
+      case 'invalid_appointment_state':
+      case 'slot_unavailable':
+      case 'modification_not_found':
+        this.errorKey.set('appointments.response.errorConflict');
+        break;
+
+      case 'access_denied':
+        this.errorKey.set('appointments.response.errorAccess');
+        break;
+
+      default:
+        if (error.status === 401) {
+          this.errorKey.set('propertyDetail.appointment.errors.sessionExpired');
+        } else if (error.status === 403) {
+          this.errorKey.set('appointments.response.errorAccess');
+        } else if (error.status === 0 || error.status >= 500) {
+          this.errorKey.set('appointments.response.errorUncertain');
+        } else {
+          this.errorKey.set('appointments.response.errorGeneric');
+        }
+    }
+
+    if (error.status === 404 || error.status === 409 || error.status === 0 || error.status >= 500) {
+      this.loadModifications();
+      this.changed.emit();
     }
   }
 }

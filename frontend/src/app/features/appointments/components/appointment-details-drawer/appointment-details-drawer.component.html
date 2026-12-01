@@ -20,6 +20,13 @@
         tone="success"
       />
     }
+    @if (responseResult(); as result) {
+      <app-alert
+        [titleKey]="'appointments.response.' + result"
+        [messageKey]="'appointments.response.' + result + 'Message'"
+        tone="success"
+      />
+    }
     @if (view() === 'details') {
       <app-status-badge
         [labelKey]="statusLabelKey()"
@@ -113,33 +120,93 @@
       } @else if (pendingModification(); as pending) {
         <section class="appointment-details__section appointment-details__section--pending">
           <app-status-badge
-            labelKey="appointments.reschedule.pending"
+            [labelKey]="pending.estInitiateur
+        ? 'appointments.response.sent'
+        : 'appointments.response.received'"
             tone="warning"
           />
-          <div class="appointment-details__proposed">
+          <p>
+            {{ (pending.estInitiateur
+            ? 'appointments.response.waiting'
+            : 'appointments.response.receivedDescription') | translate }}
+          </p>
+          <div class="appointment-details__proposed appointment-details__proposed--current">
             <span>{{ 'appointments.reschedule.currentSlot' | translate }}</span>
             <strong>
               {{ formatDateTime(pending.modification.ancienneDateHeureUtc, locale) }}
             </strong>
+            <span>
+        {{ 'appointments.details.minutes' | translate: {
+              count: pending.modification.ancienneDureeMinutes
+            } }}
+      </span>
           </div>
           <span class="material-symbols-outlined appointment-details__arrow" aria-hidden="true">arrow_downward</span>
-          <div class="appointment-details__proposed">
+          <div class="appointment-details__proposed appointment-details__proposed--new">
             <span>{{ 'appointments.reschedule.newSlot' | translate }}</span>
             <strong>
               {{ formatDateTime(pending.modification.nouvelleDateHeureUtc, locale) }}
             </strong>
+            <span>
+        {{ 'appointments.details.minutes' | translate: {
+              count: pending.modification.nouvelleDureeMinutes
+            } }}
+      </span>
           </div>
-          <p>
+          <p class="appointment-details__expiration">
+            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
             {{ 'appointments.reschedule.expires' | translate: {
             date: formatDateTime(pending.modification.expireLeUtc, locale)
           } }}
           </p>
+          @if (!pending.estInitiateur && !pending.peutRepondre) {
+            <p>{{ 'appointments.response.unavailable' | translate }}</p>
+          }
+          @if (!responseChoice()) {
+            <app-action-button
+              labelKey="appointments.response.refresh"
+              variant="secondary"
+              size="sm"
+              [disabled]="submitting()"
+              [fullWidth]="true"
+              (actionRequested)="refreshModificationState()"
+            />
+          }
         </section>
-      } @else if (status() === 'confirmed' && !respectsDeadline()) {
-        <app-alert
-          titleKey="appointments.reschedule.errors.deadline"
-          tone="neutral"
-        />
+        @if (responseChoice(); as choice) {
+          <section class="appointment-details__section appointment-details__confirmation">
+            <h3>
+              {{ (choice.action === 'accepter'
+              ? 'appointments.response.confirmAccept'
+              : 'appointments.response.confirmRefuse') | translate }}
+            </h3>
+            <p>
+              {{ (choice.action === 'accepter'
+              ? 'appointments.response.acceptHint'
+              : 'appointments.response.refuseHint') | translate }}
+            </p>
+          </section>
+        }
+      } @else {
+        @if (latestProcessedModification(); as previous) {
+          <section class="appointment-details__section">
+            <h3 class="appointment-details__eyebrow">
+              {{ 'appointments.response.history' | translate }}
+            </h3>
+            <app-status-badge
+              [labelKey]="'appointments.response.' + previous.modification.statut"
+              [tone]="previous.modification.statut === 'Acceptee'
+          ? 'success'
+          : 'neutral'"
+            />
+          </section>
+        }
+        @if (status() === 'confirmed' && !respectsDeadline()) {
+          <app-alert
+            titleKey="appointments.reschedule.errors.deadline"
+            tone="neutral"
+          />
+        }
       }
       <section class="appointment-details__advice">
         <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>
@@ -237,23 +304,57 @@
   </div>
   <div drawer-footer class="appointment-details__footer">
     @if (view() === 'details') {
-      @if (canReschedule()) {
+      @if (responseChoice(); as choice) {
         <app-action-button
-          labelKey="appointments.reschedule.action"
-          iconSrc="icons/property-detail/calendar.svg"
+          [labelKey]="choice.action === 'accepter'
+          ? 'appointments.response.confirmAcceptAction'
+          : 'appointments.response.confirmRefuseAction'"
+          [variant]="choice.action === 'accepter'
+          ? 'primary'
+          : 'danger'"
+          [loading]="submitting()"
+          [disabled]="!canRespond()"
           [fullWidth]="true"
-          (actionRequested)="openReschedule()"
+          (actionRequested)="submitResponse()"
         />
-      }
-      @if (item.bienId !== null) {
-        <a
-          class="appointment-details__property-link"
-          [routerLink]="['/properties', item.bienId]"
-          (click)="close()"
-        >
-          <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
-          {{ 'appointments.card.viewProperty' | translate }}
-        </a>
+        <app-action-button
+          labelKey="appointments.reschedule.back"
+          variant="secondary"
+          [disabled]="submitting()"
+          [fullWidth]="true"
+          (actionRequested)="cancelResponse()"
+        />
+      } @else {
+        @if (canRespond()) {
+          <app-action-button
+            labelKey="appointments.response.accept"
+            [fullWidth]="true"
+            (actionRequested)="chooseResponse('accepter')"
+          />
+          <app-action-button
+            labelKey="appointments.response.refuse"
+            variant="secondary"
+            [fullWidth]="true"
+            (actionRequested)="chooseResponse('refuser')"
+          />
+        } @else if (canReschedule()) {
+          <app-action-button
+            labelKey="appointments.reschedule.action"
+            iconSrc="icons/property-detail/calendar.svg"
+            [fullWidth]="true"
+            (actionRequested)="openReschedule()"
+          />
+        }
+        @if (item.bienId !== null) {
+          <a
+            class="appointment-details__property-link"
+            [routerLink]="['/properties', item.bienId]"
+            (click)="close()"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+            {{ 'appointments.card.viewProperty' | translate }}
+          </a>
+        }
       }
     } @else {
       <app-action-button

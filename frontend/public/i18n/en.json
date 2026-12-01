@@ -836,6 +836,34 @@
         "deadline": "This appointment can no longer be rescheduled.",
         "newSlotTooClose": "The new time slot must be more than 24 hours away."
       }
+    },
+    "response": {
+      "sent": "Modification sent",
+      "received": "Modification received",
+      "waiting": "Your proposal is awaiting a response.",
+      "receivedDescription": "The other participant wants to reschedule the viewing.",
+      "accept": "Accept the new time slot",
+      "refuse": "Decline the modification",
+      "confirmAccept": "Confirm the new time slot?",
+      "confirmRefuse": "Decline the new time slot?",
+      "acceptHint": "Your appointment will be moved and the original time slot released.",
+      "refuseHint": "Your original appointment will remain confirmed.",
+      "confirmAcceptAction": "Confirm acceptance",
+      "confirmRefuseAction": "Confirm refusal",
+      "Acceptee": "Modification accepted",
+      "AccepteeMessage": "The appointment has been successfully rescheduled.",
+      "Refusee": "Modification declined",
+      "RefuseeMessage": "The appointment retains its original time.",
+      "Expiree": "Modification expired",
+      "Annulee": "Modification cancelled",
+      "history": "Latest modification",
+      "refresh": "Refresh request",
+      "unavailable": "A response is no longer available. Refresh the request.",
+      "errorExpired": "This modification request has expired.",
+      "errorConflict": "The request has changed. Check the updated information.",
+      "errorAccess": "You are not authorised to respond to this request.",
+      "errorUncertain": "Unable to confirm the result. Check the updated information before trying again.",
+      "errorGeneric": "Unable to process the modification."
     }
   },
   "management": {

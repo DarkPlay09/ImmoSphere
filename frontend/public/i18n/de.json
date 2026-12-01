@@ -836,6 +836,34 @@
         "deadline": "Dieser Termin kann nicht mehr verschoben werden.",
         "newSlotTooClose": "Der neue Termin muss mehr als 24 Stunden in der Zukunft liegen."
       }
+    },
+    "response": {
+      "sent": "Änderung gesendet",
+      "received": "Änderung erhalten",
+      "waiting": "Ihr Vorschlag wartet auf eine Antwort.",
+      "receivedDescription": "Der andere Teilnehmer möchte die Besichtigung verschieben.",
+      "accept": "Neuen Termin annehmen",
+      "refuse": "Änderung ablehnen",
+      "confirmAccept": "Neuen Termin bestätigen?",
+      "confirmRefuse": "Neuen Termin ablehnen?",
+      "acceptHint": "Ihr Termin wird verschoben und der ursprüngliche Termin freigegeben.",
+      "refuseHint": "Ihr ursprünglicher Termin bleibt bestätigt.",
+      "confirmAcceptAction": "Annahme bestätigen",
+      "confirmRefuseAction": "Ablehnung bestätigen",
+      "Acceptee": "Änderung angenommen",
+      "AccepteeMessage": "Der Termin wurde erfolgreich verschoben.",
+      "Refusee": "Änderung abgelehnt",
+      "RefuseeMessage": "Der ursprüngliche Termin bleibt bestehen.",
+      "Expiree": "Änderung abgelaufen",
+      "Annulee": "Änderung storniert",
+      "history": "Letzte Änderung",
+      "refresh": "Anfrage aktualisieren",
+      "unavailable": "Eine Antwort ist nicht mehr möglich. Aktualisieren Sie die Anfrage.",
+      "errorExpired": "Diese Änderungsanfrage ist abgelaufen.",
+      "errorConflict": "Die Anfrage wurde geändert. Prüfen Sie die aktualisierten Informationen.",
+      "errorAccess": "Sie sind nicht berechtigt, auf diese Anfrage zu antworten.",
+      "errorUncertain": "Das Ergebnis konnte nicht bestätigt werden. Prüfen Sie die aktualisierten Informationen vor einem erneuten Versuch.",
+      "errorGeneric": "Die Änderung konnte nicht verarbeitet werden."
     }
   },
   "management": {

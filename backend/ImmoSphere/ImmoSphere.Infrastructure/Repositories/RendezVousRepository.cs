@@ -256,8 +256,10 @@ public partial class RendezVousRepository : IRendezVousRepository
                     ? r.Bien.Rue
                     : null,
                 r.Bien != null && r.Bien.EstAdresseConfidentielle == false
-                        ? r.Bien.Numero
-                        : null))
+                    ? r.Bien.Numero
+                    : null,
+                r.DemandesModification.Any(d =>
+                    d.Statut == StatutDemandeModificationRendezVous.EnAttente)))
             .ToListAsync(cancellationToken);
     }
     

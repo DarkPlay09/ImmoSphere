@@ -17,4 +17,5 @@ public sealed record RendezVousResume(
     string? Localite = null,
     string? CodePostal = null,
     string? Rue = null,
-    string? Numero = null);
+    string? Numero = null,
+    bool ModificationEnAttente = false);

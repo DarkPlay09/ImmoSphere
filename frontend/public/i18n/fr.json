@@ -836,6 +836,34 @@
         "deadline": "Ce rendez-vous ne peut plus être replanifié.",
         "newSlotTooClose": "Le nouveau créneau doit être situé à plus de 24 heures."
       }
+    },
+    "response": {
+      "sent": "Modification envoyée",
+      "received": "Modification reçue",
+      "waiting": "Votre proposition est en attente de réponse.",
+      "receivedDescription": "L’autre participant souhaite déplacer la visite.",
+      "accept": "Accepter le nouveau créneau",
+      "refuse": "Refuser la modification",
+      "confirmAccept": "Confirmer le nouveau créneau ?",
+      "confirmRefuse": "Refuser le nouveau créneau ?",
+      "acceptHint": "Votre rendez-vous sera déplacé et l’ancien créneau sera libéré.",
+      "refuseHint": "Votre rendez-vous initial restera confirmé.",
+      "confirmAcceptAction": "Confirmer l’acceptation",
+      "confirmRefuseAction": "Confirmer le refus",
+      "Acceptee": "Modification acceptée",
+      "AccepteeMessage": "Le rendez-vous a été déplacé avec succès.",
+      "Refusee": "Modification refusée",
+      "RefuseeMessage": "Le rendez-vous conserve son horaire initial.",
+      "Expiree": "Modification expirée",
+      "Annulee": "Modification annulée",
+      "history": "Dernière modification",
+      "refresh": "Actualiser la demande",
+      "unavailable": "La réponse n’est plus disponible. Actualisez la demande.",
+      "errorExpired": "Cette demande de modification a expiré.",
+      "errorConflict": "La demande a changé. Vérifiez les informations actualisées.",
+      "errorAccess": "Vous n’êtes pas autorisé à répondre à cette demande.",
+      "errorUncertain": "Impossible de confirmer le résultat. Vérifiez les informations actualisées avant de réessayer.",
+      "errorGeneric": "Impossible de traiter la modification."
     }
   },
   "management": {

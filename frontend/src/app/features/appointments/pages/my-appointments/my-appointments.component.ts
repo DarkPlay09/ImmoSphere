@@ -220,13 +220,21 @@ export class MyAppointmentsComponent {
             ...new Map(appointments.map((item) => [item.id, item])).values(),
           ];
 
-          this.appointments.set(
-            uniqueAppointments.sort(
-              (first, second) =>
-                Date.parse(first.dateHeureUtc) - Date.parse(second.dateHeureUtc) ||
-                first.id - second.id,
-            ),
+          const sortedAppointments = uniqueAppointments.sort(
+            (first, second) =>
+              Date.parse(first.dateHeureUtc) - Date.parse(second.dateHeureUtc) ||
+              first.id - second.id,
           );
+
+          this.appointments.set(sortedAppointments);
+
+          this.selectedAppointment.update((selected) => {
+            if (!selected) {
+              return null;
+            }
+
+            return sortedAppointments.find((appointment) => appointment.id === selected.id) ?? null;
+          });
         },
         error: (error: HttpErrorResponse) => {
           if (error.status === 401) {
@@ -238,5 +246,10 @@ export class MyAppointmentsComponent {
           this.error.set(true);
         },
       });
+  }
+
+  onAppointmentChanged(): void {
+    this.selectedDay.set(null);
+    this.loadAppointments();
   }
 }

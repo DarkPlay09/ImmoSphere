@@ -16,6 +16,7 @@
   codePostal: string | null;
   rue: string | null;
   numero: string | null;
+  modificationEnAttente: boolean;
 }
 
 export type AppointmentStatus = 'pending' | 'confirmed' | 'refused' | 'cancelled' | 'unknown';

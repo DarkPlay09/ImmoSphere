@@ -56,4 +56,24 @@ export class AppointmentsApiService {
       },
     );
   }
+
+  acceptModification(appointmentId: number, modificationId: number) {
+    return this.http.put<void>(
+      `${this.baseUrl}/${appointmentId}/modifications/${modificationId}/accepter`,
+      null,
+      {
+        withCredentials: true,
+      },
+    );
+  }
+
+  refuseModification(appointmentId: number, modificationId: number) {
+    return this.http.put<void>(
+      `${this.baseUrl}/${appointmentId}/modifications/${modificationId}/refuser`,
+      null,
+      {
+        withCredentials: true,
+      },
+    );
+  }
 }

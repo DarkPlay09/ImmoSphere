@@ -462,7 +462,8 @@ public sealed class RendezVousController : ControllerBase
             rendezVous.Localite,
             rendezVous.CodePostal,
             rendezVous.Rue,
-            rendezVous.Numero);
+            rendezVous.Numero,
+            rendezVous.ModificationEnAttente);
     }
     
     private IActionResult MapPropositionModificationResult(

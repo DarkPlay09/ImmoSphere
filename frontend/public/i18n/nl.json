@@ -836,6 +836,34 @@
         "deadline": "Deze afspraak kan niet meer worden verplaatst.",
         "newSlotTooClose": "Het nieuwe tijdslot moet meer dan 24 uur in de toekomst liggen."
       }
+    },
+    "response": {
+      "sent": "Wijziging verzonden",
+      "received": "Wijziging ontvangen",
+      "waiting": "Uw voorstel wacht op een antwoord.",
+      "receivedDescription": "De andere deelnemer wil de bezichtiging verplaatsen.",
+      "accept": "Nieuw tijdslot aanvaarden",
+      "refuse": "Wijziging weigeren",
+      "confirmAccept": "Nieuw tijdslot bevestigen?",
+      "confirmRefuse": "Nieuw tijdslot weigeren?",
+      "acceptHint": "Uw afspraak wordt verplaatst en het oorspronkelijke tijdslot komt vrij.",
+      "refuseHint": "Uw oorspronkelijke afspraak blijft bevestigd.",
+      "confirmAcceptAction": "Aanvaarding bevestigen",
+      "confirmRefuseAction": "Weigering bevestigen",
+      "Acceptee": "Wijziging aanvaard",
+      "AccepteeMessage": "De afspraak is succesvol verplaatst.",
+      "Refusee": "Wijziging geweigerd",
+      "RefuseeMessage": "De afspraak behoudt het oorspronkelijke tijdstip.",
+      "Expiree": "Wijziging verlopen",
+      "Annulee": "Wijziging geannuleerd",
+      "history": "Laatste wijziging",
+      "refresh": "Verzoek vernieuwen",
+      "unavailable": "U kunt niet meer antwoorden. Vernieuw het verzoek.",
+      "errorExpired": "Dit wijzigingsverzoek is verlopen.",
+      "errorConflict": "Het verzoek is gewijzigd. Controleer de bijgewerkte informatie.",
+      "errorAccess": "U bent niet bevoegd om op dit verzoek te antwoorden.",
+      "errorUncertain": "Het resultaat kon niet worden bevestigd. Controleer de bijgewerkte informatie voordat u het opnieuw probeert.",
+      "errorGeneric": "De wijziging kon niet worden verwerkt."
     }
   },
   "management": {

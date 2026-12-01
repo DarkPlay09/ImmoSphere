@@ -104,3 +104,10 @@
     (changed)="loadAppointments()"
   />
 }
+@if (selectedAppointment(); as appointment) {
+  <app-appointment-details-drawer
+    [appointment]="appointment"
+    (closeRequested)="closeDetails()"
+    (changed)="onAppointmentChanged()"
+  />
+}
