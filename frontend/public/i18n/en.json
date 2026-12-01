@@ -912,6 +912,7 @@
     }
   },
   "mesAvis": {
+    "menu": "Reviews",
     "eyebrow": "Client area",
     "title": "My reviews",
     "subtitle": "Find the properties you have bought and share your experience.",

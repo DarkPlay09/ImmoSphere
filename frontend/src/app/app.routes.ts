@@ -74,6 +74,13 @@ export const routes: Routes = [
             (m) => m.MyAppointmentsComponent,
           ),
       },
+      {
+        path: 'reviews',
+        loadComponent: () =>
+          import('./features/mes-avis/pages/mes-avis/mes-avis-page.component').then(
+            (m) => m.MesAvisPageComponent,
+          ),
+      },
     ],
   },
   {
@@ -124,13 +131,6 @@ export const routes: Routes = [
         path: 'faq',
         loadComponent: () =>
           import('./features/faq/pages/faq/faq.component').then((m) => m.FaqComponent),
-      },
-      {
-        path: 'mon-espace/avis',
-        loadComponent: () =>
-          import('./features/mes-avis/pages/mes-avis/mes-avis-page.component').then(
-            (m) => m.MesAvisPageComponent,
-          ),
       },
     ],
   },

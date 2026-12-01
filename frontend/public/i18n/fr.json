@@ -912,6 +912,7 @@
     }
   },
   "mesAvis": {
+    "menu": "Avis",
     "eyebrow": "Espace client",
     "title": "Mes avis",
     "subtitle": "Retrouvez les biens que vous avez achetés et partagez votre expérience.",

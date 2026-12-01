@@ -87,9 +87,9 @@ describe('MesAvisPageComponent', () => {
   });
 
   // US 13.1 : l'utilisateur connecté accède à la rubrique « Avis » de son espace personnel.
-  it('est accessible par la route lazy /mon-espace/avis', async () => {
-    const layout = routes.find((route) => route.path === '' && route.children);
-    const route = layout?.children?.find((child: Route) => child.path === 'mon-espace/avis');
+  it('est accessible par la route lazy /account/reviews de l’espace personnel', async () => {
+    const layout = routes.find((route) => route.path === 'account');
+    const route = layout?.children?.find((child: Route) => child.path === 'reviews');
 
     expect(await route?.loadComponent?.()).toBe(MesAvisPageComponent);
   });
