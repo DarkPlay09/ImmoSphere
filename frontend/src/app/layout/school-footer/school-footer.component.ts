@@ -10,11 +10,12 @@ import { HttpClient } from '@angular/common/http';
   template: `
     @if (version()) {
       <div class="school-footer">
-        <span>{{ version() }} · Projet scolaire — HELMo</span>
+        <span>{{ 'version()' }}</span>
 
+        <span class="school-footer__subtitle"> Projet Scolaire HELMo </span>
         <span class="school-footer__subtitle">
-          ImmoSphère · Développement et architectures logicielles
-        </span>
+        Cursus Informatique orientation développement d'applications : UE44
+      </span>
       </div>
     }
   `,
@@ -34,6 +35,12 @@ import { HttpClient } from '@angular/common/http';
 
         font-size: 12px;
         text-align: center;
+      }
+
+      .school-footer span {
+        font-family: 'Inter',serif;
+        font-style: normal;
+        font-weight: 600;
       }
 
       .school-footer__subtitle {
