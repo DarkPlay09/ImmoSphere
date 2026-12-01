@@ -1,3 +1,5 @@
+using ImmoSphere.Domain.Core.Bien;
+
 namespace ImmoSphere.Infrastructure.Persistence.Entities;
 
 // Propriétés tirées du MCD V3 ; types et nullabilités à valider avec le MLD/SQL.
@@ -35,8 +37,8 @@ public class BienEntity
     public bool? AAscenseur { get; set; }
     public bool? APiscine { get; set; }
     public bool? ACheminee { get; set; }
-    public bool? EstVisible { get; set; }
-    public bool? EstBrouillon { get; set; }
+
+    public StatutAnnonce StatutPublication { get; set; } = StatutAnnonce.Brouillon;
     public bool? EstAdresseConfidentielle { get; set; }
 
     // Relations EF Core (choix à vérifier contre le MLD Looping)

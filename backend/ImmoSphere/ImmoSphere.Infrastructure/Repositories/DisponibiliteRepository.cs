@@ -18,8 +18,7 @@ public class DisponibiliteRepository : IDisponibiliteRepository
     {
         return _context.Biens.AnyAsync(
             bien => bien.Id == bienId
-                    && bien.EstVisible == true
-                    && bien.EstBrouillon == false,
+                    && bien.StatutPublication == StatutAnnonce.Publiee,
             cancellationToken);
     }
 
@@ -33,8 +32,7 @@ public class DisponibiliteRepository : IDisponibiliteRepository
             .Where(disponibilite =>
                 disponibilite.BienId == bienId
                 && disponibilite.Bien != null
-                && disponibilite.Bien.EstVisible == true
-                && disponibilite.Bien.EstBrouillon == false
+                && disponibilite.Bien.StatutPublication == StatutAnnonce.Publiee
                 && disponibilite.Bien.PublieParId != null
                 && disponibilite.StatutDisponibilite != null
                 && disponibilite.StatutDisponibilite.Libelle == StatutsDisponibilite.Libre

@@ -67,8 +67,7 @@ public static class BienMapper
         result.Terrasse = entity.ATerrasse ?? false;
 
 
-        result.IsVisible = entity.EstVisible ?? false;
-        result.IsBrouillon = entity.EstBrouillon ?? false;
+        result.StatutPublication = entity.StatutPublication;
         result.AdresseConfidentielle =
             entity.EstAdresseConfidentielle ?? false;
 

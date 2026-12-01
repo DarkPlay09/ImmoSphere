@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -130,7 +131,7 @@ public static class DatabaseSeeder
                 Prix = 289000m, SurfaceHab = 145m, SurfaceTerrain = 310m, SurfaceJard = 180m,
                 SurfaceTerrasse = 22m, NbChambres = 3, NbSdb = 1, NbToilettes = 2,
                 AnneeConstr = 1998, AGarage = true, AParking = true, AJardin = true,
-                ATerrasse = true, ACave = true, EstVisible = true, EstBrouillon = false,
+                ATerrasse = true, ACave = true, StatutPublication = StatutAnnonce.Publiee,
                 EstAdresseConfidentielle = false
             },
             new BienEntity
@@ -149,7 +150,7 @@ public static class DatabaseSeeder
                 CodePostal = "4000", Localite = "Liège",
                 Prix = 219000m, SurfaceHab = 88m, Etage = 3, NbEtage = 1, NbChambres = 2,
                 NbSdb = 1, NbToilettes = 1, ABalcon = true, AAscenseur = true,
-                EstVisible = true, EstBrouillon = false, EstAdresseConfidentielle = false
+                StatutPublication = StatutAnnonce.Publiee, EstAdresseConfidentielle = false
             },
             new BienEntity
             {
@@ -166,7 +167,7 @@ public static class DatabaseSeeder
                 Rue = "Rue Saint-Gilles", Numero = "114", Boite = "3",
                 CodePostal = "4000", Localite = "Liège",
                 Prix = 590m, SurfaceHab = 32m, Etage = 1, NbChambres = 0,
-                NbSdb = 1, NbToilettes = 1, EstVisible = true, EstBrouillon = false,
+                NbSdb = 1, NbToilettes = 1, StatutPublication = StatutAnnonce.Publiee,
                 EstAdresseConfidentielle = false
             },
             new BienEntity
@@ -187,7 +188,7 @@ public static class DatabaseSeeder
                 SurfaceJard = 780m, SurfaceTerrasse = 65m, NbChambres = 4, NbSdb = 2,
                 NbToilettes = 3, APiscine = true, AGarage = true, AParking = true,
                 AJardin = true, ATerrasse = true, ACheminee = true,
-                EstVisible = true, EstBrouillon = false, EstAdresseConfidentielle = false
+                StatutPublication = StatutAnnonce.Publiee, EstAdresseConfidentielle = false
             },
             new BienEntity
             {
@@ -210,7 +211,7 @@ public static class DatabaseSeeder
                 ConsEnergie = 100m, NumPeb = "20260306-0003815052-RES-3",
                 AParking = true, AJardin = true, ATerrasse = true, ACave = true,
                 AGrenier = true, APiscine = true, ACheminee = true,
-                EstVisible = true, EstBrouillon = false, EstAdresseConfidentielle = false
+                StatutPublication = StatutAnnonce.Publiee, EstAdresseConfidentielle = false
             },
             new BienEntity
             {
@@ -233,7 +234,7 @@ public static class DatabaseSeeder
                 NumPeb = "PEB-DEMO-LIEGE-2026-001",
                 AGarage = true, AParking = true, AJardin = true, ATerrasse = true,
                 ACave = true, AAscenseur = true, APiscine = true, ACheminee = true,
-                EstVisible = true, EstBrouillon = false, EstAdresseConfidentielle = false
+                StatutPublication = StatutAnnonce.Publiee, EstAdresseConfidentielle = false
             },
             new BienEntity
             {
@@ -251,7 +252,7 @@ public static class DatabaseSeeder
                 CodePostal = "5000", Localite = "Namur", Prix = 325000m,
                 SurfaceHab = 132m, SurfaceTerrasse = 20m, Etage = 2, NbChambres = 3,
                 NbSdb = 2, NbToilettes = 2, ATerrasse = true, ACave = true,
-                EstVisible = true, EstBrouillon = false, EstAdresseConfidentielle = false
+                StatutPublication = StatutAnnonce.Publiee, EstAdresseConfidentielle = false
             },
             new BienEntity
             {
@@ -269,7 +270,7 @@ public static class DatabaseSeeder
                 Rue = "Rue du Pairay", Numero = "72", CodePostal = "4100", Localite = "Seraing",
                 Prix = 169000m, SurfaceHab = 105m, SurfaceTerrain = 140m,
                 NbChambres = 2, NbSdb = 1, NbToilettes = 1, ACave = true,
-                EstVisible = true, EstBrouillon = false, EstAdresseConfidentielle = false
+                StatutPublication = StatutAnnonce.Publiee, EstAdresseConfidentielle = false
             },
             new BienEntity
             {
@@ -286,7 +287,7 @@ public static class DatabaseSeeder
                 Rue = "Rue de la Coupe", Numero = "28", Boite = "4",
                 CodePostal = "7000", Localite = "Mons", Prix = 720m,
                 SurfaceHab = 58m, Etage = 2, NbChambres = 1, NbSdb = 1,
-                NbToilettes = 1, EstVisible = true, EstBrouillon = false,
+                NbToilettes = 1, StatutPublication = StatutAnnonce.Publiee,
                 EstAdresseConfidentielle = false
             },
             new BienEntity
@@ -299,8 +300,8 @@ public static class DatabaseSeeder
                 Titre = "Terrain à bâtir à Waremme (démo)",
                 Description = "Terrain constructible à proximité des commodités ; surface de terrain uniquement.",
                 Rue = "Rue de Huy", Numero = "19", CodePostal = "4300", Localite = "Waremme",
-                Prix = 99000m, SurfaceTerrain = 820m, EstVisible = true,
-                EstBrouillon = false, EstAdresseConfidentielle = true
+                Prix = 99000m, SurfaceTerrain = 820m,
+                StatutPublication = StatutAnnonce.Publiee, EstAdresseConfidentielle = true
             },
             new BienEntity
             {
@@ -319,7 +320,7 @@ public static class DatabaseSeeder
                 CodePostal = "1410", Localite = "Waterloo", Prix = 465000m,
                 SurfaceHab = 185m, SurfaceTerrain = 470m, SurfaceJard = 280m,
                 NbChambres = 4, NbSdb = 2, NbToilettes = 2, AGarage = true,
-                AJardin = true, ATerrasse = true, EstVisible = true, EstBrouillon = false,
+                AJardin = true, ATerrasse = true, StatutPublication = StatutAnnonce.Publiee,
                 EstAdresseConfidentielle = false
             },
             new BienEntity
@@ -336,8 +337,8 @@ public static class DatabaseSeeder
                 Description = "Surface commerciale en rez-de-chaussée. Loyer mensuel hors charges.",
                 Rue = "Rue de la Montagne", Numero = "39",
                 CodePostal = "6000", Localite = "Charleroi", Prix = 1150m,
-                SurfaceHab = 96m, NbToilettes = 1, EstVisible = true,
-                EstBrouillon = false, EstAdresseConfidentielle = false
+                SurfaceHab = 96m, NbToilettes = 1,
+                StatutPublication = StatutAnnonce.Publiee, EstAdresseConfidentielle = false
             },
             new BienEntity
             {
@@ -356,7 +357,7 @@ public static class DatabaseSeeder
                 Prix = 249000m, SurfaceHab = 155m, SurfaceTerrain = 640m,
                 SurfaceJard = 420m, NbChambres = 3, NbSdb = 1, NbToilettes = 2,
                 AJardin = true, ACave = true, AGrenier = true, AParking = true,
-                EstVisible = true, EstBrouillon = false, EstAdresseConfidentielle = false
+                StatutPublication = StatutAnnonce.Publiee, EstAdresseConfidentielle = false
             },
             new BienEntity
             {
@@ -373,7 +374,7 @@ public static class DatabaseSeeder
                 Rue = "Rue du Collège", Numero = "8", Boite = "1",
                 CodePostal = "4800", Localite = "Verviers", Prix = 139000m,
                 SurfaceHab = 66m, NbChambres = 2, NbSdb = 1, NbToilettes = 1,
-                EstVisible = false, EstBrouillon = true, EstAdresseConfidentielle = false
+                StatutPublication = StatutAnnonce.Brouillon, EstAdresseConfidentielle = false
             }
         };
 

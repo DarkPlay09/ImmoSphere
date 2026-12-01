@@ -1,3 +1,4 @@
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -8,7 +9,18 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
 {
     public void Configure(EntityTypeBuilder<BienEntity> builder)
     {
-        builder.ToTable("bien");
+        builder.ToTable("bien", table => table.HasCheckConstraint
+        (
+                "CK_bien_statut_publication",
+                """
+                statut_publication IN (
+                    'Brouillon',
+                    'Publiee',
+                    'Retiree',
+                    'RetireeParModeration'
+                )
+                """
+        ));
 
         builder.HasKey(e => e.Id);
         builder.Property(e => e.Id).HasColumnName("id_bien").ValueGeneratedOnAdd();
@@ -43,8 +55,11 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
         builder.Property(e => e.AAscenseur).HasColumnName("a_ascenseur");
         builder.Property(e => e.APiscine).HasColumnName("a_piscine");
         builder.Property(e => e.ACheminee).HasColumnName("a_cheminee");
-        builder.Property(e => e.EstVisible).HasColumnName("est_visible");
-        builder.Property(e => e.EstBrouillon).HasColumnName("est_brouillon");
+        builder.Property(e => e.StatutPublication).HasColumnName("statut_publication")
+            .HasConversion<string>()
+            .HasMaxLength(30)
+            .HasDefaultValue(StatutAnnonce.Brouillon)
+            .IsRequired();
         builder.Property(e => e.EstAdresseConfidentielle).HasColumnName("est_adresse_confidentielle");
 
         // Associations et clés étrangères

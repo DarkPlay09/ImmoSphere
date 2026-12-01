@@ -43,8 +43,7 @@ public class BienRepository : IBienRepository
         var entity = await BuildBienDetailQuery()
             .FirstOrDefaultAsync(
                 b => b.Id == id
-                    && b.EstVisible == true
-                    && b.EstBrouillon == false,
+                    && b.StatutPublication == StatutAnnonce.Publiee,
                 cancellationToken);
 
         if (entity == null)
@@ -70,8 +69,7 @@ public class BienRepository : IBienRepository
         IQueryable<BienEntity> query = _context.Biens
             .AsNoTracking()
             .Where(b =>
-                b.EstVisible == true &&
-                b.EstBrouillon == false);
+                b.StatutPublication == StatutAnnonce.Publiee);
 
         // Application des filtres
         query = ApplyFilters(query, criteres);

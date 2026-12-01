@@ -53,8 +53,7 @@ public class RendezVousRepository : IRendezVousRepository
         var bien = biens.SingleOrDefault();
 
         if (bien is null
-            || bien.EstVisible != true
-            || bien.EstBrouillon != false)
+            || bien.StatutPublication != StatutAnnonce.Publiee)
         {
             return new(
                 StatutCreationRendezVous.BienIntrouvable);
