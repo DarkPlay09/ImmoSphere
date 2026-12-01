@@ -10,6 +10,8 @@ import { AuthTokenService } from './auth-token.service';
 export interface AuthenticatedUser {
   id: string;
   email: string;
+  givenName?: string | null;
+  name?: string | null;
 }
 
 export type AuthSessionStatus = 'idle' | 'loading' | 'authenticated' | 'anonymous' | 'error';
@@ -28,6 +30,21 @@ export class AuthSessionService {
   readonly status = this.statusState.asReadonly();
 
   readonly isAuthenticated = computed(() => this.status() === 'authenticated');
+
+  readonly displayName = computed(() => {
+    const user = this.user();
+
+    if (!user) {
+      return null;
+    }
+
+    return (
+      [user.givenName, user.name]
+        .map((value) => value?.trim())
+        .filter(Boolean)
+        .join(' ') || null
+    );
+  });
 
   constructor() {
     // Vérifier la session au chargement de l'application.

@@ -108,6 +108,8 @@
       @if (isLoggedIn()) {
         <app-account-menu
           [email]="session.user()?.email ?? ''"
+          [displayName]="session.displayName()"
+          accountRoute="/account"
           [isLoggingOut]="isLoggingOut()"
           [logoutFailed]="logoutFailed()"
           (logoutRequested)="logout()"

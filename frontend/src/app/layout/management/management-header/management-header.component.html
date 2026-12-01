@@ -59,135 +59,14 @@
   </div>
 
   <div class="management-header__actions">
-
     <app-language-picker />
-
-    <span
-      class="management-header__divider"
-      aria-hidden="true"
-    ></span>
-
-    <div
-      #profileArea
-      class="management-header__profile"
-      (keydown.escape)="onEscape($event, profileTrigger)"
-    >
-
-      <button
-        #profileTrigger
-        type="button"
-        class="management-header__profile-trigger"
-        [class.is-open]="profileMenuOpen()"
-        [attr.aria-expanded]="profileMenuOpen()"
-        aria-controls="management-profile-dropdown"
-        [attr.aria-label]="
-          'management.header.profileMenu'
-            | translate: { name: profileName() }
-        "
-        (click)="toggleProfileMenu()"
-      >
-
-        <app-avatar
-          class="management-header__avatar"
-
-          [name]="profileName()"
-
-          size="md"
-        />
-
-        <span class="management-header__profile-name">
-          {{ profileName() }}
-        </span>
-
-        <img
-          class="management-header__chevron"
-          src="icons/chevron-down.svg"
-          alt=""
-        />
-
-      </button>
-
-      <div
-        id="management-profile-dropdown"
-        class="management-header__dropdown"
-        [hidden]="!profileMenuOpen()"
-      >
-
-        <div class="management-header__dropdown-profile">
-
-          <strong>
-            {{ profileName() }}
-          </strong>
-
-          @if (profileRoleKey(); as roleKey) {
-            <span>
-              {{ roleKey | translate }}
-            </span>
-          }
-
-        </div>
-
-        <button
-          type="button"
-          class="
-            management-header__dropdown-action
-            management-header__profile-action
-          "
-          (click)="requestProfile(profileTrigger)"
-        >
-
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21V19A6 6 0 0 1 10 13H14A6 6 0 0 1 20 19V21" />
-          </svg>
-
-          {{ 'management.header.myProfile' | translate }}
-
-        </button>
-
-        <button
-          type="button"
-          class="
-            management-header__dropdown-action
-            management-header__logout-action
-          "
-          (click)="requestLogout(profileTrigger)"
-        >
-
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M10 17L15 12L10 7" />
-            <path d="M15 12H3" />
-            <path d="M14 3H19A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H14" />
-          </svg>
-
-          {{ 'management.header.logout' | translate }}
-
-        </button>
-
-      </div>
-
+    <span class="management-header__divider" aria-hidden="true"></span>
+    <div class="management-header__profile">
+      <app-avatar [name]="profileName()" size="sm" />
+      <span class="management-header__profile-name">
+      {{ profileName() }}
+    </span>
     </div>
-
   </div>
 
 </header>

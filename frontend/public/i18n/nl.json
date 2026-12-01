@@ -1,6 +1,7 @@
 {
   "navbar": {
     "account": "Mijn account",
+    "mySpace": "Mijn omgeving",
     "retrySession": "Opnieuw proberen",
     "navigationLabel": "Hoofdnavigatie",
     "logoAlt": "ImmoSphere — overzicht van het vastgoedaanbod",
@@ -30,14 +31,21 @@
   },
   "footer": {
     "description": "Het toonaangevende vastgoedplatform in België. Transparantie, notariële nauwkeurigheid en gecertificeerde transacties.",
-    "regions": { "brussels": "Brussel", "flanders": "Vlaanderen", "wallonia": "Wallonië" },
+    "regions": {
+      "brussels": "Brussel",
+      "flanders": "Vlaanderen",
+      "wallonia": "Wallonië"
+    },
     "about": {
       "title": "ImmoSphere",
       "aboutUs": "Over ons",
       "howItWorks": "Hoe werkt het?",
       "faq": "Veelgestelde vragen"
     },
-    "properties": { "title": "Vastgoed", "mapSearch": "Zoeken op de kaart" },
+    "properties": {
+      "title": "Vastgoed",
+      "mapSearch": "Zoeken op de kaart"
+    },
     "professionals": {
       "title": "Professionals",
       "agencies": "Vastgoedkantoren",
@@ -317,7 +325,6 @@
       "title": "Vind de woning die bij u past.",
       "description": "Huizen, appartementen, bouwgronden en nog veel meer in heel België, met virtuele rondleidingen en gecertificeerde EPC-attesten."
     },
-
     "search": {
       "buy": "Kopen",
       "rent": "Huren",
@@ -342,7 +349,6 @@
       "mapUnavailable": "De kaartweergave is nog niet beschikbaar.",
       "submit": "Zoeken"
     },
-
     "virtualTour": {
       "eyebrow": "Ontdek op een andere manier",
       "title": "Bezoek een woning alsof u er zelf bent.",
@@ -355,7 +361,6 @@
       "loading": "360°-rondleiding laden...",
       "error": "De 360°-rondleiding kan momenteel niet worden geladen."
     },
-
     "latest": {
       "eyebrow": "Vastgoedselectie",
       "title": "Ontdek de nieuwste panden",
@@ -370,7 +375,6 @@
       "loading": "Vastgoedadvertenties laden...",
       "apiError": "De vastgoedadvertenties kunnen momenteel niet worden geladen."
     },
-
     "notaries": {
       "eyebrow": "Vastgoedbegeleiding",
       "title": "Vind de notaris die u begeleidt.",
@@ -390,7 +394,6 @@
         "sophieSecondary": "Tweetalige begeleiding & investeringen"
       }
     },
-
     "map": {
       "eyebrow": "Slimme kaartweergave",
       "title": "Ontdek vastgoed bij u in de buurt",
@@ -416,7 +419,6 @@
       "apiError": "De panden kunnen momenteel niet worden geladen.",
       "noProperties": "Geen panden met een beschikbare locatie in deze regio."
     },
-
     "publish": {
       "badge": "Particulieren & Verhuurders",
       "title": "Wilt u een pand verkopen of verhuren?",
@@ -674,6 +676,96 @@
     "openLogin": "Meld u aan om uw favorieten te bekijken",
     "pagePending": "Mijn favorieten: {{count}}. De favorietenpagina is binnenkort beschikbaar."
   },
+  "account": {
+    "space": "Persoonlijke omgeving",
+    "navigation": {
+      "personal": "Mijn account"
+    },
+    "authentication": {
+      "title": "Aanmelden vereist",
+      "description": "Meld u aan om toegang te krijgen tot uw persoonlijke omgeving.",
+      "loading": "Uw sessie controleren...",
+      "error": "Uw sessie kan niet worden gecontroleerd."
+    }
+  },
+  "appointments": {
+    "title": "Mijn afspraken",
+    "description": "Bekijk en beheer uw bezichtigingsaanvragen.",
+    "upcoming": {
+      "title": "Mijn geplande bezichtigingen"
+    },
+    "stats": {
+      "upcoming": "Gepland",
+      "confirmed": "Bevestigd",
+      "pending": "In afwachting"
+    },
+    "filters": {
+      "all": "Alle",
+      "confirmed": "Bevestigd",
+      "pending": "In afwachting",
+      "upcoming": "Gepland",
+      "past": "Afgelopen",
+      "closed": "Geannuleerd / geweigerd"
+    },
+    "list": {
+      "loading": "Afspraken laden...",
+      "error": "De afspraken konden niet worden geladen.",
+      "emptyTitle": "Geen afspraken",
+      "emptyDescription": "U hebt geen bezichtigingen die aan dit filter voldoen."
+    },
+    "card": {
+      "property": "Vastgoed",
+      "advertiser": "Adverteerder",
+      "client": "Klant",
+      "unknownName": "Naam niet beschikbaar",
+      "viewProperty": "Bekijk het pand",
+      "unknownDate": "Datum niet beschikbaar",
+      "viewAppointment": "Bekijk afspraak",
+      "requestDetails": "Details van de aanvraag"
+    },
+    "status": {
+      "confirmed": "Bevestigd",
+      "pending": "In afwachting van bevestiging",
+      "refused": "Geweigerd",
+      "cancelled": "Geannuleerd",
+      "unknown": "Onbekende status"
+    },
+    "direction": {
+      "sent": "Verzonden aanvragen",
+      "received": "Ontvangen aanvragen"
+    },
+    "monthly": {
+      "count": "{{count}} bezichtigingen gepland deze maand",
+      "countOne": "{{count}} bezichtiging gepland deze maand"
+    },
+    "details": {
+      "title": "Afspraakdetails",
+      "close": "Sluiten"
+    },
+    "propertyTypes": {
+      "maison": "Huis",
+      "appartement": "Appartement",
+      "terrain": "Grond",
+      "villa": "Villa",
+      "duplex": "Duplex",
+      "studio": "Studio",
+      "penthouse": "Penthouse"
+    },
+    "view": {
+      "calendar": "Kalenderweergave",
+      "list": "Lijstweergave"
+    },
+    "calendar": {
+      "previous": "Vorige maand",
+      "next": "Volgende maand",
+      "today": "Vandaag",
+      "allDays": "Alle datums tonen",
+      "dayLabel": "{{date}}: {{count}} afspraken",
+      "selectedDate": "Afspraken op {{date}}",
+      "more": "+{{count}} meer",
+      "empty": "Geen afspraken op deze datum."
+    }
+  },
   "management": {
     "spaces": {
       "admin": "Administratie",
@@ -744,6 +836,9 @@
       "next": "Volgende pagina",
       "last": "Laatste pagina",
       "goToPage": "Ga naar pagina {{page}}"
+    },
+    "dropdown": {
+      "actions": "Acties"
     },
     "alert": {
       "dismiss": "Melding sluiten",

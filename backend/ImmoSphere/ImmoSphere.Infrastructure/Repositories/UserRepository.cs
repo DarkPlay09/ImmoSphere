@@ -4,6 +4,7 @@ using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
+using Microsoft.EntityFrameworkCore;
 
 namespace ImmoSphere.Infrastructure.Repositories;
 
@@ -137,5 +138,19 @@ public class UserRepository : IUserRepository
         // 3. Retourner le résultat de la vérification
         return result != PasswordVerificationResult.Failed;
     }
+    
+    public async Task<(string Prenom, string Nom)?> GetProfileNameAsync(
+        string identityUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var profil = await _context.Utilisateurs
+            .AsNoTracking()
+            .Where(u => u.IdentityUserId == identityUserId)
+            .Select(u => new { u.Prenom, u.Nom })
+            .FirstOrDefaultAsync(cancellationToken);
 
+        return profil is null
+            ? null
+            : (profil.Prenom, profil.Nom);
+    }
 }

@@ -1,0 +1,63 @@
+﻿@if (session.isAuthenticated() && session.user()) {
+  <app-management-layout
+    [sidebarOpen]="sidebarOpen()"
+    (sidebarCloseRequested)="closeSidebar()"
+  >
+    <app-management-header
+      management-header
+      spaceLabelKey="account.space"
+      [profileName]="profile().name"
+      [menuExpanded]="sidebarOpen()"
+      (menuToggleRequested)="toggleSidebar()"
+    />
+    <app-management-sidebar
+      management-sidebar
+      [profile]="profile()"
+      [sections]="sections"
+      [logoutPending]="logoutPending()"
+      (linkSelected)="closeSidebar()"
+      (logoutRequested)="logout()"
+    />
+    @if (logoutFailed()) {
+      <app-alert
+        class="account-layout__alert"
+        titleKey="navbar.logoutError"
+        tone="danger"
+        [dismissible]="true"
+        (dismissed)="logoutFailed.set(false)"
+      />
+    }
+    <router-outlet />
+    <app-management-footer management-footer />
+  </app-management-layout>
+} @else {
+  <main class="account-layout__session">
+    <a routerLink="/" class="account-layout__logo">
+      <img src="logo/logo-immosphere.png" alt="ImmoSphere" />
+    </a>
+    @switch (session.status()) {
+      @case ('anonymous') {
+        <div class="account-layout__session-card">
+          <h1>{{ 'account.authentication.title' | translate }}</h1>
+          <p>{{ 'account.authentication.description' | translate }}</p>
+          <a class="account-layout__login" routerLink="/register">
+            {{ 'navbar.login' | translate }}
+          </a>
+        </div>
+      }
+      @case ('error') {
+        <app-alert titleKey="account.authentication.error" tone="danger">
+          <app-action-button
+            alert-actions
+            labelKey="ui.alert.retry"
+            variant="secondary"
+            (actionRequested)="retrySession()"
+          />
+        </app-alert>
+      }
+      @default {
+        <app-loading-state labelKey="account.authentication.loading" />
+      }
+    }
+  </main>
+}

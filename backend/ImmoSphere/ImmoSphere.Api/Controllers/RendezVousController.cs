@@ -52,7 +52,8 @@ public sealed class RendezVousController : ControllerBase
 
     [HttpGet("mes-demandes")]
     public Task<IActionResult> GetMesDemandesAsync(
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        [FromQuery] bool aVenir = false)
     {
         return ExecuteAsync(async identityUserId =>
         {
@@ -61,7 +62,9 @@ public sealed class RendezVousController : ControllerBase
                     identityUserId,
                     cancellationToken);
 
-            return Ok(rendezVous.Select(ToDto).ToList());
+            return Ok(FiltrerRendezVous(rendezVous, aVenir)
+                .Select(ToDto)
+                .ToList());
         });
     }
 
@@ -71,7 +74,8 @@ public sealed class RendezVousController : ControllerBase
 
     [HttpGet("recus")]
     public Task<IActionResult> GetDemandesRecuesAsync(
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        [FromQuery] bool aVenir = false)
     {
         return ExecuteAsync(async identityUserId =>
         {
@@ -80,7 +84,9 @@ public sealed class RendezVousController : ControllerBase
                     identityUserId,
                     cancellationToken);
 
-            return Ok(rendezVous.Select(ToDto).ToList());
+            return Ok(FiltrerRendezVous(rendezVous, aVenir)
+                .Select(ToDto)
+                .ToList());
         });
     }
 
@@ -122,6 +128,26 @@ public sealed class RendezVousController : ControllerBase
 
             return MapTraitementResult(result);
         });
+    }
+
+    private static IEnumerable<RendezVousResume> FiltrerRendezVous(
+        IEnumerable<RendezVousResume> rendezVous,
+        bool aVenir)
+    {
+        if (!aVenir)
+        {
+            return rendezVous;
+        }
+
+        var maintenant = DateTime.UtcNow;
+
+        return rendezVous
+            .Where(r =>
+                r.DateHeureUtc > maintenant
+                && (r.Statut == StatutsRendezVous.Propose
+                    || r.Statut == StatutsRendezVous.Accepte))
+            .OrderBy(r => r.DateHeureUtc)
+            .ThenBy(r => r.Id);
     }
 
     // ==========================================
@@ -319,6 +345,14 @@ public sealed class RendezVousController : ControllerBase
             rendezVous.DureeMinutes,
             rendezVous.Statut,
             rendezVous.PrenomDemandeur,
-            rendezVous.NomDemandeur);
+            rendezVous.NomDemandeur,
+            rendezVous.PrenomAnnonceur,
+            rendezVous.NomAnnonceur,
+            rendezVous.ImagePrincipale,
+            rendezVous.TypeBien,
+            rendezVous.Localite,
+            rendezVous.CodePostal,
+            rendezVous.Rue,
+            rendezVous.Numero);
     }
 }

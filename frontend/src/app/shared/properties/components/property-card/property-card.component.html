@@ -1,5 +1,8 @@
 
-<article class="property-card">
+<a
+  class="property-card"
+  [routerLink]="['/properties', property().id]"
+>
 
   <div class="property-card__media">
 
@@ -48,7 +51,7 @@
       </p>
 
       <h3 class="property-card__title" [title]="property().title">
-        {{ property().title }}
+          {{ property().title }}
       </h3>
 
       <p class="property-card__location">
@@ -103,4 +106,4 @@
 
   </div>
 
-</article>
+</a>

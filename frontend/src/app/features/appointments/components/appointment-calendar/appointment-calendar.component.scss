@@ -1,0 +1,261 @@
+:host {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.appointment-calendar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__month {
+    margin: 0;
+    color: #1b1b20;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+
+  &__navigation-button,
+  &__today-button {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5dce6;
+    border-radius: 8px;
+    background: #fff;
+    color: #521453;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: #f1e8f4;
+    }
+  }
+
+  &__navigation-button {
+    width: 36px;
+    padding: 0;
+  }
+
+  &__today-button {
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  &__weekdays,
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  &__weekdays {
+    gap: 4px;
+
+    span {
+      padding: 6px;
+      color: #655a64;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      text-transform: capitalize;
+    }
+  }
+
+  &__grid {
+    overflow: hidden;
+    gap: 1px;
+    border: 1px solid #e5dce6;
+    border-radius: 8px;
+    background: #e5dce6;
+  }
+
+  &__day {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 112px;
+    padding: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    border: 0;
+    background: #fff;
+    color: #1b1b20;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: #f8f4fa;
+    }
+
+    &--outside {
+      background: #f5f2f9;
+      color: #a59ca5;
+      cursor: default;
+    }
+
+    &--selected {
+      box-shadow: inset 0 0 0 2px #521453;
+      background: #f1e8f4;
+    }
+
+    &--today .appointment-calendar__day-number {
+      border-radius: 50%;
+      background: #521453;
+      color: #fff;
+    }
+  }
+
+  &__day-number {
+    display: flex;
+    width: 26px;
+    height: 26px;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  &__events {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__event {
+    display: flex;
+    min-width: 0;
+    padding: 5px 6px;
+    align-items: center;
+    gap: 5px;
+    border-radius: 4px;
+    background: #f1e8f4;
+    color: #521453;
+    font-size: 10px;
+    line-height: 16px;
+
+    &[data-status='confirmed'] {
+      background: #e5f5eb;
+      color: #21633f;
+    }
+
+    &[data-status='pending'] {
+      background: #eae5cc;
+      color: #716533;
+    }
+
+    strong {
+      flex-shrink: 0;
+    }
+  }
+
+  &__event-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__more {
+    color: #655a64;
+    font-size: 11px;
+  }
+
+  &__count {
+    display: none;
+  }
+
+  &__reset {
+    align-self: flex-end;
+    padding: 6px 0;
+    border: 0;
+    background: transparent;
+    color: #521453;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  button:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid #521453;
+    outline-offset: -2px;
+  }
+}
+
+@container (max-width: 850px) {
+  .appointment-calendar {
+    &__day {
+      min-height: 76px;
+    }
+
+    &__event-title {
+      display: none;
+    }
+  }
+}
+
+@container (max-width: 500px) {
+  .appointment-calendar {
+    gap: 10px;
+
+    &__header {
+      flex-wrap: wrap;
+    }
+
+    &__navigation {
+      gap: 6px;
+    }
+
+    &__month {
+      font-size: 14px;
+    }
+
+    &__day {
+      min-height: 56px;
+      padding: 4px;
+      align-items: center;
+    }
+
+    &__events {
+      display: none;
+    }
+
+    &__count {
+      display: flex;
+      width: 20px;
+      height: 20px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #f1e8f4;
+      color: #521453;
+      font-size: 10px;
+      font-weight: 700;
+    }
+  }
+}

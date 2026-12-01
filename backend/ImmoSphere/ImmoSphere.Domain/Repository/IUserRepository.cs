@@ -15,4 +15,8 @@ public interface IUserRepository
     );
 
     Task<bool> CheckPassFor(string login, string password);
+    
+    Task<(string Prenom, string Nom)?> GetProfileNameAsync(
+        string identityUserId,
+        CancellationToken cancellationToken = default);
 }

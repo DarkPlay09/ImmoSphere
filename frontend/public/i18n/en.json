@@ -1,6 +1,7 @@
 {
   "navbar": {
     "account": "My account",
+    "mySpace": "My area",
     "retrySession": "Retry session check",
     "navigationLabel": "Main navigation",
     "logoAlt": "ImmoSphere — property listings",
@@ -30,14 +31,21 @@
   },
   "footer": {
     "description": "Belgium’s leading real estate platform. Transparency, notarial accuracy and certified transactions.",
-    "regions": { "brussels": "Brussels", "flanders": "Flanders", "wallonia": "Wallonia" },
+    "regions": {
+      "brussels": "Brussels",
+      "flanders": "Flanders",
+      "wallonia": "Wallonia"
+    },
     "about": {
       "title": "ImmoSphere",
       "aboutUs": "About us",
       "howItWorks": "How it works",
       "faq": "FAQ"
     },
-    "properties": { "title": "Real estate", "mapSearch": "Search on the map" },
+    "properties": {
+      "title": "Real estate",
+      "mapSearch": "Search on the map"
+    },
     "professionals": {
       "title": "Professionals",
       "agencies": "Real estate agencies",
@@ -318,7 +326,6 @@
       "title": "Find the property that's right for you.",
       "description": "Houses, apartments, plots of land and much more throughout Belgium, with virtual tours and certified energy assessments."
     },
-
     "search": {
       "buy": "Buy",
       "rent": "Rent",
@@ -343,7 +350,6 @@
       "mapUnavailable": "Map view is not yet available.",
       "submit": "Search"
     },
-
     "virtualTour": {
       "eyebrow": "Discover differently",
       "title": "Tour a property as if you were there.",
@@ -356,7 +362,6 @@
       "loading": "Loading the 360° tour...",
       "error": "Unable to load the 360° tour at the moment."
     },
-
     "latest": {
       "eyebrow": "Property selection",
       "title": "Discover the latest listings",
@@ -371,7 +376,6 @@
       "loading": "Loading property listings...",
       "apiError": "Unable to load property listings at the moment."
     },
-
     "notaries": {
       "eyebrow": "Real estate guidance",
       "title": "Find a notary to guide you.",
@@ -391,7 +395,6 @@
         "sophieSecondary": "Bilingual guidance & investments"
       }
     },
-
     "map": {
       "eyebrow": "Smart mapping",
       "title": "Explore properties around you",
@@ -417,7 +420,6 @@
       "apiError": "Unable to load properties at the moment.",
       "noProperties": "No properties with an available location in this region."
     },
-
     "publish": {
       "badge": "Individuals & Landlords",
       "title": "Want to sell or rent out a property?",
@@ -674,6 +676,96 @@
     "openLogin": "Sign in to access your favorites",
     "pagePending": "My favorites: {{count}}. The favorites page will be available soon."
   },
+  "account": {
+    "space": "Personal area",
+    "navigation": {
+      "personal": "My account"
+    },
+    "authentication": {
+      "title": "Sign-in required",
+      "description": "Sign in to access your personal area.",
+      "loading": "Checking your session...",
+      "error": "Unable to verify your session."
+    }
+  },
+  "appointments": {
+    "title": "My appointments",
+    "description": "View and manage your viewing requests.",
+    "upcoming": {
+      "title": "My upcoming visits"
+    },
+    "stats": {
+      "upcoming": "Upcoming",
+      "confirmed": "Confirmed",
+      "pending": "Pending"
+    },
+    "filters": {
+      "all": "All",
+      "confirmed": "Confirmed",
+      "pending": "Pending",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "closed": "Cancelled / declined"
+    },
+    "list": {
+      "loading": "Loading appointments...",
+      "error": "Unable to load appointments.",
+      "emptyTitle": "No appointments",
+      "emptyDescription": "You have no property visits matching this filter."
+    },
+    "card": {
+      "property": "Property",
+      "advertiser": "Advertiser",
+      "client": "Client",
+      "unknownName": "Name unavailable",
+      "viewProperty": "View property",
+      "unknownDate": "Date unavailable",
+      "viewAppointment": "View appointment",
+      "requestDetails": "Request details"
+    },
+    "status": {
+      "confirmed": "Confirmed",
+      "pending": "Awaiting confirmation",
+      "refused": "Declined",
+      "cancelled": "Cancelled",
+      "unknown": "Unknown status"
+    },
+    "direction": {
+      "sent": "Sent requests",
+      "received": "Received requests"
+    },
+    "monthly": {
+      "count": "{{count}} viewings scheduled this month",
+      "countOne": "{{count}} viewing scheduled this month"
+    },
+    "details": {
+      "title": "Appointment details",
+      "close": "Close"
+    },
+    "propertyTypes": {
+      "maison": "House",
+      "appartement": "Apartment",
+      "terrain": "Land",
+      "villa": "Villa",
+      "duplex": "Duplex",
+      "studio": "Studio",
+      "penthouse": "Penthouse"
+    },
+    "view": {
+      "calendar": "Calendar view",
+      "list": "List view"
+    },
+    "calendar": {
+      "previous": "Previous month",
+      "next": "Next month",
+      "today": "Today",
+      "allDays": "Show all dates",
+      "dayLabel": "{{date}}: {{count}} appointments",
+      "selectedDate": "Appointments on {{date}}",
+      "more": "+{{count}} more",
+      "empty": "No appointments on this date."
+    }
+  },
   "management": {
     "spaces": {
       "admin": "Administration",
@@ -744,6 +836,9 @@
       "next": "Next page",
       "last": "Last page",
       "goToPage": "Go to page {{page}}"
+    },
+    "dropdown": {
+      "actions": "Actions"
     },
     "alert": {
       "dismiss": "Dismiss alert",
