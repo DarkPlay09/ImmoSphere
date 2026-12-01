@@ -23,4 +23,7 @@ public class RendezVousEntity
 
     public int? StatutRendezVousId { get; set; }
     public StatutRendezVousEntity? StatutRendezVous { get; set; }
+    
+    public ICollection<DemandeModificationRendezVousEntity> DemandesModification { get; set; }
+        = new List<DemandeModificationRendezVousEntity>();
 }
