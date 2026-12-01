@@ -523,7 +523,8 @@
     },
     "agent": {
       "title": "Immobilienmakler",
-      "description": "Kontakt- und Berufsinformationen des Maklers werden hier angezeigt."
+      "description": "Kontakt- und Berufsinformationen des Maklers werden hier angezeigt.",
+      "sendEmail": "Verkäufer kontaktieren"
     },
     "reviews": {
       "title": "Aktuelle Käuferbewertungen"

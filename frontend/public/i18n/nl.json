@@ -523,7 +523,8 @@
     },
     "agent": {
       "title": "Makelaar van het pand",
-      "description": "De contact- en beroepsgegevens van de makelaar worden hier weergegeven."
+      "description": "De contact- en beroepsgegevens van de makelaar worden hier weergegeven.",
+      "sendEmail": "Neem contact op met de verkoper"
     },
     "reviews": {
       "title": "Recente beoordelingen van kopers"
