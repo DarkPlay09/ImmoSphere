@@ -783,7 +783,15 @@
     },
     "details": {
       "title": "Afspraakdetails",
-      "close": "Sluiten"
+      "close": "Sluiten",
+      "subtitle": "Bezichtiging",
+      "dateTime": "Datum en tijd",
+      "duration": "Geschatte duur",
+      "minutes": "{{count}} min",
+      "method": "Type bezichtiging",
+      "onSite": "Bezichtiging ter plaatse",
+      "adviceTitle": "Bezichtigingstips",
+      "adviceDescription": "Bereid uw vragen over het pand voor de bezichtiging voor."
     },
     "propertyTypes": {
       "maison": "Huis",
@@ -807,6 +815,27 @@
       "selectedDate": "Afspraken op {{date}}",
       "more": "+{{count}} meer",
       "empty": "Geen afspraken op deze datum."
+    },
+    "reschedule": {
+      "title": "Bezichtiging verplaatsen",
+      "action": "Verplaatsen",
+      "description": "Selecteer een nieuw tijdslot uit de beschikbare bezichtigingen.",
+      "currentSlot": "Huidig tijdslot",
+      "newSlot": "Voorgesteld nieuw tijdslot",
+      "submit": "Dit tijdslot voorstellen",
+      "back": "Terug naar details",
+      "keepOriginal": "Uw oorspronkelijke afspraak blijft bevestigd totdat het nieuwe tijdslot wordt aanvaard.",
+      "pending": "Wijziging in afwachting van antwoord",
+      "expires": "Antwoord verwacht vóór {{date}}",
+      "loadError": "Wijzigingsverzoeken konden niet worden geladen.",
+      "successTitle": "Voorstel verzonden",
+      "successDescription": "Het nieuwe tijdslot is voorlopig gereserveerd in afwachting van het antwoord van de andere deelnemer.",
+      "errors": {
+        "generic": "De wijziging kon niet worden voorgesteld.",
+        "pending": "Er is al een wijziging in behandeling.",
+        "deadline": "Deze afspraak kan niet meer worden verplaatst.",
+        "newSlotTooClose": "Het nieuwe tijdslot moet meer dan 24 uur in de toekomst liggen."
+      }
     }
   },
   "management": {

@@ -1002,6 +1002,14 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime?>("AnnuleLeUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("annule_le_utc");
+
+                    b.Property<int?>("AnnuleParId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_utilisateur_annulation");
+
                     b.Property<int?>("BienId")
                         .HasColumnType("integer")
                         .HasColumnName("id_bien");
@@ -1018,6 +1026,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("duree_minutes");
 
+                    b.Property<string>("MotifAnnulation")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("motif_annulation");
+
                     b.Property<int?>("ProposeParId")
                         .HasColumnType("integer")
                         .HasColumnName("id_utilisateur_proposeur");
@@ -1027,6 +1040,8 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnName("id_statut");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AnnuleParId");
 
                     b.HasIndex("BienId");
 
@@ -1805,6 +1820,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.RendezVousEntity", b =>
                 {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "AnnulePar")
+                        .WithMany()
+                        .HasForeignKey("AnnuleParId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", "Bien")
                         .WithMany("RendezVous")
                         .HasForeignKey("BienId")
@@ -1824,6 +1844,8 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .WithMany("RendezVous")
                         .HasForeignKey("StatutRendezVousId")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("AnnulePar");
 
                     b.Navigation("Bien");
 

@@ -22,7 +22,7 @@ import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { ActionButtonComponent } from '../../../../shared/ui/action-button/action-button.component';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
-import { ModalComponent } from '../../../../shared/ui/modal/modal.component';
+import { AppointmentDetailsDrawerComponent } from '../../components/appointment-details-drawer/appointment-details-drawer.component';
 
 import { AppointmentCardComponent } from '../../components/appointment-card/appointment-card.component';
 import { AppointmentCalendarComponent } from '../../components/appointment-calendar/appointment-calendar.component';
@@ -54,7 +54,7 @@ type AppointmentView = 'list' | 'calendar';
     ActionButtonComponent,
     EmptyStateComponent,
     LoadingStateComponent,
-    ModalComponent,
+    AppointmentDetailsDrawerComponent,
     AppointmentCardComponent,
     AppointmentCalendarComponent,
   ],

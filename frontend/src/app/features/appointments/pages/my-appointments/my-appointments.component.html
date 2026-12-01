@@ -97,22 +97,10 @@
     </div>
   }
 </div>
-<app-modal
-  [open]="selectedAppointment() !== null"
-  titleKey="appointments.details.title"
-  size="lg"
-  (closeRequested)="closeDetails()"
->
-  @if (selectedAppointment(); as appointment) {
-    <app-appointment-card
-      [appointment]="appointment"
-      [showDetails]="false"
-    />
-  }
-  <app-action-button
-    modal-footer
-    labelKey="appointments.details.close"
-    variant="secondary"
-    (actionRequested)="closeDetails()"
+@if (selectedAppointment(); as appointment) {
+  <app-appointment-details-drawer
+    [appointment]="appointment"
+    (closeRequested)="closeDetails()"
+    (changed)="loadAppointments()"
   />
-</app-modal>
+}

@@ -783,7 +783,15 @@
     },
     "details": {
       "title": "Appointment details",
-      "close": "Close"
+      "close": "Close",
+      "subtitle": "Property viewing",
+      "dateTime": "Date and time",
+      "duration": "Estimated duration",
+      "minutes": "{{count}} min",
+      "method": "Viewing method",
+      "onSite": "In-person viewing",
+      "adviceTitle": "Viewing tips",
+      "adviceDescription": "Prepare your questions about the property before your viewing."
     },
     "propertyTypes": {
       "maison": "House",
@@ -807,6 +815,27 @@
       "selectedDate": "Appointments on {{date}}",
       "more": "+{{count}} more",
       "empty": "No appointments on this date."
+    },
+    "reschedule": {
+      "title": "Reschedule the viewing",
+      "action": "Reschedule",
+      "description": "Select a new time slot from the available property viewings.",
+      "currentSlot": "Current time slot",
+      "newSlot": "Proposed new time slot",
+      "submit": "Propose this time slot",
+      "back": "Back to details",
+      "keepOriginal": "Your original appointment remains confirmed until the new time slot is accepted.",
+      "pending": "Modification awaiting response",
+      "expires": "Response expected before {{date}}",
+      "loadError": "Unable to load modification requests.",
+      "successTitle": "Proposal sent",
+      "successDescription": "The new time slot is temporarily reserved pending the other participant’s response.",
+      "errors": {
+        "generic": "Unable to propose the modification.",
+        "pending": "A modification is already pending.",
+        "deadline": "This appointment can no longer be rescheduled.",
+        "newSlotTooClose": "The new time slot must be more than 24 hours away."
+      }
     }
   },
   "management": {

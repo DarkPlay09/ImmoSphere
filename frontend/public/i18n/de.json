@@ -783,7 +783,15 @@
     },
     "details": {
       "title": "Termindetails",
-      "close": "Schließen"
+      "close": "Schließen",
+      "subtitle": "Immobilienbesichtigung",
+      "dateTime": "Datum und Uhrzeit",
+      "duration": "Geschätzte Dauer",
+      "minutes": "{{count}} Min.",
+      "method": "Besichtigungsart",
+      "onSite": "Besichtigung vor Ort",
+      "adviceTitle": "Besichtigungstipps",
+      "adviceDescription": "Bereiten Sie Ihre Fragen zur Immobilie vor der Besichtigung vor."
     },
     "propertyTypes": {
       "maison": "Haus",
@@ -807,6 +815,27 @@
       "selectedDate": "Termine am {{date}}",
       "more": "+{{count}} weitere",
       "empty": "Keine Termine an diesem Datum."
+    },
+    "reschedule": {
+      "title": "Besichtigung verschieben",
+      "action": "Verschieben",
+      "description": "Wählen Sie einen neuen Termin aus den verfügbaren Zeitfenstern.",
+      "currentSlot": "Aktueller Termin",
+      "newSlot": "Vorgeschlagener neuer Termin",
+      "submit": "Diesen Termin vorschlagen",
+      "back": "Zurück zu den Details",
+      "keepOriginal": "Ihr ursprünglicher Termin bleibt bestätigt, bis der neue Termin angenommen wird.",
+      "pending": "Änderung wartet auf Antwort",
+      "expires": "Antwort erwartet bis {{date}}",
+      "loadError": "Änderungsanfragen konnten nicht geladen werden.",
+      "successTitle": "Vorschlag gesendet",
+      "successDescription": "Der neue Termin ist bis zur Antwort des anderen Teilnehmers vorläufig reserviert.",
+      "errors": {
+        "generic": "Die Änderung konnte nicht vorgeschlagen werden.",
+        "pending": "Eine Änderungsanfrage ist bereits offen.",
+        "deadline": "Dieser Termin kann nicht mehr verschoben werden.",
+        "newSlotTooClose": "Der neue Termin muss mehr als 24 Stunden in der Zukunft liegen."
+      }
     }
   },
   "management": {
