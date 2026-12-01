@@ -13,6 +13,41 @@ const { addEventListener, destroyViewer, setPanorama, toggleFullscreen, viewerCo
     viewerConstructor: vi.fn(),
   }));
 
+const { gyroscopeAddEventListener, gyroscopeIsEnabled, gyroscopeStart, gyroscopeStop } = vi.hoisted(
+  () => ({
+    gyroscopeAddEventListener: vi.fn(),
+    gyroscopeIsEnabled: vi.fn(),
+    gyroscopeStart: vi.fn(),
+    gyroscopeStop: vi.fn(),
+  }),
+);
+
+function dispatchOrientation(alpha: number | null): void {
+  const event = new Event('deviceorientation') as DeviceOrientationEvent;
+
+  Object.defineProperties(event, {
+    alpha: { value: alpha },
+    beta: { value: null },
+    gamma: { value: null },
+    absolute: { value: false },
+  });
+
+  window.dispatchEvent(event);
+}
+
+vi.mock('@photo-sphere-viewer/gyroscope-plugin', () => ({
+  events: {
+    GyroscopeUpdatedEvent: {
+      type: 'gyroscope-updated',
+    },
+  },
+  GyroscopePlugin: class {
+    static withConfig(config: unknown): unknown[] {
+      return [this, config];
+    }
+  },
+}));
+
 vi.mock('@photo-sphere-viewer/core', () => ({
   events: {
     FullscreenEvent: {
@@ -42,6 +77,15 @@ vi.mock('@photo-sphere-viewer/core', () => ({
     toggleFullscreen(): void {
       toggleFullscreen();
     }
+
+    getPlugin(): object {
+      return {
+        addEventListener: gyroscopeAddEventListener,
+        isEnabled: gyroscopeIsEnabled,
+        start: gyroscopeStart,
+        stop: gyroscopeStop,
+      };
+    }
   },
 }));
 
@@ -55,6 +99,17 @@ describe('PropertyVirtualTourComponent', () => {
     setPanorama.mockResolvedValue(true);
     toggleFullscreen.mockClear();
     viewerConstructor.mockClear();
+    gyroscopeAddEventListener.mockClear();
+    gyroscopeIsEnabled.mockReset();
+    gyroscopeIsEnabled.mockReturnValue(false);
+    gyroscopeStart.mockReset();
+    gyroscopeStart.mockResolvedValue(undefined);
+    gyroscopeStop.mockClear();
+
+    Object.defineProperty(window, 'DeviceOrientationEvent', {
+      configurable: true,
+      value: class extends Event {},
+    });
 
     await TestBed.configureTestingModule({
       imports: [PropertyVirtualTourComponent],
@@ -258,5 +313,101 @@ describe('PropertyVirtualTourComponent', () => {
     fullscreenButton.click();
 
     expect(toggleFullscreen).toHaveBeenCalledTimes(1);
+  });
+
+  it('active le gyroscope uniquement après une action utilisateur', async () => {
+    fixture.componentRef.setInput('views', [
+      {
+        libelle: 'Séjour',
+        url: '/images/properties/1/360/sejour.jpg',
+        ordre: 1,
+        texteAlternatif: 'Vue panoramique du séjour',
+      },
+    ]);
+    fixture.detectChanges();
+    dispatchOrientation(0);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(gyroscopeStart).not.toHaveBeenCalled();
+
+    const gyroscopeButton: HTMLButtonElement = fixture.nativeElement.querySelector(
+      '.virtual-tour__gyroscope',
+    );
+    gyroscopeButton.click();
+    await Promise.resolve();
+    dispatchOrientation(0);
+    await fixture.whenStable();
+
+    expect(gyroscopeStart).toHaveBeenCalledWith('smooth');
+    expect(fixture.componentInstance.gyroscopeSupport()).toBe('supported');
+  });
+
+  it('affiche un message lorsque la permission du gyroscope est refusée', async () => {
+    gyroscopeStart.mockRejectedValueOnce(new Error('permission refusée'));
+    fixture.componentRef.setInput('views', [
+      {
+        libelle: 'Séjour',
+        url: '/images/properties/1/360/sejour.jpg',
+        ordre: 1,
+        texteAlternatif: 'Vue panoramique du séjour',
+      },
+    ]);
+    fixture.detectChanges();
+    dispatchOrientation(0);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const gyroscopeButton: HTMLButtonElement = fixture.nativeElement.querySelector(
+      '.virtual-tour__gyroscope',
+    );
+    gyroscopeButton.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.gyroscopePermissionDenied()).toBe(true);
+    expect(fixture.nativeElement.querySelector('.virtual-tour__gyroscope-error')).not.toBeNull();
+  });
+
+  it('grise le gyroscope et explique son indisponibilité lorsque les données sont nulles', async () => {
+    vi.useFakeTimers();
+
+    try {
+      fixture.componentRef.setInput('views', [
+        {
+          libelle: 'Séjour',
+          url: '/images/properties/1/360/sejour.jpg',
+          ordre: 1,
+          texteAlternatif: 'Vue panoramique du séjour',
+        },
+      ]);
+      fixture.detectChanges();
+      dispatchOrientation(null);
+
+      await vi.advanceTimersByTimeAsync(3000);
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.gyroscopeSupport()).toBe('unsupported');
+      const gyroscopeButton: HTMLButtonElement = fixture.nativeElement.querySelector(
+        '.virtual-tour__gyroscope',
+      );
+
+      expect(gyroscopeButton).not.toBeNull();
+      expect(gyroscopeButton.classList).toContain('virtual-tour__gyroscope--unavailable');
+
+      gyroscopeButton.click();
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.gyroscopeDataUnavailable()).toBe(true);
+      expect(fixture.nativeElement.querySelector('.virtual-tour__gyroscope-error')).not.toBeNull();
+
+      await vi.advanceTimersByTimeAsync(3300);
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.gyroscopeDataUnavailable()).toBe(false);
+      expect(fixture.nativeElement.querySelector('.virtual-tour__gyroscope-error')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

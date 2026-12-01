@@ -72,6 +72,17 @@
                   "with": "environments/environments.development.ts"
                 }
               ]
+            },
+            "mobile": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "environments/environments.ts",
+                  "with": "environments/environments.mobile.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -84,6 +95,19 @@
             },
             "development": {
               "buildTarget": "frontend:build:development"
+            },
+            "mobile": {
+              "buildTarget": "frontend:build:mobile",
+              "host": "0.0.0.0",
+              "proxyConfig": "proxy.mobile.json"
+            },
+            "mobile-https": {
+              "buildTarget": "frontend:build:mobile",
+              "host": "0.0.0.0",
+              "proxyConfig": "proxy.mobile.json",
+              "ssl": true,
+              "sslCert": "certificates/immosphere-mobile.pem",
+              "sslKey": "certificates/immosphere-mobile-key.pem"
             }
           },
           "defaultConfiguration": "development"
