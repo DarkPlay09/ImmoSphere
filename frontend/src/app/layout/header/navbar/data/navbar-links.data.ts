@@ -5,13 +5,13 @@ export const NAVBAR_LINKS: NavbarLink[] = [
     id: 'buy',
     label: 'Acheter',
     route: '/properties',
-    queryParams: { transaction: 'sale' },
+    queryParams: { transactionType: 'sale' },
   },
   {
     id: 'rent',
     label: 'Louer',
     route: '/properties',
-    queryParams: { transaction: 'rent' },
+    queryParams: { transactionType: 'rent' },
   },
   {
     id: 'agencies',
