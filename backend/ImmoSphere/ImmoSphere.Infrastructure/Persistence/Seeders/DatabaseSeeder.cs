@@ -378,6 +378,18 @@ public static class DatabaseSeeder
             }
         };
 
+        var datePublicationInitiale =
+            new DateTime(2026, 11, 1, 10, 0, 0, DateTimeKind.Utc);
+
+        for (int index = 0; index < biensDemo.Count; index++)
+        {
+            if (biensDemo[index].StatutPublication == StatutAnnonce.Publiee)
+            {
+                biensDemo[index].DatePublication =
+                    datePublicationInitiale.AddDays(index);
+            }
+        }
+
         foreach (var bien in biensDemo)
         {
             var existant = await db.Biens.FirstOrDefaultAsync(x => x.Titre == bien.Titre);
@@ -397,6 +409,7 @@ public static class DatabaseSeeder
                 existant.Province ??= bien.Province;
                 existant.TypeConfiguration ??= bien.TypeConfiguration;
                 existant.TypeChauffage ??= bien.TypeChauffage;
+                existant.DatePublication ??= bien.DatePublication;
 
                 existant.Etage = bien.Etage;
                 existant.NbEtage = bien.NbEtage;

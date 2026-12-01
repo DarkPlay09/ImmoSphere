@@ -34,10 +34,8 @@ public sealed class BiensListeController : ControllerBase
                 b.StatutPublication == StatutAnnonce.Publiee &&
                 b.Prix != null)
 
-            // Le modèle actuel ne possède pas encore
-            // de date de publication.
-            // L'ID est un ordre provisoire.
-            .OrderByDescending(b => b.Id)
+            .OrderByDescending(b => b.DatePublication)
+            .ThenByDescending(b => b.Id)
             .Take(12)
 
             .Select(b => new BienResumeResponseDto

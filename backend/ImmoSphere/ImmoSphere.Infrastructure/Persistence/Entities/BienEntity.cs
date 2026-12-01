@@ -39,6 +39,7 @@ public class BienEntity
     public bool? ACheminee { get; set; }
 
     public StatutAnnonce StatutPublication { get; set; } = StatutAnnonce.Brouillon;
+    public DateTime? DatePublication { get; set; }
     public bool? EstAdresseConfidentielle { get; set; }
 
     // Relations EF Core (choix à vérifier contre le MLD Looping)

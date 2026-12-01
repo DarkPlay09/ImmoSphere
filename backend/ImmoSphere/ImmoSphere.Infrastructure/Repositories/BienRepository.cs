@@ -325,9 +325,10 @@ public class BienRepository : IBienRepository
                 .ThenByDescending(b => b.SurfaceHab)
                 .ThenBy(b => b.Id),
 
-            // Tri technique par identifiant décroissant.
-            // TODO : À remplacer par une date lorsque la date de publication sera disponible.
-            _ => query.OrderByDescending(b => b.Id)
+            // Le contrat API conserve la valeur "id-desc" pour le tri "Plus récentes".
+            _ => query
+                .OrderByDescending(b => b.DatePublication)
+                .ThenByDescending(b => b.Id)
         };
     }
 

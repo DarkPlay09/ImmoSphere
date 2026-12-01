@@ -68,6 +68,7 @@ public static class BienMapper
 
 
         result.StatutPublication = entity.StatutPublication;
+        result.DatePublication = entity.DatePublication;
         result.AdresseConfidentielle =
             entity.EstAdresseConfidentielle ?? false;
 

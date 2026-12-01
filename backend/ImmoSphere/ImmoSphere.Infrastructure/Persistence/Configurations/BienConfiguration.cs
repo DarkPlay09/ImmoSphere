@@ -9,8 +9,9 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
 {
     public void Configure(EntityTypeBuilder<BienEntity> builder)
     {
-        builder.ToTable("bien", table => table.HasCheckConstraint
-        (
+        builder.ToTable("bien", table =>
+        {
+            table.HasCheckConstraint(
                 "CK_bien_statut_publication",
                 """
                 statut_publication IN (
@@ -19,8 +20,15 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
                     'Retiree',
                     'RetireeParModeration'
                 )
+                """);
+
+            table.HasCheckConstraint(
+                "CK_bien_annonce_publiee_datee",
                 """
-        ));
+                statut_publication <> 'Publiee'
+                OR date_publication IS NOT NULL
+                """);
+        });
 
         builder.HasKey(e => e.Id);
         builder.Property(e => e.Id).HasColumnName("id_bien").ValueGeneratedOnAdd();
@@ -60,6 +68,9 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
             .HasMaxLength(30)
             .HasDefaultValue(StatutAnnonce.Brouillon)
             .IsRequired();
+        builder.Property(e => e.DatePublication)
+            .HasColumnName("date_publication")
+            .HasColumnType("timestamp with time zone");
         builder.Property(e => e.EstAdresseConfidentielle).HasColumnName("est_adresse_confidentielle");
 
         // Associations et clés étrangères
