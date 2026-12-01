@@ -199,6 +199,32 @@ public class RendezVousService : IRendezVousService
             accepter,
             cancellationToken);
     }
+    
+    public Task<StatutAnnulationRendezVous> AnnulerAsync(
+        string identityUserId,
+        int rendezVousId,
+        string? motif,
+        CancellationToken cancellationToken = default)
+    {
+        ValidateIdentity(identityUserId);
+        ValidateId(rendezVousId, nameof(rendezVousId));
+
+        motif = string.IsNullOrWhiteSpace(motif)
+            ? null
+            : motif.Trim();
+
+        if (motif is not null && motif.Length > 500)
+        {
+            return Task.FromResult(
+                StatutAnnulationRendezVous.MotifInvalide);
+        }
+
+        return _rendezVousRepository.AnnulerAsync(
+            identityUserId,
+            rendezVousId,
+            motif,
+            cancellationToken);
+    }
 
     private static void ValidateIdentity(
         string identityUserId)

@@ -220,6 +220,24 @@ public sealed class RendezVousController : ControllerBase
             return MapTraitementModificationResult(resultat);
         });
     }
+    
+    [HttpPut("{id:int}/annuler")]
+    public Task<IActionResult> AnnulerAsync(
+        int id,
+        [FromBody] AnnulationRendezVousRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        return ExecuteAsync(async identityUserId =>
+        {
+            var resultat = await _service.AnnulerAsync(
+                identityUserId,
+                id,
+                request.Motif,
+                cancellationToken);
+
+            return MapAnnulationResult(resultat);
+        });
+    }
 
     private static IEnumerable<RendezVousResume> FiltrerRendezVous(
         IEnumerable<RendezVousResume> rendezVous,
@@ -571,6 +589,51 @@ private IActionResult MapTraitementModificationResult(
 
         _ => throw new InvalidOperationException(
             "Résultat de traitement inattendu.")
+    };
+
+    return StatusCode(statusCode, new { code, message });
+}
+
+private IActionResult MapAnnulationResult(
+    StatutAnnulationRendezVous resultat)
+{
+    if (resultat == StatutAnnulationRendezVous.Annule)
+    {
+        return NoContent();
+    }
+
+    var (statusCode, code, message) = resultat switch
+    {
+        StatutAnnulationRendezVous.Introuvable =>
+            (404, "appointment_not_found",
+                "Le rendez-vous est introuvable."),
+
+        StatutAnnulationRendezVous.Interdit =>
+            (403, "access_denied",
+                "Vous ne pouvez pas annuler ce rendez-vous."),
+
+        StatutAnnulationRendezVous.DemandeurIntrouvable =>
+            (403, "user_profile_not_found",
+                "Profil utilisateur introuvable."),
+
+        StatutAnnulationRendezVous.EtatInvalide =>
+            (409, "invalid_appointment_state",
+                "Ce rendez-vous ne peut pas être annulé."),
+
+        StatutAnnulationRendezVous.DelaiDepasse =>
+            (409, "cancellation_deadline_exceeded",
+                "La visite a déjà commencé."),
+
+        StatutAnnulationRendezVous.CreneauIndisponible =>
+            (409, "slot_unavailable",
+                "Les créneaux associés ne peuvent pas être libérés."),
+
+        StatutAnnulationRendezVous.MotifInvalide =>
+            (400, "invalid_cancellation_reason",
+                "Le motif ne peut pas dépasser 500 caractères."),
+
+        _ => throw new InvalidOperationException(
+            "Résultat d'annulation inattendu.")
     };
 
     return StatusCode(statusCode, new { code, message });

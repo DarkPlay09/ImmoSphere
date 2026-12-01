@@ -48,4 +48,10 @@ public interface IRendezVousRepository
 
     Task<IReadOnlyList<int>> ExpirerModificationsAsync(
         CancellationToken cancellationToken = default);
+    
+    Task<StatutAnnulationRendezVous> AnnulerAsync(
+        string identityUserId,
+        int rendezVousId,
+        string? motif,
+        CancellationToken cancellationToken = default);
 }

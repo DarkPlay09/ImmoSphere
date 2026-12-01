@@ -279,7 +279,7 @@ public partial class RendezVousRepository
 
     private async Task<bool> CreneauUtiliseParAutreAsync(
         int disponibiliteId,
-        int demandeExclueId,
+        int? demandeExclueId,
         int? rendezVousExcluId,
         CancellationToken cancellationToken)
     {

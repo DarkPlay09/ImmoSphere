@@ -26,4 +26,12 @@ public class RendezVousEntity
     
     public ICollection<DemandeModificationRendezVousEntity> DemandesModification { get; set; }
         = new List<DemandeModificationRendezVousEntity>();
+    
+    public DateTime? AnnuleLeUtc { get; set; }
+
+    public string? MotifAnnulation { get; set; }
+
+    public int? AnnuleParId { get; set; }
+
+    public UtilisateurEntity? AnnulePar { get; set; }
 }
