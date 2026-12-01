@@ -45,6 +45,9 @@ public class Bien
     public string Province { get; set; }
     public string TypeChauffage { get; set; }
     // public User Publicator { get; set; } Todo : décommenter quand se sera mis en place
+
+    public string? EmailContact { get; set; }
+
     public IList<ImageBien> Images { get; set; } = new List<ImageBien>();
     public IList<Vue360Bien> Vues360 { get; set; } = new List<Vue360Bien>();
     public IList<RendezVous>  RendezVous { get; set; }

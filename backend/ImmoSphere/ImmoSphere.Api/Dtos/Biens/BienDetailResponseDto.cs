@@ -45,4 +45,6 @@ public sealed class BienDetailResponseDto
 
     public IReadOnlyList<string> InformationsAnnexes { get; init; }
         = Array.Empty<string>();
+
+    public string? EmailContact { get; init; }
 }
