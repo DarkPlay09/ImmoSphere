@@ -811,5 +811,86 @@
       "loadError": "Die Bewertungen können derzeit nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
       "retry": "Erneut versuchen"
     }
+  },
+  "mesAvis": {
+    "eyebrow": "Kundenbereich",
+    "title": "Meine Bewertungen",
+    "subtitle": "Finden Sie die von Ihnen gekauften Immobilien und teilen Sie Ihre Erfahrung.",
+    "stats": {
+      "purchased": "Gekaufte Immobilien",
+      "purchasedTag": "Abgeschlossen",
+      "toReview": "Zu bewerten",
+      "toReviewTag": "Ausstehend",
+      "published": "Veröffentlichte Bewertungen",
+      "publishedTag": "Geteilt"
+    },
+    "toReview": {
+      "title": "Zu bewertende Immobilien",
+      "subtitle": "Bewerten Sie die Immobilien, die Sie gekauft haben.",
+      "count": "{{count}} Immobilien ausstehend",
+      "countOne": "1 Immobilie ausstehend",
+      "empty": "Alle Ihre Käufe haben bereits eine Bewertung."
+    },
+    "published": {
+      "title": "Meine veröffentlichten Bewertungen",
+      "subtitle": "Sehen Sie die Bewertungen, die Sie bereits abgegeben haben.",
+      "count": "{{count}} aktive Bewertungen",
+      "countOne": "1 aktive Bewertung",
+      "empty": "Sie haben noch keine Bewertung veröffentlicht."
+    },
+    "card": {
+      "purchaseDone": "Kauf abgeschlossen",
+      "purchasedOn": "Gekauft am {{date}}",
+      "noReview": "Keine Bewertung veröffentlicht",
+      "prompt": "Teilen Sie Ihre Erfahrung mit dem Verkäufer dieser Immobilie.",
+      "giveReview": "Bewertung abgeben",
+      "publishedOn": "Veröffentlicht am {{date}}",
+      "ratingOutOf": "{{rating}} / {{max}}",
+      "certified": "Bewertung eines verifizierten Käufers",
+      "comment": "„{{comment}}“",
+      "viewProperty": "Immobilie ansehen",
+      "delete": "Meine Bewertung löschen",
+      "deleteLabel": "Meine Bewertung zu „{{title}}“ löschen",
+      "deleting": "Wird gelöscht…"
+    },
+    "form": {
+      "comment": "Ihre Nachricht",
+      "commentPlaceholder": "Beschreiben Sie Ihre Erfahrung mit dem Verkäufer…",
+      "rating": "Ihre Bewertung",
+      "ratingPlaceholder": "Bewertung wählen",
+      "ratingOption": "{{rating}} von 5",
+      "publish": "Veröffentlichen",
+      "publishing": "Wird veröffentlicht…",
+      "errors": {
+        "commentRequired": "Die Nachricht ist erforderlich.",
+        "commentTooLong": "Die Nachricht darf höchstens {{max}} Zeichen lang sein.",
+        "ratingRequired": "Wählen Sie eine Bewertung von 1 bis 5."
+      }
+    },
+    "states": {
+      "loading": "Ihre Käufe werden geladen…",
+      "loadError": "Ihre Käufe konnten nicht geladen werden.",
+      "loadErrorDetail": "Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "retry": "Erneut versuchen",
+      "unauthenticated": "Melden Sie sich an, um Ihre Käufe zu sehen und Bewertungen zu veröffentlichen.",
+      "login": "Anmelden",
+      "empty": "Sie haben noch keine Immobilie gekauft.",
+      "emptyDetail": "Ihre Käufe erscheinen hier und Sie können deren Verkäufer bewerten."
+    },
+    "announce": {
+      "published": "Ihre Bewertung zu „{{title}}“ ist veröffentlicht.",
+      "deleted": "Ihre Bewertung zu „{{title}}“ ist gelöscht."
+    },
+    "errors": {
+      "AVIS_COMMENT_REQUIRED": "Die Nachricht ist erforderlich.",
+      "AVIS_COMMENT_TOO_LONG": "Die Nachricht ist zu lang.",
+      "AVIS_RATING_INVALID": "Wählen Sie eine Bewertung von 1 bis 5.",
+      "VENTE_NOT_FOUND": "Dieser Kauf wurde nicht gefunden.",
+      "AVIS_ALREADY_EXISTS": "Sie haben für diesen Kauf bereits eine Bewertung veröffentlicht.",
+      "AVIS_NOT_FOUND": "Diese Bewertung wurde bereits gelöscht.",
+      "AUTHENTICATION_REQUIRED": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+      "network": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "unexpected": "Ein unerwarteter Fehler ist aufgetreten. Versuchen Sie es später erneut."
+    }
   }
 }

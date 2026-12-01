@@ -109,6 +109,13 @@ export const routes: Routes = [
             (m) => m.FaqComponent,
           ),
       },
+      {
+        path: 'mon-espace/avis',
+        loadComponent: () =>
+          import('./features/mes-avis/pages/mes-avis/mes-avis-page.component').then(
+            (m) => m.MesAvisPageComponent,
+          ),
+      },
     ],
   },
 ];

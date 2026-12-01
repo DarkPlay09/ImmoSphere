@@ -1,0 +1,47 @@
+<article class="avis-publie">
+  <header class="avis-publie__top">
+    <div class="avis-publie__heading">
+      <h3 class="avis-publie__title">{{ achat().bien.title }}</h3>
+      <span class="avis-publie__badge">{{ 'mesAvis.card.purchaseDone' | translate }}</span>
+    </div>
+    <span class="avis-publie__date">
+      <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
+      {{ 'mesAvis.card.publishedOn' | translate: { date: publishedOn() } }}
+    </span>
+  </header>
+
+  <div class="avis-publie__review">
+    <div class="avis-publie__rating">
+      <app-avis-stars [rating]="achat().review.rating" size="large" />
+      <span class="avis-publie__score" aria-hidden="true">
+        {{ 'mesAvis.card.ratingOutOf' | translate: { rating: achat().review.rating, max: maxRating } }}
+      </span>
+      <span class="avis-publie__certified">• {{ 'mesAvis.card.certified' | translate }}</span>
+    </div>
+    <blockquote class="avis-publie__comment">
+      {{ 'mesAvis.card.comment' | translate: { comment: achat().review.comment } }}
+    </blockquote>
+  </div>
+
+  <footer class="avis-publie__actions">
+    <a class="avis-publie__link" [routerLink]="['/properties', achat().bien.id]">
+      {{ 'mesAvis.card.viewProperty' | translate }}
+      <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+    </a>
+    <button
+      type="button"
+      class="avis-publie__delete"
+      [attr.aria-label]="'mesAvis.card.deleteLabel' | translate: { title: achat().bien.title }"
+      [attr.aria-disabled]="pending()"
+      [attr.aria-busy]="pending()"
+      (click)="requestDelete()"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+      {{ (pending() ? 'mesAvis.card.deleting' : 'mesAvis.card.delete') | translate }}
+    </button>
+  </footer>
+
+  @if (errorKey(); as error) {
+    <p class="avis-publie__error" role="alert">{{ error | translate }}</p>
+  }
+</article>

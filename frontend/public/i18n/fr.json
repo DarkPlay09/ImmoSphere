@@ -811,5 +811,86 @@
       "loadError": "Impossible de charger les avis pour le moment. Vérifiez votre connexion puis réessayez.",
       "retry": "Réessayer"
     }
+  },
+  "mesAvis": {
+    "eyebrow": "Espace client",
+    "title": "Mes avis",
+    "subtitle": "Retrouvez les biens que vous avez achetés et partagez votre expérience.",
+    "stats": {
+      "purchased": "Biens achetés",
+      "purchasedTag": "Finalisés",
+      "toReview": "À évaluer",
+      "toReviewTag": "En attente",
+      "published": "Avis publiés",
+      "publishedTag": "Partagés"
+    },
+    "toReview": {
+      "title": "Biens à évaluer",
+      "subtitle": "Donnez votre avis sur les biens que vous avez achetés.",
+      "count": "{{count}} biens en attente",
+      "countOne": "1 bien en attente",
+      "empty": "Tous vos achats ont déjà leur avis."
+    },
+    "published": {
+      "title": "Mes avis publiés",
+      "subtitle": "Consultez les avis que vous avez déjà laissés.",
+      "count": "{{count}} avis actifs",
+      "countOne": "1 avis actif",
+      "empty": "Vous n’avez encore publié aucun avis."
+    },
+    "card": {
+      "purchaseDone": "Achat finalisé",
+      "purchasedOn": "Acheté le {{date}}",
+      "noReview": "Aucun avis publié",
+      "prompt": "Partagez votre expérience avec le vendeur de ce bien.",
+      "giveReview": "Donner mon avis",
+      "publishedOn": "Publié le {{date}}",
+      "ratingOutOf": "{{rating}} / {{max}}",
+      "certified": "Avis certifié acquéreur",
+      "comment": "« {{comment}} »",
+      "viewProperty": "Voir le bien",
+      "delete": "Supprimer mon avis",
+      "deleteLabel": "Supprimer mon avis sur « {{title}} »",
+      "deleting": "Suppression…"
+    },
+    "form": {
+      "comment": "Votre message",
+      "commentPlaceholder": "Décrivez votre expérience avec le vendeur…",
+      "rating": "Votre note",
+      "ratingPlaceholder": "Choisir une note",
+      "ratingOption": "{{rating}} sur 5",
+      "publish": "Publier",
+      "publishing": "Publication…",
+      "errors": {
+        "commentRequired": "Le message est obligatoire.",
+        "commentTooLong": "Le message ne peut pas dépasser {{max}} caractères.",
+        "ratingRequired": "Choisissez une note de 1 à 5."
+      }
+    },
+    "states": {
+      "loading": "Chargement de vos achats…",
+      "loadError": "Impossible de charger vos achats.",
+      "loadErrorDetail": "Vérifiez votre connexion puis réessayez.",
+      "retry": "Réessayer",
+      "unauthenticated": "Connectez-vous pour voir vos achats et publier vos avis.",
+      "login": "Se connecter",
+      "empty": "Vous n’avez encore acheté aucun bien.",
+      "emptyDetail": "Vos achats apparaîtront ici et vous pourrez donner votre avis sur leur vendeur."
+    },
+    "announce": {
+      "published": "Votre avis sur « {{title}} » est publié.",
+      "deleted": "Votre avis sur « {{title}} » est supprimé."
+    },
+    "errors": {
+      "AVIS_COMMENT_REQUIRED": "Le message est obligatoire.",
+      "AVIS_COMMENT_TOO_LONG": "Le message est trop long.",
+      "AVIS_RATING_INVALID": "Choisissez une note de 1 à 5.",
+      "VENTE_NOT_FOUND": "Cet achat est introuvable.",
+      "AVIS_ALREADY_EXISTS": "Vous avez déjà publié un avis pour cet achat.",
+      "AVIS_NOT_FOUND": "Cet avis a déjà été supprimé.",
+      "AUTHENTICATION_REQUIRED": "Votre session a expiré. Reconnectez-vous.",
+      "network": "Connexion au serveur impossible. Vérifiez votre connexion puis réessayez.",
+      "unexpected": "Une erreur inattendue est survenue. Réessayez plus tard."
+    }
   }
 }
