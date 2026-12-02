@@ -40,7 +40,7 @@ import {
 
 import type { AppointmentModificationConsultation } from '../../models/appointment-modification.model';
 
-type DrawerView = 'details' | 'reschedule';
+type DrawerView = 'details' | 'reschedule' | 'cancel';
 type ModificationAction = 'accepter' | 'refuser';
 
 interface ModificationResponseChoice {
@@ -86,6 +86,23 @@ export class AppointmentDetailsDrawerComponent implements OnInit {
   readonly closeRequested = output<void>();
   readonly changed = output<void>();
 
+  readonly cancelled = output<number>();
+  readonly cancellationReason = signal('');
+  readonly cancellationReasonMaxLength = 500;
+
+  readonly canCancel = computed(() => {
+    const status = this.status();
+
+    return (
+      (status === 'pending' || status === 'confirmed') &&
+      Date.parse(this.appointment().dateHeureUtc) > Date.now()
+    );
+  });
+
+  readonly cancellationReasonValid = computed(
+    () => this.cancellationReason().length <= this.cancellationReasonMaxLength,
+  );
+
   readonly view = signal<DrawerView>('details');
 
   readonly price = signal<number | null>(null);
@@ -116,9 +133,18 @@ export class AppointmentDetailsDrawerComponent implements OnInit {
 
   readonly statusLabelKey = computed(() => `appointments.status.${this.status()}`);
 
-  readonly titleKey = computed(() =>
-    this.view() === 'details' ? 'appointments.details.title' : 'appointments.reschedule.title',
-  );
+  readonly titleKey = computed(() => {
+    switch (this.view()) {
+      case 'reschedule':
+        return 'appointments.reschedule.title';
+
+      case 'cancel':
+        return 'appointments.cancellation.title';
+
+      default:
+        return 'appointments.details.title';
+    }
+  });
 
   readonly imageUrl = computed(() => {
     const path = this.appointment().imagePrincipale?.trim();
@@ -396,6 +422,66 @@ export class AppointmentDetailsDrawerComponent implements OnInit {
       });
   }
 
+  openCancellation(): void {
+    if (this.submitting() || !this.canCancel() || this.responseChoice()) {
+      return;
+    }
+
+    if (Date.parse(this.appointment().dateHeureUtc) <= Date.now()) {
+      this.errorKey.set('appointments.cancellation.errors.deadline');
+
+      return;
+    }
+
+    this.errorKey.set(null);
+    this.success.set(false);
+    this.responseResult.set(null);
+    this.cancellationReason.set('');
+    this.view.set('cancel');
+  }
+
+  updateCancellationReason(value: string): void {
+    if (this.submitting()) {
+      return;
+    }
+
+    this.cancellationReason.set(value);
+  }
+
+  submitCancellation(): void {
+    if (this.submitting() || this.view() !== 'cancel' || !this.cancellationReasonValid()) {
+      return;
+    }
+
+    if (!this.canCancel() || Date.parse(this.appointment().dateHeureUtc) <= Date.now()) {
+      this.errorKey.set('appointments.cancellation.errors.deadline');
+
+      return;
+    }
+
+    const appointmentId = this.appointment().id;
+
+    const motif = this.cancellationReason().trim() || null;
+
+    this.submitting.set(true);
+    this.errorKey.set(null);
+
+    this.api
+      .cancelAppointment(appointmentId, motif)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.submitting.set(false)),
+      )
+      .subscribe({
+        next: () => {
+          this.cancelled.emit(appointmentId);
+        },
+        error: (error: HttpErrorResponse) => {
+          this.handleCancellationError(error);
+        },
+      });
+  }
+
   private handleModificationError(error: HttpErrorResponse): void {
     const code = error.error?.code;
 
@@ -624,6 +710,50 @@ export class AppointmentDetailsDrawerComponent implements OnInit {
     }
 
     if (error.status === 404 || error.status === 409 || error.status === 0 || error.status >= 500) {
+      this.loadModifications();
+      this.changed.emit();
+    }
+  }
+
+  private handleCancellationError(error: HttpErrorResponse): void {
+    const code = error.error?.code;
+
+    switch (code) {
+      case 'cancellation_deadline_exceeded':
+        this.errorKey.set('appointments.cancellation.errors.deadline');
+        break;
+
+      case 'invalid_appointment_state':
+      case 'appointment_not_found':
+        this.errorKey.set('appointments.cancellation.errors.conflict');
+        break;
+
+      case 'slot_unavailable':
+        this.errorKey.set('appointments.cancellation.errors.slotUnavailable');
+        break;
+
+      case 'invalid_cancellation_reason':
+        this.errorKey.set('appointments.cancellation.errors.reason');
+        break;
+
+      case 'access_denied':
+        this.errorKey.set('propertyDetail.appointment.errors.accessDenied');
+        break;
+
+      default:
+        if (error.status === 401) {
+          this.errorKey.set('propertyDetail.appointment.errors.sessionExpired');
+        } else if (error.status === 403) {
+          this.errorKey.set('propertyDetail.appointment.errors.accessDenied');
+        } else if (error.status === 0 || error.status >= 500) {
+          this.errorKey.set('appointments.cancellation.errors.uncertain');
+        } else {
+          this.errorKey.set('appointments.cancellation.errors.generic');
+        }
+    }
+
+    if (error.status === 404 || error.status === 409 || error.status === 0 || error.status >= 500) {
+      this.view.set('details');
       this.loadModifications();
       this.changed.emit();
     }

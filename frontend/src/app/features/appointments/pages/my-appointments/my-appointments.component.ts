@@ -1,4 +1,4 @@
-﻿import {
+import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -84,6 +84,9 @@ export class MyAppointmentsComponent {
   readonly appointments = signal<Appointment[]>([]);
   readonly loading = signal(false);
   readonly error = signal(false);
+  readonly cancellationSuccess = signal(false);
+
+  private refreshPending = false;
 
   readonly selectedFilter = signal('all');
   readonly view = signal<AppointmentView>('list');
@@ -201,10 +204,21 @@ export class MyAppointmentsComponent {
     })
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.loading.set(false)),
+        finalize(() => {
+          this.loading.set(false);
+
+          if (this.refreshPending && !this.destroyRef.destroyed) {
+            this.refreshPending = false;
+            this.loadAppointments();
+          }
+        }),
       )
       .subscribe({
         next: ({ sent, received }) => {
+          if (this.refreshPending) {
+            return;
+          }
+
           const appointments: Appointment[] = [
             ...sent.map((item): Appointment => ({
               ...item,
@@ -238,6 +252,7 @@ export class MyAppointmentsComponent {
         },
         error: (error: HttpErrorResponse) => {
           if (error.status === 401) {
+            this.refreshPending = false;
             this.session.clear();
             void this.router.navigate(['/login']);
             return;
@@ -250,6 +265,23 @@ export class MyAppointmentsComponent {
 
   onAppointmentChanged(): void {
     this.selectedDay.set(null);
+
+    if (this.loading()) {
+      this.refreshPending = true;
+      return;
+    }
+
     this.loadAppointments();
+  }
+
+  onAppointmentCancelled(appointmentId: number): void {
+    this.closeDetails();
+
+    this.appointments.update((appointments) =>
+      appointments.filter((appointment) => appointment.id !== appointmentId),
+    );
+
+    this.cancellationSuccess.set(true);
+    this.onAppointmentChanged();
   }
 }

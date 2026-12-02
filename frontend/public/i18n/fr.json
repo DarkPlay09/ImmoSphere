@@ -864,6 +864,29 @@
       "errorAccess": "Vous n’êtes pas autorisé à répondre à cette demande.",
       "errorUncertain": "Impossible de confirmer le résultat. Vérifiez les informations actualisées avant de réessayer.",
       "errorGeneric": "Impossible de traiter la modification."
+    },
+    "cancellation": {
+      "title": "Annuler le rendez-vous",
+      "action": "Annuler le rendez-vous",
+      "appointment": "Rendez-vous concerné",
+      "warningTitle": "Confirmer l’annulation",
+      "warningDescription": "Cette action est définitive. Le créneau réservé sera libéré.",
+      "pendingModification": "La proposition de modification en attente sera également annulée.",
+      "reason": "Motif de l’annulation (facultatif)",
+      "placeholder": "Indiquez la raison de votre annulation...",
+      "confirm": "Confirmer l’annulation",
+      "keep": "Conserver le rendez-vous",
+      "submitting": "Annulation en cours...",
+      "successTitle": "Rendez-vous annulé",
+      "successDescription": "Votre rendez-vous a été annulé et les créneaux réservés ont été libérés.",
+      "errors": {
+        "deadline": "Ce rendez-vous ne peut plus être annulé.",
+        "conflict": "Le rendez-vous a changé. Vérifiez les informations actualisées.",
+        "slotUnavailable": "Impossible de libérer les créneaux réservés.",
+        "reason": "Le motif ne peut pas dépasser 500 caractères.",
+        "uncertain": "Impossible de confirmer le résultat. Vérifiez vos rendez-vous avant de réessayer.",
+        "generic": "Impossible d’annuler le rendez-vous."
+      }
     }
   },
   "management": {

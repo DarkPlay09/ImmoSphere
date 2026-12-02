@@ -864,6 +864,29 @@
       "errorAccess": "You are not authorised to respond to this request.",
       "errorUncertain": "Unable to confirm the result. Check the updated information before trying again.",
       "errorGeneric": "Unable to process the modification."
+    },
+    "cancellation": {
+      "title": "Cancel the appointment",
+      "action": "Cancel appointment",
+      "appointment": "Appointment concerned",
+      "warningTitle": "Confirm cancellation",
+      "warningDescription": "This action is irreversible. The reserved time slot will be released.",
+      "pendingModification": "The pending modification request will also be cancelled.",
+      "reason": "Cancellation reason (optional)",
+      "placeholder": "Enter the reason for your cancellation...",
+      "confirm": "Confirm cancellation",
+      "keep": "Keep the appointment",
+      "submitting": "Cancelling appointment...",
+      "successTitle": "Appointment cancelled",
+      "successDescription": "Your appointment has been cancelled and the reserved time slots have been released.",
+      "errors": {
+        "deadline": "This appointment can no longer be cancelled.",
+        "conflict": "The appointment has changed. Check the updated information.",
+        "slotUnavailable": "Unable to release the reserved time slots.",
+        "reason": "The reason cannot exceed 500 characters.",
+        "uncertain": "Unable to confirm the result. Check your appointments before trying again.",
+        "generic": "Unable to cancel the appointment."
+      }
     }
   },
   "management": {

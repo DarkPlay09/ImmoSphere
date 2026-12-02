@@ -864,6 +864,29 @@
       "errorAccess": "Sie sind nicht berechtigt, auf diese Anfrage zu antworten.",
       "errorUncertain": "Das Ergebnis konnte nicht bestätigt werden. Prüfen Sie die aktualisierten Informationen vor einem erneuten Versuch.",
       "errorGeneric": "Die Änderung konnte nicht verarbeitet werden."
+    },
+    "cancellation": {
+      "title": "Termin absagen",
+      "action": "Termin absagen",
+      "appointment": "Betroffener Termin",
+      "warningTitle": "Absage bestätigen",
+      "warningDescription": "Diese Aktion ist endgültig. Der reservierte Termin wird freigegeben.",
+      "pendingModification": "Die ausstehende Änderungsanfrage wird ebenfalls storniert.",
+      "reason": "Grund der Absage (optional)",
+      "placeholder": "Geben Sie den Grund für Ihre Absage ein...",
+      "confirm": "Absage bestätigen",
+      "keep": "Termin beibehalten",
+      "submitting": "Termin wird abgesagt...",
+      "successTitle": "Termin abgesagt",
+      "successDescription": "Ihr Termin wurde abgesagt und die reservierten Zeitfenster wurden freigegeben.",
+      "errors": {
+        "deadline": "Dieser Termin kann nicht mehr abgesagt werden.",
+        "conflict": "Der Termin wurde geändert. Prüfen Sie die aktualisierten Informationen.",
+        "slotUnavailable": "Die reservierten Zeitfenster konnten nicht freigegeben werden.",
+        "reason": "Der Grund darf maximal 500 Zeichen enthalten.",
+        "uncertain": "Das Ergebnis konnte nicht bestätigt werden. Prüfen Sie Ihre Termine vor einem erneuten Versuch.",
+        "generic": "Der Termin konnte nicht abgesagt werden."
+      }
     }
   },
   "management": {

@@ -76,4 +76,19 @@ export class AppointmentsApiService {
       },
     );
   }
+
+  cancelAppointment(
+    appointmentId: number,
+    motif: string | null = null,
+  ) {
+    return this.http.put<void>(
+      `${this.baseUrl}/${appointmentId}/annuler`,
+      {
+        motif,
+      },
+      {
+        withCredentials: true,
+      },
+    );
+  }
 }

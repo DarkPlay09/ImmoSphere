@@ -864,6 +864,29 @@
       "errorAccess": "U bent niet bevoegd om op dit verzoek te antwoorden.",
       "errorUncertain": "Het resultaat kon niet worden bevestigd. Controleer de bijgewerkte informatie voordat u het opnieuw probeert.",
       "errorGeneric": "De wijziging kon niet worden verwerkt."
+    },
+    "cancellation": {
+      "title": "Afspraak annuleren",
+      "action": "Afspraak annuleren",
+      "appointment": "Betreffende afspraak",
+      "warningTitle": "Annulering bevestigen",
+      "warningDescription": "Deze actie is definitief. Het gereserveerde tijdslot komt vrij.",
+      "pendingModification": "Het lopende wijzigingsverzoek wordt eveneens geannuleerd.",
+      "reason": "Reden van annulering (optioneel)",
+      "placeholder": "Geef de reden voor uw annulering op...",
+      "confirm": "Annulering bevestigen",
+      "keep": "Afspraak behouden",
+      "submitting": "Afspraak wordt geannuleerd...",
+      "successTitle": "Afspraak geannuleerd",
+      "successDescription": "Uw afspraak is geannuleerd en de gereserveerde tijdsloten zijn vrijgegeven.",
+      "errors": {
+        "deadline": "Deze afspraak kan niet meer worden geannuleerd.",
+        "conflict": "De afspraak is gewijzigd. Controleer de bijgewerkte informatie.",
+        "slotUnavailable": "De gereserveerde tijdsloten konden niet worden vrijgegeven.",
+        "reason": "De reden mag maximaal 500 tekens bevatten.",
+        "uncertain": "Het resultaat kon niet worden bevestigd. Controleer uw afspraken voordat u het opnieuw probeert.",
+        "generic": "De afspraak kon niet worden geannuleerd."
+      }
     }
   },
   "management": {

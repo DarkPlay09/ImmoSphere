@@ -1,9 +1,18 @@
-﻿<div class="my-appointments">
+<div class="my-appointments">
   <app-management-page-header
     titleKey="appointments.title"
     descriptionKey="appointments.description"
     [breadcrumbs]="breadcrumbs"
   />
+  @if (cancellationSuccess()) {
+    <app-alert
+      titleKey="appointments.cancellation.successTitle"
+      messageKey="appointments.cancellation.successDescription"
+      tone="success"
+      [dismissible]="true"
+      (dismissed)="cancellationSuccess.set(false)"
+    />
+  }
   @if (!loading() && !error()) {
     <div class="my-appointments__stats">
       <app-stat-card
@@ -101,13 +110,7 @@
   <app-appointment-details-drawer
     [appointment]="appointment"
     (closeRequested)="closeDetails()"
-    (changed)="loadAppointments()"
-  />
-}
-@if (selectedAppointment(); as appointment) {
-  <app-appointment-details-drawer
-    [appointment]="appointment"
-    (closeRequested)="closeDetails()"
     (changed)="onAppointmentChanged()"
+    (cancelled)="onAppointmentCancelled($event)"
   />
 }

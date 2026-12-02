@@ -1,4 +1,4 @@
-﻿@let item = appointment();
+@let item = appointment();
 @let locale = 'propertyDetail.appointment.locale' | translate;
 <app-drawer
   [open]="true"
@@ -215,7 +215,7 @@
           <p>{{ 'appointments.details.adviceDescription' | translate }}</p>
         </div>
       </section>
-    } @else {
+    } @else if (view() === 'reschedule') {
       <section class="appointment-details__section appointment-details__section--date">
         <h3 class="appointment-details__eyebrow">
           {{ 'appointments.reschedule.currentSlot' | translate }}
@@ -300,6 +300,57 @@
         titleKey="appointments.reschedule.keepOriginal"
         tone="primary"
       />
+    } @else if (view() === 'cancel') {
+      <section class="appointment-details__section appointment-details__section--date">
+        <h3 class="appointment-details__eyebrow">
+          {{ 'appointments.cancellation.appointment' | translate }}
+        </h3>
+        <strong>
+          {{ item.titreBien || ('appointments.card.property' | translate) }}
+        </strong>
+        <div class="appointment-details__date">
+          <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+          {{ formatDateTime(item.dateHeureUtc, locale) }}
+        </div>
+        @if (item.dureeMinutes; as duration) {
+          <span>
+            {{ 'appointments.details.minutes' | translate: { count: duration } }}
+          </span>
+        }
+      </section>
+      <app-alert
+        titleKey="appointments.cancellation.warningTitle"
+        messageKey="appointments.cancellation.warningDescription"
+        tone="danger"
+      />
+      @if (pendingModification() || item.modificationEnAttente) {
+        <app-alert
+          titleKey="appointments.cancellation.pendingModification"
+          tone="warning"
+        />
+      }
+      <section class="appointment-details__reason">
+        <label for="cancellation-reason">
+          {{ 'appointments.cancellation.reason' | translate }}
+        </label>
+        <textarea
+          #reasonInput
+          id="cancellation-reason"
+          rows="5"
+          [value]="cancellationReason()"
+          [maxLength]="cancellationReasonMaxLength"
+          [disabled]="submitting()"
+          [placeholder]="'appointments.cancellation.placeholder' | translate"
+          aria-describedby="cancellation-counter"
+          (input)="updateCancellationReason(reasonInput.value)"
+        ></textarea>
+        <span
+          id="cancellation-counter"
+          class="appointment-details__character-count"
+        >
+          {{ cancellationReason().length }}/{{ cancellationReasonMaxLength }}
+        </span>
+      </section>
     }
   </div>
   <div drawer-footer class="appointment-details__footer">
@@ -355,8 +406,19 @@
             {{ 'appointments.card.viewProperty' | translate }}
           </a>
         }
+        @if (canCancel()) {
+          <button
+            type="button"
+            class="appointment-details__cancel-button"
+            [disabled]="submitting()"
+            (click)="openCancellation()"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">event_busy</span>
+            {{ 'appointments.cancellation.action' | translate }}
+          </button>
+        }
       }
-    } @else {
+    } @else if (view() === 'reschedule') {
       <app-action-button
         labelKey="appointments.reschedule.submit"
         loadingLabelKey="propertyDetail.appointment.submitting"
@@ -367,6 +429,23 @@
       />
       <app-action-button
         labelKey="appointments.reschedule.back"
+        variant="secondary"
+        [disabled]="submitting()"
+        [fullWidth]="true"
+        (actionRequested)="backToDetails()"
+      />
+    } @else if (view() === 'cancel') {
+      <app-action-button
+        labelKey="appointments.cancellation.confirm"
+        loadingLabelKey="appointments.cancellation.submitting"
+        variant="danger"
+        [loading]="submitting()"
+        [disabled]="!canCancel() || !cancellationReasonValid()"
+        [fullWidth]="true"
+        (actionRequested)="submitCancellation()"
+      />
+      <app-action-button
+        labelKey="appointments.cancellation.keep"
         variant="secondary"
         [disabled]="submitting()"
         [fullWidth]="true"
