@@ -1,9 +1,18 @@
-﻿<div class="my-appointments">
+<div class="my-appointments">
   <app-management-page-header
     titleKey="appointments.title"
     descriptionKey="appointments.description"
     [breadcrumbs]="breadcrumbs"
   />
+  @if (cancellationSuccess()) {
+    <app-alert
+      titleKey="appointments.cancellation.successTitle"
+      messageKey="appointments.cancellation.successDescription"
+      tone="success"
+      [dismissible]="true"
+      (dismissed)="cancellationSuccess.set(false)"
+    />
+  }
   @if (!loading() && !error()) {
     <div class="my-appointments__stats">
       <app-stat-card
@@ -97,22 +106,11 @@
     </div>
   }
 </div>
-<app-modal
-  [open]="selectedAppointment() !== null"
-  titleKey="appointments.details.title"
-  size="lg"
-  (closeRequested)="closeDetails()"
->
-  @if (selectedAppointment(); as appointment) {
-    <app-appointment-card
-      [appointment]="appointment"
-      [showDetails]="false"
-    />
-  }
-  <app-action-button
-    modal-footer
-    labelKey="appointments.details.close"
-    variant="secondary"
-    (actionRequested)="closeDetails()"
+@if (selectedAppointment(); as appointment) {
+  <app-appointment-details-drawer
+    [appointment]="appointment"
+    (closeRequested)="closeDetails()"
+    (changed)="onAppointmentChanged()"
+    (cancelled)="onAppointmentCancelled($event)"
   />
-</app-modal>
+}

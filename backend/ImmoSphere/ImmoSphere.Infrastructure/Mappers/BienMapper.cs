@@ -30,6 +30,7 @@ public static class BienMapper
         result.AnneeConstruction = entity.AnneeConstr ?? 0;
         result.ConsEnergie = (double)(entity.ConsEnergie ?? 0);
         result.NumPeb = entity.NumPeb ?? string.Empty;
+        result.CheminPeb = entity.CheminPeb;
         result.Prix = (double)(entity.Prix ?? 0);
         result.Etage = entity.Etage ?? 0;
 
@@ -80,7 +81,7 @@ public static class BienMapper
         result.Peb = entity.PebBien?.Libelle ?? string.Empty;
         result.TypeTransaction = entity.TypeTransaction?.Libelle ?? string.Empty;
         result.Etat = entity.Etat?.Libelle ?? string.Empty;
-        result.EtatVente = entity.EtatVente?.Libelle ?? string.Empty;
+        result.EtatVente = entity.EtatVente?.Libelle ?? EtatsCommerciauxBien.Disponible;
         result.TypeConfiguration = entity.TypeConfiguration?.Libelle ?? string.Empty;
         result.Province = entity.Province?.Libelle ?? string.Empty;
         result.TypeChauffage = entity.TypeChauffage?.Libelle ?? string.Empty;

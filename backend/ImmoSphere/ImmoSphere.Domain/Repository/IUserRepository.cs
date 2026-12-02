@@ -19,4 +19,15 @@ public interface IUserRepository
     Task<(string Prenom, string Nom)?> GetProfileNameAsync(
         string identityUserId,
         CancellationToken cancellationToken = default);
+
+    Task<bool> IsEmailAvailableAsync(string userId, string email);
+
+    Task<(string Id, string GivenName, string Name, string Email, string? PhoneNumber)>
+        UpdateProfileAsync(
+            string userId,
+            string givenName,
+            string name,
+            string email,
+            string? phoneNumber,
+            string? emailChangeToken = null);
 }

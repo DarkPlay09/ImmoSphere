@@ -23,4 +23,15 @@ public class RendezVousEntity
 
     public int? StatutRendezVousId { get; set; }
     public StatutRendezVousEntity? StatutRendezVous { get; set; }
+    
+    public ICollection<DemandeModificationRendezVousEntity> DemandesModification { get; set; }
+        = new List<DemandeModificationRendezVousEntity>();
+    
+    public DateTime? AnnuleLeUtc { get; set; }
+
+    public string? MotifAnnulation { get; set; }
+
+    public int? AnnuleParId { get; set; }
+
+    public UtilisateurEntity? AnnulePar { get; set; }
 }

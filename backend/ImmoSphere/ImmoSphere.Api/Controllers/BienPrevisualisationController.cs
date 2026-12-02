@@ -15,13 +15,16 @@ public sealed class BienPrevisualisationController : ControllerBase
 {
     private readonly IBienService _bienService;
     private readonly IBienPhotoService _photoService;
+    private readonly IBienMediaService _mediaService;
 
     public BienPrevisualisationController(
         IBienService bienService,
-        IBienPhotoService photoService)
+        IBienPhotoService photoService,
+        IBienMediaService mediaService)
     {
         _bienService = bienService;
         _photoService = photoService;
+        _mediaService = mediaService;
     }
 
     [HttpGet("{id:int}/brouillon/previsualisation")]
@@ -67,6 +70,8 @@ public sealed class BienPrevisualisationController : ControllerBase
                 identity,
                 id,
                 cancellationToken))!;
+        IReadOnlyList<Vue360Brouillon> vues360 =
+            (await _mediaService.GetVues360Async(identity, id, cancellationToken))!;
 
         return Ok(new PrevisualisationBrouillonResponseDto(
             ToDto(draft),
@@ -75,6 +80,12 @@ public sealed class BienPrevisualisationController : ControllerBase
                 p.Chemin,
                 p.Ordre,
                 p.TexteAlternatif)).ToList(),
+            vues360.Select(v => new Vue360BrouillonResponseDto(
+                v.Id,
+                v.Libelle,
+                v.Chemin,
+                v.Ordre,
+                v.TexteAlternatif)).ToList(),
             new CompletudeBrouillonResponseDto(
                 completeness.EstComplet,
                 completeness.ChampsManquants)));
@@ -97,6 +108,7 @@ public sealed class BienPrevisualisationController : ControllerBase
             AnneeConstruction = draft.AnneeConstruction,
             ConsommationEnergie = draft.ConsommationEnergie,
             NumeroPeb = draft.NumeroPeb,
+            CheminPeb = draft.CheminPeb,
             Prix = draft.Prix,
             Etage = draft.Etage,
             SurfaceHabitable = draft.SurfaceHabitable,

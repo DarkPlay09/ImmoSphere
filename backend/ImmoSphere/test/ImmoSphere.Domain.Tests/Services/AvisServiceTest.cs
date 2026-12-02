@@ -228,6 +228,21 @@ public sealed class AvisServiceTest
             ReceivedToken = cancellationToken;
             return Task.FromResult(_page);
         }
+
+        public Task<StatistiquesAvis> GetStatistiquesByUtilisateurAsync(
+            int utilisateurId,
+            CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
+
+        public Task<IReadOnlyList<AvisAgence>> GetPageByUtilisateurAsync(
+            int utilisateurId,
+            int offset,
+            int count,
+            CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
+
+        public Task<VendeurBien?> FindVendeurDuBienPublieAsync(int bienId, CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
     }
 
     private sealed class StubAgenceRepository : IAgenceRepository

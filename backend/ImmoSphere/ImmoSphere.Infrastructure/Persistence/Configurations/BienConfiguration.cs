@@ -146,5 +146,7 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
             .HasForeignKey(e => e.AnnonceurId)
             .OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(e => e.AnnonceurId);
+        builder.Property(e => e.DateFinOption).HasColumnName("date_fin_option").HasColumnType("date");
+        builder.Property(e => e.EtatCommercialModifieLeUtc).HasColumnName("etat_commercial_modifie_le_utc").HasColumnType("timestamp with time zone");
     }
 }

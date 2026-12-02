@@ -59,6 +59,15 @@ describe('AvisService', () => {
     expect(params.get('pageSize')).toBe('5');
   });
 
+  it('appelle GET /api/biens/{bienId}/avis pour les avis du vendeur d’un bien', () => {
+    service.getByBien(2, 3).subscribe();
+
+    const request = http.expectOne((req) => req.url === `${environment.apiUrl}/api/biens/2/avis`);
+    expect(request.request.method).toBe('GET');
+    expect(request.request.params.get('page')).toBe('3');
+    expect(request.request.params.get('pageSize')).toBe(String(AVIS_PAGE_SIZE));
+  });
+
   it('transmet une agence sans avis telle quelle (note `null`)', async () => {
     const empty: AvisPage = { ...page, averageRating: null, reviewCount: 0, reviews: [] };
     const result = firstValueFrom(service.getByAgence(33));

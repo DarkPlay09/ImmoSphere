@@ -1,0 +1,24 @@
+// Valeurs reprises de la maquette Figma (« Détails d'un bien », ligne de note de l'agent 58:419).
+
+.seller-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding-top: 2px;
+  color: #4f434c;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.33px;
+
+  &__value {
+    color: #1b1b20;
+    font-weight: 700;
+  }
+
+  &--muted {
+    font-weight: 500;
+  }
+}

@@ -1,0 +1,456 @@
+@let item = appointment();
+@let locale = 'propertyDetail.appointment.locale' | translate;
+<app-drawer
+  [open]="true"
+  [titleKey]="titleKey()"
+  descriptionKey="appointments.details.subtitle"
+  side="end"
+  size="md"
+  [closeDisabled]="submitting()"
+  (closeRequested)="close()"
+>
+  <div class="appointment-details">
+    @if (errorKey(); as key) {
+      <app-alert [titleKey]="key" tone="danger" />
+    }
+    @if (success()) {
+      <app-alert
+        titleKey="appointments.reschedule.successTitle"
+        messageKey="appointments.reschedule.successDescription"
+        tone="success"
+      />
+    }
+    @if (responseResult(); as result) {
+      <app-alert
+        [titleKey]="'appointments.response.' + result"
+        [messageKey]="'appointments.response.' + result + 'Message'"
+        tone="success"
+      />
+    }
+    @if (view() === 'details') {
+      <app-status-badge
+        [labelKey]="statusLabelKey()"
+        [tone]="statusTone()"
+        size="md"
+      />
+      <section class="appointment-details__property">
+        <div class="appointment-details__media">
+          @if (imageUrl() && !imageFailed()) {
+            <img
+              [src]="imageUrl()"
+              [alt]="item.titreBien || ''"
+              (error)="imageFailed.set(true)"
+            />
+          } @else {
+            <span class="material-symbols-outlined" aria-hidden="true">home</span>
+          }
+        </div>
+        <div class="appointment-details__property-content">
+          @if (price() !== null) {
+            <strong class="appointment-details__price">
+              {{ formatPrice(price()!, locale) }}
+            </strong>
+          }
+          <h3>{{ item.titreBien || ('appointments.card.property' | translate) }}</h3>
+          @if (location()) {
+            <span class="appointment-details__location">
+              <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+              {{ location() }}
+            </span>
+          }
+        </div>
+      </section>
+      <section class="appointment-details__section appointment-details__section--date">
+        <h3 class="appointment-details__eyebrow">
+          {{ 'appointments.details.dateTime' | translate }}
+        </h3>
+        <div class="appointment-details__date">
+          <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+          {{ formatDateTime(item.dateHeureUtc, locale) }}
+        </div>
+        <div class="appointment-details__facts">
+          <div>
+            <span>{{ 'appointments.details.duration' | translate }}</span>
+            <strong>
+              @if (item.dureeMinutes; as duration) {
+                {{ 'appointments.details.minutes' | translate: { count: duration } }}
+              } @else {
+                —
+              }
+            </strong>
+          </div>
+          <div>
+            <span>{{ 'appointments.details.method' | translate }}</span>
+            <strong>{{ 'appointments.details.onSite' | translate }}</strong>
+          </div>
+        </div>
+      </section>
+      <section class="appointment-details__section">
+        <h3 class="appointment-details__eyebrow">
+          {{ contactLabelKey() | translate }}
+        </h3>
+        <div class="appointment-details__contact">
+          <div>
+            <strong>
+              {{ contactName() || ('appointments.card.unknownName' | translate) }}
+            </strong>
+            <span>{{ contactLabelKey() | translate }}</span>
+          </div>
+          <app-avatar
+            [name]="contactName() || '?'"
+            size="lg"
+          />
+        </div>
+      </section>
+      @if (modificationsLoading()) {
+        <app-loading-state [compact]="true" />
+      } @else if (modificationsError()) {
+        <app-alert
+          titleKey="appointments.reschedule.loadError"
+          tone="danger"
+        >
+          <app-action-button
+            alert-actions
+            labelKey="propertyDetail.appointment.retry"
+            variant="secondary"
+            size="sm"
+            (actionRequested)="loadModifications()"
+          />
+        </app-alert>
+      } @else if (pendingModification(); as pending) {
+        <section class="appointment-details__section appointment-details__section--pending">
+          <app-status-badge
+            [labelKey]="pending.estInitiateur
+        ? 'appointments.response.sent'
+        : 'appointments.response.received'"
+            tone="warning"
+          />
+          <p>
+            {{ (pending.estInitiateur
+            ? 'appointments.response.waiting'
+            : 'appointments.response.receivedDescription') | translate }}
+          </p>
+          <div class="appointment-details__proposed appointment-details__proposed--current">
+            <span>{{ 'appointments.reschedule.currentSlot' | translate }}</span>
+            <strong>
+              {{ formatDateTime(pending.modification.ancienneDateHeureUtc, locale) }}
+            </strong>
+            <span>
+        {{ 'appointments.details.minutes' | translate: {
+              count: pending.modification.ancienneDureeMinutes
+            } }}
+      </span>
+          </div>
+          <span class="material-symbols-outlined appointment-details__arrow" aria-hidden="true">arrow_downward</span>
+          <div class="appointment-details__proposed appointment-details__proposed--new">
+            <span>{{ 'appointments.reschedule.newSlot' | translate }}</span>
+            <strong>
+              {{ formatDateTime(pending.modification.nouvelleDateHeureUtc, locale) }}
+            </strong>
+            <span>
+        {{ 'appointments.details.minutes' | translate: {
+              count: pending.modification.nouvelleDureeMinutes
+            } }}
+      </span>
+          </div>
+          <p class="appointment-details__expiration">
+            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+            {{ 'appointments.reschedule.expires' | translate: {
+            date: formatDateTime(pending.modification.expireLeUtc, locale)
+          } }}
+          </p>
+          @if (!pending.estInitiateur && !pending.peutRepondre) {
+            <p>{{ 'appointments.response.unavailable' | translate }}</p>
+          }
+          @if (!responseChoice()) {
+            <app-action-button
+              labelKey="appointments.response.refresh"
+              variant="secondary"
+              size="sm"
+              [disabled]="submitting()"
+              [fullWidth]="true"
+              (actionRequested)="refreshModificationState()"
+            />
+          }
+        </section>
+        @if (responseChoice(); as choice) {
+          <section class="appointment-details__section appointment-details__confirmation">
+            <h3>
+              {{ (choice.action === 'accepter'
+              ? 'appointments.response.confirmAccept'
+              : 'appointments.response.confirmRefuse') | translate }}
+            </h3>
+            <p>
+              {{ (choice.action === 'accepter'
+              ? 'appointments.response.acceptHint'
+              : 'appointments.response.refuseHint') | translate }}
+            </p>
+          </section>
+        }
+      } @else {
+        @if (latestProcessedModification(); as previous) {
+          <section class="appointment-details__section">
+            <h3 class="appointment-details__eyebrow">
+              {{ 'appointments.response.history' | translate }}
+            </h3>
+            <app-status-badge
+              [labelKey]="'appointments.response.' + previous.modification.statut"
+              [tone]="previous.modification.statut === 'Acceptee'
+          ? 'success'
+          : 'neutral'"
+            />
+          </section>
+        }
+        @if (status() === 'confirmed' && !respectsDeadline()) {
+          <app-alert
+            titleKey="appointments.reschedule.errors.deadline"
+            tone="neutral"
+          />
+        }
+      }
+      <section class="appointment-details__advice">
+        <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>
+        <div>
+          <h3>{{ 'appointments.details.adviceTitle' | translate }}</h3>
+          <p>{{ 'appointments.details.adviceDescription' | translate }}</p>
+        </div>
+      </section>
+    } @else if (view() === 'reschedule') {
+      <section class="appointment-details__section appointment-details__section--date">
+        <h3 class="appointment-details__eyebrow">
+          {{ 'appointments.reschedule.currentSlot' | translate }}
+        </h3>
+        <strong>{{ formatDateTime(item.dateHeureUtc, locale) }}</strong>
+      </section>
+      <p class="appointment-details__description">
+        {{ 'appointments.reschedule.description' | translate }}
+      </p>
+      @if (slotsLoading()) {
+        <app-loading-state
+          labelKey="propertyDetail.appointment.loading"
+        />
+      } @else if (slotsError()) {
+        <app-alert
+          titleKey="propertyDetail.appointment.error"
+          tone="danger"
+        >
+          <app-action-button
+            alert-actions
+            labelKey="propertyDetail.appointment.retry"
+            variant="secondary"
+            (actionRequested)="loadSlots()"
+          />
+        </app-alert>
+      } @else if (availableDates().length === 0) {
+        <app-alert
+          titleKey="propertyDetail.appointment.noAvailability"
+          tone="neutral"
+        />
+      } @else {
+        <section class="appointment-details__picker">
+          <h3>{{ 'propertyDetail.appointment.selectDate' | translate }}</h3>
+          <div class="appointment-details__dates">
+            @for (date of availableDates(); track date) {
+              <button
+                type="button"
+                class="appointment-details__slot"
+                [class.is-selected]="selectedDate() === date"
+                [attr.aria-pressed]="selectedDate() === date"
+                [disabled]="submitting()"
+                (click)="selectDate(date)"
+              >
+                {{ formatDate(date, locale) }}
+              </button>
+            }
+          </div>
+        </section>
+        <section class="appointment-details__picker">
+          <h3>{{ 'propertyDetail.appointment.selectTime' | translate }}</h3>
+          <div class="appointment-details__times">
+            @for (slot of availableSlots(); track slot.id) {
+              <button
+                type="button"
+                class="appointment-details__slot"
+                [class.is-selected]="selectedSlotId() === slot.id"
+                [attr.aria-pressed]="selectedSlotId() === slot.id"
+                [disabled]="submitting()"
+                (click)="selectSlot(slot.id)"
+              >
+                <strong>{{ slot.heure.slice(0, 5) }}</strong>
+                <span>
+                  {{ 'appointments.details.minutes' | translate: { count: slot.dureeMinutes } }}
+                </span>
+              </button>
+            }
+          </div>
+        </section>
+        @if (selectedSlot(); as slot) {
+          <section class="appointment-details__selection">
+            <span class="material-symbols-outlined" aria-hidden="true">event_available</span>
+            <div>
+              <strong>{{ 'appointments.reschedule.newSlot' | translate }}</strong>
+              <p>
+                {{ formatDate(slot.date, locale) }} · {{ slot.heure.slice(0, 5) }}
+              </p>
+            </div>
+          </section>
+        }
+      }
+      <app-alert
+        titleKey="appointments.reschedule.keepOriginal"
+        tone="primary"
+      />
+    } @else if (view() === 'cancel') {
+      <section class="appointment-details__section appointment-details__section--date">
+        <h3 class="appointment-details__eyebrow">
+          {{ 'appointments.cancellation.appointment' | translate }}
+        </h3>
+        <strong>
+          {{ item.titreBien || ('appointments.card.property' | translate) }}
+        </strong>
+        <div class="appointment-details__date">
+          <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+          {{ formatDateTime(item.dateHeureUtc, locale) }}
+        </div>
+        @if (item.dureeMinutes; as duration) {
+          <span>
+            {{ 'appointments.details.minutes' | translate: { count: duration } }}
+          </span>
+        }
+      </section>
+      <app-alert
+        titleKey="appointments.cancellation.warningTitle"
+        messageKey="appointments.cancellation.warningDescription"
+        tone="danger"
+      />
+      @if (pendingModification() || item.modificationEnAttente) {
+        <app-alert
+          titleKey="appointments.cancellation.pendingModification"
+          tone="warning"
+        />
+      }
+      <section class="appointment-details__reason">
+        <label for="cancellation-reason">
+          {{ 'appointments.cancellation.reason' | translate }}
+        </label>
+        <textarea
+          #reasonInput
+          id="cancellation-reason"
+          rows="5"
+          [value]="cancellationReason()"
+          [maxLength]="cancellationReasonMaxLength"
+          [disabled]="submitting()"
+          [placeholder]="'appointments.cancellation.placeholder' | translate"
+          aria-describedby="cancellation-counter"
+          (input)="updateCancellationReason(reasonInput.value)"
+        ></textarea>
+        <span
+          id="cancellation-counter"
+          class="appointment-details__character-count"
+        >
+          {{ cancellationReason().length }}/{{ cancellationReasonMaxLength }}
+        </span>
+      </section>
+    }
+  </div>
+  <div drawer-footer class="appointment-details__footer">
+    @if (view() === 'details') {
+      @if (responseChoice(); as choice) {
+        <app-action-button
+          [labelKey]="choice.action === 'accepter'
+          ? 'appointments.response.confirmAcceptAction'
+          : 'appointments.response.confirmRefuseAction'"
+          [variant]="choice.action === 'accepter'
+          ? 'primary'
+          : 'danger'"
+          [loading]="submitting()"
+          [disabled]="!canRespond()"
+          [fullWidth]="true"
+          (actionRequested)="submitResponse()"
+        />
+        <app-action-button
+          labelKey="appointments.reschedule.back"
+          variant="secondary"
+          [disabled]="submitting()"
+          [fullWidth]="true"
+          (actionRequested)="cancelResponse()"
+        />
+      } @else {
+        @if (canRespond()) {
+          <app-action-button
+            labelKey="appointments.response.accept"
+            [fullWidth]="true"
+            (actionRequested)="chooseResponse('accepter')"
+          />
+          <app-action-button
+            labelKey="appointments.response.refuse"
+            variant="secondary"
+            [fullWidth]="true"
+            (actionRequested)="chooseResponse('refuser')"
+          />
+        } @else if (canReschedule()) {
+          <app-action-button
+            labelKey="appointments.reschedule.action"
+            iconSrc="icons/property-detail/calendar.svg"
+            [fullWidth]="true"
+            (actionRequested)="openReschedule()"
+          />
+        }
+        @if (item.bienId !== null) {
+          <a
+            class="appointment-details__property-link"
+            [routerLink]="['/properties', item.bienId]"
+            (click)="close()"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+            {{ 'appointments.card.viewProperty' | translate }}
+          </a>
+        }
+        @if (canCancel()) {
+          <button
+            type="button"
+            class="appointment-details__cancel-button"
+            [disabled]="submitting()"
+            (click)="openCancellation()"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">event_busy</span>
+            {{ 'appointments.cancellation.action' | translate }}
+          </button>
+        }
+      }
+    } @else if (view() === 'reschedule') {
+      <app-action-button
+        labelKey="appointments.reschedule.submit"
+        loadingLabelKey="propertyDetail.appointment.submitting"
+        [disabled]="!selectedSlot() || slotsLoading() || !canReschedule()"
+        [loading]="submitting()"
+        [fullWidth]="true"
+        (actionRequested)="submitModification()"
+      />
+      <app-action-button
+        labelKey="appointments.reschedule.back"
+        variant="secondary"
+        [disabled]="submitting()"
+        [fullWidth]="true"
+        (actionRequested)="backToDetails()"
+      />
+    } @else if (view() === 'cancel') {
+      <app-action-button
+        labelKey="appointments.cancellation.confirm"
+        loadingLabelKey="appointments.cancellation.submitting"
+        variant="danger"
+        [loading]="submitting()"
+        [disabled]="!canCancel() || !cancellationReasonValid()"
+        [fullWidth]="true"
+        (actionRequested)="submitCancellation()"
+      />
+      <app-action-button
+        labelKey="appointments.cancellation.keep"
+        variant="secondary"
+        [disabled]="submitting()"
+        [fullWidth]="true"
+        (actionRequested)="backToDetails()"
+      />
+    }
+  </div>
+</app-drawer>

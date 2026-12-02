@@ -1,4 +1,4 @@
-﻿using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -33,6 +33,11 @@ public class DisponibiliteRepository : IDisponibiliteRepository
                 disponibilite.BienId == bienId
                 && disponibilite.Bien != null
                 && disponibilite.Bien.StatutPublication == StatutAnnonce.Publiee
+                && (disponibilite.Bien.EtatVente == null
+                    || disponibilite.Bien.EtatVente.Libelle == EtatsCommerciauxBien.Disponible
+                    || disponibilite.Bien.EtatVente.Libelle == EtatsCommerciauxBien.SousOption
+                    || disponibilite.Bien.EtatVente.Libelle == "À vendre"
+                    || disponibilite.Bien.EtatVente.Libelle == "À louer")
                 && disponibilite.StatutDisponibilite != null
                 && disponibilite.StatutDisponibilite.Libelle == StatutsDisponibilite.Libre
                 && disponibilite.Date >= dateLocale
@@ -51,24 +56,10 @@ public class DisponibiliteRepository : IDisponibiliteRepository
             return creneaux;
         }
 
-        var rendezVousActifs = await _context.RendezVous
-            .AsNoTracking()
-            .Where(r =>
-                r.BienId == bienId
-                && r.StatutRendezVous != null
-                && (
-                    r.StatutRendezVous.Libelle
-                    == StatutsRendezVous.Propose
-
-                    || r.StatutRendezVous.Libelle
-                    == StatutsRendezVous.Accepte
-                ))
-            .Select(r => new
-            {
-                r.DateHeure,
-                r.DureeMinutes
-            })
-            .ToListAsync(cancellationToken);
+        var occupations = await OccupationCreneaux.ChargerAsync(
+            _context,
+            bienId,
+            cancellationToken);
 
         return creneaux
             .Where(creneau =>
@@ -86,12 +77,10 @@ public class DisponibiliteRepository : IDisponibiliteRepository
                 var finUtc = debutUtc.Value.AddMinutes(
                     creneau.DureeMinutes);
 
-                return !rendezVousActifs.Any(r =>
-                    HorairesVisite.Chevauche(
-                        r.DateHeure,
-                        r.DureeMinutes,
-                        debutUtc.Value,
-                        finUtc));
+                return !OccupationCreneaux.Chevauche(
+                    occupations,
+                    debutUtc.Value,
+                    finUtc);
             })
             .ToList();
     }

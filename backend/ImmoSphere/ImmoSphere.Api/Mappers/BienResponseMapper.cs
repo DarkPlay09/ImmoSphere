@@ -5,13 +5,10 @@ namespace ImmoSphere.Api.Mappers;
 
 public static class BienResponseMapper
 {
-    // ==========================================
-    // DÉTAIL D'UN BIEN
-    // ==========================================
-
     public static BienDetailResponseDto ToDetailResponseDto(Bien bien)
     {
         ArgumentNullException.ThrowIfNull(bien);
+
         AdressePublique adresse =
             bien.ObtenirAdressePublique();
 
@@ -30,6 +27,10 @@ public static class BienResponseMapper
             Boite = adresse.Boite,
             TypeBien = bien.TypeBien,
             TypeTransaction = bien.TypeTransaction,
+            EtatCommercial =
+                EtatsCommerciauxBien.Normaliser(bien.EtatVente),
+            AutoriseVisites =
+                EtatsCommerciauxBien.AutoriseVisites(bien.EtatVente),
             Peb = bien.Peb,
             Images = bien.Images
                 .OrderBy(image => image.Ordre)
@@ -88,6 +89,7 @@ public static class BienResponseMapper
             },
             EmailContact = bien.EmailContact,
             TelephoneContact = bien.TelephoneContact,
+            DocumentPeb = bien.CheminPeb,
             Vendeur = bien.Annonceur is { } annonceur
                 ? new VendeurBienResponseDto
                 {
@@ -100,12 +102,8 @@ public static class BienResponseMapper
         };
     }
 
-
-    // ==========================================
-    // RÉSULTATS DE RECHERCHE
-    // ==========================================
-
-    public static RechercheBiensResponseDto ToSearchResponseDto(ResultatRechercheBiens resultat)
+    public static RechercheBiensResponseDto ToSearchResponseDto(
+        ResultatRechercheBiens resultat)
     {
         ArgumentNullException.ThrowIfNull(resultat);
 
@@ -114,42 +112,35 @@ public static class BienResponseMapper
             Biens = resultat.Biens
                 .Select(ToSearchItemResponseDto)
                 .ToArray(),
-
             Total = resultat.Total,
             Page = resultat.Page,
             TaillePage = resultat.TaillePage
         };
     }
 
-
-    // ==========================================
-    // CARTE D'UN BIEN
-    // ==========================================
-
-    private static BienRechercheItemResponseDto ToSearchItemResponseDto(BienRechercheResume bien)
+    private static BienRechercheItemResponseDto ToSearchItemResponseDto(
+        BienRechercheResume bien)
     {
         return new BienRechercheItemResponseDto
         {
             Id = bien.Id,
-
             Titre = bien.Titre,
             Description = bien.Description,
             Prix = bien.Prix,
-
             CodePostal = bien.CodePostal,
             Localite = bien.Localite,
             Province = bien.Province,
-
             AdresseConfidentielle = bien.AdresseConfidentielle,
-
             TypeBien = bien.TypeBien,
             TypeTransaction = bien.TypeTransaction,
+            EtatCommercial =
+                EtatsCommerciauxBien.Normaliser(bien.EtatVente),
+            AutoriseVisites =
+                EtatsCommerciauxBien.AutoriseVisites(bien.EtatVente),
             Peb = bien.Peb,
-
             SurfaceHabitable = bien.SurfaceHabitable,
             NombreChambres = bien.NombreChambres,
             NombreSallesDeBains = bien.NombreSallesDeBain,
-
             ImagePrincipale = bien.ImagePrincipale,
             NombrePhotos = bien.NombrePhotos
         };

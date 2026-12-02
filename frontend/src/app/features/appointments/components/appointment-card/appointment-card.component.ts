@@ -41,12 +41,7 @@ const PROPERTY_TYPES = [
 @Component({
   selector: 'app-appointment-card',
   standalone: true,
-  imports: [
-    RouterLink,
-    TranslatePipe,
-    StatusBadgeComponent,
-    ActionButtonComponent,
-  ],
+  imports: [RouterLink, TranslatePipe, StatusBadgeComponent, ActionButtonComponent],
   templateUrl: './appointment-card.component.html',
   styleUrl: './appointment-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -57,16 +52,16 @@ export class AppointmentCardComponent {
 
   readonly detailsRequested = output<Appointment>();
 
-  readonly status = computed(() =>
-    getAppointmentStatus(this.appointment().statut),
+  readonly status = computed(() => getAppointmentStatus(this.appointment().statut));
+
+  readonly statusLabelKey = computed(() =>
+    this.hasPendingModification()
+      ? 'appointments.reschedule.pending'
+      : `appointments.status.${this.status()}`,
   );
 
-  readonly statusLabelKey = computed(
-    () => `appointments.status.${this.status()}`,
-  );
-
-  readonly statusTone = computed(
-    () => STATUS_TONES[this.status()],
+  readonly statusTone = computed(() =>
+    this.hasPendingModification() ? 'warning' : STATUS_TONES[this.status()],
   );
 
   readonly detailsLabelKey = computed(() =>
@@ -95,9 +90,7 @@ export class AppointmentCardComponent {
   });
 
   readonly propertyTypeKey = computed(() => {
-    const type = this.appointment().typeBien
-      ?.trim()
-      .toLowerCase();
+    const type = this.appointment().typeBien?.trim().toLowerCase();
 
     return type && PROPERTY_TYPES.includes(type)
       ? `appointments.propertyTypes.${type}`
@@ -107,27 +100,20 @@ export class AppointmentCardComponent {
   readonly location = computed(() => {
     const item = this.appointment();
 
-    const locality = [
-      item.codePostal,
-      item.localite,
-    ].filter(Boolean).join(' ');
+    const locality = [item.codePostal, item.localite].filter(Boolean).join(' ');
 
-    const street = [
-      item.rue,
-      item.numero,
-    ].filter(Boolean).join(' ');
+    const street = [item.rue, item.numero].filter(Boolean).join(' ');
 
-    return [locality, street]
-      .filter(Boolean)
-      .join(' · ');
+    return [locality, street].filter(Boolean).join(' · ');
   });
 
   readonly contactName = computed(() => {
     const item = this.appointment();
 
-    const names = item.direction === 'sent'
-      ? [item.prenomAnnonceur, item.nomAnnonceur]
-      : [item.prenomDemandeur, item.nomDemandeur];
+    const names =
+      item.direction === 'sent'
+        ? [item.prenomAnnonceur, item.nomAnnonceur]
+        : [item.prenomDemandeur, item.nomDemandeur];
 
     return names
       .map((name) => name?.trim())
@@ -141,9 +127,7 @@ export class AppointmentCardComponent {
       : 'appointments.card.client',
   );
 
-  readonly startDate = computed(() =>
-    new Date(this.appointment().dateHeureUtc),
-  );
+  readonly startDate = computed(() => new Date(this.appointment().dateHeureUtc));
 
   readonly endDate = computed(() => {
     const duration = this.appointment().dureeMinutes;
@@ -152,10 +136,12 @@ export class AppointmentCardComponent {
       return null;
     }
 
-    return new Date(
-      this.startDate().getTime() + duration * 60_000,
-    );
+    return new Date(this.startDate().getTime() + duration * 60_000);
   });
+
+  readonly hasPendingModification = computed(
+    () => this.status() === 'confirmed' && this.appointment().modificationEnAttente,
+  );
 
   formatDate(date: Date, locale: string): string {
     if (Number.isNaN(date.getTime())) {

@@ -5,10 +5,11 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 import { AvatarComponent } from '../../../../shared/ui/avatar/avatar.component';
 import { VendeurBienResponseDto } from '../../data-access/property-detail-response.model';
+import { PropertySellerRatingComponent } from '../property-seller-rating/property-seller-rating.component';
 
 @Component({
   selector: 'app-property-agent',
-  imports: [AvatarComponent, RouterLink, TranslatePipe],
+  imports: [AvatarComponent, PropertySellerRatingComponent, RouterLink, TranslatePipe],
   templateUrl: './property-agent.component.html',
   styleUrl: './property-agent.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,4 +1,4 @@
-﻿import {
+import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -22,7 +22,7 @@ import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { ActionButtonComponent } from '../../../../shared/ui/action-button/action-button.component';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
-import { ModalComponent } from '../../../../shared/ui/modal/modal.component';
+import { AppointmentDetailsDrawerComponent } from '../../components/appointment-details-drawer/appointment-details-drawer.component';
 
 import { AppointmentCardComponent } from '../../components/appointment-card/appointment-card.component';
 import { AppointmentCalendarComponent } from '../../components/appointment-calendar/appointment-calendar.component';
@@ -54,7 +54,7 @@ type AppointmentView = 'list' | 'calendar';
     ActionButtonComponent,
     EmptyStateComponent,
     LoadingStateComponent,
-    ModalComponent,
+    AppointmentDetailsDrawerComponent,
     AppointmentCardComponent,
     AppointmentCalendarComponent,
   ],
@@ -84,6 +84,9 @@ export class MyAppointmentsComponent {
   readonly appointments = signal<Appointment[]>([]);
   readonly loading = signal(false);
   readonly error = signal(false);
+  readonly cancellationSuccess = signal(false);
+
+  private refreshPending = false;
 
   readonly selectedFilter = signal('all');
   readonly view = signal<AppointmentView>('list');
@@ -201,10 +204,21 @@ export class MyAppointmentsComponent {
     })
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        finalize(() => this.loading.set(false)),
+        finalize(() => {
+          this.loading.set(false);
+
+          if (this.refreshPending && !this.destroyRef.destroyed) {
+            this.refreshPending = false;
+            this.loadAppointments();
+          }
+        }),
       )
       .subscribe({
         next: ({ sent, received }) => {
+          if (this.refreshPending) {
+            return;
+          }
+
           const appointments: Appointment[] = [
             ...sent.map((item): Appointment => ({
               ...item,
@@ -220,16 +234,25 @@ export class MyAppointmentsComponent {
             ...new Map(appointments.map((item) => [item.id, item])).values(),
           ];
 
-          this.appointments.set(
-            uniqueAppointments.sort(
-              (first, second) =>
-                Date.parse(first.dateHeureUtc) - Date.parse(second.dateHeureUtc) ||
-                first.id - second.id,
-            ),
+          const sortedAppointments = uniqueAppointments.sort(
+            (first, second) =>
+              Date.parse(first.dateHeureUtc) - Date.parse(second.dateHeureUtc) ||
+              first.id - second.id,
           );
+
+          this.appointments.set(sortedAppointments);
+
+          this.selectedAppointment.update((selected) => {
+            if (!selected) {
+              return null;
+            }
+
+            return sortedAppointments.find((appointment) => appointment.id === selected.id) ?? null;
+          });
         },
         error: (error: HttpErrorResponse) => {
           if (error.status === 401) {
+            this.refreshPending = false;
             this.session.clear();
             void this.router.navigate(['/login']);
             return;
@@ -238,5 +261,27 @@ export class MyAppointmentsComponent {
           this.error.set(true);
         },
       });
+  }
+
+  onAppointmentChanged(): void {
+    this.selectedDay.set(null);
+
+    if (this.loading()) {
+      this.refreshPending = true;
+      return;
+    }
+
+    this.loadAppointments();
+  }
+
+  onAppointmentCancelled(appointmentId: number): void {
+    this.closeDetails();
+
+    this.appointments.update((appointments) =>
+      appointments.filter((appointment) => appointment.id !== appointmentId),
+    );
+
+    this.cancellationSuccess.set(true);
+    this.onAppointmentChanged();
   }
 }

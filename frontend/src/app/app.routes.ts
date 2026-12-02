@@ -68,6 +68,13 @@ export const routes: Routes = [
         pathMatch: 'full',
       },
       {
+        path: 'profile',
+        loadComponent: () =>
+          import('./features/profile/pages/my-profile/my-profile.component').then(
+            (m) => m.MyProfileComponent,
+          ),
+      },
+      {
         path: 'appointments',
         loadComponent: () =>
           import('./features/appointments/pages/my-appointments/my-appointments.component').then(
@@ -81,6 +88,13 @@ export const routes: Routes = [
             (m) => m.MesAvisPageComponent,
           ),
       },
+      {
+        path: 'properties',
+        loadComponent: () =>
+          import('./features/properties/pages/my-properties/my-properties.component').then(
+            (m) => m.MyPropertiesComponent,
+          ),
+      },
     ],
   },
   {
@@ -91,6 +105,13 @@ export const routes: Routes = [
         path: '',
         loadComponent: () =>
           import('./features/home/pages/home/home.component').then((m) => m.HomeComponent),
+      },
+      {
+        path: 'properties/:id/avis',
+        loadComponent: () =>
+          import('./features/properties/pages/seller-reviews/property-seller-reviews.component').then(
+            (m) => m.PropertySellerReviewsComponent,
+          ),
       },
       {
         path: 'properties/:id',

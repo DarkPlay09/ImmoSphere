@@ -12,6 +12,7 @@ export interface AuthenticatedUser {
   email: string;
   givenName?: string | null;
   name?: string | null;
+  phoneNumber?: string | null;
 }
 
 export type AuthSessionStatus = 'idle' | 'loading' | 'authenticated' | 'anonymous' | 'error';
@@ -96,6 +97,13 @@ export class AuthSessionService {
         }
       },
     });
+  }
+
+  // Synchroniser les données de session après une sauvegarde confirmée par l’API.
+  updateCurrentUser(user: AuthenticatedUser): void {
+    if (this.isAuthenticated() && this.user()?.id === user.id) {
+      this.userState.set(user);
+    }
   }
 
   clear(): void {

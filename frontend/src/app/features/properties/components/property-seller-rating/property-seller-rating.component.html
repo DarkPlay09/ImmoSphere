@@ -1,0 +1,20 @@
+@switch (store.status()) {
+  @case ('ready') {
+    @if (score(); as score) {
+      <p class="seller-rating">
+        <app-avis-stars [rating]="score.value" />
+        <!-- Valeur visible ; la note est annoncée par le nom accessible des étoiles. -->
+        <span class="seller-rating__value" aria-hidden="true">{{ score.label }} / 5</span>
+        <span class="seller-rating__count">{{ score.countKey | translate: { count: score.count } }}</span>
+      </p>
+    } @else {
+      <p class="seller-rating seller-rating--muted">{{ 'avis.seller.noRating' | translate }}</p>
+    }
+  }
+  @case ('error') {
+    <p class="seller-rating seller-rating--muted">{{ 'avis.seller.ratingUnavailable' | translate }}</p>
+  }
+  @default {
+    <p class="seller-rating seller-rating--muted">{{ 'avis.section.loading' | translate }}</p>
+  }
+}

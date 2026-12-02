@@ -683,6 +683,43 @@
     "openLogin": "Melden Sie sich an, um Ihre Favoriten aufzurufen",
     "pagePending": "Meine Favoriten: {{count}}. Die Favoritenseite ist bald verfügbar."
   },
+  "profile": {
+    "title": "Mein Profil & Benachrichtigungen",
+    "description": "Verwalten Sie Ihre persönlichen Daten und Einstellungen für E-Mail-Benachrichtigungen.",
+    "edit": "Mein Profil bearbeiten",
+    "tabs": {
+      "personal": "Persönliches Profil",
+      "alerts": "Immobilienbenachrichtigungen per E-Mail"
+    },
+    "personal": {
+      "title": "Persönliche Daten",
+      "save": "Änderungen speichern",
+      "saving": "Wird gespeichert…",
+      "saved": "Ihre persönlichen Daten wurden aktualisiert."
+    },
+    "fields": {
+      "givenName": "Vorname",
+      "name": "Nachname",
+      "email": "E-Mail-Adresse",
+      "phoneNumber": "Mobiltelefon"
+    },
+    "security": {
+      "title": "Sicherheit & Authentifizierung",
+      "password": "Sicheres Passwort",
+      "description": "Ändern Sie Ihr Passwort, um Ihr Konto zu schützen.",
+      "changePassword": "Mein Passwort ändern"
+    },
+    "errors": {
+      "required": "Dieses Feld ist erforderlich.",
+      "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "phone": "Geben Sie eine gültige Telefonnummer ein.",
+      "emailExists": "Diese E-Mail-Adresse wird bereits verwendet.",
+      "invalid": "Die eingegebenen Daten sind ungültig. Überprüfen Sie Ihre Angaben.",
+      "unavailable": "Das Speichern des Profils ist noch nicht verfügbar.",
+      "network": "Der Server ist nicht erreichbar. Versuchen Sie es erneut.",
+      "server": "Ihre Änderungen konnten nicht gespeichert werden. Versuchen Sie es erneut."
+    }
+  },
   "account": {
     "space": "Persönlicher Bereich",
     "navigation": {
@@ -747,7 +784,15 @@
     },
     "details": {
       "title": "Termindetails",
-      "close": "Schließen"
+      "close": "Schließen",
+      "subtitle": "Immobilienbesichtigung",
+      "dateTime": "Datum und Uhrzeit",
+      "duration": "Geschätzte Dauer",
+      "minutes": "{{count}} Min.",
+      "method": "Besichtigungsart",
+      "onSite": "Besichtigung vor Ort",
+      "adviceTitle": "Besichtigungstipps",
+      "adviceDescription": "Bereiten Sie Ihre Fragen zur Immobilie vor der Besichtigung vor."
     },
     "propertyTypes": {
       "maison": "Haus",
@@ -771,6 +816,78 @@
       "selectedDate": "Termine am {{date}}",
       "more": "+{{count}} weitere",
       "empty": "Keine Termine an diesem Datum."
+    },
+    "reschedule": {
+      "title": "Besichtigung verschieben",
+      "action": "Verschieben",
+      "description": "Wählen Sie einen neuen Termin aus den verfügbaren Zeitfenstern.",
+      "currentSlot": "Aktueller Termin",
+      "newSlot": "Vorgeschlagener neuer Termin",
+      "submit": "Diesen Termin vorschlagen",
+      "back": "Zurück zu den Details",
+      "keepOriginal": "Ihr ursprünglicher Termin bleibt bestätigt, bis der neue Termin angenommen wird.",
+      "pending": "Änderung wartet auf Antwort",
+      "expires": "Antwort erwartet bis {{date}}",
+      "loadError": "Änderungsanfragen konnten nicht geladen werden.",
+      "successTitle": "Vorschlag gesendet",
+      "successDescription": "Der neue Termin ist bis zur Antwort des anderen Teilnehmers vorläufig reserviert.",
+      "errors": {
+        "generic": "Die Änderung konnte nicht vorgeschlagen werden.",
+        "pending": "Eine Änderungsanfrage ist bereits offen.",
+        "deadline": "Dieser Termin kann nicht mehr verschoben werden.",
+        "newSlotTooClose": "Der neue Termin muss mehr als 24 Stunden in der Zukunft liegen."
+      }
+    },
+    "response": {
+      "sent": "Änderung gesendet",
+      "received": "Änderung erhalten",
+      "waiting": "Ihr Vorschlag wartet auf eine Antwort.",
+      "receivedDescription": "Der andere Teilnehmer möchte die Besichtigung verschieben.",
+      "accept": "Neuen Termin annehmen",
+      "refuse": "Änderung ablehnen",
+      "confirmAccept": "Neuen Termin bestätigen?",
+      "confirmRefuse": "Neuen Termin ablehnen?",
+      "acceptHint": "Ihr Termin wird verschoben und der ursprüngliche Termin freigegeben.",
+      "refuseHint": "Ihr ursprünglicher Termin bleibt bestätigt.",
+      "confirmAcceptAction": "Annahme bestätigen",
+      "confirmRefuseAction": "Ablehnung bestätigen",
+      "Acceptee": "Änderung angenommen",
+      "AccepteeMessage": "Der Termin wurde erfolgreich verschoben.",
+      "Refusee": "Änderung abgelehnt",
+      "RefuseeMessage": "Der ursprüngliche Termin bleibt bestehen.",
+      "Expiree": "Änderung abgelaufen",
+      "Annulee": "Änderung storniert",
+      "history": "Letzte Änderung",
+      "refresh": "Anfrage aktualisieren",
+      "unavailable": "Eine Antwort ist nicht mehr möglich. Aktualisieren Sie die Anfrage.",
+      "errorExpired": "Diese Änderungsanfrage ist abgelaufen.",
+      "errorConflict": "Die Anfrage wurde geändert. Prüfen Sie die aktualisierten Informationen.",
+      "errorAccess": "Sie sind nicht berechtigt, auf diese Anfrage zu antworten.",
+      "errorUncertain": "Das Ergebnis konnte nicht bestätigt werden. Prüfen Sie die aktualisierten Informationen vor einem erneuten Versuch.",
+      "errorGeneric": "Die Änderung konnte nicht verarbeitet werden."
+    },
+    "cancellation": {
+      "title": "Termin absagen",
+      "action": "Termin absagen",
+      "appointment": "Betroffener Termin",
+      "warningTitle": "Absage bestätigen",
+      "warningDescription": "Diese Aktion ist endgültig. Der reservierte Termin wird freigegeben.",
+      "pendingModification": "Die ausstehende Änderungsanfrage wird ebenfalls storniert.",
+      "reason": "Grund der Absage (optional)",
+      "placeholder": "Geben Sie den Grund für Ihre Absage ein...",
+      "confirm": "Absage bestätigen",
+      "keep": "Termin beibehalten",
+      "submitting": "Termin wird abgesagt...",
+      "successTitle": "Termin abgesagt",
+      "successDescription": "Ihr Termin wurde abgesagt und die reservierten Zeitfenster wurden freigegeben.",
+      "errors": {
+        "deadline": "Dieser Termin kann nicht mehr abgesagt werden.",
+        "conflict": "Der Termin wurde geändert. Prüfen Sie die aktualisierten Informationen.",
+        "slotUnavailable": "Die reservierten Zeitfenster konnten nicht freigegeben werden.",
+        "reason": "Der Grund darf maximal 500 Zeichen enthalten.",
+        "uncertain": "Das Ergebnis konnte nicht bestätigt werden. Prüfen Sie Ihre Termine vor einem erneuten Versuch.",
+        "generic": "Der Termin konnte nicht abgesagt werden."
+      }
     }
   },
   "management": {
@@ -912,6 +1029,18 @@
       "loading": "Bewertungen werden geladen…",
       "loadError": "Die Bewertungen können derzeit nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
       "retry": "Erneut versuchen"
+    },
+    "seller": {
+      "reviews": "({{count}} verifizierte Bewertungen)",
+      "reviewsOne": "(1 verifizierte Bewertung)",
+      "noRating": "Dieser Verkäufer hat noch keine Bewertung erhalten.",
+      "ratingUnavailable": "Bewertung des Verkäufers derzeit nicht verfügbar.",
+      "seeAll": "Alle {{count}} Bewertungen ansehen",
+      "seeAllOne": "Bewertung ansehen",
+      "empty": "Dieser Verkäufer hat noch keine Bewertungen erhalten.",
+      "pageTitle": "Bewertungen des Verkäufers",
+      "pageSubtitle": "Alle Bewertungen des Verkäufers dieser Immobilie, von der neuesten zur ältesten.",
+      "backToProperty": "Zurück zur Immobilie"
     }
   },
   "mesAvis": {
@@ -995,6 +1124,100 @@
       "AUTHENTICATION_REQUIRED": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
       "network": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
       "unexpected": "Ein unerwarteter Fehler ist aufgetreten. Versuchen Sie es später erneut."
+    }
+  },
+  "propertyCommercialStatus": {
+    "title": "Immobilienstatus festlegen",
+    "subtitle": "Verwalten Sie die Verfügbarkeit Ihrer Immobilie.",
+    "property": "Betroffene Immobilie",
+    "loading": "Wird geladen...",
+    "states": {
+      "available": "Verfügbar",
+      "underOffer": "Reserviert",
+      "sold": "Verkauft",
+      "rented": "Vermietet",
+      "unknown": "Unbekannt"
+    },
+    "descriptions": {
+      "available": "Die Immobilie ist für Kunden verfügbar.",
+      "underOffer": "Eine Transaktion wird derzeit verhandelt.",
+      "sold": "Die Immobilie wurde verkauft und kann nicht mehr besichtigt werden.",
+      "rented": "Die Immobilie wurde vermietet und kann nicht mehr besichtigt werden."
+    },
+    "selection": {
+      "title": "Neuer Vermarktungsstatus",
+      "current": "Aktuell",
+      "optionEndDate": "Enddatum der Reservierung",
+      "optionalDate": "Optional. Das Datum muss in der Zukunft liegen."
+    },
+    "confirmation": {
+      "title": "Statusänderung bestätigen",
+      "change": "Gewünschte Änderung",
+      "warningTitle": "Folgen der Änderung",
+      "warningPreview": "Künftige Besichtigungen werden bei Bestätigung abgesagt.",
+      "appointments": "{{count}} bevorstehende Termine sind betroffen.",
+      "notifications": "Betroffene Kunden werden per E-Mail informiert.",
+      "slots": "Künftige Zeitfenster werden entfernt.",
+      "bookingDisabled": "Neue Buchungen werden gesperrt.",
+      "publicationUnchanged": "Veröffentlichung unverändert",
+      "review": "Die tatsächliche Anzahl betroffener Besichtigungen wird bei Bestätigung neu berechnet."
+    },
+    "success": {
+      "title": "Immobilienstatus aktualisiert",
+      "description": "Der neue Status wurde erfolgreich gespeichert.",
+      "cancelled": "Abgesagte Termine",
+      "removedSlots": "Entfernte Zeitfenster",
+      "publicationTitle": "Veröffentlichung der Anzeige",
+      "publicationHint": "Sie können Ihre Anzeige im Verwaltungsbereich zurückziehen oder archivieren."
+    },
+    "actions": {
+      "continue": "Weiter",
+      "confirm": "Änderung bestätigen",
+      "cancel": "Abbrechen",
+      "back": "Zurück",
+      "finish": "Fertig",
+      "retry": "Aktualisieren",
+      "submitting": "Wird gespeichert..."
+    },
+    "errors": {
+      "invalidDate": "Das Enddatum der Reservierung muss in der Zukunft liegen.",
+      "incompatible": "Dieser Status ist mit der Anzeige nicht vereinbar.",
+      "sameStatus": "Die Immobilie hat bereits diesen Status.",
+      "notEligible": "Der Status dieser Anzeige kann nicht geändert werden.",
+      "closureConflict": "Die Immobilie kann nicht abgeschlossen werden. Prüfen Sie Termine und Verfügbarkeit.",
+      "notFound": "Die Immobilie wurde nicht gefunden.",
+      "accessDenied": "Sie sind nicht berechtigt, diese Immobilie zu ändern.",
+      "sessionExpired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+      "uncertain": "Das Ergebnis konnte nicht bestätigt werden. Aktualisieren Sie die Informationen vor einem erneuten Versuch.",
+      "generic": "Der Immobilienstatus konnte nicht geändert werden."
+    },
+    "visits": {
+      "unavailable": "Besichtigungen nicht verfügbar",
+      "sold": "Diese Immobilie wurde verkauft und kann nicht mehr besichtigt werden.",
+      "rented": "Diese Immobilie wurde vermietet und kann nicht mehr besichtigt werden.",
+      "generic": "Für diese Immobilie können derzeit keine Besichtigungen gebucht werden."
+    }
+  },
+  "myProperties": {
+    "title": "Meine Anzeigen",
+    "subtitle": "Verwalten Sie den Vermarktungsstatus Ihrer Immobilien.",
+    "filters": {
+      "all": "Alle",
+      "published": "Veröffentlicht",
+      "withdrawn": "Zurückgezogen"
+    },
+    "publication": {
+      "published": "Veröffentlicht",
+      "withdrawn": "Zurückgezogen"
+    },
+    "commercialStatus": "Vermarktungsstatus",
+    "viewProperty": "Immobilie ansehen",
+    "empty": {
+      "title": "Keine Anzeigen",
+      "description": "Sie haben keine Anzeigen, die diesem Filter entsprechen."
+    },
+    "errors": {
+      "loading": "Ihre Anzeigen konnten nicht geladen werden."
     }
   }
 }

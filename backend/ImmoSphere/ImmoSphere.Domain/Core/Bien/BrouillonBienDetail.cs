@@ -13,6 +13,7 @@ public sealed class BrouillonBienDetail
     public int? AnneeConstruction { get; init; }
     public decimal? ConsommationEnergie { get; init; }
     public string? NumeroPeb { get; init; }
+    public string? CheminPeb { get; init; }
     public decimal? Prix { get; init; }
     public int? Etage { get; init; }
     public decimal? SurfaceHabitable { get; init; }

@@ -683,6 +683,43 @@
     "openLogin": "Sign in to access your favorites",
     "pagePending": "My favorites: {{count}}. The favorites page will be available soon."
   },
+  "profile": {
+    "title": "My profile & alerts",
+    "description": "Manage your personal information and email notification preferences.",
+    "edit": "Edit my profile",
+    "tabs": {
+      "personal": "Personal profile",
+      "alerts": "Property email alerts"
+    },
+    "personal": {
+      "title": "Personal information",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "saved": "Your personal information has been updated."
+    },
+    "fields": {
+      "givenName": "First name",
+      "name": "Last name",
+      "email": "Email address",
+      "phoneNumber": "Mobile phone"
+    },
+    "security": {
+      "title": "Security & authentication",
+      "password": "Secure password",
+      "description": "Update your password to protect your account.",
+      "changePassword": "Change my password"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number.",
+      "emailExists": "This email address is already in use.",
+      "invalid": "The information entered is invalid. Check your details.",
+      "unavailable": "Saving your profile is not yet available.",
+      "network": "Unable to reach the server. Try again.",
+      "server": "Unable to save your changes. Try again."
+    }
+  },
   "account": {
     "space": "Personal area",
     "navigation": {
@@ -747,7 +784,15 @@
     },
     "details": {
       "title": "Appointment details",
-      "close": "Close"
+      "close": "Close",
+      "subtitle": "Property viewing",
+      "dateTime": "Date and time",
+      "duration": "Estimated duration",
+      "minutes": "{{count}} min",
+      "method": "Viewing method",
+      "onSite": "In-person viewing",
+      "adviceTitle": "Viewing tips",
+      "adviceDescription": "Prepare your questions about the property before your viewing."
     },
     "propertyTypes": {
       "maison": "House",
@@ -771,6 +816,78 @@
       "selectedDate": "Appointments on {{date}}",
       "more": "+{{count}} more",
       "empty": "No appointments on this date."
+    },
+    "reschedule": {
+      "title": "Reschedule the viewing",
+      "action": "Reschedule",
+      "description": "Select a new time slot from the available property viewings.",
+      "currentSlot": "Current time slot",
+      "newSlot": "Proposed new time slot",
+      "submit": "Propose this time slot",
+      "back": "Back to details",
+      "keepOriginal": "Your original appointment remains confirmed until the new time slot is accepted.",
+      "pending": "Modification awaiting response",
+      "expires": "Response expected before {{date}}",
+      "loadError": "Unable to load modification requests.",
+      "successTitle": "Proposal sent",
+      "successDescription": "The new time slot is temporarily reserved pending the other participant’s response.",
+      "errors": {
+        "generic": "Unable to propose the modification.",
+        "pending": "A modification is already pending.",
+        "deadline": "This appointment can no longer be rescheduled.",
+        "newSlotTooClose": "The new time slot must be more than 24 hours away."
+      }
+    },
+    "response": {
+      "sent": "Modification sent",
+      "received": "Modification received",
+      "waiting": "Your proposal is awaiting a response.",
+      "receivedDescription": "The other participant wants to reschedule the viewing.",
+      "accept": "Accept the new time slot",
+      "refuse": "Decline the modification",
+      "confirmAccept": "Confirm the new time slot?",
+      "confirmRefuse": "Decline the new time slot?",
+      "acceptHint": "Your appointment will be moved and the original time slot released.",
+      "refuseHint": "Your original appointment will remain confirmed.",
+      "confirmAcceptAction": "Confirm acceptance",
+      "confirmRefuseAction": "Confirm refusal",
+      "Acceptee": "Modification accepted",
+      "AccepteeMessage": "The appointment has been successfully rescheduled.",
+      "Refusee": "Modification declined",
+      "RefuseeMessage": "The appointment retains its original time.",
+      "Expiree": "Modification expired",
+      "Annulee": "Modification cancelled",
+      "history": "Latest modification",
+      "refresh": "Refresh request",
+      "unavailable": "A response is no longer available. Refresh the request.",
+      "errorExpired": "This modification request has expired.",
+      "errorConflict": "The request has changed. Check the updated information.",
+      "errorAccess": "You are not authorised to respond to this request.",
+      "errorUncertain": "Unable to confirm the result. Check the updated information before trying again.",
+      "errorGeneric": "Unable to process the modification."
+    },
+    "cancellation": {
+      "title": "Cancel the appointment",
+      "action": "Cancel appointment",
+      "appointment": "Appointment concerned",
+      "warningTitle": "Confirm cancellation",
+      "warningDescription": "This action is irreversible. The reserved time slot will be released.",
+      "pendingModification": "The pending modification request will also be cancelled.",
+      "reason": "Cancellation reason (optional)",
+      "placeholder": "Enter the reason for your cancellation...",
+      "confirm": "Confirm cancellation",
+      "keep": "Keep the appointment",
+      "submitting": "Cancelling appointment...",
+      "successTitle": "Appointment cancelled",
+      "successDescription": "Your appointment has been cancelled and the reserved time slots have been released.",
+      "errors": {
+        "deadline": "This appointment can no longer be cancelled.",
+        "conflict": "The appointment has changed. Check the updated information.",
+        "slotUnavailable": "Unable to release the reserved time slots.",
+        "reason": "The reason cannot exceed 500 characters.",
+        "uncertain": "Unable to confirm the result. Check your appointments before trying again.",
+        "generic": "Unable to cancel the appointment."
+      }
     }
   },
   "management": {
@@ -912,6 +1029,18 @@
       "loading": "Loading reviews…",
       "loadError": "The reviews could not be loaded right now. Check your connection and try again.",
       "retry": "Try again"
+    },
+    "seller": {
+      "reviews": "({{count}} verified reviews)",
+      "reviewsOne": "(1 verified review)",
+      "noRating": "No rating has been given to this seller yet.",
+      "ratingUnavailable": "Seller rating unavailable at the moment.",
+      "seeAll": "See all {{count}} reviews",
+      "seeAllOne": "See the review",
+      "empty": "This seller has not received any reviews yet.",
+      "pageTitle": "Reviews of the seller",
+      "pageSubtitle": "All reviews received by the seller of this property, from newest to oldest.",
+      "backToProperty": "Back to the property"
     }
   },
   "mesAvis": {
@@ -995,6 +1124,100 @@
       "AUTHENTICATION_REQUIRED": "Your session has expired. Please log in again.",
       "network": "Unable to reach the server. Check your connection and try again.",
       "unexpected": "An unexpected error occurred. Please try again later."
+    }
+  },
+  "propertyCommercialStatus": {
+    "title": "Set property status",
+    "subtitle": "Manage the availability of your property.",
+    "property": "Selected property",
+    "loading": "Loading...",
+    "states": {
+      "available": "Available",
+      "underOffer": "Under offer",
+      "sold": "Sold",
+      "rented": "Rented",
+      "unknown": "Unknown"
+    },
+    "descriptions": {
+      "available": "The property is available to clients.",
+      "underOffer": "A transaction is currently being negotiated.",
+      "sold": "The property has been sold and can no longer be viewed.",
+      "rented": "The property has been rented and can no longer be viewed."
+    },
+    "selection": {
+      "title": "New commercial status",
+      "current": "Current",
+      "optionEndDate": "Option end date",
+      "optionalDate": "Optional. The date must be in the future."
+    },
+    "confirmation": {
+      "title": "Confirm status change",
+      "change": "Requested change",
+      "warningTitle": "Consequences of the change",
+      "warningPreview": "Upcoming viewings will be cancelled if you confirm.",
+      "appointments": "{{count}} upcoming appointments affected.",
+      "notifications": "Affected clients will be notified by email.",
+      "slots": "Future time slots will be removed.",
+      "bookingDisabled": "New bookings will be blocked.",
+      "publicationUnchanged": "Publication unchanged",
+      "review": "The actual number of affected viewings will be recalculated upon confirmation."
+    },
+    "success": {
+      "title": "Property status updated",
+      "description": "The new status has been successfully saved.",
+      "cancelled": "Cancelled appointments",
+      "removedSlots": "Removed time slots",
+      "publicationTitle": "Listing publication",
+      "publicationHint": "You can withdraw or archive your listing from your management area."
+    },
+    "actions": {
+      "continue": "Continue",
+      "confirm": "Confirm change",
+      "cancel": "Cancel",
+      "back": "Back",
+      "finish": "Finish",
+      "retry": "Refresh",
+      "submitting": "Saving..."
+    },
+    "errors": {
+      "invalidDate": "The option end date must be in the future.",
+      "incompatible": "This status is incompatible with the listing.",
+      "sameStatus": "The property already has this status.",
+      "notEligible": "The status of this listing cannot be changed.",
+      "closureConflict": "Unable to close the property. Check appointments and availability.",
+      "notFound": "The property could not be found.",
+      "accessDenied": "You are not authorised to modify this property.",
+      "sessionExpired": "Your session has expired. Please sign in again.",
+      "uncertain": "Unable to confirm the result. Refresh the information before trying again.",
+      "generic": "Unable to change the property status."
+    },
+    "visits": {
+      "unavailable": "Viewings unavailable",
+      "sold": "This property has been sold and can no longer be viewed.",
+      "rented": "This property has been rented and can no longer be viewed.",
+      "generic": "Viewings cannot currently be booked for this property."
+    }
+  },
+  "myProperties": {
+    "title": "My listings",
+    "subtitle": "View and manage the commercial status of your properties.",
+    "filters": {
+      "all": "All",
+      "published": "Published",
+      "withdrawn": "Withdrawn"
+    },
+    "publication": {
+      "published": "Published",
+      "withdrawn": "Withdrawn"
+    },
+    "commercialStatus": "Commercial status",
+    "viewProperty": "View property",
+    "empty": {
+      "title": "No listings",
+      "description": "You have no listings matching this filter."
+    },
+    "errors": {
+      "loading": "Unable to load your listings."
     }
   }
 }

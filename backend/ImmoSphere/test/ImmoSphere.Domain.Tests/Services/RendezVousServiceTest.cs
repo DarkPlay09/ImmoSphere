@@ -205,6 +205,33 @@ public sealed class RendezVousServiceTest
         IDisponibiliteRepository,
         IRendezVousRepository
     {
+        public Task<ResultatPropositionModification> ProposerModificationAsync(
+            string identityUserId,
+            int rendezVousId,
+            int nouvelleDisponibiliteId,
+            CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
+        public Task<ConsultationModificationsRendezVous> ConsulterModificationsAsync(
+            string identityUserId,
+            int rendezVousId,
+            CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
+        public Task<StatutTraitementModification> TraiterModificationAsync(
+            string identityUserId,
+            int rendezVousId,
+            int modificationId,
+            bool accepter,
+            CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<int>> ExpirerModificationsAsync(
+            CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
+        public Task<StatutAnnulationRendezVous> AnnulerAsync(
+            string identityUserId,
+            int rendezVousId,
+            string? motif,
+            CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
         public bool IsPublished { get; set; } = true;
 
         public int CreationCalls { get; private set; }

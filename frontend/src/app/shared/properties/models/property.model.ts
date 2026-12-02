@@ -1,4 +1,5 @@
 import { PebRating } from './peb-rating.model';
+import type { CommercialStatus } from './commercial-status.model';
 
 export interface Property {
   id: number;
@@ -12,6 +13,9 @@ export interface Property {
 
   imageUrl: string;
   transactionType: TransactionType;
+  commercialStatus?: CommercialStatus | null;
+  allowsVisits?: boolean;
+
   isVisit360: boolean;
   peb?: PebRating;
 
@@ -21,4 +25,5 @@ export interface Property {
 }
 
 export type AddressVisibility = 'full' | 'city-only';
+
 export type TransactionType = 'sale' | 'rent';

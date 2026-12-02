@@ -44,5 +44,21 @@ public class RendezVousConfiguration : IEntityTypeConfiguration<RendezVousEntity
             .WithMany(e => e.RendezVous)
             .HasForeignKey(e => e.DisponibiliteId)
             .OnDelete(DeleteBehavior.Restrict);
+        
+        builder.Property(e => e.AnnuleLeUtc)
+            .HasColumnName("annule_le_utc")
+            .HasColumnType("timestamp with time zone");
+
+        builder.Property(e => e.MotifAnnulation)
+            .HasColumnName("motif_annulation")
+            .HasMaxLength(500);
+
+        builder.Property(e => e.AnnuleParId)
+            .HasColumnName("id_utilisateur_annulation");
+
+        builder.HasOne(e => e.AnnulePar)
+            .WithMany()
+            .HasForeignKey(e => e.AnnuleParId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

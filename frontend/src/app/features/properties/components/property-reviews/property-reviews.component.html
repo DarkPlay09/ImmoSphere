@@ -1,19 +1,37 @@
 <section class="reviews" aria-labelledby="reviews-title">
   <header>
     <h2 id="reviews-title">{{ 'propertyDetail.reviews.title' | translate }}</h2>
-    <span>{{ 'propertyDetail.common.comingSoon' | translate }}</span>
+    @if (reviewCount() > 0) {
+      <a class="reviews__all" [routerLink]="['/properties', propertyId(), 'avis']">
+        {{ seeAllKey() | translate: { count: reviewCount() } }}
+      </a>
+    }
   </header>
-  <div class="reviews__list" aria-hidden="true">
-    @for (review of [1, 2]; track review) {
-      <article class="reviews__item">
-        <div class="reviews__meta"><i></i><i></i></div>
-        <div class="reviews__stars">
-          @for (star of [1, 2, 3, 4, 5]; track star) {
-            <img src="icons/property-detail/star.svg" alt="" />
+
+  @switch (store.status()) {
+    @case ('loading') {
+      <p class="reviews__status" aria-live="polite">{{ 'avis.section.loading' | translate }}</p>
+    }
+
+    @case ('error') {
+      <div class="reviews__error" role="alert">
+        <p>{{ 'avis.section.loadError' | translate }}</p>
+        <button type="button" class="reviews__retry" (click)="store.retry()">
+          {{ 'avis.section.retry' | translate }}
+        </button>
+      </div>
+    }
+
+    @case ('ready') {
+      @if (recentReviews().length > 0) {
+        <div class="reviews__list">
+          @for (avis of recentReviews(); track avis.id) {
+            <app-avis-card [avis]="avis" />
           }
         </div>
-        <div class="reviews__text"><i></i><i></i><i></i></div>
-      </article>
+      } @else {
+        <p class="reviews__status">{{ 'avis.seller.noRating' | translate }}</p>
+      }
     }
-  </div>
+  }
 </section>

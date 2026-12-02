@@ -57,6 +57,12 @@ public class BienEntity
 
     public int? EtatVenteId { get; set; }
     public EtatVenteEntity? EtatVente { get; set; }
+    
+    public DateOnly? DateFinOption { get; set; }
+
+    public DateTime? EtatCommercialModifieLeUtc { get; set; }
+
+    public ICollection<HistoriqueEtatCommercialBienEntity> HistoriqueEtatsCommerciaux { get; set; } = new List<HistoriqueEtatCommercialBienEntity>();
 
     public int? TypeConfigurationId { get; set; }
     public TypeConfigurationEntity? TypeConfiguration { get; set; }
@@ -81,4 +87,5 @@ public class BienEntity
     public ICollection<FavoriEntity> Favoris { get; set; } = new List<FavoriEntity>();
 
     public ICollection<BienInformationAnnexeEntity> InformationsAnnexes { get; set; } = new List<BienInformationAnnexeEntity>();
+    
 }

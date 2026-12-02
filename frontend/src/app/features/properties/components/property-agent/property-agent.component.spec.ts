@@ -3,6 +3,8 @@ import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 
 import { environment } from '../../../../../../environments/environments';
+import { AvisBienStore } from '../../../../shared/avis/services/avis-bien.store';
+import { AvisService } from '../../../../shared/avis/services/avis.service';
 import { VendeurBienResponseDto } from '../../data-access/property-detail-response.model';
 import { PropertyAgentComponent } from './property-agent.component';
 
@@ -27,7 +29,13 @@ describe('PropertyAgentComponent', () => {
   }): void => {
     TestBed.configureTestingModule({
       imports: [PropertyAgentComponent],
-      providers: [provideTranslateService(), provideRouter([])],
+      providers: [
+        provideTranslateService(),
+        provideRouter([]),
+        // La note du vendeur (UC9) lit le chargement de la page du bien : non déclenché ici.
+        AvisBienStore,
+        { provide: AvisService, useValue: {} },
+      ],
     });
     fixture = TestBed.createComponent(PropertyAgentComponent);
     fixture.componentRef.setInput('seller', inputs.seller ?? null);

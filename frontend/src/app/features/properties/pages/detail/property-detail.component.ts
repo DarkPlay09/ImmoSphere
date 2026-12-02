@@ -13,12 +13,14 @@ import { PropertyAppointmentCardComponent } from '../../components/property-appo
 import { PropertyConnectivityComponent } from '../../components/property-connectivity/property-connectivity.component';
 import { PropertyDescriptionComponent } from '../../components/property-description/property-description.component';
 import { PropertyEnergyCertificateComponent } from '../../components/property-energy-certificate/property-energy-certificate.component';
-import { PropertyGalleryComponent } from '../../components/property-gallery/property-gallery.component';
 import { PropertyLoanSimulationComponent } from '../../components/property-loan-simulation/property-loan-simulation.component';
 import { PropertyLocationComponent } from '../../components/property-location/property-location.component';
 import { PropertyReviewsComponent } from '../../components/property-reviews/property-reviews.component';
 import { PropertySummaryComponent } from '../../components/property-summary/property-summary.component';
 import { PropertyVirtualTourComponent } from '../../../../shared/properties/components/property-virtual-tour/property-virtual-tour.component';
+import { AvisBienStore } from '../../../../shared/avis/services/avis-bien.store';
+import { PropertyGalleryComponent } from '../../components/property-gallery/property-gallery.component';
+import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 
 type PropertyDetailState =
   | { status: 'loading' }
@@ -41,13 +43,16 @@ const LOADING_STATE: PropertyDetailState = {
     PropertyConnectivityComponent,
     PropertyDescriptionComponent,
     PropertyEnergyCertificateComponent,
-    PropertyGalleryComponent,
     PropertyLoanSimulationComponent,
     PropertyLocationComponent,
     PropertyReviewsComponent,
     PropertySummaryComponent,
     PropertyVirtualTourComponent,
+    PropertyGalleryComponent,
+    AlertComponent,
   ],
+  // Un chargement des avis du vendeur : partagé entre la note de « Agent du bien » et « Avis récents des acquéreurs ».
+  providers: [AvisBienStore],
   templateUrl: './property-detail.component.html',
   styleUrl: './property-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

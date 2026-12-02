@@ -683,6 +683,43 @@
     "openLogin": "Meld u aan om uw favorieten te bekijken",
     "pagePending": "Mijn favorieten: {{count}}. De favorietenpagina is binnenkort beschikbaar."
   },
+  "profile": {
+    "title": "Mijn profiel & meldingen",
+    "description": "Beheer uw persoonlijke gegevens en voorkeuren voor e-mailmeldingen.",
+    "edit": "Mijn profiel bewerken",
+    "tabs": {
+      "personal": "Persoonlijk profiel",
+      "alerts": "Vastgoedmeldingen per e-mail"
+    },
+    "personal": {
+      "title": "Persoonlijke gegevens",
+      "save": "Wijzigingen opslaan",
+      "saving": "Bezig met opslaan…",
+      "saved": "Uw persoonlijke gegevens zijn bijgewerkt."
+    },
+    "fields": {
+      "givenName": "Voornaam",
+      "name": "Achternaam",
+      "email": "E-mailadres",
+      "phoneNumber": "Mobiele telefoon"
+    },
+    "security": {
+      "title": "Beveiliging & authenticatie",
+      "password": "Veilig wachtwoord",
+      "description": "Wijzig uw wachtwoord om uw account te beschermen.",
+      "changePassword": "Mijn wachtwoord wijzigen"
+    },
+    "errors": {
+      "required": "Dit veld is verplicht.",
+      "email": "Voer een geldig e-mailadres in.",
+      "phone": "Voer een geldig telefoonnummer in.",
+      "emailExists": "Dit e-mailadres is al in gebruik.",
+      "invalid": "De ingevoerde gegevens zijn ongeldig. Controleer uw gegevens.",
+      "unavailable": "Uw profiel opslaan is nog niet beschikbaar.",
+      "network": "De server is niet bereikbaar. Probeer opnieuw.",
+      "server": "Uw wijzigingen konden niet worden opgeslagen. Probeer opnieuw."
+    }
+  },
   "account": {
     "space": "Persoonlijke omgeving",
     "navigation": {
@@ -747,7 +784,15 @@
     },
     "details": {
       "title": "Afspraakdetails",
-      "close": "Sluiten"
+      "close": "Sluiten",
+      "subtitle": "Bezichtiging",
+      "dateTime": "Datum en tijd",
+      "duration": "Geschatte duur",
+      "minutes": "{{count}} min",
+      "method": "Type bezichtiging",
+      "onSite": "Bezichtiging ter plaatse",
+      "adviceTitle": "Bezichtigingstips",
+      "adviceDescription": "Bereid uw vragen over het pand voor de bezichtiging voor."
     },
     "propertyTypes": {
       "maison": "Huis",
@@ -771,6 +816,78 @@
       "selectedDate": "Afspraken op {{date}}",
       "more": "+{{count}} meer",
       "empty": "Geen afspraken op deze datum."
+    },
+    "reschedule": {
+      "title": "Bezichtiging verplaatsen",
+      "action": "Verplaatsen",
+      "description": "Selecteer een nieuw tijdslot uit de beschikbare bezichtigingen.",
+      "currentSlot": "Huidig tijdslot",
+      "newSlot": "Voorgesteld nieuw tijdslot",
+      "submit": "Dit tijdslot voorstellen",
+      "back": "Terug naar details",
+      "keepOriginal": "Uw oorspronkelijke afspraak blijft bevestigd totdat het nieuwe tijdslot wordt aanvaard.",
+      "pending": "Wijziging in afwachting van antwoord",
+      "expires": "Antwoord verwacht vóór {{date}}",
+      "loadError": "Wijzigingsverzoeken konden niet worden geladen.",
+      "successTitle": "Voorstel verzonden",
+      "successDescription": "Het nieuwe tijdslot is voorlopig gereserveerd in afwachting van het antwoord van de andere deelnemer.",
+      "errors": {
+        "generic": "De wijziging kon niet worden voorgesteld.",
+        "pending": "Er is al een wijziging in behandeling.",
+        "deadline": "Deze afspraak kan niet meer worden verplaatst.",
+        "newSlotTooClose": "Het nieuwe tijdslot moet meer dan 24 uur in de toekomst liggen."
+      }
+    },
+    "response": {
+      "sent": "Wijziging verzonden",
+      "received": "Wijziging ontvangen",
+      "waiting": "Uw voorstel wacht op een antwoord.",
+      "receivedDescription": "De andere deelnemer wil de bezichtiging verplaatsen.",
+      "accept": "Nieuw tijdslot aanvaarden",
+      "refuse": "Wijziging weigeren",
+      "confirmAccept": "Nieuw tijdslot bevestigen?",
+      "confirmRefuse": "Nieuw tijdslot weigeren?",
+      "acceptHint": "Uw afspraak wordt verplaatst en het oorspronkelijke tijdslot komt vrij.",
+      "refuseHint": "Uw oorspronkelijke afspraak blijft bevestigd.",
+      "confirmAcceptAction": "Aanvaarding bevestigen",
+      "confirmRefuseAction": "Weigering bevestigen",
+      "Acceptee": "Wijziging aanvaard",
+      "AccepteeMessage": "De afspraak is succesvol verplaatst.",
+      "Refusee": "Wijziging geweigerd",
+      "RefuseeMessage": "De afspraak behoudt het oorspronkelijke tijdstip.",
+      "Expiree": "Wijziging verlopen",
+      "Annulee": "Wijziging geannuleerd",
+      "history": "Laatste wijziging",
+      "refresh": "Verzoek vernieuwen",
+      "unavailable": "U kunt niet meer antwoorden. Vernieuw het verzoek.",
+      "errorExpired": "Dit wijzigingsverzoek is verlopen.",
+      "errorConflict": "Het verzoek is gewijzigd. Controleer de bijgewerkte informatie.",
+      "errorAccess": "U bent niet bevoegd om op dit verzoek te antwoorden.",
+      "errorUncertain": "Het resultaat kon niet worden bevestigd. Controleer de bijgewerkte informatie voordat u het opnieuw probeert.",
+      "errorGeneric": "De wijziging kon niet worden verwerkt."
+    },
+    "cancellation": {
+      "title": "Afspraak annuleren",
+      "action": "Afspraak annuleren",
+      "appointment": "Betreffende afspraak",
+      "warningTitle": "Annulering bevestigen",
+      "warningDescription": "Deze actie is definitief. Het gereserveerde tijdslot komt vrij.",
+      "pendingModification": "Het lopende wijzigingsverzoek wordt eveneens geannuleerd.",
+      "reason": "Reden van annulering (optioneel)",
+      "placeholder": "Geef de reden voor uw annulering op...",
+      "confirm": "Annulering bevestigen",
+      "keep": "Afspraak behouden",
+      "submitting": "Afspraak wordt geannuleerd...",
+      "successTitle": "Afspraak geannuleerd",
+      "successDescription": "Uw afspraak is geannuleerd en de gereserveerde tijdsloten zijn vrijgegeven.",
+      "errors": {
+        "deadline": "Deze afspraak kan niet meer worden geannuleerd.",
+        "conflict": "De afspraak is gewijzigd. Controleer de bijgewerkte informatie.",
+        "slotUnavailable": "De gereserveerde tijdsloten konden niet worden vrijgegeven.",
+        "reason": "De reden mag maximaal 500 tekens bevatten.",
+        "uncertain": "Het resultaat kon niet worden bevestigd. Controleer uw afspraken voordat u het opnieuw probeert.",
+        "generic": "De afspraak kon niet worden geannuleerd."
+      }
     }
   },
   "management": {
@@ -912,6 +1029,18 @@
       "loading": "Beoordelingen laden…",
       "loadError": "De beoordelingen kunnen momenteel niet worden geladen. Controleer uw verbinding en probeer het opnieuw.",
       "retry": "Opnieuw proberen"
+    },
+    "seller": {
+      "reviews": "({{count}} geverifieerde beoordelingen)",
+      "reviewsOne": "(1 geverifieerde beoordeling)",
+      "noRating": "Deze verkoper heeft nog geen score gekregen.",
+      "ratingUnavailable": "Score van de verkoper momenteel niet beschikbaar.",
+      "seeAll": "Alle {{count}} beoordelingen bekijken",
+      "seeAllOne": "Beoordeling bekijken",
+      "empty": "Deze verkoper heeft nog geen beoordelingen ontvangen.",
+      "pageTitle": "Beoordelingen van de verkoper",
+      "pageSubtitle": "Alle beoordelingen van de verkoper van dit pand, van de nieuwste tot de oudste.",
+      "backToProperty": "Terug naar het pand"
     }
   },
   "mesAvis": {
@@ -995,6 +1124,100 @@
       "AUTHENTICATION_REQUIRED": "Uw sessie is verlopen. Meld u opnieuw aan.",
       "network": "De server is onbereikbaar. Controleer uw verbinding en probeer het opnieuw.",
       "unexpected": "Er is een onverwachte fout opgetreden. Probeer het later opnieuw."
+    }
+  },
+  "propertyCommercialStatus": {
+    "title": "Status van het pand instellen",
+    "subtitle": "Beheer de beschikbaarheid van uw pand.",
+    "property": "Betreffend pand",
+    "loading": "Laden...",
+    "states": {
+      "available": "Beschikbaar",
+      "underOffer": "Onder optie",
+      "sold": "Verkocht",
+      "rented": "Verhuurd",
+      "unknown": "Onbekend"
+    },
+    "descriptions": {
+      "available": "Het pand is beschikbaar voor klanten.",
+      "underOffer": "Er wordt onderhandeld over een transactie.",
+      "sold": "Het pand is verkocht en kan niet meer worden bezichtigd.",
+      "rented": "Het pand is verhuurd en kan niet meer worden bezichtigd."
+    },
+    "selection": {
+      "title": "Nieuwe commerciële status",
+      "current": "Huidig",
+      "optionEndDate": "Einddatum van de optie",
+      "optionalDate": "Optioneel. De datum moet in de toekomst liggen."
+    },
+    "confirmation": {
+      "title": "Statuswijziging bevestigen",
+      "change": "Aangevraagde wijziging",
+      "warningTitle": "Gevolgen van de wijziging",
+      "warningPreview": "Toekomstige bezichtigingen worden geannuleerd als u bevestigt.",
+      "appointments": "{{count}} toekomstige afspraken worden getroffen.",
+      "notifications": "Betrokken klanten worden per e-mail geïnformeerd.",
+      "slots": "Toekomstige tijdsloten worden ingetrokken.",
+      "bookingDisabled": "Nieuwe reserveringen worden geblokkeerd.",
+      "publicationUnchanged": "Publicatie ongewijzigd",
+      "review": "Het werkelijke aantal betrokken bezichtigingen wordt bij bevestiging opnieuw berekend."
+    },
+    "success": {
+      "title": "Status van het pand bijgewerkt",
+      "description": "De nieuwe status is succesvol opgeslagen.",
+      "cancelled": "Geannuleerde afspraken",
+      "removedSlots": "Ingetrokken tijdsloten",
+      "publicationTitle": "Publicatie van de advertentie",
+      "publicationHint": "U kunt uw advertentie intrekken of archiveren vanuit uw beheeromgeving."
+    },
+    "actions": {
+      "continue": "Doorgaan",
+      "confirm": "Wijziging bevestigen",
+      "cancel": "Annuleren",
+      "back": "Terug",
+      "finish": "Voltooien",
+      "retry": "Vernieuwen",
+      "submitting": "Opslaan..."
+    },
+    "errors": {
+      "invalidDate": "De einddatum van de optie moet in de toekomst liggen.",
+      "incompatible": "Deze status is niet verenigbaar met de advertentie.",
+      "sameStatus": "Het pand heeft deze status al.",
+      "notEligible": "De status van deze advertentie kan niet worden gewijzigd.",
+      "closureConflict": "Het pand kan niet worden afgesloten. Controleer afspraken en beschikbaarheid.",
+      "notFound": "Het pand werd niet gevonden.",
+      "accessDenied": "U bent niet bevoegd om dit pand te wijzigen.",
+      "sessionExpired": "Uw sessie is verlopen. Meld u opnieuw aan.",
+      "uncertain": "Het resultaat kon niet worden bevestigd. Vernieuw de informatie voordat u het opnieuw probeert.",
+      "generic": "De status van het pand kon niet worden gewijzigd."
+    },
+    "visits": {
+      "unavailable": "Bezichtigingen niet beschikbaar",
+      "sold": "Dit pand is verkocht en kan niet meer worden bezichtigd.",
+      "rented": "Dit pand is verhuurd en kan niet meer worden bezichtigd.",
+      "generic": "Voor dit pand kunnen momenteel geen bezichtigingen worden geboekt."
+    }
+  },
+  "myProperties": {
+    "title": "Mijn advertenties",
+    "subtitle": "Bekijk en beheer de commerciële status van uw panden.",
+    "filters": {
+      "all": "Alle",
+      "published": "Gepubliceerd",
+      "withdrawn": "Ingetrokken"
+    },
+    "publication": {
+      "published": "Gepubliceerd",
+      "withdrawn": "Ingetrokken"
+    },
+    "commercialStatus": "Commerciële status",
+    "viewProperty": "Bekijk het pand",
+    "empty": {
+      "title": "Geen advertenties",
+      "description": "U heeft geen advertenties die aan dit filter voldoen."
+    },
+    "errors": {
+      "loading": "Uw advertenties konden niet worden geladen."
     }
   }
 }

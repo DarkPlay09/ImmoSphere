@@ -3,11 +3,16 @@ import { PropertySearchResult } from '../../models/property-search-result.model'
 import { Router } from '@angular/router';
 import { PropertyFavoriteButtonComponent } from '../property-favorite-button/property-favorite-button.component';
 import { PebBadgeComponent } from '../peb-badge/peb-badge.component';
+import { PropertyCommercialStatusBadgeComponent } from '../property-commercial-status-badge/property-commercial-status-badge.component';
 
 @Component({
   selector: 'app-property-search-card',
   standalone: true,
-  imports: [PropertyFavoriteButtonComponent, PebBadgeComponent],
+  imports: [
+    PropertyFavoriteButtonComponent,
+    PebBadgeComponent,
+    PropertyCommercialStatusBadgeComponent,
+  ],
   templateUrl: './property-search-card.html',
   styleUrl: './property-search-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

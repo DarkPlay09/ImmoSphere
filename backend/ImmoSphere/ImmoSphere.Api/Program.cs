@@ -1,6 +1,7 @@
 using Serilog;
 using ImmoSphere.Api.Middlewares;
 using ImmoSphere.Api.Security;
+using ImmoSphere.Api.Services;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Services;
@@ -200,6 +201,7 @@ builder.Services.AddCors(options =>
 //                          Interface, Classe qui l'implémente
 builder.Services.AddScoped<IBienRepository, BienRepository>();
 builder.Services.AddScoped<IBienPhotoRepository, BienPhotoRepository>();
+builder.Services.AddScoped<IBienMediaRepository, BienMediaRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAgenceRepository, AgenceRepository>();
 builder.Services.AddScoped<IAvisRepository, AvisRepository>();
@@ -210,6 +212,7 @@ builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
 builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
 builder.Services.AddScoped<IRendezVousService, RendezVousService>();
 builder.Services.AddScoped<IAvisVenteRepository, AvisVenteRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
 var advertisementConfiguration =
@@ -218,6 +221,11 @@ var advertisementConfiguration =
     ?? new ConfigurationAnnonces();
 builder.Services.AddSingleton(advertisementConfiguration);
 builder.Services.AddScoped<IPhotoStorage, LocalPhotoStorage>();
+builder.Services.AddScoped<IBienAssetStorage, LocalBienAssetStorage>();
+builder.Services.AddScoped<IEtatCommercialBienRepository, EtatCommercialBienRepository>();
+
+builder.Services.AddHostedService<ExpirationModificationsRendezVousService>();
+builder.Services.AddHostedService<NotificationRendezVousBackgroundService>();
 
 // ==========================================
 // Inscription des services
@@ -225,6 +233,7 @@ builder.Services.AddScoped<IPhotoStorage, LocalPhotoStorage>();
 //                          Interface, Classe qui l'implémente
 builder.Services.AddScoped<IBienService, BienService>();
 builder.Services.AddScoped<IBienPhotoService, BienPhotoService>();
+builder.Services.AddScoped<IBienMediaService, BienMediaService>();
 builder.Services.AddScoped<IRegisterService, RegisterService>();
 builder.Services.AddScoped<IEmailConfirmationService, EmailConfirmationService>();
 builder.Services.AddScoped<IAgenceService, AgenceService>();
@@ -233,6 +242,8 @@ builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IFaqService, FaqService>();
 builder.Services.AddScoped<IFavoriService, FavoriService>();
 builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
+builder.Services.AddScoped<IUpdateProfileService, UpdateProfileService>();
+builder.Services.AddScoped<IEtatCommercialBienService, EtatCommercialBienService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION

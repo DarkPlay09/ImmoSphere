@@ -31,6 +31,9 @@ export class AvisListComponent {
   /** Échec du chargement de la page suivante (les avis déjà affichés restent visibles). */
   readonly loadMoreError = input(false);
 
+  /** Message de liste vide (« Cette agence… » par défaut). */
+  readonly emptyKey = input('avis.list.empty');
+
   readonly loadMore = output<void>();
 
   readonly shownKey = computed(() => pluralKey('avis.list.shown', this.reviewCount()));

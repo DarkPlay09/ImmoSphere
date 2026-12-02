@@ -9,8 +9,9 @@ import { AvisPage } from '../models/avis.model';
 export const AVIS_PAGE_SIZE = 10;
 
 /**
- * Accès aux avis via l'API (`GET /api/agences/{agenceId}/avis?page=&pageSize=`). La moyenne, la répartition,
- * le tri et la pagination sont calculés par le back. Les erreurs HTTP (400, 404, 500, réseau) sont propagées.
+ * Accès aux avis via l'API (`GET /api/agences/{agenceId}/avis` et `GET /api/biens/{bienId}/avis`, avec `?page=&pageSize=`).
+ * La moyenne, la répartition, le tri et la pagination sont calculés par le back. Les erreurs HTTP (400, 404, 500, réseau)
+ * sont propagées.
  */
 @Injectable({ providedIn: 'root' })
 export class AvisService {
@@ -18,7 +19,16 @@ export class AvisService {
 
   /** Page d'avis d'une agence avec la note moyenne et la répartition de tous ses avis. */
   getByAgence(agenceId: number, page = 1, pageSize = AVIS_PAGE_SIZE): Observable<AvisPage> {
+    return this.getPage(`agences/${agenceId}`, page, pageSize);
+  }
+
+  /** Page d'avis du vendeur d'un bien (l'utilisateur qui l'a publié), avec sa note moyenne et sa répartition. */
+  getByBien(bienId: number, page = 1, pageSize = AVIS_PAGE_SIZE): Observable<AvisPage> {
+    return this.getPage(`biens/${bienId}`, page, pageSize);
+  }
+
+  private getPage(resource: string, page: number, pageSize: number): Observable<AvisPage> {
     const params = new HttpParams().set('page', page).set('pageSize', pageSize);
-    return this.http.get<AvisPage>(`${environment.apiUrl}/api/agences/${agenceId}/avis`, { params });
+    return this.http.get<AvisPage>(`${environment.apiUrl}/api/${resource}/avis`, { params });
   }
 }

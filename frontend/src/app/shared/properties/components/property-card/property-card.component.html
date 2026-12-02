@@ -13,12 +13,17 @@
       loading="lazy"
     />
 
-    <span
-      class="property-card__transaction"
-      [class.property-card__transaction--rent]="property().transactionType === 'rent'"
-    >
-      {{ property().transactionType === 'sale' ? 'À VENDRE' : 'À LOUER' }}
-    </span>
+    @if (
+      property().commercialStatus !== 'Vendu'
+      && property().commercialStatus !== 'Loué'
+      ) {
+      <span
+        class="property-card__transaction"
+        [class.property-card__transaction--rent]="property().transactionType === 'rent'"
+      >
+    {{ property().transactionType === 'sale' ? 'À VENDRE' : 'À LOUER' }}
+  </span>
+    }
 
     <div class="property-card__top-right">
 
@@ -41,6 +46,12 @@
   <div class="property-card__body">
 
     <div class="property-card__details">
+
+      <div class="property-card__commercial-status">
+        <app-property-commercial-status-badge
+          [status]="property().commercialStatus"
+        />
+      </div>
 
       <p class="property-card__price">
         {{ property().price.toLocaleString('fr-BE') }} €

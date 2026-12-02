@@ -48,6 +48,11 @@ public sealed class BienDetailResponseDto
 
     public string? EmailContact { get; init; }
     public string? TelephoneContact { get; init; }
+    public string? DocumentPeb { get; init; }
+    
+    public string? EtatCommercial { get; init; }
+
+    public bool AutoriseVisites { get; init; }
 
     /// <summary>Vendeur du bien ; <c>null</c> si l'annonceur n'est pas chargé.</summary>
     public VendeurBienResponseDto? Vendeur { get; init; }

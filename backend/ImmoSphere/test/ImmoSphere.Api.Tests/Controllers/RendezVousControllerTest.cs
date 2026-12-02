@@ -255,6 +255,30 @@ public sealed class RendezVousControllerTest
     private sealed class StubRendezVousService :
         IRendezVousService
     {
+        public Task<ResultatPropositionModification> ProposerModificationAsync(
+            string identityUserId,
+            int rendezVousId,
+            int nouvelleDisponibiliteId,
+            CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
+        public Task<ConsultationModificationsRendezVous> ConsulterModificationsAsync(
+            string identityUserId,
+            int rendezVousId,
+            CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
+        public Task<StatutTraitementModification> TraiterModificationAsync(
+            string identityUserId,
+            int rendezVousId,
+            int modificationId,
+            bool accepter,
+            CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
+        public Task<StatutAnnulationRendezVous> AnnulerAsync(
+            string identityUserId,
+            int rendezVousId,
+            string? motif,
+            CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
         public string? ReceivedIdentity { get; private set; }
 
         public int ReceivedBienId { get; private set; }

@@ -144,6 +144,12 @@
     grid-row: 1 / 3 !important;
     align-self: center;
   }
+
+  &__commercial-status {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+  }
 }
 
 @media (max-width: 720px) {

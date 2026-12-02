@@ -1,0 +1,135 @@
+<div class="my-properties">
+  <app-management-page-header
+    titleKey="myProperties.title"
+    descriptionKey="myProperties.subtitle"
+  />
+  @if (loading()) {
+    <div class="my-properties__empty" role="status">
+      {{ 'propertyCommercialStatus.loading' | translate }}
+    </div>
+  } @else if (errorKey(); as error) {
+    <app-alert [titleKey]="error" tone="danger" />
+    <app-action-button
+      labelKey="propertyCommercialStatus.actions.retry"
+      variant="secondary"
+      (actionRequested)="loadProperties()"
+    />
+  } @else {
+    <div class="my-properties__stats">
+      <article class="my-properties__stat">
+        <span>{{ 'myProperties.filters.all' | translate }}</span>
+        <strong>{{ totalCount() }}</strong>
+      </article>
+      <article class="my-properties__stat">
+        <span>{{ 'myProperties.filters.published' | translate }}</span>
+        <strong>{{ publishedCount() }}</strong>
+      </article>
+      <article class="my-properties__stat">
+        <span>{{ 'myProperties.filters.withdrawn' | translate }}</span>
+        <strong>{{ withdrawnCount() }}</strong>
+      </article>
+    </div>
+    <div class="my-properties__filters">
+      <button
+        type="button"
+        [class.active]="selectedFilter() === 'all'"
+        [attr.aria-pressed]="selectedFilter() === 'all'"
+        (click)="selectFilter('all')"
+      >
+        {{ 'myProperties.filters.all' | translate }}
+        {{ totalCount() }}
+      </button>
+      <button
+        type="button"
+        [class.active]="selectedFilter() === 'Publiee'"
+        [attr.aria-pressed]="selectedFilter() === 'Publiee'"
+        (click)="selectFilter('Publiee')"
+      >
+        {{ 'myProperties.filters.published' | translate }}
+        {{ publishedCount() }}
+      </button>
+      <button
+        type="button"
+        [class.active]="selectedFilter() === 'Retiree'"
+        [attr.aria-pressed]="selectedFilter() === 'Retiree'"
+        (click)="selectFilter('Retiree')"
+      >
+        {{ 'myProperties.filters.withdrawn' | translate }}
+        {{ withdrawnCount() }}
+      </button>
+    </div>
+    <div class="my-properties__list">
+      @for (property of filteredProperties(); track property.id) {
+        <article class="my-properties__card">
+          <div class="my-properties__identity">
+            <div class="my-properties__icon">
+              <span class="material-symbols-outlined" aria-hidden="true">home</span>
+            </div>
+            <div class="my-properties__information">
+              <app-status-badge
+                [labelKey]="property.statutPublication === 'Publiee'
+                  ? 'myProperties.publication.published'
+                  : 'myProperties.publication.withdrawn'"
+                [tone]="property.statutPublication === 'Publiee'
+                  ? 'success'
+                  : 'neutral'"
+              />
+              <h3>{{ property.titre }}</h3>
+              <span>{{ property.localite }}</span>
+              @if (property.prix !== null) {
+                <strong>
+                  {{ property.prix | currency: 'EUR' : 'symbol' : '1.0-2' }}
+                </strong>
+              }
+            </div>
+          </div>
+          <div class="my-properties__commercial">
+            <span>{{ 'myProperties.commercialStatus' | translate }}</span>
+            <app-status-badge
+              [labelKey]="getStatusLabelKey(property.etatCommercial)"
+              [tone]="getStatusTone(property.etatCommercial)"
+              size="md"
+            />
+            @if (property.etatCommercial === 'Sous option' && property.dateFinOption) {
+              <small>
+                {{ 'propertyCommercialStatus.selection.optionEndDate' | translate }}
+                : {{ property.dateFinOption }}
+              </small>
+            }
+          </div>
+          <div class="my-properties__actions">
+            <app-action-button
+              labelKey="propertyCommercialStatus.title"
+              variant="secondary"
+              size="sm"
+              [fullWidth]="true"
+              (actionRequested)="openCommercialStatus(property.id)"
+            />
+            @if (property.statutPublication === 'Publiee') {
+              <a
+                class="my-properties__link"
+                [routerLink]="['/properties', property.id]"
+              >
+                {{ 'myProperties.viewProperty' | translate }}
+                <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+              </a>
+            }
+          </div>
+        </article>
+      } @empty {
+        <div class="my-properties__empty">
+          <span class="material-symbols-outlined" aria-hidden="true">real_estate_agent</span>
+          <h3>{{ 'myProperties.empty.title' | translate }}</h3>
+          <p>{{ 'myProperties.empty.description' | translate }}</p>
+        </div>
+      }
+    </div>
+  }
+</div>
+@if (selectedCommercialPropertyId(); as propertyId) {
+  <app-property-commercial-status-drawer
+    [propertyId]="propertyId"
+    (closeRequested)="closeCommercialStatus()"
+    (changed)="onCommercialStatusChanged($event)"
+  />
+}
