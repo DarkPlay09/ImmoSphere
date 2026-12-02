@@ -88,6 +88,7 @@ public static class BienResponseMapper
             },
             EmailContact = bien.EmailContact,
             TelephoneContact = bien.TelephoneContact,
+            DocumentPeb = bien.CheminPeb,
         };
     }
 

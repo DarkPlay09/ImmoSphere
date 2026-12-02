@@ -15,11 +15,12 @@ public class BienRepository : IBienRepository
     private readonly ILogger<BienRepository> _logger;
     private readonly ApplicationDbContext _context;
     private readonly IPhotoStorage? _photoStorage;
+    private readonly IBienAssetStorage? _assetStorage;
 
     public BienRepository(
         ApplicationDbContext context,
         ILogger<BienRepository> logger)
-        : this(context, logger, null)
+        : this(context, logger, null, null)
     {
     }
 
@@ -27,10 +28,20 @@ public class BienRepository : IBienRepository
         ApplicationDbContext context,
         ILogger<BienRepository> logger,
         IPhotoStorage? photoStorage)
+        : this(context, logger, photoStorage, null)
+    {
+    }
+
+    public BienRepository(
+        ApplicationDbContext context,
+        ILogger<BienRepository> logger,
+        IPhotoStorage? photoStorage,
+        IBienAssetStorage? assetStorage)
     {
         _logger = logger;
         _context = context;
         _photoStorage = photoStorage;
+        _assetStorage = assetStorage;
     }
 
     public async Task<ResultatCreationBrouillonBien> CreateDraftAsync(
@@ -182,6 +193,7 @@ public class BienRepository : IBienRepository
                 AnneeConstruction = b.AnneeConstr,
                 ConsommationEnergie = b.ConsEnergie,
                 NumeroPeb = b.NumPeb,
+                CheminPeb = b.CheminPeb,
                 Prix = b.Prix,
                 Etage = b.Etage,
                 SurfaceHabitable = b.SurfaceHab,
@@ -370,6 +382,12 @@ public class BienRepository : IBienRepository
         string[] photoPaths = entity.Images
             .Select(image => image.Chemin)
             .ToArray();
+        string[] assetPaths = entity.Vues360
+            .Select(vue => vue.Chemin)
+            .Append(entity.CheminPeb)
+            .Where(path => !string.IsNullOrWhiteSpace(path))
+            .Cast<string>()
+            .ToArray();
         await _context.SaveChangesAsync(cancellationToken);
 
         if (_photoStorage is not null)
@@ -389,6 +407,22 @@ public class BienRepository : IBienRepository
                         "Impossible de supprimer le fichier photo {PhotoPath} du brouillon {BienId}.",
                         path,
                         bienId);
+                }
+            }
+        }
+
+        if (_assetStorage is not null)
+        {
+            foreach (string path in assetPaths)
+            {
+                try
+                {
+                    await _assetStorage.DeleteAsync(path, cancellationToken);
+                }
+                catch (Exception exception)
+                    when (exception is IOException or UnauthorizedAccessException)
+                {
+                    _logger.LogWarning(exception, "Impossible de supprimer le média {MediaPath} du brouillon {BienId}.", path, bienId);
                 }
             }
         }

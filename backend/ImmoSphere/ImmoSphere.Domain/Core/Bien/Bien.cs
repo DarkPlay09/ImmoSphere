@@ -12,6 +12,7 @@ public class Bien
     public int AnneeConstruction { get; set; }
     public double ConsEnergie { get; set; }
     public string NumPeb { get; set; }
+    public string? CheminPeb { get; set; }
     public double Prix { get; set; }
     public int Etage { get; set; }
     public string Boite { get; set; }

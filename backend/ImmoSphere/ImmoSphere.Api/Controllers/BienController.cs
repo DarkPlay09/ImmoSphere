@@ -546,6 +546,7 @@ public class BienController : ControllerBase
             AnneeConstruction = draft.AnneeConstruction,
             ConsommationEnergie = draft.ConsommationEnergie,
             NumeroPeb = draft.NumeroPeb,
+            CheminPeb = draft.CheminPeb,
             Prix = draft.Prix,
             Etage = draft.Etage,
             SurfaceHabitable = draft.SurfaceHabitable,
