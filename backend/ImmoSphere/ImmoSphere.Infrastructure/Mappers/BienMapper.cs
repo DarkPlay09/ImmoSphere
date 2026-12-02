@@ -89,8 +89,8 @@ public static class BienMapper
         // VENDEUR
         // ==========================================
 
-        result.EmailContact = entity.PubliePar?.IdentityUser?.Email;
-        result.TelephoneContact = entity.PubliePar?.Telephone;
+        result.EmailContact = entity.Annonceur?.IdentityUser?.Email;
+        result.TelephoneContact = entity.Annonceur?.Telephone;
 
         result.Images = entity.Images
             .OrderBy(image => image.Ordre)

@@ -852,9 +852,9 @@ public class BienRepository : IBienRepository
         return _context.Biens
             .AsNoTracking()
 
-            // Celui qui publie
-            .Include(b => b.PubliePar)
-            .ThenInclude(utilisateur => utilisateur!.IdentityUser)
+            // Annonceur du bien
+            .Include(b => b.Annonceur)
+            .ThenInclude(utilisateur => utilisateur.IdentityUser)
 
             // Tables de référence
             .Include(b => b.TypeBien)
