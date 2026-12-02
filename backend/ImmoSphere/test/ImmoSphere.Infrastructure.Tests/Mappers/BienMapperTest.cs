@@ -74,13 +74,13 @@ public sealed class BienMapperTest
     {
         var entity = new BienEntity
         {
-            Titre = "Bien minimal",
             Numero = "invalide",
             CodePostal = "invalide"
         };
 
         Bien bien = BienMapper.BienToDomain(entity);
 
+        Assert.AreEqual(string.Empty, bien.Titre);
         Assert.AreEqual(string.Empty, bien.Description);
         Assert.AreEqual(string.Empty, bien.Rue);
         Assert.AreEqual(0, bien.Numero);

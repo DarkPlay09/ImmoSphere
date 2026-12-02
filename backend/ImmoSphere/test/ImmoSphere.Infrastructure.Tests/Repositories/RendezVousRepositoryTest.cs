@@ -565,6 +565,8 @@ public sealed class RendezVousRepositoryTest
         var bien = new BienEntity
         {
             Titre = "Maison de test",
+            TypeBien = new TypeBienEntity { Libelle = "Maison" },
+            TypeTransaction = new TypeTransactionEntity { Libelle = "Vente" },
             StatutPublication = StatutAnnonce.Publiee,
             DatePublication =
                 new DateTime(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc),
