@@ -63,27 +63,6 @@
     }
   }
 
-  &__rating-placeholder {
-    display: flex;
-    height: 18px;
-    gap: 2px;
-    align-items: center;
-
-    img {
-      width: 13px;
-      height: 13px;
-      opacity: 0.4;
-    }
-
-    i {
-      width: 70px;
-      height: 7px;
-      margin-left: 8px;
-      border-radius: 4px;
-      background: #e4dde6;
-    }
-  }
-
 
 
   &__actions {

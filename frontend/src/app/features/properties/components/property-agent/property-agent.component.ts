@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { PropertySellerRatingComponent } from '../property-seller-rating/property-seller-rating.component';
+
 @Component({
   selector: 'app-property-agent',
-  imports: [TranslatePipe],
+  imports: [PropertySellerRatingComponent, TranslatePipe],
   templateUrl: './property-agent.component.html',
   styleUrl: './property-agent.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

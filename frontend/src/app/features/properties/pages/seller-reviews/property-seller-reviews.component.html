@@ -1,0 +1,45 @@
+<main class="seller-reviews">
+  <a class="seller-reviews__back" [routerLink]="['/properties', propertyId()]">
+    <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+    {{ 'avis.seller.backToProperty' | translate }}
+  </a>
+
+  <header class="seller-reviews__heading">
+    <span class="seller-reviews__eyebrow">
+      <span class="material-symbols-outlined" aria-hidden="true">reviews</span>
+      {{ 'avis.section.eyebrow' | translate }}
+    </span>
+    <h1 class="seller-reviews__title">{{ 'avis.seller.pageTitle' | translate }}</h1>
+    <p class="seller-reviews__subtitle">{{ 'avis.seller.pageSubtitle' | translate }}</p>
+  </header>
+
+  @switch (store.status()) {
+    @case ('loading') {
+      <p class="seller-reviews__status" aria-live="polite">{{ 'avis.section.loading' | translate }}</p>
+    }
+
+    @case ('error') {
+      <div class="seller-reviews__error" role="alert">
+        <p>{{ 'avis.section.loadError' | translate }}</p>
+        <button type="button" class="seller-reviews__retry" (click)="store.retry()">
+          {{ 'avis.section.retry' | translate }}
+        </button>
+      </div>
+    }
+
+    @case ('ready') {
+      @if (store.summary(); as summary) {
+        <app-avis-summary [summary]="summary" noRatingKey="avis.seller.noRating" />
+        <app-avis-list
+          [reviews]="store.reviews()"
+          [reviewCount]="summary.reviewCount"
+          [hasMore]="store.hasMore()"
+          [loadingMore]="store.loadingMore()"
+          [loadMoreError]="store.loadMoreError()"
+          emptyKey="avis.seller.empty"
+          (loadMore)="store.loadMore()"
+        />
+      }
+    }
+  }
+</main>

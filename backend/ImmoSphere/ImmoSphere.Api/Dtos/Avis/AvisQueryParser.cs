@@ -2,6 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using ImmoSphere.Api.Errors;
 using ImmoSphere.Domain.Core.Avis;
+using ImmoSphere.Domain.Exceptions;
 
 namespace ImmoSphere.Api.Dtos.Avis;
 
@@ -38,6 +39,13 @@ public static class AvisQueryParser
         erreur = null;
         return true;
     }
+
+    /// <summary>Code d'erreur stable d'un paramètre de pagination refusé par le service.</summary>
+    public static string CodeErreur(ParametrePaginationAvis parametre) => parametre switch
+    {
+        ParametrePaginationAvis.Page => ApiErrorCodes.InvalidPage,
+        _ => ApiErrorCodes.InvalidPageSize,
+    };
 
     /// <summary>Absent ou vide : <paramref name="parDefaut"/>. Faux si ce n'est pas un entier.</summary>
     private static bool TryEntier(string? valeur, int parDefaut, out int resultat)

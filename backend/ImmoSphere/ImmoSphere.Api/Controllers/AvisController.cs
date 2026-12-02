@@ -53,7 +53,7 @@ public class AvisController : ControllerBase
         catch (PaginationAvisInvalideException ex)
         {
             _logger.LogInformation("Avis de l'agence {AgenceId} refusés : {Parametre} invalide", agenceId, ex.Parametre);
-            return BadRequest(new ApiError(CodeErreur(ex.Parametre), ex.Message));
+            return BadRequest(new ApiError(AvisQueryParser.CodeErreur(ex.Parametre), ex.Message));
         }
         catch (AgenceNotFoundException ex)
         {
@@ -61,10 +61,4 @@ public class AvisController : ControllerBase
             return NotFound(new ApiError(ApiErrorCodes.AgenceNotFound, ex.Message));
         }
     }
-
-    private static string CodeErreur(ParametrePaginationAvis parametre) => parametre switch
-    {
-        ParametrePaginationAvis.Page => ApiErrorCodes.InvalidPage,
-        _ => ApiErrorCodes.InvalidPageSize,
-    };
 }

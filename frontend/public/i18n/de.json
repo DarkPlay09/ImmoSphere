@@ -911,6 +911,18 @@
       "loading": "Bewertungen werden geladen…",
       "loadError": "Die Bewertungen können derzeit nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
       "retry": "Erneut versuchen"
+    },
+    "seller": {
+      "reviews": "({{count}} verifizierte Bewertungen)",
+      "reviewsOne": "(1 verifizierte Bewertung)",
+      "noRating": "Dieser Verkäufer hat noch keine Bewertung erhalten.",
+      "ratingUnavailable": "Bewertung des Verkäufers derzeit nicht verfügbar.",
+      "seeAll": "Alle {{count}} Bewertungen ansehen",
+      "seeAllOne": "Bewertung ansehen",
+      "empty": "Dieser Verkäufer hat noch keine Bewertungen erhalten.",
+      "pageTitle": "Bewertungen des Verkäufers",
+      "pageSubtitle": "Alle Bewertungen des Verkäufers dieser Immobilie, von der neuesten zur ältesten.",
+      "backToProperty": "Zurück zur Immobilie"
     }
   },
   "mesAvis": {

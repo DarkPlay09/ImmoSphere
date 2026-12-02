@@ -21,6 +21,9 @@ export class AvisSummaryComponent {
 
   readonly summary = input.required<AvisSummary>();
 
+  /** Message sans avis (« … à cette agence » par défaut). */
+  readonly noRatingKey = input('avis.summary.noRating');
+
   /** Note moyenne et sa mise en forme ; `null` sans avis. */
   readonly score = computed(() => {
     const average = this.summary().averageRating;

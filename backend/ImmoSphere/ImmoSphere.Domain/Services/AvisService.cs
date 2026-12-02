@@ -5,9 +5,12 @@ using ImmoSphere.Domain.Services.Interfaces;
 
 namespace ImmoSphere.Domain.Services;
 
-/// <summary>Avis d'une agence et note moyenne calculée à partir des avis de ses agents (UC9).</summary>
+/// <summary>Avis d'une agence (reçus par ses agents) ou du vendeur d'un bien, et note moyenne calculée à partir de ces avis (UC9).</summary>
 public class AvisService : IAvisService
 {
+    private static readonly StatistiquesAvis AucuneStatistique = new(null, []);
+    private static readonly IReadOnlyList<AvisAgence> AucunAvis = [];
+
     private readonly IAvisRepository _avisRepository;
     private readonly IAgenceRepository _agenceRepository;
 
@@ -30,14 +33,53 @@ public class AvisService : IAvisService
             throw new AgenceNotFoundException(agenceId);
         }
 
-        var statistiques = await _avisRepository.GetStatistiquesByAgenceAsync(agenceId, cancellationToken);
-        var resume = Resumer(statistiques);
+        return await LirePageAsync(
+            page,
+            taillePage,
+            () => _avisRepository.GetStatistiquesByAgenceAsync(agenceId, cancellationToken),
+            offset => _avisRepository.GetPageByAgenceAsync(agenceId, offset, taillePage, cancellationToken));
+    }
+
+    public async Task<PageAvis> GetByBienAsync(
+        int bienId,
+        int page,
+        int taillePage,
+        CancellationToken cancellationToken = default)
+    {
+        ValiderPagination(page, taillePage);
+
+        var vendeur = await _avisRepository.FindVendeurDuBienPublieAsync(bienId, cancellationToken)
+                      ?? throw new BienNotFoundException(bienId);
+
+        if (vendeur.VendeurId is not int vendeurId)
+        {
+            // Annonce sans annonceur : aucun avis, donc aucune note.
+            return await LirePageAsync(
+                page,
+                taillePage,
+                () => Task.FromResult(AucuneStatistique),
+                _ => Task.FromResult(AucunAvis));
+        }
+
+        return await LirePageAsync(
+            page,
+            taillePage,
+            () => _avisRepository.GetStatistiquesByUtilisateurAsync(vendeurId, cancellationToken),
+            offset => _avisRepository.GetPageByUtilisateurAsync(vendeurId, offset, taillePage, cancellationToken));
+    }
+
+    /// <summary>Résumé de tous les avis, puis la page demandée (non lue au-delà de la dernière page).</summary>
+    private static async Task<PageAvis> LirePageAsync(
+        int page,
+        int taillePage,
+        Func<Task<StatistiquesAvis>> lireStatistiques,
+        Func<int, Task<IReadOnlyList<AvisAgence>>> lireAvis)
+    {
+        var resume = Resumer(await lireStatistiques());
 
         // En long : une page très grande ne doit pas déborder ; au-delà de la dernière page, aucun avis.
         long offset = (long)(page - 1) * taillePage;
-        IReadOnlyList<AvisAgence> avis = offset >= resume.NombreAvis
-            ? []
-            : await _avisRepository.GetPageByAgenceAsync(agenceId, (int)offset, taillePage, cancellationToken);
+        IReadOnlyList<AvisAgence> avis = offset >= resume.NombreAvis ? AucunAvis : await lireAvis((int)offset);
 
         return new PageAvis
         {
