@@ -20,6 +20,8 @@ export class PublishPropertyApiService {
   private readonly apiUrl = `${environment.apiUrl}/api/biens`;
 
   createDraft(request: CreatePropertyDraftRequest): Observable<CreatePropertyDraftResponse> {
-    return this.http.post<CreatePropertyDraftResponse>(this.apiUrl, request);
+    return this.http.post<CreatePropertyDraftResponse>(this.apiUrl, request, {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
   }
 }
