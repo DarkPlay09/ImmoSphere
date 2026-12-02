@@ -70,12 +70,39 @@ public class RechercheFiltresController : ControllerBase
             ))
             .ToListAsync(cancellationToken);
 
+        var etatsVente = await _dbContext.EtatsVente
+            .AsNoTracking()
+            .OrderBy(etat => etat.Libelle)
+            .Select(etat => new RechercheFiltreOptionDto(
+                etat.Id,
+                etat.Libelle))
+            .ToListAsync(cancellationToken);
+
+        var typesConfiguration = await _dbContext.TypesConfiguration
+            .AsNoTracking()
+            .OrderBy(type => type.Libelle)
+            .Select(type => new RechercheFiltreOptionDto(
+                type.Id,
+                type.Libelle))
+            .ToListAsync(cancellationToken);
+
+        var typesChauffage = await _dbContext.TypesChauffage
+            .AsNoTracking()
+            .OrderBy(type => type.Libelle)
+            .Select(type => new RechercheFiltreOptionDto(
+                type.Id,
+                type.Libelle))
+            .ToListAsync(cancellationToken);
+
         var response = new RechercheFiltresResponseDto(
             TypesBiens: typesBiens,
             TypesTransactions: typesTransactions,
             Pebs: pebs,
             Etats: etats,
-            Provinces: provinces
+            EtatsVente: etatsVente,
+            Provinces: provinces,
+            TypesConfiguration: typesConfiguration,
+            TypesChauffage: typesChauffage
         );
 
         return Ok(response);

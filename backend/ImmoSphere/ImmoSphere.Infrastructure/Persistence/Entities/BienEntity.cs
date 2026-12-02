@@ -1,10 +1,12 @@
+using ImmoSphere.Domain.Core.Bien;
+
 namespace ImmoSphere.Infrastructure.Persistence.Entities;
 
 // Propriétés tirées du MCD V3 ; types et nullabilités à valider avec le MLD/SQL.
 public class BienEntity
 {
     public int Id { get; set; }
-    public string Titre { get; set; } = string.Empty;
+    public string? Titre { get; set; }
     public string? Description { get; set; }
     public string? Rue { get; set; }
     public string? Numero { get; set; }
@@ -35,19 +37,20 @@ public class BienEntity
     public bool? AAscenseur { get; set; }
     public bool? APiscine { get; set; }
     public bool? ACheminee { get; set; }
-    public bool? EstVisible { get; set; }
-    public bool? EstBrouillon { get; set; }
+
+    public StatutAnnonce StatutPublication { get; set; } = StatutAnnonce.Brouillon;
+    public DateTime? DatePublication { get; set; }
     public bool? EstAdresseConfidentielle { get; set; }
 
     // Relations EF Core (choix à vérifier contre le MLD Looping)
-    public int? TypeBienId { get; set; }
-    public TypeBienEntity? TypeBien { get; set; }
+    public int TypeBienId { get; set; }
+    public TypeBienEntity TypeBien { get; set; } = null!;
 
     public int? PebBienId { get; set; }
     public PebBienEntity? PebBien { get; set; }
 
-    public int? TypeTransactionId { get; set; }
-    public TypeTransactionEntity? TypeTransaction { get; set; }
+    public int TypeTransactionId { get; set; }
+    public TypeTransactionEntity TypeTransaction { get; set; } = null!;
 
     public int? EtatId { get; set; }
     public EtatEntity? Etat { get; set; }
@@ -64,8 +67,8 @@ public class BienEntity
     public int? TypeChauffageId { get; set; }
     public TypeChauffageEntity? TypeChauffage { get; set; }
 
-    public int? PublieParId { get; set; }
-    public UtilisateurEntity? PubliePar { get; set; }
+    public int AnnonceurId { get; set; }
+    public UtilisateurEntity Annonceur { get; set; } = null!;
 
     public ICollection<ImageEntity> Images { get; set; } = new List<ImageEntity>();
 

@@ -10,7 +10,7 @@ public static class BienMapper
         Bien result = new Bien();
 
         result.Id = entity.Id;
-        result.Titre = entity.Titre;
+        result.Titre = entity.Titre ?? string.Empty;
         result.Description = entity.Description ?? string.Empty;
 
         result.Rue = entity.Rue ?? string.Empty;
@@ -67,8 +67,8 @@ public static class BienMapper
         result.Terrasse = entity.ATerrasse ?? false;
 
 
-        result.IsVisible = entity.EstVisible ?? false;
-        result.IsBrouillon = entity.EstBrouillon ?? false;
+        result.StatutPublication = entity.StatutPublication;
+        result.DatePublication = entity.DatePublication;
         result.AdresseConfidentielle =
             entity.EstAdresseConfidentielle ?? false;
 
@@ -89,8 +89,8 @@ public static class BienMapper
         // VENDEUR
         // ==========================================
 
-        result.EmailContact = entity.PubliePar?.IdentityUser?.Email;
-        result.TelephoneContact = entity.PubliePar?.Telephone;
+        result.EmailContact = entity.Annonceur?.IdentityUser?.Email;
+        result.TelephoneContact = entity.Annonceur?.Telephone;
 
         result.Images = entity.Images
             .OrderBy(image => image.Ordre)

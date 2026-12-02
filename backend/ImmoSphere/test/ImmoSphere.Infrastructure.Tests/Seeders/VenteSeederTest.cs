@@ -67,7 +67,7 @@ public sealed class VenteSeederTest
         string[] titres = [VenteSeeder.BienAvecAvis, VenteSeeder.BienSansAvis1, VenteSeeder.BienSansAvis2];
         context.Biens.AddRange(titres
             .Where(titre => titre != skipTitre)
-            .Select(titre => new BienEntity { Titre = titre, PublieParId = VendeurId }));
+            .Select(titre => new BienEntity { Titre = titre, AnnonceurId = VendeurId }));
 
         await context.SaveChangesAsync();
         return context;

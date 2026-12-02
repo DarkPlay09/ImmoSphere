@@ -4,6 +4,61 @@ namespace ImmoSphere.Domain.Repository;
 
 public interface IBienRepository
 {
+    /// <summary>
+    /// Crée le brouillon minimal d'un bien pour l'utilisateur Identity indiqué.
+    /// </summary>
+    Task<ResultatCreationBrouillonBien> CreateDraftAsync(
+        string identityUserId,
+        int typeBienId,
+        int typeTransactionId,
+        CancellationToken cancellationToken);
+
+    Task<DonneesQuotaCreationAnnonce?> GetCreationQuotaDataAsync(
+        string identityUserId,
+        DateOnly currentDate,
+        CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
+        string identityUserId,
+        CancellationToken cancellationToken);
+
+    Task<BrouillonBienDetail?> GetDraftAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
+    Task<StatutModificationBrouillonBien> UpdateDraftAsync(
+        string identityUserId,
+        int bienId,
+        ModificationBrouillonBien modification,
+        CancellationToken cancellationToken);
+
+    Task<bool> DeleteDraftAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
+    Task<DonneesCompletudeBrouillon?> GetDraftCompletenessDataAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
+    Task<DonneesCompletudeBrouillon?> GetPublicationCompletenessDataAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
+    Task<StatutPublicationAnnonce> PublishAsync(
+        string identityUserId,
+        int bienId,
+        DateTime publicationDateUtc,
+        CancellationToken cancellationToken);
+
+    Task<StatutRetraitAnnonce> WithdrawAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
     // Task → opération asynchrone
     // CancellationToken → transmet l'annulation depuis la requête HTTP jusqu'à la BD
     public Task<Bien> GetBienByIdAsync(int id, CancellationToken cancellationToken);

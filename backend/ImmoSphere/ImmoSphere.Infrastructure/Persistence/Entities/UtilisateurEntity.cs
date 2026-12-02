@@ -15,7 +15,7 @@ public class UtilisateurEntity
     public string? PhotoProfil { get; set; }
 
     // Relations EF Core (choix à vérifier contre le MLD Looping)
-    public ICollection<BienEntity> BiensPublies { get; set; } = new List<BienEntity>();
+    public ICollection<BienEntity> AnnoncesGerees { get; set; } = new List<BienEntity>();
 
     public int? AgenceId { get; set; }
     public AgenceEntity? Agence { get; set; }

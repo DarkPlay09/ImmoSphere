@@ -1,3 +1,4 @@
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -8,11 +9,42 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
 {
     public void Configure(EntityTypeBuilder<BienEntity> builder)
     {
-        builder.ToTable("bien");
+        builder.ToTable("bien", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_bien_statut_publication",
+                """
+                statut_publication IN (
+                    'Brouillon',
+                    'Publiee',
+                    'Retiree',
+                    'RetireeParModeration'
+                )
+                """);
+
+            table.HasCheckConstraint(
+                "CK_bien_annonce_publiee_datee",
+                """
+                statut_publication <> 'Publiee'
+                OR date_publication IS NOT NULL
+                """);
+
+            table.HasCheckConstraint(
+                "CK_bien_valeurs_positives",
+                """
+                (prix IS NULL OR prix > 0)
+                AND (surface_hab IS NULL OR surface_hab > 0)
+                AND (surface_jard IS NULL OR surface_jard > 0)
+                AND (surface_terrain IS NULL OR surface_terrain > 0)
+                AND (surface_terrasse IS NULL OR surface_terrasse > 0)
+                """);
+        });
 
         builder.HasKey(e => e.Id);
         builder.Property(e => e.Id).HasColumnName("id_bien").ValueGeneratedOnAdd();
-        builder.Property(e => e.Titre).HasColumnName("titre").IsRequired();
+        builder.Property(e => e.Titre)
+            .HasColumnName("titre")
+            .HasMaxLength(150);
         builder.Property(e => e.Description).HasColumnName("description");
         builder.Property(e => e.Rue).HasColumnName("rue");
         builder.Property(e => e.Numero).HasColumnName("numero");
@@ -43,12 +75,20 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
         builder.Property(e => e.AAscenseur).HasColumnName("a_ascenseur");
         builder.Property(e => e.APiscine).HasColumnName("a_piscine");
         builder.Property(e => e.ACheminee).HasColumnName("a_cheminee");
-        builder.Property(e => e.EstVisible).HasColumnName("est_visible");
-        builder.Property(e => e.EstBrouillon).HasColumnName("est_brouillon");
+        builder.Property(e => e.StatutPublication).HasColumnName("statut_publication")
+            .HasConversion<string>()
+            .HasMaxLength(30)
+            .HasDefaultValue(StatutAnnonce.Brouillon)
+            .IsRequired();
+        builder.Property(e => e.DatePublication)
+            .HasColumnName("date_publication")
+            .HasColumnType("timestamp with time zone");
         builder.Property(e => e.EstAdresseConfidentielle).HasColumnName("est_adresse_confidentielle");
 
         // Associations et clés étrangères
-        builder.Property(e => e.TypeBienId).HasColumnName("id_type");
+        builder.Property(e => e.TypeBienId)
+            .HasColumnName("id_type")
+            .IsRequired();
         builder.HasOne(e => e.TypeBien)
             .WithMany(e => e.Biens)
             .HasForeignKey(e => e.TypeBienId)
@@ -60,7 +100,9 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
             .HasForeignKey(e => e.PebBienId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.Property(e => e.TypeTransactionId).HasColumnName("id_transaction");
+        builder.Property(e => e.TypeTransactionId)
+            .HasColumnName("id_transaction")
+            .IsRequired();
         builder.HasOne(e => e.TypeTransaction)
             .WithMany(e => e.Biens)
             .HasForeignKey(e => e.TypeTransactionId)
@@ -96,10 +138,13 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
             .HasForeignKey(e => e.TypeChauffageId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.Property(e => e.PublieParId).HasColumnName("id_utilisateur_publication");
-        builder.HasOne(e => e.PubliePar)
-            .WithMany(e => e.BiensPublies)
-            .HasForeignKey(e => e.PublieParId)
+        builder.Property(e => e.AnnonceurId)
+            .HasColumnName("id_annonceur")
+            .IsRequired();
+        builder.HasOne(e => e.Annonceur)
+            .WithMany(e => e.AnnoncesGerees)
+            .HasForeignKey(e => e.AnnonceurId)
             .OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(e => e.AnnonceurId);
     }
 }

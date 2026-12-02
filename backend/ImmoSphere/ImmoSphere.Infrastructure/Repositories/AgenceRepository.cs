@@ -1,6 +1,7 @@
 using System.Linq.Expressions;
 using System.Reflection;
 using ImmoSphere.Domain.Core.Agence;
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Infrastructure.Mappers;
 using ImmoSphere.Infrastructure.Persistence;
@@ -176,10 +177,10 @@ public class AgenceRepository : IAgenceRepository
             Note = a.Membres.SelectMany(m => m.AvisRecus).Average(av => (double?)av.NbEtoiles),
             NombreAvis = a.Membres.SelectMany(m => m.AvisRecus).Count(av => av.NbEtoiles != null),
 
-            // Biens publiés par les membres, visibles et hors brouillon.
+            // Biens publiés par les membres.
             NombreBiens = a.Membres
-                .SelectMany(m => m.BiensPublies)
-                .Count(b => b.EstVisible == true && b.EstBrouillon != true),
+                .SelectMany(m => m.AnnoncesGerees)
+                .Count(b => b.StatutPublication == StatutAnnonce.Publiee),
         });
     }
 }

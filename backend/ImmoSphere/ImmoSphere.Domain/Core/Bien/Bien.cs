@@ -33,8 +33,8 @@ public class Bien
     public bool Ascenseur { get; set; }
     public bool Piscine { get; set; }
     public bool Cheminee { get; set; }
-    public bool IsVisible { get; set; }
-    public bool IsBrouillon { get; set; }
+    public StatutAnnonce StatutPublication { get; set; }
+    public DateTime? DatePublication { get; set; }
     public bool AdresseConfidentielle { get; set; }
     public string TypeBien { get; set; }
     public string Peb { get; set; }

@@ -1,5 +1,6 @@
 ﻿
 using ImmoSphere.Api.Dtos.Biens;
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -28,23 +29,19 @@ public sealed class BiensListeController : ControllerBase
         var biens = await _db.Biens
             .AsNoTracking()
 
-            // Ne jamais exposer les brouillons
-            // ni les annonces masquées.
+            // Ne jamais exposer une annonce non publiée.
             .Where(b =>
-                b.EstVisible == true &&
-                b.EstBrouillon == false &&
+                b.StatutPublication == StatutAnnonce.Publiee &&
                 b.Prix != null)
 
-            // Le modèle actuel ne possède pas encore
-            // de date de publication.
-            // L'ID est un ordre provisoire.
-            .OrderByDescending(b => b.Id)
+            .OrderByDescending(b => b.DatePublication)
+            .ThenByDescending(b => b.Id)
             .Take(12)
 
             .Select(b => new BienResumeResponseDto
             {
                 Id = b.Id,
-                Titre = b.Titre,
+                Titre = b.Titre ?? string.Empty,
                 Prix = b.Prix ?? 0m,
 
                 Localite = b.Localite ?? string.Empty,

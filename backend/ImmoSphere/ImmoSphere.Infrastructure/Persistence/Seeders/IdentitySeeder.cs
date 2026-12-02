@@ -7,6 +7,9 @@ namespace ImmoSphere.Infrastructure.Persistence.Seeders;
 
 public static class IdentitySeeder
 {
+    public const string EmailProprietaireDemo = "proprietaire.demo@example.test";
+    public const string EmailAgentDemo = "agent.demo@example.test";
+
     // Rôles fonctionnels, insérés par Identity (AspNetRoles), pas dans l'ancienne table 'role'.
     public static async Task SeedRolesAsync(RoleManager<IdentityRole> roleManager)
     {
@@ -30,12 +33,12 @@ public static class IdentitySeeder
         if (string.IsNullOrWhiteSpace(demoPassword))
             return; // Les rôles ont quand même été créés par SeedRolesAsync.
 
-        var proprietaire = await EnsureUserAsync(userManager, db,
-            "proprietaire.demo@example.test", demoPassword,
+        await EnsureUserAsync(userManager, db,
+            EmailProprietaireDemo, demoPassword,
             "Martin", "Léa", RoleNames.ProprietaireParticulier);
 
-        var agent = await EnsureUserAsync(userManager, db,
-            "agent.demo@example.test", demoPassword,
+        await EnsureUserAsync(userManager, db,
+            EmailAgentDemo, demoPassword,
             "Lambert", "Noah", RoleNames.AgentImmobilier);
 
         await EnsureUserAsync(userManager, db,
@@ -45,21 +48,6 @@ public static class IdentitySeeder
             "john.doe@gmail.com", demoPassword,
             "Doe", "John", RoleNames.Client);
 
-        // Relier l'agent à une agence fictive déjà créée par DatabaseSeeder.
-        var agence = await db.Agences.SingleOrDefaultAsync(a => a.Nom == "Immo Meuse (démo)");
-        if (agence != null && agent.AgenceId == null)
-            agent.AgenceId = agence.Id;
-
-        // Les biens antérieurement seedés sans propriétaire sont reliés aux profils.
-        var biensDemoSansAuteur = await db.Biens
-            .Where(b => b.PublieParId == null && b.Titre.EndsWith("(démo)"))
-            .OrderBy(b => b.Id)
-            .ToListAsync();
-
-        for (var i = 0; i < biensDemoSansAuteur.Count; i++)
-            biensDemoSansAuteur[i].PublieParId = i % 2 == 0 ? proprietaire.Id : agent.Id;
-
-        await db.SaveChangesAsync();
     }
 
     private static async Task<UtilisateurEntity> EnsureUserAsync(

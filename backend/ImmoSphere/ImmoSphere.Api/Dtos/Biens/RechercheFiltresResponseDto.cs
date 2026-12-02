@@ -18,5 +18,8 @@ public sealed record RechercheFiltresResponseDto(
     IReadOnlyList<RechercheFiltreOptionDto> TypesTransactions,
     IReadOnlyList<RechercheFiltreOptionDto> Pebs,
     IReadOnlyList<RechercheFiltreOptionDto> Etats,
-    IReadOnlyList<RechercheFiltreOptionDto> Provinces
+    IReadOnlyList<RechercheFiltreOptionDto> EtatsVente,
+    IReadOnlyList<RechercheFiltreOptionDto> Provinces,
+    IReadOnlyList<RechercheFiltreOptionDto> TypesConfiguration,
+    IReadOnlyList<RechercheFiltreOptionDto> TypesChauffage
 );

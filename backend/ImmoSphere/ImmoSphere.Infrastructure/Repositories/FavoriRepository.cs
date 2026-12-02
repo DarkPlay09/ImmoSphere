@@ -1,4 +1,5 @@
 ﻿using ImmoSphere.Domain.Repository;
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -43,8 +44,7 @@ public class FavoriRepository : IFavoriRepository
         return _context.Biens
             .AnyAsync(
                 b => b.Id == bienId
-                    && b.EstVisible == true
-                    && b.EstBrouillon == false,
+                    && b.StatutPublication == StatutAnnonce.Publiee,
                 cancellationToken);
     }
 

@@ -1,0 +1,178 @@
+using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Repository;
+using ImmoSphere.Domain.Services;
+using ImmoSphere.Domain.Services.Interfaces;
+
+namespace ImmoSphere.Domain.Tests.Services;
+
+[TestClass]
+public sealed class BienPhotoServiceTest
+{
+    [TestMethod]
+    public async Task AddShouldStoreValidPngAndCreatePhoto()
+    {
+        var repository = new StubRepository();
+        var storage = new StubStorage();
+        var service = CreateService(repository, storage);
+        byte[] png = [137, 80, 78, 71, 13, 10, 26, 10, 0];
+
+        ResultatAjoutPhotoBrouillon result = await service.AddAsync(
+            "identity-user-42",
+            12,
+            png,
+            "image/png",
+            " Façade ",
+            CancellationToken.None);
+
+        Assert.AreEqual(StatutAjoutPhotoBrouillon.Ajoutee, result.Statut);
+        Assert.AreEqual(".png", storage.ReceivedExtension);
+        Assert.AreEqual("Façade", repository.ReceivedAlternativeText);
+        Assert.AreEqual(1, storage.SaveCallCount);
+        Assert.AreEqual(1, repository.AddCallCount);
+    }
+
+    [TestMethod]
+    public async Task AddShouldRejectContentWhoseSignatureDoesNotMatchMimeType()
+    {
+        var repository = new StubRepository();
+        var storage = new StubStorage();
+        var service = CreateService(repository, storage);
+
+        ResultatAjoutPhotoBrouillon result = await service.AddAsync(
+            "identity-user-42",
+            12,
+            new byte[] { 1, 2, 3, 4 },
+            "image/png",
+            "Photo",
+            CancellationToken.None);
+
+        Assert.AreEqual(
+            StatutAjoutPhotoBrouillon.FichierInvalide,
+            result.Statut);
+        Assert.AreEqual(0, storage.SaveCallCount);
+        Assert.AreEqual(0, repository.AddCallCount);
+    }
+
+    [TestMethod]
+    public async Task AddShouldRejectWhenPhotoLimitIsReached()
+    {
+        var repository = new StubRepository
+        {
+            Photos = [new PhotoBrouillon(1, "/photo.jpg", 0, "Photo")]
+        };
+        var storage = new StubStorage();
+        var service = CreateService(repository, storage, maximumPhotos: 1);
+        byte[] jpeg = [0xFF, 0xD8, 0xFF, 0];
+
+        ResultatAjoutPhotoBrouillon result = await service.AddAsync(
+            "identity-user-42",
+            12,
+            jpeg,
+            "image/jpeg",
+            "Photo",
+            CancellationToken.None);
+
+        Assert.AreEqual(StatutAjoutPhotoBrouillon.LimiteAtteinte, result.Statut);
+        Assert.AreEqual(0, storage.SaveCallCount);
+    }
+
+    [TestMethod]
+    public async Task DeleteShouldRemoveStoredFileAfterDatabaseDeletion()
+    {
+        var repository = new StubRepository { DeletedPath = "/photo.jpg" };
+        var storage = new StubStorage();
+        var service = CreateService(repository, storage);
+
+        bool result = await service.DeleteAsync(
+            "identity-user-42",
+            12,
+            3,
+            CancellationToken.None);
+
+        Assert.IsTrue(result);
+        Assert.AreEqual("/photo.jpg", storage.DeletedPath);
+    }
+
+    private static BienPhotoService CreateService(
+        StubRepository repository,
+        StubStorage storage,
+        int maximumPhotos = 20) =>
+        new(
+            repository,
+            storage,
+            new ConfigurationAnnonces
+            {
+                NombrePhotosMaximum = maximumPhotos,
+                TaillePhotoMaximumOctets = 1024
+            });
+
+    private sealed class StubRepository : IBienPhotoRepository
+    {
+        public IReadOnlyList<PhotoBrouillon>? Photos { get; set; } = [];
+        public string? DeletedPath { get; set; }
+        public int AddCallCount { get; private set; }
+        public string? ReceivedAlternativeText { get; private set; }
+
+        public Task<IReadOnlyList<PhotoBrouillon>?> GetAsync(
+            string identityUserId,
+            int bienId,
+            CancellationToken cancellationToken) => Task.FromResult(Photos);
+
+        public Task<PhotoBrouillon> AddAsync(
+            string identityUserId,
+            int bienId,
+            string path,
+            string alternativeText,
+            CancellationToken cancellationToken)
+        {
+            AddCallCount++;
+            ReceivedAlternativeText = alternativeText;
+            return Task.FromResult(
+                new PhotoBrouillon(7, path, Photos?.Count ?? 0, alternativeText));
+        }
+
+        public Task<string?> DeleteAsync(
+            string identityUserId,
+            int bienId,
+            int photoId,
+            CancellationToken cancellationToken) => Task.FromResult(DeletedPath);
+
+        public Task<bool> ReorderAsync(
+            string identityUserId,
+            int bienId,
+            IReadOnlyList<int> photoIds,
+            CancellationToken cancellationToken) => Task.FromResult(true);
+
+        public Task<bool> SetMainAsync(
+            string identityUserId,
+            int bienId,
+            int photoId,
+            CancellationToken cancellationToken) => Task.FromResult(true);
+    }
+
+    private sealed class StubStorage : IPhotoStorage
+    {
+        public int SaveCallCount { get; private set; }
+        public string? ReceivedExtension { get; private set; }
+        public string? DeletedPath { get; private set; }
+
+        public Task<string> SaveAsync(
+            int bienId,
+            ReadOnlyMemory<byte> content,
+            string extension,
+            CancellationToken cancellationToken)
+        {
+            SaveCallCount++;
+            ReceivedExtension = extension;
+            return Task.FromResult($"/uploads/{bienId}/photo{extension}");
+        }
+
+        public Task DeleteAsync(
+            string path,
+            CancellationToken cancellationToken)
+        {
+            DeletedPath = path;
+            return Task.CompletedTask;
+        }
+    }
+}

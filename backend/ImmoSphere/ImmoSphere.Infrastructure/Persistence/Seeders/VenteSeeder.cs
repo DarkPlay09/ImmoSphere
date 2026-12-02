@@ -35,8 +35,13 @@ public static class VenteSeeder
 
         string[] titres = VentesClientDemo.Select(vente => vente.TitreBien).ToArray();
         var biens = await db.Biens
-            .Where(b => titres.Contains(b.Titre) && b.PublieParId != null)
-            .Select(b => new { b.Id, b.Titre, VendeurId = b.PublieParId!.Value })
+            .Where(b => b.Titre != null && titres.Contains(b.Titre))
+            .Select(b => new
+            {
+                b.Id,
+                Titre = b.Titre!,
+                VendeurId = b.AnnonceurId
+            })
             .ToDictionaryAsync(b => b.Titre);
 
         if (clientId is null || biens.Count != titres.Length)

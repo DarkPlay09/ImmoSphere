@@ -34,8 +34,10 @@ public sealed class BienMapperTest
         Assert.IsTrue(bien.Garage);
         Assert.IsTrue(bien.Jardin);
         Assert.IsFalse(bien.Parking);
-        Assert.IsTrue(bien.IsVisible);
-        Assert.IsFalse(bien.IsBrouillon);
+        Assert.AreEqual(StatutAnnonce.Publiee, bien.StatutPublication);
+        Assert.AreEqual(
+            new DateTime(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc),
+            bien.DatePublication);
         Assert.IsTrue(bien.AdresseConfidentielle);
         Assert.AreEqual("Maison", bien.TypeBien);
         Assert.AreEqual("B", bien.Peb);
@@ -72,20 +74,21 @@ public sealed class BienMapperTest
     {
         var entity = new BienEntity
         {
-            Titre = "Bien minimal",
             Numero = "invalide",
             CodePostal = "invalide"
         };
 
         Bien bien = BienMapper.BienToDomain(entity);
 
+        Assert.AreEqual(string.Empty, bien.Titre);
         Assert.AreEqual(string.Empty, bien.Description);
         Assert.AreEqual(string.Empty, bien.Rue);
         Assert.AreEqual(0, bien.Numero);
         Assert.AreEqual(0, bien.CodePostal);
         Assert.AreEqual(0d, bien.Prix);
         Assert.IsFalse(bien.Garage);
-        Assert.IsFalse(bien.IsVisible);
+        Assert.AreEqual(StatutAnnonce.Brouillon, bien.StatutPublication);
+        Assert.IsNull(bien.DatePublication);
         Assert.AreEqual(string.Empty, bien.TypeBien);
         Assert.AreEqual(string.Empty, bien.Etat);
         Assert.AreEqual(0, bien.Images.Count);
@@ -130,8 +133,9 @@ public sealed class BienMapperTest
             AAscenseur = true,
             APiscine = false,
             ACheminee = true,
-            EstVisible = true,
-            EstBrouillon = false,
+            StatutPublication = StatutAnnonce.Publiee,
+            DatePublication =
+                new DateTime(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc),
             EstAdresseConfidentielle = true,
             TypeBien = new TypeBienEntity { Libelle = "Maison" },
             PebBien = new PebBienEntity { Libelle = "B" },
