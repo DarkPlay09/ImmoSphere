@@ -189,6 +189,7 @@ public sealed class BienRepositoryTest
         {
             Id = id,
             Titre = $"Bien {id}",
+            AnnonceurId = 1,
             StatutPublication = statut,
             DatePublication = statut == StatutAnnonce.Publiee
                 ? datePublication

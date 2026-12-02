@@ -568,7 +568,7 @@ public sealed class RendezVousRepositoryTest
             StatutPublication = StatutAnnonce.Publiee,
             DatePublication =
                 new DateTime(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc),
-            PubliePar = owner
+            Annonceur = owner
         };
 
         context.Biens.Add(bien);

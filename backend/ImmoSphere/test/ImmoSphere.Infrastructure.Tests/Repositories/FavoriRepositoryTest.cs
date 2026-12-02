@@ -126,6 +126,7 @@ public sealed class FavoriRepositoryTest
         {
             Id = 1,
             Titre = "Maison de test",
+            AnnonceurId = 1,
             StatutPublication = statut,
             DatePublication = statut == StatutAnnonce.Publiee
                 ? new DateTime(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc)
