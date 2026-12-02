@@ -96,8 +96,53 @@
     "states": {
       "loading": "Immobilientypen werden geladen...",
       "loadError": "Die verfügbaren Optionen konnten nicht geladen werden.",
-      "saved": "Ihr Entwurf wurde erstellt.",
+      "saved": "Ihr Entwurf wurde gespeichert.",
       "saveError": "Der Entwurf konnte nicht gespeichert werden. Prüfen Sie Verbindung und Sitzung."
+    },
+    "locationStep": {
+      "eyebrow": "SCHRITT 02 · STANDORT & GEOLOKALISIERUNG",
+      "title": "Wo befindet sich Ihre Immobilie?",
+      "subtitle": "Geben Sie die Adresse ein, um die Immobilie genau zu lokalisieren und belgische Katasterdaten abzugleichen.",
+      "address": {
+        "title": "Adresse der Immobilie",
+        "requiredHint": "* Pflichtfelder",
+        "street": "Straße",
+        "number": "Nummer",
+        "box": "Zusatz / Briefkasten (optional)",
+        "boxPlaceholder": "Z. B. B12 (optional)",
+        "postcode": "Postleitzahl",
+        "city": "Stadt / Gemeinde",
+        "province": "Provinz",
+        "provincePlaceholder": "Provinz auswählen"
+      },
+      "privacy": {
+        "title": "Vertraulichkeit der Adresse",
+        "subtitle": "Bestimmen Sie, wie Ihre Immobilie auf öffentlichen Portalen und für Interessenten erscheint.",
+        "recommended": "Empfohlen",
+        "approximate": {
+          "title": "Ungefähre Adresse",
+          "description": "Auf der öffentlichen Karte werden nur das Viertel und ein ungefährer Radius von 200 m angezeigt.",
+          "note": "Schutz der Privatsphäre gewährleistet"
+        },
+        "exact": {
+          "title": "Genaue und vollständige Adresse",
+          "description": "Hausnummer und Straße sind direkt in den Suchergebnissen sichtbar.",
+          "note": "Auf Google Maps und Waze sichtbar"
+        }
+      },
+      "actions": {
+        "back": "Zurück zum Immobilientyp",
+        "continue": "Weiter zu den Eigenschaften"
+      },
+      "errors": {
+        "required": "Dieses Feld ist erforderlich.",
+        "postcode": "Geben Sie eine vierstellige belgische Postleitzahl ein."
+      },
+      "states": {
+        "loading": "Entwurf wird geladen...",
+        "loadError": "Dieser Entwurf konnte nicht geladen werden.",
+        "saved": "Der Standort der Immobilie wurde gespeichert."
+      }
     }
   },
   "footer": {

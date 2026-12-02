@@ -33,7 +33,7 @@
       </button>
     </section>
   } @else {
-    <form class="publish-form" (submit)="$event.preventDefault(); saveDraft()">
+    <form class="publish-form" (submit)="$event.preventDefault(); saveDraft(true)">
       <section class="form-section" aria-labelledby="transaction-heading">
         <div class="form-section__heading">
           <div>
@@ -151,7 +151,7 @@
         </section>
       }
 
-      @if (savedDraftId() !== null) {
+      @if (saveSucceeded()) {
         <p class="form-message form-message--success" role="status">
           <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
           {{ 'publishProperty.states.saved' | translate }}
@@ -171,8 +171,8 @@
           <button
             type="button"
             class="button button--secondary"
-            [disabled]="saving() || savedDraftId() !== null"
-            (click)="saveDraft()"
+            [disabled]="saving()"
+            (click)="saveDraft(false)"
           >
             {{
               (saving() ? 'publishProperty.actions.saving' : 'publishProperty.actions.save')
@@ -183,10 +183,7 @@
             type="submit"
             class="button button--primary"
             [disabled]="
-              saving() ||
-              savedDraftId() !== null ||
-              selectedTransactionId() === null ||
-              selectedPropertyTypeId() === null
+              saving() || selectedTransactionId() === null || selectedPropertyTypeId() === null
             "
           >
             {{ 'publishProperty.actions.continue' | translate }}

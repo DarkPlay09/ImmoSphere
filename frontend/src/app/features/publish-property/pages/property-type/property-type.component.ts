@@ -7,9 +7,9 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { finalize } from 'rxjs';
+import { finalize, map, of, switchMap } from 'rxjs';
 
 import { PropertySearchOptionsService } from '../../../../shared/properties/data-access/property-search-options.service';
 import { PropertySearchOption } from '../../../../shared/properties/models/property-search-options.model';
@@ -48,6 +48,7 @@ export class PropertyTypeComponent implements OnInit {
   private readonly publishApi = inject(PublishPropertyApiService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
   readonly transactionTypes = signal<PropertySearchOption[]>([]);
@@ -61,6 +62,7 @@ export class PropertyTypeComponent implements OnInit {
   readonly loadError = signal(false);
   readonly submitError = signal(false);
   readonly savedDraftId = signal<number | null>(null);
+  readonly saveSucceeded = signal(false);
 
   ngOnInit(): void {
     this.loadOptions();
@@ -70,14 +72,21 @@ export class PropertyTypeComponent implements OnInit {
     this.loading.set(true);
     this.loadError.set(false);
 
+    const draftId = this.readDraftId();
+
     this.optionsService
       .getOptions()
       .pipe(
+        switchMap((options) =>
+          draftId === null
+            ? of({ options, draft: null })
+            : this.publishApi.getDraft(draftId).pipe(map((draft) => ({ options, draft }))),
+        ),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.loading.set(false)),
       )
       .subscribe({
-        next: (options) => {
+        next: ({ options, draft }) => {
           this.transactionTypes.set(
             this.sortByPresentation(options.typesTransactions, TRANSACTION_PRESENTATIONS),
           );
@@ -94,6 +103,13 @@ export class PropertyTypeComponent implements OnInit {
           this.selectedConfigurationId.set(
             this.findByLabel(options.typesConfiguration ?? [], '3facades')?.id ?? null,
           );
+
+          if (draft !== null) {
+            this.selectedTransactionId.set(draft.typeTransactionId);
+            this.selectedPropertyTypeId.set(draft.typeBienId);
+            this.selectedConfigurationId.set(draft.typeConfigurationId ?? null);
+            this.savedDraftId.set(draft.id);
+          }
         },
         error: () => this.loadError.set(true),
       });
@@ -139,7 +155,7 @@ export class PropertyTypeComponent implements OnInit {
     void this.router.navigate(['/']);
   }
 
-  saveDraft(): void {
+  saveDraft(continueAfterSave = false): void {
     const typeBienId = this.selectedPropertyTypeId();
     const typeTransactionId = this.selectedTransactionId();
 
@@ -147,28 +163,67 @@ export class PropertyTypeComponent implements OnInit {
       return;
     }
 
-    if (this.savedDraftId() !== null) {
-      return;
-    }
-
     this.saving.set(true);
     this.submitError.set(false);
+    this.saveSucceeded.set(false);
 
-    this.publishApi
-      .createDraft({ typeBienId, typeTransactionId })
+    const existingDraftId = this.savedDraftId();
+    const typeConfigurationId = this.shouldShowConfiguration()
+      ? this.selectedConfigurationId()
+      : null;
+
+    const saveRequest$ =
+      existingDraftId === null
+        ? this.publishApi.createDraft({ typeBienId, typeTransactionId }).pipe(
+            switchMap((draft) =>
+              this.publishApi
+                .updateDraft(draft.id, {
+                  typeBienId,
+                  typeTransactionId,
+                  typeConfigurationId,
+                })
+                .pipe(map(() => draft.id)),
+            ),
+          )
+        : this.publishApi.getDraft(existingDraftId).pipe(
+            switchMap((draft) => {
+              const { id: _id, cheminPeb: _cheminPeb, ...persistedValues } = draft;
+              return this.publishApi
+                .updateDraft(existingDraftId, {
+                  ...persistedValues,
+                  typeBienId,
+                  typeTransactionId,
+                  typeConfigurationId,
+                })
+                .pipe(map(() => existingDraftId));
+            }),
+          );
+
+    saveRequest$
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.saving.set(false)),
       )
       .subscribe({
-        next: (draft) => this.savedDraftId.set(draft.id),
+        next: (draftId) => {
+          this.savedDraftId.set(draftId);
+          this.saveSucceeded.set(true);
+          if (continueAfterSave) {
+            void this.router.navigate(['/publier-un-bien', draftId, 'localisation']);
+          }
+        },
         error: () => this.submitError.set(true),
       });
   }
 
   private resetSaveState(): void {
-    this.savedDraftId.set(null);
+    this.saveSucceeded.set(false);
     this.submitError.set(false);
+  }
+
+  private readDraftId(): number | null {
+    const value = Number(this.route.snapshot.queryParamMap.get('draftId'));
+    return Number.isInteger(value) && value > 0 ? value : null;
   }
 
   private sortByPresentation(

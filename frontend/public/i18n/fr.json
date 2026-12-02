@@ -94,8 +94,53 @@
     "states": {
       "loading": "Chargement des types de biens...",
       "loadError": "Impossible de charger les choix disponibles.",
-      "saved": "Votre brouillon a bien été créé.",
+      "saved": "Votre brouillon a bien été enregistré.",
       "saveError": "Impossible d'enregistrer le brouillon. Vérifiez votre connexion et votre session."
+    },
+    "locationStep": {
+      "eyebrow": "ÉTAPE 02 · LOCALISATION & GÉOLOCALISATION",
+      "title": "Où se situe votre bien ?",
+      "subtitle": "Renseignez l'adresse du bien afin de le localiser précisément et de synchroniser les référentiels cadastraux belges.",
+      "address": {
+        "title": "Adresse du bien",
+        "requiredHint": "* Champs obligatoires",
+        "street": "Rue",
+        "number": "Numéro",
+        "box": "Boîte / complément (optionnel)",
+        "boxPlaceholder": "Ex. B12 (optionnel)",
+        "postcode": "Code postal",
+        "city": "Ville / commune",
+        "province": "Province",
+        "provincePlaceholder": "Sélectionnez une province"
+      },
+      "privacy": {
+        "title": "Confidentialité de l'adresse",
+        "subtitle": "Déterminez comment votre bien apparaîtra sur les portails publics et pour les acquéreurs potentiels.",
+        "recommended": "Recommandé",
+        "approximate": {
+          "title": "Adresse approximative",
+          "description": "Seul le quartier et un rayon indicatif de 200 m sont affichés sur la carte publique pour protéger votre tranquillité.",
+          "note": "Protection de la vie privée garantie"
+        },
+        "exact": {
+          "title": "Adresse exacte et complète",
+          "description": "Le numéro exact et la rue seront visibles directement dès les résultats de recherche.",
+          "note": "Visible sur Google Maps et Waze"
+        }
+      },
+      "actions": {
+        "back": "Retour au type de bien",
+        "continue": "Continuer vers les caractéristiques"
+      },
+      "errors": {
+        "required": "Ce champ est obligatoire.",
+        "postcode": "Saisissez un code postal belge à 4 chiffres."
+      },
+      "states": {
+        "loading": "Chargement du brouillon...",
+        "loadError": "Impossible de charger ce brouillon.",
+        "saved": "La localisation du bien a bien été enregistrée."
+      }
     }
   },
   "footer": {

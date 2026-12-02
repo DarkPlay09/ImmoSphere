@@ -114,6 +114,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'publier-un-bien/:id/localisation',
+        loadComponent: () =>
+          import('./features/publish-property/pages/location/location.component').then(
+            (m) => m.LocationComponent,
+          ),
+      },
+      {
         path: 'properties/:id/avis',
         loadComponent: () =>
           import('./features/properties/pages/seller-reviews/property-seller-reviews.component').then(

@@ -90,8 +90,53 @@
     "states": {
       "loading": "Loading property types...",
       "loadError": "Unable to load the available choices.",
-      "saved": "Your draft has been created.",
+      "saved": "Your draft has been saved.",
       "saveError": "Unable to save the draft. Check your connection and session."
+    },
+    "locationStep": {
+      "eyebrow": "STEP 02 · LOCATION & GEOLOCATION",
+      "title": "Where is your property located?",
+      "subtitle": "Enter the property's address to locate it accurately and synchronise Belgian cadastral references.",
+      "address": {
+        "title": "Property address",
+        "requiredHint": "* Required fields",
+        "street": "Street",
+        "number": "Number",
+        "box": "Box / address line (optional)",
+        "boxPlaceholder": "E.g. B12 (optional)",
+        "postcode": "Postcode",
+        "city": "City / municipality",
+        "province": "Province",
+        "provincePlaceholder": "Select a province"
+      },
+      "privacy": {
+        "title": "Address privacy",
+        "subtitle": "Choose how your property will appear on public portals and to potential buyers.",
+        "recommended": "Recommended",
+        "approximate": {
+          "title": "Approximate address",
+          "description": "Only the neighbourhood and an approximate 200 m radius are shown on the public map to protect your privacy.",
+          "note": "Privacy protection guaranteed"
+        },
+        "exact": {
+          "title": "Exact and complete address",
+          "description": "The exact number and street will be visible directly in search results.",
+          "note": "Visible on Google Maps and Waze"
+        }
+      },
+      "actions": {
+        "back": "Back to property type",
+        "continue": "Continue to features"
+      },
+      "errors": {
+        "required": "This field is required.",
+        "postcode": "Enter a 4-digit Belgian postcode."
+      },
+      "states": {
+        "loading": "Loading the draft...",
+        "loadError": "Unable to load this draft.",
+        "saved": "The property location has been saved."
+      }
     }
   },
   "footer": {
