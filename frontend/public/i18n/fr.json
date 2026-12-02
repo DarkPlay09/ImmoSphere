@@ -682,6 +682,43 @@
     "openLogin": "Connectez-vous pour accéder à vos favoris",
     "pagePending": "Mes favoris : {{count}}. L’espace favoris sera bientôt disponible."
   },
+  "profile": {
+    "title": "Mon profil & alertes",
+    "description": "Gérez vos informations personnelles et vos critères de notification par e-mail.",
+    "edit": "Modifier mon profil",
+    "tabs": {
+      "personal": "Profil personnel",
+      "alerts": "Alertes immobilières e-mail"
+    },
+    "personal": {
+      "title": "Informations personnelles",
+      "save": "Enregistrer les modifications",
+      "saving": "Enregistrement…",
+      "saved": "Vos informations personnelles ont été mises à jour."
+    },
+    "fields": {
+      "givenName": "Prénom",
+      "name": "Nom",
+      "email": "Adresse e-mail",
+      "phoneNumber": "Téléphone mobile"
+    },
+    "security": {
+      "title": "Sécurité & Authentification",
+      "password": "Mot de passe sécurisé",
+      "description": "Renouvelez votre mot de passe pour protéger votre compte.",
+      "changePassword": "Modifier mon mot de passe"
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "phone": "Saisissez un numéro de téléphone valide.",
+      "emailExists": "Cette adresse e-mail est déjà utilisée.",
+      "invalid": "Les informations saisies sont invalides. Vérifiez vos données.",
+      "unavailable": "La sauvegarde du profil n’est pas encore disponible.",
+      "network": "Impossible de joindre le serveur. Réessayez.",
+      "server": "Impossible d’enregistrer vos modifications. Réessayez."
+    }
+  },
   "account": {
     "space": "Espace personnel",
     "navigation": {

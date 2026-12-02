@@ -682,6 +682,43 @@
     "openLogin": "Meld u aan om uw favorieten te bekijken",
     "pagePending": "Mijn favorieten: {{count}}. De favorietenpagina is binnenkort beschikbaar."
   },
+  "profile": {
+    "title": "Mijn profiel & meldingen",
+    "description": "Beheer uw persoonlijke gegevens en voorkeuren voor e-mailmeldingen.",
+    "edit": "Mijn profiel bewerken",
+    "tabs": {
+      "personal": "Persoonlijk profiel",
+      "alerts": "Vastgoedmeldingen per e-mail"
+    },
+    "personal": {
+      "title": "Persoonlijke gegevens",
+      "save": "Wijzigingen opslaan",
+      "saving": "Bezig met opslaan…",
+      "saved": "Uw persoonlijke gegevens zijn bijgewerkt."
+    },
+    "fields": {
+      "givenName": "Voornaam",
+      "name": "Achternaam",
+      "email": "E-mailadres",
+      "phoneNumber": "Mobiele telefoon"
+    },
+    "security": {
+      "title": "Beveiliging & authenticatie",
+      "password": "Veilig wachtwoord",
+      "description": "Wijzig uw wachtwoord om uw account te beschermen.",
+      "changePassword": "Mijn wachtwoord wijzigen"
+    },
+    "errors": {
+      "required": "Dit veld is verplicht.",
+      "email": "Voer een geldig e-mailadres in.",
+      "phone": "Voer een geldig telefoonnummer in.",
+      "emailExists": "Dit e-mailadres is al in gebruik.",
+      "invalid": "De ingevoerde gegevens zijn ongeldig. Controleer uw gegevens.",
+      "unavailable": "Uw profiel opslaan is nog niet beschikbaar.",
+      "network": "De server is niet bereikbaar. Probeer opnieuw.",
+      "server": "Uw wijzigingen konden niet worden opgeslagen. Probeer opnieuw."
+    }
+  },
   "account": {
     "space": "Persoonlijke omgeving",
     "navigation": {

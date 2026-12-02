@@ -11,6 +11,24 @@
       [verified]="profile().verified ?? false"
     />
 
+    @if (profile().email || profile().phoneNumber) {
+      <div class="management-sidebar__contact">
+        @if (profile().email; as email) {
+          <span><span class="material-symbols-outlined" aria-hidden="true">mail</span>{{ email }}</span>
+        }
+        @if (profile().phoneNumber; as phone) {
+          <span><span class="material-symbols-outlined" aria-hidden="true">call</span>{{ phone }}</span>
+        }
+      </div>
+    }
+
+    @if (profile().editRoute; as route) {
+      <a class="management-sidebar__edit" [routerLink]="route" (click)="onLinkSelected()">
+        <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
+        {{ (profile().editLabelKey ?? 'profile.edit') | translate }}
+      </a>
+    }
+
   </div>
 
   <nav
