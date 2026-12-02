@@ -5,6 +5,7 @@ import { map, startWith } from 'rxjs';
 
 import { PebBadgeComponent } from '../../../../shared/properties/components/peb-badge/peb-badge.component';
 import { BienDetailResponseDto } from '../../data-access/property-detail-response.model';
+import { PropertyCommercialStatusBadgeComponent } from '../../../../shared/properties/components/property-commercial-status-badge/property-commercial-status-badge.component';
 
 interface SummaryFact {
   readonly labelKey: string;
@@ -24,7 +25,7 @@ const LOCALES_BY_LANGUAGE: Readonly<Record<string, string>> = {
 
 @Component({
   selector: 'app-property-summary',
-  imports: [TranslatePipe, PebBadgeComponent],
+  imports: [TranslatePipe, PebBadgeComponent, PropertyCommercialStatusBadgeComponent],
   templateUrl: './property-summary.component.html',
   styleUrl: './property-summary.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -99,13 +100,14 @@ export class PropertySummaryComponent {
       'icons/property-detail/bathroom.svg',
       characteristics.nombreSallesDeBain,
     );
-    const floor = characteristics.etage > 0 || characteristics.nombreEtages > 0
-      ? {
-          labelKey: 'propertyDetail.summary.facts.floor',
-          icon: 'icons/property-detail/floor.svg',
-          value: this.formatFloor(characteristics.etage, characteristics.nombreEtages),
-        }
-      : null;
+    const floor =
+      characteristics.etage > 0 || characteristics.nombreEtages > 0
+        ? {
+            labelKey: 'propertyDetail.summary.facts.floor',
+            icon: 'icons/property-detail/floor.svg',
+            value: this.formatFloor(characteristics.etage, characteristics.nombreEtages),
+          }
+        : null;
     const terrace = this.areaFact(
       'propertyDetail.summary.facts.terrace',
       'icons/property-detail/terrace.svg',
@@ -227,14 +229,8 @@ export class PropertySummaryComponent {
     return count > 0 ? { labelKey, icon, value: String(count) } : null;
   }
 
-  private booleanAdvantage(
-    labelKey: string,
-    icon: string,
-    exists: boolean,
-  ): SummaryFact | null {
-    return exists
-      ? { labelKey, icon, valueKey: 'propertyDetail.values.yes' }
-      : null;
+  private booleanAdvantage(labelKey: string, icon: string, exists: boolean): SummaryFact | null {
+    return exists ? { labelKey, icon, valueKey: 'propertyDetail.values.yes' } : null;
   }
 
   private existingFacts(...facts: Array<SummaryFact | null>): SummaryFact[] {

@@ -47,6 +47,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         => Set<EmailConfirmationCodeEntity>();
     public DbSet<PasswordResetCodeEntity> PasswordResetCodes
         => Set<PasswordResetCodeEntity>();
+    public DbSet<HistoriqueEtatCommercialBienEntity>
+        HistoriquesEtatsCommerciauxBiens
+        => Set<HistoriqueEtatCommercialBienEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

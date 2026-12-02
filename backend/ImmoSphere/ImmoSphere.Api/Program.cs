@@ -222,6 +222,7 @@ var advertisementConfiguration =
 builder.Services.AddSingleton(advertisementConfiguration);
 builder.Services.AddScoped<IPhotoStorage, LocalPhotoStorage>();
 builder.Services.AddScoped<IBienAssetStorage, LocalBienAssetStorage>();
+builder.Services.AddScoped<IEtatCommercialBienRepository, EtatCommercialBienRepository>();
 
 builder.Services.AddHostedService<ExpirationModificationsRendezVousService>();
 builder.Services.AddHostedService<NotificationRendezVousBackgroundService>();
@@ -242,6 +243,7 @@ builder.Services.AddScoped<IFaqService, FaqService>();
 builder.Services.AddScoped<IFavoriService, FavoriService>();
 builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
 builder.Services.AddScoped<IUpdateProfileService, UpdateProfileService>();
+builder.Services.AddScoped<IEtatCommercialBienService, EtatCommercialBienService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION

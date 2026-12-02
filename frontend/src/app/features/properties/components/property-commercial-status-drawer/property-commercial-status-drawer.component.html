@@ -1,0 +1,237 @@
+﻿<app-drawer
+  [open]="true"
+  [titleKey]="titleKey()"
+  descriptionKey="propertyCommercialStatus.subtitle"
+  size="md"
+  side="end"
+  [closeDisabled]="submitting()"
+  (closeRequested)="close()"
+>
+  <div class="commercial-status">
+    @if (loading()) {
+      <div class="commercial-status__loading" role="status">
+        {{ 'propertyCommercialStatus.loading' | translate }}
+      </div>
+    }
+    @if (errorKey(); as error) {
+      <app-alert
+        [titleKey]="error"
+        tone="danger"
+      />
+    }
+    @if (data(); as property) {
+      <section class="commercial-status__property">
+        <span class="commercial-status__eyebrow">
+          {{ 'propertyCommercialStatus.property' | translate }}
+        </span>
+        <h3>{{ property.titreBien }}</h3>
+        <app-status-badge
+          [labelKey]="getStatusLabelKey(property.etatActuel)"
+          [tone]="getStatusTone(property.etatActuel)"
+        />
+      </section>
+      @if (view() === 'selection') {
+        <fieldset
+          class="commercial-status__fieldset"
+          [disabled]="submitting() || refreshRequired()"
+        >
+          <legend>
+            {{ 'propertyCommercialStatus.selection.title' | translate }}
+          </legend>
+          @for (status of property.etatsAutorises; track status) {
+            <label
+              class="commercial-status__option"
+              [class.commercial-status__option--selected]="selectedStatus() === status"
+            >
+              <input
+                type="radio"
+                name="commercial-status"
+                [checked]="selectedStatus() === status"
+                (change)="selectStatus(status)"
+              />
+              <div class="commercial-status__option-content">
+                <app-status-badge
+                  [labelKey]="getStatusLabelKey(status)"
+                  [tone]="getStatusTone(status)"
+                  size="md"
+                />
+                <span>
+                  {{ getDescriptionKey(status) | translate }}
+                </span>
+              </div>
+              @if (status === property.etatActuel) {
+                <span class="commercial-status__current">
+                  {{ 'propertyCommercialStatus.selection.current' | translate }}
+                </span>
+              }
+            </label>
+          }
+        </fieldset>
+        @if (selectedStatus() === 'Sous option') {
+          <section class="commercial-status__date">
+            <label for="option-end-date">
+              {{ 'propertyCommercialStatus.selection.optionEndDate' | translate }}
+            </label>
+            <input
+              #optionDate
+              id="option-end-date"
+              type="date"
+              [min]="minOptionDate"
+              [value]="optionEndDate()"
+              [disabled]="!hasChanges() || refreshRequired()"
+              [attr.aria-invalid]="!optionDateValid()"
+              (input)="updateOptionDate(optionDate.value)"
+            />
+            <span>
+              {{ 'propertyCommercialStatus.selection.optionalDate' | translate }}
+            </span>
+            @if (!optionDateValid()) {
+              <span class="commercial-status__field-error">
+                {{ 'propertyCommercialStatus.errors.invalidDate' | translate }}
+              </span>
+            }
+          </section>
+        }
+        @if (isClosingProperty() && hasChanges()) {
+          <app-alert
+            titleKey="propertyCommercialStatus.confirmation.warningTitle"
+            messageKey="propertyCommercialStatus.confirmation.warningPreview"
+            tone="warning"
+          />
+        }
+      } @else if (view() === 'confirmation') {
+        <section class="commercial-status__confirmation">
+          <span class="commercial-status__eyebrow">
+            {{ 'propertyCommercialStatus.confirmation.change' | translate }}
+          </span>
+          <div class="commercial-status__transition">
+            <app-status-badge
+              [labelKey]="getStatusLabelKey(property.etatActuel)"
+              [tone]="getStatusTone(property.etatActuel)"
+              size="md"
+            />
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            <app-status-badge
+              [labelKey]="getStatusLabelKey(selectedStatus())"
+              [tone]="getStatusTone(selectedStatus())"
+              size="md"
+            />
+          </div>
+          @if (selectedStatus() === 'Sous option' && optionEndDate()) {
+            <div class="commercial-status__confirmation-date">
+              {{ 'propertyCommercialStatus.selection.optionEndDate' | translate }}
+              <strong>{{ optionEndDate() }}</strong>
+            </div>
+          }
+        </section>
+        @if (isClosingProperty()) {
+          <section class="commercial-status__consequences">
+            <h3>
+              <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+              {{ 'propertyCommercialStatus.confirmation.warningTitle' | translate }}
+            </h3>
+            <ul>
+              <li>
+                {{ 'propertyCommercialStatus.confirmation.appointments' | translate: {
+                count: property.nombreRendezVousAVenir
+              } }}
+              </li>
+              <li>
+                {{ 'propertyCommercialStatus.confirmation.notifications' | translate }}
+              </li>
+              <li>
+                {{ 'propertyCommercialStatus.confirmation.slots' | translate }}
+              </li>
+              <li>
+                {{ 'propertyCommercialStatus.confirmation.bookingDisabled' | translate }}
+              </li>
+            </ul>
+          </section>
+        }
+        <app-alert
+          titleKey="propertyCommercialStatus.confirmation.publicationUnchanged"
+          messageKey="propertyCommercialStatus.confirmation.review"
+          tone="neutral"
+        />
+      } @else if (view() === 'success') {
+        <app-alert
+          titleKey="propertyCommercialStatus.success.title"
+          messageKey="propertyCommercialStatus.success.description"
+          tone="success"
+        />
+        @if (result(); as change) {
+          @if (isClosingProperty()) {
+            <div class="commercial-status__stats">
+              <div class="commercial-status__stat">
+                <span class="material-symbols-outlined" aria-hidden="true">event_busy</span>
+                <strong>{{ change.nombreRendezVousAnnules }}</strong>
+                <span>
+                  {{ 'propertyCommercialStatus.success.cancelled' | translate }}
+                </span>
+              </div>
+              <div class="commercial-status__stat">
+                <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+                <strong>{{ change.nombreDisponibilitesSupprimees }}</strong>
+                <span>
+                  {{ 'propertyCommercialStatus.success.removedSlots' | translate }}
+                </span>
+              </div>
+            </div>
+            <app-alert
+              titleKey="propertyCommercialStatus.success.publicationTitle"
+              messageKey="propertyCommercialStatus.success.publicationHint"
+              tone="neutral"
+            />
+          }
+        }
+      }
+    }
+  </div>
+  <div drawer-footer class="commercial-status__footer">
+    @if (view() === 'success') {
+      <app-action-button
+        labelKey="propertyCommercialStatus.actions.finish"
+        [fullWidth]="true"
+        [disabled]="submitting()"
+        (actionRequested)="close()"
+      />
+    } @else if (refreshRequired() || (!data() && !loading())) {
+      <app-action-button
+        labelKey="propertyCommercialStatus.actions.retry"
+        [loading]="loading()"
+        [fullWidth]="true"
+        (actionRequested)="loadStatus()"
+      />
+    } @else if (view() === 'selection') {
+      <app-action-button
+        labelKey="propertyCommercialStatus.actions.continue"
+        [disabled]="!canContinue()"
+        [fullWidth]="true"
+        (actionRequested)="openConfirmation()"
+      />
+      <app-action-button
+        labelKey="propertyCommercialStatus.actions.cancel"
+        variant="secondary"
+        [fullWidth]="true"
+        (actionRequested)="close()"
+      />
+    } @else {
+      <app-action-button
+        labelKey="propertyCommercialStatus.actions.confirm"
+        loadingLabelKey="propertyCommercialStatus.actions.submitting"
+        [variant]="isClosingProperty() ? 'danger' : 'primary'"
+        [loading]="submitting()"
+        [disabled]="!canContinue()"
+        [fullWidth]="true"
+        (actionRequested)="submit()"
+      />
+      <app-action-button
+        labelKey="propertyCommercialStatus.actions.back"
+        variant="secondary"
+        [disabled]="submitting()"
+        [fullWidth]="true"
+        (actionRequested)="backToSelection()"
+      />
+    }
+  </div>
+</app-drawer>

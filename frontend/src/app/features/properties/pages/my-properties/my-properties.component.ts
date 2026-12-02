@@ -1,0 +1,156 @@
+import { CurrencyPipe } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  OnInit,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { finalize } from 'rxjs';
+
+import { ManagementPageHeaderComponent } from '../../../../layout/management/management-page-header/management-page-header.component';
+import { ActionButtonComponent } from '../../../../shared/ui/action-button/action-button.component';
+import { StatusBadgeComponent } from '../../../../shared/ui/status-badge/status-badge.component';
+import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
+
+import { PropertyCommercialStatusDrawerComponent } from '../../components/property-commercial-status-drawer/property-commercial-status-drawer.component';
+import { PropertyCommercialStatusApiService } from '../../data-access/property-commercial-status-api.service';
+
+import {
+  getCommercialStatusLabelKey,
+  getCommercialStatusTone,
+} from '../../data-access/property-commercial-status.model';
+
+import type {
+  MyCommercialProperty,
+  ChangeCommercialStatusResponse,
+} from '../../data-access/property-commercial-status.model';
+
+type PublicationFilter = 'all' | 'Publiee' | 'Retiree';
+
+@Component({
+  selector: 'app-my-properties',
+  standalone: true,
+  imports: [
+    CurrencyPipe,
+    RouterLink,
+    TranslatePipe,
+    ManagementPageHeaderComponent,
+    ActionButtonComponent,
+    StatusBadgeComponent,
+    AlertComponent,
+    PropertyCommercialStatusDrawerComponent,
+  ],
+  templateUrl: './my-properties.component.html',
+  styleUrl: './my-properties.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class MyPropertiesComponent implements OnInit {
+  private readonly api = inject(PropertyCommercialStatusApiService);
+
+  private readonly destroyRef = inject(DestroyRef);
+
+  readonly properties = signal<MyCommercialProperty[]>([]);
+
+  readonly loading = signal(false);
+
+  readonly errorKey = signal<string | null>(null);
+
+  readonly selectedFilter = signal<PublicationFilter>('all');
+
+  readonly selectedCommercialPropertyId = signal<number | null>(null);
+
+  readonly getStatusLabelKey = getCommercialStatusLabelKey;
+
+  readonly getStatusTone = getCommercialStatusTone;
+
+  readonly totalCount = computed(() => this.properties().length);
+
+  readonly publishedCount = computed(
+    () => this.properties().filter((p) => p.statutPublication === 'Publiee').length,
+  );
+
+  readonly withdrawnCount = computed(
+    () => this.properties().filter((p) => p.statutPublication === 'Retiree').length,
+  );
+
+  readonly filteredProperties = computed(() => {
+    const filter = this.selectedFilter();
+
+    if (filter === 'all') {
+      return this.properties();
+    }
+
+    return this.properties().filter((property) => property.statutPublication === filter);
+  });
+
+  ngOnInit(): void {
+    this.loadProperties();
+  }
+
+  loadProperties(): void {
+    if (this.loading()) {
+      return;
+    }
+
+    this.loading.set(true);
+    this.errorKey.set(null);
+
+    this.api
+      .getMyProperties()
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.loading.set(false)),
+      )
+      .subscribe({
+        next: (properties) => {
+          this.properties.set(properties);
+        },
+        error: (error: HttpErrorResponse) => {
+          this.properties.set([]);
+
+          if (error.status === 401) {
+            this.errorKey.set('propertyCommercialStatus.errors.sessionExpired');
+          } else if (error.status === 403) {
+            this.errorKey.set('propertyCommercialStatus.errors.accessDenied');
+          } else {
+            this.errorKey.set('myProperties.errors.loading');
+          }
+        },
+      });
+  }
+
+  selectFilter(filter: PublicationFilter): void {
+    this.selectedFilter.set(filter);
+  }
+
+  openCommercialStatus(propertyId: number): void {
+    if (!this.loading()) {
+      this.selectedCommercialPropertyId.set(propertyId);
+    }
+  }
+
+  closeCommercialStatus(): void {
+    this.selectedCommercialPropertyId.set(null);
+  }
+
+  onCommercialStatusChanged(result: ChangeCommercialStatusResponse): void {
+    this.properties.update((properties) =>
+      properties.map((property) =>
+        property.id === result.bien.bienId
+          ? {
+              ...property,
+              etatCommercial: result.bien.etatActuel,
+              dateFinOption: result.bien.dateFinOption,
+            }
+          : property,
+      ),
+    );
+  }
+}

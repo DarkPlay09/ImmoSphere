@@ -1124,5 +1124,99 @@
       "network": "Unable to reach the server. Check your connection and try again.",
       "unexpected": "An unexpected error occurred. Please try again later."
     }
+  },
+  "propertyCommercialStatus": {
+    "title": "Set property status",
+    "subtitle": "Manage the availability of your property.",
+    "property": "Selected property",
+    "loading": "Loading...",
+    "states": {
+      "available": "Available",
+      "underOffer": "Under offer",
+      "sold": "Sold",
+      "rented": "Rented",
+      "unknown": "Unknown"
+    },
+    "descriptions": {
+      "available": "The property is available to clients.",
+      "underOffer": "A transaction is currently being negotiated.",
+      "sold": "The property has been sold and can no longer be viewed.",
+      "rented": "The property has been rented and can no longer be viewed."
+    },
+    "selection": {
+      "title": "New commercial status",
+      "current": "Current",
+      "optionEndDate": "Option end date",
+      "optionalDate": "Optional. The date must be in the future."
+    },
+    "confirmation": {
+      "title": "Confirm status change",
+      "change": "Requested change",
+      "warningTitle": "Consequences of the change",
+      "warningPreview": "Upcoming viewings will be cancelled if you confirm.",
+      "appointments": "{{count}} upcoming appointments affected.",
+      "notifications": "Affected clients will be notified by email.",
+      "slots": "Future time slots will be removed.",
+      "bookingDisabled": "New bookings will be blocked.",
+      "publicationUnchanged": "Publication unchanged",
+      "review": "The actual number of affected viewings will be recalculated upon confirmation."
+    },
+    "success": {
+      "title": "Property status updated",
+      "description": "The new status has been successfully saved.",
+      "cancelled": "Cancelled appointments",
+      "removedSlots": "Removed time slots",
+      "publicationTitle": "Listing publication",
+      "publicationHint": "You can withdraw or archive your listing from your management area."
+    },
+    "actions": {
+      "continue": "Continue",
+      "confirm": "Confirm change",
+      "cancel": "Cancel",
+      "back": "Back",
+      "finish": "Finish",
+      "retry": "Refresh",
+      "submitting": "Saving..."
+    },
+    "errors": {
+      "invalidDate": "The option end date must be in the future.",
+      "incompatible": "This status is incompatible with the listing.",
+      "sameStatus": "The property already has this status.",
+      "notEligible": "The status of this listing cannot be changed.",
+      "closureConflict": "Unable to close the property. Check appointments and availability.",
+      "notFound": "The property could not be found.",
+      "accessDenied": "You are not authorised to modify this property.",
+      "sessionExpired": "Your session has expired. Please sign in again.",
+      "uncertain": "Unable to confirm the result. Refresh the information before trying again.",
+      "generic": "Unable to change the property status."
+    },
+    "visits": {
+      "unavailable": "Viewings unavailable",
+      "sold": "This property has been sold and can no longer be viewed.",
+      "rented": "This property has been rented and can no longer be viewed.",
+      "generic": "Viewings cannot currently be booked for this property."
+    }
+  },
+  "myProperties": {
+    "title": "My listings",
+    "subtitle": "View and manage the commercial status of your properties.",
+    "filters": {
+      "all": "All",
+      "published": "Published",
+      "withdrawn": "Withdrawn"
+    },
+    "publication": {
+      "published": "Published",
+      "withdrawn": "Withdrawn"
+    },
+    "commercialStatus": "Commercial status",
+    "viewProperty": "View property",
+    "empty": {
+      "title": "No listings",
+      "description": "You have no listings matching this filter."
+    },
+    "errors": {
+      "loading": "Unable to load your listings."
+    }
   }
 }

@@ -332,6 +332,10 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("numeric(18,2)")
                         .HasColumnName("cons_energie");
 
+                    b.Property<DateOnly?>("DateFinOption")
+                        .HasColumnType("date")
+                        .HasColumnName("date_fin_option");
+
                     b.Property<DateTime?>("DatePublication")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("date_publication");
@@ -347,6 +351,10 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Property<int?>("Etage")
                         .HasColumnType("integer")
                         .HasColumnName("etage");
+
+                    b.Property<DateTime?>("EtatCommercialModifieLeUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("etat_commercial_modifie_le_utc");
 
                     b.Property<int?>("EtatId")
                         .HasColumnType("integer")
@@ -821,6 +829,9 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("Libelle")
+                        .IsUnique();
+
                     b.ToTable("etat_vente", (string)null);
                 });
 
@@ -874,6 +885,55 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.HasIndex("BienId");
 
                     b.ToTable("favori", (string)null);
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.HistoriqueEtatCommercialBienEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id_historique");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("AncienEtat")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("ancien_etat");
+
+                    b.Property<DateOnly?>("AncienneDateFinOption")
+                        .HasColumnType("date")
+                        .HasColumnName("ancienne_date_fin_option");
+
+                    b.Property<int?>("AuteurId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_auteur");
+
+                    b.Property<int>("BienId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_bien");
+
+                    b.Property<DateTime>("ModifieLeUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("modifie_le_utc");
+
+                    b.Property<string>("NouvelEtat")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("nouvel_etat");
+
+                    b.Property<DateOnly?>("NouvelleDateFinOption")
+                        .HasColumnType("date")
+                        .HasColumnName("nouvelle_date_fin_option");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuteurId");
+
+                    b.HasIndex("BienId", "ModifieLeUtc");
+
+                    b.ToTable("historique_etat_commercial_bien", (string)null);
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.ImageEntity", b =>
@@ -1869,6 +1929,24 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Utilisateur");
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.HistoriqueEtatCommercialBienEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Auteur")
+                        .WithMany()
+                        .HasForeignKey("AuteurId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", "Bien")
+                        .WithMany("HistoriqueEtatsCommerciaux")
+                        .HasForeignKey("BienId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Auteur");
+
+                    b.Navigation("Bien");
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.ImageEntity", b =>
                 {
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", "Bien")
@@ -2081,6 +2159,8 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Disponibilites");
 
                     b.Navigation("Favoris");
+
+                    b.Navigation("HistoriqueEtatsCommerciaux");
 
                     b.Navigation("Images");
 

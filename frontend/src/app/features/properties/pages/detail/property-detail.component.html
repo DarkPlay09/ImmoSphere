@@ -8,7 +8,6 @@
           <p>{{ 'propertyDetail.page.loadingText' | translate }}</p>
         </section>
       }
-
       @case ('success') {
         <nav
           class="property-detail__breadcrumb"
@@ -20,45 +19,64 @@
           <span aria-hidden="true">/</span>
           <span aria-current="page">{{ currentState.property.titre }}</span>
         </nav>
-
         <div class="property-detail__content">
           <app-property-gallery
-            [propertyId]="currentState.property.id"
             [images]="currentState.property.images"
+            [propertyId]="currentState.property.id"
           />
           <app-property-summary [property]="currentState.property" />
-
           <div class="property-detail__details-layout">
             <div class="property-detail__main-column">
-              <app-property-description [description]="currentState.property.description" />
-
-              <app-property-characteristics [property]="currentState.property" />
+              <app-property-description
+                [description]="currentState.property.description"
+              />
+              <app-property-characteristics
+                [property]="currentState.property"
+              />
               @if (currentState.property.vues360.length > 0) {
-                <app-property-virtual-tour [views]="currentState.property.vues360" />
+                <app-property-virtual-tour
+                  [views]="currentState.property.vues360"
+                />
               }
               <app-property-location />
               <app-property-connectivity />
-              <app-property-energy-certificate [property]="currentState.property" />
+              <app-property-energy-certificate
+                [property]="currentState.property"
+              />
               <app-property-agent
                 [contactEmail]="currentState.property.emailContact"
                 [contactPhone]="currentState.property.telephoneContact"
               />
-              <app-property-reviews [propertyId]="currentState.property.id" />
+              <app-property-reviews
+                [propertyId]="currentState.property.id"
+              />
             </div>
-
             <aside
               class="property-detail__sidebar"
               [attr.aria-label]="'propertyDetail.page.servicesLabel' | translate"
             >
-              <app-property-appointment-card
-                [propertyId]="currentState.property.id"
-              />
+              @if (currentState.property.autoriseVisites === true) {
+                <app-property-appointment-card
+                  [propertyId]="currentState.property.id"
+                />
+              } @else {
+                <app-alert
+                  titleKey="propertyCommercialStatus.visits.unavailable"
+                  [messageKey]="
+                    currentState.property.etatCommercial === 'Vendu'
+                      ? 'propertyCommercialStatus.visits.sold'
+                      : currentState.property.etatCommercial === 'Loué'
+                        ? 'propertyCommercialStatus.visits.rented'
+                        : 'propertyCommercialStatus.visits.generic'
+                  "
+                  tone="neutral"
+                />
+              }
               <app-property-loan-simulation />
             </aside>
           </div>
         </div>
       }
-
       @case ('not-found') {
         <section class="property-detail__status">
           <p class="property-detail__status-code">404</p>
@@ -69,7 +87,6 @@
           </a>
         </section>
       }
-
       @case ('error') {
         <section class="property-detail__status">
           <h1>{{ 'propertyDetail.page.error.title' | translate }}</h1>

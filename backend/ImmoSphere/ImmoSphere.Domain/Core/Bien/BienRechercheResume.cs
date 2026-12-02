@@ -61,4 +61,6 @@ public sealed class BienRechercheResume
     public string? ImagePrincipale { get; init; }
 
     public int NombrePhotos { get; init; }
+    
+    public string? EtatVente { get; init; }
 }

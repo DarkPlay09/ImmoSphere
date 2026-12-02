@@ -1124,5 +1124,99 @@
       "network": "De server is onbereikbaar. Controleer uw verbinding en probeer het opnieuw.",
       "unexpected": "Er is een onverwachte fout opgetreden. Probeer het later opnieuw."
     }
+  },
+  "propertyCommercialStatus": {
+    "title": "Status van het pand instellen",
+    "subtitle": "Beheer de beschikbaarheid van uw pand.",
+    "property": "Betreffend pand",
+    "loading": "Laden...",
+    "states": {
+      "available": "Beschikbaar",
+      "underOffer": "Onder optie",
+      "sold": "Verkocht",
+      "rented": "Verhuurd",
+      "unknown": "Onbekend"
+    },
+    "descriptions": {
+      "available": "Het pand is beschikbaar voor klanten.",
+      "underOffer": "Er wordt onderhandeld over een transactie.",
+      "sold": "Het pand is verkocht en kan niet meer worden bezichtigd.",
+      "rented": "Het pand is verhuurd en kan niet meer worden bezichtigd."
+    },
+    "selection": {
+      "title": "Nieuwe commerciële status",
+      "current": "Huidig",
+      "optionEndDate": "Einddatum van de optie",
+      "optionalDate": "Optioneel. De datum moet in de toekomst liggen."
+    },
+    "confirmation": {
+      "title": "Statuswijziging bevestigen",
+      "change": "Aangevraagde wijziging",
+      "warningTitle": "Gevolgen van de wijziging",
+      "warningPreview": "Toekomstige bezichtigingen worden geannuleerd als u bevestigt.",
+      "appointments": "{{count}} toekomstige afspraken worden getroffen.",
+      "notifications": "Betrokken klanten worden per e-mail geïnformeerd.",
+      "slots": "Toekomstige tijdsloten worden ingetrokken.",
+      "bookingDisabled": "Nieuwe reserveringen worden geblokkeerd.",
+      "publicationUnchanged": "Publicatie ongewijzigd",
+      "review": "Het werkelijke aantal betrokken bezichtigingen wordt bij bevestiging opnieuw berekend."
+    },
+    "success": {
+      "title": "Status van het pand bijgewerkt",
+      "description": "De nieuwe status is succesvol opgeslagen.",
+      "cancelled": "Geannuleerde afspraken",
+      "removedSlots": "Ingetrokken tijdsloten",
+      "publicationTitle": "Publicatie van de advertentie",
+      "publicationHint": "U kunt uw advertentie intrekken of archiveren vanuit uw beheeromgeving."
+    },
+    "actions": {
+      "continue": "Doorgaan",
+      "confirm": "Wijziging bevestigen",
+      "cancel": "Annuleren",
+      "back": "Terug",
+      "finish": "Voltooien",
+      "retry": "Vernieuwen",
+      "submitting": "Opslaan..."
+    },
+    "errors": {
+      "invalidDate": "De einddatum van de optie moet in de toekomst liggen.",
+      "incompatible": "Deze status is niet verenigbaar met de advertentie.",
+      "sameStatus": "Het pand heeft deze status al.",
+      "notEligible": "De status van deze advertentie kan niet worden gewijzigd.",
+      "closureConflict": "Het pand kan niet worden afgesloten. Controleer afspraken en beschikbaarheid.",
+      "notFound": "Het pand werd niet gevonden.",
+      "accessDenied": "U bent niet bevoegd om dit pand te wijzigen.",
+      "sessionExpired": "Uw sessie is verlopen. Meld u opnieuw aan.",
+      "uncertain": "Het resultaat kon niet worden bevestigd. Vernieuw de informatie voordat u het opnieuw probeert.",
+      "generic": "De status van het pand kon niet worden gewijzigd."
+    },
+    "visits": {
+      "unavailable": "Bezichtigingen niet beschikbaar",
+      "sold": "Dit pand is verkocht en kan niet meer worden bezichtigd.",
+      "rented": "Dit pand is verhuurd en kan niet meer worden bezichtigd.",
+      "generic": "Voor dit pand kunnen momenteel geen bezichtigingen worden geboekt."
+    }
+  },
+  "myProperties": {
+    "title": "Mijn advertenties",
+    "subtitle": "Bekijk en beheer de commerciële status van uw panden.",
+    "filters": {
+      "all": "Alle",
+      "published": "Gepubliceerd",
+      "withdrawn": "Ingetrokken"
+    },
+    "publication": {
+      "published": "Gepubliceerd",
+      "withdrawn": "Ingetrokken"
+    },
+    "commercialStatus": "Commerciële status",
+    "viewProperty": "Bekijk het pand",
+    "empty": {
+      "title": "Geen advertenties",
+      "description": "U heeft geen advertenties die aan dit filter voldoen."
+    },
+    "errors": {
+      "loading": "Uw advertenties konden niet worden geladen."
+    }
   }
 }

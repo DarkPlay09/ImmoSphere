@@ -1124,5 +1124,99 @@
       "network": "Connexion au serveur impossible. Vérifiez votre connexion puis réessayez.",
       "unexpected": "Une erreur inattendue est survenue. Réessayez plus tard."
     }
+  },
+  "propertyCommercialStatus": {
+    "title": "Définir l'état du bien",
+    "subtitle": "Gérez la disponibilité de votre bien immobilier.",
+    "property": "Bien concerné",
+    "loading": "Chargement...",
+    "states": {
+      "available": "Disponible",
+      "underOffer": "Sous option",
+      "sold": "Vendu",
+      "rented": "Loué",
+      "unknown": "Non renseigné"
+    },
+    "descriptions": {
+      "available": "Le bien est accessible aux clients.",
+      "underOffer": "Une transaction est en cours de négociation.",
+      "sold": "Le bien a été vendu et ne peut plus être visité.",
+      "rented": "Le bien a été loué et ne peut plus être visité."
+    },
+    "selection": {
+      "title": "Nouvel état commercial",
+      "current": "Actuel",
+      "optionEndDate": "Date de fin d'option",
+      "optionalDate": "Facultative. La date doit être future."
+    },
+    "confirmation": {
+      "title": "Confirmer le changement d'état",
+      "change": "Changement demandé",
+      "warningTitle": "Conséquences du changement",
+      "warningPreview": "Les visites futures seront annulées si vous confirmez.",
+      "appointments": "{{count}} rendez-vous à venir concernés.",
+      "notifications": "Les clients concernés seront prévenus par e-mail.",
+      "slots": "Les disponibilités futures seront retirées.",
+      "bookingDisabled": "Les nouvelles réservations seront bloquées.",
+      "publicationUnchanged": "Publication inchangée",
+      "review": "Le nombre réel de visites concernées sera recalculé lors de la confirmation."
+    },
+    "success": {
+      "title": "État du bien mis à jour",
+      "description": "Le nouvel état a été enregistré avec succès.",
+      "cancelled": "Rendez-vous annulés",
+      "removedSlots": "Créneaux retirés",
+      "publicationTitle": "Publication de l'annonce",
+      "publicationHint": "Vous pouvez retirer ou archiver votre annonce depuis votre espace de gestion."
+    },
+    "actions": {
+      "continue": "Continuer",
+      "confirm": "Confirmer le changement",
+      "cancel": "Annuler",
+      "back": "Retour",
+      "finish": "Terminer",
+      "retry": "Actualiser",
+      "submitting": "Enregistrement..."
+    },
+    "errors": {
+      "invalidDate": "La date de fin d'option doit être future.",
+      "incompatible": "Cet état est incompatible avec l'annonce.",
+      "sameStatus": "Le bien possède déjà cet état.",
+      "notEligible": "L'état de cette annonce ne peut pas être modifié.",
+      "closureConflict": "Impossible de clôturer le bien. Vérifiez les rendez-vous et les disponibilités.",
+      "notFound": "Le bien est introuvable.",
+      "accessDenied": "Vous n'êtes pas autorisé à modifier ce bien.",
+      "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+      "uncertain": "Impossible de confirmer le résultat. Actualisez les informations avant de réessayer.",
+      "generic": "Impossible de modifier l’état du bien."
+    },
+    "visits": {
+      "unavailable": "Visites indisponibles",
+      "sold": "Ce bien a été vendu et ne peut plus être visité.",
+      "rented": "Ce bien a été loué et ne peut plus être visité.",
+      "generic": "Ce bien ne permet actuellement aucune réservation de visite."
+    }
+  },
+  "myProperties": {
+    "title": "Mes annonces",
+    "subtitle": "Consultez et gérez l’état commercial de vos biens.",
+    "filters": {
+      "all": "Toutes",
+      "published": "Publiées",
+      "withdrawn": "Retirées"
+    },
+    "publication": {
+      "published": "Publiée",
+      "withdrawn": "Retirée"
+    },
+    "commercialStatus": "État commercial",
+    "viewProperty": "Voir le bien",
+    "empty": {
+      "title": "Aucune annonce",
+      "description": "Vous ne possédez aucune annonce correspondant à ce filtre."
+    },
+    "errors": {
+      "loading": "Impossible de charger vos annonces."
+    }
   }
 }
