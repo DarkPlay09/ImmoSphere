@@ -68,6 +68,13 @@ export const routes: Routes = [
         pathMatch: 'full',
       },
       {
+        path: 'profile',
+        loadComponent: () =>
+          import('./features/profile/pages/my-profile/my-profile.component').then(
+            (m) => m.MyProfileComponent,
+          ),
+      },
+      {
         path: 'appointments',
         loadComponent: () =>
           import('./features/appointments/pages/my-appointments/my-appointments.component').then(

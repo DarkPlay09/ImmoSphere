@@ -682,6 +682,43 @@
     "openLogin": "Melden Sie sich an, um Ihre Favoriten aufzurufen",
     "pagePending": "Meine Favoriten: {{count}}. Die Favoritenseite ist bald verfügbar."
   },
+  "profile": {
+    "title": "Mein Profil & Benachrichtigungen",
+    "description": "Verwalten Sie Ihre persönlichen Daten und Einstellungen für E-Mail-Benachrichtigungen.",
+    "edit": "Mein Profil bearbeiten",
+    "tabs": {
+      "personal": "Persönliches Profil",
+      "alerts": "Immobilienbenachrichtigungen per E-Mail"
+    },
+    "personal": {
+      "title": "Persönliche Daten",
+      "save": "Änderungen speichern",
+      "saving": "Wird gespeichert…",
+      "saved": "Ihre persönlichen Daten wurden aktualisiert."
+    },
+    "fields": {
+      "givenName": "Vorname",
+      "name": "Nachname",
+      "email": "E-Mail-Adresse",
+      "phoneNumber": "Mobiltelefon"
+    },
+    "security": {
+      "title": "Sicherheit & Authentifizierung",
+      "password": "Sicheres Passwort",
+      "description": "Ändern Sie Ihr Passwort, um Ihr Konto zu schützen.",
+      "changePassword": "Mein Passwort ändern"
+    },
+    "errors": {
+      "required": "Dieses Feld ist erforderlich.",
+      "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "phone": "Geben Sie eine gültige Telefonnummer ein.",
+      "emailExists": "Diese E-Mail-Adresse wird bereits verwendet.",
+      "invalid": "Die eingegebenen Daten sind ungültig. Überprüfen Sie Ihre Angaben.",
+      "unavailable": "Das Speichern des Profils ist noch nicht verfügbar.",
+      "network": "Der Server ist nicht erreichbar. Versuchen Sie es erneut.",
+      "server": "Ihre Änderungen konnten nicht gespeichert werden. Versuchen Sie es erneut."
+    }
+  },
   "account": {
     "space": "Persönlicher Bereich",
     "navigation": {

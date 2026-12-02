@@ -1,5 +1,6 @@
 ﻿import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 
+import { Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -22,6 +23,14 @@ import { AuthShellComponent } from '../../components/auth-shell/auth-shell.compo
 export class ForgotPasswordComponent {
   private readonly apiService = inject(AuthApiService);
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
+
+  private readonly state = (this.router.currentNavigation()?.extras.state ??
+    this.location.getState()) as { email?: unknown } | null;
+
+  private readonly initialEmail = typeof this.state?.email === 'string'
+    ? this.state.email.trim()
+    : '';
 
   readonly attemptedSubmit = signal(false);
   readonly isSubmitting = signal(false);
@@ -30,7 +39,7 @@ export class ForgotPasswordComponent {
   readonly serverErrorKey = signal<string | null>(null);
 
   readonly form = new FormGroup({
-    email: new FormControl('', {
+    email: new FormControl(this.initialEmail, {
       nonNullable: true,
       validators: [Validators.required, Validators.email],
     }),

@@ -7,6 +7,13 @@ import { LoginFormValue } from '../pages/login/login.component';
 
 import type { AuthenticatedUser } from './auth-session.service';
 
+export interface UpdateProfileRequest {
+  givenName: string;
+  name: string;
+  email: string;
+  phoneNumber: string | null;
+}
+
 export interface LoginResponse {
   token: string;
 }
@@ -48,6 +55,13 @@ export class AuthApiService {
   // Récupération de l'utilisateur connecté
   getCurrentUser() {
     return this.http.get<AuthenticatedUser>(`${environment.apiUrl}/api/auth/me`, {
+      withCredentials: true,
+    });
+  }
+
+  // Modification du profil
+  updateProfile(data: UpdateProfileRequest) {
+    return this.http.put<AuthenticatedUser>(`${environment.apiUrl}/api/profile/update`, data, {
       withCredentials: true,
     });
   }
