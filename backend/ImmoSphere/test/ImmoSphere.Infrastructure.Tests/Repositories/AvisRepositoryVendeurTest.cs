@@ -1,4 +1,5 @@
 using ImmoSphere.Domain.Core.Avis;
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using ImmoSphere.Infrastructure.Repositories;
@@ -17,7 +18,6 @@ public sealed class AvisRepositoryVendeurTest
     private const int BienPublieId = 20;
     private const int BienBrouillonId = 21;
     private const int BienMasqueId = 22;
-    private const int BienSansAnnonceurId = 23;
     private const int BienInconnuId = 99;
 
     [TestMethod]
@@ -27,7 +27,6 @@ public sealed class AvisRepositoryVendeurTest
         var repository = new AvisRepository(context);
 
         Assert.AreEqual(new VendeurBien(VendeurId), await repository.FindVendeurDuBienPublieAsync(BienPublieId));
-        Assert.AreEqual(new VendeurBien(null), await repository.FindVendeurDuBienPublieAsync(BienSansAnnonceurId));
     }
 
     [TestMethod]
@@ -82,10 +81,9 @@ public sealed class AvisRepositoryVendeurTest
             Utilisateur(AutreVendeurId, "Léa", "Martin"));
 
         context.Biens.AddRange(
-            Bien(BienPublieId, VendeurId),
-            Bien(BienBrouillonId, VendeurId, brouillon: true),
-            Bien(BienMasqueId, VendeurId, visible: false),
-            Bien(BienSansAnnonceurId, publieParId: null));
+            Bien(BienPublieId, VendeurId, StatutAnnonce.Publiee),
+            Bien(BienBrouillonId, VendeurId, StatutAnnonce.Brouillon),
+            Bien(BienMasqueId, VendeurId, StatutAnnonce.Retiree));
 
         context.Avis.AddRange(
             Avis(10, VendeurId, 5, new DateTime(2026, 7, 5, 9, 0, 0, DateTimeKind.Utc)),
@@ -107,14 +105,16 @@ public sealed class AvisRepositoryVendeurTest
         IdentityUserId = $"user-{id}",
     };
 
-    private static BienEntity Bien(int id, int? publieParId, bool visible = true, bool brouillon = false) => new()
+    private static BienEntity Bien(
+        int id,
+        int annonceurId,
+        StatutAnnonce statutPublication) => new()
     {
         Id = id,
         Titre = $"Bien {id}",
         Localite = "Liège",
-        PublieParId = publieParId,
-        EstVisible = visible,
-        EstBrouillon = brouillon,
+        AnnonceurId = annonceurId,
+        StatutPublication = statutPublication,
     };
 
     private static AvisEntity Avis(int id, int evalueId, int? note, DateTime date) => new()
