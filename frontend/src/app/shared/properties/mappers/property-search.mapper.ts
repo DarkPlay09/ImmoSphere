@@ -10,18 +10,23 @@ function mapTransactionType(type: string): 'sale' | 'rent' {
   return normalized.includes('location') ? 'rent' : 'sale';
 }
 
-function mapImageUrl(path: string | null): string {
-  if (!path?.trim()) {
-    return '/logo/logo-immosphere.png';
-  }
+/** Convertit le chemin d'image renvoyé par l'API (servi par l'API) en URL complète, ou null s'il est vide. */
+export function resolveApiImageUrl(path: string | null): string | null {
+  const normalizedPath = path?.trim();
 
-  const normalizedPath = path.trim();
+  if (!normalizedPath) {
+    return null;
+  }
 
   if (/^https?:\/\//i.test(normalizedPath)) {
     return normalizedPath;
   }
 
   return `${environment.apiUrl}/${normalizedPath.replace(/^\/+/, '')}`;
+}
+
+function mapImageUrl(path: string | null): string {
+  return resolveApiImageUrl(path) ?? '/logo/logo-immosphere.png';
 }
 
 export function mapPropertySearchResult(item: PropertySearchApiItem): PropertySearchResult {

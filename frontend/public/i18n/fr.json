@@ -940,6 +940,7 @@
     },
     "card": {
       "purchaseDone": "Achat finalisé",
+      "noPhoto": "Aucune photo disponible pour ce bien",
       "purchasedOn": "Acheté le {{date}}",
       "noReview": "Aucun avis publié",
       "prompt": "Partagez votre expérience avec le vendeur de ce bien.",

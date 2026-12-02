@@ -940,6 +940,7 @@
     },
     "card": {
       "purchaseDone": "Purchase completed",
+      "noPhoto": "No photo available for this property",
       "purchasedOn": "Bought on {{date}}",
       "noReview": "No review published",
       "prompt": "Share your experience with the seller of this property.",

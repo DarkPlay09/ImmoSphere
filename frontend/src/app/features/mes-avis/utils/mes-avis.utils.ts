@@ -11,9 +11,6 @@ export const COMMENT_MAX_LENGTH = 1000;
 /** Notes proposées dans la liste déroulante, de 1 à 5. */
 export const RATING_OPTIONS: readonly number[] = Array.from({ length: MAX_RATING }, (_, index) => index + 1);
 
-/** Image affichée quand le bien n'a pas de photo, comme les vignettes de la recherche. */
-export const PROPERTY_IMAGE_FALLBACK = '/logo/logo-immosphere.png';
-
 /** Codes d'erreur du back traduits sous `mesAvis.errors`. */
 const KNOWN_ERROR_CODES: readonly string[] = [
   'AVIS_COMMENT_REQUIRED',
@@ -65,10 +62,6 @@ export function formatLongDate(isoDate: string, language: string | null | undefi
   }
 
   return new Intl.DateTimeFormat(toLocale(language), { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
-}
-
-export function propertyImage(imageUrl: string | null): string {
-  return imageUrl?.trim() || PROPERTY_IMAGE_FALLBACK;
 }
 
 /** Validateur : refuse un message vide ou fait uniquement d'espaces (le back applique la même règle). */

@@ -940,6 +940,7 @@
     },
     "card": {
       "purchaseDone": "Aankoop afgerond",
+      "noPhoto": "Geen foto beschikbaar voor dit pand",
       "purchasedOn": "Gekocht op {{date}}",
       "noReview": "Geen beoordeling gepubliceerd",
       "prompt": "Deel uw ervaring met de verkoper van dit pand.",

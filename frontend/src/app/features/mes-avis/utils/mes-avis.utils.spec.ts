@@ -4,14 +4,12 @@ import { FormControl } from '@angular/forms';
 import { buildAchat, buildAvis } from '../data/achat-avis.mock';
 import {
   COMMENT_MAX_LENGTH,
-  PROPERTY_IMAGE_FALLBACK,
   RATING_OPTIONS,
   errorKey,
   formatLongDate,
   groupAchats,
   isUnauthorized,
   notBlank,
-  propertyImage,
   trimmedMaxLength,
 } from './mes-avis.utils';
 
@@ -60,12 +58,6 @@ describe('mes-avis.utils', () => {
     expect(formatLongDate('2026-06-15T10:00:00Z', 'fr')).toBe('15 juin 2026');
     expect(formatLongDate('2026-06-15T10:00:00Z', 'en')).toBe('15 June 2026');
     expect(formatLongDate('pas une date', 'fr')).toBe('');
-  });
-
-  it('remplace une image absente par l’image par défaut', () => {
-    expect(propertyImage('/images/villa.png')).toBe('/images/villa.png');
-    expect(propertyImage(null)).toBe(PROPERTY_IMAGE_FALLBACK);
-    expect(propertyImage('  ')).toBe(PROPERTY_IMAGE_FALLBACK);
   });
 
   it.each([[''], ['   '], ['\n\t'], [null]])('refuse le message vide %j', (value) => {

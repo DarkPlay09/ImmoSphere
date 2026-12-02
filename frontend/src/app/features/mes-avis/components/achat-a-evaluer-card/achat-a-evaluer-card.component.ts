@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, output, si
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { AchatAvis, PublierAvisRequest } from '../../models/achat-avis.model';
-import { formatLongDate, propertyImage } from '../../utils/mes-avis.utils';
+import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
+import { formatLongDate } from '../../utils/mes-avis.utils';
 import { AvisVenteFormComponent } from '../avis-vente-form/avis-vente-form.component';
 
 /** Vignette d'un bien acheté sans avis : « Donner mon avis » ouvre le formulaire de publication. */
@@ -25,7 +26,10 @@ export class AchatAEvaluerCardComponent {
 
   readonly formOpen = signal(false);
 
-  readonly imageSrc = computed(() => propertyImage(this.achat().bien.imageUrl));
+  /** Passe à vrai si la photo ne se charge pas : le visuel de remplacement prend sa place. */
+  readonly imageFailed = signal(false);
+
+  readonly imageSrc = computed(() => resolveApiImageUrl(this.achat().bien.imageUrl));
   readonly purchasedOn = computed(() => formatLongDate(this.achat().purchasedAt, this.translate.currentLang()));
   readonly formId = computed(() => `achat-${this.achat().venteId}-form`);
 

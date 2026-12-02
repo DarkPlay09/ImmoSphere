@@ -1,6 +1,13 @@
 <article class="achat-card" [attr.aria-labelledby]="formId() + '-title'">
   <div class="achat-card__media">
-    <img class="achat-card__image" [src]="imageSrc()" alt="" loading="lazy" />
+    @let src = imageSrc();
+    @if (src && !imageFailed()) {
+      <img class="achat-card__image" [src]="src" alt="" loading="lazy" (error)="imageFailed.set(true)" />
+    } @else {
+      <div class="achat-card__placeholder" role="img" [attr.aria-label]="'mesAvis.card.noPhoto' | translate">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+      </div>
+    }
     <span class="achat-card__badge">
       <span class="material-symbols-outlined" aria-hidden="true">verified</span>
       {{ 'mesAvis.card.purchaseDone' | translate }}

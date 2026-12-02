@@ -940,6 +940,7 @@
     },
     "card": {
       "purchaseDone": "Kauf abgeschlossen",
+      "noPhoto": "Kein Foto für diese Immobilie verfügbar",
       "purchasedOn": "Gekauft am {{date}}",
       "noReview": "Keine Bewertung veröffentlicht",
       "prompt": "Teilen Sie Ihre Erfahrung mit dem Verkäufer dieser Immobilie.",
