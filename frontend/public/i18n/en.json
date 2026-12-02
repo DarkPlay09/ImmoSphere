@@ -1189,6 +1189,12 @@
       "sessionExpired": "Your session has expired. Please sign in again.",
       "uncertain": "Unable to confirm the result. Refresh the information before trying again.",
       "generic": "Unable to change the property status."
+    },
+    "visits": {
+      "unavailable": "Viewings unavailable",
+      "sold": "This property has been sold and can no longer be viewed.",
+      "rented": "This property has been rented and can no longer be viewed.",
+      "generic": "Viewings cannot currently be booked for this property."
     }
   },
   "myProperties": {

@@ -47,6 +47,9 @@ export function mapPropertySearchResult(item: PropertySearchApiItem): PropertySe
 
     transactionType: mapTransactionType(item.typeTransaction),
 
+    commercialStatus: item.etatCommercial ?? null,
+    allowsVisits: item.autoriseVisites === true,
+
     isVisit360: false,
 
     peb: parsePebRating(item.peb),

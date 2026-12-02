@@ -8,6 +8,12 @@
         }}
       </p>
       <h1 id="property-title">{{ property().titre }}</h1>
+      <div class="summary__commercial-status">
+        <app-property-commercial-status-badge
+          [status]="property().etatCommercial"
+          size="md"
+        />
+      </div>
       <p class="summary__address">
         <img src="icons/property-detail/location.svg" alt="" />
         {{ publicAddress() }}

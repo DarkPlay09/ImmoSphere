@@ -1189,6 +1189,12 @@
       "sessionExpired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
       "uncertain": "Das Ergebnis konnte nicht bestätigt werden. Aktualisieren Sie die Informationen vor einem erneuten Versuch.",
       "generic": "Der Immobilienstatus konnte nicht geändert werden."
+    },
+    "visits": {
+      "unavailable": "Besichtigungen nicht verfügbar",
+      "sold": "Diese Immobilie wurde verkauft und kann nicht mehr besichtigt werden.",
+      "rented": "Diese Immobilie wurde vermietet und kann nicht mehr besichtigt werden.",
+      "generic": "Für diese Immobilie können derzeit keine Besichtigungen gebucht werden."
     }
   },
   "myProperties": {

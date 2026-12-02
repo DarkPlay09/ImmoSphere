@@ -1189,6 +1189,12 @@
       "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
       "uncertain": "Impossible de confirmer le résultat. Actualisez les informations avant de réessayer.",
       "generic": "Impossible de modifier l’état du bien."
+    },
+    "visits": {
+      "unavailable": "Visites indisponibles",
+      "sold": "Ce bien a été vendu et ne peut plus être visité.",
+      "rented": "Ce bien a été loué et ne peut plus être visité.",
+      "generic": "Ce bien ne permet actuellement aucune réservation de visite."
     }
   },
   "myProperties": {

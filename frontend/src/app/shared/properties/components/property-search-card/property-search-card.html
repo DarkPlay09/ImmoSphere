@@ -13,12 +13,17 @@
     />
 
     <div class="search-card__badges">
-      <span
-        class="search-card__transaction"
-        [class.search-card__transaction--rent]="property().transactionType === 'rent'"
-      >
-        {{ property().transactionType === 'sale' ? 'À VENDRE' : 'À LOUER' }}
-      </span>
+      @if (
+        property().commercialStatus !== 'Vendu'
+        && property().commercialStatus !== 'Loué'
+        ) {
+        <span
+          class="search-card__transaction"
+          [class.search-card__transaction--rent]="property().transactionType === 'rent'"
+        >
+    {{ property().transactionType === 'sale' ? 'À VENDRE' : 'À LOUER' }}
+  </span>
+      }
 
       @if (property().isVisit360) {
         <span class="search-card__special">
@@ -59,6 +64,12 @@
   <div class="search-card__content">
 
     <div class="search-card__main">
+
+      <div class="search-card__commercial-status">
+        <app-property-commercial-status-badge
+          [status]="property().commercialStatus"
+        />
+      </div>
 
       <p class="search-card__location">
         <span class="material-symbols-outlined" aria-hidden="true">

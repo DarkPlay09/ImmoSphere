@@ -1,4 +1,5 @@
 import type { Property360View } from '../../../shared/properties/models/property-360-view.model';
+import type { CommercialStatus } from '../../../shared/properties/models/commercial-status.model';
 
 export interface BienDetailResponseDto {
   id: number;
@@ -20,6 +21,10 @@ export interface BienDetailResponseDto {
 
   typeBien: string;
   typeTransaction: string;
+
+  etatCommercial?: CommercialStatus | null;
+  autoriseVisites?: boolean;
+
   peb: string;
 
   images: readonly ImageBienResponseDto[];

@@ -1,4 +1,5 @@
 ﻿import { Property } from '../../../shared/properties/models/property.model';
+import type { CommercialStatus } from '../../../shared/properties/models/commercial-status.model';
 
 /**
  * Format JSON renvoyé par GET /api/accueil/biens.
@@ -24,6 +25,9 @@ export interface BienAccueilResponseDto {
   surfaceHabitable: number;
 
   visite360: boolean;
+
+  etatCommercial?: CommercialStatus | null;
+  autoriseVisites?: boolean;
 }
 
 /**

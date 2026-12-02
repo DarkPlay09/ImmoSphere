@@ -1,4 +1,6 @@
-﻿/**
+﻿import type { CommercialStatus } from './commercial-status.model';
+
+/**
  * Critères de tri disponibles.
  */
 export type PropertySearchSort = 'id-desc' | 'prix-asc' | 'prix-desc' | 'surface-desc';
@@ -35,6 +37,9 @@ export interface PropertySearchQuery {
 
   page?: number;
   taillePage?: number;
+
+  etatCommercial?: CommercialStatus | null;
+  autoriseVisites?: boolean;
 }
 
 export interface PropertySearchApiItem {
@@ -60,6 +65,9 @@ export interface PropertySearchApiItem {
 
   imagePrincipale: string | null;
   nombrePhotos: number;
+
+  etatCommercial?: CommercialStatus | null;
+  autoriseVisites?: boolean;
 }
 
 export interface PropertySearchApiResponse {

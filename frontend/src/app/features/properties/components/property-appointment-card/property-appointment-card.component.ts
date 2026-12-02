@@ -390,6 +390,16 @@ export class PropertyAppointmentCardComponent {
           translationKey = 'propertyDetail.appointment.errors.accessDenied';
           break;
 
+        case 'property_unavailable':
+          translationKey = 'propertyCommercialStatus.visits.generic';
+
+          this.slots.set([]);
+          this.selectedDate.set(null);
+          this.selectedSlotId.set(null);
+
+          this.reload();
+          break;
+
         default:
           if (error.status === 403) {
             translationKey = 'propertyDetail.appointment.errors.accessDenied';

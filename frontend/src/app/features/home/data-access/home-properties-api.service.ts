@@ -57,6 +57,9 @@ export class HomePropertiesApiService {
 
       transactionType: transaction === 'vente' ? 'sale' : 'rent',
 
+      commercialStatus: bien.etatCommercial ?? null,
+      allowsVisits: bien.autoriseVisites === true,
+
       isVisit360: bien.visite360,
       isNew: false,
 

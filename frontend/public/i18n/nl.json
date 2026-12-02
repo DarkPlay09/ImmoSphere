@@ -1189,6 +1189,12 @@
       "sessionExpired": "Uw sessie is verlopen. Meld u opnieuw aan.",
       "uncertain": "Het resultaat kon niet worden bevestigd. Vernieuw de informatie voordat u het opnieuw probeert.",
       "generic": "De status van het pand kon niet worden gewijzigd."
+    },
+    "visits": {
+      "unavailable": "Bezichtigingen niet beschikbaar",
+      "sold": "Dit pand is verkocht en kan niet meer worden bezichtigd.",
+      "rented": "Dit pand is verhuurd en kan niet meer worden bezichtigd.",
+      "generic": "Voor dit pand kunnen momenteel geen bezichtigingen worden geboekt."
     }
   },
   "myProperties": {
