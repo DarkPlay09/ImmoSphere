@@ -35,6 +35,8 @@ describe('PropertyTypeComponent', () => {
 
   const publishApi = {
     createDraft: vi.fn(() => of({ id: 42, statutPublication: 'Brouillon' })),
+    getDraft: vi.fn(),
+    updateDraft: vi.fn(() => of(void 0)),
   };
 
   beforeEach(async () => {
@@ -69,6 +71,12 @@ describe('PropertyTypeComponent', () => {
       typeBienId: 1,
       typeTransactionId: 11,
     });
+    expect(publishApi.updateDraft).toHaveBeenCalledWith(42, {
+      typeBienId: 1,
+      typeTransactionId: 11,
+      typeConfigurationId: 22,
+    });
     expect(component.savedDraftId()).toBe(42);
+    expect(component.saveSucceeded()).toBe(true);
   });
 });

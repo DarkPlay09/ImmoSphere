@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { environment } from '../../../../../environments/environments';
 import {
   CreatePropertyDraftResponse,
+  PropertyDraftDetail,
   PublishPropertyApiService,
 } from './publish-property-api.service';
 
@@ -53,5 +54,39 @@ describe('PublishPropertyApiService', () => {
       id: 42,
       statutPublication: 'Brouillon',
     });
+  });
+
+  it('charge un brouillon en transmettant les informations d’authentification', () => {
+    let response: PropertyDraftDetail | undefined;
+
+    service.getDraft(42).subscribe((result) => {
+      response = result;
+    });
+
+    const request = httpMock.expectOne(`${environment.apiUrl}/api/biens/42/brouillon`);
+
+    expect(request.request.method).toBe('GET');
+    expect(request.request.withCredentials).toBe(environment.authSessionCookiesEnabled);
+
+    request.flush({ id: 42, typeBienId: 1, typeTransactionId: 2 });
+    expect(response?.id).toBe(42);
+  });
+
+  it('met à jour un brouillon en transmettant les informations d’authentification', () => {
+    const body = {
+      typeBienId: 1,
+      typeTransactionId: 2,
+      rue: 'Quai de la Meuse',
+    };
+
+    service.updateDraft(42, body).subscribe();
+
+    const request = httpMock.expectOne(`${environment.apiUrl}/api/biens/42/brouillon`);
+
+    expect(request.request.method).toBe('PUT');
+    expect(request.request.body).toEqual(body);
+    expect(request.request.withCredentials).toBe(environment.authSessionCookiesEnabled);
+
+    request.flush(null);
   });
 });
