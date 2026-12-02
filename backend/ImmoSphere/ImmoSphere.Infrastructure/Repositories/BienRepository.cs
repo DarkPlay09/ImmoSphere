@@ -101,7 +101,7 @@ public class BienRepository : IBienRepository
                 {
                     Id = b.Id,
 
-                    Titre = b.Titre,
+                    Titre = b.Titre ?? string.Empty,
                     Description = b.Description,
                     Prix = b.Prix,
 

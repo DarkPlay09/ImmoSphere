@@ -41,7 +41,7 @@ public sealed class BiensListeController : ControllerBase
             .Select(b => new BienResumeResponseDto
             {
                 Id = b.Id,
-                Titre = b.Titre,
+                Titre = b.Titre ?? string.Empty,
                 Prix = b.Prix ?? 0m,
 
                 Localite = b.Localite ?? string.Empty,

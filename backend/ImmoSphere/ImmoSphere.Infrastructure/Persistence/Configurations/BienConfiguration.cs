@@ -28,11 +28,23 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
                 statut_publication <> 'Publiee'
                 OR date_publication IS NOT NULL
                 """);
+
+            table.HasCheckConstraint(
+                "CK_bien_valeurs_positives",
+                """
+                (prix IS NULL OR prix > 0)
+                AND (surface_hab IS NULL OR surface_hab > 0)
+                AND (surface_jard IS NULL OR surface_jard > 0)
+                AND (surface_terrain IS NULL OR surface_terrain > 0)
+                AND (surface_terrasse IS NULL OR surface_terrasse > 0)
+                """);
         });
 
         builder.HasKey(e => e.Id);
         builder.Property(e => e.Id).HasColumnName("id_bien").ValueGeneratedOnAdd();
-        builder.Property(e => e.Titre).HasColumnName("titre").IsRequired();
+        builder.Property(e => e.Titre)
+            .HasColumnName("titre")
+            .HasMaxLength(150);
         builder.Property(e => e.Description).HasColumnName("description");
         builder.Property(e => e.Rue).HasColumnName("rue");
         builder.Property(e => e.Numero).HasColumnName("numero");
@@ -74,7 +86,9 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
         builder.Property(e => e.EstAdresseConfidentielle).HasColumnName("est_adresse_confidentielle");
 
         // Associations et clés étrangères
-        builder.Property(e => e.TypeBienId).HasColumnName("id_type");
+        builder.Property(e => e.TypeBienId)
+            .HasColumnName("id_type")
+            .IsRequired();
         builder.HasOne(e => e.TypeBien)
             .WithMany(e => e.Biens)
             .HasForeignKey(e => e.TypeBienId)
@@ -86,7 +100,9 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
             .HasForeignKey(e => e.PebBienId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.Property(e => e.TypeTransactionId).HasColumnName("id_transaction");
+        builder.Property(e => e.TypeTransactionId)
+            .HasColumnName("id_transaction")
+            .IsRequired();
         builder.HasOne(e => e.TypeTransaction)
             .WithMany(e => e.Biens)
             .HasForeignKey(e => e.TypeTransactionId)

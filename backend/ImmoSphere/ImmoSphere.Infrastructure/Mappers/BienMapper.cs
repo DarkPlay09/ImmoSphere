@@ -10,7 +10,7 @@ public static class BienMapper
         Bien result = new Bien();
 
         result.Id = entity.Id;
-        result.Titre = entity.Titre;
+        result.Titre = entity.Titre ?? string.Empty;
         result.Description = entity.Description ?? string.Empty;
 
         result.Rue = entity.Rue ?? string.Empty;
