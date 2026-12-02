@@ -29,7 +29,8 @@ public static class DatabaseSeeder
             "A++", "A+", "A", "B", "C", "D", "E", "F", "G");
         await SeedLookupAsync(db.Etats, x => x.Libelle, s => new EtatEntity { Libelle = s },
             "Neuf", "Bon état", "À rafraîchir", "À rénover");
-        await SeedLookupAsync(db.EtatsVente, x => x.Libelle, s => new EtatVenteEntity { Libelle = s },
+        await SeedLookupAsync(db.EtatsVente, x => x.Libelle, s => new EtatVenteEntity { Libelle = s }, 
+            EtatsCommerciauxBien.Disponible, EtatsCommerciauxBien.SousOption, EtatsCommerciauxBien.Vendu, EtatsCommerciauxBien.Loue,
             "À vendre", "À louer", "Vendu", "Archivé");
         await SeedLookupAsync(db.StatutsRendezVous, x => x.Libelle, s => new StatutRendezVousEntity { Libelle = s },
             "Proposé", "Accepté", "Refusé", "Annulé");
@@ -133,7 +134,7 @@ public static class DatabaseSeeder
                 TypeTransaction = typesTransactions["Vente"],
                 PebBien = pebs["C"],
                 Etat = etats["Bon état"],
-                EtatVente = etatsVente["À vendre"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Liège"],
                 TypeConfiguration = configurations["2 façades"],
                 TypeChauffage = chauffages["Gaz"],
@@ -153,7 +154,7 @@ public static class DatabaseSeeder
                 TypeTransaction = typesTransactions["Vente"],
                 PebBien = pebs["B"],
                 Etat = etats["Bon état"],
-                EtatVente = etatsVente["À vendre"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Liège"],
                 TypeChauffage = chauffages["Gaz"],
 
@@ -171,7 +172,7 @@ public static class DatabaseSeeder
                 TypeTransaction = typesTransactions["Location"],
                 PebBien = pebs["D"],
                 Etat = etats["Bon état"],
-                EtatVente = etatsVente["À louer"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Liège"],
                 TypeChauffage = chauffages["Électrique"],
 
@@ -189,7 +190,7 @@ public static class DatabaseSeeder
                 TypeTransaction = typesTransactions["Vente"],
                 PebBien = pebs["B"],
                 Etat = etats["Bon état"],
-                EtatVente = etatsVente["À vendre"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Liège"],
                 TypeConfiguration = configurations["4 façades"],
                 TypeChauffage = chauffages["Pompe à chaleur"],
@@ -209,7 +210,7 @@ public static class DatabaseSeeder
                 TypeTransaction = typesTransactions["Vente"],
                 PebBien = pebs["A"],
                 Etat = etats["Bon état"],
-                EtatVente = etatsVente["À vendre"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Flandre-Orientale"],
                 TypeConfiguration = configurations["4 façades"],
                 TypeChauffage = chauffages["Pompe à chaleur"],
@@ -232,7 +233,7 @@ public static class DatabaseSeeder
                 TypeTransaction = typesTransactions["Vente"],
                 PebBien = pebs["C"],
                 Etat = etats["Bon état"],
-                EtatVente = etatsVente["À vendre"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Liège"],
                 TypeConfiguration = configurations["4 façades"],
                 TypeChauffage = chauffages["Gaz"],
@@ -255,7 +256,7 @@ public static class DatabaseSeeder
                 TypeTransaction = typesTransactions["Vente"],
                 PebBien = pebs["C"],
                 Etat = etats["Bon état"],
-                EtatVente = etatsVente["À vendre"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Namur"],
                 TypeChauffage = chauffages["Gaz"],
 
@@ -273,7 +274,7 @@ public static class DatabaseSeeder
                 TypeTransaction = typesTransactions["Vente"],
                 PebBien = pebs["E"],
                 Etat = etats["À rafraîchir"],
-                EtatVente = etatsVente["À vendre"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Liège"],
                 TypeConfiguration = configurations["2 façades"],
                 TypeChauffage = chauffages["Gaz"],
@@ -291,7 +292,7 @@ public static class DatabaseSeeder
                 TypeTransaction = typesTransactions["Location"],
                 PebBien = pebs["C"],
                 Etat = etats["Bon état"],
-                EtatVente = etatsVente["À louer"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Hainaut"],
                 TypeChauffage = chauffages["Gaz"],
 
@@ -307,7 +308,7 @@ public static class DatabaseSeeder
             {
                 TypeBien = typesBien["Terrain"],
                 TypeTransaction = typesTransactions["Vente"],
-                EtatVente = etatsVente["À vendre"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Liège"],
 
                 Titre = "Terrain à bâtir à Waremme (démo)",
@@ -322,7 +323,7 @@ public static class DatabaseSeeder
                 TypeTransaction = typesTransactions["Vente"],
                 PebBien = pebs["C"],
                 Etat = etats["Bon état"],
-                EtatVente = etatsVente["À vendre"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Brabant wallon"],
                 TypeConfiguration = configurations["3 façades"],
                 TypeChauffage = chauffages["Gaz"],
@@ -342,7 +343,7 @@ public static class DatabaseSeeder
                 TypeTransaction = typesTransactions["Location"],
                 PebBien = pebs["D"],
                 Etat = etats["Bon état"],
-                EtatVente = etatsVente["À louer"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Hainaut"],
                 TypeChauffage = chauffages["Gaz"],
 
@@ -359,7 +360,7 @@ public static class DatabaseSeeder
                 TypeTransaction = typesTransactions["Vente"],
                 PebBien = pebs["D"],
                 Etat = etats["Bon état"],
-                EtatVente = etatsVente["À vendre"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Liège"],
                 TypeConfiguration = configurations["3 façades"],
                 TypeChauffage = chauffages["Mazout"],
@@ -378,7 +379,7 @@ public static class DatabaseSeeder
                 TypeTransaction = typesTransactions["Vente"],
                 PebBien = pebs["D"],
                 Etat = etats["À rénover"],
-                EtatVente = etatsVente["À vendre"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
                 Province = provinces["Liège"],
                 TypeChauffage = chauffages["Gaz"],
 
