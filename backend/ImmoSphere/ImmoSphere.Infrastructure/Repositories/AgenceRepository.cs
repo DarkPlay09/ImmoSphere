@@ -179,7 +179,7 @@ public class AgenceRepository : IAgenceRepository
 
             // Biens publiés par les membres.
             NombreBiens = a.Membres
-                .SelectMany(m => m.BiensPublies)
+                .SelectMany(m => m.AnnoncesGerees)
                 .Count(b => b.StatutPublication == StatutAnnonce.Publiee),
         });
     }

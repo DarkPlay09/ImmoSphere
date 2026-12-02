@@ -33,7 +33,6 @@ public class DisponibiliteRepository : IDisponibiliteRepository
                 disponibilite.BienId == bienId
                 && disponibilite.Bien != null
                 && disponibilite.Bien.StatutPublication == StatutAnnonce.Publiee
-                && disponibilite.Bien.PublieParId != null
                 && disponibilite.StatutDisponibilite != null
                 && disponibilite.StatutDisponibilite.Libelle == StatutsDisponibilite.Libre
                 && disponibilite.Date >= dateLocale

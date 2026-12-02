@@ -59,13 +59,7 @@ public class RendezVousRepository : IRendezVousRepository
                 StatutCreationRendezVous.BienIntrouvable);
         }
 
-        if (bien.PublieParId is null)
-        {
-            return new(
-                StatutCreationRendezVous.AnnonceurIndisponible);
-        }
-
-        if (bien.PublieParId == utilisateurId)
+        if (bien.AnnonceurId == utilisateurId)
         {
             return new(
                 StatutCreationRendezVous.PropreBien);
@@ -228,7 +222,7 @@ public class RendezVousRepository : IRendezVousRepository
             .AsNoTracking()
             .Where(r =>
                 r.Bien != null
-                && r.Bien.PublieParId == utilisateurId);
+                && r.Bien.AnnonceurId == utilisateurId);
 
         return LireRendezVousAsync(query, cancellationToken);
     }
@@ -259,11 +253,11 @@ public class RendezVousRepository : IRendezVousRepository
                 r.ProposePar != null
                     ? r.ProposePar.Nom
                     : null,
-                r.Bien != null && r.Bien.PubliePar != null
-                ? r.Bien.PubliePar.Prenom
+                r.Bien != null && r.Bien.Annonceur != null
+                ? r.Bien.Annonceur.Prenom
                 : null,
-                r.Bien != null && r.Bien.PubliePar != null
-                    ? r.Bien.PubliePar.Nom
+                r.Bien != null && r.Bien.Annonceur != null
+                    ? r.Bien.Annonceur.Nom
                     : null, 
                 r.Bien != null
                     ? r.Bien.Images
@@ -339,7 +333,7 @@ public class RendezVousRepository : IRendezVousRepository
     }
 
     // 4. Vérifier les droits de l'annonceur
-    if (bien.PublieParId != utilisateurId)
+    if (bien.AnnonceurId != utilisateurId)
     {
         return StatutTraitementRendezVous.Interdit;
     }

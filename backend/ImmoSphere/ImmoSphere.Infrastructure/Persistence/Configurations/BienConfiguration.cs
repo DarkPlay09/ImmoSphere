@@ -122,10 +122,13 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
             .HasForeignKey(e => e.TypeChauffageId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.Property(e => e.PublieParId).HasColumnName("id_utilisateur_publication");
-        builder.HasOne(e => e.PubliePar)
-            .WithMany(e => e.BiensPublies)
-            .HasForeignKey(e => e.PublieParId)
+        builder.Property(e => e.AnnonceurId)
+            .HasColumnName("id_annonceur")
+            .IsRequired();
+        builder.HasOne(e => e.Annonceur)
+            .WithMany(e => e.AnnoncesGerees)
+            .HasForeignKey(e => e.AnnonceurId)
             .OnDelete(DeleteBehavior.Restrict);
+        builder.HasIndex(e => e.AnnonceurId);
     }
 }

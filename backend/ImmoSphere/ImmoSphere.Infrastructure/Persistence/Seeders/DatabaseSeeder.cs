@@ -100,6 +100,19 @@ public static class DatabaseSeeder
 
         await db.SaveChangesAsync();
 
+        var proprietaireDemo = await db.Utilisateurs.SingleAsync(
+            u => u.IdentityUser.Email == IdentitySeeder.EmailProprietaireDemo);
+        var agentDemo = await db.Utilisateurs.SingleAsync(
+            u => u.IdentityUser.Email == IdentitySeeder.EmailAgentDemo);
+
+        var agenceAgentDemo = await db.Agences.SingleAsync(
+            a => a.Nom == "Immo Gingelom (démo)");
+        if (agentDemo.AgenceId is null)
+        {
+            agentDemo.AgenceId = agenceAgentDemo.Id;
+            await db.SaveChangesAsync();
+        }
+
         // 3) Charger les références existantes et associer chaque bien.
         // Navigation plutôt qu'IDs codés en dur : fonctionne quelle que soit
         // la séquence des identifiants PostgreSQL.
@@ -383,6 +396,10 @@ public static class DatabaseSeeder
 
         for (int index = 0; index < biensDemo.Count; index++)
         {
+            biensDemo[index].Annonceur = index % 2 == 0
+                ? proprietaireDemo
+                : agentDemo;
+
             if (biensDemo[index].StatutPublication == StatutAnnonce.Publiee)
             {
                 biensDemo[index].DatePublication =

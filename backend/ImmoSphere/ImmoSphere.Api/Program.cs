@@ -266,10 +266,11 @@ var seedDemoData = app.Environment.IsDevelopment() ||
 // Si activés, leur mot de passe doit venir de DemoSeed:Password.
 var seedDemoUsers = app.Configuration.GetValue<bool>("Seed:DemoUsers");
 
-if (seedDemoUsers && !seedDemoData)
+if (seedDemoData && !seedDemoUsers)
 {
-    throw new InvalidOperationException(
-        "Seed:DemoUsers nécessite Seed:DemoData=true.");
+    app.Logger.LogWarning(
+        "Données de démonstration ignorées : Seed:DemoUsers doit être activé afin d'attribuer un annonceur à chaque bien.");
+    seedDemoData = false;
 }
 
 await using (var scope = app.Services.CreateAsyncScope())
@@ -282,14 +283,7 @@ await using (var scope = app.Services.CreateAsyncScope())
     await IdentitySeeder.SeedRolesAsync(roleManager);
     app.Logger.LogInformation("Rôles Identity initialisés.");
 
-    // 2. Tables de référence + annonces, agences et autres données de démonstration.
-    if (seedDemoData)
-    {
-        await DatabaseSeeder.SeedAsync(db);
-        app.Logger.LogInformation("Données immobilières de démonstration initialisées.");
-    }
-
-    // 3. Comptes de démonstration : uniquement sur activation explicite.
+    // 2. Comptes de démonstration, créés avant les annonces qui les référencent.
     if (seedDemoUsers)
     {
         var demoPassword = app.Configuration["DemoSeed:Password"];
@@ -301,13 +295,21 @@ await using (var scope = app.Services.CreateAsyncScope())
 
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
         await IdentitySeeder.SeedDemoUsersAsync(userManager, db, demoPassword);
+        app.Logger.LogWarning("Des comptes de démonstration ont été initialisés.");
+    }
+
+    // 3. Tables de référence + annonces, agences et autres données de démonstration.
+    if (seedDemoData)
+    {
+        await DatabaseSeeder.SeedAsync(db);
+        app.Logger.LogInformation("Données immobilières de démonstration initialisées.");
+
         // Avis de démonstration (UC9) : jamais hors Development.
         if (app.Environment.IsDevelopment())
         {
             await AvisSeeder.SeedDemoAvisAsync(db);
             await VenteSeeder.SeedDemoVentesAsync(db);
         }
-        app.Logger.LogWarning("Des comptes de démonstration ont été initialisés.");
     }
 }
 

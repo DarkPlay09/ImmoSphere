@@ -67,8 +67,8 @@ public class BienEntity
     public int? TypeChauffageId { get; set; }
     public TypeChauffageEntity? TypeChauffage { get; set; }
 
-    public int? PublieParId { get; set; }
-    public UtilisateurEntity? PubliePar { get; set; }
+    public int AnnonceurId { get; set; }
+    public UtilisateurEntity Annonceur { get; set; } = null!;
 
     public ICollection<ImageEntity> Images { get; set; } = new List<ImageEntity>();
 
