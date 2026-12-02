@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Domain.Services.Interfaces;
@@ -147,6 +148,74 @@ public class BienService : IBienService
             identityUserId,
             bienId,
             cancellationToken);
+    }
+
+    public async Task<ResultatCompletudeBrouillon?> GetDraftCompletenessAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken)
+    {
+        ValidateIdentityAndBienId(identityUserId, bienId);
+
+        DonneesCompletudeBrouillon? data =
+            await _repository.GetDraftCompletenessDataAsync(
+                identityUserId,
+                bienId,
+                cancellationToken);
+
+        if (data is null)
+        {
+            return null;
+        }
+
+        var missing = new List<string>();
+
+        AddIf(data.TypeBienId <= 0, ChampsCompletudeBrouillon.TypeBien);
+        AddIf(
+            data.TypeTransactionId <= 0,
+            ChampsCompletudeBrouillon.TypeTransaction);
+        AddIf(
+            string.IsNullOrWhiteSpace(data.Titre),
+            ChampsCompletudeBrouillon.Titre);
+        AddIf(
+            string.IsNullOrWhiteSpace(data.Description),
+            ChampsCompletudeBrouillon.Description);
+        AddIf(
+            string.IsNullOrWhiteSpace(data.Rue),
+            ChampsCompletudeBrouillon.Rue);
+        AddIf(
+            string.IsNullOrWhiteSpace(data.Numero),
+            ChampsCompletudeBrouillon.Numero);
+        AddIf(
+            string.IsNullOrWhiteSpace(data.CodePostal),
+            ChampsCompletudeBrouillon.CodePostal);
+        AddIf(
+            string.IsNullOrWhiteSpace(data.Localite),
+            ChampsCompletudeBrouillon.Localite);
+        AddIf(data.Prix is null or <= 0, ChampsCompletudeBrouillon.Prix);
+        AddIf(
+            (data.SurfaceHabitable is null or <= 0)
+                && (data.SurfaceTerrain is null or <= 0),
+            ChampsCompletudeBrouillon.Surface);
+        AddIf(
+            string.IsNullOrWhiteSpace(data.EmailAnnonceur)
+                || !new EmailAddressAttribute().IsValid(data.EmailAnnonceur),
+            ChampsCompletudeBrouillon.Email);
+        AddIf(
+            string.IsNullOrWhiteSpace(data.TelephoneAnnonceur)
+                || !new PhoneAttribute().IsValid(data.TelephoneAnnonceur),
+            ChampsCompletudeBrouillon.Telephone);
+        AddIf(data.NombrePhotos <= 0, ChampsCompletudeBrouillon.Photos);
+
+        return new ResultatCompletudeBrouillon(missing);
+
+        void AddIf(bool condition, string field)
+        {
+            if (condition)
+            {
+                missing.Add(field);
+            }
+        }
     }
 
     private static void ValidateIdentityAndBienId(

@@ -310,6 +310,34 @@ public class BienRepository : IBienRepository
         return true;
     }
 
+    public Task<DonneesCompletudeBrouillon?> GetDraftCompletenessDataAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken)
+    {
+        return OwnedDrafts(identityUserId)
+            .AsNoTracking()
+            .Where(b => b.Id == bienId)
+            .Select(b => new DonneesCompletudeBrouillon
+            {
+                TypeBienId = b.TypeBienId,
+                TypeTransactionId = b.TypeTransactionId,
+                Titre = b.Titre,
+                Description = b.Description,
+                Rue = b.Rue,
+                Numero = b.Numero,
+                CodePostal = b.CodePostal,
+                Localite = b.Localite,
+                Prix = b.Prix,
+                SurfaceHabitable = b.SurfaceHab,
+                SurfaceTerrain = b.SurfaceTerrain,
+                EmailAnnonceur = b.Annonceur.IdentityUser.Email,
+                TelephoneAnnonceur = b.Annonceur.Telephone,
+                NombrePhotos = b.Images.Count
+            })
+            .SingleOrDefaultAsync(cancellationToken);
+    }
+
     private IQueryable<BienEntity> OwnedDrafts(string identityUserId)
     {
         return _context.Biens.Where(b =>

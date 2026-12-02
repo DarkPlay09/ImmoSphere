@@ -30,6 +30,11 @@ public interface IBienService
         int bienId,
         CancellationToken cancellationToken);
 
+    Task<ResultatCompletudeBrouillon?> GetDraftCompletenessAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
     public Task<Bien> GetBienByIdAsync(int id, CancellationToken cancellationToken);
 
     public Task<Bien> GetPublishedBienByIdAsync(int id, CancellationToken cancellationToken);

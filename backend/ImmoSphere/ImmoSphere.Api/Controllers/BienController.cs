@@ -132,6 +132,40 @@ public class BienController : ControllerBase
         }
     }
 
+    [HttpGet("{id:int}/brouillon/completude")]
+    [Authorize(
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
+        Roles = AnnonceurRoles)]
+    public async Task<IActionResult> GetDraftCompletenessAsync(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        string? identityUserId = GetIdentityUserId();
+        if (identityUserId is null)
+        {
+            return AuthenticationRequired();
+        }
+
+        try
+        {
+            ResultatCompletudeBrouillon? result =
+                await _bienService.GetDraftCompletenessAsync(
+                    identityUserId,
+                    id,
+                    cancellationToken);
+
+            return result is null
+                ? DraftNotFound()
+                : Ok(new CompletudeBrouillonResponseDto(
+                    result.EstComplet,
+                    result.ChampsManquants));
+        }
+        catch (ArgumentOutOfRangeException exception)
+        {
+            return InvalidDraftRequest(exception);
+        }
+    }
+
     [HttpPut("{id:int}/brouillon")]
     [Authorize(
         AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,

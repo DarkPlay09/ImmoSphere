@@ -33,6 +33,11 @@ public interface IBienRepository
         int bienId,
         CancellationToken cancellationToken);
 
+    Task<DonneesCompletudeBrouillon?> GetDraftCompletenessDataAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
     // Task → opération asynchrone
     // CancellationToken → transmet l'annulation depuis la requête HTTP jusqu'à la BD
     public Task<Bien> GetBienByIdAsync(int id, CancellationToken cancellationToken);
