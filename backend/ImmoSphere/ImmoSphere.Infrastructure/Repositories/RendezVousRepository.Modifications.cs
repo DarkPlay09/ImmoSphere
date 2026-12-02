@@ -20,7 +20,7 @@ public partial class RendezVousRepository
             .Select(r => new
             {
                 ClientId = r.ProposeParId,
-                AnnonceurId = r.Bien != null ? r.Bien.PublieParId : null
+                AnnonceurId = r.Bien != null ? (int?)r.Bien.AnnonceurId : null
             })
             .SingleOrDefaultAsync(cancellationToken)
             ?? throw new KeyNotFoundException("Rendez-vous introuvable.");
@@ -154,7 +154,7 @@ public partial class RendezVousRepository
         }
 
         if (!expirationAutomatique && (demande.DestinataireId != utilisateurId
-            || (utilisateurId != rendezVous.ProposeParId && utilisateurId != bien.PublieParId)))
+            || (utilisateurId != rendezVous.ProposeParId && utilisateurId != bien.AnnonceurId)))
         {
             return StatutTraitementModification.Interdit;
         }

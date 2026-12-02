@@ -509,13 +509,14 @@ public partial class RendezVousRepository : IRendezVousRepository
         }
 
         if (utilisateurId != rendezVous.ProposeParId
-            && utilisateurId != bien.PublieParId)
+            && utilisateurId != bien.AnnonceurId)
         {
             return new(StatutPropositionModification.Interdit);
         }
 
+        var annonceurId = bien.AnnonceurId;
+
         if (rendezVous.ProposeParId is not int clientId
-            || bien.PublieParId is not int annonceurId
             || clientId == annonceurId)
         {
             return new(StatutPropositionModification.EtatInvalide);

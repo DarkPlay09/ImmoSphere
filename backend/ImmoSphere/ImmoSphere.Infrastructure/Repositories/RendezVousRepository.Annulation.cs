@@ -68,7 +68,7 @@ public partial class RendezVousRepository
         }
 
         if (utilisateurId != rendezVous.ProposeParId
-            && utilisateurId != bien.PublieParId)
+            && utilisateurId != bien.AnnonceurId)
         {
             return StatutAnnulationRendezVous.Interdit;
         }
@@ -232,7 +232,7 @@ public partial class RendezVousRepository
 
         var destinataireAnnulationId =
             utilisateurId == rendezVous.ProposeParId
-                ? bien.PublieParId
+                ? bien.AnnonceurId
                 : rendezVous.ProposeParId;
 
         var messageAnnulation = $"""
