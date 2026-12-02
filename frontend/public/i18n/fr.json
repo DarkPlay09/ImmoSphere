@@ -783,7 +783,15 @@
     },
     "details": {
       "title": "Détails du rendez-vous",
-      "close": "Fermer"
+      "close": "Fermer",
+      "subtitle": "Visite immobilière",
+      "dateTime": "Date et horaire",
+      "duration": "Durée estimée",
+      "minutes": "{{count}} min",
+      "method": "Modalité",
+      "onSite": "Visite sur place",
+      "adviceTitle": "Conseils de visite",
+      "adviceDescription": "Préparez vos questions concernant le bien avant votre visite."
     },
     "propertyTypes": {
       "maison": "Maison",
@@ -807,6 +815,78 @@
       "selectedDate": "Rendez-vous du {{date}}",
       "more": "+{{count}} autres",
       "empty": "Aucun rendez-vous pour cette date."
+    },
+    "reschedule": {
+      "title": "Replanifier la visite",
+      "action": "Replanifier",
+      "description": "Sélectionnez un nouveau créneau parmi les disponibilités du bien.",
+      "currentSlot": "Créneau actuel",
+      "newSlot": "Nouveau créneau proposé",
+      "submit": "Proposer ce créneau",
+      "back": "Retour aux détails",
+      "keepOriginal": "Votre rendez-vous initial reste confirmé jusqu’à l’acceptation du nouveau créneau.",
+      "pending": "Modification en attente de réponse",
+      "expires": "Réponse attendue avant le {{date}}",
+      "loadError": "Impossible de charger les demandes de modification.",
+      "successTitle": "Proposition envoyée",
+      "successDescription": "Le nouveau créneau est réservé provisoirement dans l’attente de la réponse de l’autre participant.",
+      "errors": {
+        "generic": "Impossible de proposer la modification.",
+        "pending": "Une modification est déjà en cours.",
+        "deadline": "Ce rendez-vous ne peut plus être replanifié.",
+        "newSlotTooClose": "Le nouveau créneau doit être situé à plus de 24 heures."
+      }
+    },
+    "response": {
+      "sent": "Modification envoyée",
+      "received": "Modification reçue",
+      "waiting": "Votre proposition est en attente de réponse.",
+      "receivedDescription": "L’autre participant souhaite déplacer la visite.",
+      "accept": "Accepter le nouveau créneau",
+      "refuse": "Refuser la modification",
+      "confirmAccept": "Confirmer le nouveau créneau ?",
+      "confirmRefuse": "Refuser le nouveau créneau ?",
+      "acceptHint": "Votre rendez-vous sera déplacé et l’ancien créneau sera libéré.",
+      "refuseHint": "Votre rendez-vous initial restera confirmé.",
+      "confirmAcceptAction": "Confirmer l’acceptation",
+      "confirmRefuseAction": "Confirmer le refus",
+      "Acceptee": "Modification acceptée",
+      "AccepteeMessage": "Le rendez-vous a été déplacé avec succès.",
+      "Refusee": "Modification refusée",
+      "RefuseeMessage": "Le rendez-vous conserve son horaire initial.",
+      "Expiree": "Modification expirée",
+      "Annulee": "Modification annulée",
+      "history": "Dernière modification",
+      "refresh": "Actualiser la demande",
+      "unavailable": "La réponse n’est plus disponible. Actualisez la demande.",
+      "errorExpired": "Cette demande de modification a expiré.",
+      "errorConflict": "La demande a changé. Vérifiez les informations actualisées.",
+      "errorAccess": "Vous n’êtes pas autorisé à répondre à cette demande.",
+      "errorUncertain": "Impossible de confirmer le résultat. Vérifiez les informations actualisées avant de réessayer.",
+      "errorGeneric": "Impossible de traiter la modification."
+    },
+    "cancellation": {
+      "title": "Annuler le rendez-vous",
+      "action": "Annuler le rendez-vous",
+      "appointment": "Rendez-vous concerné",
+      "warningTitle": "Confirmer l’annulation",
+      "warningDescription": "Cette action est définitive. Le créneau réservé sera libéré.",
+      "pendingModification": "La proposition de modification en attente sera également annulée.",
+      "reason": "Motif de l’annulation (facultatif)",
+      "placeholder": "Indiquez la raison de votre annulation...",
+      "confirm": "Confirmer l’annulation",
+      "keep": "Conserver le rendez-vous",
+      "submitting": "Annulation en cours...",
+      "successTitle": "Rendez-vous annulé",
+      "successDescription": "Votre rendez-vous a été annulé et les créneaux réservés ont été libérés.",
+      "errors": {
+        "deadline": "Ce rendez-vous ne peut plus être annulé.",
+        "conflict": "Le rendez-vous a changé. Vérifiez les informations actualisées.",
+        "slotUnavailable": "Impossible de libérer les créneaux réservés.",
+        "reason": "Le motif ne peut pas dépasser 500 caractères.",
+        "uncertain": "Impossible de confirmer le résultat. Vérifiez vos rendez-vous avant de réessayer.",
+        "generic": "Impossible d’annuler le rendez-vous."
+      }
     }
   },
   "management": {

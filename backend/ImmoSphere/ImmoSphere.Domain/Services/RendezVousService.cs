@@ -125,6 +125,26 @@ public class RendezVousService : IRendezVousService
             false,
             cancellationToken);
     }
+    
+    public Task<ResultatPropositionModification> ProposerModificationAsync(
+        string identityUserId,
+        int rendezVousId,
+        int nouvelleDisponibiliteId,
+        CancellationToken cancellationToken = default)
+    {
+        ValidateIdentity(identityUserId);
+
+        ValidateId(rendezVousId, nameof(rendezVousId));
+        ValidateId(
+            nouvelleDisponibiliteId,
+            nameof(nouvelleDisponibiliteId));
+
+        return _rendezVousRepository.ProposerModificationAsync(
+            identityUserId,
+            rendezVousId,
+            nouvelleDisponibiliteId,
+            cancellationToken);
+    }
 
     private async Task<int> GetUtilisateurIdAsync(
         string identityUserId,
@@ -144,6 +164,66 @@ public class RendezVousService : IRendezVousService
         }
 
         return utilisateurId.Value;
+    }
+    
+    public Task<ConsultationModificationsRendezVous> ConsulterModificationsAsync(
+        string identityUserId,
+        int rendezVousId,
+        CancellationToken cancellationToken = default)
+    {
+        ValidateIdentity(identityUserId);
+        ValidateId(rendezVousId, nameof(rendezVousId));
+
+        return _rendezVousRepository.ConsulterModificationsAsync(
+            identityUserId,
+            rendezVousId,
+            cancellationToken);
+    }
+
+    public Task<StatutTraitementModification> TraiterModificationAsync(
+        string identityUserId,
+        int rendezVousId,
+        int modificationId,
+        bool accepter,
+        CancellationToken cancellationToken = default)
+    {
+        ValidateIdentity(identityUserId);
+
+        ValidateId(rendezVousId, nameof(rendezVousId));
+        ValidateId(modificationId, nameof(modificationId));
+
+        return _rendezVousRepository.TraiterModificationAsync(
+            identityUserId,
+            rendezVousId,
+            modificationId,
+            accepter,
+            cancellationToken);
+    }
+    
+    public Task<StatutAnnulationRendezVous> AnnulerAsync(
+        string identityUserId,
+        int rendezVousId,
+        string? motif,
+        CancellationToken cancellationToken = default)
+    {
+        ValidateIdentity(identityUserId);
+        ValidateId(rendezVousId, nameof(rendezVousId));
+
+        motif = string.IsNullOrWhiteSpace(motif)
+            ? null
+            : motif.Trim();
+
+        if (motif is not null && motif.Length > 500)
+        {
+            return Task.FromResult(
+                StatutAnnulationRendezVous.MotifInvalide);
+        }
+
+        return _rendezVousRepository.AnnulerAsync(
+            identityUserId,
+            rendezVousId,
+            motif,
+            cancellationToken);
     }
 
     private static void ValidateIdentity(

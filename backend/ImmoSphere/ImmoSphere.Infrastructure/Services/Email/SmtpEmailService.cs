@@ -55,7 +55,10 @@ public class SmtpEmailService : IEmailService
             HtmlBody = body
         }.ToMessageBody();
 
-        using var smtpClient = new SmtpClient();
+        using var smtpClient = new SmtpClient
+        {
+            Timeout = 10_000
+        };
 
         await smtpClient.ConnectAsync(
             host,

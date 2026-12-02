@@ -23,6 +23,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<AvisEntity> Avis => Set<AvisEntity>();
     public DbSet<VenteEntity> Ventes => Set<VenteEntity>();
     public DbSet<RendezVousEntity> RendezVous => Set<RendezVousEntity>();
+    public DbSet<DemandeModificationRendezVousEntity> DemandesModificationRendezVous => Set<DemandeModificationRendezVousEntity>();
+    public DbSet<NotificationRendezVousEntity> NotificationsRendezVous => Set<NotificationRendezVousEntity>();
     public DbSet<StatutRendezVousEntity> StatutsRendezVous => Set<StatutRendezVousEntity>();
     public DbSet<DisponibiliteEntity> Disponibilites => Set<DisponibiliteEntity>();
     public DbSet<StatutDisponibiliteEntity> StatutsDisponibilite => Set<StatutDisponibiliteEntity>();

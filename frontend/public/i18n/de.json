@@ -783,7 +783,15 @@
     },
     "details": {
       "title": "Termindetails",
-      "close": "Schließen"
+      "close": "Schließen",
+      "subtitle": "Immobilienbesichtigung",
+      "dateTime": "Datum und Uhrzeit",
+      "duration": "Geschätzte Dauer",
+      "minutes": "{{count}} Min.",
+      "method": "Besichtigungsart",
+      "onSite": "Besichtigung vor Ort",
+      "adviceTitle": "Besichtigungstipps",
+      "adviceDescription": "Bereiten Sie Ihre Fragen zur Immobilie vor der Besichtigung vor."
     },
     "propertyTypes": {
       "maison": "Haus",
@@ -807,6 +815,78 @@
       "selectedDate": "Termine am {{date}}",
       "more": "+{{count}} weitere",
       "empty": "Keine Termine an diesem Datum."
+    },
+    "reschedule": {
+      "title": "Besichtigung verschieben",
+      "action": "Verschieben",
+      "description": "Wählen Sie einen neuen Termin aus den verfügbaren Zeitfenstern.",
+      "currentSlot": "Aktueller Termin",
+      "newSlot": "Vorgeschlagener neuer Termin",
+      "submit": "Diesen Termin vorschlagen",
+      "back": "Zurück zu den Details",
+      "keepOriginal": "Ihr ursprünglicher Termin bleibt bestätigt, bis der neue Termin angenommen wird.",
+      "pending": "Änderung wartet auf Antwort",
+      "expires": "Antwort erwartet bis {{date}}",
+      "loadError": "Änderungsanfragen konnten nicht geladen werden.",
+      "successTitle": "Vorschlag gesendet",
+      "successDescription": "Der neue Termin ist bis zur Antwort des anderen Teilnehmers vorläufig reserviert.",
+      "errors": {
+        "generic": "Die Änderung konnte nicht vorgeschlagen werden.",
+        "pending": "Eine Änderungsanfrage ist bereits offen.",
+        "deadline": "Dieser Termin kann nicht mehr verschoben werden.",
+        "newSlotTooClose": "Der neue Termin muss mehr als 24 Stunden in der Zukunft liegen."
+      }
+    },
+    "response": {
+      "sent": "Änderung gesendet",
+      "received": "Änderung erhalten",
+      "waiting": "Ihr Vorschlag wartet auf eine Antwort.",
+      "receivedDescription": "Der andere Teilnehmer möchte die Besichtigung verschieben.",
+      "accept": "Neuen Termin annehmen",
+      "refuse": "Änderung ablehnen",
+      "confirmAccept": "Neuen Termin bestätigen?",
+      "confirmRefuse": "Neuen Termin ablehnen?",
+      "acceptHint": "Ihr Termin wird verschoben und der ursprüngliche Termin freigegeben.",
+      "refuseHint": "Ihr ursprünglicher Termin bleibt bestätigt.",
+      "confirmAcceptAction": "Annahme bestätigen",
+      "confirmRefuseAction": "Ablehnung bestätigen",
+      "Acceptee": "Änderung angenommen",
+      "AccepteeMessage": "Der Termin wurde erfolgreich verschoben.",
+      "Refusee": "Änderung abgelehnt",
+      "RefuseeMessage": "Der ursprüngliche Termin bleibt bestehen.",
+      "Expiree": "Änderung abgelaufen",
+      "Annulee": "Änderung storniert",
+      "history": "Letzte Änderung",
+      "refresh": "Anfrage aktualisieren",
+      "unavailable": "Eine Antwort ist nicht mehr möglich. Aktualisieren Sie die Anfrage.",
+      "errorExpired": "Diese Änderungsanfrage ist abgelaufen.",
+      "errorConflict": "Die Anfrage wurde geändert. Prüfen Sie die aktualisierten Informationen.",
+      "errorAccess": "Sie sind nicht berechtigt, auf diese Anfrage zu antworten.",
+      "errorUncertain": "Das Ergebnis konnte nicht bestätigt werden. Prüfen Sie die aktualisierten Informationen vor einem erneuten Versuch.",
+      "errorGeneric": "Die Änderung konnte nicht verarbeitet werden."
+    },
+    "cancellation": {
+      "title": "Termin absagen",
+      "action": "Termin absagen",
+      "appointment": "Betroffener Termin",
+      "warningTitle": "Absage bestätigen",
+      "warningDescription": "Diese Aktion ist endgültig. Der reservierte Termin wird freigegeben.",
+      "pendingModification": "Die ausstehende Änderungsanfrage wird ebenfalls storniert.",
+      "reason": "Grund der Absage (optional)",
+      "placeholder": "Geben Sie den Grund für Ihre Absage ein...",
+      "confirm": "Absage bestätigen",
+      "keep": "Termin beibehalten",
+      "submitting": "Termin wird abgesagt...",
+      "successTitle": "Termin abgesagt",
+      "successDescription": "Ihr Termin wurde abgesagt und die reservierten Zeitfenster wurden freigegeben.",
+      "errors": {
+        "deadline": "Dieser Termin kann nicht mehr abgesagt werden.",
+        "conflict": "Der Termin wurde geändert. Prüfen Sie die aktualisierten Informationen.",
+        "slotUnavailable": "Die reservierten Zeitfenster konnten nicht freigegeben werden.",
+        "reason": "Der Grund darf maximal 500 Zeichen enthalten.",
+        "uncertain": "Das Ergebnis konnte nicht bestätigt werden. Prüfen Sie Ihre Termine vor einem erneuten Versuch.",
+        "generic": "Der Termin konnte nicht abgesagt werden."
+      }
     }
   },
   "management": {
