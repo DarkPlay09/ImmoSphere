@@ -8,5 +8,13 @@ public enum StatutChangementEtatBien
     EtatIncompatible,
     EtatIdentique,
     DateFinOptionInvalide,
-    DateFinOptionNonAutorisee
+    DateFinOptionNonAutorisee,
+    Consulte,
+    Modifie,
+    Introuvable,
+    Interdit,
+    UtilisateurIntrouvable,
+    AnnonceNonEligible,
+    EtatReferenceIntrouvable,
+    ClotureNonDisponible
 }
