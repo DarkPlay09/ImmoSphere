@@ -75,6 +75,264 @@ public class BienRepository : IBienRepository
             entity.Id);
     }
 
+    public async Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
+        string identityUserId,
+        CancellationToken cancellationToken)
+    {
+        return await OwnedDrafts(identityUserId)
+            .AsNoTracking()
+            .OrderByDescending(b => b.Id)
+            .Select(b => new BrouillonBienResume
+            {
+                Id = b.Id,
+                Titre = b.Titre,
+                TypeBienId = b.TypeBienId,
+                TypeBien = b.TypeBien.Libelle,
+                TypeTransactionId = b.TypeTransactionId,
+                TypeTransaction = b.TypeTransaction.Libelle,
+                Prix = b.Prix,
+                Localite = b.Localite,
+                ImagePrincipale = b.Images
+                    .OrderBy(i => i.Ordre)
+                    .Select(i => i.Chemin)
+                    .FirstOrDefault()
+            })
+            .ToListAsync(cancellationToken);
+    }
+
+    public Task<BrouillonBienDetail?> GetDraftAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken)
+    {
+        return OwnedDrafts(identityUserId)
+            .AsNoTracking()
+            .Where(b => b.Id == bienId)
+            .Select(b => new BrouillonBienDetail
+            {
+                Id = b.Id,
+                Titre = b.Titre,
+                Description = b.Description,
+                Rue = b.Rue,
+                Numero = b.Numero,
+                Boite = b.Boite,
+                CodePostal = b.CodePostal,
+                Localite = b.Localite,
+                AnneeConstruction = b.AnneeConstr,
+                ConsommationEnergie = b.ConsEnergie,
+                NumeroPeb = b.NumPeb,
+                Prix = b.Prix,
+                Etage = b.Etage,
+                SurfaceHabitable = b.SurfaceHab,
+                SurfaceJardin = b.SurfaceJard,
+                SurfaceTerrain = b.SurfaceTerrain,
+                SurfaceTerrasse = b.SurfaceTerrasse,
+                NombreChambres = b.NbChambres,
+                NombreSallesDeBain = b.NbSdb,
+                NombreToilettes = b.NbToilettes,
+                NombreEtages = b.NbEtage,
+                Garage = b.AGarage,
+                Parking = b.AParking,
+                Jardin = b.AJardin,
+                Terrasse = b.ATerrasse,
+                Balcon = b.ABalcon,
+                Cave = b.ACave,
+                Grenier = b.AGrenier,
+                Ascenseur = b.AAscenseur,
+                Piscine = b.APiscine,
+                Cheminee = b.ACheminee,
+                AdresseConfidentielle = b.EstAdresseConfidentielle,
+                TypeBienId = b.TypeBienId,
+                TypeTransactionId = b.TypeTransactionId,
+                PebBienId = b.PebBienId,
+                EtatId = b.EtatId,
+                EtatVenteId = b.EtatVenteId,
+                TypeConfigurationId = b.TypeConfigurationId,
+                ProvinceId = b.ProvinceId,
+                TypeChauffageId = b.TypeChauffageId
+            })
+            .SingleOrDefaultAsync(cancellationToken);
+    }
+
+    public async Task<StatutModificationBrouillonBien> UpdateDraftAsync(
+        string identityUserId,
+        int bienId,
+        ModificationBrouillonBien modification,
+        CancellationToken cancellationToken)
+    {
+        BienEntity? entity = await OwnedDrafts(identityUserId)
+            .SingleOrDefaultAsync(b => b.Id == bienId, cancellationToken);
+
+        if (entity is null)
+        {
+            return StatutModificationBrouillonBien.Introuvable;
+        }
+
+        if (!await _context.TypesBien.AnyAsync(
+                t => t.Id == modification.TypeBienId,
+                cancellationToken))
+        {
+            return StatutModificationBrouillonBien.TypeBienIntrouvable;
+        }
+
+        if (!await _context.TypesTransaction.AnyAsync(
+                t => t.Id == modification.TypeTransactionId,
+                cancellationToken))
+        {
+            return StatutModificationBrouillonBien.TypeTransactionIntrouvable;
+        }
+
+        if (!await OptionalReferenceExistsAsync(
+                _context.PebBiens,
+                modification.PebBienId,
+                cancellationToken))
+        {
+            return StatutModificationBrouillonBien.PebIntrouvable;
+        }
+
+        if (!await OptionalReferenceExistsAsync(
+                _context.Etats,
+                modification.EtatId,
+                cancellationToken))
+        {
+            return StatutModificationBrouillonBien.EtatIntrouvable;
+        }
+
+        if (!await OptionalReferenceExistsAsync(
+                _context.EtatsVente,
+                modification.EtatVenteId,
+                cancellationToken))
+        {
+            return StatutModificationBrouillonBien.EtatVenteIntrouvable;
+        }
+
+        if (!await OptionalReferenceExistsAsync(
+                _context.TypesConfiguration,
+                modification.TypeConfigurationId,
+                cancellationToken))
+        {
+            return StatutModificationBrouillonBien.TypeConfigurationIntrouvable;
+        }
+
+        if (!await OptionalReferenceExistsAsync(
+                _context.Provinces,
+                modification.ProvinceId,
+                cancellationToken))
+        {
+            return StatutModificationBrouillonBien.ProvinceIntrouvable;
+        }
+
+        if (!await OptionalReferenceExistsAsync(
+                _context.TypesChauffage,
+                modification.TypeChauffageId,
+                cancellationToken))
+        {
+            return StatutModificationBrouillonBien.TypeChauffageIntrouvable;
+        }
+
+        entity.Titre = modification.Titre;
+        entity.Description = modification.Description;
+        entity.Rue = modification.Rue;
+        entity.Numero = modification.Numero;
+        entity.Boite = modification.Boite;
+        entity.CodePostal = modification.CodePostal;
+        entity.Localite = modification.Localite;
+        entity.AnneeConstr = modification.AnneeConstruction;
+        entity.ConsEnergie = modification.ConsommationEnergie;
+        entity.NumPeb = modification.NumeroPeb;
+        entity.Prix = modification.Prix;
+        entity.Etage = modification.Etage;
+        entity.SurfaceHab = modification.SurfaceHabitable;
+        entity.SurfaceJard = modification.SurfaceJardin;
+        entity.SurfaceTerrain = modification.SurfaceTerrain;
+        entity.SurfaceTerrasse = modification.SurfaceTerrasse;
+        entity.NbChambres = modification.NombreChambres;
+        entity.NbSdb = modification.NombreSallesDeBain;
+        entity.NbToilettes = modification.NombreToilettes;
+        entity.NbEtage = modification.NombreEtages;
+        entity.AGarage = modification.Garage;
+        entity.AParking = modification.Parking;
+        entity.AJardin = modification.Jardin;
+        entity.ATerrasse = modification.Terrasse;
+        entity.ABalcon = modification.Balcon;
+        entity.ACave = modification.Cave;
+        entity.AGrenier = modification.Grenier;
+        entity.AAscenseur = modification.Ascenseur;
+        entity.APiscine = modification.Piscine;
+        entity.ACheminee = modification.Cheminee;
+        entity.EstAdresseConfidentielle = modification.AdresseConfidentielle;
+        entity.TypeBienId = modification.TypeBienId;
+        entity.TypeTransactionId = modification.TypeTransactionId;
+        entity.PebBienId = modification.PebBienId;
+        entity.EtatId = modification.EtatId;
+        entity.EtatVenteId = modification.EtatVenteId;
+        entity.TypeConfigurationId = modification.TypeConfigurationId;
+        entity.ProvinceId = modification.ProvinceId;
+        entity.TypeChauffageId = modification.TypeChauffageId;
+
+        // Ces valeurs sont volontairement conservées côté serveur.
+        entity.StatutPublication = StatutAnnonce.Brouillon;
+        entity.DatePublication = null;
+
+        await _context.SaveChangesAsync(cancellationToken);
+        return StatutModificationBrouillonBien.Modifie;
+    }
+
+    public async Task<bool> DeleteDraftAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken)
+    {
+        BienEntity? entity = await OwnedDrafts(identityUserId)
+            .Include(b => b.Images)
+            .Include(b => b.Vues360)
+            .Include(b => b.RendezVous)
+            .Include(b => b.Disponibilites)
+            .Include(b => b.Favoris)
+            .Include(b => b.InformationsAnnexes)
+            .SingleOrDefaultAsync(b => b.Id == bienId, cancellationToken);
+
+        if (entity is null)
+        {
+            return false;
+        }
+
+        _context.Images.RemoveRange(entity.Images);
+        _context.Vues360.RemoveRange(entity.Vues360);
+        _context.RendezVous.RemoveRange(entity.RendezVous);
+        _context.Disponibilites.RemoveRange(entity.Disponibilites);
+        _context.Favoris.RemoveRange(entity.Favoris);
+        _context.BiensInformationsAnnexes.RemoveRange(
+            entity.InformationsAnnexes);
+        _context.Biens.Remove(entity);
+
+        await _context.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
+    private IQueryable<BienEntity> OwnedDrafts(string identityUserId)
+    {
+        return _context.Biens.Where(b =>
+            b.StatutPublication == StatutAnnonce.Brouillon
+            && b.Annonceur.IdentityUserId == identityUserId);
+    }
+
+    private static Task<bool> OptionalReferenceExistsAsync<TEntity>(
+        DbSet<TEntity> set,
+        int? id,
+        CancellationToken cancellationToken)
+        where TEntity : class
+    {
+        if (id is null)
+        {
+            return Task.FromResult(true);
+        }
+
+        return set.AnyAsync(
+            entity => EF.Property<int>(entity, "Id") == id.Value,
+            cancellationToken);
+    }
+
     public async Task<Bien> GetBienByIdAsync(int id, CancellationToken cancellationToken)
     {
         var entity = await BuildBienDetailQuery()

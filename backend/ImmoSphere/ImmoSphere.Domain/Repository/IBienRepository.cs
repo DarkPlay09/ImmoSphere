@@ -13,6 +13,26 @@ public interface IBienRepository
         int typeTransactionId,
         CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
+        string identityUserId,
+        CancellationToken cancellationToken);
+
+    Task<BrouillonBienDetail?> GetDraftAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
+    Task<StatutModificationBrouillonBien> UpdateDraftAsync(
+        string identityUserId,
+        int bienId,
+        ModificationBrouillonBien modification,
+        CancellationToken cancellationToken);
+
+    Task<bool> DeleteDraftAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
     // Task → opération asynchrone
     // CancellationToken → transmet l'annulation depuis la requête HTTP jusqu'à la BD
     public Task<Bien> GetBienByIdAsync(int id, CancellationToken cancellationToken);

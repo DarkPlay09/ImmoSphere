@@ -14,6 +14,11 @@ namespace ImmoSphere.Api.Controllers;
 [Route("api/biens")]
 public class BienController : ControllerBase
 {
+    private const string AnnonceurRoles =
+        RoleNames.ProprietaireParticulier + ","
+        + RoleNames.AgentImmobilier + ","
+        + RoleNames.AgentGestionnaire;
+
     private readonly IBienService _bienService;
 
     public BienController(IBienService bienService)
@@ -28,9 +33,7 @@ public class BienController : ControllerBase
     [HttpPost]
     [Authorize(
         AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
-        Roles = RoleNames.ProprietaireParticulier + ","
-            + RoleNames.AgentImmobilier + ","
-            + RoleNames.AgentGestionnaire)]
+        Roles = AnnonceurRoles)]
     public async Task<IActionResult> CreateDraftAsync(
         [FromBody] CreationBrouillonBienRequestDto request,
         CancellationToken cancellationToken)
@@ -65,6 +68,128 @@ public class BienController : ControllerBase
                 code = "invalid_identifier",
                 message = exception.Message
             });
+        }
+    }
+
+    [HttpGet("mes-brouillons")]
+    [Authorize(
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
+        Roles = AnnonceurRoles)]
+    public async Task<IActionResult> GetMyDraftsAsync(
+        CancellationToken cancellationToken)
+    {
+        string? identityUserId = GetIdentityUserId();
+        if (identityUserId is null)
+        {
+            return AuthenticationRequired();
+        }
+
+        IReadOnlyList<BrouillonBienResume> drafts =
+            await _bienService.GetMyDraftsAsync(
+                identityUserId,
+                cancellationToken);
+
+        return Ok(drafts.Select(d => new BrouillonBienResumeDto(
+            d.Id,
+            d.Titre,
+            d.TypeBienId,
+            d.TypeBien,
+            d.TypeTransactionId,
+            d.TypeTransaction,
+            d.Prix,
+            d.Localite,
+            d.ImagePrincipale)));
+    }
+
+    [HttpGet("{id:int}/brouillon")]
+    [Authorize(
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
+        Roles = AnnonceurRoles)]
+    public async Task<IActionResult> GetDraftAsync(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        string? identityUserId = GetIdentityUserId();
+        if (identityUserId is null)
+        {
+            return AuthenticationRequired();
+        }
+
+        try
+        {
+            BrouillonBienDetail? draft = await _bienService.GetDraftAsync(
+                identityUserId,
+                id,
+                cancellationToken);
+
+            return draft is null
+                ? DraftNotFound()
+                : Ok(ToDraftDetailDto(draft));
+        }
+        catch (ArgumentOutOfRangeException exception)
+        {
+            return InvalidDraftRequest(exception);
+        }
+    }
+
+    [HttpPut("{id:int}/brouillon")]
+    [Authorize(
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
+        Roles = AnnonceurRoles)]
+    public async Task<IActionResult> UpdateDraftAsync(
+        int id,
+        [FromBody] ModificationBrouillonBienRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        string? identityUserId = GetIdentityUserId();
+        if (identityUserId is null)
+        {
+            return AuthenticationRequired();
+        }
+
+        try
+        {
+            StatutModificationBrouillonBien result =
+                await _bienService.UpdateDraftAsync(
+                    identityUserId,
+                    id,
+                    ToDraftModification(request),
+                    cancellationToken);
+
+            return MapDraftUpdateResult(result);
+        }
+        catch (ArgumentException exception)
+        {
+            return InvalidDraftRequest(exception);
+        }
+    }
+
+    [HttpDelete("{id:int}/brouillon")]
+    [Authorize(
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
+        Roles = AnnonceurRoles)]
+    public async Task<IActionResult> DeleteDraftAsync(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        string? identityUserId = GetIdentityUserId();
+        if (identityUserId is null)
+        {
+            return AuthenticationRequired();
+        }
+
+        try
+        {
+            bool deleted = await _bienService.DeleteDraftAsync(
+                identityUserId,
+                id,
+                cancellationToken);
+
+            return deleted ? NoContent() : DraftNotFound();
+        }
+        catch (ArgumentOutOfRangeException exception)
+        {
+            return InvalidDraftRequest(exception);
         }
     }
     
@@ -185,6 +310,181 @@ public class BienController : ControllerBase
 
             _ => throw new InvalidOperationException(
                 "Résultat de création inattendu.")
+        };
+    }
+
+    private string? GetIdentityUserId()
+    {
+        string? identityUserId = User.FindFirst(
+            JwtRegisteredClaimNames.Sub)?.Value;
+
+        return string.IsNullOrWhiteSpace(identityUserId)
+            ? null
+            : identityUserId;
+    }
+
+    private IActionResult AuthenticationRequired()
+    {
+        return Unauthorized(new
+        {
+            code = "authentication_required",
+            message = "Session invalide."
+        });
+    }
+
+    private IActionResult DraftNotFound()
+    {
+        return NotFound(new
+        {
+            code = "draft_not_found",
+            message = "Le brouillon est introuvable."
+        });
+    }
+
+    private IActionResult InvalidDraftRequest(Exception exception)
+    {
+        return BadRequest(new
+        {
+            code = "invalid_draft_data",
+            message = exception.Message
+        });
+    }
+
+    private IActionResult MapDraftUpdateResult(
+        StatutModificationBrouillonBien result)
+    {
+        return result switch
+        {
+            StatutModificationBrouillonBien.Modifie => NoContent(),
+            StatutModificationBrouillonBien.Introuvable => DraftNotFound(),
+            StatutModificationBrouillonBien.TypeBienIntrouvable =>
+                ReferenceNotFound("property_type_not_found", "type de bien"),
+            StatutModificationBrouillonBien.TypeTransactionIntrouvable =>
+                ReferenceNotFound(
+                    "transaction_type_not_found",
+                    "type de transaction"),
+            StatutModificationBrouillonBien.PebIntrouvable =>
+                ReferenceNotFound("peb_not_found", "PEB"),
+            StatutModificationBrouillonBien.EtatIntrouvable =>
+                ReferenceNotFound("property_state_not_found", "état"),
+            StatutModificationBrouillonBien.EtatVenteIntrouvable =>
+                ReferenceNotFound("sale_state_not_found", "état de vente"),
+            StatutModificationBrouillonBien.TypeConfigurationIntrouvable =>
+                ReferenceNotFound(
+                    "configuration_type_not_found",
+                    "type de configuration"),
+            StatutModificationBrouillonBien.ProvinceIntrouvable =>
+                ReferenceNotFound("province_not_found", "province"),
+            StatutModificationBrouillonBien.TypeChauffageIntrouvable =>
+                ReferenceNotFound(
+                    "heating_type_not_found",
+                    "type de chauffage"),
+            _ => throw new InvalidOperationException(
+                "Résultat de modification inattendu.")
+        };
+    }
+
+    private IActionResult ReferenceNotFound(string code, string reference)
+    {
+        return NotFound(new
+        {
+            code,
+            message = $"Le {reference} est introuvable."
+        });
+    }
+
+    private static BrouillonBienDetailResponseDto ToDraftDetailDto(
+        BrouillonBienDetail draft)
+    {
+        return new BrouillonBienDetailResponseDto
+        {
+            Id = draft.Id,
+            Titre = draft.Titre,
+            Description = draft.Description,
+            Rue = draft.Rue,
+            Numero = draft.Numero,
+            Boite = draft.Boite,
+            CodePostal = draft.CodePostal,
+            Localite = draft.Localite,
+            AnneeConstruction = draft.AnneeConstruction,
+            ConsommationEnergie = draft.ConsommationEnergie,
+            NumeroPeb = draft.NumeroPeb,
+            Prix = draft.Prix,
+            Etage = draft.Etage,
+            SurfaceHabitable = draft.SurfaceHabitable,
+            SurfaceJardin = draft.SurfaceJardin,
+            SurfaceTerrain = draft.SurfaceTerrain,
+            SurfaceTerrasse = draft.SurfaceTerrasse,
+            NombreChambres = draft.NombreChambres,
+            NombreSallesDeBain = draft.NombreSallesDeBain,
+            NombreToilettes = draft.NombreToilettes,
+            NombreEtages = draft.NombreEtages,
+            Garage = draft.Garage,
+            Parking = draft.Parking,
+            Jardin = draft.Jardin,
+            Terrasse = draft.Terrasse,
+            Balcon = draft.Balcon,
+            Cave = draft.Cave,
+            Grenier = draft.Grenier,
+            Ascenseur = draft.Ascenseur,
+            Piscine = draft.Piscine,
+            Cheminee = draft.Cheminee,
+            AdresseConfidentielle = draft.AdresseConfidentielle,
+            TypeBienId = draft.TypeBienId,
+            TypeTransactionId = draft.TypeTransactionId,
+            PebBienId = draft.PebBienId,
+            EtatId = draft.EtatId,
+            EtatVenteId = draft.EtatVenteId,
+            TypeConfigurationId = draft.TypeConfigurationId,
+            ProvinceId = draft.ProvinceId,
+            TypeChauffageId = draft.TypeChauffageId
+        };
+    }
+
+    private static ModificationBrouillonBien ToDraftModification(
+        ModificationBrouillonBienRequestDto request)
+    {
+        return new ModificationBrouillonBien
+        {
+            Titre = request.Titre,
+            Description = request.Description,
+            Rue = request.Rue,
+            Numero = request.Numero,
+            Boite = request.Boite,
+            CodePostal = request.CodePostal,
+            Localite = request.Localite,
+            AnneeConstruction = request.AnneeConstruction,
+            ConsommationEnergie = request.ConsommationEnergie,
+            NumeroPeb = request.NumeroPeb,
+            Prix = request.Prix,
+            Etage = request.Etage,
+            SurfaceHabitable = request.SurfaceHabitable,
+            SurfaceJardin = request.SurfaceJardin,
+            SurfaceTerrain = request.SurfaceTerrain,
+            SurfaceTerrasse = request.SurfaceTerrasse,
+            NombreChambres = request.NombreChambres,
+            NombreSallesDeBain = request.NombreSallesDeBain,
+            NombreToilettes = request.NombreToilettes,
+            NombreEtages = request.NombreEtages,
+            Garage = request.Garage,
+            Parking = request.Parking,
+            Jardin = request.Jardin,
+            Terrasse = request.Terrasse,
+            Balcon = request.Balcon,
+            Cave = request.Cave,
+            Grenier = request.Grenier,
+            Ascenseur = request.Ascenseur,
+            Piscine = request.Piscine,
+            Cheminee = request.Cheminee,
+            AdresseConfidentielle = request.AdresseConfidentielle,
+            TypeBienId = request.TypeBienId,
+            TypeTransactionId = request.TypeTransactionId,
+            PebBienId = request.PebBienId,
+            EtatId = request.EtatId,
+            EtatVenteId = request.EtatVenteId,
+            TypeConfigurationId = request.TypeConfigurationId,
+            ProvinceId = request.ProvinceId,
+            TypeChauffageId = request.TypeChauffageId
         };
     }
 }
