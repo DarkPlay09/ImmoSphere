@@ -152,9 +152,11 @@ public sealed class EtatCommercialBienController(
                     (500, "commercial_status_not_configured",
                         "L'état commercial n'est pas configuré."),
 
-                StatutChangementEtatBien.ClotureNonDisponible =>
-                    (409, "commercial_closure_not_available",
-                        "La clôture commerciale n'est pas encore disponible."),
+                StatutChangementEtatBien.ClotureIncoherente =>
+                    (409, "commercial_closure_conflict",
+                        "Impossible de clôturer le bien en raison "
+                        + "d'une incohérence dans les rendez-vous "
+                        + "ou les disponibilités associés."),
 
                 _ => throw new InvalidOperationException(
                     "Résultat inattendu du changement d'état.")

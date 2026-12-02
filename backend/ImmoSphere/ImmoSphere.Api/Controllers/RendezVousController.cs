@@ -373,6 +373,13 @@ public sealed class RendezVousController : ControllerBase
                         message = "Vous ne pouvez pas réserver "
                             + "une visite de votre propre bien."
                     }),
+            
+            StatutCreationRendezVous.BienIndisponible =>
+                Conflict(new
+                {
+                    code = "property_unavailable",
+                    message = "Ce bien n'est plus disponible à la visite."
+                }),
 
             _ => throw new InvalidOperationException(
                 "Résultat de création inattendu.")

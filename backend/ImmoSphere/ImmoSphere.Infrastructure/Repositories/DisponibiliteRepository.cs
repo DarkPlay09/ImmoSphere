@@ -1,4 +1,4 @@
-﻿using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -33,6 +33,11 @@ public class DisponibiliteRepository : IDisponibiliteRepository
                 disponibilite.BienId == bienId
                 && disponibilite.Bien != null
                 && disponibilite.Bien.StatutPublication == StatutAnnonce.Publiee
+                && (disponibilite.Bien.EtatVente == null
+                    || disponibilite.Bien.EtatVente.Libelle == EtatsCommerciauxBien.Disponible
+                    || disponibilite.Bien.EtatVente.Libelle == EtatsCommerciauxBien.SousOption
+                    || disponibilite.Bien.EtatVente.Libelle == "À vendre"
+                    || disponibilite.Bien.EtatVente.Libelle == "À louer")
                 && disponibilite.StatutDisponibilite != null
                 && disponibilite.StatutDisponibilite.Libelle == StatutsDisponibilite.Libre
                 && disponibilite.Date >= dateLocale

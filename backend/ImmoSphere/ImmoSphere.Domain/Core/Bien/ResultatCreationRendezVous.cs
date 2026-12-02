@@ -4,6 +4,7 @@ public enum StatutCreationRendezVous
 {
     Cree,
     BienIntrouvable,
+    BienIndisponible,
     CreneauIntrouvable,
     CreneauIndisponible,
     DemandeurIntrouvable,

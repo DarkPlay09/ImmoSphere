@@ -221,6 +221,11 @@ public partial class RendezVousRepository
 
         if (!expiree && accepter == true)
         {
+            if (!await AutoriseVisitesAsync(bien.Id, cancellationToken))
+            {
+                return StatutTraitementModification.EtatInvalide;
+            }
+
             if (rendezVous.StatutRendezVous?.Libelle != StatutsRendezVous.Accepte
                 || rendezVous.DisponibiliteId != demande.AncienneDisponibiliteId
                 || rendezVous.DateHeure != demande.AncienneDateHeureUtc

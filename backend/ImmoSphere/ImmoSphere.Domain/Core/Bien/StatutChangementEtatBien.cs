@@ -16,5 +16,5 @@ public enum StatutChangementEtatBien
     UtilisateurIntrouvable,
     AnnonceNonEligible,
     EtatReferenceIntrouvable,
-    ClotureNonDisponible
+    ClotureIncoherente
 }

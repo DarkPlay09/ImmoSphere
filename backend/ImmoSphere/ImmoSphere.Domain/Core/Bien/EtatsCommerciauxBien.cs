@@ -27,7 +27,12 @@ public static class EtatsCommerciauxBien
 
     public static string? Normaliser(string? etat)
     {
-        return etat?.Trim() switch
+        if (etat is null)
+        {
+            return Disponible;
+        }
+
+        return etat.Trim() switch
         {
             "À vendre" => Disponible,
             "À louer" => Disponible,
