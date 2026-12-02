@@ -11,6 +11,121 @@ namespace ImmoSphere.Infrastructure.Tests.Repositories;
 public sealed class BienRepositoryTest
 {
     [TestMethod]
+    public async Task CreateDraftShouldPersistServerControlledValues()
+    {
+        await using var context = CreateContext();
+        context.Utilisateurs.Add(new UtilisateurEntity
+        {
+            Id = 7,
+            IdentityUserId = "identity-user-42",
+            Nom = "Dupont",
+            Prenom = "Léa"
+        });
+        context.TypesBien.Add(new TypeBienEntity
+        {
+            Id = 3,
+            Libelle = "Maison"
+        });
+        context.TypesTransaction.Add(new TypeTransactionEntity
+        {
+            Id = 5,
+            Libelle = "Vente"
+        });
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        ResultatCreationBrouillonBien result =
+            await repository.CreateDraftAsync(
+                "identity-user-42",
+                3,
+                5,
+                CancellationToken.None);
+
+        Assert.AreEqual(StatutCreationBrouillonBien.Cree, result.Statut);
+        Assert.IsNotNull(result.BienId);
+        BienEntity entity = await context.Biens.SingleAsync();
+        Assert.AreEqual(7, entity.AnnonceurId);
+        Assert.AreEqual(3, entity.TypeBienId);
+        Assert.AreEqual(5, entity.TypeTransactionId);
+        Assert.AreEqual(StatutAnnonce.Brouillon, entity.StatutPublication);
+        Assert.IsNull(entity.DatePublication);
+    }
+
+    [TestMethod]
+    public async Task CreateDraftShouldRejectUnknownUserProfile()
+    {
+        await using var context = CreateContext();
+        var repository = CreateRepository(context);
+
+        ResultatCreationBrouillonBien result =
+            await repository.CreateDraftAsync(
+                "unknown-identity",
+                1,
+                1,
+                CancellationToken.None);
+
+        Assert.AreEqual(
+            StatutCreationBrouillonBien.UtilisateurIntrouvable,
+            result.Statut);
+        Assert.AreEqual(0, await context.Biens.CountAsync());
+    }
+
+    [TestMethod]
+    public async Task CreateDraftShouldRejectUnknownPropertyType()
+    {
+        await using var context = CreateContext();
+        context.Utilisateurs.Add(new UtilisateurEntity
+        {
+            Id = 7,
+            IdentityUserId = "identity-user-42"
+        });
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        ResultatCreationBrouillonBien result =
+            await repository.CreateDraftAsync(
+                "identity-user-42",
+                404,
+                1,
+                CancellationToken.None);
+
+        Assert.AreEqual(
+            StatutCreationBrouillonBien.TypeBienIntrouvable,
+            result.Statut);
+        Assert.AreEqual(0, await context.Biens.CountAsync());
+    }
+
+    [TestMethod]
+    public async Task CreateDraftShouldRejectUnknownTransactionType()
+    {
+        await using var context = CreateContext();
+        context.Utilisateurs.Add(new UtilisateurEntity
+        {
+            Id = 7,
+            IdentityUserId = "identity-user-42"
+        });
+        context.TypesBien.Add(new TypeBienEntity
+        {
+            Id = 3,
+            Libelle = "Maison"
+        });
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        ResultatCreationBrouillonBien result =
+            await repository.CreateDraftAsync(
+                "identity-user-42",
+                3,
+                404,
+                CancellationToken.None);
+
+        Assert.AreEqual(
+            StatutCreationBrouillonBien.TypeTransactionIntrouvable,
+            result.Statut);
+        Assert.AreEqual(0, await context.Biens.CountAsync());
+    }
+
+    [TestMethod]
     public async Task PublishedBienShouldBeReturned()
     {
         await using var context = CreateContext();

@@ -1,7 +1,10 @@
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 using ImmoSphere.Api.Controllers;
 using ImmoSphere.Api.Dtos.Biens;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Services.Interfaces;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ImmoSphere.Api.Tests.Controllers;
@@ -9,6 +12,82 @@ namespace ImmoSphere.Api.Tests.Controllers;
 [TestClass]
 public sealed class BienControllerTest
 {
+    [TestMethod]
+    public async Task CreateDraftShouldReturnCreatedWithServerStatus()
+    {
+        var service = new StubBienService(
+            new Bien(),
+            new ResultatCreationBrouillonBien(
+                StatutCreationBrouillonBien.Cree,
+                73));
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+        using var cancellation = new CancellationTokenSource();
+
+        IActionResult action = await controller.CreateDraftAsync(
+            new CreationBrouillonBienRequestDto
+            {
+                TypeBienId = 3,
+                TypeTransactionId = 5
+            },
+            cancellation.Token);
+
+        var created = action as ObjectResult;
+        Assert.IsNotNull(created);
+        Assert.AreEqual(StatusCodes.Status201Created, created.StatusCode);
+        var response = created.Value as CreationBrouillonBienResponseDto;
+        Assert.IsNotNull(response);
+        Assert.AreEqual(73, response.Id);
+        Assert.AreEqual("Brouillon", response.StatutPublication);
+        Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
+        Assert.AreEqual(3, service.ReceivedTypeBienId);
+        Assert.AreEqual(5, service.ReceivedTypeTransactionId);
+        Assert.AreEqual(cancellation.Token, service.ReceivedToken);
+    }
+
+    [TestMethod]
+    public async Task CreateDraftWithoutIdentityShouldReturnUnauthorized()
+    {
+        var service = new StubBienService(new Bien());
+        var controller = ControllerWithIdentity(service, null);
+
+        IActionResult action = await controller.CreateDraftAsync(
+            new CreationBrouillonBienRequestDto
+            {
+                TypeBienId = 1,
+                TypeTransactionId = 1
+            },
+            CancellationToken.None);
+
+        Assert.IsInstanceOfType<UnauthorizedObjectResult>(action);
+        Assert.AreEqual(0, service.CreateDraftCallCount);
+    }
+
+    [TestMethod]
+    [DataRow(StatutCreationBrouillonBien.UtilisateurIntrouvable, 403)]
+    [DataRow(StatutCreationBrouillonBien.TypeBienIntrouvable, 404)]
+    [DataRow(StatutCreationBrouillonBien.TypeTransactionIntrouvable, 404)]
+    public async Task CreateDraftShouldMapFailureResult(
+        StatutCreationBrouillonBien statut,
+        int expectedStatusCode)
+    {
+        var service = new StubBienService(
+            new Bien(),
+            new ResultatCreationBrouillonBien(statut));
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+
+        IActionResult action = await controller.CreateDraftAsync(
+            new CreationBrouillonBienRequestDto
+            {
+                TypeBienId = 1,
+                TypeTransactionId = 1
+            },
+            CancellationToken.None);
+
+        var result = action as ObjectResult;
+        Assert.IsNotNull(result);
+        Assert.AreEqual(expectedStatusCode, result.StatusCode);
+    }
+
     [TestMethod]
     public async Task PublishedBienShouldReturnOkWithMappedDetail()
     {
@@ -72,28 +151,87 @@ public sealed class BienControllerTest
         };
     }
 
+    private static BienController ControllerWithIdentity(
+        IBienService service,
+        string? identityUserId)
+    {
+        var controller = new BienController(service);
+        Claim[] claims = identityUserId is null
+            ? []
+            : [new Claim(JwtRegisteredClaimNames.Sub, identityUserId)];
+
+        controller.ControllerContext = new ControllerContext
+        {
+            HttpContext = new DefaultHttpContext
+            {
+                User = new ClaimsPrincipal(
+                    new ClaimsIdentity(claims, "Test"))
+            }
+        };
+
+        return controller;
+    }
+
     private sealed class StubBienService : IBienService
     {
         private readonly Bien? _bien;
         private readonly Exception? _publishedException;
 
+        private readonly ResultatCreationBrouillonBien _draftResult;
+
         public StubBienService(Bien bien)
         {
             _bien = bien;
+            _draftResult = new ResultatCreationBrouillonBien(
+                StatutCreationBrouillonBien.Cree,
+                101);
+        }
+
+        public StubBienService(
+            Bien bien,
+            ResultatCreationBrouillonBien draftResult)
+        {
+            _bien = bien;
+            _draftResult = draftResult;
         }
 
         public StubBienService(Exception publishedException)
         {
             _publishedException = publishedException;
+            _draftResult = new ResultatCreationBrouillonBien(
+                StatutCreationBrouillonBien.Cree,
+                101);
         }
 
         public int UnrestrictedCallCount { get; private set; }
 
         public int PublishedCallCount { get; private set; }
 
+        public int CreateDraftCallCount { get; private set; }
+
+        public string? ReceivedIdentityUserId { get; private set; }
+
+        public int ReceivedTypeBienId { get; private set; }
+
+        public int ReceivedTypeTransactionId { get; private set; }
+
         public int ReceivedId { get; private set; }
 
         public CancellationToken ReceivedToken { get; private set; }
+
+        public Task<ResultatCreationBrouillonBien> CreateDraftAsync(
+            string identityUserId,
+            int typeBienId,
+            int typeTransactionId,
+            CancellationToken cancellationToken)
+        {
+            CreateDraftCallCount++;
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedTypeBienId = typeBienId;
+            ReceivedTypeTransactionId = typeTransactionId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult(_draftResult);
+        }
 
         public Task<Bien> GetBienByIdAsync(
             int id,

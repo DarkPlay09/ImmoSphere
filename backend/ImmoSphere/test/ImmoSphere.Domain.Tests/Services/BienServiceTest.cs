@@ -8,6 +8,51 @@ namespace ImmoSphere.Domain.Tests.Services;
 public sealed class BienServiceTest
 {
     [TestMethod]
+    public async Task CreateDraftShouldDelegateValidatedValuesToRepository()
+    {
+        var repository = new StubBienRepository(new Bien());
+        var service = new BienService(repository);
+        using var cancellation = new CancellationTokenSource();
+
+        ResultatCreationBrouillonBien result =
+            await service.CreateDraftAsync(
+                "identity-user-42",
+                3,
+                5,
+                cancellation.Token);
+
+        Assert.AreEqual(StatutCreationBrouillonBien.Cree, result.Statut);
+        Assert.AreEqual(101, result.BienId);
+        Assert.AreEqual(1, repository.CreateDraftCallCount);
+        Assert.AreEqual("identity-user-42", repository.ReceivedIdentityUserId);
+        Assert.AreEqual(3, repository.ReceivedTypeBienId);
+        Assert.AreEqual(5, repository.ReceivedTypeTransactionId);
+        Assert.AreEqual(cancellation.Token, repository.ReceivedToken);
+    }
+
+    [TestMethod]
+    [DataRow(0, 1)]
+    [DataRow(-1, 1)]
+    [DataRow(1, 0)]
+    [DataRow(1, -1)]
+    public async Task CreateDraftShouldRejectInvalidIdentifiers(
+        int typeBienId,
+        int typeTransactionId)
+    {
+        var repository = new StubBienRepository(new Bien());
+        var service = new BienService(repository);
+
+        await Assert.ThrowsExactlyAsync<ArgumentOutOfRangeException>(
+            () => service.CreateDraftAsync(
+                "identity-user-42",
+                typeBienId,
+                typeTransactionId,
+                CancellationToken.None));
+
+        Assert.AreEqual(0, repository.CreateDraftCallCount);
+    }
+
+    [TestMethod]
     public async Task GetBienByIdShouldUseUnrestrictedRepositoryMethod()
     {
         var expectedBien = new Bien { Id = 42 };
@@ -58,9 +103,35 @@ public sealed class BienServiceTest
 
         public int PublishedCallCount { get; private set; }
 
+        public int CreateDraftCallCount { get; private set; }
+
+        public string? ReceivedIdentityUserId { get; private set; }
+
+        public int ReceivedTypeBienId { get; private set; }
+
+        public int ReceivedTypeTransactionId { get; private set; }
+
         public int ReceivedId { get; private set; }
 
         public CancellationToken ReceivedToken { get; private set; }
+
+        public Task<ResultatCreationBrouillonBien> CreateDraftAsync(
+            string identityUserId,
+            int typeBienId,
+            int typeTransactionId,
+            CancellationToken cancellationToken)
+        {
+            CreateDraftCallCount++;
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedTypeBienId = typeBienId;
+            ReceivedTypeTransactionId = typeTransactionId;
+            ReceivedToken = cancellationToken;
+
+            return Task.FromResult(
+                new ResultatCreationBrouillonBien(
+                    StatutCreationBrouillonBien.Cree,
+                    101));
+        }
 
         public Task<Bien> GetBienByIdAsync(
             int id,
