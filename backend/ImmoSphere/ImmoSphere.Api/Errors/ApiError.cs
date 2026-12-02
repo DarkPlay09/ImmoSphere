@@ -12,6 +12,7 @@ public record ApiError(string Code, string Message);
 public static class ApiErrorCodes
 {
     public const string AgenceNotFound = "AGENCE_NOT_FOUND";
+    public const string BienNotFound = "BIEN_NOT_FOUND";
     public const string InvalidRegion = "INVALID_REGION";
     public const string InvalidSort = "INVALID_SORT";
     public const string InvalidPage = "INVALID_PAGE";

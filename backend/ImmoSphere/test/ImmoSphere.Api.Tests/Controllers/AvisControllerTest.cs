@@ -138,5 +138,12 @@ public sealed class AvisControllerTest
             ReceivedToken = cancellationToken;
             return _exception is null ? Task.FromResult(_page!) : Task.FromException<PageAvis>(_exception);
         }
+
+        public Task<PageAvis> GetByBienAsync(
+            int bienId,
+            int page,
+            int taillePage,
+            CancellationToken cancellationToken = default) =>
+            throw new NotSupportedException();
     }
 }
