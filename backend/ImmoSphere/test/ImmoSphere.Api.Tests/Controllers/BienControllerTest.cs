@@ -161,6 +161,26 @@ public sealed class BienControllerTest
     }
 
     [TestMethod]
+    public async Task DraftCompletenessShouldReturnComputedResult()
+    {
+        var service = new StubBienService(new Bien());
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+
+        IActionResult action = await controller.GetDraftCompletenessAsync(
+            12,
+            CancellationToken.None);
+
+        var ok = action as OkObjectResult;
+        Assert.IsNotNull(ok);
+        var response = ok.Value as CompletudeBrouillonResponseDto;
+        Assert.IsNotNull(response);
+        Assert.IsFalse(response.EstComplet);
+        CollectionAssert.Contains(
+            response.ChampsManquants.ToList(),
+            ChampsCompletudeBrouillon.Photos);
+    }
+
+    [TestMethod]
     public async Task PublishedBienShouldReturnOkWithMappedDetail()
     {
         var expectedBien = BienForResponse();
@@ -363,6 +383,22 @@ public sealed class BienControllerTest
             ReceivedId = bienId;
             ReceivedToken = cancellationToken;
             return Task.FromResult(true);
+        }
+
+        public Task<ResultatCompletudeBrouillon?>
+            GetDraftCompletenessAsync(
+                string identityUserId,
+                int bienId,
+                CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedId = bienId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult<ResultatCompletudeBrouillon?>(
+                new ResultatCompletudeBrouillon(
+                [
+                    ChampsCompletudeBrouillon.Photos
+                ]));
         }
 
         public Task<Bien> GetBienByIdAsync(

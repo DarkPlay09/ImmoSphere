@@ -266,6 +266,61 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
+    public async Task CompletenessDataShouldIncludeContactAndPhotoCount()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        BienEntity entity = DraftEntity(11, 7, StatutAnnonce.Brouillon);
+        entity.Titre = "Maison familiale";
+        entity.Description = "Maison lumineuse avec jardin.";
+        entity.Rue = "Rue des Vennes";
+        entity.Numero = "42";
+        entity.CodePostal = "4020";
+        entity.Localite = "Liège";
+        entity.Prix = 289000m;
+        entity.SurfaceHab = 145m;
+        entity.Images.Add(new ImageEntity
+        {
+            Chemin = "/images/maison.jpg",
+            Ordre = 0,
+            TexteAlternatif = "Façade"
+        });
+        context.Biens.Add(entity);
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        DonneesCompletudeBrouillon? data =
+            await repository.GetDraftCompletenessDataAsync(
+                "identity-owner",
+                11,
+                CancellationToken.None);
+
+        Assert.IsNotNull(data);
+        Assert.AreEqual("owner@example.com", data.EmailAnnonceur);
+        Assert.AreEqual("+32 470 12 34 56", data.TelephoneAnnonceur);
+        Assert.AreEqual(1, data.NombrePhotos);
+        Assert.AreEqual(145m, data.SurfaceHabitable);
+    }
+
+    [TestMethod]
+    public async Task CompletenessDataShouldHideAnotherUsersDraft()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.Biens.Add(DraftEntity(13, 8, StatutAnnonce.Brouillon));
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        DonneesCompletudeBrouillon? data =
+            await repository.GetDraftCompletenessDataAsync(
+                "identity-owner",
+                13,
+                CancellationToken.None);
+
+        Assert.IsNull(data);
+    }
+
+    [TestMethod]
     public async Task PublishedBienShouldBeReturned()
     {
         await using var context = CreateContext();
@@ -458,13 +513,25 @@ public sealed class BienRepositoryTest
     private static async Task SeedDraftDependenciesAsync(
         ApplicationDbContext context)
     {
+        context.Users.AddRange(
+            new ApplicationUser
+            {
+                Id = "identity-owner",
+                Email = "owner@example.com"
+            },
+            new ApplicationUser
+            {
+                Id = "identity-other",
+                Email = "other@example.com"
+            });
         context.Utilisateurs.AddRange(
             new UtilisateurEntity
             {
                 Id = 7,
                 IdentityUserId = "identity-owner",
                 Nom = "Propriétaire",
-                Prenom = "Léa"
+                Prenom = "Léa",
+                Telephone = "+32 470 12 34 56"
             },
             new UtilisateurEntity
             {

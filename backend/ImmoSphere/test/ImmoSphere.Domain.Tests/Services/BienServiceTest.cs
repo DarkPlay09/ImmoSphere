@@ -96,6 +96,86 @@ public sealed class BienServiceTest
     }
 
     [TestMethod]
+    public async Task CompleteDraftShouldReturnNoMissingFields()
+    {
+        var repository = new StubBienRepository(new Bien())
+        {
+            CompletenessData = CompleteDraftData()
+        };
+        var service = new BienService(repository);
+
+        ResultatCompletudeBrouillon? result =
+            await service.GetDraftCompletenessAsync(
+                "identity-user-42",
+                12,
+                CancellationToken.None);
+
+        Assert.IsNotNull(result);
+        Assert.IsTrue(result.EstComplet);
+        Assert.AreEqual(0, result.ChampsManquants.Count);
+    }
+
+    [TestMethod]
+    public async Task IncompleteDraftShouldReturnStableMissingFieldCodes()
+    {
+        var repository = new StubBienRepository(new Bien())
+        {
+            CompletenessData = new DonneesCompletudeBrouillon
+            {
+                TypeBienId = 1,
+                TypeTransactionId = 1,
+                EmailAnnonceur = "invalid-email",
+                TelephoneAnnonceur = null
+            }
+        };
+        var service = new BienService(repository);
+
+        ResultatCompletudeBrouillon? result =
+            await service.GetDraftCompletenessAsync(
+                "identity-user-42",
+                12,
+                CancellationToken.None);
+
+        Assert.IsNotNull(result);
+        Assert.IsFalse(result.EstComplet);
+        CollectionAssert.Contains(
+            result.ChampsManquants.ToList(),
+            ChampsCompletudeBrouillon.Titre);
+        CollectionAssert.Contains(
+            result.ChampsManquants.ToList(),
+            ChampsCompletudeBrouillon.Surface);
+        CollectionAssert.Contains(
+            result.ChampsManquants.ToList(),
+            ChampsCompletudeBrouillon.Email);
+        CollectionAssert.Contains(
+            result.ChampsManquants.ToList(),
+            ChampsCompletudeBrouillon.Telephone);
+        CollectionAssert.Contains(
+            result.ChampsManquants.ToList(),
+            ChampsCompletudeBrouillon.Photos);
+    }
+
+    private static DonneesCompletudeBrouillon CompleteDraftData()
+    {
+        return new DonneesCompletudeBrouillon
+        {
+            TypeBienId = 1,
+            TypeTransactionId = 1,
+            Titre = "Maison familiale",
+            Description = "Maison lumineuse avec jardin.",
+            Rue = "Rue des Vennes",
+            Numero = "42",
+            CodePostal = "4020",
+            Localite = "Liège",
+            Prix = 289000m,
+            SurfaceHabitable = 145m,
+            EmailAnnonceur = "owner@example.com",
+            TelephoneAnnonceur = "+32 470 12 34 56",
+            NombrePhotos = 1
+        };
+    }
+
+    [TestMethod]
     public async Task GetBienByIdShouldUseUnrestrictedRepositoryMethod()
     {
         var expectedBien = new Bien { Id = 42 };
@@ -157,6 +237,8 @@ public sealed class BienServiceTest
         public int ReceivedTypeBienId { get; private set; }
 
         public int ReceivedTypeTransactionId { get; private set; }
+
+        public DonneesCompletudeBrouillon? CompletenessData { get; set; }
 
         public int ReceivedId { get; private set; }
 
@@ -226,6 +308,18 @@ public sealed class BienServiceTest
             ReceivedId = bienId;
             ReceivedToken = cancellationToken;
             return Task.FromResult(true);
+        }
+
+        public Task<DonneesCompletudeBrouillon?>
+            GetDraftCompletenessDataAsync(
+                string identityUserId,
+                int bienId,
+                CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedId = bienId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult(CompletenessData);
         }
 
         public Task<Bien> GetBienByIdAsync(
