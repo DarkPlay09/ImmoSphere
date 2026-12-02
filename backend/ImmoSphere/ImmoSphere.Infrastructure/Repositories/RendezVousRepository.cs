@@ -701,6 +701,30 @@ public partial class RendezVousRepository : IRendezVousRepository
         _context.DemandesModificationRendezVous.Add(demande);
         nouvelleDisponibilite.StatutDisponibiliteId = statutReserveId;
 
+        AjouterNotificationRendezVous(
+            rendezVous.Id,
+            destinataireId,
+            bien.Titre,
+            "Nouvelle proposition de rendez-vous",
+            $"""
+             L'autre participant a proposé de déplacer votre visite.
+
+             Créneau actuel :
+             {FormaterDateNotification(demande.AncienneDateHeureUtc)}
+             Durée : {demande.AncienneDureeMinutes} minutes.
+
+             Nouveau créneau proposé :
+             {FormaterDateNotification(demande.NouvelleDateHeureUtc)}
+             Durée : {demande.NouvelleDureeMinutes} minutes.
+
+             La proposition expire le :
+             {FormaterDateNotification(demande.ExpireLeUtc)}
+
+             Vous pouvez accepter ou refuser cette proposition depuis votre espace personnel.
+             La visite initiale reste confirmée jusqu'à votre acceptation.
+             """,
+            maintenantUtc);
+
         await _context.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
 

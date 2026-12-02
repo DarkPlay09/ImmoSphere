@@ -269,6 +269,64 @@ public partial class RendezVousRepository
         }
 
         demande.TraiteeLeUtc = maintenantUtc;
+
+        var (sujet, message) = demande.Statut switch
+        {
+            StatutDemandeModificationRendezVous.Acceptee => (
+                "Modification de rendez-vous acceptée",
+                $"""
+                 Votre proposition de modification a été acceptée.
+
+                 Ancien créneau :
+                 {FormaterDateNotification(demande.AncienneDateHeureUtc)}
+
+                 Nouveau créneau confirmé :
+                 {FormaterDateNotification(demande.NouvelleDateHeureUtc)}
+                 Durée : {demande.NouvelleDureeMinutes} minutes.
+
+                 L'ancien créneau a été libéré.
+                 """
+            ),
+
+            StatutDemandeModificationRendezVous.Refusee => (
+                "Modification de rendez-vous refusée",
+                $"""
+                 Votre proposition de modification a été refusée.
+
+                 Votre rendez-vous initial reste confirmé :
+                 {FormaterDateNotification(demande.AncienneDateHeureUtc)}
+                 Durée : {demande.AncienneDureeMinutes} minutes.
+
+                 Vous pouvez proposer un autre créneau si les conditions le permettent,
+                 ou annuler votre rendez-vous.
+                 """
+            ),
+
+            StatutDemandeModificationRendezVous.Expiree => (
+                "Proposition de modification expirée",
+                $"""
+                 Votre proposition a expiré sans acceptation dans le délai prévu.
+
+                 Le nouveau créneau provisoire a été libéré.
+
+                 Votre rendez-vous initial reste confirmé :
+                 {FormaterDateNotification(demande.AncienneDateHeureUtc)}
+                 Durée : {demande.AncienneDureeMinutes} minutes.
+                 """
+            ),
+
+            _ => throw new InvalidOperationException(
+                "Statut de modification inattendu.")
+        };
+
+        AjouterNotificationRendezVous(
+            rendezVous.Id,
+            demande.InitiateurId,
+            bien.Titre,
+            sujet,
+            message,
+            maintenantUtc);
+
         await _context.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
 

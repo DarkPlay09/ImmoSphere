@@ -230,6 +230,40 @@ public partial class RendezVousRepository
         rendezVous.AnnuleParId = utilisateurId.Value;
         rendezVous.MotifAnnulation = motif;
 
+        var destinataireAnnulationId =
+            utilisateurId == rendezVous.ProposeParId
+                ? bien.PublieParId
+                : rendezVous.ProposeParId;
+
+        var messageAnnulation = $"""
+                                 L'autre participant a annulé votre rendez-vous.
+
+                                 Visite concernée :
+                                 {FormaterDateNotification(rendezVous.DateHeure)}
+
+                                 Le rendez-vous est désormais annulé.
+                                 Vous ne devez plus vous présenter à cette visite.
+                                 """;
+
+        if (!string.IsNullOrWhiteSpace(motif))
+        {
+            messageAnnulation += $"\n\nMotif de l'annulation :\n{motif}";
+        }
+
+        if (demandeEnCours is not null)
+        {
+            messageAnnulation +=
+                "\n\nLa proposition de modification en cours a également été annulée.";
+        }
+
+        AjouterNotificationRendezVous(
+            rendezVous.Id,
+            destinataireAnnulationId,
+            bien.Titre,
+            "Rendez-vous annulé",
+            messageAnnulation,
+            maintenantUtc);
+
         await _context.SaveChangesAsync(cancellationToken);
 
         await transaction.CommitAsync(cancellationToken);

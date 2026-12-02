@@ -224,6 +224,7 @@ builder.Services.AddScoped<IPhotoStorage, LocalPhotoStorage>();
 builder.Services.AddScoped<IBienAssetStorage, LocalBienAssetStorage>();
 
 builder.Services.AddHostedService<ExpirationModificationsRendezVousService>();
+builder.Services.AddHostedService<NotificationRendezVousBackgroundService>();
 
 // ==========================================
 // Inscription des services

@@ -929,6 +929,67 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.ToTable("informations_annexes", (string)null);
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotificationRendezVousEntity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id_notification");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Contenu")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("contenu");
+
+                    b.Property<DateTime>("CreeLeUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le_utc");
+
+                    b.Property<string>("DerniereErreur")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("derniere_erreur");
+
+                    b.Property<int?>("DestinataireId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_destinataire");
+
+                    b.Property<DateTime?>("EnvoyeLeUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("envoye_le_utc");
+
+                    b.Property<DateTime>("ProchaineTentativeUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("prochaine_tentative_utc");
+
+                    b.Property<int>("RendezVousId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_rdv");
+
+                    b.Property<string>("Sujet")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("sujet");
+
+                    b.Property<int>("Tentatives")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0)
+                        .HasColumnName("tentatives");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RendezVousId");
+
+                    b.HasIndex("ProchaineTentativeUtc", "Id")
+                        .HasFilter("envoye_le_utc IS NULL");
+
+                    b.ToTable("notification_rendez_vous", (string)null);
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.PasswordResetCodeEntity", b =>
                 {
                     b.Property<string>("UserId")
