@@ -93,6 +93,13 @@ export const routes: Routes = [
           import('./features/home/pages/home/home.component').then((m) => m.HomeComponent),
       },
       {
+        path: 'properties/:id/avis',
+        loadComponent: () =>
+          import('./features/properties/pages/seller-reviews/property-seller-reviews.component').then(
+            (m) => m.PropertySellerReviewsComponent,
+          ),
+      },
+      {
         path: 'properties/:id',
         loadComponent: () =>
           import('./features/properties/pages/detail/property-detail.component').then(

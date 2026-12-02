@@ -911,6 +911,18 @@
       "loading": "Chargement des avis…",
       "loadError": "Impossible de charger les avis pour le moment. Vérifiez votre connexion puis réessayez.",
       "retry": "Réessayer"
+    },
+    "seller": {
+      "reviews": "({{count}} avis vérifiés)",
+      "reviewsOne": "(1 avis vérifié)",
+      "noRating": "Aucune note n’a encore été attribuée à ce vendeur.",
+      "ratingUnavailable": "Note du vendeur indisponible pour le moment.",
+      "seeAll": "Voir les {{count}} avis",
+      "seeAllOne": "Voir l’avis",
+      "empty": "Ce vendeur n’a pas encore reçu d’avis.",
+      "pageTitle": "Avis sur le vendeur",
+      "pageSubtitle": "Tous les avis reçus par le vendeur de ce bien, du plus récent au plus ancien.",
+      "backToProperty": "Retour au bien"
     }
   },
   "mesAvis": {

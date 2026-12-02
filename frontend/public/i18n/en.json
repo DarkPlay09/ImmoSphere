@@ -911,6 +911,18 @@
       "loading": "Loading reviews…",
       "loadError": "The reviews could not be loaded right now. Check your connection and try again.",
       "retry": "Try again"
+    },
+    "seller": {
+      "reviews": "({{count}} verified reviews)",
+      "reviewsOne": "(1 verified review)",
+      "noRating": "No rating has been given to this seller yet.",
+      "ratingUnavailable": "Seller rating unavailable at the moment.",
+      "seeAll": "See all {{count}} reviews",
+      "seeAllOne": "See the review",
+      "empty": "This seller has not received any reviews yet.",
+      "pageTitle": "Reviews of the seller",
+      "pageSubtitle": "All reviews received by the seller of this property, from newest to oldest.",
+      "backToProperty": "Back to the property"
     }
   },
   "mesAvis": {

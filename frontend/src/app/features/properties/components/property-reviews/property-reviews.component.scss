@@ -18,12 +18,18 @@
       line-height: 26px;
     }
 
-    span {
+    a.reviews__all {
       color: #521453;
       font-size: 13px;
       font-weight: 650;
       line-height: 18px;
+      text-decoration: none;
       white-space: nowrap;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline;
+      }
     }
   }
 
@@ -34,65 +40,46 @@
     margin-top: 16px;
   }
 
-  &__item {
-    min-height: 137px;
-    padding: 16px;
+  &__status {
+    margin: 16px 0 0;
+    color: #4f434c;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 16px;
+    color: #93000a;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__retry {
+    padding: 8px 24px;
+    border: 0;
     border-radius: 8px;
-    background: #f5f2f9;
-  }
+    background: #521453;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    cursor: pointer;
 
-  &__meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    i {
-      width: 105px;
-      height: 8px;
-      border-radius: 4px;
-      background: #dcd3df;
-
-      &:last-child {
-        width: 70px;
-      }
-    }
-  }
-
-  &__stars {
-    display: flex;
-    margin-top: 9px;
-
-    img {
-      width: 12px;
-      height: 12px;
-      opacity: 0.45;
-    }
-  }
-
-  &__text {
-    display: grid;
-    gap: 7px;
-    margin-top: 10px;
-
-    i {
-      height: 7px;
-      border-radius: 4px;
-      background: #ded5e1;
-
-      &:nth-child(2) {
-        width: 92%;
-      }
-
-      &:last-child {
-        width: 70%;
-      }
+    &:hover {
+      background: #6c2d6b;
     }
   }
 }
 
 @media (max-width: 720px) {
   .reviews {
-    min-height: 466px;
     padding: 24px;
 
     > header h2 {
@@ -101,14 +88,6 @@
 
     &__list {
       grid-template-columns: 1fr;
-    }
-
-    &__item:first-child {
-      min-height: 177px;
-    }
-
-    &__item:last-child {
-      min-height: 157px;
     }
   }
 }

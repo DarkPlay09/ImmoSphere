@@ -5,7 +5,7 @@ import nl from '../../../../public/i18n/nl.json';
 
 type Translations = { [key: string]: string | Translations };
 
-/** Clés `avis.*` utilisées par les composants et fonctions de `shared/avis` et la section de la page d'agence. */
+/** Clés `avis.*` utilisées par `shared/avis`, la section de la page d'agence et les avis du vendeur d'un bien. */
 const USED_KEYS = [
   'avis.stars.label',
   'avis.badge.reviews',
@@ -38,6 +38,16 @@ const USED_KEYS = [
   'avis.section.loading',
   'avis.section.loadError',
   'avis.section.retry',
+  'avis.seller.reviews',
+  'avis.seller.reviewsOne',
+  'avis.seller.noRating',
+  'avis.seller.ratingUnavailable',
+  'avis.seller.seeAll',
+  'avis.seller.seeAllOne',
+  'avis.seller.empty',
+  'avis.seller.pageTitle',
+  'avis.seller.pageSubtitle',
+  'avis.seller.backToProperty',
 ];
 
 const LANGUAGES: Record<string, Translations> = { fr, nl, de, en };

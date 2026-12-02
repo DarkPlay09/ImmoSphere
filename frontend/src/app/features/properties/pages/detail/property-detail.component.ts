@@ -19,6 +19,7 @@ import { PropertyLocationComponent } from '../../components/property-location/pr
 import { PropertyReviewsComponent } from '../../components/property-reviews/property-reviews.component';
 import { PropertySummaryComponent } from '../../components/property-summary/property-summary.component';
 import { PropertyVirtualTourComponent } from '../../../../shared/properties/components/property-virtual-tour/property-virtual-tour.component';
+import { AvisBienStore } from '../../../../shared/avis/services/avis-bien.store';
 
 type PropertyDetailState =
   | { status: 'loading' }
@@ -48,6 +49,8 @@ const LOADING_STATE: PropertyDetailState = {
     PropertySummaryComponent,
     PropertyVirtualTourComponent,
   ],
+  // Un chargement des avis du vendeur : partagé entre la note de « Agent du bien » et « Avis récents des acquéreurs ».
+  providers: [AvisBienStore],
   templateUrl: './property-detail.component.html',
   styleUrl: './property-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

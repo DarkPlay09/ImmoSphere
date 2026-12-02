@@ -911,6 +911,18 @@
       "loading": "Beoordelingen laden…",
       "loadError": "De beoordelingen kunnen momenteel niet worden geladen. Controleer uw verbinding en probeer het opnieuw.",
       "retry": "Opnieuw proberen"
+    },
+    "seller": {
+      "reviews": "({{count}} geverifieerde beoordelingen)",
+      "reviewsOne": "(1 geverifieerde beoordeling)",
+      "noRating": "Deze verkoper heeft nog geen score gekregen.",
+      "ratingUnavailable": "Score van de verkoper momenteel niet beschikbaar.",
+      "seeAll": "Alle {{count}} beoordelingen bekijken",
+      "seeAllOne": "Beoordeling bekijken",
+      "empty": "Deze verkoper heeft nog geen beoordelingen ontvangen.",
+      "pageTitle": "Beoordelingen van de verkoper",
+      "pageSubtitle": "Alle beoordelingen van de verkoper van dit pand, van de nieuwste tot de oudste.",
+      "backToProperty": "Terug naar het pand"
     }
   },
   "mesAvis": {
