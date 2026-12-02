@@ -855,6 +855,8 @@ public class BienRepository : IBienRepository
             // Annonceur du bien
             .Include(b => b.Annonceur)
             .ThenInclude(utilisateur => utilisateur.IdentityUser)
+            .Include(b => b.Annonceur)
+            .ThenInclude(utilisateur => utilisateur.Agence)
 
             // Tables de référence
             .Include(b => b.TypeBien)

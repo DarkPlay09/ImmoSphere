@@ -88,6 +88,15 @@ public static class BienResponseMapper
             },
             EmailContact = bien.EmailContact,
             TelephoneContact = bien.TelephoneContact,
+            Vendeur = bien.Annonceur is { } annonceur
+                ? new VendeurBienResponseDto
+                {
+                    Nom = annonceur.NomAffiche,
+                    PhotoProfil = annonceur.PhotoProfil,
+                    AgenceId = annonceur.AgenceId,
+                    NomAgence = annonceur.NomAgence,
+                }
+                : null,
         };
     }
 

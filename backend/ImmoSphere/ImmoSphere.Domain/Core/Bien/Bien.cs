@@ -47,6 +47,7 @@ public class Bien
 
     public string? EmailContact { get; set; }
     public string? TelephoneContact { get; set; }
+    public AnnonceurBien? Annonceur { get; set; }
 
     public IList<ImageBien> Images { get; set; } = new List<ImageBien>();
     public IList<Vue360Bien> Vues360 { get; set; } = new List<Vue360Bien>();

@@ -91,6 +91,7 @@ public static class BienMapper
 
         result.EmailContact = entity.Annonceur?.IdentityUser?.Email;
         result.TelephoneContact = entity.Annonceur?.Telephone;
+        result.Annonceur = AnnonceurToDomain(entity.Annonceur);
 
         result.Images = entity.Images
             .OrderBy(image => image.Ordre)
@@ -153,4 +154,16 @@ public static class BienMapper
 
         return result;
     }
+
+    /// <summary>Informations publiques du vendeur : nom abrégé, photo et agence. <c>null</c> si l'annonceur n'est pas chargé.</summary>
+    internal static AnnonceurBien? AnnonceurToDomain(UtilisateurEntity? annonceur) =>
+        annonceur is null
+            ? null
+            : new AnnonceurBien
+            {
+                NomAffiche = AvisMapper.NomAffiche(annonceur.Prenom, annonceur.Nom),
+                PhotoProfil = string.IsNullOrWhiteSpace(annonceur.PhotoProfil) ? null : annonceur.PhotoProfil.Trim(),
+                AgenceId = annonceur.Agence?.Id,
+                NomAgence = annonceur.Agence?.Nom,
+            };
 }
