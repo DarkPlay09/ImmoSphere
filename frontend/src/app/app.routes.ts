@@ -86,13 +86,6 @@ export const routes: Routes = [
           import('./features/home/pages/home/home.component').then((m) => m.HomeComponent),
       },
       {
-        path: 'properties',
-        loadComponent: () =>
-          import('./features/properties/pages/list/properties-list.component').then(
-            (m) => m.PropertiesListComponent,
-          ),
-      },
-      {
         path: 'properties/:id',
         loadComponent: () =>
           import('./features/properties/pages/detail/property-detail.component').then(
@@ -100,7 +93,7 @@ export const routes: Routes = [
           ),
       },
       {
-        path: 'search',
+        path: 'properties',
         loadComponent: () =>
           import('./features/properties/pages/search/properties-search').then(
             (m) => m.PropertiesSearchComponent,

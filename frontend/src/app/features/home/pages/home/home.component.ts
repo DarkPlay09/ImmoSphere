@@ -29,7 +29,7 @@ export class HomeComponent {
   private readonly router = inject(Router);
 
   onSearchRequested(filters: PropertySearchFilters): void {
-    void this.router.navigate(['/search'], {
+    void this.router.navigate(['/properties'], {
       queryParams: {
         transactionType: filters.transactionType,
         location: filters.location || null,

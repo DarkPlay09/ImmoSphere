@@ -33,7 +33,9 @@
               <app-property-description [description]="currentState.property.description" />
 
               <app-property-characteristics [property]="currentState.property" />
-              <app-property-virtual-tour [views]="currentState.property.vues360" />
+              @if (currentState.property.vues360.length > 0) {
+                <app-property-virtual-tour [views]="currentState.property.vues360" />
+              }
               <app-property-location />
               <app-property-connectivity />
               <app-property-energy-certificate [property]="currentState.property" />
