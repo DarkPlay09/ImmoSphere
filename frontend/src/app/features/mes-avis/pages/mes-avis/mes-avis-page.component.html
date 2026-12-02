@@ -1,0 +1,101 @@
+<section class="mes-avis" aria-labelledby="mes-avis-title">
+  <header class="mes-avis__header">
+    <span class="mes-avis__eyebrow">
+      <span class="mes-avis__dot" aria-hidden="true"></span>
+      {{ 'mesAvis.eyebrow' | translate }}
+    </span>
+    <h1 id="mes-avis-title" class="mes-avis__title">{{ 'mesAvis.title' | translate }}</h1>
+    <p class="mes-avis__subtitle">{{ 'mesAvis.subtitle' | translate }}</p>
+  </header>
+
+  <p class="mes-avis__sr-only" aria-live="polite" aria-atomic="true">
+    @if (store.announcement(); as announcement) {
+      {{ announcement.key | translate: announcement.params }}
+    }
+  </p>
+
+  @switch (store.status()) {
+    @case ('loading') {
+      <app-loading-state labelKey="mesAvis.states.loading" />
+    }
+
+    @case ('unauthenticated') {
+      <app-alert titleKey="mesAvis.states.unauthenticated" tone="warning">
+        <a alert-actions class="mes-avis__action" routerLink="/login">{{ 'mesAvis.states.login' | translate }}</a>
+      </app-alert>
+    }
+
+    @case ('error') {
+      <app-alert titleKey="mesAvis.states.loadError" messageKey="mesAvis.states.loadErrorDetail" tone="danger">
+        <button alert-actions type="button" class="mes-avis__action" (click)="store.load()">
+          {{ 'mesAvis.states.retry' | translate }}
+        </button>
+      </app-alert>
+    }
+
+    @case ('ready') {
+      @if (store.achats().length === 0) {
+        <app-empty-state titleKey="mesAvis.states.empty" descriptionKey="mesAvis.states.emptyDetail" />
+      } @else {
+        @let groupes = store.groupes();
+
+        <div class="mes-avis__stats">
+          <app-stat-card labelKey="mesAvis.stats.purchased" [value]="store.achats().length"
+                         [iconSrc]="statIcons.purchased" iconTone="neutral" detailKey="mesAvis.stats.purchasedTag" />
+          <app-stat-card labelKey="mesAvis.stats.toReview" [value]="groupes.aEvaluer.length"
+                         [iconSrc]="statIcons.toReview" detailKey="mesAvis.stats.toReviewTag" detailTone="primary" />
+          <app-stat-card labelKey="mesAvis.stats.published" [value]="groupes.publies.length"
+                         [iconSrc]="statIcons.published" iconTone="neutral" detailKey="mesAvis.stats.publishedTag" />
+        </div>
+
+        <section class="mes-avis__section" aria-labelledby="mes-avis-to-review">
+          <div class="mes-avis__section-header">
+            <div>
+              <h2 #toReviewTitle id="mes-avis-to-review" class="mes-avis__section-title" tabindex="-1">
+                {{ 'mesAvis.toReview.title' | translate }}
+              </h2>
+              <p class="mes-avis__section-subtitle">{{ 'mesAvis.toReview.subtitle' | translate }}</p>
+            </div>
+            <span class="mes-avis__count">
+              {{ pluralKey('mesAvis.toReview.count', groupes.aEvaluer.length) | translate: { count: groupes.aEvaluer.length } }}
+            </span>
+          </div>
+          @for (achat of groupes.aEvaluer; track achat.venteId) {
+            <app-achat-a-evaluer-card
+              [achat]="achat"
+              [pending]="store.isPending(achat.venteId)"
+              [errorKey]="store.actionErrors().get(achat.venteId) ?? null"
+              (publish)="onPublish(achat, $event)"
+            />
+          } @empty {
+            <p class="mes-avis__empty">{{ 'mesAvis.toReview.empty' | translate }}</p>
+          }
+        </section>
+
+        <section class="mes-avis__section" aria-labelledby="mes-avis-published">
+          <div class="mes-avis__section-header">
+            <div>
+              <h2 #publishedTitle id="mes-avis-published" class="mes-avis__section-title" tabindex="-1">
+                {{ 'mesAvis.published.title' | translate }}
+              </h2>
+              <p class="mes-avis__section-subtitle">{{ 'mesAvis.published.subtitle' | translate }}</p>
+            </div>
+            <span class="mes-avis__count">
+              {{ pluralKey('mesAvis.published.count', groupes.publies.length) | translate: { count: groupes.publies.length } }}
+            </span>
+          </div>
+          @for (achat of groupes.publies; track achat.venteId) {
+            <app-avis-publie-card
+              [achat]="achat"
+              [pending]="store.isPending(achat.venteId)"
+              [errorKey]="store.actionErrors().get(achat.venteId) ?? null"
+              (delete)="onDelete(achat)"
+            />
+          } @empty {
+            <p class="mes-avis__empty">{{ 'mesAvis.published.empty' | translate }}</p>
+          }
+        </section>
+      }
+    }
+  }
+</section>

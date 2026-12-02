@@ -1,0 +1,66 @@
+<article class="achat-card" [attr.aria-labelledby]="formId() + '-title'">
+  <div class="achat-card__media">
+    @let src = imageSrc();
+    @if (src && !imageFailed()) {
+      <img class="achat-card__image" [src]="src" alt="" loading="lazy" (error)="imageFailed.set(true)" />
+    } @else {
+      <div class="achat-card__placeholder" role="img" [attr.aria-label]="'mesAvis.card.noPhoto' | translate">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+      </div>
+    }
+    <span class="achat-card__badge">
+      <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+      {{ 'mesAvis.card.purchaseDone' | translate }}
+    </span>
+  </div>
+
+  <div class="achat-card__body">
+    <div class="achat-card__details">
+      <div class="achat-card__meta">
+        <span class="achat-card__date">
+          <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
+          {{ 'mesAvis.card.purchasedOn' | translate: { date: purchasedOn() } }}
+        </span>
+        <span class="achat-card__status">
+          <span class="material-symbols-outlined" aria-hidden="true">sentiment_neutral</span>
+          {{ 'mesAvis.card.noReview' | translate }}
+        </span>
+      </div>
+      <h3 class="achat-card__title" [id]="formId() + '-title'">{{ achat().bien.title }}</h3>
+      @if (achat().bien.city; as city) {
+        <p class="achat-card__city">
+          <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+          {{ city }}
+        </p>
+      }
+    </div>
+
+    <div class="achat-card__cta">
+      <p class="achat-card__prompt">
+        <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>
+        {{ 'mesAvis.card.prompt' | translate }}
+      </p>
+      <button
+        type="button"
+        class="achat-card__toggle"
+        [attr.aria-expanded]="formOpen()"
+        [attr.aria-controls]="formId()"
+        (click)="toggleForm()"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">star</span>
+        {{ 'mesAvis.card.giveReview' | translate }}
+      </button>
+    </div>
+
+    @if (formOpen()) {
+      <div class="achat-card__form" [id]="formId()">
+        <app-avis-vente-form
+          [venteId]="achat().venteId"
+          [pending]="pending()"
+          [errorKey]="errorKey()"
+          (submitted)="publish.emit($event)"
+        />
+      </div>
+    }
+  </div>
+</article>

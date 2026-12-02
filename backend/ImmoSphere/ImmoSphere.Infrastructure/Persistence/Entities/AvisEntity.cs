@@ -16,4 +16,8 @@ public class AvisEntity
 
     public int? UtilisateurEvalueId { get; set; }
     public UtilisateurEntity? UtilisateurEvalue { get; set; }
+
+    /// <summary>Vente évaluée (UC13) ; <c>null</c> pour les avis antérieurs aux ventes.</summary>
+    public int? VenteId { get; set; }
+    public VenteEntity? Vente { get; set; }
 }

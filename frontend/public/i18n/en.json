@@ -912,5 +912,88 @@
       "loadError": "The reviews could not be loaded right now. Check your connection and try again.",
       "retry": "Try again"
     }
+  },
+  "mesAvis": {
+    "menu": "Reviews",
+    "eyebrow": "Client area",
+    "title": "My reviews",
+    "subtitle": "Find the properties you have bought and share your experience.",
+    "stats": {
+      "purchased": "Properties bought",
+      "purchasedTag": "Completed",
+      "toReview": "To review",
+      "toReviewTag": "Pending",
+      "published": "Reviews published",
+      "publishedTag": "Shared"
+    },
+    "toReview": {
+      "title": "Properties to review",
+      "subtitle": "Give your opinion on the properties you have bought.",
+      "count": "{{count}} properties pending",
+      "countOne": "1 property pending",
+      "empty": "All your purchases already have a review."
+    },
+    "published": {
+      "title": "My published reviews",
+      "subtitle": "See the reviews you have already left.",
+      "count": "{{count}} active reviews",
+      "countOne": "1 active review",
+      "empty": "You have not published any review yet."
+    },
+    "card": {
+      "purchaseDone": "Purchase completed",
+      "noPhoto": "No photo available for this property",
+      "purchasedOn": "Bought on {{date}}",
+      "noReview": "No review published",
+      "prompt": "Share your experience with the seller of this property.",
+      "giveReview": "Give my review",
+      "publishedOn": "Published on {{date}}",
+      "ratingOutOf": "{{rating}} / {{max}}",
+      "certified": "Verified buyer review",
+      "comment": "“{{comment}}”",
+      "viewProperty": "View property",
+      "delete": "Delete my review",
+      "deleteLabel": "Delete my review of “{{title}}”",
+      "deleting": "Deleting…"
+    },
+    "form": {
+      "comment": "Your message",
+      "commentPlaceholder": "Describe your experience with the seller…",
+      "rating": "Your rating",
+      "ratingPlaceholder": "Choose a rating",
+      "ratingOption": "{{rating}} out of 5",
+      "publish": "Publish",
+      "publishing": "Publishing…",
+      "errors": {
+        "commentRequired": "The message is required.",
+        "commentTooLong": "The message cannot exceed {{max}} characters.",
+        "ratingRequired": "Choose a rating from 1 to 5."
+      }
+    },
+    "states": {
+      "loading": "Loading your purchases…",
+      "loadError": "Your purchases could not be loaded.",
+      "loadErrorDetail": "Check your connection and try again.",
+      "retry": "Try again",
+      "unauthenticated": "Log in to see your purchases and publish your reviews.",
+      "login": "Log in",
+      "empty": "You have not bought any property yet.",
+      "emptyDetail": "Your purchases will appear here and you will be able to review their seller."
+    },
+    "announce": {
+      "published": "Your review of “{{title}}” is published.",
+      "deleted": "Your review of “{{title}}” is deleted."
+    },
+    "errors": {
+      "AVIS_COMMENT_REQUIRED": "The message is required.",
+      "AVIS_COMMENT_TOO_LONG": "The message is too long.",
+      "AVIS_RATING_INVALID": "Choose a rating from 1 to 5.",
+      "VENTE_NOT_FOUND": "This purchase could not be found.",
+      "AVIS_ALREADY_EXISTS": "You have already published a review for this purchase.",
+      "AVIS_NOT_FOUND": "This review has already been deleted.",
+      "AUTHENTICATION_REQUIRED": "Your session has expired. Please log in again.",
+      "network": "Unable to reach the server. Check your connection and try again.",
+      "unexpected": "An unexpected error occurred. Please try again later."
+    }
   }
 }

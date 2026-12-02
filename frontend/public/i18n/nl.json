@@ -912,5 +912,88 @@
       "loadError": "De beoordelingen kunnen momenteel niet worden geladen. Controleer uw verbinding en probeer het opnieuw.",
       "retry": "Opnieuw proberen"
     }
+  },
+  "mesAvis": {
+    "menu": "Beoordelingen",
+    "eyebrow": "Klantenruimte",
+    "title": "Mijn beoordelingen",
+    "subtitle": "Vind de panden die u hebt gekocht en deel uw ervaring.",
+    "stats": {
+      "purchased": "Gekochte panden",
+      "purchasedTag": "Afgerond",
+      "toReview": "Te beoordelen",
+      "toReviewTag": "In afwachting",
+      "published": "Gepubliceerde beoordelingen",
+      "publishedTag": "Gedeeld"
+    },
+    "toReview": {
+      "title": "Te beoordelen panden",
+      "subtitle": "Geef uw mening over de panden die u hebt gekocht.",
+      "count": "{{count}} panden in afwachting",
+      "countOne": "1 pand in afwachting",
+      "empty": "Al uw aankopen hebben al een beoordeling."
+    },
+    "published": {
+      "title": "Mijn gepubliceerde beoordelingen",
+      "subtitle": "Bekijk de beoordelingen die u al hebt gegeven.",
+      "count": "{{count}} actieve beoordelingen",
+      "countOne": "1 actieve beoordeling",
+      "empty": "U hebt nog geen beoordeling gepubliceerd."
+    },
+    "card": {
+      "purchaseDone": "Aankoop afgerond",
+      "noPhoto": "Geen foto beschikbaar voor dit pand",
+      "purchasedOn": "Gekocht op {{date}}",
+      "noReview": "Geen beoordeling gepubliceerd",
+      "prompt": "Deel uw ervaring met de verkoper van dit pand.",
+      "giveReview": "Mijn beoordeling geven",
+      "publishedOn": "Gepubliceerd op {{date}}",
+      "ratingOutOf": "{{rating}} / {{max}}",
+      "certified": "Beoordeling van geverifieerde koper",
+      "comment": "“{{comment}}”",
+      "viewProperty": "Pand bekijken",
+      "delete": "Mijn beoordeling verwijderen",
+      "deleteLabel": "Mijn beoordeling van “{{title}}” verwijderen",
+      "deleting": "Bezig met verwijderen…"
+    },
+    "form": {
+      "comment": "Uw bericht",
+      "commentPlaceholder": "Beschrijf uw ervaring met de verkoper…",
+      "rating": "Uw score",
+      "ratingPlaceholder": "Kies een score",
+      "ratingOption": "{{rating}} op 5",
+      "publish": "Publiceren",
+      "publishing": "Bezig met publiceren…",
+      "errors": {
+        "commentRequired": "Het bericht is verplicht.",
+        "commentTooLong": "Het bericht mag niet langer zijn dan {{max}} tekens.",
+        "ratingRequired": "Kies een score van 1 tot 5."
+      }
+    },
+    "states": {
+      "loading": "Uw aankopen worden geladen…",
+      "loadError": "Uw aankopen konden niet worden geladen.",
+      "loadErrorDetail": "Controleer uw verbinding en probeer het opnieuw.",
+      "retry": "Opnieuw proberen",
+      "unauthenticated": "Meld u aan om uw aankopen te zien en uw beoordelingen te publiceren.",
+      "login": "Aanmelden",
+      "empty": "U hebt nog geen pand gekocht.",
+      "emptyDetail": "Uw aankopen verschijnen hier en u kunt hun verkoper beoordelen."
+    },
+    "announce": {
+      "published": "Uw beoordeling van “{{title}}” is gepubliceerd.",
+      "deleted": "Uw beoordeling van “{{title}}” is verwijderd."
+    },
+    "errors": {
+      "AVIS_COMMENT_REQUIRED": "Het bericht is verplicht.",
+      "AVIS_COMMENT_TOO_LONG": "Het bericht is te lang.",
+      "AVIS_RATING_INVALID": "Kies een score van 1 tot 5.",
+      "VENTE_NOT_FOUND": "Deze aankoop werd niet gevonden.",
+      "AVIS_ALREADY_EXISTS": "U hebt al een beoordeling gepubliceerd voor deze aankoop.",
+      "AVIS_NOT_FOUND": "Deze beoordeling is al verwijderd.",
+      "AUTHENTICATION_REQUIRED": "Uw sessie is verlopen. Meld u opnieuw aan.",
+      "network": "De server is onbereikbaar. Controleer uw verbinding en probeer het opnieuw.",
+      "unexpected": "Er is een onverwachte fout opgetreden. Probeer het later opnieuw."
+    }
   }
 }

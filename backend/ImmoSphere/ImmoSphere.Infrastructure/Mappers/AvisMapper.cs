@@ -17,9 +17,9 @@ public static class AvisMapper
 
     /// <summary>
     /// « Prénom + initiale du nom » (« Marie D. ») : le nom complet n'est jamais exposé (RGPD).
-    /// Vide si l'auteur est inconnu.
+    /// Vide si la personne est inconnue. Partagé avec <see cref="AchatAvisMapper"/>.
     /// </summary>
-    private static string NomAffiche(string? prenom, string? nom)
+    internal static string NomAffiche(string? prenom, string? nom)
     {
         string prenomAffiche = prenom?.Trim() ?? string.Empty;
         string nomTrime = nom?.Trim() ?? string.Empty;
@@ -32,7 +32,7 @@ public static class AvisMapper
     /// PostgreSQL (<c>timestamp with time zone</c>) renvoie déjà de l'UTC ; une date sans fuseau
     /// est considérée comme UTC, une date locale est convertie.
     /// </summary>
-    private static DateTime EnUtc(DateTime date) => date.Kind switch
+    internal static DateTime EnUtc(DateTime date) => date.Kind switch
     {
         DateTimeKind.Utc => date,
         DateTimeKind.Local => date.ToUniversalTime(),

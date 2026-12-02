@@ -1,0 +1,60 @@
+<form class="avis-vente-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="avis-vente-form__field">
+    <label class="avis-vente-form__label" [for]="fieldId('comment')">
+      {{ 'mesAvis.form.comment' | translate }}
+    </label>
+    <textarea
+      class="avis-vente-form__textarea"
+      formControlName="comment"
+      rows="4"
+      [id]="fieldId('comment')"
+      [placeholder]="'mesAvis.form.commentPlaceholder' | translate"
+      [attr.aria-invalid]="showError('comment')"
+      [attr.aria-describedby]="showError('comment') ? fieldId('comment') + '-error' : null"
+    ></textarea>
+    @if (showError('comment')) {
+      <span class="avis-vente-form__error" role="alert" [id]="fieldId('comment') + '-error'">
+        {{ commentErrorKey() | translate: { max: maxLength } }}
+      </span>
+    }
+  </div>
+
+  <div class="avis-vente-form__row">
+    <div class="avis-vente-form__field avis-vente-form__field--rating">
+      <label class="avis-vente-form__label" [for]="fieldId('rating')">
+        {{ 'mesAvis.form.rating' | translate }}
+      </label>
+      <select
+        class="avis-vente-form__select"
+        formControlName="rating"
+        [id]="fieldId('rating')"
+        [attr.aria-invalid]="showError('rating')"
+        [attr.aria-describedby]="showError('rating') ? fieldId('rating') + '-error' : null"
+      >
+        <option [ngValue]="null" disabled>{{ 'mesAvis.form.ratingPlaceholder' | translate }}</option>
+        @for (rating of ratingOptions; track rating) {
+          <option [ngValue]="rating">{{ 'mesAvis.form.ratingOption' | translate: { rating } }}</option>
+        }
+      </select>
+      @if (showError('rating')) {
+        <span class="avis-vente-form__error" role="alert" [id]="fieldId('rating') + '-error'">
+          {{ 'mesAvis.form.errors.ratingRequired' | translate }}
+        </span>
+      }
+    </div>
+
+    <button
+      type="submit"
+      class="avis-vente-form__submit"
+      [attr.aria-disabled]="!canSubmit()"
+      [attr.aria-busy]="pending()"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">send</span>
+      {{ (pending() ? 'mesAvis.form.publishing' : 'mesAvis.form.publish') | translate }}
+    </button>
+  </div>
+
+  @if (errorKey(); as error) {
+    <p class="avis-vente-form__server-error" role="alert">{{ error | translate }}</p>
+  }
+</form>

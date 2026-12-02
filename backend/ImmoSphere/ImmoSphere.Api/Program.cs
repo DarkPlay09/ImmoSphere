@@ -206,6 +206,7 @@ builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
 builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
 builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
 builder.Services.AddScoped<IRendezVousService, RendezVousService>();
+builder.Services.AddScoped<IAvisVenteRepository, AvisVenteRepository>();
 
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
 
@@ -221,6 +222,7 @@ builder.Services.AddScoped<IAvisService, AvisService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IFaqService, FaqService>();
 builder.Services.AddScoped<IFavoriService, FavoriService>();
+builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION
@@ -303,6 +305,7 @@ await using (var scope = app.Services.CreateAsyncScope())
         if (app.Environment.IsDevelopment())
         {
             await AvisSeeder.SeedDemoAvisAsync(db);
+            await VenteSeeder.SeedDemoVentesAsync(db);
         }
         app.Logger.LogWarning("Des comptes de démonstration ont été initialisés.");
     }

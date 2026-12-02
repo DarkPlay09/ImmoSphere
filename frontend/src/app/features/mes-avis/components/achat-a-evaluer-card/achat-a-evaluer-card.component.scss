@@ -1,0 +1,163 @@
+.achat-card {
+  display: flex;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 12px -4px rgba(42, 19, 42, 0.06);
+
+  &__media {
+    position: relative;
+    flex: 0 0 288px;
+    background: #eae7ee;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: #f5f2f9;
+    color: #4f434c;
+
+    .material-symbols-outlined {
+      font-size: 3rem;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(233, 227, 202, 0.95);
+    color: #1e1c0d;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.33px;
+
+    .material-symbols-outlined {
+      font-size: 14px;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__date,
+  &__status,
+  &__city,
+  &__prompt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+
+    .material-symbols-outlined {
+      font-size: 16px;
+    }
+  }
+
+  &__date {
+    color: #81737d;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  &__status {
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: #f0edf4;
+    color: #4f434c;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  &__title {
+    margin: 0;
+    color: #1b1b20;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+  }
+
+  &__city,
+  &__prompt {
+    color: #4f434c;
+    font-size: 14px;
+  }
+
+  &__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+    padding: 16px 24px;
+    background: #f5f2f9;
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #6c2d6b;
+    color: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+
+    .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    &:hover {
+      background: #521453;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+    }
+  }
+
+  &__form {
+    padding: 16px 24px 24px;
+    background: #f5f2f9;
+  }
+}

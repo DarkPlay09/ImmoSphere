@@ -74,6 +74,12 @@ export class AccountLayoutComponent {
           route: '/account/appointments',
           iconSrc: 'icons/property-detail/calendar.svg',
         },
+        {
+          id: 'reviews',
+          labelKey: 'mesAvis.menu',
+          route: '/account/reviews',
+          iconSrc: 'icons/property-detail/star.svg',
+        },
       ],
     },
   ];
