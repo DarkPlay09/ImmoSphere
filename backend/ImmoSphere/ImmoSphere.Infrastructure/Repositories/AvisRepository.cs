@@ -1,4 +1,5 @@
 using ImmoSphere.Domain.Core.Avis;
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Infrastructure.Mappers;
 using ImmoSphere.Infrastructure.Persistence;
@@ -48,8 +49,9 @@ public class AvisRepository : IAvisRepository
     public Task<VendeurBien?> FindVendeurDuBienPublieAsync(int bienId, CancellationToken cancellationToken = default) =>
         _context.Biens
             .AsNoTracking()
-            .Where(bien => bien.Id == bienId && bien.EstVisible == true && bien.EstBrouillon == false)
-            .Select(bien => new VendeurBien(bien.PublieParId))
+            .Where(bien => bien.Id == bienId &&
+                           bien.StatutPublication == StatutAnnonce.Publiee)
+            .Select(bien => new VendeurBien(bien.AnnonceurId))
             .FirstOrDefaultAsync(cancellationToken);
 
     private static async Task<StatistiquesAvis> StatistiquesAsync(
