@@ -66,6 +66,7 @@ public sealed class BienControllerTest
     [DataRow(StatutCreationBrouillonBien.UtilisateurIntrouvable, 403)]
     [DataRow(StatutCreationBrouillonBien.TypeBienIntrouvable, 404)]
     [DataRow(StatutCreationBrouillonBien.TypeTransactionIntrouvable, 404)]
+    [DataRow(StatutCreationBrouillonBien.QuotaAtteint, 409)]
     public async Task CreateDraftShouldMapFailureResult(
         StatutCreationBrouillonBien statut,
         int expectedStatusCode)
@@ -86,6 +87,36 @@ public sealed class BienControllerTest
         var result = action as ObjectResult;
         Assert.IsNotNull(result);
         Assert.AreEqual(expectedStatusCode, result.StatusCode);
+    }
+
+    [TestMethod]
+    public async Task PublishShouldReturnPublishedStatus()
+    {
+        var service = new StubBienService(new Bien());
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+
+        IActionResult action = await controller.PublishAsync(
+            12,
+            CancellationToken.None);
+
+        var ok = action as OkObjectResult;
+        Assert.IsNotNull(ok);
+        Assert.AreEqual(12, service.ReceivedId);
+        Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
+    }
+
+    [TestMethod]
+    public async Task WithdrawShouldReturnNoContent()
+    {
+        var service = new StubBienService(new Bien());
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+
+        IActionResult action = await controller.WithdrawAsync(
+            12,
+            CancellationToken.None);
+
+        Assert.IsInstanceOfType<NoContentResult>(action);
+        Assert.AreEqual(12, service.ReceivedId);
     }
 
     [TestMethod]
@@ -399,6 +430,30 @@ public sealed class BienControllerTest
                 [
                     ChampsCompletudeBrouillon.Photos
                 ]));
+        }
+
+        public Task<ResultatPublicationAnnonce> PublishAsync(
+            string identityUserId,
+            int bienId,
+            CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedId = bienId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult(
+                new ResultatPublicationAnnonce(
+                    StatutPublicationAnnonce.Publiee));
+        }
+
+        public Task<StatutRetraitAnnonce> WithdrawAsync(
+            string identityUserId,
+            int bienId,
+            CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedId = bienId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult(StatutRetraitAnnonce.Retiree);
         }
 
         public Task<Bien> GetBienByIdAsync(

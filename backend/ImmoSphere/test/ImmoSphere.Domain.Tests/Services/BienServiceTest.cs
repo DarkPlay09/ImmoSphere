@@ -155,6 +155,66 @@ public sealed class BienServiceTest
             ChampsCompletudeBrouillon.Photos);
     }
 
+    [TestMethod]
+    public async Task CreateDraftShouldRejectWhenParticularQuotaIsReached()
+    {
+        var repository = new StubBienRepository(new Bien())
+        {
+            QuotaData = new DonneesQuotaCreationAnnonce(false, 3, null)
+        };
+        var service = new BienService(
+            repository,
+            TimeProvider.System,
+            new ConfigurationAnnonces { LimiteParticulier = 3 });
+
+        ResultatCreationBrouillonBien result = await service.CreateDraftAsync(
+            "identity-user-42",
+            1,
+            1,
+            CancellationToken.None);
+
+        Assert.AreEqual(StatutCreationBrouillonBien.QuotaAtteint, result.Statut);
+        Assert.AreEqual(3, result.Limite);
+        Assert.AreEqual(0, repository.CreateDraftCallCount);
+    }
+
+    [TestMethod]
+    public async Task PublishShouldRejectIncompleteDraftWithoutChangingState()
+    {
+        var repository = new StubBienRepository(new Bien())
+        {
+            CompletenessData = new DonneesCompletudeBrouillon()
+        };
+        var service = new BienService(repository);
+
+        ResultatPublicationAnnonce result = await service.PublishAsync(
+            "identity-user-42",
+            12,
+            CancellationToken.None);
+
+        Assert.AreEqual(StatutPublicationAnnonce.Incomplete, result.Statut);
+        Assert.IsNotNull(result.ChampsManquants);
+        Assert.AreEqual(0, repository.PublishCallCount);
+    }
+
+    [TestMethod]
+    public async Task PublishShouldChangeStateWhenDraftIsComplete()
+    {
+        var repository = new StubBienRepository(new Bien())
+        {
+            CompletenessData = CompleteDraftData()
+        };
+        var service = new BienService(repository);
+
+        ResultatPublicationAnnonce result = await service.PublishAsync(
+            "identity-user-42",
+            12,
+            CancellationToken.None);
+
+        Assert.AreEqual(StatutPublicationAnnonce.Publiee, result.Statut);
+        Assert.AreEqual(1, repository.PublishCallCount);
+    }
+
     private static DonneesCompletudeBrouillon CompleteDraftData()
     {
         return new DonneesCompletudeBrouillon
@@ -232,6 +292,8 @@ public sealed class BienServiceTest
 
         public int DraftReadDeleteCallCount { get; private set; }
 
+        public int PublishCallCount { get; private set; }
+
         public string? ReceivedIdentityUserId { get; private set; }
 
         public int ReceivedTypeBienId { get; private set; }
@@ -239,6 +301,9 @@ public sealed class BienServiceTest
         public int ReceivedTypeTransactionId { get; private set; }
 
         public DonneesCompletudeBrouillon? CompletenessData { get; set; }
+
+        public DonneesQuotaCreationAnnonce? QuotaData { get; set; } =
+            new(false, 0, null);
 
         public int ReceivedId { get; private set; }
 
@@ -260,6 +325,16 @@ public sealed class BienServiceTest
                 new ResultatCreationBrouillonBien(
                     StatutCreationBrouillonBien.Cree,
                     101));
+        }
+
+        public Task<DonneesQuotaCreationAnnonce?> GetCreationQuotaDataAsync(
+            string identityUserId,
+            DateOnly currentDate,
+            CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult(QuotaData);
         }
 
         public Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
@@ -320,6 +395,42 @@ public sealed class BienServiceTest
             ReceivedId = bienId;
             ReceivedToken = cancellationToken;
             return Task.FromResult(CompletenessData);
+        }
+
+        public Task<DonneesCompletudeBrouillon?>
+            GetPublicationCompletenessDataAsync(
+                string identityUserId,
+                int bienId,
+                CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedId = bienId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult(CompletenessData);
+        }
+
+        public Task<StatutPublicationAnnonce> PublishAsync(
+            string identityUserId,
+            int bienId,
+            DateTime publicationDateUtc,
+            CancellationToken cancellationToken)
+        {
+            PublishCallCount++;
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedId = bienId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult(StatutPublicationAnnonce.Publiee);
+        }
+
+        public Task<StatutRetraitAnnonce> WithdrawAsync(
+            string identityUserId,
+            int bienId,
+            CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedId = bienId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult(StatutRetraitAnnonce.Retiree);
         }
 
         public Task<Bien> GetBienByIdAsync(
