@@ -53,6 +53,49 @@ public sealed class BienServiceTest
     }
 
     [TestMethod]
+    public async Task UpdateDraftShouldRejectNonPositivePrice()
+    {
+        var repository = new StubBienRepository(new Bien());
+        var service = new BienService(repository);
+
+        await Assert.ThrowsExactlyAsync<ArgumentOutOfRangeException>(
+            () => service.UpdateDraftAsync(
+                "identity-user-42",
+                12,
+                new ModificationBrouillonBien
+                {
+                    TypeBienId = 1,
+                    TypeTransactionId = 1,
+                    Prix = 0
+                },
+                CancellationToken.None));
+
+        Assert.AreEqual(0, repository.UpdateDraftCallCount);
+    }
+
+    [TestMethod]
+    public async Task DraftOperationsShouldDelegateIdentityAndIdentifier()
+    {
+        var repository = new StubBienRepository(new Bien());
+        var service = new BienService(repository);
+
+        BrouillonBienDetail? detail = await service.GetDraftAsync(
+            "identity-user-42",
+            12,
+            CancellationToken.None);
+        bool deleted = await service.DeleteDraftAsync(
+            "identity-user-42",
+            12,
+            CancellationToken.None);
+
+        Assert.IsNotNull(detail);
+        Assert.IsTrue(deleted);
+        Assert.AreEqual(2, repository.DraftReadDeleteCallCount);
+        Assert.AreEqual("identity-user-42", repository.ReceivedIdentityUserId);
+        Assert.AreEqual(12, repository.ReceivedId);
+    }
+
+    [TestMethod]
     public async Task GetBienByIdShouldUseUnrestrictedRepositoryMethod()
     {
         var expectedBien = new Bien { Id = 42 };
@@ -105,6 +148,10 @@ public sealed class BienServiceTest
 
         public int CreateDraftCallCount { get; private set; }
 
+        public int UpdateDraftCallCount { get; private set; }
+
+        public int DraftReadDeleteCallCount { get; private set; }
+
         public string? ReceivedIdentityUserId { get; private set; }
 
         public int ReceivedTypeBienId { get; private set; }
@@ -131,6 +178,54 @@ public sealed class BienServiceTest
                 new ResultatCreationBrouillonBien(
                     StatutCreationBrouillonBien.Cree,
                     101));
+        }
+
+        public Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
+            string identityUserId,
+            CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult<IReadOnlyList<BrouillonBienResume>>([]);
+        }
+
+        public Task<BrouillonBienDetail?> GetDraftAsync(
+            string identityUserId,
+            int bienId,
+            CancellationToken cancellationToken)
+        {
+            DraftReadDeleteCallCount++;
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedId = bienId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult<BrouillonBienDetail?>(
+                new BrouillonBienDetail { Id = bienId });
+        }
+
+        public Task<StatutModificationBrouillonBien> UpdateDraftAsync(
+            string identityUserId,
+            int bienId,
+            ModificationBrouillonBien modification,
+            CancellationToken cancellationToken)
+        {
+            UpdateDraftCallCount++;
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedId = bienId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult(
+                StatutModificationBrouillonBien.Modifie);
+        }
+
+        public Task<bool> DeleteDraftAsync(
+            string identityUserId,
+            int bienId,
+            CancellationToken cancellationToken)
+        {
+            DraftReadDeleteCallCount++;
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedId = bienId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult(true);
         }
 
         public Task<Bien> GetBienByIdAsync(

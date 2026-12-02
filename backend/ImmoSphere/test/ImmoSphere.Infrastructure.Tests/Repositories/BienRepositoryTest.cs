@@ -126,6 +126,146 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
+    public async Task GetMyDraftsShouldFilterByOwnerAndStatus()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.Biens.AddRange(
+            DraftEntity(11, 7, StatutAnnonce.Brouillon),
+            DraftEntity(12, 7, StatutAnnonce.Publiee),
+            DraftEntity(13, 8, StatutAnnonce.Brouillon));
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        IReadOnlyList<BrouillonBienResume> drafts =
+            await repository.GetMyDraftsAsync(
+                "identity-owner",
+                CancellationToken.None);
+
+        Assert.AreEqual(1, drafts.Count);
+        Assert.AreEqual(11, drafts[0].Id);
+    }
+
+    [TestMethod]
+    public async Task GetDraftShouldHideAnotherUsersDraft()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.Biens.Add(DraftEntity(13, 8, StatutAnnonce.Brouillon));
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        BrouillonBienDetail? draft = await repository.GetDraftAsync(
+            "identity-owner",
+            13,
+            CancellationToken.None);
+
+        Assert.IsNull(draft);
+    }
+
+    [TestMethod]
+    public async Task UpdateDraftShouldPreserveServerControlledValues()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.TypesBien.Add(new TypeBienEntity
+        {
+            Id = 2,
+            Libelle = "Appartement"
+        });
+        context.TypesTransaction.Add(new TypeTransactionEntity
+        {
+            Id = 2,
+            Libelle = "Location"
+        });
+        context.Biens.Add(DraftEntity(11, 7, StatutAnnonce.Brouillon));
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        StatutModificationBrouillonBien result =
+            await repository.UpdateDraftAsync(
+                "identity-owner",
+                11,
+                new ModificationBrouillonBien
+                {
+                    Titre = "Appartement rénové",
+                    Prix = 950m,
+                    SurfaceHabitable = 75m,
+                    TypeBienId = 2,
+                    TypeTransactionId = 2
+                },
+                CancellationToken.None);
+
+        Assert.AreEqual(StatutModificationBrouillonBien.Modifie, result);
+        BienEntity entity = await context.Biens.SingleAsync(b => b.Id == 11);
+        Assert.AreEqual("Appartement rénové", entity.Titre);
+        Assert.AreEqual(950m, entity.Prix);
+        Assert.AreEqual(2, entity.TypeBienId);
+        Assert.AreEqual(2, entity.TypeTransactionId);
+        Assert.AreEqual(7, entity.AnnonceurId);
+        Assert.AreEqual(StatutAnnonce.Brouillon, entity.StatutPublication);
+        Assert.IsNull(entity.DatePublication);
+    }
+
+    [TestMethod]
+    public async Task UpdateDraftShouldRejectUnknownReference()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.Biens.Add(DraftEntity(11, 7, StatutAnnonce.Brouillon));
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        StatutModificationBrouillonBien result =
+            await repository.UpdateDraftAsync(
+                "identity-owner",
+                11,
+                new ModificationBrouillonBien
+                {
+                    TypeBienId = 404,
+                    TypeTransactionId = 1
+                },
+                CancellationToken.None);
+
+        Assert.AreEqual(
+            StatutModificationBrouillonBien.TypeBienIntrouvable,
+            result);
+    }
+
+    [TestMethod]
+    public async Task DeleteDraftShouldOnlyDeleteOwnedDraft()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.Biens.AddRange(
+            DraftEntity(11, 7, StatutAnnonce.Brouillon),
+            DraftEntity(12, 7, StatutAnnonce.Publiee),
+            DraftEntity(13, 8, StatutAnnonce.Brouillon));
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        bool publishedDeleted = await repository.DeleteDraftAsync(
+            "identity-owner",
+            12,
+            CancellationToken.None);
+        bool otherDeleted = await repository.DeleteDraftAsync(
+            "identity-owner",
+            13,
+            CancellationToken.None);
+        bool ownDeleted = await repository.DeleteDraftAsync(
+            "identity-owner",
+            11,
+            CancellationToken.None);
+
+        Assert.IsFalse(publishedDeleted);
+        Assert.IsFalse(otherDeleted);
+        Assert.IsTrue(ownDeleted);
+        CollectionAssert.AreEquivalent(
+            new[] { 12, 13 },
+            await context.Biens.Select(b => b.Id).ToArrayAsync());
+    }
+
+    [TestMethod]
     public async Task PublishedBienShouldBeReturned()
     {
         await using var context = CreateContext();
@@ -312,6 +452,55 @@ public sealed class BienRepositoryTest
                 ? datePublication
                     ?? new DateTime(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc)
                 : datePublication
+        };
+    }
+
+    private static async Task SeedDraftDependenciesAsync(
+        ApplicationDbContext context)
+    {
+        context.Utilisateurs.AddRange(
+            new UtilisateurEntity
+            {
+                Id = 7,
+                IdentityUserId = "identity-owner",
+                Nom = "Propriétaire",
+                Prenom = "Léa"
+            },
+            new UtilisateurEntity
+            {
+                Id = 8,
+                IdentityUserId = "identity-other",
+                Nom = "Autre",
+                Prenom = "Noah"
+            });
+        context.TypesBien.Add(new TypeBienEntity
+        {
+            Id = 1,
+            Libelle = "Maison"
+        });
+        context.TypesTransaction.Add(new TypeTransactionEntity
+        {
+            Id = 1,
+            Libelle = "Vente"
+        });
+        await context.SaveChangesAsync();
+    }
+
+    private static BienEntity DraftEntity(
+        int id,
+        int annonceurId,
+        StatutAnnonce statut)
+    {
+        return new BienEntity
+        {
+            Id = id,
+            AnnonceurId = annonceurId,
+            TypeBienId = 1,
+            TypeTransactionId = 1,
+            StatutPublication = statut,
+            DatePublication = statut == StatutAnnonce.Publiee
+                ? new DateTime(2026, 12, 1, 10, 0, 0, DateTimeKind.Utc)
+                : null
         };
     }
 }

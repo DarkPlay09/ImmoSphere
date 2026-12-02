@@ -89,6 +89,78 @@ public sealed class BienControllerTest
     }
 
     [TestMethod]
+    public async Task GetMyDraftsShouldReturnOnlyServiceDrafts()
+    {
+        var service = new StubBienService(new Bien());
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+
+        IActionResult action = await controller.GetMyDraftsAsync(
+            CancellationToken.None);
+
+        var ok = action as OkObjectResult;
+        Assert.IsNotNull(ok);
+        var drafts = ok.Value as IEnumerable<BrouillonBienResumeDto>;
+        Assert.IsNotNull(drafts);
+        Assert.AreEqual(12, drafts.Single().Id);
+        Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
+    }
+
+    [TestMethod]
+    public async Task GetDraftShouldPreserveNullableValues()
+    {
+        var service = new StubBienService(new Bien());
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+
+        IActionResult action = await controller.GetDraftAsync(
+            12,
+            CancellationToken.None);
+
+        var ok = action as OkObjectResult;
+        Assert.IsNotNull(ok);
+        var draft = ok.Value as BrouillonBienDetailResponseDto;
+        Assert.IsNotNull(draft);
+        Assert.AreEqual(12, draft.Id);
+        Assert.IsNull(draft.Titre);
+        Assert.IsNull(draft.Prix);
+    }
+
+    [TestMethod]
+    public async Task UpdateDraftShouldReturnNoContent()
+    {
+        var service = new StubBienService(new Bien());
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+
+        IActionResult action = await controller.UpdateDraftAsync(
+            12,
+            new ModificationBrouillonBienRequestDto
+            {
+                TypeBienId = 1,
+                TypeTransactionId = 1,
+                Titre = "Maison familiale"
+            },
+            CancellationToken.None);
+
+        Assert.IsInstanceOfType<NoContentResult>(action);
+        Assert.AreEqual(12, service.ReceivedId);
+        Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
+    }
+
+    [TestMethod]
+    public async Task DeleteDraftShouldReturnNoContent()
+    {
+        var service = new StubBienService(new Bien());
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+
+        IActionResult action = await controller.DeleteDraftAsync(
+            12,
+            CancellationToken.None);
+
+        Assert.IsInstanceOfType<NoContentResult>(action);
+        Assert.AreEqual(12, service.ReceivedId);
+        Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
+    }
+
+    [TestMethod]
     public async Task PublishedBienShouldReturnOkWithMappedDetail()
     {
         var expectedBien = BienForResponse();
@@ -231,6 +303,66 @@ public sealed class BienControllerTest
             ReceivedTypeTransactionId = typeTransactionId;
             ReceivedToken = cancellationToken;
             return Task.FromResult(_draftResult);
+        }
+
+        public Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
+            string identityUserId,
+            CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult<IReadOnlyList<BrouillonBienResume>>(
+            [
+                new BrouillonBienResume
+                {
+                    Id = 12,
+                    TypeBienId = 1,
+                    TypeBien = "Maison",
+                    TypeTransactionId = 1,
+                    TypeTransaction = "Vente"
+                }
+            ]);
+        }
+
+        public Task<BrouillonBienDetail?> GetDraftAsync(
+            string identityUserId,
+            int bienId,
+            CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedId = bienId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult<BrouillonBienDetail?>(
+                new BrouillonBienDetail
+                {
+                    Id = bienId,
+                    TypeBienId = 1,
+                    TypeTransactionId = 1
+                });
+        }
+
+        public Task<StatutModificationBrouillonBien> UpdateDraftAsync(
+            string identityUserId,
+            int bienId,
+            ModificationBrouillonBien modification,
+            CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedId = bienId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult(
+                StatutModificationBrouillonBien.Modifie);
+        }
+
+        public Task<bool> DeleteDraftAsync(
+            string identityUserId,
+            int bienId,
+            CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedId = bienId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult(true);
         }
 
         public Task<Bien> GetBienByIdAsync(
