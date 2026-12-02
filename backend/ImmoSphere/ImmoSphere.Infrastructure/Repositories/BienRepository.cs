@@ -1,6 +1,7 @@
 using System.Linq.Expressions;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Repository;
+using ImmoSphere.Domain.Services.Interfaces;
 using ImmoSphere.Infrastructure.Mappers;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
@@ -13,13 +14,23 @@ public class BienRepository : IBienRepository
 {
     private readonly ILogger<BienRepository> _logger;
     private readonly ApplicationDbContext _context;
+    private readonly IPhotoStorage? _photoStorage;
 
     public BienRepository(
         ApplicationDbContext context,
         ILogger<BienRepository> logger)
+        : this(context, logger, null)
+    {
+    }
+
+    public BienRepository(
+        ApplicationDbContext context,
+        ILogger<BienRepository> logger,
+        IPhotoStorage? photoStorage)
     {
         _logger = logger;
         _context = context;
+        _photoStorage = photoStorage;
     }
 
     public async Task<ResultatCreationBrouillonBien> CreateDraftAsync(
@@ -73,6 +84,56 @@ public class BienRepository : IBienRepository
         return new ResultatCreationBrouillonBien(
             StatutCreationBrouillonBien.Cree,
             entity.Id);
+    }
+
+    /// <summary>
+    /// Récupère les données nécessaires pour vérifier le quota de création
+    /// d’annonces de l’utilisateur ou de son agence.
+    /// </summary>
+    public async Task<DonneesQuotaCreationAnnonce?> GetCreationQuotaDataAsync(
+        string identityUserId,
+        DateOnly currentDate,
+        CancellationToken cancellationToken)
+    {
+        var profile = await _context.Utilisateurs
+            .AsNoTracking()
+            .Where(u => u.IdentityUserId == identityUserId)
+            .Select(u => new { u.Id, u.AgenceId })
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (profile is null)
+        {
+            return null;
+        }
+
+        IQueryable<BienEntity> activeAdvertisements = _context.Biens
+            .AsNoTracking()
+            .Where(b => b.StatutPublication == StatutAnnonce.Brouillon
+                || b.StatutPublication == StatutAnnonce.Publiee);
+
+        activeAdvertisements = profile.AgenceId is int agencyId
+            ? activeAdvertisements.Where(b => b.Annonceur.AgenceId == agencyId)
+            : activeAdvertisements.Where(b => b.AnnonceurId == profile.Id);
+
+        int activeCount = await activeAdvertisements.CountAsync(
+            cancellationToken);
+
+        string? subscriptionName = await _context.Souscriptions
+            .AsNoTracking()
+            .Where(s => s.UtilisateurId == profile.Id
+                && s.StatutSouscription != null
+                && s.StatutSouscription.Libelle == "Actif"
+                && (s.DateDebut == null || s.DateDebut <= currentDate)
+                && (s.DateFin == null || s.DateFin >= currentDate)
+                && s.Abonnement != null)
+            .OrderByDescending(s => s.DateFin)
+            .Select(s => s.Abonnement!.Nom)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        return new DonneesQuotaCreationAnnonce(
+            profile.AgenceId is not null,
+            activeCount,
+            subscriptionName);
     }
 
     public async Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
@@ -306,7 +367,32 @@ public class BienRepository : IBienRepository
             entity.InformationsAnnexes);
         _context.Biens.Remove(entity);
 
+        string[] photoPaths = entity.Images
+            .Select(image => image.Chemin)
+            .ToArray();
         await _context.SaveChangesAsync(cancellationToken);
+
+        if (_photoStorage is not null)
+        {
+            foreach (string path in photoPaths)
+            {
+                try
+                {
+                    await _photoStorage.DeleteAsync(path, cancellationToken);
+                }
+                catch (Exception exception)
+                    when (exception is IOException
+                        or UnauthorizedAccessException)
+                {
+                    _logger.LogWarning(
+                        exception,
+                        "Impossible de supprimer le fichier photo {PhotoPath} du brouillon {BienId}.",
+                        path,
+                        bienId);
+                }
+            }
+        }
+
         return true;
     }
 
@@ -336,6 +422,96 @@ public class BienRepository : IBienRepository
                 NombrePhotos = b.Images.Count
             })
             .SingleOrDefaultAsync(cancellationToken);
+    }
+
+    public Task<DonneesCompletudeBrouillon?>
+        GetPublicationCompletenessDataAsync(
+            string identityUserId,
+            int bienId,
+            CancellationToken cancellationToken)
+    {
+        return _context.Biens
+            .AsNoTracking()
+            .Where(b => b.Id == bienId
+                && b.Annonceur.IdentityUserId == identityUserId
+                && (b.StatutPublication == StatutAnnonce.Brouillon
+                    || b.StatutPublication == StatutAnnonce.Retiree))
+            .Select(b => new DonneesCompletudeBrouillon
+            {
+                TypeBienId = b.TypeBienId,
+                TypeTransactionId = b.TypeTransactionId,
+                Titre = b.Titre,
+                Description = b.Description,
+                Rue = b.Rue,
+                Numero = b.Numero,
+                CodePostal = b.CodePostal,
+                Localite = b.Localite,
+                Prix = b.Prix,
+                SurfaceHabitable = b.SurfaceHab,
+                SurfaceTerrain = b.SurfaceTerrain,
+                EmailAnnonceur = b.Annonceur.IdentityUser.Email,
+                TelephoneAnnonceur = b.Annonceur.Telephone,
+                NombrePhotos = b.Images.Count
+            })
+            .SingleOrDefaultAsync(cancellationToken);
+    }
+
+    public async Task<StatutPublicationAnnonce> PublishAsync(
+        string identityUserId,
+        int bienId,
+        DateTime publicationDateUtc,
+        CancellationToken cancellationToken)
+    {
+        BienEntity? entity = await _context.Biens
+            .Where(b => b.Id == bienId
+                && b.Annonceur.IdentityUserId == identityUserId)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (entity is null)
+        {
+            return StatutPublicationAnnonce.Introuvable;
+        }
+
+        if (entity.StatutPublication == StatutAnnonce.RetireeParModeration)
+        {
+            return StatutPublicationAnnonce.RetireeParModeration;
+        }
+
+        if (entity.StatutPublication is not StatutAnnonce.Brouillon
+            and not StatutAnnonce.Retiree)
+        {
+            return StatutPublicationAnnonce.EtatInvalide;
+        }
+
+        entity.StatutPublication = StatutAnnonce.Publiee;
+        entity.DatePublication = publicationDateUtc;
+        await _context.SaveChangesAsync(cancellationToken);
+        return StatutPublicationAnnonce.Publiee;
+    }
+
+    public async Task<StatutRetraitAnnonce> WithdrawAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken)
+    {
+        BienEntity? entity = await _context.Biens
+            .Where(b => b.Id == bienId
+                && b.Annonceur.IdentityUserId == identityUserId)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (entity is null)
+        {
+            return StatutRetraitAnnonce.Introuvable;
+        }
+
+        if (entity.StatutPublication != StatutAnnonce.Publiee)
+        {
+            return StatutRetraitAnnonce.EtatInvalide;
+        }
+
+        entity.StatutPublication = StatutAnnonce.Retiree;
+        await _context.SaveChangesAsync(cancellationToken);
+        return StatutRetraitAnnonce.Retiree;
     }
 
     private IQueryable<BienEntity> OwnedDrafts(string identityUserId)

@@ -7,14 +7,26 @@ namespace ImmoSphere.Domain.Services;
 
 public class BienService : IBienService
 {
-    private IBienRepository _repository;
+    private readonly IBienRepository _repository;
+    private readonly TimeProvider _timeProvider;
+    private readonly ConfigurationAnnonces _configuration;
 
     public BienService(IBienRepository repository)
+        : this(repository, TimeProvider.System, new ConfigurationAnnonces())
     {
-        _repository = repository;
     }
 
-    public Task<ResultatCreationBrouillonBien> CreateDraftAsync(
+    public BienService(
+        IBienRepository repository,
+        TimeProvider timeProvider,
+        ConfigurationAnnonces configuration)
+    {
+        _repository = repository;
+        _timeProvider = timeProvider;
+        _configuration = configuration;
+    }
+
+    public async Task<ResultatCreationBrouillonBien> CreateDraftAsync(
         string identityUserId,
         int typeBienId,
         int typeTransactionId,
@@ -32,11 +44,51 @@ public class BienService : IBienService
             throw new ArgumentOutOfRangeException(nameof(typeTransactionId));
         }
 
-        return _repository.CreateDraftAsync(
+        DateOnly currentDate = DateOnly.FromDateTime(
+            _timeProvider.GetUtcNow().UtcDateTime);
+        DonneesQuotaCreationAnnonce? quota =
+            await _repository.GetCreationQuotaDataAsync(
+                identityUserId,
+                currentDate,
+                cancellationToken);
+
+        if (quota is null)
+        {
+            return new ResultatCreationBrouillonBien(
+                StatutCreationBrouillonBien.UtilisateurIntrouvable);
+        }
+
+        int limit = ResolveAdvertisementLimit(quota);
+        if (quota.NombreAnnoncesActives >= limit)
+        {
+            return new ResultatCreationBrouillonBien(
+                StatutCreationBrouillonBien.QuotaAtteint,
+                Limite: limit);
+        }
+
+        return await _repository.CreateDraftAsync(
             identityUserId,
             typeBienId,
             typeTransactionId,
             cancellationToken);
+    }
+
+    private int ResolveAdvertisementLimit(DonneesQuotaCreationAnnonce quota)
+    {
+        if (!quota.EstMembreAgence)
+        {
+            return Math.Max(1, _configuration.LimiteParticulier);
+        }
+
+        if (quota.NomAbonnementActif is not null
+            && _configuration.LimitesParAbonnement.TryGetValue(
+                quota.NomAbonnementActif,
+                out int subscriptionLimit))
+        {
+            return Math.Max(1, subscriptionLimit);
+        }
+
+        return Math.Max(1, _configuration.LimiteAgenceParDefaut);
     }
 
     public Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
@@ -167,6 +219,65 @@ public class BienService : IBienService
         {
             return null;
         }
+
+        return EvaluateCompleteness(data);
+    }
+
+    public async Task<ResultatPublicationAnnonce> PublishAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken)
+    {
+        ValidateIdentityAndBienId(identityUserId, bienId);
+
+        DonneesCompletudeBrouillon? data =
+            await _repository.GetPublicationCompletenessDataAsync(
+                identityUserId,
+                bienId,
+                cancellationToken);
+
+        if (data is null)
+        {
+            StatutPublicationAnnonce state = await _repository.PublishAsync(
+                identityUserId,
+                bienId,
+                _timeProvider.GetUtcNow().UtcDateTime,
+                cancellationToken);
+            return new ResultatPublicationAnnonce(state);
+        }
+
+        ResultatCompletudeBrouillon completeness =
+            EvaluateCompleteness(data);
+        if (!completeness.EstComplet)
+        {
+            return new ResultatPublicationAnnonce(
+                StatutPublicationAnnonce.Incomplete,
+                completeness.ChampsManquants);
+        }
+
+        StatutPublicationAnnonce result = await _repository.PublishAsync(
+            identityUserId,
+            bienId,
+            _timeProvider.GetUtcNow().UtcDateTime,
+            cancellationToken);
+        return new ResultatPublicationAnnonce(result);
+    }
+
+    public Task<StatutRetraitAnnonce> WithdrawAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken)
+    {
+        ValidateIdentityAndBienId(identityUserId, bienId);
+        return _repository.WithdrawAsync(
+            identityUserId,
+            bienId,
+            cancellationToken);
+    }
+
+    private static ResultatCompletudeBrouillon EvaluateCompleteness(
+        DonneesCompletudeBrouillon data)
+    {
 
         var missing = new List<string>();
 

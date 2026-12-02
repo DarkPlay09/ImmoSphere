@@ -35,6 +35,16 @@ public interface IBienService
         int bienId,
         CancellationToken cancellationToken);
 
+    Task<ResultatPublicationAnnonce> PublishAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
+    Task<StatutRetraitAnnonce> WithdrawAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
     public Task<Bien> GetBienByIdAsync(int id, CancellationToken cancellationToken);
 
     public Task<Bien> GetPublishedBienByIdAsync(int id, CancellationToken cancellationToken);

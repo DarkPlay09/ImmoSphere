@@ -9,6 +9,7 @@
 **/bin/
 **/obj/
 **/.vs/
+**/wwwroot/uploads/
 *.user
 
 # IDE

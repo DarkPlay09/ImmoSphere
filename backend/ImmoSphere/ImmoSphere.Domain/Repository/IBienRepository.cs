@@ -13,6 +13,11 @@ public interface IBienRepository
         int typeTransactionId,
         CancellationToken cancellationToken);
 
+    Task<DonneesQuotaCreationAnnonce?> GetCreationQuotaDataAsync(
+        string identityUserId,
+        DateOnly currentDate,
+        CancellationToken cancellationToken);
+
     Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
         string identityUserId,
         CancellationToken cancellationToken);
@@ -34,6 +39,22 @@ public interface IBienRepository
         CancellationToken cancellationToken);
 
     Task<DonneesCompletudeBrouillon?> GetDraftCompletenessDataAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
+    Task<DonneesCompletudeBrouillon?> GetPublicationCompletenessDataAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
+    Task<StatutPublicationAnnonce> PublishAsync(
+        string identityUserId,
+        int bienId,
+        DateTime publicationDateUtc,
+        CancellationToken cancellationToken);
+
+    Task<StatutRetraitAnnonce> WithdrawAsync(
         string identityUserId,
         int bienId,
         CancellationToken cancellationToken);

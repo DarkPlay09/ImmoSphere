@@ -2,6 +2,7 @@ using Serilog;
 using ImmoSphere.Api.Middlewares;
 using ImmoSphere.Api.Security;
 using ImmoSphere.Domain.Repository;
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Services;
 using ImmoSphere.Domain.Services.Auth;
 using ImmoSphere.Domain.Services.Interfaces;
@@ -11,6 +12,7 @@ using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Seeders;
 using ImmoSphere.Infrastructure.Repositories;
 using ImmoSphere.Infrastructure.Services.Email;
+using ImmoSphere.Infrastructure.Storage;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Antiforgery;
@@ -197,6 +199,7 @@ builder.Services.AddCors(options =>
 // ==========================================
 //                          Interface, Classe qui l'implémente
 builder.Services.AddScoped<IBienRepository, BienRepository>();
+builder.Services.AddScoped<IBienPhotoRepository, BienPhotoRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAgenceRepository, AgenceRepository>();
 builder.Services.AddScoped<IAvisRepository, AvisRepository>();
@@ -209,12 +212,19 @@ builder.Services.AddScoped<IRendezVousService, RendezVousService>();
 builder.Services.AddScoped<IAvisVenteRepository, AvisVenteRepository>();
 
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
+var advertisementConfiguration =
+    builder.Configuration.GetSection("Annonces")
+        .Get<ConfigurationAnnonces>()
+    ?? new ConfigurationAnnonces();
+builder.Services.AddSingleton(advertisementConfiguration);
+builder.Services.AddScoped<IPhotoStorage, LocalPhotoStorage>();
 
 // ==========================================
 // Inscription des services
 // ==========================================
 //                          Interface, Classe qui l'implémente
 builder.Services.AddScoped<IBienService, BienService>();
+builder.Services.AddScoped<IBienPhotoService, BienPhotoService>();
 builder.Services.AddScoped<IRegisterService, RegisterService>();
 builder.Services.AddScoped<IEmailConfirmationService, EmailConfirmationService>();
 builder.Services.AddScoped<IAgenceService, AgenceService>();

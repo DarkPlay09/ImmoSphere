@@ -166,6 +166,101 @@ public class BienController : ControllerBase
         }
     }
 
+    [HttpPost("{id:int}/publier")]
+    [Authorize(
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
+        Roles = AnnonceurRoles)]
+    public async Task<IActionResult> PublishAsync(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        string? identityUserId = GetIdentityUserId();
+        if (identityUserId is null)
+        {
+            return AuthenticationRequired();
+        }
+
+        try
+        {
+            ResultatPublicationAnnonce result = await _bienService.PublishAsync(
+                identityUserId,
+                id,
+                cancellationToken);
+
+            return result.Statut switch
+            {
+                StatutPublicationAnnonce.Publiee => Ok(new
+                {
+                    statutPublication = nameof(StatutAnnonce.Publiee)
+                }),
+                StatutPublicationAnnonce.Introuvable => DraftNotFound(),
+                StatutPublicationAnnonce.Incomplete => Conflict(new
+                {
+                    code = "incomplete_advertisement",
+                    message = "L’annonce est incomplète.",
+                    champsManquants = result.ChampsManquants ?? []
+                }),
+                StatutPublicationAnnonce.RetireeParModeration =>
+                    StatusCode(StatusCodes.Status403Forbidden, new
+                    {
+                        code = "removed_by_moderation",
+                        message = "Cette annonce ne peut pas être republiée."
+                    }),
+                StatutPublicationAnnonce.EtatInvalide => Conflict(new
+                {
+                    code = "invalid_advertisement_state",
+                    message = "L’annonce ne peut pas être publiée dans cet état."
+                }),
+                _ => throw new InvalidOperationException(
+                    "Résultat de publication inattendu.")
+            };
+        }
+        catch (ArgumentOutOfRangeException exception)
+        {
+            return InvalidDraftRequest(exception);
+        }
+    }
+
+    [HttpPost("{id:int}/retirer")]
+    [Authorize(
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
+        Roles = AnnonceurRoles)]
+    public async Task<IActionResult> WithdrawAsync(
+        int id,
+        CancellationToken cancellationToken)
+    {
+        string? identityUserId = GetIdentityUserId();
+        if (identityUserId is null)
+        {
+            return AuthenticationRequired();
+        }
+
+        try
+        {
+            StatutRetraitAnnonce result = await _bienService.WithdrawAsync(
+                identityUserId,
+                id,
+                cancellationToken);
+
+            return result switch
+            {
+                StatutRetraitAnnonce.Retiree => NoContent(),
+                StatutRetraitAnnonce.Introuvable => DraftNotFound(),
+                StatutRetraitAnnonce.EtatInvalide => Conflict(new
+                {
+                    code = "invalid_advertisement_state",
+                    message = "Seule une annonce publiée peut être retirée."
+                }),
+                _ => throw new InvalidOperationException(
+                    "Résultat de retrait inattendu.")
+            };
+        }
+        catch (ArgumentOutOfRangeException exception)
+        {
+            return InvalidDraftRequest(exception);
+        }
+    }
+
     [HttpPut("{id:int}/brouillon")]
     [Authorize(
         AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
@@ -318,6 +413,14 @@ public class BienController : ControllerBase
                     new CreationBrouillonBienResponseDto(
                         id,
                         nameof(StatutAnnonce.Brouillon))),
+
+            StatutCreationBrouillonBien.QuotaAtteint =>
+                Conflict(new
+                {
+                    code = "advertisement_quota_reached",
+                    message = "La limite d’annonces actives est atteinte.",
+                    limite = result.Limite
+                }),
 
             StatutCreationBrouillonBien.UtilisateurIntrouvable =>
                 StatusCode(
