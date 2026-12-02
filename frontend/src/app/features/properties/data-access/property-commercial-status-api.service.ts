@@ -7,6 +7,7 @@ import type {
   CommercialStatusResponse,
   ChangeCommercialStatusRequest,
   ChangeCommercialStatusResponse,
+  MyCommercialProperty
 } from './property-commercial-status.model';
 
 @Injectable({
@@ -34,5 +35,11 @@ export class PropertyCommercialStatusApiService {
         withCredentials: true,
       },
     );
+  }
+
+  getMyProperties() {
+    return this.http.get<MyCommercialProperty[]>(`${this.baseUrl}/mes-etats-commerciaux`, {
+      withCredentials: true,
+    });
   }
 }

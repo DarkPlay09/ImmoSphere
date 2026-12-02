@@ -1190,5 +1190,27 @@
       "uncertain": "Unable to confirm the result. Refresh the information before trying again.",
       "generic": "Unable to change the property status."
     }
+  },
+  "myProperties": {
+    "title": "My listings",
+    "subtitle": "View and manage the commercial status of your properties.",
+    "filters": {
+      "all": "All",
+      "published": "Published",
+      "withdrawn": "Withdrawn"
+    },
+    "publication": {
+      "published": "Published",
+      "withdrawn": "Withdrawn"
+    },
+    "commercialStatus": "Commercial status",
+    "viewProperty": "View property",
+    "empty": {
+      "title": "No listings",
+      "description": "You have no listings matching this filter."
+    },
+    "errors": {
+      "loading": "Unable to load your listings."
+    }
   }
 }

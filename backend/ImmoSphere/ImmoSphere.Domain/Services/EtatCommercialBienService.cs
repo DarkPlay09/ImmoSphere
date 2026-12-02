@@ -30,6 +30,20 @@ public sealed class EtatCommercialBienService(IEtatCommercialBienRepository repo
             dateFinOption,
             cancellationToken);
     }
+    
+    public Task<IReadOnlyList<MesBiensEtatCommercialResume>> ListerMesBiensAsync(
+        string identityUserId,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(identityUserId))
+        {
+            throw new UnauthorizedAccessException();
+        }
+
+        return repository.ListerMesBiensAsync(
+            identityUserId,
+            cancellationToken);
+    }
 
     private static void VerifierParametres(string identityUserId, int bienId)
     {

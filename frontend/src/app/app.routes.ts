@@ -88,6 +88,13 @@ export const routes: Routes = [
             (m) => m.MesAvisPageComponent,
           ),
       },
+      {
+        path: 'properties',
+        loadComponent: () =>
+          import('./features/properties/pages/my-properties/my-properties.component').then(
+            (m) => m.MyPropertiesComponent,
+          ),
+      },
     ],
   },
   {

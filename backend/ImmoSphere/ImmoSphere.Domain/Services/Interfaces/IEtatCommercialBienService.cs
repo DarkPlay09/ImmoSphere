@@ -15,4 +15,8 @@ public interface IEtatCommercialBienService
         string nouvelEtat,
         DateOnly? dateFinOption,
         CancellationToken cancellationToken = default);
+    
+    Task<IReadOnlyList<MesBiensEtatCommercialResume>> ListerMesBiensAsync(
+        string identityUserId,
+        CancellationToken cancellationToken = default);
 }

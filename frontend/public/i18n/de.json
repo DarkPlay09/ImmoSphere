@@ -1190,5 +1190,27 @@
       "uncertain": "Das Ergebnis konnte nicht bestätigt werden. Aktualisieren Sie die Informationen vor einem erneuten Versuch.",
       "generic": "Der Immobilienstatus konnte nicht geändert werden."
     }
+  },
+  "myProperties": {
+    "title": "Meine Anzeigen",
+    "subtitle": "Verwalten Sie den Vermarktungsstatus Ihrer Immobilien.",
+    "filters": {
+      "all": "Alle",
+      "published": "Veröffentlicht",
+      "withdrawn": "Zurückgezogen"
+    },
+    "publication": {
+      "published": "Veröffentlicht",
+      "withdrawn": "Zurückgezogen"
+    },
+    "commercialStatus": "Vermarktungsstatus",
+    "viewProperty": "Immobilie ansehen",
+    "empty": {
+      "title": "Keine Anzeigen",
+      "description": "Sie haben keine Anzeigen, die diesem Filter entsprechen."
+    },
+    "errors": {
+      "loading": "Ihre Anzeigen konnten nicht geladen werden."
+    }
   }
 }

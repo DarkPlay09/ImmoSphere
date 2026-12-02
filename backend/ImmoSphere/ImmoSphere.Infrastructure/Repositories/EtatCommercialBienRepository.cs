@@ -198,6 +198,52 @@ public sealed class EtatCommercialBienRepository(
             nombreDisponibilitesRetirees);
     }
     
+    public async Task<IReadOnlyList<MesBiensEtatCommercialResume>> ListerMesBiensAsync(
+        string identityUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var biens = await context.Biens
+            .AsNoTracking()
+            .Where(b =>
+                b.Annonceur.IdentityUserId == identityUserId
+                && (
+                    b.StatutPublication == StatutAnnonce.Publiee
+                    || b.StatutPublication == StatutAnnonce.Retiree
+                )
+                && (
+                    b.EtatVente == null
+                    || b.EtatVente.Libelle != "Archivé"
+                ))
+            .OrderByDescending(b => b.DatePublication)
+            .ThenByDescending(b => b.Id)
+            .Select(b => new
+            {
+                b.Id,
+                b.Titre,
+                b.Prix,
+                b.Localite,
+                TypeTransaction = b.TypeTransaction.Libelle,
+                b.StatutPublication,
+                EtatVente = b.EtatVente != null
+                    ? b.EtatVente.Libelle
+                    : null,
+                b.DateFinOption
+            })
+            .ToListAsync(cancellationToken);
+
+        return biens
+            .Select(b => new MesBiensEtatCommercialResume(
+                b.Id,
+                b.Titre ?? string.Empty,
+                b.Prix,
+                b.Localite,
+                b.TypeTransaction,
+                b.StatutPublication.ToString(),
+                EtatsCommerciauxBien.Normaliser(b.EtatVente),
+                b.DateFinOption))
+            .ToArray();
+    }
+    
     private async Task<(int Annules, int Retires)?> CloturerVisitesAsync(
         BienEntity bien,
         int auteurId,

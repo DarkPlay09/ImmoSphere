@@ -1190,5 +1190,27 @@
       "uncertain": "Het resultaat kon niet worden bevestigd. Vernieuw de informatie voordat u het opnieuw probeert.",
       "generic": "De status van het pand kon niet worden gewijzigd."
     }
+  },
+  "myProperties": {
+    "title": "Mijn advertenties",
+    "subtitle": "Bekijk en beheer de commerciële status van uw panden.",
+    "filters": {
+      "all": "Alle",
+      "published": "Gepubliceerd",
+      "withdrawn": "Ingetrokken"
+    },
+    "publication": {
+      "published": "Gepubliceerd",
+      "withdrawn": "Ingetrokken"
+    },
+    "commercialStatus": "Commerciële status",
+    "viewProperty": "Bekijk het pand",
+    "empty": {
+      "title": "Geen advertenties",
+      "description": "U heeft geen advertenties die aan dit filter voldoen."
+    },
+    "errors": {
+      "loading": "Uw advertenties konden niet worden geladen."
+    }
   }
 }

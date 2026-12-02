@@ -1190,5 +1190,27 @@
       "uncertain": "Impossible de confirmer le résultat. Actualisez les informations avant de réessayer.",
       "generic": "Impossible de modifier l’état du bien."
     }
+  },
+  "myProperties": {
+    "title": "Mes annonces",
+    "subtitle": "Consultez et gérez l’état commercial de vos biens.",
+    "filters": {
+      "all": "Toutes",
+      "published": "Publiées",
+      "withdrawn": "Retirées"
+    },
+    "publication": {
+      "published": "Publiée",
+      "withdrawn": "Retirée"
+    },
+    "commercialStatus": "État commercial",
+    "viewProperty": "Voir le bien",
+    "empty": {
+      "title": "Aucune annonce",
+      "description": "Vous ne possédez aucune annonce correspondant à ce filtre."
+    },
+    "errors": {
+      "loading": "Impossible de charger vos annonces."
+    }
   }
 }

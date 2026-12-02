@@ -90,6 +90,11 @@ export class AccountLayoutComponent {
           route: '/account/profile',
           iconSrc: 'icons/faq/category-account.svg',
         },
+        {
+          id: 'properties',
+          labelKey: 'myProperties.title',
+          route: '/account/properties',
+        },
       ],
     },
   ];

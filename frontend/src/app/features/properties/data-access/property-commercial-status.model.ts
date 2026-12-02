@@ -49,3 +49,14 @@ export function getCommercialStatusTone(
       return 'neutral';
   }
 }
+
+export interface MyCommercialProperty {
+  id: number;
+  titre: string;
+  prix: number | null;
+  localite: string | null;
+  typeTransaction: string;
+  statutPublication: 'Publiee' | 'Retiree';
+  etatCommercial: CommercialStatus | null;
+  dateFinOption: string | null;
+}

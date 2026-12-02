@@ -54,6 +54,20 @@ public sealed class EtatCommercialBienController(
             return MapResultat(resultat);
         });
     }
+    
+    [HttpGet("/api/biens/mes-etats-commerciaux")]
+    public Task<IActionResult> ListerMesBiensAsync(
+        CancellationToken cancellationToken)
+    {
+        return ExecuteAsync(async identityUserId =>
+        {
+            var biens = await service.ListerMesBiensAsync(
+                identityUserId,
+                cancellationToken);
+
+            return Ok(biens);
+        });
+    }
 
     private async Task<IActionResult> ExecuteAsync(
         Func<string, Task<IActionResult>> action)
