@@ -29,6 +29,71 @@
     "openMenu": "Navigatiemenu openen",
     "closeMenu": "Navigatiemenu sluiten"
   },
+  "publishProperty": {
+    "progress": {
+      "label": "Publicatiestappen",
+      "property": "Pand",
+      "location": "Locatie",
+      "features": "Kenmerken",
+      "presentation": "Presentatie",
+      "price": "Prijs & publicatie"
+    },
+    "eyebrow": "STAP 01 · TYPE & TRANSACTIE",
+    "title": "Laten we beginnen met uw pand",
+    "subtitle": "Kies de transactie en het vastgoed dat u op ImmoSphere België wilt aanbieden.",
+    "singleChoice": "Eén keuze",
+    "transaction": {
+      "title": "Wat is uw project?",
+      "sell": {
+        "title": "Verkopen",
+        "description": "Bied uw pand aan voor een vaste aankoop of onder ontbindende voorwaarde."
+      },
+      "rent": {
+        "title": "Verhuren",
+        "description": "Bied uw pand aan voor residentiële, studenten- of commerciële verhuur."
+      },
+      "lifeAnnuity": {
+        "title": "Lijfrente",
+        "description": "Bied een bewoonde of vrije lijfrentetransactie met notariële rente aan."
+      },
+      "other": {
+        "title": "Ander project",
+        "description": "Selecteer dit transactietype voor uw advertentie."
+      }
+    },
+    "property": {
+      "title": "Welk type pand wilt u publiceren?",
+      "subtitle": "Selecteer de belangrijkste kadastrale categorie van uw vastgoed.",
+      "house": { "title": "Huis", "description": "Herenhuis, bel-etage, hoeve..." },
+      "apartment": { "title": "Appartement", "description": "Duplex, triplex, penthouse, loft..." },
+      "studio": { "title": "Studio", "description": "Studentenkamer, stadsflat, één kamer..." },
+      "villa": { "title": "Villa", "description": "Prestigewoning, vrijstaand met tuin..." },
+      "land": { "title": "Grond", "description": "Bouwgrond, verkaveling, boomgaard..." },
+      "commercial": {
+        "title": "Handel & Kantoor",
+        "description": "Handelsruimte, praktijk, kantoren..."
+      },
+      "other": { "title": "Ander pand", "description": "Selecteer deze vastgoedcategorie." }
+    },
+    "configuration": {
+      "badge": "BELGISCHE SPECIFICITEIT",
+      "title": "Gevelconfiguratie (aanbevolen)",
+      "description": "Dit detail verbetert de relevantie van filters en zoekopdrachten."
+    },
+    "actions": {
+      "cancel": "Annuleren",
+      "save": "Concept opslaan",
+      "saving": "Opslaan...",
+      "continue": "Verder naar locatie",
+      "retry": "Opnieuw proberen"
+    },
+    "states": {
+      "loading": "Vastgoedtypes laden...",
+      "loadError": "De beschikbare keuzes konden niet worden geladen.",
+      "saved": "Uw concept is aangemaakt.",
+      "saveError": "Het concept kon niet worden opgeslagen. Controleer uw verbinding en sessie."
+    }
+  },
   "footer": {
     "description": "Het toonaangevende vastgoedplatform in België. Transparantie, notariële nauwkeurigheid en gecertificeerde transacties.",
     "regions": {

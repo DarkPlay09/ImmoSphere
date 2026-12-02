@@ -13,4 +13,6 @@ export interface PropertySearchOptionsResponse {
   etats: PropertySearchOption[];
 
   provinces: PropertySearchOption[];
+
+  typesConfiguration?: PropertySearchOption[];
 }

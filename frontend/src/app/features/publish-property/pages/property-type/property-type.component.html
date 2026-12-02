@@ -1,0 +1,199 @@
+<main class="publish-page">
+  <nav class="stepper" [attr.aria-label]="'publishProperty.progress.label' | translate">
+    @for (step of steps; track step; let index = $index) {
+      <div class="stepper__item" [class.stepper__item--active]="index === 0">
+        <span class="stepper__number">{{ index + 1 }}</span>
+        <span class="stepper__label">{{ 'publishProperty.progress.' + step | translate }}</span>
+      </div>
+      @if (index < steps.length - 1) {
+        <span class="stepper__line" aria-hidden="true"></span>
+      }
+    }
+  </nav>
+
+  <header class="publish-page__header">
+    <p class="publish-page__eyebrow">{{ 'publishProperty.eyebrow' | translate }}</p>
+    <h1>{{ 'publishProperty.title' | translate }}</h1>
+    <p class="publish-page__subtitle">{{ 'publishProperty.subtitle' | translate }}</p>
+  </header>
+
+  @if (loading()) {
+    <section class="state-card" aria-live="polite">
+      <span class="material-symbols-outlined state-card__spinner" aria-hidden="true"
+        >progress_activity</span
+      >
+      <p>{{ 'publishProperty.states.loading' | translate }}</p>
+    </section>
+  } @else if (loadError()) {
+    <section class="state-card state-card--error" role="alert">
+      <span class="material-symbols-outlined" aria-hidden="true">error</span>
+      <p>{{ 'publishProperty.states.loadError' | translate }}</p>
+      <button type="button" (click)="loadOptions()">
+        {{ 'publishProperty.actions.retry' | translate }}
+      </button>
+    </section>
+  } @else {
+    <form class="publish-form" (submit)="$event.preventDefault(); saveDraft()">
+      <section class="form-section" aria-labelledby="transaction-heading">
+        <div class="form-section__heading">
+          <div>
+            <p class="form-section__index">A</p>
+            <h2 id="transaction-heading">{{ 'publishProperty.transaction.title' | translate }}</h2>
+          </div>
+          <span class="form-section__hint">{{ 'publishProperty.singleChoice' | translate }}</span>
+        </div>
+
+        <div class="choice-grid choice-grid--transactions">
+          @for (transaction of transactionTypes(); track transaction.id) {
+            @let presentation = presentationForTransaction(transaction.libelle);
+            <label
+              class="choice-card"
+              [class.choice-card--selected]="selectedTransactionId() === transaction.id"
+            >
+              <input
+                type="radio"
+                name="transaction"
+                [value]="transaction.id"
+                [checked]="selectedTransactionId() === transaction.id"
+                (change)="selectTransaction(transaction.id)"
+              />
+              <span class="choice-card__icon material-symbols-outlined" aria-hidden="true">{{
+                presentation.icon
+              }}</span>
+              <span class="choice-card__content">
+                <strong>{{
+                  'publishProperty.transaction.' + presentation.translationKey + '.title'
+                    | translate
+                }}</strong>
+                <span>{{
+                  'publishProperty.transaction.' + presentation.translationKey + '.description'
+                    | translate
+                }}</span>
+              </span>
+              <span class="choice-card__check material-symbols-outlined" aria-hidden="true"
+                >check_circle</span
+              >
+            </label>
+          }
+        </div>
+      </section>
+
+      <section class="form-section" aria-labelledby="property-heading">
+        <div class="form-section__heading form-section__heading--stacked">
+          <p class="form-section__index">B</p>
+          <div>
+            <h2 id="property-heading">{{ 'publishProperty.property.title' | translate }}</h2>
+            <p>{{ 'publishProperty.property.subtitle' | translate }}</p>
+          </div>
+        </div>
+
+        <div class="choice-grid choice-grid--properties">
+          @for (property of propertyTypes(); track property.id) {
+            @let presentation = presentationForProperty(property.libelle);
+            <label
+              class="choice-card choice-card--property"
+              [class.choice-card--selected]="selectedPropertyTypeId() === property.id"
+            >
+              <input
+                type="radio"
+                name="propertyType"
+                [value]="property.id"
+                [checked]="selectedPropertyTypeId() === property.id"
+                (change)="selectPropertyType(property.id)"
+              />
+              <span class="choice-card__icon material-symbols-outlined" aria-hidden="true">{{
+                presentation.icon
+              }}</span>
+              <span class="choice-card__content">
+                <strong>{{
+                  'publishProperty.property.' + presentation.translationKey + '.title' | translate
+                }}</strong>
+                <span>{{
+                  'publishProperty.property.' + presentation.translationKey + '.description'
+                    | translate
+                }}</span>
+              </span>
+              <span class="choice-card__check material-symbols-outlined" aria-hidden="true"
+                >check_circle</span
+              >
+            </label>
+          }
+        </div>
+      </section>
+
+      @if (shouldShowConfiguration() && configurationTypes().length > 0) {
+        <section class="configuration" aria-labelledby="configuration-heading">
+          <span class="configuration__badge">{{
+            'publishProperty.configuration.badge' | translate
+          }}</span>
+          <h2 id="configuration-heading">
+            {{ 'publishProperty.configuration.title' | translate }}
+          </h2>
+          <p>{{ 'publishProperty.configuration.description' | translate }}</p>
+          <div class="configuration__choices">
+            @for (configuration of configurationTypes(); track configuration.id) {
+              <label
+                [class.configuration__choice--selected]="
+                  selectedConfigurationId() === configuration.id
+                "
+              >
+                <input
+                  type="radio"
+                  name="configuration"
+                  [value]="configuration.id"
+                  [checked]="selectedConfigurationId() === configuration.id"
+                  (change)="selectConfiguration(configuration.id)"
+                />
+                <span>{{ configuration.libelle }}</span>
+              </label>
+            }
+          </div>
+        </section>
+      }
+
+      @if (savedDraftId() !== null) {
+        <p class="form-message form-message--success" role="status">
+          <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+          {{ 'publishProperty.states.saved' | translate }}
+        </p>
+      } @else if (submitError()) {
+        <p class="form-message form-message--error" role="alert">
+          <span class="material-symbols-outlined" aria-hidden="true">error</span>
+          {{ 'publishProperty.states.saveError' | translate }}
+        </p>
+      }
+
+      <footer class="publish-form__actions">
+        <button type="button" class="button button--cancel" (click)="cancel()">
+          {{ 'publishProperty.actions.cancel' | translate }}
+        </button>
+        <div>
+          <button
+            type="button"
+            class="button button--secondary"
+            [disabled]="saving() || savedDraftId() !== null"
+            (click)="saveDraft()"
+          >
+            {{
+              (saving() ? 'publishProperty.actions.saving' : 'publishProperty.actions.save')
+                | translate
+            }}
+          </button>
+          <button
+            type="submit"
+            class="button button--primary"
+            [disabled]="
+              saving() ||
+              savedDraftId() !== null ||
+              selectedTransactionId() === null ||
+              selectedPropertyTypeId() === null
+            "
+          >
+            {{ 'publishProperty.actions.continue' | translate }}
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </footer>
+    </form>
+  }
+</main>

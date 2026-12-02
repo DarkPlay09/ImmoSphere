@@ -29,6 +29,71 @@
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu"
   },
+  "publishProperty": {
+    "progress": {
+      "label": "Publication steps",
+      "property": "Property",
+      "location": "Location",
+      "features": "Features",
+      "presentation": "Presentation",
+      "price": "Price & publication"
+    },
+    "eyebrow": "STEP 01 · TYPE & TRANSACTION",
+    "title": "Let's start with your property",
+    "subtitle": "Choose the transaction and the property you would like to list on ImmoSphere Belgium.",
+    "singleChoice": "Single choice",
+    "transaction": {
+      "title": "What is your project?",
+      "sell": {
+        "title": "Sell",
+        "description": "Offer your property for a firm purchase or subject to a resolutory condition."
+      },
+      "rent": {
+        "title": "Rent",
+        "description": "List your property for residential, student or commercial rent."
+      },
+      "lifeAnnuity": {
+        "title": "Life annuity",
+        "description": "Offer an occupied or vacant life-annuity transaction with a notarised annuity."
+      },
+      "other": {
+        "title": "Other project",
+        "description": "Select this transaction type for your listing."
+      }
+    },
+    "property": {
+      "title": "What type of property would you like to publish?",
+      "subtitle": "Select the main cadastral category of your property.",
+      "house": { "title": "House", "description": "Town house, split-level house, farmhouse..." },
+      "apartment": { "title": "Apartment", "description": "Duplex, triplex, penthouse, loft..." },
+      "studio": { "title": "Studio", "description": "Student room, urban flat, one room..." },
+      "villa": { "title": "Villa", "description": "Prestige property, detached garden home..." },
+      "land": { "title": "Land", "description": "Building plot, subdivision, orchard..." },
+      "commercial": {
+        "title": "Retail & Office",
+        "description": "Retail unit, private practice, offices..."
+      },
+      "other": { "title": "Other property", "description": "Select this property category." }
+    },
+    "configuration": {
+      "badge": "BELGIAN SPECIFICITY",
+      "title": "Facade configuration (recommended)",
+      "description": "This detail improves the relevance of buyer filters and searches."
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "save": "Save draft",
+      "saving": "Saving...",
+      "continue": "Continue to location",
+      "retry": "Retry"
+    },
+    "states": {
+      "loading": "Loading property types...",
+      "loadError": "Unable to load the available choices.",
+      "saved": "Your draft has been created.",
+      "saveError": "Unable to save the draft. Check your connection and session."
+    }
+  },
   "footer": {
     "description": "Belgium’s leading real estate platform. Transparency, notarial accuracy and certified transactions.",
     "regions": {

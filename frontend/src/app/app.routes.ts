@@ -107,6 +107,13 @@ export const routes: Routes = [
           import('./features/home/pages/home/home.component').then((m) => m.HomeComponent),
       },
       {
+        path: 'publier-un-bien',
+        loadComponent: () =>
+          import('./features/publish-property/pages/property-type/property-type.component').then(
+            (m) => m.PropertyTypeComponent,
+          ),
+      },
+      {
         path: 'properties/:id/avis',
         loadComponent: () =>
           import('./features/properties/pages/seller-reviews/property-seller-reviews.component').then(

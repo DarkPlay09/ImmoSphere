@@ -29,6 +29,77 @@
     "openMenu": "Navigationsmenü öffnen",
     "closeMenu": "Navigationsmenü schließen"
   },
+  "publishProperty": {
+    "progress": {
+      "label": "Veröffentlichungsschritte",
+      "property": "Immobilie",
+      "location": "Standort",
+      "features": "Merkmale",
+      "presentation": "Präsentation",
+      "price": "Preis & Veröffentlichung"
+    },
+    "eyebrow": "SCHRITT 01 · TYP & TRANSAKTION",
+    "title": "Beginnen wir mit Ihrer Immobilie",
+    "subtitle": "Wählen Sie die Transaktion und die Immobilie, die Sie auf ImmoSphere Belgien anbieten möchten.",
+    "singleChoice": "Einzelauswahl",
+    "transaction": {
+      "title": "Was ist Ihr Vorhaben?",
+      "sell": {
+        "title": "Verkaufen",
+        "description": "Bieten Sie Ihre Immobilie zum Festkauf oder unter auflösender Bedingung an."
+      },
+      "rent": {
+        "title": "Vermieten",
+        "description": "Bieten Sie Ihre Immobilie zur Wohn-, Studenten- oder Gewerbemiete an."
+      },
+      "lifeAnnuity": {
+        "title": "Leibrente",
+        "description": "Bieten Sie eine bewohnte oder freie Leibrententransaktion mit notarieller Rente an."
+      },
+      "other": {
+        "title": "Anderes Vorhaben",
+        "description": "Wählen Sie diesen Transaktionstyp für Ihre Anzeige."
+      }
+    },
+    "property": {
+      "title": "Welche Art von Immobilie möchten Sie veröffentlichen?",
+      "subtitle": "Wählen Sie die wichtigste Katasterkategorie Ihrer Immobilie.",
+      "house": { "title": "Haus", "description": "Herrenhaus, Etagenhaus, Bauernhaus..." },
+      "apartment": { "title": "Wohnung", "description": "Duplex, Triplex, Penthouse, Loft..." },
+      "studio": {
+        "title": "Studio",
+        "description": "Studentenzimmer, Stadtwohnung, ein Zimmer..."
+      },
+      "villa": { "title": "Villa", "description": "Prestigeobjekt, freistehend mit Garten..." },
+      "land": { "title": "Grundstück", "description": "Bauland, Parzellierung, Obstgarten..." },
+      "commercial": {
+        "title": "Gewerbe & Büro",
+        "description": "Ladenlokal, Praxis, Büroräume..."
+      },
+      "other": {
+        "title": "Andere Immobilie",
+        "description": "Wählen Sie diese Immobilienkategorie."
+      }
+    },
+    "configuration": {
+      "badge": "BELGISCHE BESONDERHEIT",
+      "title": "Fassadenkonfiguration (empfohlen)",
+      "description": "Diese Angabe verbessert die Relevanz der Filter und Suchanfragen."
+    },
+    "actions": {
+      "cancel": "Abbrechen",
+      "save": "Entwurf speichern",
+      "saving": "Speichern...",
+      "continue": "Weiter zum Standort",
+      "retry": "Erneut versuchen"
+    },
+    "states": {
+      "loading": "Immobilientypen werden geladen...",
+      "loadError": "Die verfügbaren Optionen konnten nicht geladen werden.",
+      "saved": "Ihr Entwurf wurde erstellt.",
+      "saveError": "Der Entwurf konnte nicht gespeichert werden. Prüfen Sie Verbindung und Sitzung."
+    }
+  },
   "footer": {
     "description": "Die Immobilienplattform für Belgien. Transparenz, notarielle Genauigkeit und zertifizierte Transaktionen.",
     "regions": {

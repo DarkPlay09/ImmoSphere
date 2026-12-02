@@ -29,6 +29,75 @@
     "openMenu": "Ouvrir le menu de navigation",
     "closeMenu": "Fermer le menu de navigation"
   },
+  "publishProperty": {
+    "progress": {
+      "label": "Étapes de publication",
+      "property": "Bien",
+      "location": "Localisation",
+      "features": "Caractéristiques",
+      "presentation": "Présentation",
+      "price": "Prix & publication"
+    },
+    "eyebrow": "ÉTAPE 01 · TYPOLOGIE & TRANSACTION",
+    "title": "Commençons par votre bien",
+    "subtitle": "Indiquez le type de transaction et le bien immobilier que vous souhaitez proposer sur ImmoSphere Belgique.",
+    "singleChoice": "Choix unique",
+    "transaction": {
+      "title": "Quel est votre projet ?",
+      "sell": {
+        "title": "Vendre",
+        "description": "Proposer votre bien à l'acquisition ferme ou sous condition résolutoire."
+      },
+      "rent": {
+        "title": "Louer",
+        "description": "Mettre votre bien en location résidentielle, étudiante ou commerciale."
+      },
+      "lifeAnnuity": {
+        "title": "Viager",
+        "description": "Proposer une transaction en viager occupé ou libre avec rente notariée."
+      },
+      "other": {
+        "title": "Autre projet",
+        "description": "Sélectionnez ce type de transaction pour votre annonce."
+      }
+    },
+    "property": {
+      "title": "Quel type de bien souhaitez-vous publier ?",
+      "subtitle": "Sélectionnez la catégorie cadastrale principale de votre bien immobilier.",
+      "house": { "title": "Maison", "description": "Maison de maître, bel-étage, fermette..." },
+      "apartment": { "title": "Appartement", "description": "Duplex, triplex, penthouse, loft..." },
+      "studio": { "title": "Studio", "description": "Kot étudiant, flat urbain, 1 pièce..." },
+      "villa": { "title": "Villa", "description": "Propriété de prestige, 4 façades arborée..." },
+      "land": { "title": "Terrain", "description": "Parcelle à bâtir, lotissement, verger..." },
+      "commercial": {
+        "title": "Commerce & Bureau",
+        "description": "Rez commercial, cabinet libéral, bureaux..."
+      },
+      "other": { "title": "Autre bien", "description": "Sélectionnez cette catégorie immobilière." }
+    },
+    "configuration": {
+      "badge": "SPÉCIFICITÉ BELGE",
+      "title": "Configuration de la façade (recommandé)",
+      "description": "Cette précision améliore la pertinence des filtres et des recherches des acquéreurs.",
+      "two": "2 façades (mitoyenne)",
+      "three": "3 façades (semi-mitoyenne)",
+      "four": "4 façades (isolée)",
+      "other": "Autre configuration"
+    },
+    "actions": {
+      "cancel": "Annuler",
+      "save": "Enregistrer le brouillon",
+      "saving": "Enregistrement...",
+      "continue": "Continuer vers la localisation",
+      "retry": "Réessayer"
+    },
+    "states": {
+      "loading": "Chargement des types de biens...",
+      "loadError": "Impossible de charger les choix disponibles.",
+      "saved": "Votre brouillon a bien été créé.",
+      "saveError": "Impossible d'enregistrer le brouillon. Vérifiez votre connexion et votre session."
+    }
+  },
   "footer": {
     "description": "L’écosystème immobilier de référence en Belgique. Transparence, précision notariale et transactions certifiées.",
     "regions": {
