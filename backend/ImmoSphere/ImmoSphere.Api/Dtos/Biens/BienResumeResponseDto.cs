@@ -29,4 +29,8 @@ public sealed class BienResumeResponseDto
     public decimal SurfaceHabitable { get; init; }
 
     public bool Visite360 { get; init; }
+    
+    public string? EtatCommercial { get; init; }
+
+    public bool AutoriseVisites { get; init; }
 }

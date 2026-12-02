@@ -671,6 +671,10 @@ public class BienRepository : IBienRepository
                     TypeTransaction = b.TypeTransaction != null
                         ? b.TypeTransaction.Libelle
                         : string.Empty,
+                    
+                    EtatVente = b.EtatVente != null
+                        ? b.EtatVente.Libelle
+                        : null,
 
                     Peb = b.PebBien != null
                         ? b.PebBien.Libelle

@@ -74,4 +74,8 @@ public class BienRechercheItemResponseDto
     public string? ImagePrincipale { get; init; }
     
     public int NombrePhotos { get; init; }
+    
+    public string? EtatCommercial { get; init; }
+
+    public bool AutoriseVisites { get; init; }
 }

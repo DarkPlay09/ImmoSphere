@@ -63,7 +63,17 @@ public sealed class BiensListeController : ControllerBase
                 NombreSallesDeBain = b.NbSdb ?? 0,
                 SurfaceHabitable = b.SurfaceHab ?? 0m,
 
-                Visite360 = b.Vues360.Any()
+                Visite360 = b.Vues360.Any(),
+                
+                EtatCommercial = EtatsCommerciauxBien.Normaliser(
+                b.EtatVente != null
+                ? b.EtatVente.Libelle
+                : null),
+
+                AutoriseVisites = EtatsCommerciauxBien.AutoriseVisites(
+                    b.EtatVente != null
+                        ? b.EtatVente.Libelle
+                        : null),
             })
             .ToListAsync(cancellationToken);
 
