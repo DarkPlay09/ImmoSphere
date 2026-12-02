@@ -22,6 +22,59 @@ public class BienRepository : IBienRepository
         _context = context;
     }
 
+    public async Task<ResultatCreationBrouillonBien> CreateDraftAsync(
+        string identityUserId,
+        int typeBienId,
+        int typeTransactionId,
+        CancellationToken cancellationToken)
+    {
+        int? utilisateurId = await _context.Utilisateurs
+            .AsNoTracking()
+            .Where(u => u.IdentityUserId == identityUserId)
+            .Select(u => (int?)u.Id)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (utilisateurId is null)
+        {
+            return new ResultatCreationBrouillonBien(
+                StatutCreationBrouillonBien.UtilisateurIntrouvable);
+        }
+
+        bool typeBienExiste = await _context.TypesBien
+            .AnyAsync(t => t.Id == typeBienId, cancellationToken);
+
+        if (!typeBienExiste)
+        {
+            return new ResultatCreationBrouillonBien(
+                StatutCreationBrouillonBien.TypeBienIntrouvable);
+        }
+
+        bool typeTransactionExiste = await _context.TypesTransaction
+            .AnyAsync(t => t.Id == typeTransactionId, cancellationToken);
+
+        if (!typeTransactionExiste)
+        {
+            return new ResultatCreationBrouillonBien(
+                StatutCreationBrouillonBien.TypeTransactionIntrouvable);
+        }
+
+        var entity = new BienEntity
+        {
+            AnnonceurId = utilisateurId.Value,
+            TypeBienId = typeBienId,
+            TypeTransactionId = typeTransactionId,
+            StatutPublication = StatutAnnonce.Brouillon,
+            DatePublication = null
+        };
+
+        _context.Biens.Add(entity);
+        await _context.SaveChangesAsync(cancellationToken);
+
+        return new ResultatCreationBrouillonBien(
+            StatutCreationBrouillonBien.Cree,
+            entity.Id);
+    }
+
     public async Task<Bien> GetBienByIdAsync(int id, CancellationToken cancellationToken)
     {
         var entity = await BuildBienDetailQuery()

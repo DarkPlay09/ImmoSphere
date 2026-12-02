@@ -13,6 +13,31 @@ public class BienService : IBienService
         _repository = repository;
     }
 
+    public Task<ResultatCreationBrouillonBien> CreateDraftAsync(
+        string identityUserId,
+        int typeBienId,
+        int typeTransactionId,
+        CancellationToken cancellationToken)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(identityUserId);
+
+        if (typeBienId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(typeBienId));
+        }
+
+        if (typeTransactionId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(typeTransactionId));
+        }
+
+        return _repository.CreateDraftAsync(
+            identityUserId,
+            typeBienId,
+            typeTransactionId,
+            cancellationToken);
+    }
+
     public Task<Bien> GetBienByIdAsync(int id, CancellationToken cancellationToken)
     {
         return _repository.GetBienByIdAsync(id,  cancellationToken);

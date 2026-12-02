@@ -1,8 +1,12 @@
+using System.IdentityModel.Tokens.Jwt;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using ImmoSphere.Api.Dtos.Biens;
 using ImmoSphere.Api.Mappers;
+using ImmoSphere.Infrastructure.Identity;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ImmoSphere.Api.Controllers;
 
@@ -15,6 +19,53 @@ public class BienController : ControllerBase
     public BienController(IBienService bienService)
     {
         _bienService = bienService;
+    }
+
+    // ==========================================
+    // CRÉATION D'UN BROUILLON
+    // ==========================================
+
+    [HttpPost]
+    [Authorize(
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
+        Roles = RoleNames.ProprietaireParticulier + ","
+            + RoleNames.AgentImmobilier + ","
+            + RoleNames.AgentGestionnaire)]
+    public async Task<IActionResult> CreateDraftAsync(
+        [FromBody] CreationBrouillonBienRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        string? identityUserId = User.FindFirst(
+            JwtRegisteredClaimNames.Sub)?.Value;
+
+        if (string.IsNullOrWhiteSpace(identityUserId))
+        {
+            return Unauthorized(new
+            {
+                code = "authentication_required",
+                message = "Session invalide."
+            });
+        }
+
+        try
+        {
+            ResultatCreationBrouillonBien result =
+                await _bienService.CreateDraftAsync(
+                    identityUserId,
+                    request.TypeBienId,
+                    request.TypeTransactionId,
+                    cancellationToken);
+
+            return MapDraftCreationResult(result);
+        }
+        catch (ArgumentOutOfRangeException exception)
+        {
+            return BadRequest(new
+            {
+                code = "invalid_identifier",
+                message = exception.Message
+            });
+        }
     }
     
     
@@ -94,5 +145,46 @@ public class BienController : ControllerBase
         {
             return NotFound(new { message = ex.Message });
         }
+    }
+
+    private IActionResult MapDraftCreationResult(
+        ResultatCreationBrouillonBien result)
+    {
+        return result.Statut switch
+        {
+            StatutCreationBrouillonBien.Cree
+                when result.BienId is int id =>
+                StatusCode(
+                    StatusCodes.Status201Created,
+                    new CreationBrouillonBienResponseDto(
+                        id,
+                        nameof(StatutAnnonce.Brouillon))),
+
+            StatutCreationBrouillonBien.UtilisateurIntrouvable =>
+                StatusCode(
+                    StatusCodes.Status403Forbidden,
+                    new
+                    {
+                        code = "user_profile_not_found",
+                        message = "Profil utilisateur introuvable."
+                    }),
+
+            StatutCreationBrouillonBien.TypeBienIntrouvable =>
+                NotFound(new
+                {
+                    code = "property_type_not_found",
+                    message = "Le type de bien est introuvable."
+                }),
+
+            StatutCreationBrouillonBien.TypeTransactionIntrouvable =>
+                NotFound(new
+                {
+                    code = "transaction_type_not_found",
+                    message = "Le type de transaction est introuvable."
+                }),
+
+            _ => throw new InvalidOperationException(
+                "Résultat de création inattendu.")
+        };
     }
 }
