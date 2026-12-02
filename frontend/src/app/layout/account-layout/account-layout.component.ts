@@ -113,7 +113,7 @@ export class AccountLayoutComponent {
   }
 
   logout(): void {
-    if (this.logoutPending() || this.session.isAuthenticated()) {
+    if (this.logoutPending() || !this.session.isAuthenticated()) {
       return;
     }
 
