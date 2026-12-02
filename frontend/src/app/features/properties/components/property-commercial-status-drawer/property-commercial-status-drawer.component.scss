@@ -1,0 +1,253 @@
+﻿:host {
+  display: block;
+}
+
+.commercial-status {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #1b1b20;
+
+  &__property,
+  &__confirmation {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 18px;
+    border-radius: 10px;
+    background: #f5f2f9;
+
+    h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+  }
+
+  &__eyebrow {
+    color: #655a64;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  &__fieldset {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+
+    legend {
+      margin-bottom: 12px;
+      padding: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    &:disabled {
+      opacity: 0.65;
+    }
+  }
+
+  &__option {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 82px;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #e5dce6;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    transition: background 150ms ease,
+    border-color 150ms ease;
+
+    &:hover,
+    &--selected {
+      border-color: #521453;
+      background: #f5f2f9;
+    }
+
+    &:focus-within {
+      outline: 2px solid #d5c1dc;
+      outline-offset: 2px;
+    }
+
+    input {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin: 0;
+      accent-color: #521453;
+    }
+  }
+
+  &__option-content {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+
+    > span {
+      color: #655a64;
+      font-size: 12px;
+      line-height: 19px;
+    }
+  }
+
+  &__current {
+    align-self: flex-start;
+    color: #655a64;
+    font-size: 10px;
+  }
+
+  &__date {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #e5dce6;
+      border-radius: 8px;
+      background: #fff;
+      color: #1b1b20;
+      font: inherit;
+      font-size: 13px;
+
+      &:focus {
+        outline: 2px solid #d5c1dc;
+        border-color: #521453;
+      }
+
+      &:disabled {
+        background: #f5f2f9;
+      }
+    }
+
+    > span {
+      color: #655a64;
+      font-size: 12px;
+    }
+  }
+
+  &__date &__field-error {
+    color: #b42318;
+  }
+
+  &__transition {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 0;
+
+    .material-symbols-outlined {
+      color: #521453;
+      font-size: 21px;
+    }
+  }
+
+  &__confirmation-date {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 5px;
+    color: #655a64;
+    font-size: 12px;
+
+    strong {
+      color: #1b1b20;
+    }
+  }
+
+  &__consequences {
+    padding: 16px;
+    border: 1px solid #e8b8b2;
+    border-radius: 10px;
+    background: #fff2f0;
+    color: #8c3028;
+
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      color: #b42318;
+      font-size: 14px;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 20px;
+      margin: 0;
+      font-size: 13px;
+      line-height: 20px;
+    }
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #e5dce6;
+    border-radius: 10px;
+    background: #f5f2f9;
+
+    .material-symbols-outlined {
+      color: #521453;
+      font-size: 24px;
+    }
+
+    strong {
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    > span:not(.material-symbols-outlined) {
+      color: #655a64;
+      font-size: 12px;
+    }
+  }
+
+  &__loading {
+    padding: 24px 12px;
+    color: #655a64;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  &__footer {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+}

@@ -1124,5 +1124,71 @@
       "network": "Der Server ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
       "unexpected": "Ein unerwarteter Fehler ist aufgetreten. Versuchen Sie es später erneut."
     }
+  },
+  "propertyCommercialStatus": {
+    "title": "Immobilienstatus festlegen",
+    "subtitle": "Verwalten Sie die Verfügbarkeit Ihrer Immobilie.",
+    "property": "Betroffene Immobilie",
+    "loading": "Wird geladen...",
+    "states": {
+      "available": "Verfügbar",
+      "underOffer": "Reserviert",
+      "sold": "Verkauft",
+      "rented": "Vermietet",
+      "unknown": "Unbekannt"
+    },
+    "descriptions": {
+      "available": "Die Immobilie ist für Kunden verfügbar.",
+      "underOffer": "Eine Transaktion wird derzeit verhandelt.",
+      "sold": "Die Immobilie wurde verkauft und kann nicht mehr besichtigt werden.",
+      "rented": "Die Immobilie wurde vermietet und kann nicht mehr besichtigt werden."
+    },
+    "selection": {
+      "title": "Neuer Vermarktungsstatus",
+      "current": "Aktuell",
+      "optionEndDate": "Enddatum der Reservierung",
+      "optionalDate": "Optional. Das Datum muss in der Zukunft liegen."
+    },
+    "confirmation": {
+      "title": "Statusänderung bestätigen",
+      "change": "Gewünschte Änderung",
+      "warningTitle": "Folgen der Änderung",
+      "warningPreview": "Künftige Besichtigungen werden bei Bestätigung abgesagt.",
+      "appointments": "{{count}} bevorstehende Termine sind betroffen.",
+      "notifications": "Betroffene Kunden werden per E-Mail informiert.",
+      "slots": "Künftige Zeitfenster werden entfernt.",
+      "bookingDisabled": "Neue Buchungen werden gesperrt.",
+      "publicationUnchanged": "Veröffentlichung unverändert",
+      "review": "Die tatsächliche Anzahl betroffener Besichtigungen wird bei Bestätigung neu berechnet."
+    },
+    "success": {
+      "title": "Immobilienstatus aktualisiert",
+      "description": "Der neue Status wurde erfolgreich gespeichert.",
+      "cancelled": "Abgesagte Termine",
+      "removedSlots": "Entfernte Zeitfenster",
+      "publicationTitle": "Veröffentlichung der Anzeige",
+      "publicationHint": "Sie können Ihre Anzeige im Verwaltungsbereich zurückziehen oder archivieren."
+    },
+    "actions": {
+      "continue": "Weiter",
+      "confirm": "Änderung bestätigen",
+      "cancel": "Abbrechen",
+      "back": "Zurück",
+      "finish": "Fertig",
+      "retry": "Aktualisieren",
+      "submitting": "Wird gespeichert..."
+    },
+    "errors": {
+      "invalidDate": "Das Enddatum der Reservierung muss in der Zukunft liegen.",
+      "incompatible": "Dieser Status ist mit der Anzeige nicht vereinbar.",
+      "sameStatus": "Die Immobilie hat bereits diesen Status.",
+      "notEligible": "Der Status dieser Anzeige kann nicht geändert werden.",
+      "closureConflict": "Die Immobilie kann nicht abgeschlossen werden. Prüfen Sie Termine und Verfügbarkeit.",
+      "notFound": "Die Immobilie wurde nicht gefunden.",
+      "accessDenied": "Sie sind nicht berechtigt, diese Immobilie zu ändern.",
+      "sessionExpired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+      "uncertain": "Das Ergebnis konnte nicht bestätigt werden. Aktualisieren Sie die Informationen vor einem erneuten Versuch.",
+      "generic": "Der Immobilienstatus konnte nicht geändert werden."
+    }
   }
 }
