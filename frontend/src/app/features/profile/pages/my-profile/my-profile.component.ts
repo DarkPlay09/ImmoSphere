@@ -137,7 +137,7 @@ export class MyProfileComponent {
       .subscribe({
         next: (user) => {
           if (!user || user.id !== userId || typeof user.email !== 'string') {
-            this.errorKey.set('profile.errors.server');
+            this.api.updateProfile(data)
             return;
           }
           this.session.updateCurrentUser(user);

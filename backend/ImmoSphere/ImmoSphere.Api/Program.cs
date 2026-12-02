@@ -210,6 +210,7 @@ builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
 builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
 builder.Services.AddScoped<IRendezVousService, RendezVousService>();
 builder.Services.AddScoped<IAvisVenteRepository, AvisVenteRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
 var advertisementConfiguration =
@@ -233,6 +234,7 @@ builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IFaqService, FaqService>();
 builder.Services.AddScoped<IFavoriService, FavoriService>();
 builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
+builder.Services.AddScoped<IUpdateProfileService, UpdateProfileService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION

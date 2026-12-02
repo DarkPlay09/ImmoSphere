@@ -59,9 +59,9 @@ export class AuthApiService {
     });
   }
 
-  // Contrat à implémenter côté backend dans l’UC15.
+  // Modification du profil
   updateProfile(data: UpdateProfileRequest) {
-    return this.http.put<AuthenticatedUser>(`${environment.apiUrl}/api/auth/profile`, data, {
+    return this.http.put<AuthenticatedUser>(`${environment.apiUrl}/api/profile/update`, data, {
       withCredentials: true,
     });
   }

@@ -1,3 +1,4 @@
+using ImmoSphere.Domain.Exceptions.Profile;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Infrastructure.Identity;
 using ImmoSphere.Infrastructure.Persistence;
@@ -38,14 +39,14 @@ public class UserRepository : IUserRepository
         {
             return null;
         }
-        
+
         var user = await _userManager.FindByEmailAsync(email.Trim());
 
         if (user == null || user.EmailConfirmed)
         {
             return null;
         }
-        
+
         return user.Id;
     }
 
@@ -138,7 +139,7 @@ public class UserRepository : IUserRepository
         // 3. Retourner le résultat de la vérification
         return result != PasswordVerificationResult.Failed;
     }
-    
+
     public async Task<(string Prenom, string Nom)?> GetProfileNameAsync(
         string identityUserId,
         CancellationToken cancellationToken = default)
@@ -152,5 +153,128 @@ public class UserRepository : IUserRepository
         return profil is null
             ? null
             : (profil.Prenom, profil.Nom);
+    }
+
+    public async Task<bool> IsEmailAvailableAsync(
+        string userId,
+        string email)
+    {
+        string? normalizedEmail =
+            _userManager.NormalizeEmail(email.Trim());
+
+        return !await _context.Users.AnyAsync(u =>
+            u.NormalizedEmail == normalizedEmail &&
+            u.Id != userId);
+    }
+
+    public async Task<(string Id, string GivenName, string Name,
+        string Email, string? PhoneNumber)> UpdateProfileAsync(
+        string userId,
+        string givenName,
+        string name,
+        string email,
+        string? phoneNumber,
+        string? emailChangeToken = null)
+    {
+        // 1. Récupérer le compte Identity
+        var user = await _userManager.FindByIdAsync(userId);
+
+        if (user == null)
+        {
+            throw new KeyNotFoundException(
+                "Utilisateur introuvable.");
+        }
+
+        // 2. Récupérer le profil métier
+        var profil = await _context.Utilisateurs
+            .FirstOrDefaultAsync(u => u.IdentityUserId == userId);
+
+        if (profil == null)
+        {
+            throw new KeyNotFoundException(
+                "Profil utilisateur introuvable.");
+        }
+
+        // 3. Démarrer une transaction
+        await using var transaction =
+            await _context.Database.BeginTransactionAsync();
+
+        // 4. Modifier les informations personnelles
+        profil.Prenom = givenName;
+        profil.Nom = name;
+        profil.Telephone = phoneNumber;
+
+        // Synchroniser également le téléphone dans Identity
+        if (user.PhoneNumber != phoneNumber)
+        {
+            user.PhoneNumber = phoneNumber;
+            user.PhoneNumberConfirmed = false;
+        }
+
+        // 5. Vérifier si l'adresse e-mail a changé
+        if (!string.Equals(
+                user.Email,
+                email,
+                StringComparison.OrdinalIgnoreCase))
+        {
+            if (string.IsNullOrWhiteSpace(emailChangeToken))
+            {
+                throw new InvalidInformationsExeption(
+                    "La nouvelle adresse e-mail doit être confirmée.");
+            }
+
+            // Dans ImmoSphere, le UserName correspond à l'e-mail
+            user.UserName = email;
+
+            var emailResult = await _userManager.ChangeEmailAsync(
+                user, email, emailChangeToken);
+
+            CheckIdentityResult(emailResult);
+        }
+
+        // 6. Enregistrer les modifications Identity
+        var result = await _userManager.UpdateAsync(user);
+
+        CheckIdentityResult(result);
+
+        // 7. Enregistrer les modifications du profil métier
+        await _context.SaveChangesAsync();
+
+        // 8. Valider la transaction
+        await transaction.CommitAsync();
+
+        return (
+            user.Id,
+            profil.Prenom,
+            profil.Nom,
+            user.Email!,
+            profil.Telephone
+        );
+    }
+
+    private static void CheckIdentityResult(IdentityResult result)
+    {
+        if (result.Succeeded)
+        {
+            return;
+        }
+
+        if (result.Errors.Any(e =>
+                e.Code == "DuplicateEmail" ||
+                e.Code == "DuplicateUserName"))
+        {
+            throw new UnavailableEmailException(
+                "Cette adresse e-mail est déjà utilisée.");
+        }
+
+        if (result.Errors.Any(e => e.Code == "InvalidToken"))
+        {
+            throw new InvalidInformationsExeption(
+                "Le jeton de confirmation est invalide.");
+        }
+
+        throw new InvalidOperationException(
+            string.Join("; ",
+                result.Errors.Select(e => e.Description)));
     }
 }
