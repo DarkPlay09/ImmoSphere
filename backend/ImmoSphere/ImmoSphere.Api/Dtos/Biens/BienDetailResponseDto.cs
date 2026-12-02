@@ -48,4 +48,5 @@ public sealed class BienDetailResponseDto
 
     public string? EmailContact { get; init; }
     public string? TelephoneContact { get; init; }
+    public string? DocumentPeb { get; init; }
 }

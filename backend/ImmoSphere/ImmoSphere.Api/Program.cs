@@ -200,6 +200,7 @@ builder.Services.AddCors(options =>
 //                          Interface, Classe qui l'implémente
 builder.Services.AddScoped<IBienRepository, BienRepository>();
 builder.Services.AddScoped<IBienPhotoRepository, BienPhotoRepository>();
+builder.Services.AddScoped<IBienMediaRepository, BienMediaRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IAgenceRepository, AgenceRepository>();
 builder.Services.AddScoped<IAvisRepository, AvisRepository>();
@@ -218,6 +219,7 @@ var advertisementConfiguration =
     ?? new ConfigurationAnnonces();
 builder.Services.AddSingleton(advertisementConfiguration);
 builder.Services.AddScoped<IPhotoStorage, LocalPhotoStorage>();
+builder.Services.AddScoped<IBienAssetStorage, LocalBienAssetStorage>();
 
 // ==========================================
 // Inscription des services
@@ -225,6 +227,7 @@ builder.Services.AddScoped<IPhotoStorage, LocalPhotoStorage>();
 //                          Interface, Classe qui l'implémente
 builder.Services.AddScoped<IBienService, BienService>();
 builder.Services.AddScoped<IBienPhotoService, BienPhotoService>();
+builder.Services.AddScoped<IBienMediaService, BienMediaService>();
 builder.Services.AddScoped<IRegisterService, RegisterService>();
 builder.Services.AddScoped<IEmailConfirmationService, EmailConfirmationService>();
 builder.Services.AddScoped<IAgenceService, AgenceService>();

@@ -49,7 +49,6 @@ public sealed class ModificationBrouillonBienRequestDto
     public bool? Piscine { get; set; }
     public bool? Cheminee { get; set; }
     public bool? AdresseConfidentielle { get; set; }
-
     [Range(1, int.MaxValue)]
     public int TypeBienId { get; set; }
 
