@@ -682,6 +682,43 @@
     "openLogin": "Sign in to access your favorites",
     "pagePending": "My favorites: {{count}}. The favorites page will be available soon."
   },
+  "profile": {
+    "title": "My profile & alerts",
+    "description": "Manage your personal information and email notification preferences.",
+    "edit": "Edit my profile",
+    "tabs": {
+      "personal": "Personal profile",
+      "alerts": "Property email alerts"
+    },
+    "personal": {
+      "title": "Personal information",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "saved": "Your personal information has been updated."
+    },
+    "fields": {
+      "givenName": "First name",
+      "name": "Last name",
+      "email": "Email address",
+      "phoneNumber": "Mobile phone"
+    },
+    "security": {
+      "title": "Security & authentication",
+      "password": "Secure password",
+      "description": "Update your password to protect your account.",
+      "changePassword": "Change my password"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number.",
+      "emailExists": "This email address is already in use.",
+      "invalid": "The information entered is invalid. Check your details.",
+      "unavailable": "Saving your profile is not yet available.",
+      "network": "Unable to reach the server. Try again.",
+      "server": "Unable to save your changes. Try again."
+    }
+  },
   "account": {
     "space": "Personal area",
     "navigation": {

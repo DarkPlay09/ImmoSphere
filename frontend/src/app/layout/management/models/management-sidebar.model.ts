@@ -6,6 +6,11 @@ export interface ManagementSidebarProfile {
   name: string;
   roleKey: string;
 
+  email?: string;
+  phoneNumber?: string;
+  editRoute?: string;
+  editLabelKey?: string;
+
   subtitleKey?: string;
   imageSrc?: string;
 

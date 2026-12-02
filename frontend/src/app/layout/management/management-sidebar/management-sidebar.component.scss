@@ -40,6 +40,50 @@
     margin-bottom: 24px;
   }
 
+  &__contact {
+    display: grid;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: var(--management-radius-md, 8px);
+    background: var(--management-background, #f5f2f9);
+    color: var(--management-muted, #655a64);
+    font-size: 12px;
+
+    > span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .material-symbols-outlined {
+      flex-shrink: 0;
+      font-size: 17px;
+      color: var(--management-primary, #521453);
+    }
+  }
+
+  &__edit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: var(--management-radius-md, 8px);
+    background: var(--management-active, #eae5cc);
+    color: var(--management-primary, #521453);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    .material-symbols-outlined { font-size: 18px; }
+    &:hover { background: #e0d9b8; }
+    &:focus-visible { outline: 2px solid var(--management-primary, #521453); outline-offset: 2px; }
+  }
+
   // ==========================================
   // NAVIGATION
   // ==========================================

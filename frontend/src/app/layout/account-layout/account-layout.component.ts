@@ -61,6 +61,10 @@ export class AccountLayoutComponent {
   readonly profile = computed<ManagementSidebarProfile>(() => ({
     name: this.session.displayName() ?? this.session.user()?.email ?? '',
     roleKey: 'account.space',
+    email: this.session.user()?.email,
+    phoneNumber: this.session.user()?.phoneNumber ?? undefined,
+    editRoute: '/account/profile',
+    editLabelKey: 'profile.edit',
   }));
 
   readonly sections: readonly ManagementSidebarSection[] = [
@@ -79,6 +83,12 @@ export class AccountLayoutComponent {
           labelKey: 'mesAvis.menu',
           route: '/account/reviews',
           iconSrc: 'icons/property-detail/star.svg',
+        },
+        {
+          id: 'profile',
+          labelKey: 'profile.title',
+          route: '/account/profile',
+          iconSrc: 'icons/faq/category-account.svg',
         },
       ],
     },
