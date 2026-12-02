@@ -85,7 +85,9 @@ public static class BienResponseMapper
                 Ascenseur = bien.Ascenseur,
                 Piscine = bien.Piscine,
                 Cheminee = bien.Cheminee
-            }
+            },
+            EmailContact = bien.EmailContact,
+            TelephoneContact = bien.TelephoneContact,
         };
     }
 

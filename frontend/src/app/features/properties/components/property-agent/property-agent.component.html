@@ -1,3 +1,4 @@
+
 <section class="agent" aria-labelledby="agent-title">
   <div class="agent__identity">
     <span class="agent__avatar" aria-hidden="true">—</span>
@@ -15,5 +16,69 @@
       </div>
     </div>
   </div>
-  <div class="agent__actions" aria-hidden="true"><span></span><span></span></div>
+
+  <div class="agent__actions">
+    @if (phoneHref(); as href) {
+      @if (phoneRevealed()) {
+        <a class="agent__phone-link" [href]="href">
+          <svg
+            class="agent__action-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.09 5.18 2 2 0 0 1 5.08 3h3a2 2 0 0 1 2 1.72c.13.96.37 1.91.71 2.81a2 2 0 0 1-.45 2.11L9.09 10.91a16 16 0 0 0 4 4l1.27-1.25a2 2 0 0 1 2.11-.45c.9.34 1.85.58 2.81.71A2 2 0 0 1 22 16.92Z" />
+          </svg>
+          <span>{{ contactPhone() }}</span>
+        </a>
+      } @else {
+        <button
+          type="button"
+          class="agent__phone-button"
+          (click)="revealPhone()"
+        >
+          <svg
+            class="agent__action-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 3.09 5.18 2 2 0 0 1 5.08 3h3a2 2 0 0 1 2 1.72c.13.96.37 1.91.71 2.81a2 2 0 0 1-.45 2.11L9.09 10.91a16 16 0 0 0 4 4l1.27-1.25a2 2 0 0 1 2.11-.45c.9.34 1.85.58 2.81.71A2 2 0 0 1 22 16.92Z" />
+          </svg>
+          <span>{{ 'propertyDetail.agent.showPhone' | translate }}</span>
+        </button>
+      }
+    } @else {
+      <span aria-hidden="true"></span>
+    }
+
+    @if (mailtoHref(); as href) {
+      <a class="agent__contact-button" [href]="href">
+        <svg
+          class="agent__action-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </svg>
+        <span>{{ 'propertyDetail.agent.sendEmail' | translate }}</span>
+      </a>
+    } @else {
+      <span aria-hidden="true"></span>
+    }
+  </div>
 </section>

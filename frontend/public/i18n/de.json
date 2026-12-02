@@ -523,7 +523,9 @@
     },
     "agent": {
       "title": "Immobilienmakler",
-      "description": "Kontakt- und Berufsinformationen des Maklers werden hier angezeigt."
+      "description": "Kontakt- und Berufsinformationen des Maklers werden hier angezeigt.",
+      "sendEmail": "Kontaktieren",
+      "showPhone": "Telefonnummer anzeigen"
     },
     "reviews": {
       "title": "Aktuelle Käuferbewertungen"

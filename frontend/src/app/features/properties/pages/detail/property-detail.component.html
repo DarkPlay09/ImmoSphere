@@ -37,7 +37,10 @@
               <app-property-location />
               <app-property-connectivity />
               <app-property-energy-certificate [property]="currentState.property" />
-              <app-property-agent />
+              <app-property-agent
+                [contactEmail]="currentState.property.emailContact"
+                [contactPhone]="currentState.property.telephoneContact"
+              />
               <app-property-reviews />
             </div>
 

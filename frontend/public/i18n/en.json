@@ -523,7 +523,9 @@
     },
     "agent": {
       "title": "Property agent",
-      "description": "The agent’s contact and professional information will be displayed here."
+      "description": "The agent’s contact and professional information will be displayed here.",
+      "sendEmail": "Contact",
+      "showPhone": "Show phone number"
     },
     "reviews": {
       "title": "Recent buyer reviews"

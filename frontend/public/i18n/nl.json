@@ -523,7 +523,9 @@
     },
     "agent": {
       "title": "Makelaar van het pand",
-      "description": "De contact- en beroepsgegevens van de makelaar worden hier weergegeven."
+      "description": "De contact- en beroepsgegevens van de makelaar worden hier weergegeven.",
+      "sendEmail": "Contact opnemen",
+      "showPhone": "Telefoonnummer tonen"
     },
     "reviews": {
       "title": "Recente beoordelingen van kopers"

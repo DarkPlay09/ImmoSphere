@@ -15,6 +15,9 @@ export interface BienDetailResponseDto {
   numero: number | null;
   boite: string | null;
 
+  emailContact: string | null;
+  telephoneContact: string | null;
+
   typeBien: string;
   typeTransaction: string;
   peb: string;
