@@ -16,17 +16,26 @@
     align-items: center;
   }
 
+  // Avatar partagé (photo ou initiales) aux dimensions de la maquette.
   &__avatar {
-    display: grid;
-    width: 64px;
-    height: 64px;
+    --avatar-size: 64px;
+    --avatar-font-size: 24px;
+    --avatar-background: #6c2d6b;
+    --management-radius-md: 12px;
+
     flex: 0 0 auto;
-    border-radius: 12px;
-    background: #6c2d6b;
-    color: #fff;
-    font-size: 24px;
-    font-weight: 700;
-    place-items: center;
+  }
+
+  &__agency-link {
+    color: #521453;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover,
+    &:focus-visible {
+      color: #6c2d6b;
+    }
   }
 
   &__details {
@@ -53,14 +62,6 @@
       line-height: 26px;
     }
 
-    span {
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: #f0edf4;
-      color: #4f434c;
-      font-size: 11px;
-      font-weight: 650;
-    }
   }
 
   &__rating-placeholder {

@@ -17,6 +17,8 @@ export interface BienDetailResponseDto {
 
   emailContact: string | null;
   telephoneContact: string | null;
+  /** Absent des anciennes réponses : la carte « Agent du bien » le traite comme inconnu. */
+  vendeur?: VendeurBienResponseDto | null;
 
   typeBien: string;
   typeTransaction: string;
@@ -59,6 +61,14 @@ export interface CaracteristiquesBienResponseDto {
   etatVente: string;
   typeConfiguration: string;
   typeChauffage: string;
+}
+
+/** Vendeur du bien : nom abrégé (« Noah L. »), photo et agence (`null` pour un particulier). */
+export interface VendeurBienResponseDto {
+  nom: string;
+  photoProfil: string | null;
+  agenceId: number | null;
+  nomAgence: string | null;
 }
 
 export interface EquipementsBienResponseDto {
