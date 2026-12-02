@@ -311,6 +311,10 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("annee_constr");
 
+                    b.Property<int>("AnnonceurId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_annonceur");
+
                     b.Property<string>("Boite")
                         .HasColumnType("text")
                         .HasColumnName("boite");
@@ -328,6 +332,10 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("numeric(18,2)")
                         .HasColumnName("cons_energie");
 
+                    b.Property<DateTime?>("DatePublication")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_publication");
+
                     b.Property<string>("Description")
                         .HasColumnType("text")
                         .HasColumnName("description");
@@ -335,14 +343,6 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Property<bool?>("EstAdresseConfidentielle")
                         .HasColumnType("boolean")
                         .HasColumnName("est_adresse_confidentielle");
-
-                    b.Property<bool?>("EstBrouillon")
-                        .HasColumnType("boolean")
-                        .HasColumnName("est_brouillon");
-
-                    b.Property<bool?>("EstVisible")
-                        .HasColumnType("boolean")
-                        .HasColumnName("est_visible");
 
                     b.Property<int?>("Etage")
                         .HasColumnType("integer")
@@ -397,13 +397,17 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("id_province");
 
-                    b.Property<int?>("PublieParId")
-                        .HasColumnType("integer")
-                        .HasColumnName("id_utilisateur_publication");
-
                     b.Property<string>("Rue")
                         .HasColumnType("text")
                         .HasColumnName("rue");
+
+                    b.Property<string>("StatutPublication")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasDefaultValue("Brouillon")
+                        .HasColumnName("statut_publication");
 
                     b.Property<decimal?>("SurfaceHab")
                         .HasPrecision(18, 2)
@@ -426,11 +430,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnName("surface_terrasse");
 
                     b.Property<string>("Titre")
-                        .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
                         .HasColumnName("titre");
 
-                    b.Property<int?>("TypeBienId")
+                    b.Property<int>("TypeBienId")
                         .HasColumnType("integer")
                         .HasColumnName("id_type");
 
@@ -442,11 +446,13 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("id_configuration");
 
-                    b.Property<int?>("TypeTransactionId")
+                    b.Property<int>("TypeTransactionId")
                         .HasColumnType("integer")
                         .HasColumnName("id_transaction");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AnnonceurId");
 
                     b.HasIndex("EtatId");
 
@@ -456,8 +462,6 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("ProvinceId");
 
-                    b.HasIndex("PublieParId");
-
                     b.HasIndex("TypeBienId");
 
                     b.HasIndex("TypeChauffageId");
@@ -466,7 +470,14 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("TypeTransactionId");
 
-                    b.ToTable("bien", (string)null);
+                    b.ToTable("bien", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_bien_annonce_publiee_datee", "statut_publication <> 'Publiee'\r\nOR date_publication IS NOT NULL");
+
+                            t.HasCheckConstraint("CK_bien_statut_publication", "statut_publication IN (\r\n    'Brouillon',\r\n    'Publiee',\r\n    'Retiree',\r\n    'RetireeParModeration'\r\n)");
+
+                            t.HasCheckConstraint("CK_bien_valeurs_positives", "(prix IS NULL OR prix > 0)\r\nAND (surface_hab IS NULL OR surface_hab > 0)\r\nAND (surface_jard IS NULL OR surface_jard > 0)\r\nAND (surface_terrain IS NULL OR surface_terrain > 0)\r\nAND (surface_terrasse IS NULL OR surface_terrasse > 0)");
+                        });
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.BienInformationAnnexeEntity", b =>
@@ -1487,6 +1498,12 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", b =>
                 {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Annonceur")
+                        .WithMany("AnnoncesGerees")
+                        .HasForeignKey("AnnonceurId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.EtatEntity", "Etat")
                         .WithMany("Biens")
                         .HasForeignKey("EtatId")
@@ -1507,15 +1524,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasForeignKey("ProvinceId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "PubliePar")
-                        .WithMany("BiensPublies")
-                        .HasForeignKey("PublieParId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.TypeBienEntity", "TypeBien")
                         .WithMany("Biens")
                         .HasForeignKey("TypeBienId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.TypeChauffageEntity", "TypeChauffage")
                         .WithMany("Biens")
@@ -1530,7 +1543,10 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.TypeTransactionEntity", "TypeTransaction")
                         .WithMany("Biens")
                         .HasForeignKey("TypeTransactionId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Annonceur");
 
                     b.Navigation("Etat");
 
@@ -1539,8 +1555,6 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("PebBien");
 
                     b.Navigation("Province");
-
-                    b.Navigation("PubliePar");
 
                     b.Navigation("TypeBien");
 
@@ -1946,11 +1960,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                 {
                     b.Navigation("AgencesAdministrees");
 
+                    b.Navigation("AnnoncesGerees");
+
                     b.Navigation("AvisRecus");
 
                     b.Navigation("AvisRediges");
-
-                    b.Navigation("BiensPublies");
 
                     b.Navigation("DemandesCreationAgence");
 
