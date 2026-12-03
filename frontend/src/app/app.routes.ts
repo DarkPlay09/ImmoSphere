@@ -135,6 +135,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'publier-un-bien/:id/publication',
+        loadComponent: () =>
+          import('./features/publish-property/pages/publication/publication.component').then(
+            (m) => m.PublicationComponent,
+          ),
+      },
+      {
         path: 'properties/:id/avis',
         loadComponent: () =>
           import('./features/properties/pages/seller-reviews/property-seller-reviews.component').then(

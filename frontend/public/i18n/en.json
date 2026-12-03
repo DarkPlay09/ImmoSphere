@@ -264,7 +264,7 @@
         "formatHint": "Panoramic JPG, PNG or WebP image · 30 MB maximum",
         "ready": "Panoramic view ready"
       },
-      "actions": { "back": "Back to features" },
+      "actions": { "back": "Back to features", "continue": "Continue to price" },
       "errors": {
         "required": "This field is required.",
         "description": "The description must contain at least 20 characters.",
@@ -280,6 +280,62 @@
         "loading": "Loading the presentation...",
         "loadError": "Unable to load this draft's presentation.",
         "saved": "The property presentation has been saved."
+      }
+    },
+    "publicationStep": {
+      "eyebrow": "STEP 05 · PRICE & PUBLICATION",
+      "title": "Finalize your listing",
+      "subtitle": "Set the price and check your contact details before publishing your property.",
+      "required": "Required",
+      "price": {
+        "title": "Property price",
+        "label": "Asking price *",
+        "hint": "Enter the seller's net amount, excluding acquisition notary fees.",
+        "error": "Enter a price greater than zero."
+      },
+      "contact": {
+        "title": "Contact details",
+        "description": "These details come from your account. Interested people will contact you through ImmoSphere.",
+        "name": "Contact name",
+        "email": "Email address",
+        "phone": "Phone number",
+        "phonePlaceholder": "+32 470 12 34 56",
+        "phoneRequired": "A phone number is required to publish.",
+        "phoneInvalid": "Enter a valid phone number.",
+        "notProvided": "Not provided",
+        "notice": "Your phone number is never shown publicly. Requests are forwarded through the platform."
+      },
+      "readiness": {
+        "complete": "Your listing is ready to publish.",
+        "incomplete": "Some information is still required.",
+        "missing": "Information to complete:",
+        "fields": {
+          "typeBien": "Property type",
+          "typeTransaction": "Transaction type",
+          "titre": "Listing title",
+          "description": "Property description",
+          "adresse": {
+            "rue": "Street",
+            "numero": "Street number",
+            "codePostal": "Postcode",
+            "localite": "City"
+          },
+          "prix": "Asking price",
+          "surface": "Living or land surface",
+          "contact": { "email": "Contact email", "telephone": "Contact phone number" },
+          "photos": "At least one photo"
+        }
+      },
+      "actions": {
+        "back": "Back to presentation",
+        "publish": "Publish listing",
+        "publishing": "Publishing..."
+      },
+      "states": {
+        "loading": "Loading publication details...",
+        "loadError": "Unable to load publication details.",
+        "saved": "The property price has been saved.",
+        "publishError": "The listing cannot be published yet. Check the missing information."
       }
     }
   },

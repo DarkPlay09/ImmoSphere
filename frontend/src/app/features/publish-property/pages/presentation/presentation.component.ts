@@ -292,7 +292,7 @@ export class PresentationComponent implements OnInit {
     void this.router.navigate(['/']);
   }
 
-  saveDraft(): void {
+  saveDraft(continueAfterSave = false): void {
     const draft = this.draft();
     const id = this.draftId;
     this.form.markAllAsTouched();
@@ -319,6 +319,9 @@ export class PresentationComponent implements OnInit {
         next: () => {
           this.draft.set({ ...draft, ...request });
           this.saveSucceeded.set(true);
+          if (continueAfterSave) {
+            void this.router.navigate(['/publier-un-bien', id, 'publication']);
+          }
         },
         error: () => this.submitError.set(true),
       });

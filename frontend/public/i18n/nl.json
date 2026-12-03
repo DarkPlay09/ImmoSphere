@@ -264,7 +264,7 @@
         "formatHint": "Panoramisch JPG-, PNG- of WebP-beeld · maximaal 30 MB",
         "ready": "Panoramabeeld gereed"
       },
-      "actions": { "back": "Terug naar kenmerken" },
+      "actions": { "back": "Terug naar kenmerken", "continue": "Verder naar de prijs" },
       "errors": {
         "required": "Dit veld is verplicht.",
         "description": "De beschrijving moet minstens 20 tekens bevatten.",
@@ -280,6 +280,62 @@
         "loading": "Presentatie laden...",
         "loadError": "De presentatie van dit concept kon niet worden geladen.",
         "saved": "De presentatie van het pand is opgeslagen."
+      }
+    },
+    "publicationStep": {
+      "eyebrow": "STAP 05 · PRIJS & PUBLICATIE",
+      "title": "Rond uw advertentie af",
+      "subtitle": "Bepaal de prijs en controleer uw contactgegevens voordat u publiceert.",
+      "required": "Verplicht",
+      "price": {
+        "title": "Prijs van het pand",
+        "label": "Vraagprijs *",
+        "hint": "Vul het nettobedrag voor de verkoper in, zonder notariskosten.",
+        "error": "Vul een prijs groter dan nul in."
+      },
+      "contact": {
+        "title": "Contactgegevens",
+        "description": "Deze gegevens komen uit uw account. Geïnteresseerden nemen contact op via ImmoSphere.",
+        "name": "Naam contactpersoon",
+        "email": "E-mailadres",
+        "phone": "Telefoonnummer",
+        "phonePlaceholder": "+32 470 12 34 56",
+        "phoneRequired": "Een telefoonnummer is verplicht om te publiceren.",
+        "phoneInvalid": "Vul een geldig telefoonnummer in.",
+        "notProvided": "Niet ingevuld",
+        "notice": "Uw telefoonnummer wordt nooit openbaar getoond. Aanvragen lopen via het platform."
+      },
+      "readiness": {
+        "complete": "Uw advertentie is klaar voor publicatie.",
+        "incomplete": "Er ontbreken nog enkele gegevens.",
+        "missing": "Nog aan te vullen informatie:",
+        "fields": {
+          "typeBien": "Type pand",
+          "typeTransaction": "Type transactie",
+          "titre": "Titel van de advertentie",
+          "description": "Beschrijving van het pand",
+          "adresse": {
+            "rue": "Straat",
+            "numero": "Huisnummer",
+            "codePostal": "Postcode",
+            "localite": "Gemeente"
+          },
+          "prix": "Vraagprijs",
+          "surface": "Woon- of terreinoppervlakte",
+          "contact": { "email": "Contact-e-mail", "telephone": "Telefoonnummer contactpersoon" },
+          "photos": "Minstens één foto"
+        }
+      },
+      "actions": {
+        "back": "Terug naar presentatie",
+        "publish": "Advertentie publiceren",
+        "publishing": "Publiceren..."
+      },
+      "states": {
+        "loading": "Publicatiegegevens laden...",
+        "loadError": "De publicatiegegevens konden niet worden geladen.",
+        "saved": "De prijs van het pand is opgeslagen.",
+        "publishError": "De advertentie kan nog niet worden gepubliceerd. Controleer de ontbrekende gegevens."
       }
     }
   },

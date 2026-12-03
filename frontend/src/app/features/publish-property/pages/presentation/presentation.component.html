@@ -324,6 +324,15 @@
                   | translate
               }}
             </button>
+            <button
+              type="button"
+              class="button button--primary"
+              [disabled]="saving()"
+              (click)="saveDraft(true)"
+            >
+              {{ 'publishProperty.presentationStep.actions.continue' | translate }}
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
           </div>
         </footer>
       </form>

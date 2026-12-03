@@ -80,6 +80,15 @@ export interface PropertyDraftTour {
   texteAlternatif: string;
 }
 
+export interface PropertyDraftCompleteness {
+  estComplet: boolean;
+  champsManquants: string[];
+}
+
+export interface PublishPropertyResponse {
+  statutPublication: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class PublishPropertyApiService {
   private readonly http = inject(HttpClient);
@@ -176,5 +185,19 @@ export class PublishPropertyApiService {
     return this.http.delete<void>(`${this.apiUrl}/${id}/brouillon/vues-360/${tourId}`, {
       withCredentials: environment.authSessionCookiesEnabled,
     });
+  }
+
+  getCompleteness(id: number): Observable<PropertyDraftCompleteness> {
+    return this.http.get<PropertyDraftCompleteness>(`${this.apiUrl}/${id}/brouillon/completude`, {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  publish(id: number): Observable<PublishPropertyResponse> {
+    return this.http.post<PublishPropertyResponse>(
+      `${this.apiUrl}/${id}/publier`,
+      {},
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
   }
 }

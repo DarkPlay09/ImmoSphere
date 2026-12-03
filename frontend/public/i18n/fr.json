@@ -268,7 +268,10 @@
         "formatHint": "Image panoramique JPG, PNG ou WebP · 30 Mo maximum",
         "ready": "Vue panoramique prête"
       },
-      "actions": { "back": "Retour aux caractéristiques" },
+      "actions": {
+        "back": "Retour aux caractéristiques",
+        "continue": "Continuer vers le prix"
+      },
       "errors": {
         "required": "Ce champ est obligatoire.",
         "description": "La description doit contenir au moins 20 caractères.",
@@ -284,6 +287,65 @@
         "loading": "Chargement de la présentation...",
         "loadError": "Impossible de charger la présentation de ce brouillon.",
         "saved": "La présentation du bien a bien été enregistrée."
+      }
+    },
+    "publicationStep": {
+      "eyebrow": "ÉTAPE 05 · PRIX & PUBLICATION",
+      "title": "Finalisez votre annonce",
+      "subtitle": "Définissez le prix et vérifiez vos coordonnées avant de publier votre bien.",
+      "required": "Requis",
+      "price": {
+        "title": "Prix du bien",
+        "label": "Prix demandé *",
+        "hint": "Indiquez le montant net vendeur ou hors frais notariaux d'acquisition.",
+        "error": "Saisissez un prix supérieur à zéro."
+      },
+      "contact": {
+        "title": "Coordonnées de contact",
+        "description": "Ces informations proviennent de votre compte. Les personnes intéressées vous contacteront via ImmoSphere.",
+        "name": "Nom du contact",
+        "email": "Adresse e-mail",
+        "phone": "Numéro de téléphone",
+        "phonePlaceholder": "+32 470 12 34 56",
+        "phoneRequired": "Le numéro de téléphone est requis pour publier.",
+        "phoneInvalid": "Saisissez un numéro de téléphone valide.",
+        "notProvided": "Non renseigné",
+        "notice": "Votre numéro n'est jamais affiché publiquement. Les demandes sont transmises via la plateforme."
+      },
+      "readiness": {
+        "complete": "Votre annonce est prête à être publiée.",
+        "incomplete": "Certaines informations sont encore nécessaires.",
+        "missing": "Informations à compléter :",
+        "fields": {
+          "typeBien": "Type de bien",
+          "typeTransaction": "Type de transaction",
+          "titre": "Titre de l'annonce",
+          "description": "Description du bien",
+          "adresse": {
+            "rue": "Rue",
+            "numero": "Numéro de l'adresse",
+            "codePostal": "Code postal",
+            "localite": "Ville ou commune"
+          },
+          "prix": "Prix demandé",
+          "surface": "Surface habitable ou surface du terrain",
+          "contact": {
+            "email": "Adresse e-mail du contact",
+            "telephone": "Numéro de téléphone du contact"
+          },
+          "photos": "Au moins une photo"
+        }
+      },
+      "actions": {
+        "back": "Retour à la présentation",
+        "publish": "Publier l'annonce",
+        "publishing": "Publication..."
+      },
+      "states": {
+        "loading": "Chargement de la publication...",
+        "loadError": "Impossible de charger les informations de publication.",
+        "saved": "Le prix du bien a bien été enregistré.",
+        "publishError": "L'annonce ne peut pas encore être publiée. Vérifiez les informations manquantes."
       }
     }
   },

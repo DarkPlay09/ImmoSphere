@@ -270,7 +270,7 @@
         "formatHint": "Panorama als JPG, PNG oder WebP · maximal 30 MB",
         "ready": "Panoramaansicht bereit"
       },
-      "actions": { "back": "Zurück zu den Eigenschaften" },
+      "actions": { "back": "Zurück zu den Eigenschaften", "continue": "Weiter zum Preis" },
       "errors": {
         "required": "Dieses Feld ist erforderlich.",
         "description": "Die Beschreibung muss mindestens 20 Zeichen enthalten.",
@@ -286,6 +286,62 @@
         "loading": "Präsentation wird geladen...",
         "loadError": "Die Präsentation dieses Entwurfs konnte nicht geladen werden.",
         "saved": "Die Präsentation der Immobilie wurde gespeichert."
+      }
+    },
+    "publicationStep": {
+      "eyebrow": "SCHRITT 05 · PREIS & VERÖFFENTLICHUNG",
+      "title": "Anzeige fertigstellen",
+      "subtitle": "Legen Sie den Preis fest und prüfen Sie Ihre Kontaktdaten vor der Veröffentlichung.",
+      "required": "Erforderlich",
+      "price": {
+        "title": "Immobilienpreis",
+        "label": "Angebotspreis *",
+        "hint": "Geben Sie den Nettobetrag für den Verkäufer ohne Notarkosten an.",
+        "error": "Geben Sie einen Preis größer als null ein."
+      },
+      "contact": {
+        "title": "Kontaktdaten",
+        "description": "Diese Angaben stammen aus Ihrem Konto. Interessenten kontaktieren Sie über ImmoSphere.",
+        "name": "Kontaktname",
+        "email": "E-Mail-Adresse",
+        "phone": "Telefonnummer",
+        "phonePlaceholder": "+32 470 12 34 56",
+        "phoneRequired": "Zum Veröffentlichen ist eine Telefonnummer erforderlich.",
+        "phoneInvalid": "Geben Sie eine gültige Telefonnummer ein.",
+        "notProvided": "Nicht angegeben",
+        "notice": "Ihre Telefonnummer wird nie öffentlich angezeigt. Anfragen werden über die Plattform weitergeleitet."
+      },
+      "readiness": {
+        "complete": "Ihre Anzeige ist bereit zur Veröffentlichung.",
+        "incomplete": "Einige Angaben fehlen noch.",
+        "missing": "Noch zu ergänzende Angaben:",
+        "fields": {
+          "typeBien": "Immobilientyp",
+          "typeTransaction": "Transaktionstyp",
+          "titre": "Anzeigentitel",
+          "description": "Immobilienbeschreibung",
+          "adresse": {
+            "rue": "Straße",
+            "numero": "Hausnummer",
+            "codePostal": "Postleitzahl",
+            "localite": "Ort"
+          },
+          "prix": "Angebotspreis",
+          "surface": "Wohn- oder Grundstücksfläche",
+          "contact": { "email": "Kontakt-E-Mail", "telephone": "Kontakttelefonnummer" },
+          "photos": "Mindestens ein Foto"
+        }
+      },
+      "actions": {
+        "back": "Zurück zur Präsentation",
+        "publish": "Anzeige veröffentlichen",
+        "publishing": "Wird veröffentlicht..."
+      },
+      "states": {
+        "loading": "Veröffentlichungsdaten werden geladen...",
+        "loadError": "Die Veröffentlichungsdaten konnten nicht geladen werden.",
+        "saved": "Der Immobilienpreis wurde gespeichert.",
+        "publishError": "Die Anzeige kann noch nicht veröffentlicht werden. Prüfen Sie die fehlenden Angaben."
       }
     }
   },

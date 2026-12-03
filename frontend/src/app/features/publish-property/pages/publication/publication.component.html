@@ -1,0 +1,211 @@
+<main class="publish-page">
+  <nav class="stepper" [attr.aria-label]="'publishProperty.progress.label' | translate">
+    @for (step of steps; track step; let index = $index) {
+      <div
+        class="stepper__item"
+        [class.stepper__item--complete]="index < 4"
+        [class.stepper__item--active]="index === 4"
+      >
+        <span class="stepper__number material-symbols-outlined">
+          {{ index < 4 ? 'check' : index + 1 }}
+        </span>
+        <span>{{ 'publishProperty.progress.' + step | translate }}</span>
+      </div>
+      @if (index < steps.length - 1) {
+        <span class="stepper__line stepper__line--complete"></span>
+      }
+    }
+  </nav>
+
+  <div class="workspace">
+    @if (loading()) {
+      <div class="state-card" role="status">
+        <span class="material-symbols-outlined state-card__spinner">progress_activity</span>
+        <p>{{ 'publishProperty.publicationStep.states.loading' | translate }}</p>
+      </div>
+    } @else if (loadError()) {
+      <div class="state-card state-card--error" role="alert">
+        <span class="material-symbols-outlined">error</span>
+        {{ 'publishProperty.publicationStep.states.loadError' | translate }}
+        <button type="button" class="link-button" (click)="loadPublication()">
+          {{ 'publishProperty.actions.retry' | translate }}
+        </button>
+      </div>
+    } @else {
+      <header class="page-heading">
+        <p class="eyebrow">{{ 'publishProperty.publicationStep.eyebrow' | translate }}</p>
+        <h1>{{ 'publishProperty.publicationStep.title' | translate }}</h1>
+        <p>{{ 'publishProperty.publicationStep.subtitle' | translate }}</p>
+      </header>
+
+      <form [formGroup]="form" (ngSubmit)="saveDraft()" novalidate>
+        <section class="form-card" aria-labelledby="price-heading">
+          <div class="form-card__heading">
+            <div>
+              <span class="section-icon material-symbols-outlined">sell</span>
+              <h2 id="price-heading">
+                {{ 'publishProperty.publicationStep.price.title' | translate }}
+              </h2>
+            </div>
+            <small>* {{ 'publishProperty.publicationStep.required' | translate }}</small>
+          </div>
+
+          <label class="field field--price">
+            <span>{{ 'publishProperty.publicationStep.price.label' | translate }}</span>
+            <span class="price-control">
+              <input type="number" min="1" step="1000" formControlName="prix" />
+              <em>€</em>
+            </span>
+            <small class="field__hint">
+              <span class="material-symbols-outlined">info</span>
+              {{ 'publishProperty.publicationStep.price.hint' | translate }}
+            </small>
+            @if (hasPriceError()) {
+              <small class="field__error">{{
+                'publishProperty.publicationStep.price.error' | translate
+              }}</small>
+            }
+          </label>
+        </section>
+
+        <section class="form-card" aria-labelledby="contact-heading">
+          <div class="form-card__heading">
+            <div>
+              <span class="section-icon material-symbols-outlined">contact_mail</span>
+              <h2 id="contact-heading">
+                {{ 'publishProperty.publicationStep.contact.title' | translate }}
+              </h2>
+            </div>
+          </div>
+          <p class="section-copy">
+            {{ 'publishProperty.publicationStep.contact.description' | translate }}
+          </p>
+
+          <div class="contact-grid">
+            <div class="contact-field">
+              <span>{{ 'publishProperty.publicationStep.contact.name' | translate }}</span>
+              <strong>{{
+                session.displayName() ||
+                  ('publishProperty.publicationStep.contact.notProvided' | translate)
+              }}</strong>
+            </div>
+            <div class="contact-field">
+              <span>{{ 'publishProperty.publicationStep.contact.email' | translate }}</span>
+              <strong>{{
+                session.user()?.email ||
+                  ('publishProperty.publicationStep.contact.notProvided' | translate)
+              }}</strong>
+            </div>
+            <div class="contact-field">
+              <label for="publication-phone">{{
+                'publishProperty.publicationStep.contact.phone' | translate
+              }}</label>
+              <input
+                id="publication-phone"
+                type="tel"
+                autocomplete="tel"
+                formControlName="phoneNumber"
+                [placeholder]="
+                  'publishProperty.publicationStep.contact.phonePlaceholder' | translate
+                "
+              />
+              @if (hasPhoneError('required')) {
+                <small class="field__error">{{
+                  'publishProperty.publicationStep.contact.phoneRequired' | translate
+                }}</small>
+              } @else if (hasPhoneError('pattern')) {
+                <small class="field__error">{{
+                  'publishProperty.publicationStep.contact.phoneInvalid' | translate
+                }}</small>
+              }
+            </div>
+          </div>
+
+
+        </section>
+
+        @if (completeness(); as status) {
+          <section class="readiness" [class.readiness--complete]="status.estComplet">
+            <span class="material-symbols-outlined">{{
+              status.estComplet ? 'check_circle' : 'info'
+            }}</span>
+            <div>
+              <strong>{{
+                (status.estComplet
+                  ? 'publishProperty.publicationStep.readiness.complete'
+                  : 'publishProperty.publicationStep.readiness.incomplete'
+                ) | translate
+              }}</strong>
+              @if (!status.estComplet && status.champsManquants.length > 0) {
+                <p>{{ 'publishProperty.publicationStep.readiness.missing' | translate }}</p>
+                <ul class="missing-fields">
+                  @for (field of status.champsManquants; track field) {
+                    <li>
+                      <span>{{ missingFieldLabelKey(field) | translate }}</span>
+                      <small>{{ missingFieldStepKey(field) | translate }}</small>
+                    </li>
+                  }
+                </ul>
+              }
+            </div>
+          </section>
+        }
+
+        @if (submitError()) {
+          <p class="feedback feedback--error" role="alert">
+            {{ 'publishProperty.states.saveError' | translate }}
+          </p>
+        }
+        @if (publicationError()) {
+          <p class="feedback feedback--error" role="alert">
+            {{ 'publishProperty.publicationStep.states.publishError' | translate }}
+          </p>
+        }
+        @if (saveSucceeded()) {
+          <p class="feedback feedback--success" role="status">
+            {{ 'publishProperty.publicationStep.states.saved' | translate }}
+          </p>
+        }
+
+        <footer class="form-actions">
+          <div class="form-actions__left">
+            <button type="button" class="button button--ghost" (click)="cancel()">
+              {{ 'publishProperty.actions.cancel' | translate }}
+            </button>
+            <button type="button" class="button button--back" (click)="backToPresentation()">
+              <span class="material-symbols-outlined">arrow_back</span>
+              {{ 'publishProperty.publicationStep.actions.back' | translate }}
+            </button>
+          </div>
+          <div class="form-actions__right">
+            <button
+              type="submit"
+              class="button button--secondary"
+              [disabled]="saving() || publishing()"
+            >
+              <span class="material-symbols-outlined">save</span>
+              {{
+                (saving() ? 'publishProperty.actions.saving' : 'publishProperty.actions.save')
+                  | translate
+              }}
+            </button>
+            <button
+              type="button"
+              class="button button--primary"
+              [disabled]="saving() || publishing()"
+              (click)="publish()"
+            >
+              {{
+                (publishing()
+                  ? 'publishProperty.publicationStep.actions.publishing'
+                  : 'publishProperty.publicationStep.actions.publish'
+                ) | translate
+              }}
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </div>
+        </footer>
+      </form>
+    }
+  </div>
+</main>

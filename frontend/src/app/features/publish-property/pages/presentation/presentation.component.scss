@@ -613,6 +613,13 @@ textarea:focus {
   align-items: center;
   gap: 12px;
 }
+
+.button--primary {
+  border-color: #6c2d6b;
+  background: #6c2d6b;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(108, 45, 107, 0.2);
+}
 .feedback,
 .state-card {
   display: flex;
