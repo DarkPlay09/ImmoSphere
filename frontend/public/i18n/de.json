@@ -143,6 +143,85 @@
         "loadError": "Dieser Entwurf konnte nicht geladen werden.",
         "saved": "Der Standort der Immobilie wurde gespeichert."
       }
+    },
+    "featuresStep": {
+      "eyebrow": "SCHRITT 03 · EIGENSCHAFTEN",
+      "title": "Beschreiben Sie die Eigenschaften Ihrer Immobilie",
+      "subtitle": "Geben Sie Flächen, Räume und Ausstattungen an, damit Interessenten das Potenzial Ihrer Immobilie einschätzen können.",
+      "required": "Pflichtfeld",
+      "optionalChoice": "Nicht angegeben",
+      "surfaces": {
+        "title": "Flächen und Abmessungen",
+        "subtitle": "Brutto-Innen- und Außenflächen in Quadratmetern (m²)",
+        "living": "Netto-Wohnfläche",
+        "livingHint": "Gemäß offiziellem Energieausweis",
+        "land": "Grundstücksfläche",
+        "landHint": "Katasterfläche des Grundstücks",
+        "terrace": "Terrassenfläche (optional)",
+        "garden": "Gartenfläche (optional)"
+      },
+      "rooms": {
+        "title": "Räume und Aufteilung",
+        "subtitle": "Erfassen Sie alle verfügbaren Funktionsräume",
+        "bedrooms": "Schlafzimmer",
+        "bathrooms": "Badezimmer",
+        "toilets": "Toiletten (WC)",
+        "levels": "Ebenen / Etagen"
+      },
+      "equipments": {
+        "title": "Ausstattung und Einrichtungen",
+        "subtitle": "Wählen Sie die vorhandenen Ausstattungen und Nebengebäude",
+        "selected": "ausgewählt",
+        "items": {
+          "garage": "Garage",
+          "parking": "Stellplatz",
+          "jardin": "Garten",
+          "terrasse": "Terrasse",
+          "balcon": "Balkon",
+          "cave": "Keller",
+          "grenier": "Dachboden",
+          "ascenseur": "Aufzug",
+          "piscine": "Pool",
+          "cheminee": "Kamin"
+        }
+      },
+      "condition": {
+        "title": "Allgemeiner Zustand und Technik",
+        "subtitle": "Bauangaben und installierte Energiesysteme",
+        "year": "Baujahr",
+        "state": "Zustand der Immobilie",
+        "heating": "Heizungsart"
+      },
+      "peb": {
+        "title": "Energieeffizienz (PEB/EPC)",
+        "subtitle": "Offizieller Energieausweis eines zugelassenen Gutachters",
+        "region": "Wallonische Region",
+        "class": "Offizielle Energieklasse",
+        "selected": "Ausgewähltes Label",
+        "consumption": "Primärenergieverbrauch",
+        "number": "Eindeutige Zertifikatsnummer",
+        "file": "Zertifikat anhängen",
+        "filePlaceholder": "PDF-Zertifikat auswählen",
+        "fileHint": "PDF-Datei bis 10 MB",
+        "legalTitle": "Rechtlicher Hinweis:",
+        "legalText": "Tragen Sie die Angaben Ihres Energieausweises ein. Energiekennwert und eindeutiger Code sind für die Veröffentlichung erforderlich."
+      },
+      "actions": {
+        "back": "Zurück zum Standort",
+        "continue": "Weiter zur Präsentation"
+      },
+      "errors": {
+        "positiveSurface": "Geben Sie eine Fläche größer als null ein.",
+        "year": "Geben Sie ein gültiges Baujahr ein.",
+        "consumption": "Geben Sie einen gültigen Energieverbrauch ein.",
+        "pebFormat": "Der Energieausweis muss eine PDF-Datei sein.",
+        "pebSize": "Der Energieausweis darf nicht größer als 10 MB sein."
+      },
+      "states": {
+        "loading": "Eigenschaften werden geladen...",
+        "loadError": "Die Eigenschaften dieses Entwurfs konnten nicht geladen werden.",
+        "saved": "Die Eigenschaften der Immobilie wurden gespeichert."
+      }
     }
   },
   "footer": {

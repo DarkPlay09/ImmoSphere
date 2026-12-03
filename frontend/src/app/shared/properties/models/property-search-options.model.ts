@@ -12,7 +12,11 @@ export interface PropertySearchOptionsResponse {
 
   etats: PropertySearchOption[];
 
+  etatsVente?: PropertySearchOption[];
+
   provinces: PropertySearchOption[];
 
   typesConfiguration?: PropertySearchOption[];
+
+  typesChauffage?: PropertySearchOption[];
 }

@@ -137,6 +137,85 @@
         "loadError": "Unable to load this draft.",
         "saved": "The property location has been saved."
       }
+    },
+    "featuresStep": {
+      "eyebrow": "STEP 03 · FEATURES",
+      "title": "Describe your property's features",
+      "subtitle": "Enter the areas, rooms and amenities to help buyers understand the potential of your property.",
+      "required": "Required",
+      "optionalChoice": "Not specified",
+      "surfaces": {
+        "title": "Areas and dimensions",
+        "subtitle": "Gross indoor and outdoor areas in square metres (m²)",
+        "living": "Net living area",
+        "livingHint": "According to the official EPC statement",
+        "land": "Land area",
+        "landHint": "Cadastral area of the plot",
+        "terrace": "Terrace area (optional)",
+        "garden": "Garden area (optional)"
+      },
+      "rooms": {
+        "title": "Rooms and layout",
+        "subtitle": "Count all available functional spaces",
+        "bedrooms": "Bedrooms",
+        "bathrooms": "Bathrooms",
+        "toilets": "Toilets (WC)",
+        "levels": "Levels / Floors"
+      },
+      "equipments": {
+        "title": "Amenities and facilities",
+        "subtitle": "Select the amenities and outbuildings included with the property",
+        "selected": "selected",
+        "items": {
+          "garage": "Garage",
+          "parking": "Parking",
+          "jardin": "Garden",
+          "terrasse": "Terrace",
+          "balcon": "Balcony",
+          "cave": "Cellar",
+          "grenier": "Attic",
+          "ascenseur": "Lift",
+          "piscine": "Pool",
+          "cheminee": "Fireplace"
+        }
+      },
+      "condition": {
+        "title": "General condition and systems",
+        "subtitle": "Construction details and installed energy systems",
+        "year": "Year of construction",
+        "state": "Property condition",
+        "heating": "Heating type"
+      },
+      "peb": {
+        "title": "Energy performance (EPC)",
+        "subtitle": "Official EPC certificate issued by an approved assessor",
+        "region": "Walloon Region",
+        "class": "Official energy class",
+        "selected": "Selected label",
+        "consumption": "Primary energy consumption",
+        "number": "Unique EPC certificate number",
+        "file": "Attach the certificate",
+        "filePlaceholder": "Select a PDF certificate",
+        "fileHint": "PDF file up to 10 MB",
+        "legalTitle": "Legal reminder:",
+        "legalText": "Enter the information shown on your energy certificate. The energy rating and unique code are required for publication."
+      },
+      "actions": {
+        "back": "Back to location",
+        "continue": "Continue to presentation"
+      },
+      "errors": {
+        "positiveSurface": "Enter an area greater than zero.",
+        "year": "Enter a valid year of construction.",
+        "consumption": "Enter a valid energy consumption.",
+        "pebFormat": "The EPC certificate must be a PDF file.",
+        "pebSize": "The EPC certificate cannot exceed 10 MB."
+      },
+      "states": {
+        "loading": "Loading property features...",
+        "loadError": "Unable to load this draft's features.",
+        "saved": "The property features have been saved."
+      }
     }
   },
   "footer": {

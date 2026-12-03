@@ -1,0 +1,425 @@
+<main class="features-page">
+  <nav class="stepper" [attr.aria-label]="'publishProperty.progress.label' | translate">
+    @for (step of steps; track step; let index = $index) {
+      <div
+        class="stepper__item"
+        [class.stepper__item--complete]="index < 2"
+        [class.stepper__item--active]="index === 2"
+      >
+        <span class="stepper__number material-symbols-outlined">
+          {{ index < 2 ? 'check' : index + 1 }}
+        </span>
+        <span class="stepper__label">{{ 'publishProperty.progress.' + step | translate }}</span>
+      </div>
+      @if (index < steps.length - 1) {
+        <span class="stepper__line" [class.stepper__line--complete]="index < 2"></span>
+      }
+    }
+  </nav>
+
+  <div class="features-page__content">
+    <header class="features-page__header">
+      <p class="features-page__eyebrow">{{ 'publishProperty.featuresStep.eyebrow' | translate }}</p>
+      <h1>{{ 'publishProperty.featuresStep.title' | translate }}</h1>
+      <p>{{ 'publishProperty.featuresStep.subtitle' | translate }}</p>
+    </header>
+
+    @if (loading()) {
+      <section class="state-card" aria-live="polite">
+        <span class="material-symbols-outlined state-card__spinner" aria-hidden="true"
+          >progress_activity</span
+        >
+        <p>{{ 'publishProperty.featuresStep.states.loading' | translate }}</p>
+      </section>
+    } @else if (loadError()) {
+      <section class="state-card state-card--error" role="alert">
+        <span class="material-symbols-outlined" aria-hidden="true">error</span>
+        <p>{{ 'publishProperty.featuresStep.states.loadError' | translate }}</p>
+        <button type="button" (click)="loadDraft()">
+          {{ 'publishProperty.actions.retry' | translate }}
+        </button>
+      </section>
+    } @else {
+      <form [formGroup]="form" (submit)="$event.preventDefault(); saveDraft(true)">
+        <section class="form-card" aria-labelledby="surfaces-heading">
+          <div class="form-card__heading">
+            <div>
+              <span class="section-icon material-symbols-outlined" aria-hidden="true"
+                >square_foot</span
+              >
+              <div>
+                <h2 id="surfaces-heading">
+                  {{ 'publishProperty.featuresStep.surfaces.title' | translate }}
+                </h2>
+                <p>{{ 'publishProperty.featuresStep.surfaces.subtitle' | translate }}</p>
+              </div>
+            </div>
+            <small>* {{ 'publishProperty.featuresStep.required' | translate }}</small>
+          </div>
+
+          <div class="field-grid">
+            <label class="field field--unit">
+              <span>{{ 'publishProperty.featuresStep.surfaces.living' | translate }} *</span>
+              <input type="number" min="1" step="0.01" formControlName="surfaceHabitable" />
+              <em>m²</em>
+              <small>{{ 'publishProperty.featuresStep.surfaces.livingHint' | translate }}</small>
+              @if (
+                hasError('surfaceHabitable', 'required') || hasError('surfaceHabitable', 'min')
+              ) {
+                <small class="field__error">{{
+                  'publishProperty.featuresStep.errors.positiveSurface' | translate
+                }}</small>
+              }
+            </label>
+
+            <label class="field field--unit">
+              <span>{{ 'publishProperty.featuresStep.surfaces.land' | translate }}</span>
+              <input type="number" min="0" step="0.01" formControlName="surfaceTerrain" />
+              <em>m²</em>
+              <small>{{ 'publishProperty.featuresStep.surfaces.landHint' | translate }}</small>
+            </label>
+
+            <label class="field field--unit">
+              <span>{{ 'publishProperty.featuresStep.surfaces.terrace' | translate }}</span>
+              <input type="number" min="0" step="0.01" formControlName="surfaceTerrasse" />
+              <em>m²</em>
+            </label>
+
+            <label class="field field--unit">
+              <span>{{ 'publishProperty.featuresStep.surfaces.garden' | translate }}</span>
+              <input type="number" min="0" step="0.01" formControlName="surfaceJardin" />
+              <em>m²</em>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-card" aria-labelledby="rooms-heading">
+          <div class="form-card__heading">
+            <div>
+              <span class="section-icon material-symbols-outlined" aria-hidden="true"
+                >meeting_room</span
+              >
+              <div>
+                <h2 id="rooms-heading">
+                  {{ 'publishProperty.featuresStep.rooms.title' | translate }}
+                </h2>
+                <p>{{ 'publishProperty.featuresStep.rooms.subtitle' | translate }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="counter-grid">
+            <div class="counter-card">
+              <span>{{ 'publishProperty.featuresStep.rooms.bedrooms' | translate }}</span>
+              <div>
+                <button
+                  type="button"
+                  (click)="adjustCounter('nombreChambres', -1)"
+                  aria-label="Retirer une chambre"
+                >
+                  −
+                </button>
+                <strong>{{ form.controls.nombreChambres.value }}</strong>
+                <button
+                  type="button"
+                  (click)="adjustCounter('nombreChambres', 1)"
+                  aria-label="Ajouter une chambre"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <div class="counter-card">
+              <span>{{ 'publishProperty.featuresStep.rooms.bathrooms' | translate }}</span>
+              <div>
+                <button
+                  type="button"
+                  (click)="adjustCounter('nombreSallesDeBain', -1)"
+                  aria-label="Retirer une salle de bain"
+                >
+                  −
+                </button>
+                <strong>{{ form.controls.nombreSallesDeBain.value }}</strong>
+                <button
+                  type="button"
+                  (click)="adjustCounter('nombreSallesDeBain', 1)"
+                  aria-label="Ajouter une salle de bain"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <div class="counter-card">
+              <span>{{ 'publishProperty.featuresStep.rooms.toilets' | translate }}</span>
+              <div>
+                <button
+                  type="button"
+                  (click)="adjustCounter('nombreToilettes', -1)"
+                  aria-label="Retirer une toilette"
+                >
+                  −
+                </button>
+                <strong>{{ form.controls.nombreToilettes.value }}</strong>
+                <button
+                  type="button"
+                  (click)="adjustCounter('nombreToilettes', 1)"
+                  aria-label="Ajouter une toilette"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <div class="counter-card">
+              <span>{{ 'publishProperty.featuresStep.rooms.levels' | translate }}</span>
+              <div>
+                <button
+                  type="button"
+                  (click)="adjustCounter('nombreEtages', -1)"
+                  aria-label="Retirer un niveau"
+                >
+                  −
+                </button>
+                <strong>{{ form.controls.nombreEtages.value }}</strong>
+                <button
+                  type="button"
+                  (click)="adjustCounter('nombreEtages', 1)"
+                  aria-label="Ajouter un niveau"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-card" aria-labelledby="equipments-heading">
+          <div class="form-card__heading">
+            <div>
+              <span class="section-icon material-symbols-outlined" aria-hidden="true"
+                >auto_awesome</span
+              >
+              <div>
+                <h2 id="equipments-heading">
+                  {{ 'publishProperty.featuresStep.equipments.title' | translate }}
+                </h2>
+                <p>{{ 'publishProperty.featuresStep.equipments.subtitle' | translate }}</p>
+              </div>
+            </div>
+            <small
+              >{{ selectedEquipmentCount() }}
+              {{ 'publishProperty.featuresStep.equipments.selected' | translate }}</small
+            >
+          </div>
+
+          <div class="equipment-grid">
+            @for (equipment of equipments; track equipment.key) {
+              <label
+                class="equipment"
+                [class.equipment--selected]="form.controls[equipment.key].value"
+              >
+                <input type="checkbox" [formControlName]="equipment.key" />
+                <span class="material-symbols-outlined" aria-hidden="true">{{
+                  equipment.icon
+                }}</span>
+                <strong>{{ equipmentLabelKey(equipment.key) | translate }}</strong>
+                <span class="equipment__check material-symbols-outlined" aria-hidden="true"
+                  >check_circle</span
+                >
+              </label>
+            }
+          </div>
+        </section>
+
+        <section class="form-card" aria-labelledby="condition-heading">
+          <div class="form-card__heading">
+            <div>
+              <span class="section-icon material-symbols-outlined" aria-hidden="true"
+                >construction</span
+              >
+              <div>
+                <h2 id="condition-heading">
+                  {{ 'publishProperty.featuresStep.condition.title' | translate }}
+                </h2>
+                <p>{{ 'publishProperty.featuresStep.condition.subtitle' | translate }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-grid field-grid--three">
+            <label class="field">
+              <span>{{ 'publishProperty.featuresStep.condition.year' | translate }}</span>
+              <input type="number" min="1" formControlName="anneeConstruction" />
+              @if (hasError('anneeConstruction', 'min') || hasError('anneeConstruction', 'max')) {
+                <small class="field__error">{{
+                  'publishProperty.featuresStep.errors.year' | translate
+                }}</small>
+              }
+            </label>
+
+            <label class="field">
+              <span>{{ 'publishProperty.featuresStep.condition.state' | translate }}</span>
+              <select formControlName="etatId">
+                <option [ngValue]="null">
+                  {{ 'publishProperty.featuresStep.optionalChoice' | translate }}
+                </option>
+                @for (state of states(); track state.id) {
+                  <option [ngValue]="state.id">{{ state.libelle }}</option>
+                }
+              </select>
+            </label>
+
+            <label class="field">
+              <span>{{ 'publishProperty.featuresStep.condition.heating' | translate }}</span>
+              <select formControlName="typeChauffageId">
+                <option [ngValue]="null">
+                  {{ 'publishProperty.featuresStep.optionalChoice' | translate }}
+                </option>
+                @for (heatingType of heatingTypes(); track heatingType.id) {
+                  <option [ngValue]="heatingType.id">{{ heatingType.libelle }}</option>
+                }
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-card" aria-labelledby="peb-heading">
+          <div class="form-card__heading">
+            <div>
+              <span class="section-icon material-symbols-outlined" aria-hidden="true">bolt</span>
+              <div>
+                <h2 id="peb-heading">{{ 'publishProperty.featuresStep.peb.title' | translate }}</h2>
+                <p>{{ 'publishProperty.featuresStep.peb.subtitle' | translate }}</p>
+              </div>
+            </div>
+            <small class="region-badge">{{
+              'publishProperty.featuresStep.peb.region' | translate
+            }}</small>
+          </div>
+
+          <div class="peb-selector">
+            <div class="peb-selector__heading">
+              <span>{{ 'publishProperty.featuresStep.peb.class' | translate }}</span>
+              @if (selectedPebLabel()) {
+                <strong
+                  >{{ 'publishProperty.featuresStep.peb.selected' | translate }} :
+                  {{ selectedPebLabel() }}</strong
+                >
+              }
+            </div>
+            <div class="peb-options">
+              @for (peb of pebs(); track peb.id) {
+                <button
+                  type="button"
+                  class="peb-option"
+                  [class.peb-option--selected]="form.controls.pebBienId.value === peb.id"
+                  [class]="pebClass(peb.libelle)"
+                  (click)="selectPeb(peb.id)"
+                >
+                  {{ peb.libelle }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="field-grid peb-fields">
+            <label class="field field--unit field--energy">
+              <span>{{ 'publishProperty.featuresStep.peb.consumption' | translate }} *</span>
+              <input type="number" min="0" step="0.01" formControlName="consommationEnergie" />
+              <em>kWh/m²/an</em>
+              @if (
+                hasError('consommationEnergie', 'required') ||
+                hasError('consommationEnergie', 'min')
+              ) {
+                <small class="field__error">{{
+                  'publishProperty.featuresStep.errors.consumption' | translate
+                }}</small>
+              }
+            </label>
+
+            <label class="field">
+              <span>{{ 'publishProperty.featuresStep.peb.number' | translate }}</span>
+              <input type="text" formControlName="numeroPeb" />
+            </label>
+
+            <label class="file-field">
+              <span>{{ 'publishProperty.featuresStep.peb.file' | translate }}</span>
+              <input
+                type="file"
+                accept="application/pdf,.pdf"
+                (change)="onPebFileSelected($event)"
+              />
+              <span class="file-field__control">
+                <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
+                <strong>{{
+                  selectedPebFile()?.name ??
+                    existingPebFileName() ??
+                    ('publishProperty.featuresStep.peb.filePlaceholder' | translate)
+                }}</strong>
+              </span>
+              <small>{{ 'publishProperty.featuresStep.peb.fileHint' | translate }}</small>
+              @if (fileErrorKey()) {
+                <small class="field__error">{{ fileErrorKey()! | translate }}</small>
+              }
+            </label>
+          </div>
+
+          <aside class="legal-note">
+            <span class="material-symbols-outlined" aria-hidden="true">policy</span>
+            <p>
+              <strong>{{ 'publishProperty.featuresStep.peb.legalTitle' | translate }}</strong>
+              {{ 'publishProperty.featuresStep.peb.legalText' | translate }}
+            </p>
+          </aside>
+        </section>
+
+        @if (saveSucceeded()) {
+          <p class="form-message form-message--success" role="status">
+            <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+            {{ 'publishProperty.featuresStep.states.saved' | translate }}
+          </p>
+        } @else if (submitError()) {
+          <p class="form-message form-message--error" role="alert">
+            <span class="material-symbols-outlined" aria-hidden="true">error</span>
+            {{ 'publishProperty.states.saveError' | translate }}
+          </p>
+        }
+
+        <footer class="form-actions">
+          <div class="form-actions__left">
+            <button type="button" class="button button--ghost" (click)="cancel()">
+              {{ 'publishProperty.actions.cancel' | translate }}
+            </button>
+            <button type="button" class="button button--back" (click)="backToLocation()">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+              {{ 'publishProperty.featuresStep.actions.back' | translate }}
+            </button>
+          </div>
+          <div class="form-actions__right">
+            <button
+              type="button"
+              class="button button--secondary"
+              [disabled]="saving()"
+              (click)="saveDraft(false)"
+            >
+              {{
+                (saving() && !continuing()
+                  ? 'publishProperty.actions.saving'
+                  : 'publishProperty.actions.save'
+                ) | translate
+              }}
+            </button>
+            <button type="submit" class="button button--primary" [disabled]="saving()">
+              {{
+                (saving() && continuing()
+                  ? 'publishProperty.actions.saving'
+                  : 'publishProperty.featuresStep.actions.continue'
+                ) | translate
+              }}
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </footer>
+      </form>
+    }
+  </div>
+</main>

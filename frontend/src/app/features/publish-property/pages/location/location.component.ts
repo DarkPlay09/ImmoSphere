@@ -144,6 +144,9 @@ export class LocationComponent implements OnInit {
         next: () => {
           this.draft.set({ ...draft, ...this.toUpdateRequest(draft) });
           this.saveSucceeded.set(true);
+          if (continueAfterSave) {
+            void this.router.navigate(['/publier-un-bien', id, 'caracteristiques']);
+          }
         },
         error: () => this.submitError.set(true),
       });

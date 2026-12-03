@@ -141,6 +141,85 @@
         "loadError": "Impossible de charger ce brouillon.",
         "saved": "La localisation du bien a bien été enregistrée."
       }
+    },
+    "featuresStep": {
+      "eyebrow": "ÉTAPE 03 · CARACTÉRISTIQUES",
+      "title": "Décrivez les caractéristiques de votre bien",
+      "subtitle": "Renseignez les surfaces, les pièces et les équipements pour aider les acquéreurs à apprécier le potentiel de votre bien.",
+      "required": "Obligatoire",
+      "optionalChoice": "Non renseigné",
+      "surfaces": {
+        "title": "Surfaces et dimensions",
+        "subtitle": "Surfaces brutes intérieures et extérieures en mètres carrés (m²)",
+        "living": "Surface habitable nette",
+        "livingHint": "Conforme au relevé PEB officiel",
+        "land": "Surface du terrain",
+        "landHint": "Superficie cadastrale de la parcelle",
+        "terrace": "Surface de la terrasse (optionnel)",
+        "garden": "Surface du jardin (optionnel)"
+      },
+      "rooms": {
+        "title": "Pièces et agencement",
+        "subtitle": "Comptabilisez l'ensemble des espaces fonctionnels disponibles",
+        "bedrooms": "Chambres",
+        "bathrooms": "Salles de bain",
+        "toilets": "Toilettes (WC)",
+        "levels": "Niveaux / Étages"
+      },
+      "equipments": {
+        "title": "Équipements et aménagements",
+        "subtitle": "Sélectionnez les commodités et dépendances proposées par la propriété",
+        "selected": "sélectionné(s)",
+        "items": {
+          "garage": "Garage",
+          "parking": "Parking",
+          "jardin": "Jardin",
+          "terrasse": "Terrasse",
+          "balcon": "Balcon",
+          "cave": "Cave",
+          "grenier": "Grenier",
+          "ascenseur": "Ascenseur",
+          "piscine": "Piscine",
+          "cheminee": "Cheminée"
+        }
+      },
+      "condition": {
+        "title": "État général et techniques",
+        "subtitle": "Données constructives et systèmes énergétiques installés",
+        "year": "Année de construction",
+        "state": "État du bien",
+        "heating": "Type de chauffage"
+      },
+      "peb": {
+        "title": "Performance énergétique (PEB)",
+        "subtitle": "Certificat PEB / EPC officiel délivré par un certificateur agréé",
+        "region": "Région Wallonne",
+        "class": "Classe énergétique officielle",
+        "selected": "Label sélectionné",
+        "consumption": "Consommation d'énergie primaire",
+        "number": "Numéro unique de certificat PEB",
+        "file": "Joindre le certificat",
+        "filePlaceholder": "Sélectionner un certificat PDF",
+        "fileHint": "Fichier PDF de 10 Mo maximum",
+        "legalTitle": "Rappel légal :",
+        "legalText": "Renseignez les informations figurant sur votre certificat énergétique. L'indice énergétique et le code unique sont requis lors de la publication."
+      },
+      "actions": {
+        "back": "Retour à la localisation",
+        "continue": "Continuer vers la présentation"
+      },
+      "errors": {
+        "positiveSurface": "Saisissez une surface supérieure à zéro.",
+        "year": "Saisissez une année de construction valide.",
+        "consumption": "Saisissez une consommation énergétique valide.",
+        "pebFormat": "Le certificat PEB doit être un fichier PDF.",
+        "pebSize": "Le certificat PEB ne peut pas dépasser 10 Mo."
+      },
+      "states": {
+        "loading": "Chargement des caractéristiques...",
+        "loadError": "Impossible de charger les caractéristiques de ce brouillon.",
+        "saved": "Les caractéristiques du bien ont bien été enregistrées."
+      }
     }
   },
   "footer": {

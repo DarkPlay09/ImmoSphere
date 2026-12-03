@@ -61,6 +61,10 @@ export interface PropertyDraftDetail extends UpdatePropertyDraftRequest {
   cheminPeb?: string | null;
 }
 
+export interface PebUploadResponse {
+  url: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class PublishPropertyApiService {
   private readonly http = inject(HttpClient);
@@ -80,6 +84,15 @@ export class PublishPropertyApiService {
 
   updateDraft(id: number, request: UpdatePropertyDraftRequest): Observable<void> {
     return this.http.put<void>(`${this.apiUrl}/${id}/brouillon`, request, {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  uploadPeb(id: number, file: File): Observable<PebUploadResponse> {
+    const formData = new FormData();
+    formData.append('fichier', file);
+
+    return this.http.put<PebUploadResponse>(`${this.apiUrl}/${id}/brouillon/peb`, formData, {
       withCredentials: environment.authSessionCookiesEnabled,
     });
   }

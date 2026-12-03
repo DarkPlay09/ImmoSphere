@@ -137,6 +137,85 @@
         "loadError": "Dit concept kon niet worden geladen.",
         "saved": "De locatie van het pand is opgeslagen."
       }
+    },
+    "featuresStep": {
+      "eyebrow": "STAP 03 · KENMERKEN",
+      "title": "Beschrijf de kenmerken van uw pand",
+      "subtitle": "Vul de oppervlakten, kamers en voorzieningen in zodat kopers het potentieel van uw pand kunnen beoordelen.",
+      "required": "Verplicht",
+      "optionalChoice": "Niet opgegeven",
+      "surfaces": {
+        "title": "Oppervlakten en afmetingen",
+        "subtitle": "Bruto binnen- en buitenoppervlakten in vierkante meter (m²)",
+        "living": "Netto bewoonbare oppervlakte",
+        "livingHint": "Volgens het officiële EPC-attest",
+        "land": "Oppervlakte van het terrein",
+        "landHint": "Kadastrale oppervlakte van het perceel",
+        "terrace": "Oppervlakte van het terras (optioneel)",
+        "garden": "Oppervlakte van de tuin (optioneel)"
+      },
+      "rooms": {
+        "title": "Kamers en indeling",
+        "subtitle": "Tel alle beschikbare functionele ruimten",
+        "bedrooms": "Slaapkamers",
+        "bathrooms": "Badkamers",
+        "toilets": "Toiletten (WC)",
+        "levels": "Niveaus / Verdiepingen"
+      },
+      "equipments": {
+        "title": "Voorzieningen en inrichting",
+        "subtitle": "Selecteer de voorzieningen en bijgebouwen van het pand",
+        "selected": "geselecteerd",
+        "items": {
+          "garage": "Garage",
+          "parking": "Parking",
+          "jardin": "Tuin",
+          "terrasse": "Terras",
+          "balcon": "Balkon",
+          "cave": "Kelder",
+          "grenier": "Zolder",
+          "ascenseur": "Lift",
+          "piscine": "Zwembad",
+          "cheminee": "Open haard"
+        }
+      },
+      "condition": {
+        "title": "Algemene staat en technieken",
+        "subtitle": "Bouwgegevens en geïnstalleerde energiesystemen",
+        "year": "Bouwjaar",
+        "state": "Staat van het pand",
+        "heating": "Type verwarming"
+      },
+      "peb": {
+        "title": "Energieprestatie (EPC)",
+        "subtitle": "Officieel EPC-certificaat van een erkende deskundige",
+        "region": "Waals Gewest",
+        "class": "Officiële energieklasse",
+        "selected": "Geselecteerd label",
+        "consumption": "Primair energieverbruik",
+        "number": "Uniek EPC-certificaatnummer",
+        "file": "Certificaat toevoegen",
+        "filePlaceholder": "Selecteer een PDF-certificaat",
+        "fileHint": "PDF-bestand van maximaal 10 MB",
+        "legalTitle": "Wettelijke herinnering:",
+        "legalText": "Vul de gegevens van uw energiecertificaat in. De energie-index en unieke code zijn vereist bij publicatie."
+      },
+      "actions": {
+        "back": "Terug naar locatie",
+        "continue": "Verder naar presentatie"
+      },
+      "errors": {
+        "positiveSurface": "Vul een oppervlakte groter dan nul in.",
+        "year": "Vul een geldig bouwjaar in.",
+        "consumption": "Vul een geldig energieverbruik in.",
+        "pebFormat": "Het EPC-certificaat moet een PDF-bestand zijn.",
+        "pebSize": "Het EPC-certificaat mag niet groter zijn dan 10 MB."
+      },
+      "states": {
+        "loading": "Kenmerken laden...",
+        "loadError": "De kenmerken van dit concept konden niet worden geladen.",
+        "saved": "De kenmerken van het pand zijn opgeslagen."
+      }
     }
   },
   "footer": {
