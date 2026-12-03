@@ -195,7 +195,7 @@
 }
 
 .field input,
-.field select {
+.field__control {
   width: 100%;
   min-height: 44px;
   padding: 10px 13px;
@@ -213,14 +213,29 @@
     box-shadow 150ms ease;
 }
 
+.field__control > select {
+  min-height: 0;
+  padding: 0;
+  padding-inline-end: 20px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: 0;
+}
+
+.field__control > .ui-select__chevron {
+  inset-inline-end: 13px;
+}
+
 .field input:focus,
-.field select:focus {
+.field__control:focus-within {
   border-color: #6c2d6b;
   box-shadow: 0 0 0 3px rgba(108, 45, 107, 0.12);
 }
 
 .field input.ng-invalid.ng-touched,
-.field select.ng-invalid.ng-touched {
+.field__control:has(select.ng-invalid.ng-touched) {
   border-color: #b52e42;
 }
 

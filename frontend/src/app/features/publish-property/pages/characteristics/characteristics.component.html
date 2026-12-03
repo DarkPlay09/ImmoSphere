@@ -258,26 +258,34 @@
 
             <label class="field">
               <span>{{ 'publishProperty.featuresStep.condition.state' | translate }}</span>
-              <select formControlName="etatId">
-                <option [ngValue]="null">
-                  {{ 'publishProperty.featuresStep.optionalChoice' | translate }}
-                </option>
-                @for (state of states(); track state.id) {
-                  <option [ngValue]="state.id">{{ state.libelle }}</option>
-                }
-              </select>
+              <span class="field__control ui-select">
+                <select formControlName="etatId">
+                  <option [ngValue]="null">
+                    {{ 'publishProperty.featuresStep.optionalChoice' | translate }}
+                  </option>
+                  @for (state of states(); track state.id) {
+                    <option [ngValue]="state.id">{{ state.libelle }}</option>
+                  }
+                </select>
+
+                <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
+              </span>
             </label>
 
             <label class="field">
               <span>{{ 'publishProperty.featuresStep.condition.heating' | translate }}</span>
-              <select formControlName="typeChauffageId">
-                <option [ngValue]="null">
-                  {{ 'publishProperty.featuresStep.optionalChoice' | translate }}
-                </option>
-                @for (heatingType of heatingTypes(); track heatingType.id) {
-                  <option [ngValue]="heatingType.id">{{ heatingType.libelle }}</option>
-                }
-              </select>
+              <span class="field__control ui-select">
+                <select formControlName="typeChauffageId">
+                  <option [ngValue]="null">
+                    {{ 'publishProperty.featuresStep.optionalChoice' | translate }}
+                  </option>
+                  @for (heatingType of heatingTypes(); track heatingType.id) {
+                    <option [ngValue]="heatingType.id">{{ heatingType.libelle }}</option>
+                  }
+                </select>
+
+                <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
+              </span>
             </label>
           </div>
         </section>
