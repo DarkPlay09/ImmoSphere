@@ -39,4 +39,14 @@ export class PropertyAvailabilityApiService {
       },
     );
   }
+
+  updateSlot(propertyId: number, slotId: number, request: CreateAvailabilityRequest) {
+    return this.http.put<AvailabilitySlot>(
+      `${this.baseUrl}/${propertyId}/disponibilites/gestion/${slotId}`,
+      request,
+      {
+        withCredentials: true,
+      },
+    );
+  }
 }

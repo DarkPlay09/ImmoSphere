@@ -1647,8 +1647,20 @@
         "localTime": "Cet horaire est invalide dans le fuseau horaire belge.",
         "conflict": "Les disponibilités présentent une incohérence. Actualisez le calendrier.",
         "uncertain": "Impossible de confirmer la création. Actualisez le calendrier avant de réessayer.",
-        "generic": "Impossible d’ajouter ce créneau."
-      }
+        "generic": "Impossible d’ajouter ce créneau.",
+        "slotUnavailable": "Ce créneau n’est plus libre. Il a peut-être été réservé ou modifié entre-temps. Actualisez le calendrier.",
+        "slotNotFound": "Ce créneau est introuvable. Actualisez le calendrier.",
+        "editUncertain": "Impossible de confirmer la modification. Actualisez le calendrier avant de réessayer.",
+        "editGeneric": "Impossible de modifier ce créneau."
+      },
+      "editTitle": "Modifier un créneau de visite",
+      "editBadge": "Modification du créneau",
+      "currentSlot": "Créneau actuel",
+      "editSubmit": "Enregistrer les modifications",
+      "editSubmitting": "Enregistrement en cours...",
+      "editNotice": "Seuls les créneaux libres peuvent être modifiés. Les clients pourront réserver le nouvel horaire après enregistrement si le bien est publié et disponible.",
+      "editSuccessTitle": "Créneau modifié avec succès",
+      "noChanges": "Aucune modification effectuée."
     }
   }
 }

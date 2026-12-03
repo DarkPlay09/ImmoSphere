@@ -11,14 +11,18 @@
       (actionRequested)="openCreateDrawer()"
     />
   </header>
-  @if (creationSuccess() && !loading() && !errorKey()) {
-    <app-alert
-      titleKey="propertyAvailability.form.successTitle"
-      messageKey="propertyAvailability.form.successDescription"
-      tone="success"
-      [dismissible]="true"
-      (dismissed)="creationSuccess.set(false)"
-    />
+  @if (saveSuccess(); as operation) {
+    @if (!loading() && !errorKey()) {
+      <app-alert
+        [titleKey]="operation === 'updated'
+        ? 'propertyAvailability.form.editSuccessTitle'
+        : 'propertyAvailability.form.successTitle'"
+        messageKey="propertyAvailability.form.successDescription"
+        tone="success"
+        [dismissible]="true"
+        (dismissed)="saveSuccess.set(null)"
+      />
+    }
   }
   @if (loading()) {
     <div class="availability__empty" role="status">
@@ -213,7 +217,8 @@
                 labelKey="propertyAvailability.actions.edit"
                 variant="secondary"
                 [fullWidth]="true"
-                [disabled]="true"
+                [disabled]="!slot.peutModifier || loading()"
+                (actionRequested)="openEditDrawer(slot)"
               />
               <app-action-button
                 labelKey="propertyAvailability.actions.delete"
@@ -293,8 +298,10 @@
       [property]="bien"
       [imageUrl]="imageUrl()"
       [initialDate]="selectedSlot()?.date ?? anchor()"
+      [slotToEdit]="editingSlot()"
       (closeRequested)="closeCreateDrawer()"
       (created)="onSlotCreated($event)"
+      (updated)="onSlotUpdated($event)"
       (refreshRequested)="onDrawerRefreshRequested()"
     />
   }

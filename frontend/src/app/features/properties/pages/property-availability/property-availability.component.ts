@@ -96,7 +96,11 @@ export class PropertyAvailabilityComponent {
 
   readonly drawerOpen = signal(false);
 
-  readonly creationSuccess = signal(false);
+  readonly editingSlot = signal<AvailabilitySlot | null>(null);
+
+  readonly saveSuccess = signal<'created' | 'updated' | null>(null);
+
+  private slotToSelectAfterReload: number | null = null;
 
   readonly range = computed(() => getCalendarRange(this.anchor(), this.view()));
 
@@ -225,11 +229,24 @@ export class PropertyAvailabilityComponent {
       const subscription = this.api.getCalendar(id, range.start, range.end).subscribe({
         next: (property) => {
           this.property.set(property);
+
+          const slotId = this.slotToSelectAfterReload;
+
+          this.slotToSelectAfterReload = null;
+
+          if (
+            slotId !== null &&
+            property.creneaux.some((slot) => slot.id === slotId && slot.etat !== 'Retire')
+          ) {
+            this.selectedSlotId.set(slotId);
+          }
+
           this.loading.set(false);
         },
         error: (error: HttpErrorResponse) => {
           this.errorKey.set(this.resolveErrorKey(error));
           this.loading.set(false);
+          this.slotToSelectAfterReload = null;
         },
       });
 
@@ -303,23 +320,53 @@ export class PropertyAvailabilityComponent {
       return;
     }
 
-    this.creationSuccess.set(false);
+    this.saveSuccess.set(null);
+    this.editingSlot.set(null);
+    this.drawerOpen.set(true);
+  }
+
+  openEditDrawer(slot: AvailabilitySlot): void {
+    if (
+      this.loading() ||
+      !this.property()?.peutAjouter ||
+      !slot.peutModifier ||
+      slot.etat !== 'Libre'
+    ) {
+      return;
+    }
+
+    this.saveSuccess.set(null);
+    this.editingSlot.set(slot);
     this.drawerOpen.set(true);
   }
 
   closeCreateDrawer(): void {
     this.drawerOpen.set(false);
+    this.editingSlot.set(null);
   }
 
   onSlotCreated(slot: AvailabilitySlot): void {
-    this.drawerOpen.set(false);
-    this.anchor.set(slot.date);
-    this.creationSuccess.set(true);
-    this.reload();
+    this.onSlotSaved(slot, 'created');
+  }
+
+  onSlotUpdated(slot: AvailabilitySlot): void {
+    this.onSlotSaved(slot, 'updated');
   }
 
   onDrawerRefreshRequested(): void {
-    this.drawerOpen.set(false);
+    this.closeCreateDrawer();
+    this.saveSuccess.set(null);
+    this.reload();
+  }
+
+  private onSlotSaved(slot: AvailabilitySlot, operation: 'created' | 'updated'): void {
+    this.closeCreateDrawer();
+
+    this.slotToSelectAfterReload = slot.id;
+
+    this.anchor.set(slot.date);
+    this.saveSuccess.set(operation);
+
     this.reload();
   }
 

@@ -1643,8 +1643,20 @@
         "localTime": "This time is invalid in the Belgian time zone.",
         "conflict": "An availability conflict was detected. Refresh the calendar.",
         "uncertain": "Unable to confirm creation. Refresh the calendar before trying again.",
-        "generic": "Unable to add this time slot."
-      }
+        "generic": "Unable to add this time slot.",
+        "slotUnavailable": "This slot is no longer available. It may have been booked or changed. Refresh the calendar.",
+        "slotNotFound": "This time slot could not be found. Refresh the calendar.",
+        "editUncertain": "Unable to confirm the update. Refresh the calendar before trying again.",
+        "editGeneric": "Unable to update this time slot."
+      },
+      "editTitle": "Edit a viewing slot",
+      "editBadge": "Editing time slot",
+      "currentSlot": "Current time slot",
+      "editSubmit": "Save changes",
+      "editSubmitting": "Saving changes...",
+      "editNotice": "Only free slots can be edited. Clients can book the new time after saving if the property is published and available.",
+      "editSuccessTitle": "Time slot successfully updated",
+      "noChanges": "No changes made."
     }
   }
 }

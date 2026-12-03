@@ -1,18 +1,25 @@
 ﻿<app-drawer
   [open]="true"
-  titleKey="propertyAvailability.form.title"
+  [titleKey]="titleKey()"
   size="md"
   side="end"
   [closeDisabled]="submitting()"
   (closeRequested)="close()"
 >
   <div drawer-eyebrow class="slot-drawer__heading">
-    <span class="slot-drawer__heading-badge">
-      {{ 'propertyAvailability.form.badge' | translate }}
-    </span>
+  <span class="slot-drawer__heading-badge">
+    {{ (isEditing()
+    ? 'propertyAvailability.form.editBadge'
+    : 'propertyAvailability.form.badge') | translate }}
+  </span>
     <span class="slot-drawer__reference">
-      {{ 'propertyAvailability.form.reference' | translate }} {{ property().bienId }}
-    </span>
+    {{ 'propertyAvailability.form.reference' | translate }}
+      @if (slotToEdit(); as slot) {
+        CR-{{ slot.id }}
+      } @else {
+        {{ property().bienId }}
+      }
+  </span>
   </div>
   <div class="slot-drawer">
     <section class="slot-drawer__property">
@@ -39,6 +46,24 @@
         }
       </div>
     </section>
+    @if (slotToEdit(); as slot) {
+      <section class="slot-drawer__original">
+    <span class="slot-drawer__original-label">
+      {{ 'propertyAvailability.form.currentSlot' | translate }}
+    </span>
+        <strong>{{ originalDateLabel() }}</strong>
+        <div class="slot-drawer__original-time">
+          <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+          <span>
+        {{ formatTime(slot.heureDebut) }} – {{ formatTime(slot.heureFin) }}
+            · {{ slot.dureeMinutes }} min
+      </span>
+        </div>
+        <span class="slot-drawer__original-badge">
+      {{ 'propertyAvailability.states.free' | translate }}
+    </span>
+      </section>
+    }
     @if (errorKey(); as error) {
       <app-alert [titleKey]="error" tone="danger" />
     }
@@ -148,9 +173,18 @@
         </div>
       </div>
     }
+    @if (isEditing() && !hasChanges()) {
+      <p class="slot-drawer__unchanged">
+        {{ 'propertyAvailability.form.noChanges' | translate }}
+      </p>
+    }
     <div class="slot-drawer__notice">
       <span class="material-symbols-outlined" aria-hidden="true">info</span>
-      <p>{{ 'propertyAvailability.form.notice' | translate }}</p>
+      <p>
+        {{ (isEditing()
+        ? 'propertyAvailability.form.editNotice'
+        : 'propertyAvailability.form.notice') | translate }}
+      </p>
     </div>
   </div>
   <div drawer-footer class="slot-drawer__footer">
@@ -169,8 +203,8 @@
       />
       <app-action-button
         class="slot-drawer__submit"
-        labelKey="propertyAvailability.form.submit"
-        loadingLabelKey="propertyAvailability.form.submitting"
+        [labelKey]="submitKey()"
+        [loadingLabelKey]="submittingKey()"
         [fullWidth]="true"
         [disabled]="!canSubmit()"
         [loading]="submitting()"

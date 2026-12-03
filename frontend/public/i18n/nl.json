@@ -1643,8 +1643,20 @@
         "localTime": "Dit tijdstip is ongeldig in de Belgische tijdzone.",
         "conflict": "Er is een beschikbaarheidsconflict vastgesteld. Vernieuw de kalender.",
         "uncertain": "De toevoeging kon niet worden bevestigd. Vernieuw de kalender voordat u opnieuw probeert.",
-        "generic": "Dit tijdslot kon niet worden toegevoegd."
-      }
+        "generic": "Dit tijdslot kon niet worden toegevoegd.",
+        "slotUnavailable": "Dit tijdslot is niet meer vrij. Het is mogelijk gereserveerd of gewijzigd. Vernieuw de kalender.",
+        "slotNotFound": "Dit tijdslot werd niet gevonden. Vernieuw de kalender.",
+        "editUncertain": "De wijziging kon niet worden bevestigd. Vernieuw de kalender voordat u opnieuw probeert.",
+        "editGeneric": "Dit tijdslot kon niet worden gewijzigd."
+      },
+      "editTitle": "Een bezichtigingstijdslot wijzigen",
+      "editBadge": "Tijdslot wijzigen",
+      "currentSlot": "Huidig tijdslot",
+      "editSubmit": "Wijzigingen opslaan",
+      "editSubmitting": "Wijzigingen worden opgeslagen...",
+      "editNotice": "Alleen vrije tijdsloten kunnen worden gewijzigd. Klanten kunnen de nieuwe tijd reserveren als het pand gepubliceerd en beschikbaar is.",
+      "editSuccessTitle": "Tijdslot succesvol gewijzigd",
+      "noChanges": "Geen wijzigingen aangebracht."
     }
   }
 }

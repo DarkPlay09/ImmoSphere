@@ -1643,8 +1643,20 @@
         "localTime": "Diese Uhrzeit ist in der belgischen Zeitzone ungültig.",
         "conflict": "Ein Verfügbarkeitskonflikt wurde festgestellt. Aktualisieren Sie den Kalender.",
         "uncertain": "Die Erstellung konnte nicht bestätigt werden. Aktualisieren Sie den Kalender vor einem erneuten Versuch.",
-        "generic": "Dieses Zeitfenster konnte nicht hinzugefügt werden."
-      }
+        "generic": "Dieses Zeitfenster konnte nicht hinzugefügt werden.",
+        "slotUnavailable": "Dieses Zeitfenster ist nicht mehr frei. Es wurde möglicherweise gebucht oder geändert. Aktualisieren Sie den Kalender.",
+        "slotNotFound": "Dieses Zeitfenster wurde nicht gefunden. Aktualisieren Sie den Kalender.",
+        "editUncertain": "Die Änderung konnte nicht bestätigt werden. Aktualisieren Sie den Kalender vor einem erneuten Versuch.",
+        "editGeneric": "Dieses Zeitfenster konnte nicht geändert werden."
+      },
+      "editTitle": "Besichtigungszeitfenster bearbeiten",
+      "editBadge": "Zeitfenster bearbeiten",
+      "currentSlot": "Aktuelles Zeitfenster",
+      "editSubmit": "Änderungen speichern",
+      "editSubmitting": "Änderungen werden gespeichert...",
+      "editNotice": "Nur freie Zeitfenster können bearbeitet werden. Kunden können die neue Uhrzeit buchen, wenn die Immobilie veröffentlicht und verfügbar ist.",
+      "editSuccessTitle": "Zeitfenster erfolgreich aktualisiert",
+      "noChanges": "Keine Änderungen vorgenommen."
     }
   }
 }

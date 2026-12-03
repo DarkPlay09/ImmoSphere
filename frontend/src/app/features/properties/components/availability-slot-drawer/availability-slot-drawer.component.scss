@@ -330,6 +330,72 @@ app-drawer {
     min-width: 0;
     flex: 1;
   }
+
+  &__original {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid #e5dce6;
+    border-radius: 8px;
+    background: #f0edf4;
+
+    > strong {
+      color: #1b1b20;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+  }
+
+  &__original-label {
+    color: #81737d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  &__original-time {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #4f434c;
+    font-size: 12px;
+
+    .material-symbols-outlined {
+      color: #521453;
+      font-size: 16px;
+    }
+  }
+
+  &__original-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #e8f5e9;
+    color: #21633f;
+    font-size: 10px;
+    font-weight: 600;
+
+    &::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      content: '';
+    }
+  }
+
+  &__unchanged {
+    margin: 0;
+    color: #81737d;
+    font-size: 12px;
+    text-align: center;
+  }
 }
 
 @media (max-width: 600px) {
