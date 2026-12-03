@@ -1,0 +1,343 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { concatMap, finalize, forkJoin, from, toArray } from 'rxjs';
+
+import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
+import {
+  PropertyDraftDetail,
+  PropertyDraftPhoto,
+  PropertyDraftTour,
+  PublishPropertyApiService,
+  UpdatePropertyDraftRequest,
+} from '../../data-access/publish-property-api.service';
+
+const MAX_PHOTOS = 20;
+const MAX_PHOTO_SIZE = 10 * 1024 * 1024;
+const MAX_TOUR_SIZE = 30 * 1024 * 1024;
+const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+@Component({
+  selector: 'app-publish-property-presentation',
+  standalone: true,
+  imports: [ReactiveFormsModule, TranslatePipe],
+  templateUrl: './presentation.component.html',
+  styleUrl: './presentation.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PresentationComponent implements OnInit {
+  private readonly formBuilder = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly publishApi = inject(PublishPropertyApiService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
+  readonly maxPhotos = MAX_PHOTOS;
+  readonly photos = signal<PropertyDraftPhoto[]>([]);
+  readonly tours = signal<PropertyDraftTour[]>([]);
+  readonly loading = signal(true);
+  readonly loadError = signal(false);
+  readonly saving = signal(false);
+  readonly saveSucceeded = signal(false);
+  readonly submitError = signal(false);
+  readonly uploadingPhotos = signal(false);
+  readonly uploadingTour = signal(false);
+  readonly mediaErrorKey = signal<string | null>(null);
+  readonly deletingMediaId = signal<number | null>(null);
+  readonly draggedPhotoId = signal<number | null>(null);
+
+  private readonly draft = signal<PropertyDraftDetail | null>(null);
+  private draftId: number | null = null;
+
+  readonly form = this.formBuilder.nonNullable.group({
+    titre: ['', [Validators.required, Validators.maxLength(150)]],
+    description: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(5000)]],
+  });
+
+  ngOnInit(): void {
+    this.loadPresentation();
+  }
+
+  loadPresentation(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    if (!Number.isInteger(id) || id <= 0) {
+      this.loading.set(false);
+      this.loadError.set(true);
+      return;
+    }
+
+    this.draftId = id;
+    this.loading.set(true);
+    this.loadError.set(false);
+
+    forkJoin({
+      draft: this.publishApi.getDraft(id),
+      photos: this.publishApi.getPhotos(id),
+      tours: this.publishApi.getTours(id),
+    })
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.loading.set(false)),
+      )
+      .subscribe({
+        next: ({ draft, photos, tours }) => {
+          this.draft.set(draft);
+          this.photos.set(this.sortByOrder(photos));
+          this.tours.set(this.sortByOrder(tours));
+          this.form.patchValue({
+            titre: draft.titre ?? '',
+            description: draft.description ?? '',
+          });
+        },
+        error: () => this.loadError.set(true),
+      });
+  }
+
+  photoUrl(photo: PropertyDraftPhoto): string {
+    return resolveApiImageUrl(photo.chemin) ?? '';
+  }
+
+  tourUrl(tour: PropertyDraftTour): string {
+    return resolveApiImageUrl(tour.url) ?? '';
+  }
+
+  hasError(controlName: 'titre' | 'description', error: string): boolean {
+    const control = this.form.controls[controlName];
+    return control.touched && control.hasError(error);
+  }
+
+  onPhotoInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.uploadPhotos(Array.from(input.files ?? []));
+    input.value = '';
+  }
+
+  onPhotoDrop(event: DragEvent): void {
+    event.preventDefault();
+    this.uploadPhotos(Array.from(event.dataTransfer?.files ?? []));
+  }
+
+  uploadPhotos(files: File[]): void {
+    const id = this.draftId;
+    if (id === null || files.length === 0 || this.uploadingPhotos()) return;
+
+    this.mediaErrorKey.set(null);
+    const remainingSlots = MAX_PHOTOS - this.photos().length;
+    if (files.length > remainingSlots) {
+      this.mediaErrorKey.set('publishProperty.presentationStep.errors.photoLimit');
+      return;
+    }
+    if (files.some((file) => !this.isAcceptedImage(file))) {
+      this.mediaErrorKey.set('publishProperty.presentationStep.errors.photoFormat');
+      return;
+    }
+    if (files.some((file) => file.size > MAX_PHOTO_SIZE)) {
+      this.mediaErrorKey.set('publishProperty.presentationStep.errors.photoSize');
+      return;
+    }
+
+    this.uploadingPhotos.set(true);
+    from(files)
+      .pipe(
+        concatMap((file) => this.publishApi.uploadPhoto(id, file, this.labelFromFile(file))),
+        toArray(),
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.uploadingPhotos.set(false)),
+      )
+      .subscribe({
+        next: (uploaded) => this.photos.set(this.sortByOrder([...this.photos(), ...uploaded])),
+        error: () => this.mediaErrorKey.set('publishProperty.presentationStep.errors.upload'),
+      });
+  }
+
+  setMainPhoto(photo: PropertyDraftPhoto): void {
+    const id = this.draftId;
+    if (id === null || photo.ordre === 0) return;
+
+    this.publishApi
+      .setMainPhoto(id, photo.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          const reordered = [photo, ...this.photos().filter((item) => item.id !== photo.id)].map(
+            (item, index) => ({ ...item, ordre: index }),
+          );
+          this.photos.set(reordered);
+        },
+        error: () => this.mediaErrorKey.set('publishProperty.presentationStep.errors.mediaAction'),
+      });
+  }
+
+  deletePhoto(photoId: number): void {
+    const id = this.draftId;
+    if (id === null || this.deletingMediaId() !== null) return;
+
+    this.deletingMediaId.set(photoId);
+    this.publishApi
+      .deletePhoto(id, photoId)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.deletingMediaId.set(null)),
+      )
+      .subscribe({
+        next: () => this.photos.set(this.photos().filter((photo) => photo.id !== photoId)),
+        error: () => this.mediaErrorKey.set('publishProperty.presentationStep.errors.mediaAction'),
+      });
+  }
+
+  startPhotoDrag(photoId: number): void {
+    this.draggedPhotoId.set(photoId);
+  }
+
+  dropPhoto(targetId: number): void {
+    const id = this.draftId;
+    const draggedId = this.draggedPhotoId();
+    this.draggedPhotoId.set(null);
+    if (id === null || draggedId === null || draggedId === targetId) return;
+
+    const reordered = [...this.photos()];
+    const fromIndex = reordered.findIndex((photo) => photo.id === draggedId);
+    const targetIndex = reordered.findIndex((photo) => photo.id === targetId);
+    if (fromIndex < 0 || targetIndex < 0) return;
+
+    const [moved] = reordered.splice(fromIndex, 1);
+    reordered.splice(targetIndex, 0, moved);
+    const normalized = reordered.map((photo, index) => ({ ...photo, ordre: index }));
+    const previous = this.photos();
+    this.photos.set(normalized);
+
+    this.publishApi
+      .reorderPhotos(
+        id,
+        normalized.map((photo) => photo.id),
+      )
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        error: () => {
+          this.photos.set(previous);
+          this.mediaErrorKey.set('publishProperty.presentationStep.errors.mediaAction');
+        },
+      });
+  }
+
+  onTourInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    input.value = '';
+    if (file !== null) this.uploadTour(file);
+  }
+
+  uploadTour(file: File): void {
+    const id = this.draftId;
+    if (id === null || this.uploadingTour()) return;
+
+    this.mediaErrorKey.set(null);
+    if (!this.isAcceptedImage(file)) {
+      this.mediaErrorKey.set('publishProperty.presentationStep.errors.tourFormat');
+      return;
+    }
+    if (file.size > MAX_TOUR_SIZE) {
+      this.mediaErrorKey.set('publishProperty.presentationStep.errors.tourSize');
+      return;
+    }
+
+    this.uploadingTour.set(true);
+    const label = this.labelFromFile(file).slice(0, 100);
+    this.publishApi
+      .uploadTour(id, file, label, label)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.uploadingTour.set(false)),
+      )
+      .subscribe({
+        next: (tour) => this.tours.set(this.sortByOrder([...this.tours(), tour])),
+        error: () => this.mediaErrorKey.set('publishProperty.presentationStep.errors.upload'),
+      });
+  }
+
+  deleteTour(tourId: number): void {
+    const id = this.draftId;
+    if (id === null || this.deletingMediaId() !== null) return;
+
+    this.deletingMediaId.set(tourId);
+    this.publishApi
+      .deleteTour(id, tourId)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.deletingMediaId.set(null)),
+      )
+      .subscribe({
+        next: () => this.tours.set(this.tours().filter((tour) => tour.id !== tourId)),
+        error: () => this.mediaErrorKey.set('publishProperty.presentationStep.errors.mediaAction'),
+      });
+  }
+
+  backToCharacteristics(): void {
+    if (this.draftId !== null) {
+      void this.router.navigate(['/publier-un-bien', this.draftId, 'caracteristiques']);
+    }
+  }
+
+  cancel(): void {
+    void this.router.navigate(['/']);
+  }
+
+  saveDraft(): void {
+    const draft = this.draft();
+    const id = this.draftId;
+    this.form.markAllAsTouched();
+    if (draft === null || id === null || this.form.invalid || this.saving()) return;
+
+    const values = this.form.getRawValue();
+    const { id: _id, cheminPeb: _cheminPeb, ...persistedValues } = draft;
+    const request: UpdatePropertyDraftRequest = {
+      ...persistedValues,
+      titre: values.titre.trim(),
+      description: values.description.trim(),
+    };
+
+    this.saving.set(true);
+    this.saveSucceeded.set(false);
+    this.submitError.set(false);
+    this.publishApi
+      .updateDraft(id, request)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.saving.set(false)),
+      )
+      .subscribe({
+        next: () => {
+          this.draft.set({ ...draft, ...request });
+          this.saveSucceeded.set(true);
+        },
+        error: () => this.submitError.set(true),
+      });
+  }
+
+  private isAcceptedImage(file: File): boolean {
+    return ACCEPTED_IMAGE_TYPES.includes(file.type);
+  }
+
+  private labelFromFile(file: File): string {
+    return (
+      file.name
+        .replace(/\.[^.]+$/, '')
+        .replace(/[-_]+/g, ' ')
+        .trim() || 'Vue du bien'
+    );
+  }
+
+  private sortByOrder<T extends { ordre: number }>(items: T[]): T[] {
+    return [...items].sort((a, b) => a.ordre - b.ordre);
+  }
+}

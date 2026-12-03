@@ -219,6 +219,68 @@
         "loadError": "Unable to load this draft's features.",
         "saved": "The property features have been saved."
       }
+    },
+    "presentationStep": {
+      "eyebrow": "STEP 04 · PRESENTATION",
+      "title": "Showcase your property",
+      "subtitle": "Add a description and photos to help future buyers picture themselves there.",
+      "required": "Required",
+      "optional": "Optional",
+      "information": {
+        "title": "Presentation information",
+        "adTitle": "Listing title *",
+        "adTitlePlaceholder": "E.g. Bright family home with garden in Liège",
+        "adTitleHint": "Choose a clear title that highlights the property's main assets."
+      },
+      "description": {
+        "title": "Property description *",
+        "placeholder": "Describe the rooms, equipment and distinctive features...",
+        "tipTitle": "Writing tip:",
+        "tip": "Describe the rooms, equipment and special features of your property (orientation, recent renovations, storage)."
+      },
+      "photos": {
+        "title": "Property photos",
+        "subtitle": "Add representative photos of your property (at least 1 photo is required to publish).",
+        "add": "+ Add photos",
+        "uploading": "Uploading...",
+        "dropHint": "Drop your photos here or select them from your device.",
+        "formatHint": "JPG, PNG or WebP · 10 MB maximum per file",
+        "reorderHint": "Drag photos to change their order in the listing.",
+        "main": "Main photo",
+        "setMain": "Set as main",
+        "photo": "Property photo",
+        "delete": "Delete photo"
+      },
+      "tour": {
+        "title": "360° virtual tour",
+        "exclusive": "ImmoSphere exclusive",
+        "subtitle": "Let visitors explore your property remotely through interactive panoramic views, room by room.",
+        "interactive": "Interactive 360°",
+        "benefitExplore": "Explore rooms in immersive 360°",
+        "benefitMove": "Move from room to room through panoramic views",
+        "benefitDevices": "Browse from a computer, tablet or smartphone",
+        "import": "Import a 360° view",
+        "uploading": "Importing...",
+        "formatHint": "Panoramic JPG, PNG or WebP image · 30 MB maximum",
+        "ready": "Panoramic view ready"
+      },
+      "actions": { "back": "Back to features" },
+      "errors": {
+        "required": "This field is required.",
+        "description": "The description must contain at least 20 characters.",
+        "photoLimit": "You can add up to 20 photos.",
+        "photoFormat": "Photos must be JPG, PNG or WebP files.",
+        "photoSize": "Each photo must be no larger than 10 MB.",
+        "tourFormat": "The 360° view must be a JPG, PNG or WebP image.",
+        "tourSize": "The 360° view must be no larger than 30 MB.",
+        "upload": "This file could not be uploaded. Try again.",
+        "mediaAction": "This media could not be updated. Try again."
+      },
+      "states": {
+        "loading": "Loading the presentation...",
+        "loadError": "Unable to load this draft's presentation.",
+        "saved": "The property presentation has been saved."
+      }
     }
   },
   "footer": {

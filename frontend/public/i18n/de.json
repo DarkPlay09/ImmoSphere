@@ -225,6 +225,68 @@
         "loadError": "Die Eigenschaften dieses Entwurfs konnten nicht geladen werden.",
         "saved": "Die Eigenschaften der Immobilie wurden gespeichert."
       }
+    },
+    "presentationStep": {
+      "eyebrow": "SCHRITT 04 · PRÄSENTATION",
+      "title": "Setzen Sie Ihre Immobilie in Szene",
+      "subtitle": "Fügen Sie eine Beschreibung und Fotos hinzu, damit sich Interessenten ein Bild machen können.",
+      "required": "Erforderlich",
+      "optional": "Optional",
+      "information": {
+        "title": "Präsentationsangaben",
+        "adTitle": "Titel der Anzeige *",
+        "adTitlePlaceholder": "Z. B. Helles Familienhaus mit Garten in Lüttich",
+        "adTitleHint": "Wählen Sie einen klaren Titel, der die wichtigsten Vorzüge hervorhebt."
+      },
+      "description": {
+        "title": "Beschreibung der Immobilie *",
+        "placeholder": "Beschreiben Sie Räume, Ausstattung und Besonderheiten...",
+        "tipTitle": "Schreibtipp:",
+        "tip": "Beschreiben Sie Räume, Ausstattung und Besonderheiten (Ausrichtung, Renovierungen, Stauraum)."
+      },
+      "photos": {
+        "title": "Fotos der Immobilie",
+        "subtitle": "Fügen Sie aussagekräftige Fotos hinzu (mindestens 1 Foto ist zur Veröffentlichung erforderlich).",
+        "add": "+ Fotos hinzufügen",
+        "uploading": "Wird hochgeladen...",
+        "dropHint": "Ziehen Sie Fotos hierher oder wählen Sie sie auf Ihrem Gerät aus.",
+        "formatHint": "JPG, PNG oder WebP · maximal 10 MB pro Datei",
+        "reorderHint": "Ziehen Sie die Fotos, um ihre Reihenfolge in der Anzeige zu ändern.",
+        "main": "Hauptfoto",
+        "setMain": "Als Hauptfoto festlegen",
+        "photo": "Foto der Immobilie",
+        "delete": "Foto löschen"
+      },
+      "tour": {
+        "title": "Virtueller 360°-Rundgang",
+        "exclusive": "Exklusiv bei ImmoSphere",
+        "subtitle": "Lassen Sie Besucher Ihre Immobilie aus der Ferne über interaktive Panoramabilder entdecken.",
+        "interactive": "Interaktiv 360°",
+        "benefitExplore": "Räume immersiv in 360° erkunden",
+        "benefitMove": "Über Panoramabilder von Raum zu Raum wechseln",
+        "benefitDevices": "Am Computer, Tablet oder Smartphone navigieren",
+        "import": "360°-Ansicht importieren",
+        "uploading": "Wird importiert...",
+        "formatHint": "Panorama als JPG, PNG oder WebP · maximal 30 MB",
+        "ready": "Panoramaansicht bereit"
+      },
+      "actions": { "back": "Zurück zu den Eigenschaften" },
+      "errors": {
+        "required": "Dieses Feld ist erforderlich.",
+        "description": "Die Beschreibung muss mindestens 20 Zeichen enthalten.",
+        "photoLimit": "Sie können maximal 20 Fotos hinzufügen.",
+        "photoFormat": "Fotos müssen im JPG-, PNG- oder WebP-Format vorliegen.",
+        "photoSize": "Jedes Foto darf maximal 10 MB groß sein.",
+        "tourFormat": "Die 360°-Ansicht muss ein JPG-, PNG- oder WebP-Bild sein.",
+        "tourSize": "Die 360°-Ansicht darf maximal 30 MB groß sein.",
+        "upload": "Diese Datei konnte nicht importiert werden. Versuchen Sie es erneut.",
+        "mediaAction": "Dieses Medium konnte nicht geändert werden. Versuchen Sie es erneut."
+      },
+      "states": {
+        "loading": "Präsentation wird geladen...",
+        "loadError": "Die Präsentation dieses Entwurfs konnte nicht geladen werden.",
+        "saved": "Die Präsentation der Immobilie wurde gespeichert."
+      }
     }
   },
   "footer": {

@@ -219,6 +219,68 @@
         "loadError": "De kenmerken van dit concept konden niet worden geladen.",
         "saved": "De kenmerken van het pand zijn opgeslagen."
       }
+    },
+    "presentationStep": {
+      "eyebrow": "STAP 04 · PRESENTATIE",
+      "title": "Zet uw pand in de kijker",
+      "subtitle": "Voeg een beschrijving en foto's toe zodat toekomstige kopers zich een beeld kunnen vormen.",
+      "required": "Verplicht",
+      "optional": "Optioneel",
+      "information": {
+        "title": "Presentatiegegevens",
+        "adTitle": "Titel van de advertentie *",
+        "adTitlePlaceholder": "Bijv. Lichte gezinswoning met tuin in Luik",
+        "adTitleHint": "Kies een duidelijke titel die de belangrijkste troeven van het pand weergeeft."
+      },
+      "description": {
+        "title": "Beschrijving van het pand *",
+        "placeholder": "Beschrijf de ruimtes, uitrusting en bijzonderheden...",
+        "tipTitle": "Schrijftip:",
+        "tip": "Beschrijf de ruimtes, uitrusting en bijzonderheden van uw pand (oriëntatie, recente renovaties, bergruimte)."
+      },
+      "photos": {
+        "title": "Foto's van het pand",
+        "subtitle": "Voeg representatieve foto's toe (minstens 1 foto is vereist om te publiceren).",
+        "add": "+ Foto's toevoegen",
+        "uploading": "Bezig met uploaden...",
+        "dropHint": "Sleep uw foto's hierheen of selecteer ze op uw apparaat.",
+        "formatHint": "JPG, PNG of WebP · maximaal 10 MB per bestand",
+        "reorderHint": "Sleep de foto's om hun volgorde in de advertentie te wijzigen.",
+        "main": "Hoofdfoto",
+        "setMain": "Instellen als hoofdfoto",
+        "photo": "Foto van het pand",
+        "delete": "Foto verwijderen"
+      },
+      "tour": {
+        "title": "Virtuele rondleiding 360°",
+        "exclusive": "Exclusief bij ImmoSphere",
+        "subtitle": "Laat bezoekers uw pand op afstand ontdekken via interactieve panoramabeelden, kamer per kamer.",
+        "interactive": "Interactief 360°",
+        "benefitExplore": "Kamers in meeslepende 360° verkennen",
+        "benefitMove": "Via panoramabeelden van kamer naar kamer gaan",
+        "benefitDevices": "Navigeren op computer, tablet of smartphone",
+        "import": "Een 360°-beeld importeren",
+        "uploading": "Bezig met importeren...",
+        "formatHint": "Panoramisch JPG-, PNG- of WebP-beeld · maximaal 30 MB",
+        "ready": "Panoramabeeld gereed"
+      },
+      "actions": { "back": "Terug naar kenmerken" },
+      "errors": {
+        "required": "Dit veld is verplicht.",
+        "description": "De beschrijving moet minstens 20 tekens bevatten.",
+        "photoLimit": "U kunt maximaal 20 foto's toevoegen.",
+        "photoFormat": "Foto's moeten JPG-, PNG- of WebP-bestanden zijn.",
+        "photoSize": "Elke foto mag maximaal 10 MB groot zijn.",
+        "tourFormat": "Het 360°-beeld moet een JPG-, PNG- of WebP-afbeelding zijn.",
+        "tourSize": "Het 360°-beeld mag maximaal 30 MB groot zijn.",
+        "upload": "Dit bestand kon niet worden geïmporteerd. Probeer opnieuw.",
+        "mediaAction": "Dit medium kon niet worden gewijzigd. Probeer opnieuw."
+      },
+      "states": {
+        "loading": "Presentatie laden...",
+        "loadError": "De presentatie van dit concept kon niet worden geladen.",
+        "saved": "De presentatie van het pand is opgeslagen."
+      }
     }
   },
   "footer": {

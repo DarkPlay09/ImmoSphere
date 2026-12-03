@@ -65,6 +65,21 @@ export interface PebUploadResponse {
   url: string;
 }
 
+export interface PropertyDraftPhoto {
+  id: number;
+  chemin: string;
+  ordre: number;
+  texteAlternatif: string;
+}
+
+export interface PropertyDraftTour {
+  id: number;
+  libelle: string;
+  url: string;
+  ordre: number;
+  texteAlternatif: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class PublishPropertyApiService {
   private readonly http = inject(HttpClient);
@@ -93,6 +108,72 @@ export class PublishPropertyApiService {
     formData.append('fichier', file);
 
     return this.http.put<PebUploadResponse>(`${this.apiUrl}/${id}/brouillon/peb`, formData, {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  getPhotos(id: number): Observable<PropertyDraftPhoto[]> {
+    return this.http.get<PropertyDraftPhoto[]>(`${this.apiUrl}/${id}/brouillon/photos`, {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  uploadPhoto(id: number, file: File, alternativeText = ''): Observable<PropertyDraftPhoto> {
+    const formData = new FormData();
+    formData.append('fichier', file);
+    formData.append('texteAlternatif', alternativeText);
+
+    return this.http.post<PropertyDraftPhoto>(`${this.apiUrl}/${id}/brouillon/photos`, formData, {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  deletePhoto(id: number, photoId: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}/brouillon/photos/${photoId}`, {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  setMainPhoto(id: number, photoId: number): Observable<void> {
+    return this.http.put<void>(
+      `${this.apiUrl}/${id}/brouillon/photos/${photoId}/principale`,
+      {},
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
+
+  reorderPhotos(id: number, photoIds: number[]): Observable<void> {
+    return this.http.put<void>(
+      `${this.apiUrl}/${id}/brouillon/photos/ordre`,
+      { photoIds },
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
+
+  getTours(id: number): Observable<PropertyDraftTour[]> {
+    return this.http.get<PropertyDraftTour[]>(`${this.apiUrl}/${id}/brouillon/vues-360`, {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  uploadTour(
+    id: number,
+    file: File,
+    label: string,
+    alternativeText = '',
+  ): Observable<PropertyDraftTour> {
+    const formData = new FormData();
+    formData.append('fichier', file);
+    formData.append('libelle', label);
+    formData.append('texteAlternatif', alternativeText);
+
+    return this.http.post<PropertyDraftTour>(`${this.apiUrl}/${id}/brouillon/vues-360`, formData, {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  deleteTour(id: number, tourId: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}/brouillon/vues-360/${tourId}`, {
       withCredentials: environment.authSessionCookiesEnabled,
     });
   }

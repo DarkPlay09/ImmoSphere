@@ -288,6 +288,9 @@ export class CharacteristicsComponent implements OnInit {
             this.selectedPebFile.set(null);
           }
           this.saveSucceeded.set(true);
+          if (continueAfterSave) {
+            void this.router.navigate(['/publier-un-bien', id, 'presentation']);
+          }
         },
         error: () => this.submitError.set(true),
       });

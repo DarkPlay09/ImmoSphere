@@ -223,6 +223,68 @@
         "loadError": "Impossible de charger les caractéristiques de ce brouillon.",
         "saved": "Les caractéristiques du bien ont bien été enregistrées."
       }
+    },
+    "presentationStep": {
+      "eyebrow": "ÉTAPE 04 · PRÉSENTATION",
+      "title": "Mettez votre bien en valeur",
+      "subtitle": "Ajoutez une description et des photos pour aider les futurs acquéreurs à se projeter.",
+      "required": "Requis",
+      "optional": "Facultatif",
+      "information": {
+        "title": "Informations de présentation",
+        "adTitle": "Titre de l'annonce *",
+        "adTitlePlaceholder": "Ex. Maison familiale lumineuse avec jardin à Liège",
+        "adTitleHint": "Choisissez un titre clair qui présente les principaux atouts de votre bien."
+      },
+      "description": {
+        "title": "Description du bien *",
+        "placeholder": "Décrivez les espaces, les équipements et les particularités de votre bien...",
+        "tipTitle": "Conseil de rédaction :",
+        "tip": "Décrivez les espaces, les équipements et les particularités de votre propriété (orientation, rénovations récentes, rangements)."
+      },
+      "photos": {
+        "title": "Photos du bien",
+        "subtitle": "Ajoutez des photos représentatives de votre logement (minimum 1 photo requise pour publier).",
+        "add": "+ Ajouter des photos",
+        "uploading": "Ajout en cours...",
+        "dropHint": "Glissez vos photos ici ou sélectionnez-les depuis votre appareil.",
+        "formatHint": "JPG, PNG ou WebP · 10 Mo maximum par fichier",
+        "reorderHint": "Faites glisser les photos pour modifier leur ordre d'apparition dans l'annonce.",
+        "main": "Photo principale",
+        "setMain": "Définir comme principale",
+        "photo": "Photo du bien",
+        "delete": "Supprimer la photo"
+      },
+      "tour": {
+        "title": "Visite virtuelle 360°",
+        "exclusive": "Exclusivité ImmoSphere",
+        "subtitle": "Permettez aux visiteurs de découvrir votre bien à distance grâce à des vues panoramiques interactives, pièce par pièce.",
+        "interactive": "360° interactif",
+        "benefitExplore": "Explorer les pièces à 360° en immersion totale",
+        "benefitMove": "Passer d'une pièce à l'autre via les vues panoramiques",
+        "benefitDevices": "Naviguer depuis un ordinateur, une tablette ou un smartphone",
+        "import": "Importer une vue 360°",
+        "uploading": "Import en cours...",
+        "formatHint": "Image panoramique JPG, PNG ou WebP · 30 Mo maximum",
+        "ready": "Vue panoramique prête"
+      },
+      "actions": { "back": "Retour aux caractéristiques" },
+      "errors": {
+        "required": "Ce champ est obligatoire.",
+        "description": "La description doit contenir au moins 20 caractères.",
+        "photoLimit": "Vous pouvez ajouter au maximum 20 photos.",
+        "photoFormat": "Les photos doivent être au format JPG, PNG ou WebP.",
+        "photoSize": "Chaque photo doit peser au maximum 10 Mo.",
+        "tourFormat": "La vue 360° doit être une image JPG, PNG ou WebP.",
+        "tourSize": "La vue 360° doit peser au maximum 30 Mo.",
+        "upload": "Impossible d'importer ce fichier. Réessayez.",
+        "mediaAction": "Impossible de modifier ce média. Réessayez."
+      },
+      "states": {
+        "loading": "Chargement de la présentation...",
+        "loadError": "Impossible de charger la présentation de ce brouillon.",
+        "saved": "La présentation du bien a bien été enregistrée."
+      }
     }
   },
   "footer": {

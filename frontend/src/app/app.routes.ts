@@ -128,6 +128,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'publier-un-bien/:id/presentation',
+        loadComponent: () =>
+          import('./features/publish-property/pages/presentation/presentation.component').then(
+            (m) => m.PresentationComponent,
+          ),
+      },
+      {
         path: 'properties/:id/avis',
         loadComponent: () =>
           import('./features/properties/pages/seller-reviews/property-seller-reviews.component').then(
