@@ -1,0 +1,118 @@
+﻿<div class="calendar">
+  @if (view() === 'week') {
+    <div class="calendar__scroll">
+      <div class="calendar__week">
+        <div class="calendar__week-header">
+          <div class="calendar__hour-heading">
+            {{ 'propertyAvailability.calendar.time' | translate }}
+          </div>
+          @for (day of days(); track day.key) {
+            <button
+              type="button"
+              class="calendar__day-heading"
+              [class.calendar__day-heading--today]="day.today"
+              (click)="selectDay(day)"
+            >
+              <span>{{ day.label }}</span>
+              <strong>{{ day.number }}</strong>
+            </button>
+          }
+        </div>
+        <div
+          class="calendar__week-body"
+          [style.height.px]="calendarHeight()"
+        >
+          <div class="calendar__hours">
+            @for (hour of hours(); track hour) {
+              <div
+                class="calendar__hour"
+                [style.height.px]="hourHeight"
+              >
+                {{ formatHour(hour) }}
+              </div>
+            }
+          </div>
+          @for (day of days(); track day.key) {
+            <div
+              class="calendar__day"
+              [class.calendar__day--today]="day.today"
+              [style.background-size]="'100% ' + hourHeight + 'px'"
+            >
+              @for (slot of day.slots; track slot.id) {
+                <button
+                  type="button"
+                  class="calendar__slot"
+                  [attr.data-status]="getStatusClass(slot)"
+                  [class.calendar__slot--selected]="selectedSlotId() === slot.id"
+                  [style.top.px]="getSlotTop(slot)"
+                  [style.height.px]="getSlotHeight(slot)"
+                  [attr.aria-pressed]="selectedSlotId() === slot.id"
+                  [attr.title]="formatTime(slot.heureDebut) + ' – ' + formatTime(slot.heureFin) + ' · ' + (slot.nomClient || (getStatusKey(slot.etat) | translate))"
+                  (click)="selectSlot(slot)"
+                >
+                  <span class="calendar__dot"></span>
+                  <span class="calendar__slot-label">
+                    {{ formatTime(slot.heureDebut) }} - {{ formatTime(slot.heureFin) }}
+                    · {{ slot.nomClient || (getStatusKey(slot.etat) | translate) }}
+                  </span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="calendar__scroll">
+      <div class="calendar__month">
+        <div class="calendar__month-header">
+          @for (day of days().slice(0, 7); track day.key) {
+            <span>{{ day.label }}</span>
+          }
+        </div>
+        <div class="calendar__month-grid">
+          @for (day of days(); track day.key) {
+            <div
+              class="calendar__month-day"
+              [class.calendar__month-day--outside]="!day.currentMonth"
+              [class.calendar__month-day--today]="day.today"
+            >
+              <button
+                type="button"
+                class="calendar__month-number"
+                (click)="selectDay(day)"
+              >
+                {{ day.number }}
+              </button>
+              @for (slot of day.slots.slice(0, 3); track slot.id) {
+                <button
+                  type="button"
+                  class="calendar__slot calendar__slot--month"
+                  [attr.data-status]="getStatusClass(slot)"
+                  [class.calendar__slot--selected]="selectedSlotId() === slot.id"
+                  [attr.aria-pressed]="selectedSlotId() === slot.id"
+                  (click)="selectSlot(slot)"
+                >
+                  <span class="calendar__dot"></span>
+                  <span class="calendar__slot-label">
+                    {{ formatTime(slot.heureDebut) }}
+                    {{ slot.nomClient || (getStatusKey(slot.etat) | translate) }}
+                  </span>
+                </button>
+              }
+              @if (day.slots.length > 3) {
+                <button
+                  type="button"
+                  class="calendar__more"
+                  (click)="selectDay(day)"
+                >
+                  {{ 'propertyAvailability.calendar.more' | translate: { count: day.slots.length - 3 } }}
+                </button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

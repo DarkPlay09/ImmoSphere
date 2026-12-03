@@ -64,16 +64,34 @@
     "property": {
       "title": "Quel type de bien souhaitez-vous publier ?",
       "subtitle": "Sélectionnez la catégorie cadastrale principale de votre bien immobilier.",
-      "house": { "title": "Maison", "description": "Maison de maître, bel-étage, fermette..." },
-      "apartment": { "title": "Appartement", "description": "Duplex, triplex, penthouse, loft..." },
-      "studio": { "title": "Studio", "description": "Kot étudiant, flat urbain, 1 pièce..." },
-      "villa": { "title": "Villa", "description": "Propriété de prestige, 4 façades arborée..." },
-      "land": { "title": "Terrain", "description": "Parcelle à bâtir, lotissement, verger..." },
+      "house": {
+        "title": "Maison",
+        "description": "Maison de maître, bel-étage, fermette..."
+      },
+      "apartment": {
+        "title": "Appartement",
+        "description": "Duplex, triplex, penthouse, loft..."
+      },
+      "studio": {
+        "title": "Studio",
+        "description": "Kot étudiant, flat urbain, 1 pièce..."
+      },
+      "villa": {
+        "title": "Villa",
+        "description": "Propriété de prestige, 4 façades arborée..."
+      },
+      "land": {
+        "title": "Terrain",
+        "description": "Parcelle à bâtir, lotissement, verger..."
+      },
       "commercial": {
         "title": "Commerce & Bureau",
         "description": "Rez commercial, cabinet libéral, bureaux..."
       },
-      "other": { "title": "Autre bien", "description": "Sélectionnez cette catégorie immobilière." }
+      "other": {
+        "title": "Autre bien",
+        "description": "Sélectionnez cette catégorie immobilière."
+      }
     },
     "configuration": {
       "badge": "SPÉCIFICITÉ BELGE",
@@ -1543,6 +1561,60 @@
     },
     "errors": {
       "loading": "Impossible de charger vos annonces."
+    }
+  },
+  "propertyAvailability": {
+    "title": "Disponibilités de visite",
+    "subtitle": "Gérez les créneaux auxquels les clients peuvent demander une visite pour ce bien.",
+    "manage": "Gérer les disponibilités",
+    "untitled": "Annonce sans titre",
+    "bedrooms": "ch.",
+    "responsible": "Annonceur responsable",
+    "standardDuration": "Créneaux standard : 30 minutes",
+    "notPublished": "Les créneaux libres seront proposés aux clients lorsque cette annonce sera publiée.",
+    "states": {
+      "free": "Libre",
+      "pending": "Réservé provisoirement",
+      "confirmed": "Rendez-vous confirmé",
+      "withdrawn": "Retiré",
+      "inconsistent": "Créneau indisponible"
+    },
+    "calendar": {
+      "time": "Heure",
+      "week": "Vue semaine",
+      "month": "Vue mois",
+      "weekOf": "Semaine du",
+      "activeWeek": "Semaine active",
+      "activeMonth": "Mois actif",
+      "more": "+ {{count}} autres"
+    },
+    "stats": {
+      "slots": "{{count}} créneau(x)",
+      "breakdown": "{{free}} libres · {{pending}} réservés · {{confirmed}} confirmés"
+    },
+    "actions": {
+      "add": "Ajouter un créneau",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "today": "Aujourd'hui",
+      "previous": "Période précédente",
+      "next": "Période suivante",
+      "manageAppointment": "Gérer le rendez-vous"
+    },
+    "selection": {
+      "title": "Sélectionnez un créneau",
+      "description": "Cliquez sur un créneau du calendrier pour consulter ses informations.",
+      "freeDescription": "Ce créneau est libre. Les réservations sont possibles si sa date est future et si le bien est publié et disponible.",
+      "reservedDescription": "Ce créneau est lié à un rendez-vous. Utilisez la gestion des rendez-vous pour intervenir."
+    },
+    "appointments": {
+      "title": "Demandes et visites sur ce bien",
+      "empty": "Aucun rendez-vous pour cette période."
+    },
+    "errors": {
+      "loading": "Impossible de charger le calendrier.",
+      "notFound": "Le bien est introuvable.",
+      "unavailable": "L'état de ce bien ne permet pas d'ajouter de créneaux."
     }
   }
 }

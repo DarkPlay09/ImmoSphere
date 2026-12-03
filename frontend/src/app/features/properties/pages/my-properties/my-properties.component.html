@@ -132,6 +132,21 @@
                 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
               </a>
             }
+            @if (
+              property.statutPublication === 'Brouillon'
+              || property.statutPublication === 'Publiee'
+              || property.statutPublication === 'Retiree'
+              ) {
+              <a
+                class="my-properties__availability-link"
+                [routerLink]="['/account/properties', property.id, 'disponibilites']"
+              >
+    <span class="material-symbols-outlined" aria-hidden="true">
+      calendar_month
+    </span>
+                {{ 'propertyAvailability.manage' | translate }}
+              </a>
+            }
           </div>
         </article>
       } @empty {

@@ -64,16 +64,34 @@
     "property": {
       "title": "What type of property would you like to publish?",
       "subtitle": "Select the main cadastral category of your property.",
-      "house": { "title": "House", "description": "Town house, split-level house, farmhouse..." },
-      "apartment": { "title": "Apartment", "description": "Duplex, triplex, penthouse, loft..." },
-      "studio": { "title": "Studio", "description": "Student room, urban flat, one room..." },
-      "villa": { "title": "Villa", "description": "Prestige property, detached garden home..." },
-      "land": { "title": "Land", "description": "Building plot, subdivision, orchard..." },
+      "house": {
+        "title": "House",
+        "description": "Town house, split-level house, farmhouse..."
+      },
+      "apartment": {
+        "title": "Apartment",
+        "description": "Duplex, triplex, penthouse, loft..."
+      },
+      "studio": {
+        "title": "Studio",
+        "description": "Student room, urban flat, one room..."
+      },
+      "villa": {
+        "title": "Villa",
+        "description": "Prestige property, detached garden home..."
+      },
+      "land": {
+        "title": "Land",
+        "description": "Building plot, subdivision, orchard..."
+      },
       "commercial": {
         "title": "Retail & Office",
         "description": "Retail unit, private practice, offices..."
       },
-      "other": { "title": "Other property", "description": "Select this property category." }
+      "other": {
+        "title": "Other property",
+        "description": "Select this property category."
+      }
     },
     "configuration": {
       "badge": "BELGIAN SPECIFICITY",
@@ -264,7 +282,10 @@
         "formatHint": "Panoramic JPG, PNG or WebP image · 30 MB maximum",
         "ready": "Panoramic view ready"
       },
-      "actions": { "back": "Back to features", "continue": "Continue to price" },
+      "actions": {
+        "back": "Back to features",
+        "continue": "Continue to price"
+      },
       "errors": {
         "required": "This field is required.",
         "description": "The description must contain at least 20 characters.",
@@ -322,7 +343,10 @@
           },
           "prix": "Asking price",
           "surface": "Living or land surface",
-          "contact": { "email": "Contact email", "telephone": "Contact phone number" },
+          "contact": {
+            "email": "Contact email",
+            "telephone": "Contact phone number"
+          },
           "photos": "At least one photo"
         }
       },
@@ -1533,6 +1557,60 @@
     },
     "errors": {
       "loading": "Unable to load your listings."
+    }
+  },
+  "propertyAvailability": {
+    "title": "Viewing availability",
+    "subtitle": "Manage the time slots when clients can request a viewing for this property.",
+    "manage": "Manage availability",
+    "untitled": "Untitled listing",
+    "bedrooms": "bedrooms",
+    "responsible": "Responsible advertiser",
+    "standardDuration": "Standard slots: 30 minutes",
+    "notPublished": "Free slots will be available to clients once this listing is published.",
+    "states": {
+      "free": "Available",
+      "pending": "Provisionally reserved",
+      "confirmed": "Confirmed appointment",
+      "withdrawn": "Withdrawn",
+      "inconsistent": "Unavailable slot"
+    },
+    "calendar": {
+      "time": "Time",
+      "week": "Week view",
+      "month": "Month view",
+      "weekOf": "Week of",
+      "activeWeek": "Current week view",
+      "activeMonth": "Current month view",
+      "more": "+ {{count}} more"
+    },
+    "stats": {
+      "slots": "{{count}} time slot(s)",
+      "breakdown": "{{free}} free · {{pending}} reserved · {{confirmed}} confirmed"
+    },
+    "actions": {
+      "add": "Add a time slot",
+      "edit": "Edit",
+      "delete": "Delete",
+      "today": "Today",
+      "previous": "Previous period",
+      "next": "Next period",
+      "manageAppointment": "Manage appointment"
+    },
+    "selection": {
+      "title": "Select a time slot",
+      "description": "Select a calendar slot to view its details.",
+      "freeDescription": "This slot is free. Bookings are possible if it is in the future and the property is published and available.",
+      "reservedDescription": "This slot is linked to an appointment. Use appointment management to make changes."
+    },
+    "appointments": {
+      "title": "Viewing requests and appointments",
+      "empty": "No appointments for this period."
+    },
+    "errors": {
+      "loading": "Unable to load the calendar.",
+      "notFound": "Property not found.",
+      "unavailable": "The property status does not allow new time slots."
     }
   }
 }

@@ -64,16 +64,34 @@
     "property": {
       "title": "Welk type pand wilt u publiceren?",
       "subtitle": "Selecteer de belangrijkste kadastrale categorie van uw vastgoed.",
-      "house": { "title": "Huis", "description": "Herenhuis, bel-etage, hoeve..." },
-      "apartment": { "title": "Appartement", "description": "Duplex, triplex, penthouse, loft..." },
-      "studio": { "title": "Studio", "description": "Studentenkamer, stadsflat, één kamer..." },
-      "villa": { "title": "Villa", "description": "Prestigewoning, vrijstaand met tuin..." },
-      "land": { "title": "Grond", "description": "Bouwgrond, verkaveling, boomgaard..." },
+      "house": {
+        "title": "Huis",
+        "description": "Herenhuis, bel-etage, hoeve..."
+      },
+      "apartment": {
+        "title": "Appartement",
+        "description": "Duplex, triplex, penthouse, loft..."
+      },
+      "studio": {
+        "title": "Studio",
+        "description": "Studentenkamer, stadsflat, één kamer..."
+      },
+      "villa": {
+        "title": "Villa",
+        "description": "Prestigewoning, vrijstaand met tuin..."
+      },
+      "land": {
+        "title": "Grond",
+        "description": "Bouwgrond, verkaveling, boomgaard..."
+      },
       "commercial": {
         "title": "Handel & Kantoor",
         "description": "Handelsruimte, praktijk, kantoren..."
       },
-      "other": { "title": "Ander pand", "description": "Selecteer deze vastgoedcategorie." }
+      "other": {
+        "title": "Ander pand",
+        "description": "Selecteer deze vastgoedcategorie."
+      }
     },
     "configuration": {
       "badge": "BELGISCHE SPECIFICITEIT",
@@ -264,7 +282,10 @@
         "formatHint": "Panoramisch JPG-, PNG- of WebP-beeld · maximaal 30 MB",
         "ready": "Panoramabeeld gereed"
       },
-      "actions": { "back": "Terug naar kenmerken", "continue": "Verder naar de prijs" },
+      "actions": {
+        "back": "Terug naar kenmerken",
+        "continue": "Verder naar de prijs"
+      },
       "errors": {
         "required": "Dit veld is verplicht.",
         "description": "De beschrijving moet minstens 20 tekens bevatten.",
@@ -322,7 +343,10 @@
           },
           "prix": "Vraagprijs",
           "surface": "Woon- of terreinoppervlakte",
-          "contact": { "email": "Contact-e-mail", "telephone": "Telefoonnummer contactpersoon" },
+          "contact": {
+            "email": "Contact-e-mail",
+            "telephone": "Telefoonnummer contactpersoon"
+          },
           "photos": "Minstens één foto"
         }
       },
@@ -1533,6 +1557,60 @@
     },
     "errors": {
       "loading": "Uw advertenties konden niet worden geladen."
+    }
+  },
+  "propertyAvailability": {
+    "title": "Beschikbaarheid voor bezichtigingen",
+    "subtitle": "Beheer de tijdsloten waarop klanten een bezichtiging kunnen aanvragen.",
+    "manage": "Beschikbaarheid beheren",
+    "untitled": "Advertentie zonder titel",
+    "bedrooms": "slpk.",
+    "responsible": "Verantwoordelijke adverteerder",
+    "standardDuration": "Standaardtijdsloten: 30 minuten",
+    "notPublished": "Vrije tijdsloten worden aangeboden zodra deze advertentie is gepubliceerd.",
+    "states": {
+      "free": "Vrij",
+      "pending": "Voorlopig gereserveerd",
+      "confirmed": "Bevestigde afspraak",
+      "withdrawn": "Ingetrokken",
+      "inconsistent": "Onbeschikbaar tijdslot"
+    },
+    "calendar": {
+      "time": "Tijd",
+      "week": "Weekweergave",
+      "month": "Maandweergave",
+      "weekOf": "Week van",
+      "activeWeek": "Geselecteerde week",
+      "activeMonth": "Geselecteerde maand",
+      "more": "+ {{count}} meer"
+    },
+    "stats": {
+      "slots": "{{count}} tijdslot(en)",
+      "breakdown": "{{free}} vrij · {{pending}} gereserveerd · {{confirmed}} bevestigd"
+    },
+    "actions": {
+      "add": "Tijdslot toevoegen",
+      "edit": "Wijzigen",
+      "delete": "Verwijderen",
+      "today": "Vandaag",
+      "previous": "Vorige periode",
+      "next": "Volgende periode",
+      "manageAppointment": "Afspraak beheren"
+    },
+    "selection": {
+      "title": "Selecteer een tijdslot",
+      "description": "Klik op een tijdslot om de details te bekijken.",
+      "freeDescription": "Dit tijdslot is vrij. Reserveringen zijn mogelijk als het tijdslot in de toekomst ligt en het pand gepubliceerd en beschikbaar is.",
+      "reservedDescription": "Dit tijdslot is gekoppeld aan een afspraak. Gebruik het afsprakenbeheer om wijzigingen aan te brengen."
+    },
+    "appointments": {
+      "title": "Aanvragen en bezichtigingen",
+      "empty": "Geen afspraken voor deze periode."
+    },
+    "errors": {
+      "loading": "De kalender kon niet worden geladen.",
+      "notFound": "Het pand werd niet gevonden.",
+      "unavailable": "De status van dit pand staat geen nieuwe tijdsloten toe."
     }
   }
 }

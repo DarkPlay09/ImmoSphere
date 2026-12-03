@@ -64,14 +64,26 @@
     "property": {
       "title": "Welche Art von Immobilie möchten Sie veröffentlichen?",
       "subtitle": "Wählen Sie die wichtigste Katasterkategorie Ihrer Immobilie.",
-      "house": { "title": "Haus", "description": "Herrenhaus, Etagenhaus, Bauernhaus..." },
-      "apartment": { "title": "Wohnung", "description": "Duplex, Triplex, Penthouse, Loft..." },
+      "house": {
+        "title": "Haus",
+        "description": "Herrenhaus, Etagenhaus, Bauernhaus..."
+      },
+      "apartment": {
+        "title": "Wohnung",
+        "description": "Duplex, Triplex, Penthouse, Loft..."
+      },
       "studio": {
         "title": "Studio",
         "description": "Studentenzimmer, Stadtwohnung, ein Zimmer..."
       },
-      "villa": { "title": "Villa", "description": "Prestigeobjekt, freistehend mit Garten..." },
-      "land": { "title": "Grundstück", "description": "Bauland, Parzellierung, Obstgarten..." },
+      "villa": {
+        "title": "Villa",
+        "description": "Prestigeobjekt, freistehend mit Garten..."
+      },
+      "land": {
+        "title": "Grundstück",
+        "description": "Bauland, Parzellierung, Obstgarten..."
+      },
       "commercial": {
         "title": "Gewerbe & Büro",
         "description": "Ladenlokal, Praxis, Büroräume..."
@@ -270,7 +282,10 @@
         "formatHint": "Panorama als JPG, PNG oder WebP · maximal 30 MB",
         "ready": "Panoramaansicht bereit"
       },
-      "actions": { "back": "Zurück zu den Eigenschaften", "continue": "Weiter zum Preis" },
+      "actions": {
+        "back": "Zurück zu den Eigenschaften",
+        "continue": "Weiter zum Preis"
+      },
       "errors": {
         "required": "Dieses Feld ist erforderlich.",
         "description": "Die Beschreibung muss mindestens 20 Zeichen enthalten.",
@@ -328,7 +343,10 @@
           },
           "prix": "Angebotspreis",
           "surface": "Wohn- oder Grundstücksfläche",
-          "contact": { "email": "Kontakt-E-Mail", "telephone": "Kontakttelefonnummer" },
+          "contact": {
+            "email": "Kontakt-E-Mail",
+            "telephone": "Kontakttelefonnummer"
+          },
           "photos": "Mindestens ein Foto"
         }
       },
@@ -1539,6 +1557,60 @@
     },
     "errors": {
       "loading": "Ihre Anzeigen konnten nicht geladen werden."
+    }
+  },
+  "propertyAvailability": {
+    "title": "Besichtigungsverfügbarkeit",
+    "subtitle": "Verwalten Sie die Zeitfenster für Besichtigungsanfragen.",
+    "manage": "Verfügbarkeit verwalten",
+    "untitled": "Anzeige ohne Titel",
+    "bedrooms": "Schlafzimmer",
+    "responsible": "Zuständiger Anbieter",
+    "standardDuration": "Standardzeitfenster: 30 Minuten",
+    "notPublished": "Freie Zeitfenster werden nach Veröffentlichung der Anzeige angeboten.",
+    "states": {
+      "free": "Frei",
+      "pending": "Vorläufig reserviert",
+      "confirmed": "Bestätigter Termin",
+      "withdrawn": "Zurückgezogen",
+      "inconsistent": "Nicht verfügbares Zeitfenster"
+    },
+    "calendar": {
+      "time": "Uhrzeit",
+      "week": "Wochenansicht",
+      "month": "Monatsansicht",
+      "weekOf": "Woche vom",
+      "activeWeek": "Ausgewählte Woche",
+      "activeMonth": "Ausgewählter Monat",
+      "more": "+ {{count}} weitere"
+    },
+    "stats": {
+      "slots": "{{count}} Zeitfenster",
+      "breakdown": "{{free}} frei · {{pending}} reserviert · {{confirmed}} bestätigt"
+    },
+    "actions": {
+      "add": "Zeitfenster hinzufügen",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "today": "Heute",
+      "previous": "Vorheriger Zeitraum",
+      "next": "Nächster Zeitraum",
+      "manageAppointment": "Termin verwalten"
+    },
+    "selection": {
+      "title": "Zeitfenster auswählen",
+      "description": "Wählen Sie ein Zeitfenster aus, um die Details anzuzeigen.",
+      "freeDescription": "Dieses Zeitfenster ist frei. Buchungen sind möglich, wenn es in der Zukunft liegt und die Immobilie veröffentlicht und verfügbar ist.",
+      "reservedDescription": "Dieses Zeitfenster ist mit einem Termin verknüpft. Verwenden Sie die Terminverwaltung für Änderungen."
+    },
+    "appointments": {
+      "title": "Anfragen und Besichtigungen",
+      "empty": "Keine Termine in diesem Zeitraum."
+    },
+    "errors": {
+      "loading": "Der Kalender konnte nicht geladen werden.",
+      "notFound": "Immobilie nicht gefunden.",
+      "unavailable": "Der Immobilienstatus erlaubt keine neuen Zeitfenster."
     }
   }
 }
