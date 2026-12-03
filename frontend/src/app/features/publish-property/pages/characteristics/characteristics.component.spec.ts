@@ -27,6 +27,7 @@ describe('CharacteristicsComponent', () => {
     nombreSallesDeBain: 2,
     nombreToilettes: 2,
     nombreEtages: 2,
+    etage: 1,
     garage: true,
     parking: true,
     jardin: true,
@@ -90,6 +91,8 @@ describe('CharacteristicsComponent', () => {
     expect(publishApi.getDraft).toHaveBeenCalledWith(42);
     expect(component.form.controls.surfaceHabitable.value).toBe(145);
     expect(component.form.controls.nombreChambres.value).toBe(3);
+    expect(component.form.controls.nombreEtages.value).toBe(2);
+    expect(component.form.controls.etage.value).toBe(1);
     expect(component.form.controls.pebBienId.value).toBe(4);
     expect(component.heatingTypes()).toEqual([{ id: 3, libelle: 'Gaz' }]);
   });
@@ -101,6 +104,9 @@ describe('CharacteristicsComponent', () => {
     component.form.controls.nombreChambres.setValue(0);
     component.adjustCounter('nombreChambres', -1);
     expect(component.form.controls.nombreChambres.value).toBe(0);
+
+    component.adjustCounter('etage', 1);
+    expect(component.form.controls.etage.value).toBe(2);
   });
 
   it('enregistre les caractéristiques en conservant les étapes précédentes', () => {
@@ -122,6 +128,8 @@ describe('CharacteristicsComponent', () => {
         surfaceHabitable: 150,
         surfaceJardin: 280,
         nombreChambres: 3,
+        nombreEtages: 2,
+        etage: 1,
         etatId: 2,
         typeChauffageId: 3,
         consommationEnergie: 142,
@@ -157,5 +165,11 @@ describe('CharacteristicsComponent', () => {
     component.backToLocation();
 
     expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'localisation']);
+  });
+
+  it('explique la différence entre le nombre d’étages et l’étage du bien', () => {
+    const tooltips = fixture.nativeElement.querySelectorAll('.info-tooltip__content');
+
+    expect(tooltips).toHaveLength(2);
   });
 });
