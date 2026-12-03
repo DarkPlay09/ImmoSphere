@@ -169,4 +169,21 @@ describe('PublishPropertyApiService', () => {
     expect(deleteRequest.request.method).toBe('DELETE');
     deleteRequest.flush(null);
   });
+
+  it('vérifie la complétude puis publie le brouillon', () => {
+    service.getCompleteness(42).subscribe();
+    const completenessRequest = httpMock.expectOne(
+      `${environment.apiUrl}/api/biens/42/brouillon/completude`,
+    );
+    expect(completenessRequest.request.method).toBe('GET');
+    expect(completenessRequest.request.withCredentials).toBe(environment.authSessionCookiesEnabled);
+    completenessRequest.flush({ estComplet: true, champsManquants: [] });
+
+    service.publish(42).subscribe();
+    const publishRequest = httpMock.expectOne(`${environment.apiUrl}/api/biens/42/publier`);
+    expect(publishRequest.request.method).toBe('POST');
+    expect(publishRequest.request.body).toEqual({});
+    expect(publishRequest.request.withCredentials).toBe(environment.authSessionCookiesEnabled);
+    publishRequest.flush({ statutPublication: 'Publiee' });
+  });
 });

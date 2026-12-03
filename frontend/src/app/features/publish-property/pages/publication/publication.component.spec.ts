@@ -1,0 +1,146 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
+import { of } from 'rxjs';
+
+import {
+  AuthApiService,
+  type UpdateProfileRequest,
+} from '../../../auth/data-access/auth-api.service';
+import { AuthSessionService } from '../../../auth/data-access/auth-session.service';
+import {
+  PropertyDraftCompleteness,
+  PublishPropertyApiService,
+} from '../../data-access/publish-property-api.service';
+import { PublicationComponent } from './publication.component';
+
+describe('PublicationComponent', () => {
+  let fixture: ComponentFixture<PublicationComponent>;
+  let component: PublicationComponent;
+
+  const draft = {
+    id: 42,
+    typeBienId: 1,
+    typeTransactionId: 2,
+    titre: 'Maison lumineuse',
+    description: 'Une maison lumineuse avec un grand jardin arboré.',
+    prix: 395000,
+  };
+  const completeness: PropertyDraftCompleteness = { estComplet: true, champsManquants: [] };
+  const publishApi = {
+    getDraft: vi.fn(() => of(draft)),
+    getCompleteness: vi.fn(() => of(completeness)),
+    updateDraft: vi.fn(() => of(void 0)),
+    publish: vi.fn(() => of({ statutPublication: 'Publiee' })),
+  };
+  const session = {
+    displayName: vi.fn(() => 'Loick Carlier'),
+    updateCurrentUser: vi.fn(),
+    user: vi.fn(() => ({
+      id: 'user-1',
+      givenName: 'Loick',
+      name: 'Carlier',
+      email: 'loick.carlier@exemple.be',
+      phoneNumber: '+32 4 123 45 67',
+    })),
+  };
+  const authApi = {
+    updateProfile: vi.fn((request: UpdateProfileRequest) =>
+      of({
+        id: 'user-1',
+        givenName: request.givenName,
+        name: request.name,
+        email: request.email,
+        phoneNumber: request.phoneNumber,
+      }),
+    ),
+  };
+  const router = { navigate: vi.fn(() => Promise.resolve(true)) };
+
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    await TestBed.configureTestingModule({
+      imports: [PublicationComponent],
+      providers: [
+        provideTranslateService(),
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ id: '42' }) } },
+        },
+        { provide: Router, useValue: router },
+        { provide: PublishPropertyApiService, useValue: publishApi },
+        { provide: AuthApiService, useValue: authApi },
+        { provide: AuthSessionService, useValue: session },
+      ],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(PublicationComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('charge le prix et la complétude du brouillon', () => {
+    expect(component.form.controls.prix.value).toBe(395000);
+    expect(component.form.controls.phoneNumber.value).toBe('+32 4 123 45 67');
+    expect(component.completeness()).toEqual(completeness);
+  });
+
+  it('enregistre le prix en conservant le reste du brouillon', () => {
+    component.form.controls.prix.setValue(410000);
+    component.saveDraft();
+
+    expect(publishApi.updateDraft).toHaveBeenCalledWith(
+      42,
+      expect.objectContaining({
+        typeBienId: 1,
+        typeTransactionId: 2,
+        titre: 'Maison lumineuse',
+        prix: 410000,
+      }),
+    );
+    expect(component.saveSucceeded()).toBe(true);
+    expect(authApi.updateProfile).toHaveBeenCalledWith({
+      givenName: 'Loick',
+      name: 'Carlier',
+      email: 'loick.carlier@exemple.be',
+      phoneNumber: '+32 4 123 45 67',
+    });
+    expect(publishApi.publish).not.toHaveBeenCalled();
+  });
+
+  it('enregistre, vérifie puis publie une annonce complète', () => {
+    component.publish();
+
+    expect(publishApi.updateDraft).toHaveBeenCalled();
+    expect(publishApi.getCompleteness).toHaveBeenCalledWith(42);
+    expect(publishApi.publish).toHaveBeenCalledWith(42);
+    expect(router.navigate).toHaveBeenCalledWith(['/properties', 42]);
+  });
+
+  it('bloque la publication lorsque des champs sont manquants', () => {
+    publishApi.getCompleteness.mockReturnValueOnce(
+      of({ estComplet: false, champsManquants: ['photos'] }),
+    );
+
+    component.publish();
+
+    expect(publishApi.publish).not.toHaveBeenCalled();
+    expect(component.publicationError()).toBe(true);
+    expect(component.completeness()?.champsManquants).toEqual(['photos']);
+  });
+
+  it('identifie le libellé et l’étape de chaque information manquante', () => {
+    expect(component.missingFieldLabelKey('adresse.codePostal')).toBe(
+      'publishProperty.publicationStep.readiness.fields.adresse.codePostal',
+    );
+    expect(component.missingFieldStepKey('adresse.codePostal')).toBe(
+      'publishProperty.progress.location',
+    );
+    expect(component.missingFieldStepKey('photos')).toBe('publishProperty.progress.presentation');
+  });
+
+  it('revient à la présentation du même brouillon', () => {
+    component.backToPresentation();
+    expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'presentation']);
+  });
+});

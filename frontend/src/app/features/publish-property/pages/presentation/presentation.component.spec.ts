@@ -141,4 +141,11 @@ describe('PresentationComponent', () => {
     component.backToCharacteristics();
     expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'caracteristiques']);
   });
+
+  it('enregistre puis ouvre l’étape de publication', () => {
+    component.saveDraft(true);
+
+    expect(publishApi.updateDraft).toHaveBeenCalled();
+    expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'publication']);
+  });
 });
