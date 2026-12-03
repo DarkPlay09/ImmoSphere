@@ -74,6 +74,39 @@ public sealed class GestionDisponibilitesController(
             return MapResultat(resultat);
         });
     }
+    
+    [HttpPut("{creneauId:int}")]
+    public Task<IActionResult> ModifierAsync(
+        int bienId,
+        int creneauId,
+        [FromBody] AjoutDisponibiliteRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        return ExecuteAsync(async identityUserId =>
+        {
+            if (request.Date is null
+                || request.HeureDebut is null
+                || request.HeureFin is null)
+            {
+                return BadRequest(new
+                {
+                    code = "required_fields",
+                    message = "La date et les heures sont obligatoires."
+                });
+            }
+
+            var resultat = await service.ModifierAsync(
+                identityUserId,
+                bienId,
+                creneauId,
+                request.Date.Value,
+                request.HeureDebut.Value,
+                request.HeureFin.Value,
+                cancellationToken);
+
+            return MapResultat(resultat);
+        });
+    }
 
     private async Task<IActionResult> ExecuteAsync(
         Func<string, Task<IActionResult>> action)
@@ -92,15 +125,25 @@ public sealed class GestionDisponibilitesController(
         }
         catch (ArgumentOutOfRangeException exception)
         {
+            var (code, message) = exception.ParamName switch
+            {
+                "bienId" => (
+                    "invalid_property_id",
+                    "L'identifiant du bien est invalide."),
+
+                "creneauId" => (
+                    "invalid_slot_id",
+                    "L'identifiant du créneau est invalide."),
+
+                _ => (
+                    "invalid_calendar_range",
+                    "La période doit contenir entre 1 et 42 jours.")
+            };
+
             return BadRequest(new
             {
-                code = exception.ParamName == "bienId"
-                    ? "invalid_property_id"
-                    : "invalid_calendar_range",
-
-                message = exception.ParamName == "bienId"
-                    ? "L'identifiant du bien est invalide."
-                    : "La période doit contenir entre 1 et 42 jours."
+                code,
+                message
             });
         }
         catch (UnauthorizedAccessException)
@@ -145,6 +188,12 @@ public sealed class GestionDisponibilitesController(
             && resultat.Creneau is { } creneau)
         {
             return StatusCode(201, ToCreneauDto(creneau));
+        }
+        
+        if (resultat.Statut == StatutGestionDisponibilite.Modifie
+            && resultat.Creneau is { } creneauModifie)
+        {
+            return Ok(ToCreneauDto(creneauModifie));
         }
 
         var (statusCode, code, message) =

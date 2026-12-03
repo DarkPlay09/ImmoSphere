@@ -18,4 +18,13 @@ public interface IGestionDisponibilitesRepository
         TimeOnly heureDebut,
         TimeOnly heureFin,
         CancellationToken cancellationToken = default);
+    
+    Task<ResultatGestionDisponibilite> ModifierAsync(
+        string identityUserId,
+        int bienId,
+        int creneauId,
+        DateOnly date,
+        TimeOnly heureDebut,
+        TimeOnly heureFin,
+        CancellationToken cancellationToken = default);
 }

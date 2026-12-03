@@ -416,6 +416,159 @@ public sealed class GestionDisponibilitesRepository(
 
         return new(StatutGestionDisponibilite.Autorise);
     }
+    
+    public async Task<ResultatGestionDisponibilite> ModifierAsync(
+    string identityUserId,
+    int bienId,
+    int creneauId,
+    DateOnly date,
+    TimeOnly heureDebut,
+    TimeOnly heureFin,
+    CancellationToken cancellationToken = default)
+{
+    await using var transaction =
+        await context.Database.BeginTransactionAsync(
+            IsolationLevel.ReadCommitted,
+            cancellationToken);
+
+    var (statut, bien) = await ChargerBienAsync(
+        identityUserId,
+        bienId,
+        cancellationToken);
+
+    if (bien is null)
+    {
+        return new(statut);
+    }
+
+    if (!ReglesGestionDisponibilites.AutoriseAjout(
+            bien.StatutPublication,
+            bien.EtatVente?.Libelle))
+    {
+        return new(
+            StatutGestionDisponibilite.BienIndisponible);
+    }
+
+    var (statutCreneau, ancienCreneau) =
+        await ChargerCreneauLibreAsync(
+            bienId,
+            creneauId,
+            cancellationToken);
+
+    if (ancienCreneau is null)
+    {
+        return new(statutCreneau);
+    }
+
+    var validation =
+        ReglesGestionDisponibilites.VerifierPlageHoraire(
+            date,
+            heureDebut,
+            heureFin,
+            timeProvider.GetUtcNow());
+
+    if (validation.Plage is not { } plage)
+    {
+        return new(validation.Statut);
+    }
+
+    var conflit = await VerifierConflitsAsync(
+        bienId,
+        plage,
+        creneauExcluId: ancienCreneau.Id,
+        cancellationToken: cancellationToken);
+
+    if (conflit.Statut
+        != StatutGestionDisponibilite.Autorise)
+    {
+        return conflit;
+    }
+
+    var statutLibreId = ancienCreneau.StatutDisponibiliteId;
+
+    var statutRetireId = await context.StatutsDisponibilite
+        .AsNoTracking()
+        .Where(s => s.Libelle == StatutsDisponibilite.Retire)
+        .Select(s => (int?)s.Id)
+        .SingleOrDefaultAsync(cancellationToken);
+
+    if (statutLibreId is null || statutRetireId is null)
+    {
+        return new(
+            StatutGestionDisponibilite.EtatIncoherent);
+    }
+
+    var maintenant = timeProvider.GetUtcNow();
+
+    var ancienDebutUtc = HorairesVisite.ConvertirEnUtc(
+        ancienCreneau.Date,
+        ancienCreneau.Heure);
+
+    if (ancienDebutUtc is null)
+    {
+        return new(
+            StatutGestionDisponibilite.HoraireLocalInvalide);
+    }
+
+    if (ancienDebutUtc.Value <= maintenant.UtcDateTime
+        || plage.DebutUtc <= maintenant.UtcDateTime)
+    {
+        return new(
+            StatutGestionDisponibilite.CreneauPasse);
+    }
+
+    var horairesIdentiques =
+        ancienCreneau.Date == plage.Date
+        && ancienCreneau.Heure == plage.HeureDebut
+        && ancienCreneau.DureeMinutes == plage.DureeMinutes;
+
+    if (horairesIdentiques)
+    {
+        await transaction.CommitAsync(cancellationToken);
+
+        return new(
+            StatutGestionDisponibilite.Modifie,
+            Creneau: new CreneauGestionResume(
+                ancienCreneau.Id,
+                ancienCreneau.Date,
+                ancienCreneau.Heure,
+                plage.HeureFin,
+                ancienCreneau.DureeMinutes,
+                EtatCreneauVisite.Libre,
+                true,
+                true));
+    }
+
+    ancienCreneau.StatutDisponibiliteId =
+        statutRetireId.Value;
+
+    var nouveauCreneau = new DisponibiliteEntity
+    {
+        BienId = bienId,
+        Date = plage.Date,
+        Heure = plage.HeureDebut,
+        DureeMinutes = plage.DureeMinutes,
+        StatutDisponibiliteId = statutLibreId.Value
+    };
+
+    context.Disponibilites.Add(nouveauCreneau);
+
+    await context.SaveChangesAsync(cancellationToken);
+
+    await transaction.CommitAsync(cancellationToken);
+
+    return new(
+        StatutGestionDisponibilite.Modifie,
+        Creneau: new CreneauGestionResume(
+            nouveauCreneau.Id,
+            nouveauCreneau.Date,
+            nouveauCreneau.Heure,
+            plage.HeureFin,
+            nouveauCreneau.DureeMinutes,
+            EtatCreneauVisite.Libre,
+            true,
+            true));
+}
 
     private static CreneauGestionResume ConstruireCreneau(
         DisponibiliteEntity creneau,
@@ -533,4 +686,135 @@ public sealed class GestionDisponibilitesRepository(
             ? new TimeOnly(ticks)
             : null;
     }
+    
+    private async Task<(
+    StatutGestionDisponibilite Statut,
+    DisponibiliteEntity? Creneau)> ChargerCreneauLibreAsync(
+    int bienId,
+    int creneauId,
+    CancellationToken cancellationToken)
+{
+    var creneaux = await context.Disponibilites
+        .FromSqlInterpolated(
+            $"""
+             SELECT *
+             FROM disponibilite
+             WHERE id_disponibilite = {creneauId}
+               AND id_bien = {bienId}
+             FOR UPDATE
+             """)
+        .ToListAsync(cancellationToken);
+
+    var creneau = creneaux.SingleOrDefault();
+
+    if (creneau is null)
+    {
+        return (
+            StatutGestionDisponibilite.CreneauIntrouvable,
+            null);
+    }
+
+    var libelleStatut = await context.StatutsDisponibilite
+        .AsNoTracking()
+        .Where(s => s.Id == creneau.StatutDisponibiliteId)
+        .Select(s => s.Libelle)
+        .SingleOrDefaultAsync(cancellationToken);
+
+    var verification =
+        ReglesGestionDisponibilites.VerifierModification(
+            libelleStatut,
+            creneau.Date,
+            creneau.Heure,
+            timeProvider.GetUtcNow());
+
+    if (verification
+        != StatutGestionDisponibilite.Autorise)
+    {
+        return (verification, null);
+    }
+
+    var rendezVousActif = await context.RendezVous
+        .AsNoTracking()
+        .AnyAsync(r =>
+            r.DisponibiliteId == creneauId
+            && r.StatutRendezVous != null
+            && (
+                r.StatutRendezVous.Libelle
+                    == StatutsRendezVous.Propose
+                || r.StatutRendezVous.Libelle
+                    == StatutsRendezVous.Accepte
+            ),
+            cancellationToken);
+
+    if (rendezVousActif)
+    {
+        return (
+            StatutGestionDisponibilite.CreneauNonLibre,
+            null);
+    }
+
+    var modificationEnAttente =
+        await context.DemandesModificationRendezVous
+            .AsNoTracking()
+            .AnyAsync(d =>
+                (
+                    d.AncienneDisponibiliteId == creneauId
+                    || d.NouvelleDisponibiliteId == creneauId
+                )
+                && d.Statut
+                    == StatutDemandeModificationRendezVous.EnAttente,
+                cancellationToken);
+
+    if (modificationEnAttente)
+    {
+        return (
+            StatutGestionDisponibilite.CreneauNonLibre,
+            null);
+    }
+
+    var debutUtc = HorairesVisite.ConvertirEnUtc(
+        creneau.Date,
+        creneau.Heure);
+
+    var heureFin = CalculerHeureFin(creneau);
+
+    if (debutUtc is null || heureFin is null)
+    {
+        return (
+            StatutGestionDisponibilite.EtatIncoherent,
+            null);
+    }
+
+    var finUtc = HorairesVisite.ConvertirEnUtc(
+        creneau.Date,
+        heureFin.Value);
+
+    if (finUtc is null
+        || (finUtc.Value - debutUtc.Value).TotalMinutes
+            != creneau.DureeMinutes)
+    {
+        return (
+            StatutGestionDisponibilite.EtatIncoherent,
+            null);
+    }
+
+    var occupations = await OccupationCreneaux.ChargerAsync(
+        context,
+        bienId,
+        cancellationToken);
+
+    if (OccupationCreneaux.Chevauche(
+            occupations,
+            debutUtc.Value,
+            finUtc.Value))
+    {
+        return (
+            StatutGestionDisponibilite.CreneauNonLibre,
+            null);
+    }
+
+    return (
+        StatutGestionDisponibilite.Autorise,
+        creneau);
+}
 }

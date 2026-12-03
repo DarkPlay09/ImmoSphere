@@ -69,6 +69,48 @@ public sealed class GestionDisponibilitesService(
             heureFin,
             cancellationToken);
     }
+    
+    public Task<ResultatGestionDisponibilite> ModifierAsync(
+        string identityUserId,
+        int bienId,
+        int creneauId,
+        DateOnly date,
+        TimeOnly heureDebut,
+        TimeOnly heureFin,
+        CancellationToken cancellationToken = default)
+    {
+        VerifierAcces(identityUserId, bienId);
+
+        if (creneauId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(creneauId));
+        }
+
+        var validation =
+            ReglesGestionDisponibilites.VerifierPlageHoraire(
+                date,
+                heureDebut,
+                heureFin,
+                timeProvider.GetUtcNow());
+
+        if (validation.Statut
+            != StatutGestionDisponibilite.Autorise)
+        {
+            return Task.FromResult(
+                new ResultatGestionDisponibilite(
+                    validation.Statut));
+        }
+
+        return repository.ModifierAsync(
+            identityUserId,
+            bienId,
+            creneauId,
+            date,
+            heureDebut,
+            heureFin,
+            cancellationToken);
+    }
 
     private static void VerifierAcces(
         string identityUserId,
