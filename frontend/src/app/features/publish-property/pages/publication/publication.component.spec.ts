@@ -10,6 +10,7 @@ import {
 import { AuthSessionService } from '../../../auth/data-access/auth-session.service';
 import {
   PropertyDraftCompleteness,
+  PropertyDraftDetail,
   PublishPropertyApiService,
 } from '../../data-access/publish-property-api.service';
 import { PublicationComponent } from './publication.component';
@@ -18,8 +19,9 @@ describe('PublicationComponent', () => {
   let fixture: ComponentFixture<PublicationComponent>;
   let component: PublicationComponent;
 
-  const draft = {
+  const draft: PropertyDraftDetail = {
     id: 42,
+    statutPublication: 'Brouillon',
     typeBienId: 1,
     typeTransactionId: 2,
     titre: 'Maison lumineuse',
@@ -114,6 +116,23 @@ describe('PublicationComponent', () => {
     expect(publishApi.updateDraft).toHaveBeenCalled();
     expect(publishApi.getCompleteness).toHaveBeenCalledWith(42);
     expect(publishApi.publish).toHaveBeenCalledWith(42);
+    expect(router.navigate).toHaveBeenCalledWith(['/properties', 42]);
+  });
+
+  it('enregistre une annonce publiée sans modifier son statut', () => {
+    fixture.destroy();
+    vi.clearAllMocks();
+    publishApi.getDraft.mockReturnValueOnce(
+      of({ ...draft, statutPublication: 'Publiee' as const }),
+    );
+    fixture = TestBed.createComponent(PublicationComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    component.publish();
+
+    expect(publishApi.updateDraft).toHaveBeenCalled();
+    expect(publishApi.publish).not.toHaveBeenCalled();
     expect(router.navigate).toHaveBeenCalledWith(['/properties', 42]);
   });
 

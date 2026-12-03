@@ -204,16 +204,7 @@ public sealed class EtatCommercialBienRepository(
     {
         var biens = await context.Biens
             .AsNoTracking()
-            .Where(b =>
-                b.Annonceur.IdentityUserId == identityUserId
-                && (
-                    b.StatutPublication == StatutAnnonce.Publiee
-                    || b.StatutPublication == StatutAnnonce.Retiree
-                )
-                && (
-                    b.EtatVente == null
-                    || b.EtatVente.Libelle != "Archivé"
-                ))
+            .Where(b => b.Annonceur.IdentityUserId == identityUserId)
             .OrderByDescending(b => b.DatePublication)
             .ThenByDescending(b => b.Id)
             .Select(b => new

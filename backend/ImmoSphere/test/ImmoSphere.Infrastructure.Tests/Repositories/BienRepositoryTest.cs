@@ -164,6 +164,24 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
+    public async Task GetDraftShouldReturnOwnedPublishedListingForEditing()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.Biens.Add(DraftEntity(12, 7, StatutAnnonce.Publiee));
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        BrouillonBienDetail? listing = await repository.GetDraftAsync(
+            "identity-owner",
+            12,
+            CancellationToken.None);
+
+        Assert.IsNotNull(listing);
+        Assert.AreEqual(StatutAnnonce.Publiee, listing.StatutPublication);
+    }
+
+    [TestMethod]
     public async Task UpdateDraftShouldPreserveServerControlledValues()
     {
         await using var context = CreateContext();
@@ -230,6 +248,38 @@ public sealed class BienRepositoryTest
         Assert.AreEqual(
             StatutModificationBrouillonBien.TypeBienIntrouvable,
             result);
+    }
+
+    [TestMethod]
+    public async Task UpdatePublishedListingShouldPreservePublicationStateAndDate()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        DateTime publicationDate =
+            new(2026, 12, 1, 10, 0, 0, DateTimeKind.Utc);
+        BienEntity listing = DraftEntity(12, 7, StatutAnnonce.Publiee);
+        listing.DatePublication = publicationDate;
+        context.Biens.Add(listing);
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        StatutModificationBrouillonBien result =
+            await repository.UpdateDraftAsync(
+                "identity-owner",
+                12,
+                new ModificationBrouillonBien
+                {
+                    Titre = "Maison publiée modifiée",
+                    TypeBienId = 1,
+                    TypeTransactionId = 1
+                },
+                CancellationToken.None);
+
+        Assert.AreEqual(StatutModificationBrouillonBien.Modifie, result);
+        BienEntity updated = await context.Biens.SingleAsync(b => b.Id == 12);
+        Assert.AreEqual("Maison publiée modifiée", updated.Titre);
+        Assert.AreEqual(StatutAnnonce.Publiee, updated.StatutPublication);
+        Assert.AreEqual(publicationDate, updated.DatePublication);
     }
 
     [TestMethod]

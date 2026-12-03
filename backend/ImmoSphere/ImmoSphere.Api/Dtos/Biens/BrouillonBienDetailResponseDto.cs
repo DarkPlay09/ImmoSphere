@@ -3,6 +3,7 @@ namespace ImmoSphere.Api.Dtos.Biens;
 public sealed class BrouillonBienDetailResponseDto
 {
     public int Id { get; init; }
+    public string StatutPublication { get; init; } = string.Empty;
     public string? Titre { get; init; }
     public string? Description { get; init; }
     public string? Rue { get; init; }

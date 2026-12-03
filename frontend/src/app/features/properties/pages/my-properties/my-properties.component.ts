@@ -32,7 +32,7 @@ import type {
   ChangeCommercialStatusResponse,
 } from '../../data-access/property-commercial-status.model';
 
-type PublicationFilter = 'all' | 'Publiee' | 'Retiree';
+type PublicationFilter = 'all' | 'Brouillon' | 'Publiee' | 'Retiree';
 
 @Component({
   selector: 'app-my-properties',
@@ -76,8 +76,12 @@ export class MyPropertiesComponent implements OnInit {
     () => this.properties().filter((p) => p.statutPublication === 'Publiee').length,
   );
 
+  readonly draftCount = computed(
+    () => this.properties().filter((p) => p.statutPublication === 'Brouillon').length,
+  );
+
   readonly withdrawnCount = computed(
-    () => this.properties().filter((p) => p.statutPublication === 'Retiree').length,
+    () => this.properties().filter((p) => this.isWithdrawn(p)).length,
   );
 
   readonly filteredProperties = computed(() => {
@@ -87,7 +91,9 @@ export class MyPropertiesComponent implements OnInit {
       return this.properties();
     }
 
-    return this.properties().filter((property) => property.statutPublication === filter);
+    return this.properties().filter((property) =>
+      filter === 'Retiree' ? this.isWithdrawn(property) : property.statutPublication === filter,
+    );
   });
 
   ngOnInit(): void {
@@ -130,6 +136,16 @@ export class MyPropertiesComponent implements OnInit {
     this.selectedFilter.set(filter);
   }
 
+  publicationLabelKey(property: MyCommercialProperty): string {
+    if (property.statutPublication === 'Brouillon') {
+      return 'myProperties.publication.draft';
+    }
+    if (property.statutPublication === 'Publiee') {
+      return 'myProperties.publication.published';
+    }
+    return 'myProperties.publication.withdrawn';
+  }
+
   openCommercialStatus(propertyId: number): void {
     if (!this.loading()) {
       this.selectedCommercialPropertyId.set(propertyId);
@@ -151,6 +167,13 @@ export class MyPropertiesComponent implements OnInit {
             }
           : property,
       ),
+    );
+  }
+
+  private isWithdrawn(property: MyCommercialProperty): boolean {
+    return (
+      property.statutPublication === 'Retiree' ||
+      property.statutPublication === 'RetireeParModeration'
     );
   }
 }

@@ -522,6 +522,7 @@ public class BienController : ControllerBase
         return new BrouillonBienDetailResponseDto
         {
             Id = draft.Id,
+            StatutPublication = draft.StatutPublication.ToString(),
             Titre = draft.Titre,
             Description = draft.Description,
             Rue = draft.Rue,

@@ -197,8 +197,12 @@
             >
               {{
                 (publishing()
-                  ? 'publishProperty.publicationStep.actions.publishing'
-                  : 'publishProperty.publicationStep.actions.publish'
+                  ? editingExistingListing()
+                    ? 'publishProperty.publicationStep.actions.savingChanges'
+                    : 'publishProperty.publicationStep.actions.publishing'
+                  : editingExistingListing()
+                    ? 'publishProperty.publicationStep.actions.saveChanges'
+                    : 'publishProperty.publicationStep.actions.publish'
                 ) | translate
               }}
               <span class="material-symbols-outlined">arrow_forward</span>

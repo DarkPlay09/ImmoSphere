@@ -339,7 +339,9 @@
       "actions": {
         "back": "Retour à la présentation",
         "publish": "Publier l'annonce",
-        "publishing": "Publication..."
+        "publishing": "Publication...",
+        "saveChanges": "Enregistrer les modifications",
+        "savingChanges": "Enregistrement..."
       },
       "states": {
         "loading": "Chargement de la publication...",
@@ -1523,14 +1525,17 @@
     "subtitle": "Consultez et gérez l’état commercial de vos biens.",
     "filters": {
       "all": "Toutes",
+      "drafts": "Brouillons",
       "published": "Publiées",
       "withdrawn": "Retirées"
     },
     "publication": {
+      "draft": "Brouillon",
       "published": "Publiée",
       "withdrawn": "Retirée"
     },
     "commercialStatus": "État commercial",
+    "editProperty": "Modifier",
     "viewProperty": "Voir le bien",
     "empty": {
       "title": "Aucune annonce",

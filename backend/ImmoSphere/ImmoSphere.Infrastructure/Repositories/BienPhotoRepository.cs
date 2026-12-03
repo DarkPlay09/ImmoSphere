@@ -20,7 +20,7 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         int bienId,
         CancellationToken cancellationToken)
     {
-        bool exists = await OwnedDrafts(identityUserId)
+        bool exists = await OwnedEditableListings(identityUserId)
             .AnyAsync(b => b.Id == bienId, cancellationToken);
         if (!exists)
         {
@@ -46,7 +46,7 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         string alternativeText,
         CancellationToken cancellationToken)
     {
-        bool exists = await OwnedDrafts(identityUserId)
+        bool exists = await OwnedEditableListings(identityUserId)
             .AnyAsync(b => b.Id == bienId, cancellationToken);
         if (!exists)
         {
@@ -83,7 +83,6 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         ImageEntity? entity = await _context.Images
             .Where(i => i.Id == photoId
                 && i.BienId == bienId
-                && i.Bien.StatutPublication == StatutAnnonce.Brouillon
                 && i.Bien.Annonceur.IdentityUserId == identityUserId)
             .SingleOrDefaultAsync(cancellationToken);
         if (entity is null)
@@ -151,11 +150,10 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         return true;
     }
 
-    private IQueryable<BienEntity> OwnedDrafts(string identityUserId)
+    private IQueryable<BienEntity> OwnedEditableListings(string identityUserId)
     {
         return _context.Biens.Where(b =>
-            b.StatutPublication == StatutAnnonce.Brouillon
-            && b.Annonceur.IdentityUserId == identityUserId);
+            b.Annonceur.IdentityUserId == identityUserId);
     }
 
     private IQueryable<ImageEntity> OwnedImages(
@@ -164,7 +162,6 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
     {
         return _context.Images.Where(i =>
             i.BienId == bienId
-            && i.Bien.StatutPublication == StatutAnnonce.Brouillon
             && i.Bien.Annonceur.IdentityUserId == identityUserId);
     }
 

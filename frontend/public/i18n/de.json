@@ -335,7 +335,9 @@
       "actions": {
         "back": "Zurück zur Präsentation",
         "publish": "Anzeige veröffentlichen",
-        "publishing": "Wird veröffentlicht..."
+        "publishing": "Wird veröffentlicht...",
+        "saveChanges": "Änderungen speichern",
+        "savingChanges": "Wird gespeichert..."
       },
       "states": {
         "loading": "Veröffentlichungsdaten werden geladen...",
@@ -1519,14 +1521,17 @@
     "subtitle": "Verwalten Sie den Vermarktungsstatus Ihrer Immobilien.",
     "filters": {
       "all": "Alle",
+      "drafts": "Entwürfe",
       "published": "Veröffentlicht",
       "withdrawn": "Zurückgezogen"
     },
     "publication": {
+      "draft": "Entwurf",
       "published": "Veröffentlicht",
       "withdrawn": "Zurückgezogen"
     },
     "commercialStatus": "Vermarktungsstatus",
+    "editProperty": "Bearbeiten",
     "viewProperty": "Immobilie ansehen",
     "empty": {
       "title": "Keine Anzeigen",

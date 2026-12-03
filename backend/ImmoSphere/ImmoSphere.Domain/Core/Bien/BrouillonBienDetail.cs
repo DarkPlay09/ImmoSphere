@@ -3,6 +3,7 @@ namespace ImmoSphere.Domain.Core.Bien;
 public sealed class BrouillonBienDetail
 {
     public int Id { get; init; }
+    public StatutAnnonce StatutPublication { get; init; }
     public string? Titre { get; init; }
     public string? Description { get; init; }
     public string? Rue { get; init; }

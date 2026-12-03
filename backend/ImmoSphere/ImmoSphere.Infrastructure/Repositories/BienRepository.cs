@@ -177,12 +177,13 @@ public class BienRepository : IBienRepository
         int bienId,
         CancellationToken cancellationToken)
     {
-        return OwnedDrafts(identityUserId)
+        return OwnedEditableListings(identityUserId)
             .AsNoTracking()
             .Where(b => b.Id == bienId)
             .Select(b => new BrouillonBienDetail
             {
                 Id = b.Id,
+                StatutPublication = b.StatutPublication,
                 Titre = b.Titre,
                 Description = b.Description,
                 Rue = b.Rue,
@@ -233,7 +234,7 @@ public class BienRepository : IBienRepository
         ModificationBrouillonBien modification,
         CancellationToken cancellationToken)
     {
-        BienEntity? entity = await OwnedDrafts(identityUserId)
+        BienEntity? entity = await OwnedEditableListings(identityUserId)
             .SingleOrDefaultAsync(b => b.Id == bienId, cancellationToken);
 
         if (entity is null)
@@ -343,10 +344,6 @@ public class BienRepository : IBienRepository
         entity.ProvinceId = modification.ProvinceId;
         entity.TypeChauffageId = modification.TypeChauffageId;
 
-        // Ces valeurs sont volontairement conservées côté serveur.
-        entity.StatutPublication = StatutAnnonce.Brouillon;
-        entity.DatePublication = null;
-
         await _context.SaveChangesAsync(cancellationToken);
         return StatutModificationBrouillonBien.Modifie;
     }
@@ -435,7 +432,7 @@ public class BienRepository : IBienRepository
         int bienId,
         CancellationToken cancellationToken)
     {
-        return OwnedDrafts(identityUserId)
+        return OwnedEditableListings(identityUserId)
             .AsNoTracking()
             .Where(b => b.Id == bienId)
             .Select(b => new DonneesCompletudeBrouillon
@@ -553,6 +550,12 @@ public class BienRepository : IBienRepository
         return _context.Biens.Where(b =>
             b.StatutPublication == StatutAnnonce.Brouillon
             && b.Annonceur.IdentityUserId == identityUserId);
+    }
+
+    private IQueryable<BienEntity> OwnedEditableListings(string identityUserId)
+    {
+        return _context.Biens.Where(b =>
+            b.Annonceur.IdentityUserId == identityUserId);
     }
 
     private static Task<bool> OptionalReferenceExistsAsync<TEntity>(

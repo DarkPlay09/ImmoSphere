@@ -68,7 +68,12 @@ describe('PublishPropertyApiService', () => {
     expect(request.request.method).toBe('GET');
     expect(request.request.withCredentials).toBe(environment.authSessionCookiesEnabled);
 
-    request.flush({ id: 42, typeBienId: 1, typeTransactionId: 2 });
+    request.flush({
+      id: 42,
+      statutPublication: 'Brouillon',
+      typeBienId: 1,
+      typeTransactionId: 2,
+    });
     expect(response?.id).toBe(42);
   });
 

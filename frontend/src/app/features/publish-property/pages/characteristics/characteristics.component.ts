@@ -307,7 +307,12 @@ export class CharacteristicsComponent implements OnInit {
 
   private toUpdateRequest(draft: PropertyDraftDetail): UpdatePropertyDraftRequest {
     const values = this.form.getRawValue();
-    const { id: _id, cheminPeb: _cheminPeb, ...persistedValues } = draft;
+    const {
+      id: _id,
+      statutPublication: _statutPublication,
+      cheminPeb: _cheminPeb,
+      ...persistedValues
+    } = draft;
 
     return {
       ...persistedValues,

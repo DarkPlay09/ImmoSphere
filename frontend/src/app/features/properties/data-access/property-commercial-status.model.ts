@@ -36,7 +36,7 @@ export interface MyCommercialProperty {
   prix: number | null;
   localite: string | null;
   typeTransaction: string;
-  statutPublication: 'Publiee' | 'Retiree';
+  statutPublication: 'Brouillon' | 'Publiee' | 'Retiree' | 'RetireeParModeration';
   etatCommercial: CommercialStatus | null;
   dateFinOption: string | null;
 }
