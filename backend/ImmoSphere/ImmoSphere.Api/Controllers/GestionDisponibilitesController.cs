@@ -107,6 +107,24 @@ public sealed class GestionDisponibilitesController(
             return MapResultat(resultat);
         });
     }
+    
+    [HttpDelete("{creneauId:int}")]
+    public Task<IActionResult> SupprimerAsync(
+        int bienId,
+        int creneauId,
+        CancellationToken cancellationToken)
+    {
+        return ExecuteAsync(async identityUserId =>
+        {
+            var resultat = await service.SupprimerAsync(
+                identityUserId,
+                bienId,
+                creneauId,
+                cancellationToken);
+
+            return MapResultat(resultat);
+        });
+    }
 
     private async Task<IActionResult> ExecuteAsync(
         Func<string, Task<IActionResult>> action)
@@ -194,6 +212,11 @@ public sealed class GestionDisponibilitesController(
             && resultat.Creneau is { } creneauModifie)
         {
             return Ok(ToCreneauDto(creneauModifie));
+        }
+        
+        if (resultat.Statut == StatutGestionDisponibilite.Supprime)
+        {
+            return NoContent();
         }
 
         var (statusCode, code, message) =

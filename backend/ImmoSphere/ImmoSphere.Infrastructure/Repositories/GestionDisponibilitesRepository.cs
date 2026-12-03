@@ -316,6 +316,84 @@ public sealed class GestionDisponibilitesRepository(
 
         return (StatutGestionDisponibilite.Autorise, bien);
     }
+    
+    public async Task<ResultatGestionDisponibilite> SupprimerAsync(
+        string identityUserId,
+        int bienId,
+        int creneauId,
+        CancellationToken cancellationToken = default)
+    {
+        await using var transaction =
+            await context.Database.BeginTransactionAsync(
+                IsolationLevel.ReadCommitted,
+                cancellationToken);
+
+        var (statut, bien) = await ChargerBienAsync(
+            identityUserId,
+            bienId,
+            cancellationToken);
+
+        if (bien is null)
+        {
+            return new(statut);
+        }
+
+        if (!ReglesGestionDisponibilites.AutoriseAjout(
+                bien.StatutPublication,
+                bien.EtatVente?.Libelle))
+        {
+            return new(
+                StatutGestionDisponibilite.BienIndisponible);
+        }
+
+        var (statutCreneau, creneau) =
+            await ChargerCreneauLibreAsync(
+                bienId,
+                creneauId,
+                cancellationToken);
+
+        if (creneau is null)
+        {
+            return new(statutCreneau);
+        }
+
+        var statutRetireId = await context.StatutsDisponibilite
+            .AsNoTracking()
+            .Where(s => s.Libelle == StatutsDisponibilite.Retire)
+            .Select(s => (int?)s.Id)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (statutRetireId is null)
+        {
+            return new(
+                StatutGestionDisponibilite.EtatIncoherent);
+        }
+
+        var debutUtc = HorairesVisite.ConvertirEnUtc(
+            creneau.Date,
+            creneau.Heure);
+
+        if (debutUtc is null)
+        {
+            return new(
+                StatutGestionDisponibilite.HoraireLocalInvalide);
+        }
+
+        if (debutUtc.Value <= timeProvider.GetUtcNow().UtcDateTime)
+        {
+            return new(
+                StatutGestionDisponibilite.CreneauPasse);
+        }
+
+        creneau.StatutDisponibiliteId =
+            statutRetireId.Value;
+
+        await context.SaveChangesAsync(cancellationToken);
+
+        await transaction.CommitAsync(cancellationToken);
+
+        return new(StatutGestionDisponibilite.Supprime);
+    }
 
     private async Task<ResultatGestionDisponibilite>
         VerifierConflitsAsync(

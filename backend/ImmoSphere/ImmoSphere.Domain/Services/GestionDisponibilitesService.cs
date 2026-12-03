@@ -111,6 +111,27 @@ public sealed class GestionDisponibilitesService(
             heureFin,
             cancellationToken);
     }
+    
+    public Task<ResultatGestionDisponibilite> SupprimerAsync(
+        string identityUserId,
+        int bienId,
+        int creneauId,
+        CancellationToken cancellationToken = default)
+    {
+        VerifierAcces(identityUserId, bienId);
+
+        if (creneauId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(creneauId));
+        }
+
+        return repository.SupprimerAsync(
+            identityUserId,
+            bienId,
+            creneauId,
+            cancellationToken);
+    }
 
     private static void VerifierAcces(
         string identityUserId,

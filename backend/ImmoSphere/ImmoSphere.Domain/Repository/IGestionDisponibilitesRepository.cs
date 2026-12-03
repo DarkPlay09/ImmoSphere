@@ -27,4 +27,10 @@ public interface IGestionDisponibilitesRepository
         TimeOnly heureDebut,
         TimeOnly heureFin,
         CancellationToken cancellationToken = default);
+    
+    Task<ResultatGestionDisponibilite> SupprimerAsync(
+        string identityUserId,
+        int bienId,
+        int creneauId,
+        CancellationToken cancellationToken = default);
 }
