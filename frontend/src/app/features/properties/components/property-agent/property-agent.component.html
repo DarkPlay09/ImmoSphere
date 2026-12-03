@@ -1,13 +1,23 @@
 
 <section class="agent" aria-labelledby="agent-title">
   <div class="agent__identity">
-    <span class="agent__avatar" aria-hidden="true">—</span>
+    @if (seller(); as seller) {
+      <app-avatar class="agent__avatar" [name]="seller.nom" [imageSrc]="sellerPhoto()" size="xl" shape="square" />
+    }
     <div class="agent__details">
       <div class="agent__heading">
-        <h2 id="agent-title">{{ 'propertyDetail.agent.title' | translate }}</h2>
-        <span>{{ 'propertyDetail.common.comingSoon' | translate }}</span>
+        <h2 id="agent-title">{{ seller()?.nom || ('propertyDetail.agent.title' | translate) }}</h2>
       </div>
-      <p>{{ 'propertyDetail.agent.description' | translate }}</p>
+      @if (seller(); as seller) {
+        <p class="agent__affiliation">
+          @if (sellerAgency(); as agency) {
+            {{ 'propertyDetail.agent.agencyAgent' | translate }}
+            <a class="agent__agency-link" [routerLink]="['/agences', agency.id]">{{ agency.name }}</a>
+          } @else {
+            {{ 'propertyDetail.agent.privateSeller' | translate }}
+          }
+        </p>
+      }
       <app-property-seller-rating />
     </div>
   </div>

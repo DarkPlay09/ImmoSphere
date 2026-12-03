@@ -523,7 +523,8 @@
     },
     "agent": {
       "title": "Property agent",
-      "description": "The agent’s contact and professional information will be displayed here.",
+      "agencyAgent": "Real estate agent at",
+      "privateSeller": "Private seller",
       "sendEmail": "Contact",
       "showPhone": "Show phone number"
     },

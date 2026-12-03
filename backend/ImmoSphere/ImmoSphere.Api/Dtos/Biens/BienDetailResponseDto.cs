@@ -53,4 +53,7 @@ public sealed class BienDetailResponseDto
     public string? EtatCommercial { get; init; }
 
     public bool AutoriseVisites { get; init; }
+
+    /// <summary>Vendeur du bien ; <c>null</c> si l'annonceur n'est pas chargé.</summary>
+    public VendeurBienResponseDto? Vendeur { get; init; }
 }

@@ -46,6 +46,7 @@
               <app-property-agent
                 [contactEmail]="currentState.property.emailContact"
                 [contactPhone]="currentState.property.telephoneContact"
+                [seller]="currentState.property.vendeur ?? null"
               />
               <app-property-reviews
                 [propertyId]="currentState.property.id"

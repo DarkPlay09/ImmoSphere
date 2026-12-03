@@ -523,7 +523,8 @@
     },
     "agent": {
       "title": "Makelaar van het pand",
-      "description": "De contact- en beroepsgegevens van de makelaar worden hier weergegeven.",
+      "agencyAgent": "Vastgoedmakelaar bij",
+      "privateSeller": "Particuliere verkoper",
       "sendEmail": "Contact opnemen",
       "showPhone": "Telefoonnummer tonen"
     },
