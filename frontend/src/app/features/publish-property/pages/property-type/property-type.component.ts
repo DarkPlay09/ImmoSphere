@@ -187,7 +187,12 @@ export class PropertyTypeComponent implements OnInit {
           )
         : this.publishApi.getDraft(existingDraftId).pipe(
             switchMap((draft) => {
-              const { id: _id, cheminPeb: _cheminPeb, ...persistedValues } = draft;
+              const {
+                id: _id,
+                statutPublication: _statutPublication,
+                cheminPeb: _cheminPeb,
+                ...persistedValues
+              } = draft;
               return this.publishApi
                 .updateDraft(existingDraftId, {
                   ...persistedValues,

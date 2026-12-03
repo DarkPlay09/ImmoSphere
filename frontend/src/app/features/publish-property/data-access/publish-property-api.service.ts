@@ -58,6 +58,7 @@ export interface UpdatePropertyDraftRequest {
 
 export interface PropertyDraftDetail extends UpdatePropertyDraftRequest {
   id: number;
+  statutPublication: 'Brouillon' | 'Publiee' | 'Retiree' | 'RetireeParModeration';
   cheminPeb?: string | null;
 }
 

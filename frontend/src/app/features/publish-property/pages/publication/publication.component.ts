@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   OnInit,
   inject,
@@ -11,7 +12,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { EMPTY, finalize, forkJoin, switchMap, tap } from 'rxjs';
+import { EMPTY, finalize, forkJoin, of, switchMap, tap } from 'rxjs';
 
 import {
   AuthApiService,
@@ -55,6 +56,11 @@ export class PublicationComponent implements OnInit {
 
   private readonly draft = signal<PropertyDraftDetail | null>(null);
   private draftId: number | null = null;
+
+  readonly editingExistingListing = computed(() => {
+    const draft = this.draft();
+    return draft !== null && draft.statutPublication !== 'Brouillon';
+  });
 
   readonly form = this.formBuilder.nonNullable.group({
     prix: [0, [Validators.required, Validators.min(1)]],
@@ -145,9 +151,10 @@ export class PublicationComponent implements OnInit {
   private persist(publishAfterSave: boolean): void {
     const draft = this.draft();
     const id = this.draftId;
+    const shouldPublish = publishAfterSave && draft?.statutPublication === 'Brouillon';
     this.form.markAllAsTouched();
     const phoneNumber = this.form.controls.phoneNumber.value.trim();
-    if (publishAfterSave && !phoneNumber) {
+    if (shouldPublish && !phoneNumber) {
       this.form.controls.phoneNumber.setErrors({ required: true });
     }
     if (draft === null || id === null || this.form.invalid || this.saving() || this.publishing()) {
@@ -160,7 +167,12 @@ export class PublicationComponent implements OnInit {
       return;
     }
 
-    const { id: _id, cheminPeb: _cheminPeb, ...persistedValues } = draft;
+    const {
+      id: _id,
+      statutPublication: _statutPublication,
+      cheminPeb: _cheminPeb,
+      ...persistedValues
+    } = draft;
     const request: UpdatePropertyDraftRequest = {
       ...persistedValues,
       prix: this.form.controls.prix.value,
@@ -191,6 +203,9 @@ export class PublicationComponent implements OnInit {
             this.saveSucceeded.set(true);
             return EMPTY;
           }
+          if (draft.statutPublication !== 'Brouillon') {
+            return of({ statutPublication: draft.statutPublication });
+          }
           if (!completeness.estComplet) {
             this.publicationError.set(true);
             return EMPTY;
@@ -201,9 +216,11 @@ export class PublicationComponent implements OnInit {
         finalize(() => activity.set(false)),
       )
       .subscribe({
-        next: () => {
-          this.published.set(true);
-          void this.router.navigate(['/properties', id]);
+        next: (result) => {
+          this.published.set(result.statutPublication === 'Publiee');
+          void this.router.navigate(
+            result.statutPublication === 'Publiee' ? ['/properties', id] : ['/account/properties'],
+          );
         },
         error: (error: HttpErrorResponse) => {
           const missing = error.error?.champsManquants;

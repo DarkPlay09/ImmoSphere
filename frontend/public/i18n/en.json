@@ -329,7 +329,9 @@
       "actions": {
         "back": "Back to presentation",
         "publish": "Publish listing",
-        "publishing": "Publishing..."
+        "publishing": "Publishing...",
+        "saveChanges": "Save changes",
+        "savingChanges": "Saving..."
       },
       "states": {
         "loading": "Loading publication details...",
@@ -1513,14 +1515,17 @@
     "subtitle": "View and manage the commercial status of your properties.",
     "filters": {
       "all": "All",
+      "drafts": "Drafts",
       "published": "Published",
       "withdrawn": "Withdrawn"
     },
     "publication": {
+      "draft": "Draft",
       "published": "Published",
       "withdrawn": "Withdrawn"
     },
     "commercialStatus": "Commercial status",
+    "editProperty": "Edit",
     "viewProperty": "View property",
     "empty": {
       "title": "No listings",

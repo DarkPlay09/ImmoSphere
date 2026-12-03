@@ -21,6 +21,10 @@
         <strong>{{ totalCount() }}</strong>
       </article>
       <article class="my-properties__stat">
+        <span>{{ 'myProperties.filters.drafts' | translate }}</span>
+        <strong>{{ draftCount() }}</strong>
+      </article>
+      <article class="my-properties__stat">
         <span>{{ 'myProperties.filters.published' | translate }}</span>
         <strong>{{ publishedCount() }}</strong>
       </article>
@@ -38,6 +42,15 @@
       >
         {{ 'myProperties.filters.all' | translate }}
         {{ totalCount() }}
+      </button>
+      <button
+        type="button"
+        [class.active]="selectedFilter() === 'Brouillon'"
+        [attr.aria-pressed]="selectedFilter() === 'Brouillon'"
+        (click)="selectFilter('Brouillon')"
+      >
+        {{ 'myProperties.filters.drafts' | translate }}
+        {{ draftCount() }}
       </button>
       <button
         type="button"
@@ -67,12 +80,8 @@
             </div>
             <div class="my-properties__information">
               <app-status-badge
-                [labelKey]="property.statutPublication === 'Publiee'
-                  ? 'myProperties.publication.published'
-                  : 'myProperties.publication.withdrawn'"
-                [tone]="property.statutPublication === 'Publiee'
-                  ? 'success'
-                  : 'neutral'"
+                [labelKey]="publicationLabelKey(property)"
+                [tone]="property.statutPublication === 'Publiee' ? 'success' : 'neutral'"
               />
               <h3>{{ property.titre }}</h3>
               <span>{{ property.localite }}</span>
@@ -84,32 +93,41 @@
             </div>
           </div>
           <div class="my-properties__commercial">
-            <span>{{ 'myProperties.commercialStatus' | translate }}</span>
-            <app-status-badge
-              [labelKey]="getStatusLabelKey(property.etatCommercial)"
-              [tone]="getStatusTone(property.etatCommercial)"
-              size="md"
-            />
-            @if (property.etatCommercial === 'Sous option' && property.dateFinOption) {
-              <small>
-                {{ 'propertyCommercialStatus.selection.optionEndDate' | translate }}
-                : {{ property.dateFinOption }}
-              </small>
+            @if (property.statutPublication === 'Publiee') {
+              <span>{{ 'myProperties.commercialStatus' | translate }}</span>
+              <app-status-badge
+                [labelKey]="getStatusLabelKey(property.etatCommercial)"
+                [tone]="getStatusTone(property.etatCommercial)"
+                size="md"
+              />
+              @if (property.etatCommercial === 'Sous option' && property.dateFinOption) {
+                <small>
+                  {{ 'propertyCommercialStatus.selection.optionEndDate' | translate }}
+                  : {{ property.dateFinOption }}
+                </small>
+              }
             }
           </div>
           <div class="my-properties__actions">
-            <app-action-button
-              labelKey="propertyCommercialStatus.title"
-              variant="secondary"
-              size="sm"
-              [fullWidth]="true"
-              (actionRequested)="openCommercialStatus(property.id)"
-            />
             @if (property.statutPublication === 'Publiee') {
-              <a
-                class="my-properties__link"
-                [routerLink]="['/properties', property.id]"
-              >
+              <app-action-button
+                labelKey="propertyCommercialStatus.title"
+                variant="secondary"
+                size="sm"
+                [fullWidth]="true"
+                (actionRequested)="openCommercialStatus(property.id)"
+              />
+            }
+            <a
+              class="my-properties__edit-link"
+              [routerLink]="['/publier-un-bien']"
+              [queryParams]="{ draftId: property.id }"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+              {{ 'myProperties.editProperty' | translate }}
+            </a>
+            @if (property.statutPublication === 'Publiee') {
+              <a class="my-properties__link" [routerLink]="['/properties', property.id]">
                 {{ 'myProperties.viewProperty' | translate }}
                 <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
               </a>

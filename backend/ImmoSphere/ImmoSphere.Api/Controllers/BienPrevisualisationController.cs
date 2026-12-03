@@ -94,6 +94,7 @@ public sealed class BienPrevisualisationController : ControllerBase
         return new BrouillonBienDetailResponseDto
         {
             Id = draft.Id,
+            StatutPublication = draft.StatutPublication.ToString(),
             Titre = draft.Titre,
             Description = draft.Description,
             Rue = hideAddress ? null : draft.Rue,

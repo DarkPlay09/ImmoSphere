@@ -299,7 +299,12 @@ export class PresentationComponent implements OnInit {
     if (draft === null || id === null || this.form.invalid || this.saving()) return;
 
     const values = this.form.getRawValue();
-    const { id: _id, cheminPeb: _cheminPeb, ...persistedValues } = draft;
+    const {
+      id: _id,
+      statutPublication: _statutPublication,
+      cheminPeb: _cheminPeb,
+      ...persistedValues
+    } = draft;
     const request: UpdatePropertyDraftRequest = {
       ...persistedValues,
       titre: values.titre.trim(),

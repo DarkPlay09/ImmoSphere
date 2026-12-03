@@ -12,6 +12,7 @@ describe('PresentationComponent', () => {
 
   const draft = {
     id: 42,
+    statutPublication: 'Brouillon' as const,
     typeBienId: 1,
     typeTransactionId: 2,
     titre: 'Maison lumineuse',
