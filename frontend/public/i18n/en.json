@@ -1657,6 +1657,21 @@
       "editNotice": "Only free slots can be edited. Clients can book the new time after saving if the property is published and available.",
       "editSuccessTitle": "Time slot successfully updated",
       "noChanges": "No changes made."
+    },
+    "deletion": {
+      "title": "Delete a viewing slot",
+      "badge": "Availability management",
+      "selectedSlot": "Selected time slot",
+      "warningTitle": "Confirm deletion",
+      "warningDescription": "This time slot will be removed from the calendar and will no longer be available for booking.",
+      "warningPermanent": "This action cannot be undone. However, you can create a new slot at the same time.",
+      "submit": "Delete time slot",
+      "submitting": "Deleting...",
+      "successTitle": "Time slot successfully deleted",
+      "errors": {
+        "uncertain": "Unable to confirm deletion. Refresh the calendar before trying again.",
+        "generic": "Unable to delete this time slot."
+      }
     }
   }
 }

@@ -1657,6 +1657,21 @@
       "editNotice": "Alleen vrije tijdsloten kunnen worden gewijzigd. Klanten kunnen de nieuwe tijd reserveren als het pand gepubliceerd en beschikbaar is.",
       "editSuccessTitle": "Tijdslot succesvol gewijzigd",
       "noChanges": "Geen wijzigingen aangebracht."
+    },
+    "deletion": {
+      "title": "Een bezichtigingstijdslot verwijderen",
+      "badge": "Beschikbaarheidsbeheer",
+      "selectedSlot": "Geselecteerd tijdslot",
+      "warningTitle": "Verwijdering bevestigen",
+      "warningDescription": "Dit tijdslot wordt uit de kalender verwijderd en kan niet meer worden gereserveerd.",
+      "warningPermanent": "Deze actie kan niet ongedaan worden gemaakt. U kunt wel een nieuw tijdslot op hetzelfde tijdstip aanmaken.",
+      "submit": "Tijdslot verwijderen",
+      "submitting": "Bezig met verwijderen...",
+      "successTitle": "Tijdslot succesvol verwijderd",
+      "errors": {
+        "uncertain": "De verwijdering kon niet worden bevestigd. Vernieuw de kalender voordat u opnieuw probeert.",
+        "generic": "Dit tijdslot kon niet worden verwijderd."
+      }
     }
   }
 }

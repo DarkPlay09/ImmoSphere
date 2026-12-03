@@ -23,6 +23,7 @@ import { PropertyCommercialStatusBadgeComponent } from '../../../../shared/prope
 import { AvailabilityCalendarComponent } from '../../components/availability-calendar/availability-calendar.component';
 import { AvailabilitySlotDrawerComponent } from '../../components/availability-slot-drawer/availability-slot-drawer.component';
 import { PropertyAvailabilityApiService } from '../../data-access/property-availability-api.service';
+import { AvailabilityDeleteDrawerComponent } from '../../components/availability-delete-drawer/availability-delete-drawer.component';
 
 import {
   addCalendarDays,
@@ -53,6 +54,7 @@ import type {
     PropertyCommercialStatusBadgeComponent,
     AvailabilityCalendarComponent,
     AvailabilitySlotDrawerComponent,
+    AvailabilityDeleteDrawerComponent,
   ],
   templateUrl: './property-availability.component.html',
   styleUrl: './property-availability.component.scss',
@@ -98,7 +100,25 @@ export class PropertyAvailabilityComponent {
 
   readonly editingSlot = signal<AvailabilitySlot | null>(null);
 
-  readonly saveSuccess = signal<'created' | 'updated' | null>(null);
+  readonly slotToDelete = signal<AvailabilitySlot | null>(null);
+
+  readonly saveSuccess = signal<'created' | 'updated' | 'deleted' | null>(null);
+
+  readonly successTitleKey = computed(() => {
+    switch (this.saveSuccess()) {
+      case 'created':
+        return 'propertyAvailability.form.successTitle';
+
+      case 'updated':
+        return 'propertyAvailability.form.editSuccessTitle';
+
+      case 'deleted':
+        return 'propertyAvailability.deletion.successTitle';
+
+      default:
+        return '';
+    }
+  });
 
   private slotToSelectAfterReload: number | null = null;
 
@@ -351,6 +371,50 @@ export class PropertyAvailabilityComponent {
 
   onSlotUpdated(slot: AvailabilitySlot): void {
     this.onSlotSaved(slot, 'updated');
+  }
+
+  openDeleteDrawer(slot: AvailabilitySlot): void {
+    if (
+      this.loading() ||
+      this.drawerOpen() ||
+      !this.property()?.peutAjouter ||
+      !slot.peutSupprimer ||
+      slot.etat !== 'Libre'
+    ) {
+      return;
+    }
+
+    const currentSlot = this.slots().find((item) => item.id === slot.id);
+
+    if (!currentSlot || !currentSlot.peutSupprimer || currentSlot.etat !== 'Libre') {
+      return;
+    }
+
+    this.saveSuccess.set(null);
+    this.slotToDelete.set(currentSlot);
+  }
+
+  closeDeleteDrawer(): void {
+    this.slotToDelete.set(null);
+  }
+
+  onSlotDeleted(): void {
+    this.closeDeleteDrawer();
+
+    this.selectedSlotId.set(null);
+    this.slotToSelectAfterReload = null;
+    this.saveSuccess.set('deleted');
+
+    this.reload();
+  }
+
+  onDeleteRefreshRequested(): void {
+    this.closeDeleteDrawer();
+
+    this.selectedSlotId.set(null);
+    this.saveSuccess.set(null);
+
+    this.reload();
   }
 
   onDrawerRefreshRequested(): void {

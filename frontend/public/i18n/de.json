@@ -1657,6 +1657,21 @@
       "editNotice": "Nur freie Zeitfenster können bearbeitet werden. Kunden können die neue Uhrzeit buchen, wenn die Immobilie veröffentlicht und verfügbar ist.",
       "editSuccessTitle": "Zeitfenster erfolgreich aktualisiert",
       "noChanges": "Keine Änderungen vorgenommen."
+    },
+    "deletion": {
+      "title": "Besichtigungszeitfenster löschen",
+      "badge": "Verfügbarkeitsverwaltung",
+      "selectedSlot": "Ausgewähltes Zeitfenster",
+      "warningTitle": "Löschen bestätigen",
+      "warningDescription": "Dieses Zeitfenster wird aus dem Kalender entfernt und kann nicht mehr gebucht werden.",
+      "warningPermanent": "Diese Aktion kann nicht rückgängig gemacht werden. Sie können jedoch ein neues Zeitfenster zur gleichen Uhrzeit erstellen.",
+      "submit": "Zeitfenster löschen",
+      "submitting": "Wird gelöscht...",
+      "successTitle": "Zeitfenster erfolgreich gelöscht",
+      "errors": {
+        "uncertain": "Das Löschen konnte nicht bestätigt werden. Aktualisieren Sie den Kalender vor einem erneuten Versuch.",
+        "generic": "Dieses Zeitfenster konnte nicht gelöscht werden."
+      }
     }
   }
 }

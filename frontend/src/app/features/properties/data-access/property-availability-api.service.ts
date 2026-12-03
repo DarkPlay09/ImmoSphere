@@ -49,4 +49,13 @@ export class PropertyAvailabilityApiService {
       },
     );
   }
+
+  deleteSlot(propertyId: number, slotId: number) {
+    return this.http.delete<void>(
+      `${this.baseUrl}/${propertyId}/disponibilites/gestion/${slotId}`,
+      {
+        withCredentials: true,
+      },
+    );
+  }
 }

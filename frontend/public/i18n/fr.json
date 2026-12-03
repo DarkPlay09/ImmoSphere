@@ -1661,6 +1661,21 @@
       "editNotice": "Seuls les créneaux libres peuvent être modifiés. Les clients pourront réserver le nouvel horaire après enregistrement si le bien est publié et disponible.",
       "editSuccessTitle": "Créneau modifié avec succès",
       "noChanges": "Aucune modification effectuée."
+    },
+    "deletion": {
+      "title": "Supprimer un créneau de visite",
+      "badge": "Gestion des disponibilités",
+      "selectedSlot": "Créneau concerné",
+      "warningTitle": "Confirmer la suppression",
+      "warningDescription": "Ce créneau sera retiré du calendrier et ne pourra plus être réservé par les clients.",
+      "warningPermanent": "Cette action ne peut pas être annulée. Vous pourrez toutefois créer un nouveau créneau au même horaire.",
+      "submit": "Supprimer le créneau",
+      "submitting": "Suppression en cours...",
+      "successTitle": "Créneau supprimé avec succès",
+      "errors": {
+        "uncertain": "Impossible de confirmer la suppression. Actualisez le calendrier avant de réessayer.",
+        "generic": "Impossible de supprimer ce créneau."
+      }
     }
   }
 }

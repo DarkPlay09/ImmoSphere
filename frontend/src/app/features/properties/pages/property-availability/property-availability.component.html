@@ -11,18 +11,14 @@
       (actionRequested)="openCreateDrawer()"
     />
   </header>
-  @if (saveSuccess(); as operation) {
-    @if (!loading() && !errorKey()) {
-      <app-alert
-        [titleKey]="operation === 'updated'
-        ? 'propertyAvailability.form.editSuccessTitle'
-        : 'propertyAvailability.form.successTitle'"
-        messageKey="propertyAvailability.form.successDescription"
-        tone="success"
-        [dismissible]="true"
-        (dismissed)="saveSuccess.set(null)"
-      />
-    }
+  @if (saveSuccess() && !loading() && !errorKey()) {
+    <app-alert
+      [titleKey]="successTitleKey()"
+      messageKey="propertyAvailability.form.successDescription"
+      tone="success"
+      [dismissible]="true"
+      (dismissed)="saveSuccess.set(null)"
+    />
   }
   @if (loading()) {
     <div class="availability__empty" role="status">
@@ -224,7 +220,8 @@
                 labelKey="propertyAvailability.actions.delete"
                 variant="danger"
                 [fullWidth]="true"
-                [disabled]="true"
+                [disabled]="!slot.peutSupprimer || loading()"
+                (actionRequested)="openDeleteDrawer(slot)"
               />
             </div>
           } @else if (slot.rendezVousId !== null) {
@@ -303,6 +300,18 @@
       (created)="onSlotCreated($event)"
       (updated)="onSlotUpdated($event)"
       (refreshRequested)="onDrawerRefreshRequested()"
+    />
+  }
+}
+@if (slotToDelete(); as slot) {
+  @if (property(); as bien) {
+    <app-availability-delete-drawer
+      [property]="bien"
+      [slot]="slot"
+      [imageUrl]="imageUrl()"
+      (closeRequested)="closeDeleteDrawer()"
+      (deleted)="onSlotDeleted()"
+      (refreshRequested)="onDeleteRefreshRequested()"
     />
   }
 }
