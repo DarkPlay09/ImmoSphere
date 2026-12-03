@@ -38,6 +38,8 @@ describe('PropertyDetailApiService', () => {
       boite: '3B',
       typeBien: 'Appartement',
       typeTransaction: 'Vente',
+      emailContact: null,
+      telephoneContact: null,
       peb: 'B',
       images: [
         {

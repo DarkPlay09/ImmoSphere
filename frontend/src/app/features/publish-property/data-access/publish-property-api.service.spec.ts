@@ -89,4 +89,19 @@ describe('PublishPropertyApiService', () => {
 
     request.flush(null);
   });
+
+  it('dépose un certificat PEB dans un formulaire multipart', () => {
+    const file = new File(['%PDF-1.7'], 'certificat.pdf', { type: 'application/pdf' });
+
+    service.uploadPeb(42, file).subscribe();
+
+    const request = httpMock.expectOne(`${environment.apiUrl}/api/biens/42/brouillon/peb`);
+
+    expect(request.request.method).toBe('PUT');
+    expect(request.request.body).toBeInstanceOf(FormData);
+    expect((request.request.body as FormData).get('fichier')).toBe(file);
+    expect(request.request.withCredentials).toBe(environment.authSessionCookiesEnabled);
+
+    request.flush({ url: '/uploads/peb/certificat.pdf' });
+  });
 });

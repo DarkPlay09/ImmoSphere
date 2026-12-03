@@ -127,4 +127,10 @@ describe('LocationComponent', () => {
       queryParams: { draftId: 42 },
     });
   });
+
+  it('ouvre les caractéristiques après avoir enregistré la localisation', () => {
+    component.saveDraft(true);
+
+    expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'caracteristiques']);
+  });
 });

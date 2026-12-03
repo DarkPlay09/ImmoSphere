@@ -18,6 +18,8 @@ const PROPERTY: BienDetailResponseDto = {
   boite: null,
   typeBien: 'Appartement',
   typeTransaction: 'Vente',
+  emailContact: null,
+  telephoneContact: null,
   peb: 'B',
   images: [],
   vues360: [],
