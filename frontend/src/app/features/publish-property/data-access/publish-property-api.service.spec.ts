@@ -104,4 +104,69 @@ describe('PublishPropertyApiService', () => {
 
     request.flush({ url: '/uploads/peb/certificat.pdf' });
   });
+
+  it('charge et ajoute les photos du brouillon', () => {
+    service.getPhotos(42).subscribe();
+    const getRequest = httpMock.expectOne(`${environment.apiUrl}/api/biens/42/brouillon/photos`);
+    expect(getRequest.request.method).toBe('GET');
+    getRequest.flush([]);
+
+    const file = new File(['photo'], 'facade.webp', { type: 'image/webp' });
+    service.uploadPhoto(42, file, 'Façade').subscribe();
+    const postRequest = httpMock.expectOne(`${environment.apiUrl}/api/biens/42/brouillon/photos`);
+    expect(postRequest.request.method).toBe('POST');
+    expect((postRequest.request.body as FormData).get('fichier')).toBe(file);
+    expect((postRequest.request.body as FormData).get('texteAlternatif')).toBe('Façade');
+    postRequest.flush({
+      id: 1,
+      chemin: '/photos/facade.webp',
+      ordre: 0,
+      texteAlternatif: 'Façade',
+    });
+  });
+
+  it('gère la photo principale, l’ordre et la suppression', () => {
+    service.setMainPhoto(42, 3).subscribe();
+    const mainRequest = httpMock.expectOne(
+      `${environment.apiUrl}/api/biens/42/brouillon/photos/3/principale`,
+    );
+    expect(mainRequest.request.method).toBe('PUT');
+    mainRequest.flush(null);
+
+    service.reorderPhotos(42, [3, 1, 2]).subscribe();
+    const orderRequest = httpMock.expectOne(
+      `${environment.apiUrl}/api/biens/42/brouillon/photos/ordre`,
+    );
+    expect(orderRequest.request.body).toEqual({ photoIds: [3, 1, 2] });
+    orderRequest.flush(null);
+
+    service.deletePhoto(42, 2).subscribe();
+    const deleteRequest = httpMock.expectOne(
+      `${environment.apiUrl}/api/biens/42/brouillon/photos/2`,
+    );
+    expect(deleteRequest.request.method).toBe('DELETE');
+    deleteRequest.flush(null);
+  });
+
+  it('charge, ajoute et supprime les vues 360°', () => {
+    service.getTours(42).subscribe();
+    const getRequest = httpMock.expectOne(`${environment.apiUrl}/api/biens/42/brouillon/vues-360`);
+    getRequest.flush([]);
+
+    const file = new File(['panorama'], 'salon.jpg', { type: 'image/jpeg' });
+    service.uploadTour(42, file, 'Salon', 'Salon à 360 degrés').subscribe();
+    const postRequest = httpMock.expectOne(`${environment.apiUrl}/api/biens/42/brouillon/vues-360`);
+    expect((postRequest.request.body as FormData).get('libelle')).toBe('Salon');
+    expect((postRequest.request.body as FormData).get('texteAlternatif')).toBe(
+      'Salon à 360 degrés',
+    );
+    postRequest.flush({ id: 4, libelle: 'Salon', url: '/360/salon.jpg', ordre: 0 });
+
+    service.deleteTour(42, 4).subscribe();
+    const deleteRequest = httpMock.expectOne(
+      `${environment.apiUrl}/api/biens/42/brouillon/vues-360/4`,
+    );
+    expect(deleteRequest.request.method).toBe('DELETE');
+    deleteRequest.flush(null);
+  });
 });

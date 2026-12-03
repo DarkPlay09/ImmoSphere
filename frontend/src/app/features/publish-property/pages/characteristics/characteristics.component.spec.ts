@@ -167,6 +167,12 @@ describe('CharacteristicsComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'localisation']);
   });
 
+  it('continue vers la présentation après avoir enregistré les caractéristiques', () => {
+    component.saveDraft(true);
+
+    expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'presentation']);
+  });
+
   it('explique la différence entre le nombre d’étages et l’étage du bien', () => {
     const tooltips = fixture.nativeElement.querySelectorAll('.info-tooltip__content');
 
