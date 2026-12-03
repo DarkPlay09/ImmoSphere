@@ -1611,6 +1611,40 @@
       "loading": "De kalender kon niet worden geladen.",
       "notFound": "Het pand werd niet gevonden.",
       "unavailable": "De status van dit pand staat geen nieuwe tijdsloten toe."
+    },
+    "form": {
+      "title": "Een bezichtigingstijdslot toevoegen",
+      "badge": "Begeleide bezichtiging",
+      "reference": "Ref.",
+      "date": "Datum van het tijdslot",
+      "calendarYear": "Kalender {{year}}",
+      "timeRange": "Tijdsperiode",
+      "start": "Begintijd",
+      "end": "Eindtijd",
+      "duration": "Berekende duur",
+      "minutes": "{{count}} minuten",
+      "recommended": "aanbevolen duur",
+      "agent": "Verantwoordelijke makelaar",
+      "agentRole": "Verantwoordelijke adverteerder",
+      "validTitle": "Geldige tijdsperiode",
+      "validDescription": "Geen conflict gedetecteerd bij de geladen tijdsloten. De beschikbaarheid wordt gecontroleerd bij het opslaan.",
+      "notice": "Dit tijdslot wordt aangeboden aan klanten zodra de advertentie gepubliceerd is en het pand beschikbaar is voor bezichtiging. Klanten kunnen een aanvraag indienen die u kunt bevestigen.",
+      "submit": "Tijdslot toevoegen",
+      "submitting": "Bezig met toevoegen...",
+      "refresh": "Kalender vernieuwen",
+      "successTitle": "Tijdslot succesvol toegevoegd",
+      "successDescription": "Uw kalender is bijgewerkt.",
+      "errors": {
+        "required": "Vul de datum en tijden in.",
+        "past": "Het tijdslot moet in de toekomst beginnen.",
+        "range": "De eindtijd moet na de begintijd liggen.",
+        "duration": "De duur moet tussen 15 en 120 minuten liggen.",
+        "overlap": "Dit tijdslot overlapt een bestaand tijdslot.",
+        "localTime": "Dit tijdstip is ongeldig in de Belgische tijdzone.",
+        "conflict": "Er is een beschikbaarheidsconflict vastgesteld. Vernieuw de kalender.",
+        "uncertain": "De toevoeging kon niet worden bevestigd. Vernieuw de kalender voordat u opnieuw probeert.",
+        "generic": "Dit tijdslot kon niet worden toegevoegd."
+      }
     }
   }
 }

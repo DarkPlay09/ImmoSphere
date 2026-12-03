@@ -1611,6 +1611,40 @@
       "loading": "Unable to load the calendar.",
       "notFound": "Property not found.",
       "unavailable": "The property status does not allow new time slots."
+    },
+    "form": {
+      "title": "Add a viewing slot",
+      "badge": "Managed property viewing",
+      "reference": "Ref.",
+      "date": "Slot date",
+      "calendarYear": "Calendar {{year}}",
+      "timeRange": "Time range",
+      "start": "Start time",
+      "end": "End time",
+      "duration": "Calculated duration",
+      "minutes": "{{count}} minutes",
+      "recommended": "recommended duration",
+      "agent": "Responsible agent",
+      "agentRole": "Responsible advertiser",
+      "validTitle": "Valid time range",
+      "validDescription": "No conflict detected among the loaded slots. Availability will be checked when saving.",
+      "notice": "This slot will be offered to clients when the listing is published and the property is available for viewing. Clients can submit a viewing request for your confirmation.",
+      "submit": "Add time slot",
+      "submitting": "Adding...",
+      "refresh": "Refresh calendar",
+      "successTitle": "Time slot successfully added",
+      "successDescription": "Your calendar has been updated.",
+      "errors": {
+        "required": "Please enter the date and times.",
+        "past": "The time slot must start in the future.",
+        "range": "The end time must be after the start time.",
+        "duration": "The duration must be between 15 and 120 minutes.",
+        "overlap": "This slot overlaps an existing time slot.",
+        "localTime": "This time is invalid in the Belgian time zone.",
+        "conflict": "An availability conflict was detected. Refresh the calendar.",
+        "uncertain": "Unable to confirm creation. Refresh the calendar before trying again.",
+        "generic": "Unable to add this time slot."
+      }
     }
   }
 }

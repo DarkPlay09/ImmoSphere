@@ -21,6 +21,7 @@ import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { PropertyCommercialStatusBadgeComponent } from '../../../../shared/properties/components/property-commercial-status-badge/property-commercial-status-badge.component';
 
 import { AvailabilityCalendarComponent } from '../../components/availability-calendar/availability-calendar.component';
+import { AvailabilitySlotDrawerComponent } from '../../components/availability-slot-drawer/availability-slot-drawer.component';
 import { PropertyAvailabilityApiService } from '../../data-access/property-availability-api.service';
 
 import {
@@ -51,6 +52,7 @@ import type {
     AlertComponent,
     PropertyCommercialStatusBadgeComponent,
     AvailabilityCalendarComponent,
+    AvailabilitySlotDrawerComponent,
   ],
   templateUrl: './property-availability.component.html',
   styleUrl: './property-availability.component.scss',
@@ -91,6 +93,10 @@ export class PropertyAvailabilityComponent {
   readonly view = signal<AvailabilityCalendarView>('week');
 
   readonly selectedSlotId = signal<number | null>(null);
+
+  readonly drawerOpen = signal(false);
+
+  readonly creationSuccess = signal(false);
 
   readonly range = computed(() => getCalendarRange(this.anchor(), this.view()));
 
@@ -290,6 +296,31 @@ export class PropertyAvailabilityComponent {
       default:
         return 'inconsistent';
     }
+  }
+
+  openCreateDrawer(): void {
+    if (this.loading() || !this.property()?.peutAjouter) {
+      return;
+    }
+
+    this.creationSuccess.set(false);
+    this.drawerOpen.set(true);
+  }
+
+  closeCreateDrawer(): void {
+    this.drawerOpen.set(false);
+  }
+
+  onSlotCreated(slot: AvailabilitySlot): void {
+    this.drawerOpen.set(false);
+    this.anchor.set(slot.date);
+    this.creationSuccess.set(true);
+    this.reload();
+  }
+
+  onDrawerRefreshRequested(): void {
+    this.drawerOpen.set(false);
+    this.reload();
   }
 
   private resolveErrorKey(error: HttpErrorResponse): string {

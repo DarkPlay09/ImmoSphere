@@ -7,9 +7,19 @@
     />
     <app-action-button
       labelKey="propertyAvailability.actions.add"
-      [disabled]="true"
+      [disabled]="loading() || !property()?.peutAjouter"
+      (actionRequested)="openCreateDrawer()"
     />
   </header>
+  @if (creationSuccess() && !loading() && !errorKey()) {
+    <app-alert
+      titleKey="propertyAvailability.form.successTitle"
+      messageKey="propertyAvailability.form.successDescription"
+      tone="success"
+      [dismissible]="true"
+      (dismissed)="creationSuccess.set(false)"
+    />
+  }
   @if (loading()) {
     <div class="availability__empty" role="status">
       {{ 'propertyCommercialStatus.loading' | translate }}
@@ -277,3 +287,15 @@
     </div>
   }
 </div>
+@if (drawerOpen()) {
+  @if (property(); as bien) {
+    <app-availability-slot-drawer
+      [property]="bien"
+      [imageUrl]="imageUrl()"
+      [initialDate]="selectedSlot()?.date ?? anchor()"
+      (closeRequested)="closeCreateDrawer()"
+      (created)="onSlotCreated($event)"
+      (refreshRequested)="onDrawerRefreshRequested()"
+    />
+  }
+}

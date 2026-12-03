@@ -1615,6 +1615,40 @@
       "loading": "Impossible de charger le calendrier.",
       "notFound": "Le bien est introuvable.",
       "unavailable": "L'état de ce bien ne permet pas d'ajouter de créneaux."
+    },
+    "form": {
+      "title": "Ajouter un créneau de visite",
+      "badge": "Visite libre & encadrée",
+      "reference": "Réf.",
+      "date": "Date du créneau",
+      "calendarYear": "Calendrier {{year}}",
+      "timeRange": "Plage horaire",
+      "start": "Heure de début",
+      "end": "Heure de fin",
+      "duration": "Durée calculée",
+      "minutes": "{{count}} minutes",
+      "recommended": "durée recommandée",
+      "agent": "Agent responsable",
+      "agentRole": "Annonceur responsable",
+      "validTitle": "Plage horaire valide",
+      "validDescription": "Aucun conflit détecté parmi les créneaux chargés. La disponibilité sera vérifiée lors de l’enregistrement.",
+      "notice": "Ce créneau sera proposé aux clients lorsque l’annonce sera publiée et que le bien sera disponible à la visite. Les clients pourront formuler une demande de visite qui vous sera soumise pour confirmation.",
+      "submit": "Ajouter le créneau",
+      "submitting": "Ajout en cours...",
+      "refresh": "Actualiser le calendrier",
+      "successTitle": "Créneau ajouté avec succès",
+      "successDescription": "Votre calendrier a été actualisé.",
+      "errors": {
+        "required": "Veuillez renseigner la date et les horaires.",
+        "past": "Le créneau doit commencer dans le futur.",
+        "range": "L’heure de fin doit être postérieure à l’heure de début.",
+        "duration": "La durée doit être comprise entre 15 et 120 minutes.",
+        "overlap": "Ce créneau chevauche une disponibilité existante.",
+        "localTime": "Cet horaire est invalide dans le fuseau horaire belge.",
+        "conflict": "Les disponibilités présentent une incohérence. Actualisez le calendrier.",
+        "uncertain": "Impossible de confirmer la création. Actualisez le calendrier avant de réessayer.",
+        "generic": "Impossible d’ajouter ce créneau."
+      }
     }
   }
 }

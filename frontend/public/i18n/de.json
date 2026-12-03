@@ -1611,6 +1611,40 @@
       "loading": "Der Kalender konnte nicht geladen werden.",
       "notFound": "Immobilie nicht gefunden.",
       "unavailable": "Der Immobilienstatus erlaubt keine neuen Zeitfenster."
+    },
+    "form": {
+      "title": "Besichtigungszeitfenster hinzufügen",
+      "badge": "Betreute Besichtigung",
+      "reference": "Ref.",
+      "date": "Datum des Zeitfensters",
+      "calendarYear": "Kalender {{year}}",
+      "timeRange": "Zeitraum",
+      "start": "Startzeit",
+      "end": "Endzeit",
+      "duration": "Berechnete Dauer",
+      "minutes": "{{count}} Minuten",
+      "recommended": "empfohlene Dauer",
+      "agent": "Zuständiger Makler",
+      "agentRole": "Zuständiger Anbieter",
+      "validTitle": "Gültiger Zeitraum",
+      "validDescription": "Kein Konflikt in den geladenen Zeitfenstern erkannt. Die Verfügbarkeit wird beim Speichern geprüft.",
+      "notice": "Dieses Zeitfenster wird Kunden angeboten, sobald die Anzeige veröffentlicht und die Immobilie zur Besichtigung verfügbar ist. Kunden können eine Besichtigungsanfrage zur Bestätigung einreichen.",
+      "submit": "Zeitfenster hinzufügen",
+      "submitting": "Wird hinzugefügt...",
+      "refresh": "Kalender aktualisieren",
+      "successTitle": "Zeitfenster erfolgreich hinzugefügt",
+      "successDescription": "Ihr Kalender wurde aktualisiert.",
+      "errors": {
+        "required": "Bitte geben Sie Datum und Uhrzeiten ein.",
+        "past": "Das Zeitfenster muss in der Zukunft beginnen.",
+        "range": "Die Endzeit muss nach der Startzeit liegen.",
+        "duration": "Die Dauer muss zwischen 15 und 120 Minuten liegen.",
+        "overlap": "Dieses Zeitfenster überschneidet sich mit einem bestehenden Zeitfenster.",
+        "localTime": "Diese Uhrzeit ist in der belgischen Zeitzone ungültig.",
+        "conflict": "Ein Verfügbarkeitskonflikt wurde festgestellt. Aktualisieren Sie den Kalender.",
+        "uncertain": "Die Erstellung konnte nicht bestätigt werden. Aktualisieren Sie den Kalender vor einem erneuten Versuch.",
+        "generic": "Dieses Zeitfenster konnte nicht hinzugefügt werden."
+      }
     }
   }
 }
