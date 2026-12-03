@@ -1,0 +1,221 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { EMPTY, finalize, forkJoin, switchMap, tap } from 'rxjs';
+
+import {
+  AuthApiService,
+  type UpdateProfileRequest,
+} from '../../../auth/data-access/auth-api.service';
+import { AuthSessionService } from '../../../auth/data-access/auth-session.service';
+import {
+  PropertyDraftCompleteness,
+  PropertyDraftDetail,
+  PublishPropertyApiService,
+  UpdatePropertyDraftRequest,
+} from '../../data-access/publish-property-api.service';
+
+@Component({
+  selector: 'app-publish-property-publication',
+  standalone: true,
+  imports: [ReactiveFormsModule, TranslatePipe],
+  templateUrl: './publication.component.html',
+  styleUrl: './publication.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class PublicationComponent implements OnInit {
+  private readonly formBuilder = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly publishApi = inject(PublishPropertyApiService);
+  private readonly authApi = inject(AuthApiService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  readonly session = inject(AuthSessionService);
+  readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
+  readonly loading = signal(true);
+  readonly loadError = signal(false);
+  readonly saving = signal(false);
+  readonly publishing = signal(false);
+  readonly saveSucceeded = signal(false);
+  readonly submitError = signal(false);
+  readonly publicationError = signal(false);
+  readonly published = signal(false);
+  readonly completeness = signal<PropertyDraftCompleteness | null>(null);
+
+  private readonly draft = signal<PropertyDraftDetail | null>(null);
+  private draftId: number | null = null;
+
+  readonly form = this.formBuilder.nonNullable.group({
+    prix: [0, [Validators.required, Validators.min(1)]],
+    phoneNumber: ['', [Validators.pattern(/^\+?(?:[\s().-]*\d){7,15}[\s().-]*$/)]],
+  });
+
+  ngOnInit(): void {
+    this.loadPublication();
+  }
+
+  loadPublication(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    if (!Number.isInteger(id) || id <= 0) {
+      this.loading.set(false);
+      this.loadError.set(true);
+      return;
+    }
+
+    this.draftId = id;
+    this.loading.set(true);
+    this.loadError.set(false);
+
+    forkJoin({
+      draft: this.publishApi.getDraft(id),
+      completeness: this.publishApi.getCompleteness(id),
+    })
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.loading.set(false)),
+      )
+      .subscribe({
+        next: ({ draft, completeness }) => {
+          this.draft.set(draft);
+          this.completeness.set(completeness);
+          this.form.patchValue({
+            prix: draft.prix ?? 0,
+            phoneNumber: this.session.user()?.phoneNumber ?? '',
+          });
+        },
+        error: () => this.loadError.set(true),
+      });
+  }
+
+  saveDraft(): void {
+    this.persist(false);
+  }
+
+  publish(): void {
+    this.persist(true);
+  }
+
+  backToPresentation(): void {
+    if (this.draftId !== null) {
+      void this.router.navigate(['/publier-un-bien', this.draftId, 'presentation']);
+    }
+  }
+
+  cancel(): void {
+    void this.router.navigate(['/']);
+  }
+
+  hasPriceError(): boolean {
+    const control = this.form.controls.prix;
+    return control.touched && control.invalid;
+  }
+
+  hasPhoneError(error: 'required' | 'pattern'): boolean {
+    const control = this.form.controls.phoneNumber;
+    return control.touched && control.hasError(error);
+  }
+
+  missingFieldLabelKey(field: string): string {
+    return `publishProperty.publicationStep.readiness.fields.${field}`;
+  }
+
+  missingFieldStepKey(field: string): string {
+    if (field === 'typeBien' || field === 'typeTransaction') {
+      return 'publishProperty.progress.property';
+    }
+    if (field.startsWith('adresse.')) return 'publishProperty.progress.location';
+    if (field === 'surface') return 'publishProperty.progress.features';
+    if (field === 'titre' || field === 'description' || field === 'photos') {
+      return 'publishProperty.progress.presentation';
+    }
+    return 'publishProperty.progress.price';
+  }
+
+  private persist(publishAfterSave: boolean): void {
+    const draft = this.draft();
+    const id = this.draftId;
+    this.form.markAllAsTouched();
+    const phoneNumber = this.form.controls.phoneNumber.value.trim();
+    if (publishAfterSave && !phoneNumber) {
+      this.form.controls.phoneNumber.setErrors({ required: true });
+    }
+    if (draft === null || id === null || this.form.invalid || this.saving() || this.publishing()) {
+      return;
+    }
+
+    const user = this.session.user();
+    if (user === null) {
+      this.submitError.set(true);
+      return;
+    }
+
+    const { id: _id, cheminPeb: _cheminPeb, ...persistedValues } = draft;
+    const request: UpdatePropertyDraftRequest = {
+      ...persistedValues,
+      prix: this.form.controls.prix.value,
+    };
+    const profileRequest: UpdateProfileRequest = {
+      givenName: user.givenName?.trim() ?? '',
+      name: user.name?.trim() ?? '',
+      email: user.email.trim(),
+      phoneNumber: phoneNumber || null,
+    };
+
+    const activity = publishAfterSave ? this.publishing : this.saving;
+    activity.set(true);
+    this.saveSucceeded.set(false);
+    this.submitError.set(false);
+    this.publicationError.set(false);
+
+    this.publishApi
+      .updateDraft(id, request)
+      .pipe(
+        tap(() => this.draft.set({ ...draft, ...request })),
+        switchMap(() => this.authApi.updateProfile(profileRequest)),
+        tap((updatedUser) => this.session.updateCurrentUser(updatedUser)),
+        switchMap(() => this.publishApi.getCompleteness(id)),
+        tap((completeness) => this.completeness.set(completeness)),
+        switchMap((completeness) => {
+          if (!publishAfterSave) {
+            this.saveSucceeded.set(true);
+            return EMPTY;
+          }
+          if (!completeness.estComplet) {
+            this.publicationError.set(true);
+            return EMPTY;
+          }
+          return this.publishApi.publish(id);
+        }),
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => activity.set(false)),
+      )
+      .subscribe({
+        next: () => {
+          this.published.set(true);
+          void this.router.navigate(['/properties', id]);
+        },
+        error: (error: HttpErrorResponse) => {
+          const missing = error.error?.champsManquants;
+          if (Array.isArray(missing)) {
+            this.completeness.set({ estComplet: false, champsManquants: missing });
+            this.publicationError.set(true);
+          } else if (publishAfterSave) {
+            this.publicationError.set(true);
+          } else {
+            this.submitError.set(true);
+          }
+        },
+      });
+  }
+}

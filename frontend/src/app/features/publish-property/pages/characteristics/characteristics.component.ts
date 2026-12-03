@@ -1,0 +1,349 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { finalize, forkJoin, map, of, switchMap } from 'rxjs';
+
+import { PropertySearchOptionsService } from '../../../../shared/properties/data-access/property-search-options.service';
+import { PropertySearchOption } from '../../../../shared/properties/models/property-search-options.model';
+import {
+  PropertyDraftDetail,
+  PublishPropertyApiService,
+  UpdatePropertyDraftRequest,
+} from '../../data-access/publish-property-api.service';
+
+const MAX_PEB_FILE_SIZE = 10 * 1024 * 1024;
+
+const EQUIPMENTS = [
+  { key: 'garage', icon: 'garage' },
+  { key: 'parking', icon: 'local_parking' },
+  { key: 'jardin', icon: 'yard' },
+  { key: 'terrasse', icon: 'deck' },
+  { key: 'balcon', icon: 'balcony' },
+  { key: 'cave', icon: 'door_sliding' },
+  { key: 'grenier', icon: 'roofing' },
+  { key: 'ascenseur', icon: 'elevator' },
+  { key: 'piscine', icon: 'pool' },
+  { key: 'cheminee', icon: 'fireplace' },
+] as const;
+
+type EquipmentKey = (typeof EQUIPMENTS)[number]['key'];
+type CounterKey =
+  'nombreChambres' | 'nombreSallesDeBain' | 'nombreToilettes' | 'nombreEtages' | 'etage';
+
+@Component({
+  selector: 'app-publish-property-characteristics',
+  standalone: true,
+  imports: [ReactiveFormsModule, TranslatePipe],
+  templateUrl: './characteristics.component.html',
+  styleUrl: './characteristics.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class CharacteristicsComponent implements OnInit {
+  private readonly formBuilder = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly publishApi = inject(PublishPropertyApiService);
+  private readonly optionsService = inject(PropertySearchOptionsService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
+  readonly equipments = EQUIPMENTS;
+  readonly pebs = signal<PropertySearchOption[]>([]);
+  readonly states = signal<PropertySearchOption[]>([]);
+  readonly heatingTypes = signal<PropertySearchOption[]>([]);
+  readonly loading = signal(true);
+  readonly loadError = signal(false);
+  readonly saving = signal(false);
+  readonly saveSucceeded = signal(false);
+  readonly submitError = signal(false);
+  readonly continuing = signal(false);
+  readonly selectedPebFile = signal<File | null>(null);
+  readonly existingPebFileName = signal<string | null>(null);
+  readonly fileErrorKey = signal<string | null>(null);
+
+  private readonly draft = signal<PropertyDraftDetail | null>(null);
+  private draftId: number | null = null;
+
+  readonly form = this.formBuilder.group({
+    surfaceHabitable: this.formBuilder.control<number | null>(null, [
+      Validators.required,
+      Validators.min(1),
+    ]),
+    surfaceTerrain: this.formBuilder.control<number | null>(null, Validators.min(0)),
+    surfaceTerrasse: this.formBuilder.control<number | null>(null, Validators.min(0)),
+    surfaceJardin: this.formBuilder.control<number | null>(null, Validators.min(0)),
+    nombreChambres: this.formBuilder.nonNullable.control(0, Validators.min(0)),
+    nombreSallesDeBain: this.formBuilder.nonNullable.control(0, Validators.min(0)),
+    nombreToilettes: this.formBuilder.nonNullable.control(0, Validators.min(0)),
+    nombreEtages: this.formBuilder.nonNullable.control(0, Validators.min(0)),
+    etage: this.formBuilder.control<number | null>(null, Validators.min(0)),
+    garage: this.formBuilder.nonNullable.control(false),
+    parking: this.formBuilder.nonNullable.control(false),
+    jardin: this.formBuilder.nonNullable.control(false),
+    terrasse: this.formBuilder.nonNullable.control(false),
+    balcon: this.formBuilder.nonNullable.control(false),
+    cave: this.formBuilder.nonNullable.control(false),
+    grenier: this.formBuilder.nonNullable.control(false),
+    ascenseur: this.formBuilder.nonNullable.control(false),
+    piscine: this.formBuilder.nonNullable.control(false),
+    cheminee: this.formBuilder.nonNullable.control(false),
+    anneeConstruction: this.formBuilder.control<number | null>(null, [
+      Validators.min(1),
+      Validators.max(new Date().getFullYear()),
+    ]),
+    etatId: this.formBuilder.control<number | null>(null),
+    typeChauffageId: this.formBuilder.control<number | null>(null),
+    pebBienId: this.formBuilder.control<number | null>(null),
+    consommationEnergie: this.formBuilder.control<number | null>(null, [
+      Validators.required,
+      Validators.min(0),
+    ]),
+    numeroPeb: ['', Validators.maxLength(100)],
+  });
+
+  ngOnInit(): void {
+    this.loadDraft();
+  }
+
+  loadDraft(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    if (!Number.isInteger(id) || id <= 0) {
+      this.loading.set(false);
+      this.loadError.set(true);
+      return;
+    }
+
+    this.draftId = id;
+    this.loading.set(true);
+    this.loadError.set(false);
+
+    forkJoin({
+      draft: this.publishApi.getDraft(id),
+      options: this.optionsService.getOptions(),
+    })
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.loading.set(false)),
+      )
+      .subscribe({
+        next: ({ draft, options }) => {
+          this.draft.set(draft);
+          this.pebs.set(options.pebs);
+          this.states.set(options.etats);
+          this.heatingTypes.set(options.typesChauffage ?? []);
+          this.existingPebFileName.set(this.fileNameFromPath(draft.cheminPeb));
+          this.form.patchValue({
+            surfaceHabitable: draft.surfaceHabitable ?? null,
+            surfaceTerrain: draft.surfaceTerrain ?? null,
+            surfaceTerrasse: draft.surfaceTerrasse ?? null,
+            surfaceJardin: draft.surfaceJardin ?? null,
+            nombreChambres: draft.nombreChambres ?? 0,
+            nombreSallesDeBain: draft.nombreSallesDeBain ?? 0,
+            nombreToilettes: draft.nombreToilettes ?? 0,
+            nombreEtages: draft.nombreEtages ?? 0,
+            etage: draft.etage ?? null,
+            garage: draft.garage ?? false,
+            parking: draft.parking ?? false,
+            jardin: draft.jardin ?? false,
+            terrasse: draft.terrasse ?? false,
+            balcon: draft.balcon ?? false,
+            cave: draft.cave ?? false,
+            grenier: draft.grenier ?? false,
+            ascenseur: draft.ascenseur ?? false,
+            piscine: draft.piscine ?? false,
+            cheminee: draft.cheminee ?? false,
+            anneeConstruction: draft.anneeConstruction ?? null,
+            etatId: draft.etatId ?? null,
+            typeChauffageId: draft.typeChauffageId ?? null,
+            pebBienId: draft.pebBienId ?? null,
+            consommationEnergie: draft.consommationEnergie ?? null,
+            numeroPeb: draft.numeroPeb ?? '',
+          });
+        },
+        error: () => this.loadError.set(true),
+      });
+  }
+
+  hasError(controlName: keyof typeof this.form.controls, error: string): boolean {
+    const control = this.form.controls[controlName];
+    return control.touched && control.hasError(error);
+  }
+
+  adjustCounter(controlName: CounterKey, delta: number): void {
+    const control = this.form.controls[controlName];
+    control.setValue(Math.max(0, (control.value ?? 0) + delta));
+    control.markAsDirty();
+    this.resetSaveState();
+  }
+
+  selectPeb(id: number): void {
+    this.form.controls.pebBienId.setValue(id);
+    this.form.controls.pebBienId.markAsDirty();
+    this.resetSaveState();
+  }
+
+  selectedEquipmentCount(): number {
+    return this.equipments.filter((equipment) => this.form.controls[equipment.key].value).length;
+  }
+
+  selectedPebLabel(): string | null {
+    const selectedId = this.form.controls.pebBienId.value;
+    return this.pebs().find((peb) => peb.id === selectedId)?.libelle ?? null;
+  }
+
+  pebClass(label: string): string {
+    return `peb-option--${label
+      .toLowerCase()
+      .replace(/\+/g, 'plus')
+      .replace(/[^a-z0-9]/g, '')}`;
+  }
+
+  onPebFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0] ?? null;
+    this.fileErrorKey.set(null);
+
+    if (file === null) {
+      this.selectedPebFile.set(null);
+      return;
+    }
+
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    if (!isPdf) {
+      this.selectedPebFile.set(null);
+      this.fileErrorKey.set('publishProperty.featuresStep.errors.pebFormat');
+      input.value = '';
+      return;
+    }
+
+    if (file.size > MAX_PEB_FILE_SIZE) {
+      this.selectedPebFile.set(null);
+      this.fileErrorKey.set('publishProperty.featuresStep.errors.pebSize');
+      input.value = '';
+      return;
+    }
+
+    this.selectedPebFile.set(file);
+    this.resetSaveState();
+  }
+
+  cancel(): void {
+    void this.router.navigate(['/']);
+  }
+
+  backToLocation(): void {
+    if (this.draftId !== null) {
+      void this.router.navigate(['/publier-un-bien', this.draftId, 'localisation']);
+    }
+  }
+
+  saveDraft(continueAfterSave = false): void {
+    const draft = this.draft();
+    const id = this.draftId;
+
+    this.form.markAllAsTouched();
+    if (draft === null || id === null || this.form.invalid || this.saving()) {
+      return;
+    }
+
+    const updateRequest = this.toUpdateRequest(draft);
+    const selectedFile = this.selectedPebFile();
+    this.saving.set(true);
+    this.continuing.set(continueAfterSave);
+    this.saveSucceeded.set(false);
+    this.submitError.set(false);
+
+    this.publishApi
+      .updateDraft(id, updateRequest)
+      .pipe(
+        switchMap(() =>
+          selectedFile === null
+            ? of(null)
+            : this.publishApi.uploadPeb(id, selectedFile).pipe(map((response) => response.url)),
+        ),
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          this.saving.set(false);
+          this.continuing.set(false);
+        }),
+      )
+      .subscribe({
+        next: (pebPath) => {
+          this.draft.set({
+            ...draft,
+            ...updateRequest,
+            cheminPeb: pebPath ?? draft.cheminPeb,
+          });
+          if (selectedFile !== null) {
+            this.existingPebFileName.set(selectedFile.name);
+            this.selectedPebFile.set(null);
+          }
+          this.saveSucceeded.set(true);
+          if (continueAfterSave) {
+            void this.router.navigate(['/publier-un-bien', id, 'presentation']);
+          }
+        },
+        error: () => this.submitError.set(true),
+      });
+  }
+
+  equipmentLabelKey(key: EquipmentKey): string {
+    return `publishProperty.featuresStep.equipments.items.${key}`;
+  }
+
+  private resetSaveState(): void {
+    this.saveSucceeded.set(false);
+    this.submitError.set(false);
+  }
+
+  private toUpdateRequest(draft: PropertyDraftDetail): UpdatePropertyDraftRequest {
+    const values = this.form.getRawValue();
+    const { id: _id, cheminPeb: _cheminPeb, ...persistedValues } = draft;
+
+    return {
+      ...persistedValues,
+      surfaceHabitable: values.surfaceHabitable,
+      surfaceTerrain: values.surfaceTerrain,
+      surfaceTerrasse: values.surfaceTerrasse,
+      surfaceJardin: values.surfaceJardin,
+      nombreChambres: values.nombreChambres,
+      nombreSallesDeBain: values.nombreSallesDeBain,
+      nombreToilettes: values.nombreToilettes,
+      nombreEtages: values.nombreEtages,
+      etage: values.etage,
+      garage: values.garage,
+      parking: values.parking,
+      jardin: values.jardin,
+      terrasse: values.terrasse,
+      balcon: values.balcon,
+      cave: values.cave,
+      grenier: values.grenier,
+      ascenseur: values.ascenseur,
+      piscine: values.piscine,
+      cheminee: values.cheminee,
+      anneeConstruction: values.anneeConstruction,
+      etatId: values.etatId,
+      typeChauffageId: values.typeChauffageId,
+      pebBienId: values.pebBienId,
+      consommationEnergie: values.consommationEnergie,
+      numeroPeb: (values.numeroPeb ?? '').trim() || null,
+    };
+  }
+
+  private fileNameFromPath(path: string | null | undefined): string | null {
+    if (!path) {
+      return null;
+    }
+
+    return path.split(/[\\/]/).pop() ?? null;
+  }
+}

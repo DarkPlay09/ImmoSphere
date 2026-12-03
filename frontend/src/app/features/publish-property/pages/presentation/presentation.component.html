@@ -1,0 +1,341 @@
+<main class="publish-page">
+  <nav class="stepper" [attr.aria-label]="'publishProperty.progress.label' | translate">
+    @for (step of steps; track step; let index = $index) {
+      <div
+        class="stepper__item"
+        [class.stepper__item--complete]="index < 3"
+        [class.stepper__item--active]="index === 3"
+      >
+        <span class="stepper__number material-symbols-outlined">
+          {{ index < 3 ? 'check' : index + 1 }}
+        </span>
+        <span class="stepper__label">{{ 'publishProperty.progress.' + step | translate }}</span>
+      </div>
+      @if (index < steps.length - 1) {
+        <span class="stepper__line" [class.stepper__line--complete]="index < 3"></span>
+      }
+    }
+  </nav>
+
+  <div class="workspace">
+    @if (loading()) {
+      <div class="state-card" role="status">
+        <span class="material-symbols-outlined state-card__spinner" aria-hidden="true"
+          >progress_activity</span
+        >
+        <p>{{ 'publishProperty.presentationStep.states.loading' | translate }}</p>
+      </div>
+    } @else if (loadError()) {
+      <div class="state-card state-card--error" role="alert">
+        <span class="material-symbols-outlined" aria-hidden="true">error</span>
+        {{ 'publishProperty.presentationStep.states.loadError' | translate }}
+        <button type="button" class="link-button" (click)="loadPresentation()">
+          {{ 'publishProperty.actions.retry' | translate }}
+        </button>
+      </div>
+    } @else {
+      <header class="page-heading">
+        <p class="eyebrow">{{ 'publishProperty.presentationStep.eyebrow' | translate }}</p>
+        <h1>{{ 'publishProperty.presentationStep.title' | translate }}</h1>
+        <p>{{ 'publishProperty.presentationStep.subtitle' | translate }}</p>
+      </header>
+
+      <form [formGroup]="form" (ngSubmit)="saveDraft()" novalidate>
+        <section class="form-card" aria-labelledby="presentation-heading">
+          <div class="form-card__heading">
+            <div>
+              <span class="section-icon material-symbols-outlined" aria-hidden="true">title</span>
+              <div>
+                <h2 id="presentation-heading">
+                  {{ 'publishProperty.presentationStep.information.title' | translate }}
+                </h2>
+              </div>
+            </div>
+            <small>* {{ 'publishProperty.presentationStep.required' | translate }}</small>
+          </div>
+
+          <label class="field">
+            <span class="field__header">
+              <span>{{ 'publishProperty.presentationStep.information.adTitle' | translate }}</span>
+              <small>{{ form.controls.titre.value.length }} / 150</small>
+            </span>
+            <input
+              type="text"
+              formControlName="titre"
+              maxlength="150"
+              [placeholder]="
+                'publishProperty.presentationStep.information.adTitlePlaceholder' | translate
+              "
+            />
+            <small class="field__hint">
+              <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>
+              {{ 'publishProperty.presentationStep.information.adTitleHint' | translate }}
+            </small>
+            @if (hasError('titre', 'required')) {
+              <small class="field__error">{{
+                'publishProperty.presentationStep.errors.required' | translate
+              }}</small>
+            }
+          </label>
+        </section>
+
+        <section class="form-card" aria-labelledby="description-heading">
+          <div class="form-card__heading">
+            <div>
+              <span class="section-icon material-symbols-outlined" aria-hidden="true"
+                >description</span
+              >
+              <div>
+                <h2 id="description-heading">
+                  {{ 'publishProperty.presentationStep.description.title' | translate }}
+                </h2>
+              </div>
+            </div>
+            <small>{{ form.controls.description.value.length }} / 5000</small>
+          </div>
+          <label class="field">
+            <textarea
+              formControlName="description"
+              rows="7"
+              maxlength="5000"
+              [placeholder]="'publishProperty.presentationStep.description.placeholder' | translate"
+            ></textarea>
+            <small class="writing-tip">
+              <span class="material-symbols-outlined" aria-hidden="true">info</span>
+              <span
+                ><strong>{{
+                  'publishProperty.presentationStep.description.tipTitle' | translate
+                }}</strong>
+                {{ 'publishProperty.presentationStep.description.tip' | translate }}</span
+              >
+            </small>
+            @if (hasError('description', 'required') || hasError('description', 'minlength')) {
+              <small class="field__error">{{
+                'publishProperty.presentationStep.errors.description' | translate
+              }}</small>
+            }
+          </label>
+        </section>
+
+        <section class="form-card" aria-labelledby="photos-heading">
+          <div class="form-card__heading form-card__heading--media">
+            <div>
+              <span class="section-icon material-symbols-outlined" aria-hidden="true"
+                >add_a_photo</span
+              >
+              <div>
+                <h2 id="photos-heading">
+                  {{ 'publishProperty.presentationStep.photos.title' | translate }}
+                </h2>
+                <p>{{ 'publishProperty.presentationStep.photos.subtitle' | translate }}</p>
+              </div>
+            </div>
+            <small>{{ photos().length }} / {{ maxPhotos }}</small>
+          </div>
+
+          <label
+            class="drop-zone"
+            [class.drop-zone--disabled]="uploadingPhotos() || photos().length >= maxPhotos"
+            (dragover)="$event.preventDefault()"
+            (drop)="onPhotoDrop($event)"
+          >
+            <input
+              type="file"
+              multiple
+              accept="image/jpeg,image/png,image/webp"
+              (change)="onPhotoInput($event)"
+              [disabled]="uploadingPhotos() || photos().length >= maxPhotos"
+            />
+            <span class="drop-zone__icon material-symbols-outlined" aria-hidden="true"
+              >add_a_photo</span
+            >
+            <strong>
+              {{
+                (uploadingPhotos()
+                  ? 'publishProperty.presentationStep.photos.uploading'
+                  : 'publishProperty.presentationStep.photos.add'
+                ) | translate
+              }}
+            </strong>
+            <span>{{ 'publishProperty.presentationStep.photos.dropHint' | translate }}</span>
+            <small>{{ 'publishProperty.presentationStep.photos.formatHint' | translate }}</small>
+          </label>
+
+          @if (photos().length > 0) {
+            <p class="reorder-hint">
+              <span class="material-symbols-outlined" aria-hidden="true">drag_indicator</span>
+              {{ 'publishProperty.presentationStep.photos.reorderHint' | translate }}
+            </p>
+            <div class="media-grid">
+              @for (photo of photos(); track photo.id; let index = $index) {
+                <article
+                  class="media-card"
+                  [class.media-card--main]="index === 0"
+                  draggable="true"
+                  (dragstart)="startPhotoDrag(photo.id)"
+                  (dragover)="$event.preventDefault()"
+                  (drop)="dropPhoto(photo.id)"
+                >
+                  <img [src]="photoUrl(photo)" [alt]="photo.texteAlternatif" />
+                  <div class="media-card__shade"></div>
+                  @if (index === 0) {
+                    <span class="main-badge">
+                      <span class="material-symbols-outlined" aria-hidden="true">star</span>
+                      {{ 'publishProperty.presentationStep.photos.main' | translate }}
+                    </span>
+                  } @else {
+                    <button type="button" class="main-action" (click)="setMainPhoto(photo)">
+                      {{ 'publishProperty.presentationStep.photos.setMain' | translate }}
+                    </button>
+                  }
+                  <span class="media-card__order">{{ index + 1 }}/{{ photos().length }}</span>
+                  <span class="media-card__label">{{
+                    photo.texteAlternatif ||
+                      ('publishProperty.presentationStep.photos.photo' | translate)
+                  }}</span>
+                  <button
+                    type="button"
+                    class="icon-action"
+                    [attr.aria-label]="'publishProperty.presentationStep.photos.delete' | translate"
+                    [disabled]="deletingMediaId() === photo.id"
+                    (click)="deletePhoto(photo.id)"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                  </button>
+                </article>
+              }
+            </div>
+          }
+        </section>
+
+        <section class="tour-card" aria-labelledby="tour-heading">
+          <div class="tour-card__heading">
+            <div class="tour-card__title">
+              <span class="material-symbols-outlined" aria-hidden="true">360</span>
+              <h2 id="tour-heading">
+                {{ 'publishProperty.presentationStep.tour.title' | translate }}
+              </h2>
+              <span class="optional-badge">{{
+                'publishProperty.presentationStep.optional' | translate
+              }}</span>
+            </div>
+            <span class="exclusive-badge">
+              <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+              {{ 'publishProperty.presentationStep.tour.exclusive' | translate }}
+            </span>
+          </div>
+          <p>{{ 'publishProperty.presentationStep.tour.subtitle' | translate }}</p>
+
+          <div class="tour-card__content">
+            <div class="tour-preview">
+              <span class="material-symbols-outlined" aria-hidden="true">360</span>
+              <strong>{{ 'publishProperty.presentationStep.tour.interactive' | translate }}</strong>
+            </div>
+            <div class="tour-copy">
+              <ul>
+                <li>
+                  <span class="material-symbols-outlined">explore</span
+                  >{{ 'publishProperty.presentationStep.tour.benefitExplore' | translate }}
+                </li>
+                <li>
+                  <span class="material-symbols-outlined">near_me</span
+                  >{{ 'publishProperty.presentationStep.tour.benefitMove' | translate }}
+                </li>
+                <li>
+                  <span class="material-symbols-outlined">devices</span
+                  >{{ 'publishProperty.presentationStep.tour.benefitDevices' | translate }}
+                </li>
+              </ul>
+              <label class="button button--tour">
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  (change)="onTourInput($event)"
+                  [disabled]="uploadingTour()"
+                />
+                <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
+                {{
+                  (uploadingTour()
+                    ? 'publishProperty.presentationStep.tour.uploading'
+                    : 'publishProperty.presentationStep.tour.import'
+                  ) | translate
+                }}
+              </label>
+              <small>{{ 'publishProperty.presentationStep.tour.formatHint' | translate }}</small>
+            </div>
+          </div>
+
+          @if (tours().length > 0) {
+            <div class="tour-list">
+              @for (tour of tours(); track tour.id) {
+                <article class="tour-item">
+                  <img [src]="tourUrl(tour)" [alt]="tour.texteAlternatif" />
+                  <div>
+                    <strong>{{ tour.libelle }}</strong>
+                    <span>{{ 'publishProperty.presentationStep.tour.ready' | translate }}</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="icon-action icon-action--light"
+                    (click)="deleteTour(tour.id)"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                  </button>
+                </article>
+              }
+            </div>
+          }
+        </section>
+
+        @if (mediaErrorKey()) {
+          <p class="feedback feedback--error" role="alert">
+            <span class="material-symbols-outlined" aria-hidden="true">error</span>
+            {{ mediaErrorKey()! | translate }}
+          </p>
+        }
+        @if (submitError()) {
+          <p class="feedback feedback--error" role="alert">
+            <span class="material-symbols-outlined" aria-hidden="true">error</span>
+            {{ 'publishProperty.states.saveError' | translate }}
+          </p>
+        }
+        @if (saveSucceeded()) {
+          <p class="feedback feedback--success" role="status">
+            <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+            {{ 'publishProperty.presentationStep.states.saved' | translate }}
+          </p>
+        }
+
+        <footer class="form-actions">
+          <div class="form-actions__left">
+            <button type="button" class="button button--ghost" (click)="cancel()">
+              {{ 'publishProperty.actions.cancel' | translate }}
+            </button>
+            <button type="button" class="button button--back" (click)="backToCharacteristics()">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+              {{ 'publishProperty.presentationStep.actions.back' | translate }}
+            </button>
+          </div>
+          <div class="form-actions__right">
+            <button type="submit" class="button button--secondary" [disabled]="saving()">
+              <span class="material-symbols-outlined" aria-hidden="true">save</span>
+              {{
+                (saving() ? 'publishProperty.actions.saving' : 'publishProperty.actions.save')
+                  | translate
+              }}
+            </button>
+            <button
+              type="button"
+              class="button button--primary"
+              [disabled]="saving()"
+              (click)="saveDraft(true)"
+            >
+              {{ 'publishProperty.presentationStep.actions.continue' | translate }}
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </footer>
+      </form>
+    }
+  </div>
+</main>

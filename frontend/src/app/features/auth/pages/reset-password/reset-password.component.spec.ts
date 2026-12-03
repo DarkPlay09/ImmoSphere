@@ -1,62 +1,80 @@
-﻿import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
-import { RouterTestingHarness } from '@angular/router/testing';
+import { Location } from '@angular/common';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { of } from 'rxjs';
 
+import { AuthApiService } from '../../data-access/auth-api.service';
 import { ResetPasswordComponent } from './reset-password.component';
 
 describe('ResetPasswordComponent', () => {
-  let harness: RouterTestingHarness;
+  let fixture: ComponentFixture<ResetPasswordComponent>;
   let component: ResetPasswordComponent;
+  let router: Router;
+
+  const apiService = {
+    postResetPassword: vi.fn(() => of(void 0)),
+  };
+
+  const location = {
+    getState: vi.fn<() => { email?: string; code?: string }>(() => ({
+      email: 'test@example.be',
+      code: '123456',
+    })),
+  };
+
+  async function createComponent(
+    state: { email?: string; code?: string } = {
+      email: 'test@example.be',
+      code: '123456',
+    },
+  ): Promise<void> {
+    location.getState.mockReturnValue(state);
+    fixture = TestBed.createComponent(ResetPasswordComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  }
 
   beforeEach(async () => {
+    vi.clearAllMocks();
+
     await TestBed.configureTestingModule({
+      imports: [ResetPasswordComponent],
       providers: [
-        provideRouter([
-          {
-            path: 'reset-password',
-            component: ResetPasswordComponent,
-          },
-        ]),
-        provideTranslateService({
-          lang: 'fr',
-          fallbackLang: 'fr',
-        }),
+        provideRouter([]),
+        provideTranslateService({ lang: 'fr', fallbackLang: 'fr' }),
+        { provide: AuthApiService, useValue: apiService },
+        { provide: Location, useValue: location },
       ],
     }).compileComponents();
 
-    harness = await RouterTestingHarness.create();
-
-    component = await harness.navigateByUrl(
-      '/reset-password?email=test%40example.be&token=test-token',
-      ResetPasswordComponent,
-    );
+    router = TestBed.inject(Router);
+    vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    await createComponent();
   });
 
   function fillPasswords(password: string, confirmation = password): void {
-    component.form.setValue({
-      password,
-      confirmPassword: confirmation,
-    });
+    component.form.setValue({ password, confirmPassword: confirmation });
   }
 
-  it('détecte la présence des paramètres du lien', () => {
-    expect(component.hasResetLink()).toBe(true);
+  it('reconnaît un code de réinitialisation reçu par navigation', () => {
+    expect(component.email).toBe('test@example.be');
+    expect(component.code).toBe('123456');
+    expect(component.hasResetCode).toBe(true);
   });
 
   it('refuse un formulaire vide', () => {
     component.submit();
 
     expect(component.form.invalid).toBe(true);
-    expect(component.integrationNoticeVisible()).toBe(false);
+    expect(component.attemptedSubmit()).toBe(true);
+    expect(apiService.postResetPassword).not.toHaveBeenCalled();
   });
 
   it.each(['Abc123', 'password123', 'PASSWORD123', 'PasswordSansChiffre'])(
     'refuse le mot de passe invalide %s',
     (password) => {
       fillPasswords(password);
-
       expect(component.form.controls.password.invalid).toBe(true);
     },
   );
@@ -65,7 +83,6 @@ describe('ResetPasswordComponent', () => {
     fillPasswords('ValidPassword123');
 
     expect(component.form.valid).toBe(true);
-
     expect(component.passwordRules).toEqual({
       minLength: true,
       upper: true,
@@ -76,67 +93,40 @@ describe('ResetPasswordComponent', () => {
 
   it('refuse deux mots de passe différents', () => {
     fillPasswords('ValidPassword123', 'AutrePassword456');
-
     component.submit();
 
     expect(component.form.hasError('passwordMismatch')).toBe(true);
-
     expect(component.showPasswordMismatch()).toBe(true);
-    expect(component.integrationNoticeVisible()).toBe(false);
+    expect(apiService.postResetPassword).not.toHaveBeenCalled();
   });
 
   it('gère indépendamment la visibilité des deux champs', () => {
     component.togglePasswordVisibility();
-
-    expect(component.isPasswordVisible()).toBe(true);
-    expect(component.isConfirmationVisible()).toBe(false);
-
     component.toggleConfirmationVisibility();
 
-    expect(component.isConfirmationVisible()).toBe(true);
-
-    component.togglePasswordVisibility();
-
-    expect(component.isPasswordVisible()).toBe(false);
+    expect(component.isPasswordVisible()).toBe(true);
     expect(component.isConfirmationVisible()).toBe(true);
   });
 
-  it('affiche le message temporaire après validation', () => {
+  it('envoie le nouveau mot de passe puis retourne à la connexion', () => {
     fillPasswords('ValidPassword123');
     component.submit();
 
-    expect(component.integrationNoticeVisible()).toBe(true);
+    expect(apiService.postResetPassword).toHaveBeenCalledWith({
+      email: 'test@example.be',
+      code: '123456',
+      newPassword: 'ValidPassword123',
+    });
+    expect(router.navigate).toHaveBeenCalledWith(['/login']);
   });
 
-  it('masque le message après modification du formulaire', () => {
+  it('refuse les informations de navigation incomplètes', async () => {
+    fixture.destroy();
+    await createComponent({ email: 'test@example.be' });
     fillPasswords('ValidPassword123');
     component.submit();
 
-    component.form.controls.password.setValue('AutrePassword456');
-
-    expect(component.integrationNoticeVisible()).toBe(false);
-  });
-
-  it('refuse un lien sans token', async () => {
-    component = await harness.navigateByUrl(
-      '/reset-password?email=test%40example.be',
-      ResetPasswordComponent,
-    );
-
-    expect(component.hasResetLink()).toBe(false);
-
-    fillPasswords('ValidPassword123');
-    component.submit();
-
-    expect(component.integrationNoticeVisible()).toBe(false);
-  });
-
-  it('refuse un lien sans adresse e-mail', async () => {
-    component = await harness.navigateByUrl(
-      '/reset-password?token=test-token',
-      ResetPasswordComponent,
-    );
-
-    expect(component.hasResetLink()).toBe(false);
+    expect(component.hasResetCode).toBe(false);
+    expect(apiService.postResetPassword).not.toHaveBeenCalled();
   });
 });

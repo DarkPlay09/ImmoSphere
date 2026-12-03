@@ -1,4 +1,4 @@
-import { Component, computed, inject, output, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { finalize } from 'rxjs';
@@ -8,7 +8,6 @@ import { AuthSessionService } from '../../../features/auth/data-access/auth-sess
 import { NAVBAR_LINKS } from './data/navbar-links.data';
 import { PropertyFavoritesStore } from '../../../shared/properties/data-access/property-favorites.store';
 import { AccountMenuComponent } from '../../../shared/auth/components/account-menu/account-menu.component';
-
 
 @Component({
   selector: 'app-navbar',
@@ -36,7 +35,6 @@ export class NavbarComponent {
   // Menu mobile
   readonly isMobileMenuOpen = signal(false);
 
-  readonly publishRequested = output<void>();
   readonly navigationLinks = NAVBAR_LINKS;
 
   readonly favoritesCount = this.favoritesStore.count;
@@ -102,6 +100,11 @@ export class NavbarComponent {
   goToLogin(): void {
     this.closeMobileMenu();
     void this.router.navigate(['/login']);
+  }
+
+  goToPublishProperty(): void {
+    this.closeMobileMenu();
+    void this.router.navigate(['/publier-un-bien']);
   }
 
   retrySession(): void {

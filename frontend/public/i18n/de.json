@@ -29,6 +29,322 @@
     "openMenu": "Navigationsmenü öffnen",
     "closeMenu": "Navigationsmenü schließen"
   },
+  "publishProperty": {
+    "progress": {
+      "label": "Veröffentlichungsschritte",
+      "property": "Immobilie",
+      "location": "Standort",
+      "features": "Merkmale",
+      "presentation": "Präsentation",
+      "price": "Preis & Veröffentlichung"
+    },
+    "eyebrow": "SCHRITT 01 · TYP & TRANSAKTION",
+    "title": "Beginnen wir mit Ihrer Immobilie",
+    "subtitle": "Wählen Sie die Transaktion und die Immobilie, die Sie auf ImmoSphere Belgien anbieten möchten.",
+    "singleChoice": "Einzelauswahl",
+    "transaction": {
+      "title": "Was ist Ihr Vorhaben?",
+      "sell": {
+        "title": "Verkaufen",
+        "description": "Bieten Sie Ihre Immobilie zum Festkauf oder unter auflösender Bedingung an."
+      },
+      "rent": {
+        "title": "Vermieten",
+        "description": "Bieten Sie Ihre Immobilie zur Wohn-, Studenten- oder Gewerbemiete an."
+      },
+      "lifeAnnuity": {
+        "title": "Leibrente",
+        "description": "Bieten Sie eine bewohnte oder freie Leibrententransaktion mit notarieller Rente an."
+      },
+      "other": {
+        "title": "Anderes Vorhaben",
+        "description": "Wählen Sie diesen Transaktionstyp für Ihre Anzeige."
+      }
+    },
+    "property": {
+      "title": "Welche Art von Immobilie möchten Sie veröffentlichen?",
+      "subtitle": "Wählen Sie die wichtigste Katasterkategorie Ihrer Immobilie.",
+      "house": { "title": "Haus", "description": "Herrenhaus, Etagenhaus, Bauernhaus..." },
+      "apartment": { "title": "Wohnung", "description": "Duplex, Triplex, Penthouse, Loft..." },
+      "studio": {
+        "title": "Studio",
+        "description": "Studentenzimmer, Stadtwohnung, ein Zimmer..."
+      },
+      "villa": { "title": "Villa", "description": "Prestigeobjekt, freistehend mit Garten..." },
+      "land": { "title": "Grundstück", "description": "Bauland, Parzellierung, Obstgarten..." },
+      "commercial": {
+        "title": "Gewerbe & Büro",
+        "description": "Ladenlokal, Praxis, Büroräume..."
+      },
+      "other": {
+        "title": "Andere Immobilie",
+        "description": "Wählen Sie diese Immobilienkategorie."
+      }
+    },
+    "configuration": {
+      "badge": "BELGISCHE BESONDERHEIT",
+      "title": "Fassadenkonfiguration (empfohlen)",
+      "description": "Diese Angabe verbessert die Relevanz der Filter und Suchanfragen."
+    },
+    "actions": {
+      "cancel": "Abbrechen",
+      "save": "Entwurf speichern",
+      "saving": "Speichern...",
+      "continue": "Weiter zum Standort",
+      "retry": "Erneut versuchen"
+    },
+    "states": {
+      "loading": "Immobilientypen werden geladen...",
+      "loadError": "Die verfügbaren Optionen konnten nicht geladen werden.",
+      "saved": "Ihr Entwurf wurde gespeichert.",
+      "saveError": "Der Entwurf konnte nicht gespeichert werden. Prüfen Sie Verbindung und Sitzung."
+    },
+    "locationStep": {
+      "eyebrow": "SCHRITT 02 · STANDORT & GEOLOKALISIERUNG",
+      "title": "Wo befindet sich Ihre Immobilie?",
+      "subtitle": "Geben Sie die Adresse ein, um die Immobilie genau zu lokalisieren und belgische Katasterdaten abzugleichen.",
+      "address": {
+        "title": "Adresse der Immobilie",
+        "requiredHint": "* Pflichtfelder",
+        "street": "Straße",
+        "number": "Nummer",
+        "box": "Zusatz / Briefkasten (optional)",
+        "boxPlaceholder": "Z. B. B12 (optional)",
+        "postcode": "Postleitzahl",
+        "city": "Stadt / Gemeinde",
+        "province": "Provinz",
+        "provincePlaceholder": "Provinz auswählen"
+      },
+      "privacy": {
+        "title": "Vertraulichkeit der Adresse",
+        "subtitle": "Bestimmen Sie, wie Ihre Immobilie auf öffentlichen Portalen und für Interessenten erscheint.",
+        "recommended": "Empfohlen",
+        "approximate": {
+          "title": "Ungefähre Adresse",
+          "description": "Auf der öffentlichen Karte werden nur das Viertel und ein ungefährer Radius von 200 m angezeigt.",
+          "note": "Schutz der Privatsphäre gewährleistet"
+        },
+        "exact": {
+          "title": "Genaue und vollständige Adresse",
+          "description": "Hausnummer und Straße sind direkt in den Suchergebnissen sichtbar.",
+          "note": "Auf Google Maps und Waze sichtbar"
+        }
+      },
+      "actions": {
+        "back": "Zurück zum Immobilientyp",
+        "continue": "Weiter zu den Eigenschaften"
+      },
+      "errors": {
+        "required": "Dieses Feld ist erforderlich.",
+        "postcode": "Geben Sie eine vierstellige belgische Postleitzahl ein."
+      },
+      "states": {
+        "loading": "Entwurf wird geladen...",
+        "loadError": "Dieser Entwurf konnte nicht geladen werden.",
+        "saved": "Der Standort der Immobilie wurde gespeichert."
+      }
+    },
+    "featuresStep": {
+      "eyebrow": "SCHRITT 03 · EIGENSCHAFTEN",
+      "title": "Beschreiben Sie die Eigenschaften Ihrer Immobilie",
+      "subtitle": "Geben Sie Flächen, Räume und Ausstattungen an, damit Interessenten das Potenzial Ihrer Immobilie einschätzen können.",
+      "required": "Pflichtfeld",
+      "optionalChoice": "Nicht angegeben",
+      "surfaces": {
+        "title": "Flächen und Abmessungen",
+        "subtitle": "Brutto-Innen- und Außenflächen in Quadratmetern (m²)",
+        "living": "Netto-Wohnfläche",
+        "livingHint": "Gemäß offiziellem Energieausweis",
+        "land": "Grundstücksfläche",
+        "landHint": "Katasterfläche des Grundstücks",
+        "terrace": "Terrassenfläche (optional)",
+        "garden": "Gartenfläche (optional)"
+      },
+      "rooms": {
+        "title": "Räume und Aufteilung",
+        "subtitle": "Erfassen Sie alle verfügbaren Funktionsräume",
+        "bedrooms": "Schlafzimmer",
+        "bathrooms": "Badezimmer",
+        "toilets": "Toiletten (WC)",
+        "totalLevels": "Anzahl der Etagen",
+        "totalLevelsInfo": "Gesamtzahl der Etagen der Immobilie oder des Gebäudes.",
+        "floor": "Etage der Immobilie",
+        "floorInfo": "Die genaue Etage, in der sich die Wohnung befindet. Das Erdgeschoss entspricht Etage 0."
+      },
+      "equipments": {
+        "title": "Ausstattung und Einrichtungen",
+        "subtitle": "Wählen Sie die vorhandenen Ausstattungen und Nebengebäude",
+        "selected": "ausgewählt",
+        "items": {
+          "garage": "Garage",
+          "parking": "Stellplatz",
+          "jardin": "Garten",
+          "terrasse": "Terrasse",
+          "balcon": "Balkon",
+          "cave": "Keller",
+          "grenier": "Dachboden",
+          "ascenseur": "Aufzug",
+          "piscine": "Pool",
+          "cheminee": "Kamin"
+        }
+      },
+      "condition": {
+        "title": "Allgemeiner Zustand und Technik",
+        "subtitle": "Bauangaben und installierte Energiesysteme",
+        "year": "Baujahr",
+        "state": "Zustand der Immobilie",
+        "heating": "Heizungsart"
+      },
+      "peb": {
+        "title": "Energieeffizienz (PEB/EPC)",
+        "subtitle": "Offizieller Energieausweis eines zugelassenen Gutachters",
+        "region": "Wallonische Region",
+        "class": "Offizielle Energieklasse",
+        "selected": "Ausgewähltes Label",
+        "consumption": "Primärenergieverbrauch",
+        "number": "Eindeutige Zertifikatsnummer",
+        "file": "Zertifikat anhängen",
+        "filePlaceholder": "PDF-Zertifikat auswählen",
+        "fileHint": "PDF-Datei bis 10 MB",
+        "legalTitle": "Rechtlicher Hinweis:",
+        "legalText": "Tragen Sie die Angaben Ihres Energieausweises ein. Energiekennwert und eindeutiger Code sind für die Veröffentlichung erforderlich."
+      },
+      "actions": {
+        "back": "Zurück zum Standort",
+        "continue": "Weiter zur Präsentation"
+      },
+      "errors": {
+        "positiveSurface": "Geben Sie eine Fläche größer als null ein.",
+        "year": "Geben Sie ein gültiges Baujahr ein.",
+        "consumption": "Geben Sie einen gültigen Energieverbrauch ein.",
+        "pebFormat": "Der Energieausweis muss eine PDF-Datei sein.",
+        "pebSize": "Der Energieausweis darf nicht größer als 10 MB sein."
+      },
+      "states": {
+        "loading": "Eigenschaften werden geladen...",
+        "loadError": "Die Eigenschaften dieses Entwurfs konnten nicht geladen werden.",
+        "saved": "Die Eigenschaften der Immobilie wurden gespeichert."
+      }
+    },
+    "presentationStep": {
+      "eyebrow": "SCHRITT 04 · PRÄSENTATION",
+      "title": "Setzen Sie Ihre Immobilie in Szene",
+      "subtitle": "Fügen Sie eine Beschreibung und Fotos hinzu, damit sich Interessenten ein Bild machen können.",
+      "required": "Erforderlich",
+      "optional": "Optional",
+      "information": {
+        "title": "Präsentationsangaben",
+        "adTitle": "Titel der Anzeige *",
+        "adTitlePlaceholder": "Z. B. Helles Familienhaus mit Garten in Lüttich",
+        "adTitleHint": "Wählen Sie einen klaren Titel, der die wichtigsten Vorzüge hervorhebt."
+      },
+      "description": {
+        "title": "Beschreibung der Immobilie *",
+        "placeholder": "Beschreiben Sie Räume, Ausstattung und Besonderheiten...",
+        "tipTitle": "Schreibtipp:",
+        "tip": "Beschreiben Sie Räume, Ausstattung und Besonderheiten (Ausrichtung, Renovierungen, Stauraum)."
+      },
+      "photos": {
+        "title": "Fotos der Immobilie",
+        "subtitle": "Fügen Sie aussagekräftige Fotos hinzu (mindestens 1 Foto ist zur Veröffentlichung erforderlich).",
+        "add": "+ Fotos hinzufügen",
+        "uploading": "Wird hochgeladen...",
+        "dropHint": "Ziehen Sie Fotos hierher oder wählen Sie sie auf Ihrem Gerät aus.",
+        "formatHint": "JPG, PNG oder WebP · maximal 10 MB pro Datei",
+        "reorderHint": "Ziehen Sie die Fotos, um ihre Reihenfolge in der Anzeige zu ändern.",
+        "main": "Hauptfoto",
+        "setMain": "Als Hauptfoto festlegen",
+        "photo": "Foto der Immobilie",
+        "delete": "Foto löschen"
+      },
+      "tour": {
+        "title": "Virtueller 360°-Rundgang",
+        "exclusive": "Exklusiv bei ImmoSphere",
+        "subtitle": "Lassen Sie Besucher Ihre Immobilie aus der Ferne über interaktive Panoramabilder entdecken.",
+        "interactive": "Interaktiv 360°",
+        "benefitExplore": "Räume immersiv in 360° erkunden",
+        "benefitMove": "Über Panoramabilder von Raum zu Raum wechseln",
+        "benefitDevices": "Am Computer, Tablet oder Smartphone navigieren",
+        "import": "360°-Ansicht importieren",
+        "uploading": "Wird importiert...",
+        "formatHint": "Panorama als JPG, PNG oder WebP · maximal 30 MB",
+        "ready": "Panoramaansicht bereit"
+      },
+      "actions": { "back": "Zurück zu den Eigenschaften", "continue": "Weiter zum Preis" },
+      "errors": {
+        "required": "Dieses Feld ist erforderlich.",
+        "description": "Die Beschreibung muss mindestens 20 Zeichen enthalten.",
+        "photoLimit": "Sie können maximal 20 Fotos hinzufügen.",
+        "photoFormat": "Fotos müssen im JPG-, PNG- oder WebP-Format vorliegen.",
+        "photoSize": "Jedes Foto darf maximal 10 MB groß sein.",
+        "tourFormat": "Die 360°-Ansicht muss ein JPG-, PNG- oder WebP-Bild sein.",
+        "tourSize": "Die 360°-Ansicht darf maximal 30 MB groß sein.",
+        "upload": "Diese Datei konnte nicht importiert werden. Versuchen Sie es erneut.",
+        "mediaAction": "Dieses Medium konnte nicht geändert werden. Versuchen Sie es erneut."
+      },
+      "states": {
+        "loading": "Präsentation wird geladen...",
+        "loadError": "Die Präsentation dieses Entwurfs konnte nicht geladen werden.",
+        "saved": "Die Präsentation der Immobilie wurde gespeichert."
+      }
+    },
+    "publicationStep": {
+      "eyebrow": "SCHRITT 05 · PREIS & VERÖFFENTLICHUNG",
+      "title": "Anzeige fertigstellen",
+      "subtitle": "Legen Sie den Preis fest und prüfen Sie Ihre Kontaktdaten vor der Veröffentlichung.",
+      "required": "Erforderlich",
+      "price": {
+        "title": "Immobilienpreis",
+        "label": "Angebotspreis *",
+        "hint": "Geben Sie den Nettobetrag für den Verkäufer ohne Notarkosten an.",
+        "error": "Geben Sie einen Preis größer als null ein."
+      },
+      "contact": {
+        "title": "Kontaktdaten",
+        "description": "Diese Angaben stammen aus Ihrem Konto. Interessenten kontaktieren Sie über ImmoSphere.",
+        "name": "Kontaktname",
+        "email": "E-Mail-Adresse",
+        "phone": "Telefonnummer",
+        "phonePlaceholder": "+32 470 12 34 56",
+        "phoneRequired": "Zum Veröffentlichen ist eine Telefonnummer erforderlich.",
+        "phoneInvalid": "Geben Sie eine gültige Telefonnummer ein.",
+        "notProvided": "Nicht angegeben",
+        "notice": "Ihre Telefonnummer wird nie öffentlich angezeigt. Anfragen werden über die Plattform weitergeleitet."
+      },
+      "readiness": {
+        "complete": "Ihre Anzeige ist bereit zur Veröffentlichung.",
+        "incomplete": "Einige Angaben fehlen noch.",
+        "missing": "Noch zu ergänzende Angaben:",
+        "fields": {
+          "typeBien": "Immobilientyp",
+          "typeTransaction": "Transaktionstyp",
+          "titre": "Anzeigentitel",
+          "description": "Immobilienbeschreibung",
+          "adresse": {
+            "rue": "Straße",
+            "numero": "Hausnummer",
+            "codePostal": "Postleitzahl",
+            "localite": "Ort"
+          },
+          "prix": "Angebotspreis",
+          "surface": "Wohn- oder Grundstücksfläche",
+          "contact": { "email": "Kontakt-E-Mail", "telephone": "Kontakttelefonnummer" },
+          "photos": "Mindestens ein Foto"
+        }
+      },
+      "actions": {
+        "back": "Zurück zur Präsentation",
+        "publish": "Anzeige veröffentlichen",
+        "publishing": "Wird veröffentlicht..."
+      },
+      "states": {
+        "loading": "Veröffentlichungsdaten werden geladen...",
+        "loadError": "Die Veröffentlichungsdaten konnten nicht geladen werden.",
+        "saved": "Der Immobilienpreis wurde gespeichert.",
+        "publishError": "Die Anzeige kann noch nicht veröffentlicht werden. Prüfen Sie die fehlenden Angaben."
+      }
+    }
+  },
   "footer": {
     "description": "Die Immobilienplattform für Belgien. Transparenz, notarielle Genauigkeit und zertifizierte Transaktionen.",
     "regions": {

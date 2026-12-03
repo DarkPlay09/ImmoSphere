@@ -4,7 +4,6 @@ using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using ImmoSphere.Api.Dtos.Biens;
 using ImmoSphere.Api.Mappers;
-using ImmoSphere.Infrastructure.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 
@@ -14,11 +13,6 @@ namespace ImmoSphere.Api.Controllers;
 [Route("api/biens")]
 public class BienController : ControllerBase
 {
-    private const string AnnonceurRoles =
-        RoleNames.ProprietaireParticulier + ","
-        + RoleNames.AgentImmobilier + ","
-        + RoleNames.AgentGestionnaire;
-
     private readonly IBienService _bienService;
 
     public BienController(IBienService bienService)
@@ -32,8 +26,7 @@ public class BienController : ControllerBase
 
     [HttpPost]
     [Authorize(
-        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
-        Roles = AnnonceurRoles)]
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public async Task<IActionResult> CreateDraftAsync(
         [FromBody] CreationBrouillonBienRequestDto request,
         CancellationToken cancellationToken)
@@ -73,8 +66,7 @@ public class BienController : ControllerBase
 
     [HttpGet("mes-brouillons")]
     [Authorize(
-        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
-        Roles = AnnonceurRoles)]
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public async Task<IActionResult> GetMyDraftsAsync(
         CancellationToken cancellationToken)
     {
@@ -103,8 +95,7 @@ public class BienController : ControllerBase
 
     [HttpGet("{id:int}/brouillon")]
     [Authorize(
-        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
-        Roles = AnnonceurRoles)]
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public async Task<IActionResult> GetDraftAsync(
         int id,
         CancellationToken cancellationToken)
@@ -134,8 +125,7 @@ public class BienController : ControllerBase
 
     [HttpGet("{id:int}/brouillon/completude")]
     [Authorize(
-        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
-        Roles = AnnonceurRoles)]
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public async Task<IActionResult> GetDraftCompletenessAsync(
         int id,
         CancellationToken cancellationToken)
@@ -168,8 +158,7 @@ public class BienController : ControllerBase
 
     [HttpPost("{id:int}/publier")]
     [Authorize(
-        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
-        Roles = AnnonceurRoles)]
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public async Task<IActionResult> PublishAsync(
         int id,
         CancellationToken cancellationToken)
@@ -223,8 +212,7 @@ public class BienController : ControllerBase
 
     [HttpPost("{id:int}/retirer")]
     [Authorize(
-        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
-        Roles = AnnonceurRoles)]
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public async Task<IActionResult> WithdrawAsync(
         int id,
         CancellationToken cancellationToken)
@@ -263,8 +251,7 @@ public class BienController : ControllerBase
 
     [HttpPut("{id:int}/brouillon")]
     [Authorize(
-        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
-        Roles = AnnonceurRoles)]
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public async Task<IActionResult> UpdateDraftAsync(
         int id,
         [FromBody] ModificationBrouillonBienRequestDto request,
@@ -295,8 +282,7 @@ public class BienController : ControllerBase
 
     [HttpDelete("{id:int}/brouillon")]
     [Authorize(
-        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
-        Roles = AnnonceurRoles)]
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public async Task<IActionResult> DeleteDraftAsync(
         int id,
         CancellationToken cancellationToken)

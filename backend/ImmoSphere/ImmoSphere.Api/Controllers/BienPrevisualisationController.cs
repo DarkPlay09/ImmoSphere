@@ -2,7 +2,6 @@ using System.IdentityModel.Tokens.Jwt;
 using ImmoSphere.Api.Dtos.Biens;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Services.Interfaces;
-using ImmoSphere.Infrastructure.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -29,10 +28,7 @@ public sealed class BienPrevisualisationController : ControllerBase
 
     [HttpGet("{id:int}/brouillon/previsualisation")]
     [Authorize(
-        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
-        Roles = RoleNames.ProprietaireParticulier + ","
-            + RoleNames.AgentImmobilier + ","
-            + RoleNames.AgentGestionnaire)]
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public async Task<IActionResult> GetAsync(
         int id,
         CancellationToken cancellationToken)

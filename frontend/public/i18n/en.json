@@ -29,6 +29,316 @@
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu"
   },
+  "publishProperty": {
+    "progress": {
+      "label": "Publication steps",
+      "property": "Property",
+      "location": "Location",
+      "features": "Features",
+      "presentation": "Presentation",
+      "price": "Price & publication"
+    },
+    "eyebrow": "STEP 01 · TYPE & TRANSACTION",
+    "title": "Let's start with your property",
+    "subtitle": "Choose the transaction and the property you would like to list on ImmoSphere Belgium.",
+    "singleChoice": "Single choice",
+    "transaction": {
+      "title": "What is your project?",
+      "sell": {
+        "title": "Sell",
+        "description": "Offer your property for a firm purchase or subject to a resolutory condition."
+      },
+      "rent": {
+        "title": "Rent",
+        "description": "List your property for residential, student or commercial rent."
+      },
+      "lifeAnnuity": {
+        "title": "Life annuity",
+        "description": "Offer an occupied or vacant life-annuity transaction with a notarised annuity."
+      },
+      "other": {
+        "title": "Other project",
+        "description": "Select this transaction type for your listing."
+      }
+    },
+    "property": {
+      "title": "What type of property would you like to publish?",
+      "subtitle": "Select the main cadastral category of your property.",
+      "house": { "title": "House", "description": "Town house, split-level house, farmhouse..." },
+      "apartment": { "title": "Apartment", "description": "Duplex, triplex, penthouse, loft..." },
+      "studio": { "title": "Studio", "description": "Student room, urban flat, one room..." },
+      "villa": { "title": "Villa", "description": "Prestige property, detached garden home..." },
+      "land": { "title": "Land", "description": "Building plot, subdivision, orchard..." },
+      "commercial": {
+        "title": "Retail & Office",
+        "description": "Retail unit, private practice, offices..."
+      },
+      "other": { "title": "Other property", "description": "Select this property category." }
+    },
+    "configuration": {
+      "badge": "BELGIAN SPECIFICITY",
+      "title": "Facade configuration (recommended)",
+      "description": "This detail improves the relevance of buyer filters and searches."
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "save": "Save draft",
+      "saving": "Saving...",
+      "continue": "Continue to location",
+      "retry": "Retry"
+    },
+    "states": {
+      "loading": "Loading property types...",
+      "loadError": "Unable to load the available choices.",
+      "saved": "Your draft has been saved.",
+      "saveError": "Unable to save the draft. Check your connection and session."
+    },
+    "locationStep": {
+      "eyebrow": "STEP 02 · LOCATION & GEOLOCATION",
+      "title": "Where is your property located?",
+      "subtitle": "Enter the property's address to locate it accurately and synchronise Belgian cadastral references.",
+      "address": {
+        "title": "Property address",
+        "requiredHint": "* Required fields",
+        "street": "Street",
+        "number": "Number",
+        "box": "Box / address line (optional)",
+        "boxPlaceholder": "E.g. B12 (optional)",
+        "postcode": "Postcode",
+        "city": "City / municipality",
+        "province": "Province",
+        "provincePlaceholder": "Select a province"
+      },
+      "privacy": {
+        "title": "Address privacy",
+        "subtitle": "Choose how your property will appear on public portals and to potential buyers.",
+        "recommended": "Recommended",
+        "approximate": {
+          "title": "Approximate address",
+          "description": "Only the neighbourhood and an approximate 200 m radius are shown on the public map to protect your privacy.",
+          "note": "Privacy protection guaranteed"
+        },
+        "exact": {
+          "title": "Exact and complete address",
+          "description": "The exact number and street will be visible directly in search results.",
+          "note": "Visible on Google Maps and Waze"
+        }
+      },
+      "actions": {
+        "back": "Back to property type",
+        "continue": "Continue to features"
+      },
+      "errors": {
+        "required": "This field is required.",
+        "postcode": "Enter a 4-digit Belgian postcode."
+      },
+      "states": {
+        "loading": "Loading the draft...",
+        "loadError": "Unable to load this draft.",
+        "saved": "The property location has been saved."
+      }
+    },
+    "featuresStep": {
+      "eyebrow": "STEP 03 · FEATURES",
+      "title": "Describe your property's features",
+      "subtitle": "Enter the areas, rooms and amenities to help buyers understand the potential of your property.",
+      "required": "Required",
+      "optionalChoice": "Not specified",
+      "surfaces": {
+        "title": "Areas and dimensions",
+        "subtitle": "Gross indoor and outdoor areas in square metres (m²)",
+        "living": "Net living area",
+        "livingHint": "According to the official EPC statement",
+        "land": "Land area",
+        "landHint": "Cadastral area of the plot",
+        "terrace": "Terrace area (optional)",
+        "garden": "Garden area (optional)"
+      },
+      "rooms": {
+        "title": "Rooms and layout",
+        "subtitle": "Count all available functional spaces",
+        "bedrooms": "Bedrooms",
+        "bathrooms": "Bathrooms",
+        "toilets": "Toilets (WC)",
+        "totalLevels": "Number of floors",
+        "totalLevelsInfo": "Total number of floors in the property or building.",
+        "floor": "Property floor",
+        "floorInfo": "The exact floor where the property is located. The ground floor corresponds to floor 0."
+      },
+      "equipments": {
+        "title": "Amenities and facilities",
+        "subtitle": "Select the amenities and outbuildings included with the property",
+        "selected": "selected",
+        "items": {
+          "garage": "Garage",
+          "parking": "Parking",
+          "jardin": "Garden",
+          "terrasse": "Terrace",
+          "balcon": "Balcony",
+          "cave": "Cellar",
+          "grenier": "Attic",
+          "ascenseur": "Lift",
+          "piscine": "Pool",
+          "cheminee": "Fireplace"
+        }
+      },
+      "condition": {
+        "title": "General condition and systems",
+        "subtitle": "Construction details and installed energy systems",
+        "year": "Year of construction",
+        "state": "Property condition",
+        "heating": "Heating type"
+      },
+      "peb": {
+        "title": "Energy performance (EPC)",
+        "subtitle": "Official EPC certificate issued by an approved assessor",
+        "region": "Walloon Region",
+        "class": "Official energy class",
+        "selected": "Selected label",
+        "consumption": "Primary energy consumption",
+        "number": "Unique EPC certificate number",
+        "file": "Attach the certificate",
+        "filePlaceholder": "Select a PDF certificate",
+        "fileHint": "PDF file up to 10 MB",
+        "legalTitle": "Legal reminder:",
+        "legalText": "Enter the information shown on your energy certificate. The energy rating and unique code are required for publication."
+      },
+      "actions": {
+        "back": "Back to location",
+        "continue": "Continue to presentation"
+      },
+      "errors": {
+        "positiveSurface": "Enter an area greater than zero.",
+        "year": "Enter a valid year of construction.",
+        "consumption": "Enter a valid energy consumption.",
+        "pebFormat": "The EPC certificate must be a PDF file.",
+        "pebSize": "The EPC certificate cannot exceed 10 MB."
+      },
+      "states": {
+        "loading": "Loading property features...",
+        "loadError": "Unable to load this draft's features.",
+        "saved": "The property features have been saved."
+      }
+    },
+    "presentationStep": {
+      "eyebrow": "STEP 04 · PRESENTATION",
+      "title": "Showcase your property",
+      "subtitle": "Add a description and photos to help future buyers picture themselves there.",
+      "required": "Required",
+      "optional": "Optional",
+      "information": {
+        "title": "Presentation information",
+        "adTitle": "Listing title *",
+        "adTitlePlaceholder": "E.g. Bright family home with garden in Liège",
+        "adTitleHint": "Choose a clear title that highlights the property's main assets."
+      },
+      "description": {
+        "title": "Property description *",
+        "placeholder": "Describe the rooms, equipment and distinctive features...",
+        "tipTitle": "Writing tip:",
+        "tip": "Describe the rooms, equipment and special features of your property (orientation, recent renovations, storage)."
+      },
+      "photos": {
+        "title": "Property photos",
+        "subtitle": "Add representative photos of your property (at least 1 photo is required to publish).",
+        "add": "+ Add photos",
+        "uploading": "Uploading...",
+        "dropHint": "Drop your photos here or select them from your device.",
+        "formatHint": "JPG, PNG or WebP · 10 MB maximum per file",
+        "reorderHint": "Drag photos to change their order in the listing.",
+        "main": "Main photo",
+        "setMain": "Set as main",
+        "photo": "Property photo",
+        "delete": "Delete photo"
+      },
+      "tour": {
+        "title": "360° virtual tour",
+        "exclusive": "ImmoSphere exclusive",
+        "subtitle": "Let visitors explore your property remotely through interactive panoramic views, room by room.",
+        "interactive": "Interactive 360°",
+        "benefitExplore": "Explore rooms in immersive 360°",
+        "benefitMove": "Move from room to room through panoramic views",
+        "benefitDevices": "Browse from a computer, tablet or smartphone",
+        "import": "Import a 360° view",
+        "uploading": "Importing...",
+        "formatHint": "Panoramic JPG, PNG or WebP image · 30 MB maximum",
+        "ready": "Panoramic view ready"
+      },
+      "actions": { "back": "Back to features", "continue": "Continue to price" },
+      "errors": {
+        "required": "This field is required.",
+        "description": "The description must contain at least 20 characters.",
+        "photoLimit": "You can add up to 20 photos.",
+        "photoFormat": "Photos must be JPG, PNG or WebP files.",
+        "photoSize": "Each photo must be no larger than 10 MB.",
+        "tourFormat": "The 360° view must be a JPG, PNG or WebP image.",
+        "tourSize": "The 360° view must be no larger than 30 MB.",
+        "upload": "This file could not be uploaded. Try again.",
+        "mediaAction": "This media could not be updated. Try again."
+      },
+      "states": {
+        "loading": "Loading the presentation...",
+        "loadError": "Unable to load this draft's presentation.",
+        "saved": "The property presentation has been saved."
+      }
+    },
+    "publicationStep": {
+      "eyebrow": "STEP 05 · PRICE & PUBLICATION",
+      "title": "Finalize your listing",
+      "subtitle": "Set the price and check your contact details before publishing your property.",
+      "required": "Required",
+      "price": {
+        "title": "Property price",
+        "label": "Asking price *",
+        "hint": "Enter the seller's net amount, excluding acquisition notary fees.",
+        "error": "Enter a price greater than zero."
+      },
+      "contact": {
+        "title": "Contact details",
+        "description": "These details come from your account. Interested people will contact you through ImmoSphere.",
+        "name": "Contact name",
+        "email": "Email address",
+        "phone": "Phone number",
+        "phonePlaceholder": "+32 470 12 34 56",
+        "phoneRequired": "A phone number is required to publish.",
+        "phoneInvalid": "Enter a valid phone number.",
+        "notProvided": "Not provided",
+        "notice": "Your phone number is never shown publicly. Requests are forwarded through the platform."
+      },
+      "readiness": {
+        "complete": "Your listing is ready to publish.",
+        "incomplete": "Some information is still required.",
+        "missing": "Information to complete:",
+        "fields": {
+          "typeBien": "Property type",
+          "typeTransaction": "Transaction type",
+          "titre": "Listing title",
+          "description": "Property description",
+          "adresse": {
+            "rue": "Street",
+            "numero": "Street number",
+            "codePostal": "Postcode",
+            "localite": "City"
+          },
+          "prix": "Asking price",
+          "surface": "Living or land surface",
+          "contact": { "email": "Contact email", "telephone": "Contact phone number" },
+          "photos": "At least one photo"
+        }
+      },
+      "actions": {
+        "back": "Back to presentation",
+        "publish": "Publish listing",
+        "publishing": "Publishing..."
+      },
+      "states": {
+        "loading": "Loading publication details...",
+        "loadError": "Unable to load publication details.",
+        "saved": "The property price has been saved.",
+        "publishError": "The listing cannot be published yet. Check the missing information."
+      }
+    }
+  },
   "footer": {
     "description": "Belgium’s leading real estate platform. Transparency, notarial accuracy and certified transactions.",
     "regions": {

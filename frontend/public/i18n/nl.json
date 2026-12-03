@@ -29,6 +29,316 @@
     "openMenu": "Navigatiemenu openen",
     "closeMenu": "Navigatiemenu sluiten"
   },
+  "publishProperty": {
+    "progress": {
+      "label": "Publicatiestappen",
+      "property": "Pand",
+      "location": "Locatie",
+      "features": "Kenmerken",
+      "presentation": "Presentatie",
+      "price": "Prijs & publicatie"
+    },
+    "eyebrow": "STAP 01 · TYPE & TRANSACTIE",
+    "title": "Laten we beginnen met uw pand",
+    "subtitle": "Kies de transactie en het vastgoed dat u op ImmoSphere België wilt aanbieden.",
+    "singleChoice": "Eén keuze",
+    "transaction": {
+      "title": "Wat is uw project?",
+      "sell": {
+        "title": "Verkopen",
+        "description": "Bied uw pand aan voor een vaste aankoop of onder ontbindende voorwaarde."
+      },
+      "rent": {
+        "title": "Verhuren",
+        "description": "Bied uw pand aan voor residentiële, studenten- of commerciële verhuur."
+      },
+      "lifeAnnuity": {
+        "title": "Lijfrente",
+        "description": "Bied een bewoonde of vrije lijfrentetransactie met notariële rente aan."
+      },
+      "other": {
+        "title": "Ander project",
+        "description": "Selecteer dit transactietype voor uw advertentie."
+      }
+    },
+    "property": {
+      "title": "Welk type pand wilt u publiceren?",
+      "subtitle": "Selecteer de belangrijkste kadastrale categorie van uw vastgoed.",
+      "house": { "title": "Huis", "description": "Herenhuis, bel-etage, hoeve..." },
+      "apartment": { "title": "Appartement", "description": "Duplex, triplex, penthouse, loft..." },
+      "studio": { "title": "Studio", "description": "Studentenkamer, stadsflat, één kamer..." },
+      "villa": { "title": "Villa", "description": "Prestigewoning, vrijstaand met tuin..." },
+      "land": { "title": "Grond", "description": "Bouwgrond, verkaveling, boomgaard..." },
+      "commercial": {
+        "title": "Handel & Kantoor",
+        "description": "Handelsruimte, praktijk, kantoren..."
+      },
+      "other": { "title": "Ander pand", "description": "Selecteer deze vastgoedcategorie." }
+    },
+    "configuration": {
+      "badge": "BELGISCHE SPECIFICITEIT",
+      "title": "Gevelconfiguratie (aanbevolen)",
+      "description": "Dit detail verbetert de relevantie van filters en zoekopdrachten."
+    },
+    "actions": {
+      "cancel": "Annuleren",
+      "save": "Concept opslaan",
+      "saving": "Opslaan...",
+      "continue": "Verder naar locatie",
+      "retry": "Opnieuw proberen"
+    },
+    "states": {
+      "loading": "Vastgoedtypes laden...",
+      "loadError": "De beschikbare keuzes konden niet worden geladen.",
+      "saved": "Uw concept is opgeslagen.",
+      "saveError": "Het concept kon niet worden opgeslagen. Controleer uw verbinding en sessie."
+    },
+    "locationStep": {
+      "eyebrow": "STAP 02 · LOCATIE & GEOLOCATIE",
+      "title": "Waar bevindt uw pand zich?",
+      "subtitle": "Vul het adres van het pand in om het nauwkeurig te lokaliseren en de Belgische kadastrale referenties te synchroniseren.",
+      "address": {
+        "title": "Adres van het pand",
+        "requiredHint": "* Verplichte velden",
+        "street": "Straat",
+        "number": "Nummer",
+        "box": "Bus / aanvulling (optioneel)",
+        "boxPlaceholder": "Bijv. B12 (optioneel)",
+        "postcode": "Postcode",
+        "city": "Stad / gemeente",
+        "province": "Provincie",
+        "provincePlaceholder": "Selecteer een provincie"
+      },
+      "privacy": {
+        "title": "Privacy van het adres",
+        "subtitle": "Bepaal hoe uw pand op openbare portalen en voor potentiële kopers wordt weergegeven.",
+        "recommended": "Aanbevolen",
+        "approximate": {
+          "title": "Benaderend adres",
+          "description": "Alleen de buurt en een indicatieve straal van 200 m worden op de openbare kaart getoond om uw privacy te beschermen.",
+          "note": "Privacybescherming gegarandeerd"
+        },
+        "exact": {
+          "title": "Exact en volledig adres",
+          "description": "Het exacte nummer en de straat zijn rechtstreeks zichtbaar in de zoekresultaten.",
+          "note": "Zichtbaar op Google Maps en Waze"
+        }
+      },
+      "actions": {
+        "back": "Terug naar type pand",
+        "continue": "Verder naar kenmerken"
+      },
+      "errors": {
+        "required": "Dit veld is verplicht.",
+        "postcode": "Vul een Belgische postcode van 4 cijfers in."
+      },
+      "states": {
+        "loading": "Concept laden...",
+        "loadError": "Dit concept kon niet worden geladen.",
+        "saved": "De locatie van het pand is opgeslagen."
+      }
+    },
+    "featuresStep": {
+      "eyebrow": "STAP 03 · KENMERKEN",
+      "title": "Beschrijf de kenmerken van uw pand",
+      "subtitle": "Vul de oppervlakten, kamers en voorzieningen in zodat kopers het potentieel van uw pand kunnen beoordelen.",
+      "required": "Verplicht",
+      "optionalChoice": "Niet opgegeven",
+      "surfaces": {
+        "title": "Oppervlakten en afmetingen",
+        "subtitle": "Bruto binnen- en buitenoppervlakten in vierkante meter (m²)",
+        "living": "Netto bewoonbare oppervlakte",
+        "livingHint": "Volgens het officiële EPC-attest",
+        "land": "Oppervlakte van het terrein",
+        "landHint": "Kadastrale oppervlakte van het perceel",
+        "terrace": "Oppervlakte van het terras (optioneel)",
+        "garden": "Oppervlakte van de tuin (optioneel)"
+      },
+      "rooms": {
+        "title": "Kamers en indeling",
+        "subtitle": "Tel alle beschikbare functionele ruimten",
+        "bedrooms": "Slaapkamers",
+        "bathrooms": "Badkamers",
+        "toilets": "Toiletten (WC)",
+        "totalLevels": "Aantal verdiepingen",
+        "totalLevelsInfo": "Het totale aantal verdiepingen van het pand of gebouw.",
+        "floor": "Verdieping van het pand",
+        "floorInfo": "De exacte verdieping waar de woning zich bevindt. De begane grond komt overeen met verdieping 0."
+      },
+      "equipments": {
+        "title": "Voorzieningen en inrichting",
+        "subtitle": "Selecteer de voorzieningen en bijgebouwen van het pand",
+        "selected": "geselecteerd",
+        "items": {
+          "garage": "Garage",
+          "parking": "Parking",
+          "jardin": "Tuin",
+          "terrasse": "Terras",
+          "balcon": "Balkon",
+          "cave": "Kelder",
+          "grenier": "Zolder",
+          "ascenseur": "Lift",
+          "piscine": "Zwembad",
+          "cheminee": "Open haard"
+        }
+      },
+      "condition": {
+        "title": "Algemene staat en technieken",
+        "subtitle": "Bouwgegevens en geïnstalleerde energiesystemen",
+        "year": "Bouwjaar",
+        "state": "Staat van het pand",
+        "heating": "Type verwarming"
+      },
+      "peb": {
+        "title": "Energieprestatie (EPC)",
+        "subtitle": "Officieel EPC-certificaat van een erkende deskundige",
+        "region": "Waals Gewest",
+        "class": "Officiële energieklasse",
+        "selected": "Geselecteerd label",
+        "consumption": "Primair energieverbruik",
+        "number": "Uniek EPC-certificaatnummer",
+        "file": "Certificaat toevoegen",
+        "filePlaceholder": "Selecteer een PDF-certificaat",
+        "fileHint": "PDF-bestand van maximaal 10 MB",
+        "legalTitle": "Wettelijke herinnering:",
+        "legalText": "Vul de gegevens van uw energiecertificaat in. De energie-index en unieke code zijn vereist bij publicatie."
+      },
+      "actions": {
+        "back": "Terug naar locatie",
+        "continue": "Verder naar presentatie"
+      },
+      "errors": {
+        "positiveSurface": "Vul een oppervlakte groter dan nul in.",
+        "year": "Vul een geldig bouwjaar in.",
+        "consumption": "Vul een geldig energieverbruik in.",
+        "pebFormat": "Het EPC-certificaat moet een PDF-bestand zijn.",
+        "pebSize": "Het EPC-certificaat mag niet groter zijn dan 10 MB."
+      },
+      "states": {
+        "loading": "Kenmerken laden...",
+        "loadError": "De kenmerken van dit concept konden niet worden geladen.",
+        "saved": "De kenmerken van het pand zijn opgeslagen."
+      }
+    },
+    "presentationStep": {
+      "eyebrow": "STAP 04 · PRESENTATIE",
+      "title": "Zet uw pand in de kijker",
+      "subtitle": "Voeg een beschrijving en foto's toe zodat toekomstige kopers zich een beeld kunnen vormen.",
+      "required": "Verplicht",
+      "optional": "Optioneel",
+      "information": {
+        "title": "Presentatiegegevens",
+        "adTitle": "Titel van de advertentie *",
+        "adTitlePlaceholder": "Bijv. Lichte gezinswoning met tuin in Luik",
+        "adTitleHint": "Kies een duidelijke titel die de belangrijkste troeven van het pand weergeeft."
+      },
+      "description": {
+        "title": "Beschrijving van het pand *",
+        "placeholder": "Beschrijf de ruimtes, uitrusting en bijzonderheden...",
+        "tipTitle": "Schrijftip:",
+        "tip": "Beschrijf de ruimtes, uitrusting en bijzonderheden van uw pand (oriëntatie, recente renovaties, bergruimte)."
+      },
+      "photos": {
+        "title": "Foto's van het pand",
+        "subtitle": "Voeg representatieve foto's toe (minstens 1 foto is vereist om te publiceren).",
+        "add": "+ Foto's toevoegen",
+        "uploading": "Bezig met uploaden...",
+        "dropHint": "Sleep uw foto's hierheen of selecteer ze op uw apparaat.",
+        "formatHint": "JPG, PNG of WebP · maximaal 10 MB per bestand",
+        "reorderHint": "Sleep de foto's om hun volgorde in de advertentie te wijzigen.",
+        "main": "Hoofdfoto",
+        "setMain": "Instellen als hoofdfoto",
+        "photo": "Foto van het pand",
+        "delete": "Foto verwijderen"
+      },
+      "tour": {
+        "title": "Virtuele rondleiding 360°",
+        "exclusive": "Exclusief bij ImmoSphere",
+        "subtitle": "Laat bezoekers uw pand op afstand ontdekken via interactieve panoramabeelden, kamer per kamer.",
+        "interactive": "Interactief 360°",
+        "benefitExplore": "Kamers in meeslepende 360° verkennen",
+        "benefitMove": "Via panoramabeelden van kamer naar kamer gaan",
+        "benefitDevices": "Navigeren op computer, tablet of smartphone",
+        "import": "Een 360°-beeld importeren",
+        "uploading": "Bezig met importeren...",
+        "formatHint": "Panoramisch JPG-, PNG- of WebP-beeld · maximaal 30 MB",
+        "ready": "Panoramabeeld gereed"
+      },
+      "actions": { "back": "Terug naar kenmerken", "continue": "Verder naar de prijs" },
+      "errors": {
+        "required": "Dit veld is verplicht.",
+        "description": "De beschrijving moet minstens 20 tekens bevatten.",
+        "photoLimit": "U kunt maximaal 20 foto's toevoegen.",
+        "photoFormat": "Foto's moeten JPG-, PNG- of WebP-bestanden zijn.",
+        "photoSize": "Elke foto mag maximaal 10 MB groot zijn.",
+        "tourFormat": "Het 360°-beeld moet een JPG-, PNG- of WebP-afbeelding zijn.",
+        "tourSize": "Het 360°-beeld mag maximaal 30 MB groot zijn.",
+        "upload": "Dit bestand kon niet worden geïmporteerd. Probeer opnieuw.",
+        "mediaAction": "Dit medium kon niet worden gewijzigd. Probeer opnieuw."
+      },
+      "states": {
+        "loading": "Presentatie laden...",
+        "loadError": "De presentatie van dit concept kon niet worden geladen.",
+        "saved": "De presentatie van het pand is opgeslagen."
+      }
+    },
+    "publicationStep": {
+      "eyebrow": "STAP 05 · PRIJS & PUBLICATIE",
+      "title": "Rond uw advertentie af",
+      "subtitle": "Bepaal de prijs en controleer uw contactgegevens voordat u publiceert.",
+      "required": "Verplicht",
+      "price": {
+        "title": "Prijs van het pand",
+        "label": "Vraagprijs *",
+        "hint": "Vul het nettobedrag voor de verkoper in, zonder notariskosten.",
+        "error": "Vul een prijs groter dan nul in."
+      },
+      "contact": {
+        "title": "Contactgegevens",
+        "description": "Deze gegevens komen uit uw account. Geïnteresseerden nemen contact op via ImmoSphere.",
+        "name": "Naam contactpersoon",
+        "email": "E-mailadres",
+        "phone": "Telefoonnummer",
+        "phonePlaceholder": "+32 470 12 34 56",
+        "phoneRequired": "Een telefoonnummer is verplicht om te publiceren.",
+        "phoneInvalid": "Vul een geldig telefoonnummer in.",
+        "notProvided": "Niet ingevuld",
+        "notice": "Uw telefoonnummer wordt nooit openbaar getoond. Aanvragen lopen via het platform."
+      },
+      "readiness": {
+        "complete": "Uw advertentie is klaar voor publicatie.",
+        "incomplete": "Er ontbreken nog enkele gegevens.",
+        "missing": "Nog aan te vullen informatie:",
+        "fields": {
+          "typeBien": "Type pand",
+          "typeTransaction": "Type transactie",
+          "titre": "Titel van de advertentie",
+          "description": "Beschrijving van het pand",
+          "adresse": {
+            "rue": "Straat",
+            "numero": "Huisnummer",
+            "codePostal": "Postcode",
+            "localite": "Gemeente"
+          },
+          "prix": "Vraagprijs",
+          "surface": "Woon- of terreinoppervlakte",
+          "contact": { "email": "Contact-e-mail", "telephone": "Telefoonnummer contactpersoon" },
+          "photos": "Minstens één foto"
+        }
+      },
+      "actions": {
+        "back": "Terug naar presentatie",
+        "publish": "Advertentie publiceren",
+        "publishing": "Publiceren..."
+      },
+      "states": {
+        "loading": "Publicatiegegevens laden...",
+        "loadError": "De publicatiegegevens konden niet worden geladen.",
+        "saved": "De prijs van het pand is opgeslagen.",
+        "publishError": "De advertentie kan nog niet worden gepubliceerd. Controleer de ontbrekende gegevens."
+      }
+    }
+  },
   "footer": {
     "description": "Het toonaangevende vastgoedplatform in België. Transparantie, notariële nauwkeurigheid en gecertificeerde transacties.",
     "regions": {

@@ -1,0 +1,181 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
+import { of } from 'rxjs';
+
+import { PropertySearchOptionsService } from '../../../../shared/properties/data-access/property-search-options.service';
+import { PublishPropertyApiService } from '../../data-access/publish-property-api.service';
+import { CharacteristicsComponent } from './characteristics.component';
+
+describe('CharacteristicsComponent', () => {
+  let fixture: ComponentFixture<CharacteristicsComponent>;
+  let component: CharacteristicsComponent;
+
+  const draft = {
+    id: 42,
+    typeBienId: 1,
+    typeTransactionId: 11,
+    rue: 'Quai de la Meuse',
+    numero: '48',
+    codePostal: '4000',
+    localite: 'Liège',
+    provinceId: 6,
+    adresseConfidentielle: true,
+    surfaceHabitable: 145,
+    surfaceTerrain: 420,
+    nombreChambres: 3,
+    nombreSallesDeBain: 2,
+    nombreToilettes: 2,
+    nombreEtages: 2,
+    etage: 1,
+    garage: true,
+    parking: true,
+    jardin: true,
+    terrasse: true,
+    pebBienId: 4,
+    consommationEnergie: 142,
+    numeroPeb: '20260315-004812',
+  };
+
+  const publishApi = {
+    getDraft: vi.fn(() => of(draft)),
+    updateDraft: vi.fn(() => of(void 0)),
+    uploadPeb: vi.fn(() => of({ url: '/uploads/peb/certificat.pdf' })),
+  };
+
+  const optionsService = {
+    getOptions: vi.fn(() =>
+      of({
+        typesBiens: [],
+        typesTransactions: [],
+        typesConfiguration: [],
+        pebs: [
+          { id: 1, libelle: 'A' },
+          { id: 4, libelle: 'B' },
+        ],
+        etats: [{ id: 2, libelle: 'Bon état' }],
+        etatsVente: [],
+        provinces: [],
+        typesChauffage: [{ id: 3, libelle: 'Gaz' }],
+      }),
+    ),
+  };
+
+  const router = {
+    navigate: vi.fn(() => Promise.resolve(true)),
+  };
+
+  beforeEach(async () => {
+    vi.clearAllMocks();
+
+    await TestBed.configureTestingModule({
+      imports: [CharacteristicsComponent],
+      providers: [
+        provideTranslateService(),
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ id: '42' }) } },
+        },
+        { provide: Router, useValue: router },
+        { provide: PropertySearchOptionsService, useValue: optionsService },
+        { provide: PublishPropertyApiService, useValue: publishApi },
+      ],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(CharacteristicsComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('charge les caractéristiques et les référentiels du brouillon', () => {
+    expect(publishApi.getDraft).toHaveBeenCalledWith(42);
+    expect(component.form.controls.surfaceHabitable.value).toBe(145);
+    expect(component.form.controls.nombreChambres.value).toBe(3);
+    expect(component.form.controls.nombreEtages.value).toBe(2);
+    expect(component.form.controls.etage.value).toBe(1);
+    expect(component.form.controls.pebBienId.value).toBe(4);
+    expect(component.heatingTypes()).toEqual([{ id: 3, libelle: 'Gaz' }]);
+  });
+
+  it('incrémente et décrémente les compteurs sans passer sous zéro', () => {
+    component.adjustCounter('nombreChambres', 1);
+    expect(component.form.controls.nombreChambres.value).toBe(4);
+
+    component.form.controls.nombreChambres.setValue(0);
+    component.adjustCounter('nombreChambres', -1);
+    expect(component.form.controls.nombreChambres.value).toBe(0);
+
+    component.adjustCounter('etage', 1);
+    expect(component.form.controls.etage.value).toBe(2);
+  });
+
+  it('enregistre les caractéristiques en conservant les étapes précédentes', () => {
+    component.form.patchValue({
+      surfaceHabitable: 150,
+      surfaceJardin: 280,
+      etatId: 2,
+      typeChauffageId: 3,
+    });
+
+    component.saveDraft();
+
+    expect(publishApi.updateDraft).toHaveBeenCalledWith(
+      42,
+      expect.objectContaining({
+        rue: 'Quai de la Meuse',
+        typeBienId: 1,
+        typeTransactionId: 11,
+        surfaceHabitable: 150,
+        surfaceJardin: 280,
+        nombreChambres: 3,
+        nombreEtages: 2,
+        etage: 1,
+        etatId: 2,
+        typeChauffageId: 3,
+        consommationEnergie: 142,
+      }),
+    );
+    expect(component.saveSucceeded()).toBe(true);
+  });
+
+  it('dépose le certificat PDF après la sauvegarde du brouillon', () => {
+    const file = new File(['%PDF-1.7'], 'certificat.pdf', { type: 'application/pdf' });
+    const input = document.createElement('input');
+    Object.defineProperty(input, 'files', { value: [file] });
+
+    component.onPebFileSelected({ target: input } as unknown as Event);
+    component.saveDraft();
+
+    expect(publishApi.uploadPeb).toHaveBeenCalledWith(42, file);
+    expect(component.existingPebFileName()).toBe('certificat.pdf');
+  });
+
+  it('refuse un certificat qui ne contient pas un PDF', () => {
+    const file = new File(['image'], 'certificat.png', { type: 'image/png' });
+    const input = document.createElement('input');
+    Object.defineProperty(input, 'files', { value: [file] });
+
+    component.onPebFileSelected({ target: input } as unknown as Event);
+
+    expect(component.selectedPebFile()).toBeNull();
+    expect(component.fileErrorKey()).toBe('publishProperty.featuresStep.errors.pebFormat');
+  });
+
+  it('revient à la localisation avec le même brouillon', () => {
+    component.backToLocation();
+
+    expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'localisation']);
+  });
+
+  it('continue vers la présentation après avoir enregistré les caractéristiques', () => {
+    component.saveDraft(true);
+
+    expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'presentation']);
+  });
+
+  it('explique la différence entre le nombre d’étages et l’étage du bien', () => {
+    const tooltips = fixture.nativeElement.querySelectorAll('.info-tooltip__content');
+
+    expect(tooltips).toHaveLength(2);
+  });
+});

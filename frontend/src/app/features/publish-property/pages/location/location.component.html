@@ -1,0 +1,248 @@
+<main class="location-page">
+  <nav class="stepper" [attr.aria-label]="'publishProperty.progress.label' | translate">
+    @for (step of steps; track step; let index = $index) {
+      <div
+        class="stepper__item"
+        [class.stepper__item--complete]="index === 0"
+        [class.stepper__item--active]="index === 1"
+      >
+        <span class="stepper__number material-symbols-outlined">
+          {{ index === 0 ? 'check' : index + 1 }}
+        </span>
+        <span class="stepper__label">{{ 'publishProperty.progress.' + step | translate }}</span>
+      </div>
+      @if (index < steps.length - 1) {
+        <span class="stepper__line" [class.stepper__line--complete]="index === 0"></span>
+      }
+    }
+  </nav>
+
+  <div class="location-page__content">
+    <header class="location-page__header">
+      <p class="location-page__eyebrow">{{ 'publishProperty.locationStep.eyebrow' | translate }}</p>
+      <h1>{{ 'publishProperty.locationStep.title' | translate }}</h1>
+      <p>{{ 'publishProperty.locationStep.subtitle' | translate }}</p>
+    </header>
+
+    @if (loading()) {
+      <section class="state-card" aria-live="polite">
+        <span class="material-symbols-outlined state-card__spinner" aria-hidden="true"
+          >progress_activity</span
+        >
+        <p>{{ 'publishProperty.locationStep.states.loading' | translate }}</p>
+      </section>
+    } @else if (loadError()) {
+      <section class="state-card state-card--error" role="alert">
+        <span class="material-symbols-outlined" aria-hidden="true">error</span>
+        <p>{{ 'publishProperty.locationStep.states.loadError' | translate }}</p>
+        <button type="button" (click)="loadDraft()">
+          {{ 'publishProperty.actions.retry' | translate }}
+        </button>
+      </section>
+    } @else {
+      <form [formGroup]="form" (submit)="$event.preventDefault(); saveDraft(true)">
+        <section class="form-card" aria-labelledby="address-heading">
+          <div class="form-card__heading">
+            <div>
+              <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+              <h2 id="address-heading">
+                {{ 'publishProperty.locationStep.address.title' | translate }}
+              </h2>
+            </div>
+            <small>{{ 'publishProperty.locationStep.address.requiredHint' | translate }}</small>
+          </div>
+
+          <div class="address-grid">
+            <label class="field field--street">
+              <span>{{ 'publishProperty.locationStep.address.street' | translate }} *</span>
+              <input type="text" formControlName="rue" autocomplete="address-line1" />
+              @if (hasError('rue', 'required')) {
+                <small class="field__error">{{
+                  'publishProperty.locationStep.errors.required' | translate
+                }}</small>
+              }
+            </label>
+
+            <label class="field field--number">
+              <span>{{ 'publishProperty.locationStep.address.number' | translate }} *</span>
+              <input type="text" formControlName="numero" autocomplete="address-line2" />
+              @if (hasError('numero', 'required')) {
+                <small class="field__error">{{
+                  'publishProperty.locationStep.errors.required' | translate
+                }}</small>
+              }
+            </label>
+
+            <label class="field">
+              <span>{{ 'publishProperty.locationStep.address.box' | translate }}</span>
+              <input
+                type="text"
+                formControlName="boite"
+                [placeholder]="'publishProperty.locationStep.address.boxPlaceholder' | translate"
+              />
+            </label>
+
+            <label class="field">
+              <span>{{ 'publishProperty.locationStep.address.postcode' | translate }} *</span>
+              <input
+                type="text"
+                formControlName="codePostal"
+                inputmode="numeric"
+                autocomplete="postal-code"
+              />
+              @if (hasError('codePostal', 'required')) {
+                <small class="field__error">{{
+                  'publishProperty.locationStep.errors.required' | translate
+                }}</small>
+              } @else if (hasError('codePostal', 'pattern')) {
+                <small class="field__error">{{
+                  'publishProperty.locationStep.errors.postcode' | translate
+                }}</small>
+              }
+            </label>
+
+            <label class="field">
+              <span>{{ 'publishProperty.locationStep.address.city' | translate }} *</span>
+              <input type="text" formControlName="localite" autocomplete="address-level2" />
+              @if (hasError('localite', 'required')) {
+                <small class="field__error">{{
+                  'publishProperty.locationStep.errors.required' | translate
+                }}</small>
+              }
+            </label>
+
+            <label class="field">
+              <span>{{ 'publishProperty.locationStep.address.province' | translate }} *</span>
+              <span class="field__control ui-select">
+                <select formControlName="provinceId" autocomplete="address-level1">
+                  <option [ngValue]="null" disabled>
+                    {{ 'publishProperty.locationStep.address.provincePlaceholder' | translate }}
+                  </option>
+                  @for (province of provinces(); track province.id) {
+                    <option [ngValue]="province.id">{{ province.libelle }}</option>
+                  }
+                </select>
+
+                <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
+              </span>
+              @if (hasError('provinceId', 'required')) {
+                <small class="field__error">{{
+                  'publishProperty.locationStep.errors.required' | translate
+                }}</small>
+              }
+            </label>
+          </div>
+        </section>
+
+        <section class="form-card" aria-labelledby="privacy-heading">
+          <div class="form-card__heading form-card__heading--privacy">
+            <div>
+              <span class="material-symbols-outlined" aria-hidden="true">visibility_lock</span>
+              <div>
+                <h2 id="privacy-heading">
+                  {{ 'publishProperty.locationStep.privacy.title' | translate }}
+                </h2>
+                <p>{{ 'publishProperty.locationStep.privacy.subtitle' | translate }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="privacy-grid">
+            <label
+              class="privacy-choice"
+              [class.privacy-choice--selected]="form.controls.adresseConfidentielle.value"
+            >
+              <input type="radio" formControlName="adresseConfidentielle" [value]="true" />
+              <span class="privacy-choice__radio" aria-hidden="true"></span>
+              <span>
+                <strong>{{
+                  'publishProperty.locationStep.privacy.approximate.title' | translate
+                }}</strong>
+                <em>{{ 'publishProperty.locationStep.privacy.recommended' | translate }}</em>
+                <small>{{
+                  'publishProperty.locationStep.privacy.approximate.description' | translate
+                }}</small>
+                <span class="privacy-choice__note material-symbols-outlined" aria-hidden="true"
+                  >shield_lock</span
+                >
+                <span class="privacy-choice__note">{{
+                  'publishProperty.locationStep.privacy.approximate.note' | translate
+                }}</span>
+              </span>
+            </label>
+
+            <label
+              class="privacy-choice"
+              [class.privacy-choice--selected]="!form.controls.adresseConfidentielle.value"
+            >
+              <input type="radio" formControlName="adresseConfidentielle" [value]="false" />
+              <span class="privacy-choice__radio" aria-hidden="true"></span>
+              <span>
+                <strong>{{
+                  'publishProperty.locationStep.privacy.exact.title' | translate
+                }}</strong>
+                <small>{{
+                  'publishProperty.locationStep.privacy.exact.description' | translate
+                }}</small>
+                <span class="privacy-choice__note material-symbols-outlined" aria-hidden="true"
+                  >info</span
+                >
+                <span class="privacy-choice__note">{{
+                  'publishProperty.locationStep.privacy.exact.note' | translate
+                }}</span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        @if (saveSucceeded()) {
+          <p class="form-message form-message--success" role="status">
+            <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+            {{ 'publishProperty.locationStep.states.saved' | translate }}
+          </p>
+        } @else if (submitError()) {
+          <p class="form-message form-message--error" role="alert">
+            <span class="material-symbols-outlined" aria-hidden="true">error</span>
+            {{ 'publishProperty.states.saveError' | translate }}
+          </p>
+        }
+
+        <footer class="form-actions">
+          <div class="form-actions__left">
+            <button type="button" class="button button--ghost" (click)="cancel()">
+              {{ 'publishProperty.actions.cancel' | translate }}
+            </button>
+            <button type="button" class="button button--back" (click)="backToPropertyType()">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+              {{ 'publishProperty.locationStep.actions.back' | translate }}
+            </button>
+          </div>
+          <div class="form-actions__right">
+            <button
+              type="button"
+              class="button button--secondary"
+              [disabled]="saving()"
+              (click)="saveDraft(false)"
+            >
+              {{
+                (saving() && !continuing()
+                  ? 'publishProperty.actions.saving'
+                  : 'publishProperty.actions.save'
+                ) | translate
+              }}
+            </button>
+            <button type="submit" class="button button--primary" [disabled]="saving()">
+              {{
+                (saving() && continuing()
+                  ? 'publishProperty.actions.saving'
+                  : 'publishProperty.locationStep.actions.continue'
+                ) | translate
+              }}
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </footer>
+      </form>
+    }
+  </div>
+</main>
