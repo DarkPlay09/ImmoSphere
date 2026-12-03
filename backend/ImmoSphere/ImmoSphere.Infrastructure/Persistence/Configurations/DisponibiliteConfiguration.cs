@@ -20,7 +20,7 @@ public class DisponibiliteConfiguration : IEntityTypeConfiguration<Disponibilite
         builder.Property(e => e.Date).HasColumnName("date").HasColumnType("date").IsRequired();
         builder.Property(e => e.Heure).HasColumnName("heure").HasColumnType("time without time zone").IsRequired();
         builder.Property(e => e.DureeMinutes).HasColumnName("duree_minutes").HasColumnType("integer").HasDefaultValue(30).IsRequired();
-        builder.HasIndex(e => new { e.BienId, e.Date, e.Heure }).IsUnique().HasDatabaseName("UX_disponibilite_bien_date_heure");
+        builder.HasIndex(e => new { e.BienId, e.Date, e.Heure }).HasDatabaseName("IX_disponibilite_bien_date_heure");
 
         // Associations et clés étrangères
         builder.Property(e => e.BienId).HasColumnName("id_bien");
