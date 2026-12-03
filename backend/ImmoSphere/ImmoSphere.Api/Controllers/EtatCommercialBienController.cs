@@ -2,7 +2,6 @@
 using ImmoSphere.Api.Dtos.Biens;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Services.Interfaces;
-using ImmoSphere.Infrastructure.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,11 +10,7 @@ namespace ImmoSphere.Api.Controllers;
 
 [ApiController]
 [Route("api/biens/{id:int}/etat-commercial")]
-[Authorize(
-    AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme,
-    Roles = RoleNames.ProprietaireParticulier + ","
-        + RoleNames.AgentImmobilier + ","
-        + RoleNames.AgentGestionnaire)]
+[Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
 public sealed class EtatCommercialBienController(
     IEtatCommercialBienService service)
     : ControllerBase

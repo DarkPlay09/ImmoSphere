@@ -35,6 +35,12 @@ public sealed class BienAuthorizationTest
                 nameof(BienPrevisualisationController.GetAsync)));
     }
 
+    [TestMethod]
+    public void CommercialStatusEndpointsShouldRequireAuthenticationWithoutRequiringARole()
+    {
+        AssertAuthenticatedWithoutRole(typeof(EtatCommercialBienController));
+    }
+
     private static MethodInfo Method<TController>(string name) =>
         typeof(TController).GetMethod(name)
         ?? throw new InvalidOperationException(
