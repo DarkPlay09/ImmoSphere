@@ -1,0 +1,215 @@
+﻿<app-drawer
+  [open]="true"
+  [titleKey]="titleKey()"
+  size="md"
+  side="end"
+  [closeDisabled]="submitting()"
+  (closeRequested)="close()"
+>
+  <div drawer-eyebrow class="slot-drawer__heading">
+  <span class="slot-drawer__heading-badge">
+    {{ (isEditing()
+    ? 'propertyAvailability.form.editBadge'
+    : 'propertyAvailability.form.badge') | translate }}
+  </span>
+    <span class="slot-drawer__reference">
+    {{ 'propertyAvailability.form.reference' | translate }}
+      @if (slotToEdit(); as slot) {
+        CR-{{ slot.id }}
+      } @else {
+        {{ property().bienId }}
+      }
+  </span>
+  </div>
+  <div class="slot-drawer">
+    <section class="slot-drawer__property">
+      <div class="slot-drawer__image">
+        @if (imageUrl() && !imageFailed()) {
+          <img
+            [src]="imageUrl()"
+            [alt]="property().titre || ''"
+            (error)="imageFailed.set(true)"
+          />
+        } @else {
+          <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        }
+      </div>
+      <div class="slot-drawer__property-info">
+        <strong>
+          {{ property().titre || ('propertyAvailability.untitled' | translate) }}
+        </strong>
+        @if (address()) {
+          <span>
+            <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+            {{ address() }}
+          </span>
+        }
+      </div>
+    </section>
+    @if (slotToEdit(); as slot) {
+      <section class="slot-drawer__original">
+    <span class="slot-drawer__original-label">
+      {{ 'propertyAvailability.form.currentSlot' | translate }}
+    </span>
+        <strong>{{ originalDateLabel() }}</strong>
+        <div class="slot-drawer__original-time">
+          <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+          <span>
+        {{ formatTime(slot.heureDebut) }} – {{ formatTime(slot.heureFin) }}
+            · {{ slot.dureeMinutes }} min
+      </span>
+        </div>
+        <span class="slot-drawer__original-badge">
+      {{ 'propertyAvailability.states.free' | translate }}
+    </span>
+      </section>
+    }
+    @if (errorKey(); as error) {
+      <app-alert [titleKey]="error" tone="danger" />
+    }
+    <fieldset
+      class="slot-drawer__fields"
+      [disabled]="submitting() || refreshRequired()"
+    >
+      <div class="slot-drawer__section">
+        <div class="slot-drawer__section-heading">
+          <label for="availability-date">
+            {{ 'propertyAvailability.form.date' | translate }}
+          </label>
+          <span>
+            {{ 'propertyAvailability.form.calendarYear' | translate: {
+            year: date().slice(0, 4)
+          } }}
+          </span>
+        </div>
+        <input
+          #dateInput
+          id="availability-date"
+          class="slot-drawer__input"
+          type="date"
+          [min]="minDate"
+          [value]="date()"
+          required
+          data-drawer-initial-focus
+          (input)="updateDate(dateInput.value)"
+        />
+      </div>
+      <div class="slot-drawer__section">
+        <h3>{{ 'propertyAvailability.form.timeRange' | translate }}</h3>
+        <div class="slot-drawer__time-grid">
+          <div class="slot-drawer__field">
+            <label for="availability-start">
+              {{ 'propertyAvailability.form.start' | translate }}
+            </label>
+            <input
+              #startInput
+              id="availability-start"
+              class="slot-drawer__input"
+              type="time"
+              step="60"
+              [value]="startTime()"
+              required
+              (input)="updateStartTime(startInput.value)"
+            />
+          </div>
+          <div class="slot-drawer__field">
+            <label for="availability-end">
+              {{ 'propertyAvailability.form.end' | translate }}
+            </label>
+            <input
+              #endInput
+              id="availability-end"
+              class="slot-drawer__input"
+              type="time"
+              step="60"
+              [value]="endTime()"
+              required
+              (input)="updateEndTime(endInput.value)"
+            />
+          </div>
+        </div>
+        <div
+          class="slot-drawer__duration"
+          [class.slot-drawer__duration--invalid]="duration() < minDuration || duration() > maxDuration"
+          aria-live="polite"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">timelapse</span>
+          <span>
+            {{ 'propertyAvailability.form.duration' | translate }} :
+            <strong>
+              {{ 'propertyAvailability.form.minutes' | translate: {
+              count: duration() > 0 ? duration() : 0
+            } }}
+            </strong>
+            @if (duration() === recommendedDuration) {
+              ({{ 'propertyAvailability.form.recommended' | translate }})
+            }
+          </span>
+        </div>
+      </div>
+    </fieldset>
+    <section class="slot-drawer__section">
+      <h3>{{ 'propertyAvailability.form.agent' | translate }}</h3>
+      <div class="slot-drawer__agent">
+        <app-avatar
+          [name]="property().nomAnnonceur"
+          size="md"
+        />
+        <div class="slot-drawer__agent-info">
+          <strong>{{ property().nomAnnonceur }}</strong>
+          <span>{{ 'propertyAvailability.form.agentRole' | translate }}</span>
+        </div>
+        <span class="material-symbols-outlined slot-drawer__lock" aria-hidden="true">lock</span>
+      </div>
+    </section>
+    @if (validationKey(); as validation) {
+      <app-alert [titleKey]="validation" tone="warning" />
+    } @else {
+      <div class="slot-drawer__validation" role="status">
+        <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+        <div>
+          <strong>{{ 'propertyAvailability.form.validTitle' | translate }}</strong>
+          <p>{{ 'propertyAvailability.form.validDescription' | translate }}</p>
+        </div>
+      </div>
+    }
+    @if (isEditing() && !hasChanges()) {
+      <p class="slot-drawer__unchanged">
+        {{ 'propertyAvailability.form.noChanges' | translate }}
+      </p>
+    }
+    <div class="slot-drawer__notice">
+      <span class="material-symbols-outlined" aria-hidden="true">info</span>
+      <p>
+        {{ (isEditing()
+        ? 'propertyAvailability.form.editNotice'
+        : 'propertyAvailability.form.notice') | translate }}
+      </p>
+    </div>
+  </div>
+  <div drawer-footer class="slot-drawer__footer">
+    @if (refreshRequired()) {
+      <app-action-button
+        labelKey="propertyAvailability.form.refresh"
+        [fullWidth]="true"
+        (actionRequested)="close()"
+      />
+    } @else {
+      <app-action-button
+        labelKey="propertyCommercialStatus.actions.cancel"
+        variant="secondary"
+        [disabled]="submitting()"
+        (actionRequested)="close()"
+      />
+      <app-action-button
+        class="slot-drawer__submit"
+        [labelKey]="submitKey()"
+        [loadingLabelKey]="submittingKey()"
+        [fullWidth]="true"
+        [disabled]="!canSubmit()"
+        [loading]="submitting()"
+        (actionRequested)="submit()"
+      />
+    }
+  </div>
+</app-drawer>

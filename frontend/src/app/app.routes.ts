@@ -89,6 +89,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'properties/:id/disponibilites',
+        loadComponent: () =>
+          import('./features/properties/pages/property-availability/property-availability.component').then(
+            (m) => m.PropertyAvailabilityComponent,
+          ),
+      },
+      {
         path: 'properties',
         loadComponent: () =>
           import('./features/properties/pages/my-properties/my-properties.component').then(

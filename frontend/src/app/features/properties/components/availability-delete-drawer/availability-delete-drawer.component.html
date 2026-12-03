@@ -1,0 +1,100 @@
+﻿<app-drawer
+  [open]="true"
+  titleKey="propertyAvailability.deletion.title"
+  size="md"
+  side="end"
+  [closeDisabled]="submitting()"
+  (closeRequested)="close()"
+>
+  <div drawer-eyebrow class="delete-drawer__heading">
+    {{ 'propertyAvailability.deletion.badge' | translate }}
+  </div>
+  <div class="delete-drawer">
+    <section class="delete-drawer__property">
+      <div class="delete-drawer__image">
+        @if (imageUrl() && !imageFailed()) {
+          <img
+            [src]="imageUrl()"
+            [alt]="property().titre || ''"
+            (error)="imageFailed.set(true)"
+          />
+        } @else {
+          <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        }
+      </div>
+      <div class="delete-drawer__property-info">
+        <strong>
+          {{ property().titre || ('propertyAvailability.untitled' | translate) }}
+        </strong>
+        @if (address()) {
+          <span>
+            <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+            {{ address() }}
+          </span>
+        }
+      </div>
+    </section>
+    @if (errorKey(); as error) {
+      <app-alert [titleKey]="error" tone="danger" />
+    }
+    <section class="delete-drawer__slot">
+      <div class="delete-drawer__slot-header">
+        <span class="delete-drawer__badge">
+          {{ 'propertyAvailability.states.free' | translate }}
+        </span>
+        <small>
+          {{ 'propertyAvailability.form.reference' | translate }} CR-{{ slot().id }}
+        </small>
+      </div>
+      <span class="delete-drawer__eyebrow">
+        {{ 'propertyAvailability.deletion.selectedSlot' | translate }}
+      </span>
+      <h3>{{ dateLabel() }}</h3>
+      <div class="delete-drawer__time">
+        <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+        <strong>
+          {{ formatTime(slot().heureDebut) }} – {{ formatTime(slot().heureFin) }}
+        </strong>
+        <small>
+          {{ 'propertyAvailability.form.minutes' | translate: { count: slot().dureeMinutes } }}
+        </small>
+      </div>
+    </section>
+    @if (!refreshRequired()) {
+      <section class="delete-drawer__warning">
+        <h3>
+          <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+          {{ 'propertyAvailability.deletion.warningTitle' | translate }}
+        </h3>
+        <p>{{ 'propertyAvailability.deletion.warningDescription' | translate }}</p>
+        <p>{{ 'propertyAvailability.deletion.warningPermanent' | translate }}</p>
+      </section>
+    }
+  </div>
+  <div drawer-footer class="delete-drawer__footer">
+    @if (refreshRequired()) {
+      <app-action-button
+        labelKey="propertyAvailability.form.refresh"
+        [fullWidth]="true"
+        (actionRequested)="close()"
+      />
+    } @else {
+      <app-action-button
+        labelKey="propertyCommercialStatus.actions.cancel"
+        variant="secondary"
+        [disabled]="submitting()"
+        (actionRequested)="close()"
+      />
+      <app-action-button
+        class="delete-drawer__submit"
+        labelKey="propertyAvailability.deletion.submit"
+        loadingLabelKey="propertyAvailability.deletion.submitting"
+        variant="danger"
+        [fullWidth]="true"
+        [disabled]="!canDelete()"
+        [loading]="submitting()"
+        (actionRequested)="submit()"
+      />
+    }
+  </div>
+</app-drawer>

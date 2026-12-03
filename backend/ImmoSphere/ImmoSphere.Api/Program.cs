@@ -226,6 +226,7 @@ builder.Services.AddScoped<IEtatCommercialBienRepository, EtatCommercialBienRepo
 
 builder.Services.AddHostedService<ExpirationModificationsRendezVousService>();
 builder.Services.AddHostedService<NotificationRendezVousBackgroundService>();
+builder.Services.AddScoped<IGestionDisponibilitesRepository, GestionDisponibilitesRepository>();
 
 // ==========================================
 // Inscription des services
@@ -244,6 +245,7 @@ builder.Services.AddScoped<IFavoriService, FavoriService>();
 builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
 builder.Services.AddScoped<IUpdateProfileService, UpdateProfileService>();
 builder.Services.AddScoped<IEtatCommercialBienService, EtatCommercialBienService>();
+builder.Services.AddScoped<IGestionDisponibilitesService, GestionDisponibilitesService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION

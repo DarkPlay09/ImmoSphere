@@ -1,0 +1,317 @@
+﻿<div class="availability">
+  <header class="availability__header">
+    <app-management-page-header
+      titleKey="propertyAvailability.title"
+      descriptionKey="propertyAvailability.subtitle"
+      [breadcrumbs]="breadcrumbs()"
+    />
+    <app-action-button
+      labelKey="propertyAvailability.actions.add"
+      [disabled]="loading() || !property()?.peutAjouter"
+      (actionRequested)="openCreateDrawer()"
+    />
+  </header>
+  @if (saveSuccess() && !loading() && !errorKey()) {
+    <app-alert
+      [titleKey]="successTitleKey()"
+      messageKey="propertyAvailability.form.successDescription"
+      tone="success"
+      [dismissible]="true"
+      (dismissed)="saveSuccess.set(null)"
+    />
+  }
+  @if (loading()) {
+    <div class="availability__empty" role="status">
+      {{ 'propertyCommercialStatus.loading' | translate }}
+    </div>
+  } @else if (errorKey(); as error) {
+    <app-alert [titleKey]="error" tone="danger" />
+    <app-action-button
+      labelKey="propertyCommercialStatus.actions.retry"
+      variant="secondary"
+      (actionRequested)="reload()"
+    />
+  } @else if (property(); as bien) {
+    <section class="availability__property">
+      <div class="availability__identity">
+        <div class="availability__image">
+          @if (imageUrl() && !imageFailed()) {
+            <img
+              [src]="imageUrl()"
+              [alt]="bien.titre || ''"
+              (error)="imageFailed.set(true)"
+            />
+          } @else {
+            <span class="material-symbols-outlined" aria-hidden="true">
+              home
+            </span>
+          }
+        </div>
+        <div class="availability__information">
+          <div class="availability__property-title">
+            <h2>{{ bien.titre || ('propertyAvailability.untitled' | translate) }}</h2>
+            <span>{{ bien.localite }} {{ bien.codePostal }}</span>
+          </div>
+          <div class="availability__facts">
+            @if (bien.prix !== null) {
+              <strong>{{ bien.prix | currency: 'EUR' : 'symbol' : '1.0-0' }}</strong>
+            }
+            @if (bien.nombreChambres !== null) {
+              <span>{{ bien.nombreChambres }} {{ 'propertyAvailability.bedrooms' | translate }}</span>
+            }
+            @if (bien.surfaceHabitable !== null) {
+              <span>{{ bien.surfaceHabitable }} m²</span>
+            }
+            @if (bien.peb) {
+              <span class="availability__peb">PEB {{ bien.peb }}</span>
+            }
+          </div>
+          <div class="availability__metadata">
+            <span>
+              <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+              {{ 'propertyAvailability.responsible' | translate }} : {{ bien.nomAnnonceur }}
+            </span>
+            <app-property-commercial-status-badge
+              [status]="bien.etatCommercial"
+            />
+          </div>
+          <div class="availability__metadata">
+            <span>
+              <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+              {{ 'propertyAvailability.standardDuration' | translate }}
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="availability__summary">
+        <div>
+          <span class="availability__eyebrow">
+            {{ (view() === 'week' ? 'propertyAvailability.calendar.activeWeek' : 'propertyAvailability.calendar.activeMonth') | translate }}
+          </span>
+          <strong>
+            {{ 'propertyAvailability.stats.slots' | translate: { count: periodSlots().length } }}
+          </strong>
+          <small>
+            {{ 'propertyAvailability.stats.breakdown' | translate: {
+            free: freeCount(),
+            pending: pendingCount(),
+            confirmed: confirmedCount()
+          } }}
+          </small>
+        </div>
+        @if (bien.statutPublication === 'Publiee') {
+          <a [routerLink]="['/properties', bien.bienId]">
+            {{ 'myProperties.viewProperty' | translate }}
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+        }
+      </div>
+    </section>
+    @if (!bien.peutAjouter) {
+      <app-alert
+        titleKey="propertyAvailability.errors.unavailable"
+        tone="warning"
+      />
+    } @else if (!bien.visibleAuxClients) {
+      <app-alert
+        titleKey="propertyAvailability.notPublished"
+        tone="neutral"
+      />
+    }
+    <section class="availability__toolbar">
+      <div class="availability__navigation">
+        <div class="availability__period-controls">
+          <button
+            type="button"
+            [attr.aria-label]="'propertyAvailability.actions.previous' | translate"
+            (click)="navigatePeriod(-1)"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+          <button type="button" (click)="goToToday()">
+            {{ 'propertyAvailability.actions.today' | translate }}
+          </button>
+          <button
+            type="button"
+            [attr.aria-label]="'propertyAvailability.actions.next' | translate"
+            (click)="navigatePeriod(1)"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+        <h2>
+          <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+          @if (view() === 'week') {
+            {{ 'propertyAvailability.calendar.weekOf' | translate }}
+          }
+          {{ periodLabel() }}
+        </h2>
+      </div>
+      <div class="availability__options">
+        <div class="availability__legend">
+          <span class="availability__badge" data-status="free">
+            {{ 'propertyAvailability.states.free' | translate }}
+          </span>
+          <span class="availability__badge" data-status="pending">
+            {{ 'propertyAvailability.states.pending' | translate }}
+          </span>
+          <span class="availability__badge" data-status="confirmed">
+            {{ 'propertyAvailability.states.confirmed' | translate }}
+          </span>
+        </div>
+        <div class="availability__view-switch">
+          <button
+            type="button"
+            [class.active]="view() === 'week'"
+            [attr.aria-pressed]="view() === 'week'"
+            (click)="changeView('week')"
+          >
+            {{ 'propertyAvailability.calendar.week' | translate }}
+          </button>
+          <button
+            type="button"
+            [class.active]="view() === 'month'"
+            [attr.aria-pressed]="view() === 'month'"
+            (click)="changeView('month')"
+          >
+            {{ 'propertyAvailability.calendar.month' | translate }}
+          </button>
+        </div>
+      </div>
+    </section>
+    <app-availability-calendar
+      [slots]="slots()"
+      [anchor]="anchor()"
+      [view]="view()"
+      [locale]="locale()"
+      [selectedSlotId]="selectedSlotId()"
+      (slotSelected)="selectSlot($event)"
+      (daySelected)="selectDay($event)"
+    />
+    <div class="availability__bottom">
+      <section class="availability__selection">
+        @if (selectedSlot(); as slot) {
+          <div class="availability__selection-heading">
+            <span
+              class="availability__badge"
+              [attr.data-status]="getStatusClass(slot)"
+            >
+              {{ getStatusKey(slot.etat) | translate }}
+            </span>
+            <small>Réf. CR-{{ slot.id }}</small>
+          </div>
+          <h3>{{ formatDate(slot.date) }}</h3>
+          <div class="availability__selected-time">
+            <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+            <strong>{{ formatTime(slot.heureDebut) }} – {{ formatTime(slot.heureFin) }}</strong>
+            <small>({{ slot.dureeMinutes }} min)</small>
+          </div>
+          @if (slot.etat === 'Libre') {
+            <p>{{ 'propertyAvailability.selection.freeDescription' | translate }}</p>
+            <div class="availability__selection-actions">
+              <app-action-button
+                labelKey="propertyAvailability.actions.edit"
+                variant="secondary"
+                [fullWidth]="true"
+                [disabled]="!slot.peutModifier || loading()"
+                (actionRequested)="openEditDrawer(slot)"
+              />
+              <app-action-button
+                labelKey="propertyAvailability.actions.delete"
+                variant="danger"
+                [fullWidth]="true"
+                [disabled]="!slot.peutSupprimer || loading()"
+                (actionRequested)="openDeleteDrawer(slot)"
+              />
+            </div>
+          } @else if (slot.rendezVousId !== null) {
+            <strong>{{ slot.nomClient }}</strong>
+            <p>{{ 'propertyAvailability.selection.reservedDescription' | translate }}</p>
+            <a class="availability__appointment-link" routerLink="/account/appointments">
+              {{ 'propertyAvailability.actions.manageAppointment' | translate }}
+            </a>
+          } @else {
+            <app-alert
+              titleKey="propertyAvailability.states.inconsistent"
+              tone="warning"
+            />
+          }
+        } @else {
+          <div class="availability__empty">
+            <span class="material-symbols-outlined" aria-hidden="true">event_available</span>
+            <h3>{{ 'propertyAvailability.selection.title' | translate }}</h3>
+            <p>{{ 'propertyAvailability.selection.description' | translate }}</p>
+          </div>
+        }
+      </section>
+      <section class="availability__appointments">
+        <div class="availability__appointments-heading">
+          <h2>
+            <span class="material-symbols-outlined" aria-hidden="true">event_note</span>
+            {{ 'propertyAvailability.appointments.title' | translate }}
+          </h2>
+          <span class="availability__count">{{ appointments().length }}</span>
+        </div>
+        <div class="availability__appointment-grid">
+          @for (slot of appointments(); track slot.id) {
+            <article
+              class="availability__appointment"
+              [attr.data-status]="getStatusClass(slot)"
+            >
+              <div class="availability__appointment-header">
+                <span
+                  class="availability__badge"
+                  [attr.data-status]="getStatusClass(slot)"
+                >
+                  {{ getStatusKey(slot.etat) | translate }}
+                </span>
+                <small>{{ formatTime(slot.heureDebut) }}</small>
+              </div>
+              <strong>{{ slot.nomClient }}</strong>
+              <small>{{ formatDate(slot.date) }}</small>
+              <div class="availability__appointment-footer">
+                @if (slot.telephoneClient) {
+                  <small>{{ slot.telephoneClient }}</small>
+                }
+                <a routerLink="/account/appointments">
+                  {{ 'propertyAvailability.actions.manageAppointment' | translate }}
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          } @empty {
+            <p class="availability__no-appointments">
+              {{ 'propertyAvailability.appointments.empty' | translate }}
+            </p>
+          }
+        </div>
+      </section>
+    </div>
+  }
+</div>
+@if (drawerOpen()) {
+  @if (property(); as bien) {
+    <app-availability-slot-drawer
+      [property]="bien"
+      [imageUrl]="imageUrl()"
+      [initialDate]="selectedSlot()?.date ?? anchor()"
+      [slotToEdit]="editingSlot()"
+      (closeRequested)="closeCreateDrawer()"
+      (created)="onSlotCreated($event)"
+      (updated)="onSlotUpdated($event)"
+      (refreshRequested)="onDrawerRefreshRequested()"
+    />
+  }
+}
+@if (slotToDelete(); as slot) {
+  @if (property(); as bien) {
+    <app-availability-delete-drawer
+      [property]="bien"
+      [slot]="slot"
+      [imageUrl]="imageUrl()"
+      (closeRequested)="closeDeleteDrawer()"
+      (deleted)="onSlotDeleted()"
+      (refreshRequested)="onDeleteRefreshRequested()"
+    />
+  }
+}

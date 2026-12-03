@@ -64,16 +64,34 @@
     "property": {
       "title": "Welk type pand wilt u publiceren?",
       "subtitle": "Selecteer de belangrijkste kadastrale categorie van uw vastgoed.",
-      "house": { "title": "Huis", "description": "Herenhuis, bel-etage, hoeve..." },
-      "apartment": { "title": "Appartement", "description": "Duplex, triplex, penthouse, loft..." },
-      "studio": { "title": "Studio", "description": "Studentenkamer, stadsflat, één kamer..." },
-      "villa": { "title": "Villa", "description": "Prestigewoning, vrijstaand met tuin..." },
-      "land": { "title": "Grond", "description": "Bouwgrond, verkaveling, boomgaard..." },
+      "house": {
+        "title": "Huis",
+        "description": "Herenhuis, bel-etage, hoeve..."
+      },
+      "apartment": {
+        "title": "Appartement",
+        "description": "Duplex, triplex, penthouse, loft..."
+      },
+      "studio": {
+        "title": "Studio",
+        "description": "Studentenkamer, stadsflat, één kamer..."
+      },
+      "villa": {
+        "title": "Villa",
+        "description": "Prestigewoning, vrijstaand met tuin..."
+      },
+      "land": {
+        "title": "Grond",
+        "description": "Bouwgrond, verkaveling, boomgaard..."
+      },
       "commercial": {
         "title": "Handel & Kantoor",
         "description": "Handelsruimte, praktijk, kantoren..."
       },
-      "other": { "title": "Ander pand", "description": "Selecteer deze vastgoedcategorie." }
+      "other": {
+        "title": "Ander pand",
+        "description": "Selecteer deze vastgoedcategorie."
+      }
     },
     "configuration": {
       "badge": "BELGISCHE SPECIFICITEIT",
@@ -264,7 +282,10 @@
         "formatHint": "Panoramisch JPG-, PNG- of WebP-beeld · maximaal 30 MB",
         "ready": "Panoramabeeld gereed"
       },
-      "actions": { "back": "Terug naar kenmerken", "continue": "Verder naar de prijs" },
+      "actions": {
+        "back": "Terug naar kenmerken",
+        "continue": "Verder naar de prijs"
+      },
       "errors": {
         "required": "Dit veld is verplicht.",
         "description": "De beschrijving moet minstens 20 tekens bevatten.",
@@ -322,7 +343,10 @@
           },
           "prix": "Vraagprijs",
           "surface": "Woon- of terreinoppervlakte",
-          "contact": { "email": "Contact-e-mail", "telephone": "Telefoonnummer contactpersoon" },
+          "contact": {
+            "email": "Contact-e-mail",
+            "telephone": "Telefoonnummer contactpersoon"
+          },
           "photos": "Minstens één foto"
         }
       },
@@ -1533,6 +1557,121 @@
     },
     "errors": {
       "loading": "Uw advertenties konden niet worden geladen."
+    }
+  },
+  "propertyAvailability": {
+    "title": "Beschikbaarheid voor bezichtigingen",
+    "subtitle": "Beheer de tijdsloten waarop klanten een bezichtiging kunnen aanvragen.",
+    "manage": "Beschikbaarheid beheren",
+    "untitled": "Advertentie zonder titel",
+    "bedrooms": "slpk.",
+    "responsible": "Verantwoordelijke adverteerder",
+    "standardDuration": "Standaardtijdsloten: 30 minuten",
+    "notPublished": "Vrije tijdsloten worden aangeboden zodra deze advertentie is gepubliceerd.",
+    "states": {
+      "free": "Vrij",
+      "pending": "Voorlopig gereserveerd",
+      "confirmed": "Bevestigde afspraak",
+      "withdrawn": "Ingetrokken",
+      "inconsistent": "Onbeschikbaar tijdslot"
+    },
+    "calendar": {
+      "time": "Tijd",
+      "week": "Weekweergave",
+      "month": "Maandweergave",
+      "weekOf": "Week van",
+      "activeWeek": "Geselecteerde week",
+      "activeMonth": "Geselecteerde maand",
+      "more": "+ {{count}} meer"
+    },
+    "stats": {
+      "slots": "{{count}} tijdslot(en)",
+      "breakdown": "{{free}} vrij · {{pending}} gereserveerd · {{confirmed}} bevestigd"
+    },
+    "actions": {
+      "add": "Tijdslot toevoegen",
+      "edit": "Wijzigen",
+      "delete": "Verwijderen",
+      "today": "Vandaag",
+      "previous": "Vorige periode",
+      "next": "Volgende periode",
+      "manageAppointment": "Afspraak beheren"
+    },
+    "selection": {
+      "title": "Selecteer een tijdslot",
+      "description": "Klik op een tijdslot om de details te bekijken.",
+      "freeDescription": "Dit tijdslot is vrij. Reserveringen zijn mogelijk als het tijdslot in de toekomst ligt en het pand gepubliceerd en beschikbaar is.",
+      "reservedDescription": "Dit tijdslot is gekoppeld aan een afspraak. Gebruik het afsprakenbeheer om wijzigingen aan te brengen."
+    },
+    "appointments": {
+      "title": "Aanvragen en bezichtigingen",
+      "empty": "Geen afspraken voor deze periode."
+    },
+    "errors": {
+      "loading": "De kalender kon niet worden geladen.",
+      "notFound": "Het pand werd niet gevonden.",
+      "unavailable": "De status van dit pand staat geen nieuwe tijdsloten toe."
+    },
+    "form": {
+      "title": "Een bezichtigingstijdslot toevoegen",
+      "badge": "Begeleide bezichtiging",
+      "reference": "Ref.",
+      "date": "Datum van het tijdslot",
+      "calendarYear": "Kalender {{year}}",
+      "timeRange": "Tijdsperiode",
+      "start": "Begintijd",
+      "end": "Eindtijd",
+      "duration": "Berekende duur",
+      "minutes": "{{count}} minuten",
+      "recommended": "aanbevolen duur",
+      "agent": "Verantwoordelijke makelaar",
+      "agentRole": "Verantwoordelijke adverteerder",
+      "validTitle": "Geldige tijdsperiode",
+      "validDescription": "Geen conflict gedetecteerd bij de geladen tijdsloten. De beschikbaarheid wordt gecontroleerd bij het opslaan.",
+      "notice": "Dit tijdslot wordt aangeboden aan klanten zodra de advertentie gepubliceerd is en het pand beschikbaar is voor bezichtiging. Klanten kunnen een aanvraag indienen die u kunt bevestigen.",
+      "submit": "Tijdslot toevoegen",
+      "submitting": "Bezig met toevoegen...",
+      "refresh": "Kalender vernieuwen",
+      "successTitle": "Tijdslot succesvol toegevoegd",
+      "successDescription": "Uw kalender is bijgewerkt.",
+      "errors": {
+        "required": "Vul de datum en tijden in.",
+        "past": "Het tijdslot moet in de toekomst beginnen.",
+        "range": "De eindtijd moet na de begintijd liggen.",
+        "duration": "De duur moet tussen 15 en 120 minuten liggen.",
+        "overlap": "Dit tijdslot overlapt een bestaand tijdslot.",
+        "localTime": "Dit tijdstip is ongeldig in de Belgische tijdzone.",
+        "conflict": "Er is een beschikbaarheidsconflict vastgesteld. Vernieuw de kalender.",
+        "uncertain": "De toevoeging kon niet worden bevestigd. Vernieuw de kalender voordat u opnieuw probeert.",
+        "generic": "Dit tijdslot kon niet worden toegevoegd.",
+        "slotUnavailable": "Dit tijdslot is niet meer vrij. Het is mogelijk gereserveerd of gewijzigd. Vernieuw de kalender.",
+        "slotNotFound": "Dit tijdslot werd niet gevonden. Vernieuw de kalender.",
+        "editUncertain": "De wijziging kon niet worden bevestigd. Vernieuw de kalender voordat u opnieuw probeert.",
+        "editGeneric": "Dit tijdslot kon niet worden gewijzigd."
+      },
+      "editTitle": "Een bezichtigingstijdslot wijzigen",
+      "editBadge": "Tijdslot wijzigen",
+      "currentSlot": "Huidig tijdslot",
+      "editSubmit": "Wijzigingen opslaan",
+      "editSubmitting": "Wijzigingen worden opgeslagen...",
+      "editNotice": "Alleen vrije tijdsloten kunnen worden gewijzigd. Klanten kunnen de nieuwe tijd reserveren als het pand gepubliceerd en beschikbaar is.",
+      "editSuccessTitle": "Tijdslot succesvol gewijzigd",
+      "noChanges": "Geen wijzigingen aangebracht."
+    },
+    "deletion": {
+      "title": "Een bezichtigingstijdslot verwijderen",
+      "badge": "Beschikbaarheidsbeheer",
+      "selectedSlot": "Geselecteerd tijdslot",
+      "warningTitle": "Verwijdering bevestigen",
+      "warningDescription": "Dit tijdslot wordt uit de kalender verwijderd en kan niet meer worden gereserveerd.",
+      "warningPermanent": "Deze actie kan niet ongedaan worden gemaakt. U kunt wel een nieuw tijdslot op hetzelfde tijdstip aanmaken.",
+      "submit": "Tijdslot verwijderen",
+      "submitting": "Bezig met verwijderen...",
+      "successTitle": "Tijdslot succesvol verwijderd",
+      "errors": {
+        "uncertain": "De verwijdering kon niet worden bevestigd. Vernieuw de kalender voordat u opnieuw probeert.",
+        "generic": "Dit tijdslot kon niet worden verwijderd."
+      }
     }
   }
 }

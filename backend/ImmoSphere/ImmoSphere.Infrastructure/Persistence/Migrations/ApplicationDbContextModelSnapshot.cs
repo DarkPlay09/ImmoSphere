@@ -724,8 +724,7 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.HasIndex("StatutDisponibiliteId");
 
                     b.HasIndex("BienId", "Date", "Heure")
-                        .IsUnique()
-                        .HasDatabaseName("UX_disponibilite_bien_date_heure");
+                        .HasDatabaseName("IX_disponibilite_bien_date_heure");
 
                     b.ToTable("disponibilite", null, t =>
                         {

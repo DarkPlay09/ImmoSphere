@@ -64,16 +64,34 @@
     "property": {
       "title": "What type of property would you like to publish?",
       "subtitle": "Select the main cadastral category of your property.",
-      "house": { "title": "House", "description": "Town house, split-level house, farmhouse..." },
-      "apartment": { "title": "Apartment", "description": "Duplex, triplex, penthouse, loft..." },
-      "studio": { "title": "Studio", "description": "Student room, urban flat, one room..." },
-      "villa": { "title": "Villa", "description": "Prestige property, detached garden home..." },
-      "land": { "title": "Land", "description": "Building plot, subdivision, orchard..." },
+      "house": {
+        "title": "House",
+        "description": "Town house, split-level house, farmhouse..."
+      },
+      "apartment": {
+        "title": "Apartment",
+        "description": "Duplex, triplex, penthouse, loft..."
+      },
+      "studio": {
+        "title": "Studio",
+        "description": "Student room, urban flat, one room..."
+      },
+      "villa": {
+        "title": "Villa",
+        "description": "Prestige property, detached garden home..."
+      },
+      "land": {
+        "title": "Land",
+        "description": "Building plot, subdivision, orchard..."
+      },
       "commercial": {
         "title": "Retail & Office",
         "description": "Retail unit, private practice, offices..."
       },
-      "other": { "title": "Other property", "description": "Select this property category." }
+      "other": {
+        "title": "Other property",
+        "description": "Select this property category."
+      }
     },
     "configuration": {
       "badge": "BELGIAN SPECIFICITY",
@@ -264,7 +282,10 @@
         "formatHint": "Panoramic JPG, PNG or WebP image · 30 MB maximum",
         "ready": "Panoramic view ready"
       },
-      "actions": { "back": "Back to features", "continue": "Continue to price" },
+      "actions": {
+        "back": "Back to features",
+        "continue": "Continue to price"
+      },
       "errors": {
         "required": "This field is required.",
         "description": "The description must contain at least 20 characters.",
@@ -322,7 +343,10 @@
           },
           "prix": "Asking price",
           "surface": "Living or land surface",
-          "contact": { "email": "Contact email", "telephone": "Contact phone number" },
+          "contact": {
+            "email": "Contact email",
+            "telephone": "Contact phone number"
+          },
           "photos": "At least one photo"
         }
       },
@@ -1533,6 +1557,121 @@
     },
     "errors": {
       "loading": "Unable to load your listings."
+    }
+  },
+  "propertyAvailability": {
+    "title": "Viewing availability",
+    "subtitle": "Manage the time slots when clients can request a viewing for this property.",
+    "manage": "Manage availability",
+    "untitled": "Untitled listing",
+    "bedrooms": "bedrooms",
+    "responsible": "Responsible advertiser",
+    "standardDuration": "Standard slots: 30 minutes",
+    "notPublished": "Free slots will be available to clients once this listing is published.",
+    "states": {
+      "free": "Available",
+      "pending": "Provisionally reserved",
+      "confirmed": "Confirmed appointment",
+      "withdrawn": "Withdrawn",
+      "inconsistent": "Unavailable slot"
+    },
+    "calendar": {
+      "time": "Time",
+      "week": "Week view",
+      "month": "Month view",
+      "weekOf": "Week of",
+      "activeWeek": "Current week view",
+      "activeMonth": "Current month view",
+      "more": "+ {{count}} more"
+    },
+    "stats": {
+      "slots": "{{count}} time slot(s)",
+      "breakdown": "{{free}} free · {{pending}} reserved · {{confirmed}} confirmed"
+    },
+    "actions": {
+      "add": "Add a time slot",
+      "edit": "Edit",
+      "delete": "Delete",
+      "today": "Today",
+      "previous": "Previous period",
+      "next": "Next period",
+      "manageAppointment": "Manage appointment"
+    },
+    "selection": {
+      "title": "Select a time slot",
+      "description": "Select a calendar slot to view its details.",
+      "freeDescription": "This slot is free. Bookings are possible if it is in the future and the property is published and available.",
+      "reservedDescription": "This slot is linked to an appointment. Use appointment management to make changes."
+    },
+    "appointments": {
+      "title": "Viewing requests and appointments",
+      "empty": "No appointments for this period."
+    },
+    "errors": {
+      "loading": "Unable to load the calendar.",
+      "notFound": "Property not found.",
+      "unavailable": "The property status does not allow new time slots."
+    },
+    "form": {
+      "title": "Add a viewing slot",
+      "badge": "Managed property viewing",
+      "reference": "Ref.",
+      "date": "Slot date",
+      "calendarYear": "Calendar {{year}}",
+      "timeRange": "Time range",
+      "start": "Start time",
+      "end": "End time",
+      "duration": "Calculated duration",
+      "minutes": "{{count}} minutes",
+      "recommended": "recommended duration",
+      "agent": "Responsible agent",
+      "agentRole": "Responsible advertiser",
+      "validTitle": "Valid time range",
+      "validDescription": "No conflict detected among the loaded slots. Availability will be checked when saving.",
+      "notice": "This slot will be offered to clients when the listing is published and the property is available for viewing. Clients can submit a viewing request for your confirmation.",
+      "submit": "Add time slot",
+      "submitting": "Adding...",
+      "refresh": "Refresh calendar",
+      "successTitle": "Time slot successfully added",
+      "successDescription": "Your calendar has been updated.",
+      "errors": {
+        "required": "Please enter the date and times.",
+        "past": "The time slot must start in the future.",
+        "range": "The end time must be after the start time.",
+        "duration": "The duration must be between 15 and 120 minutes.",
+        "overlap": "This slot overlaps an existing time slot.",
+        "localTime": "This time is invalid in the Belgian time zone.",
+        "conflict": "An availability conflict was detected. Refresh the calendar.",
+        "uncertain": "Unable to confirm creation. Refresh the calendar before trying again.",
+        "generic": "Unable to add this time slot.",
+        "slotUnavailable": "This slot is no longer available. It may have been booked or changed. Refresh the calendar.",
+        "slotNotFound": "This time slot could not be found. Refresh the calendar.",
+        "editUncertain": "Unable to confirm the update. Refresh the calendar before trying again.",
+        "editGeneric": "Unable to update this time slot."
+      },
+      "editTitle": "Edit a viewing slot",
+      "editBadge": "Editing time slot",
+      "currentSlot": "Current time slot",
+      "editSubmit": "Save changes",
+      "editSubmitting": "Saving changes...",
+      "editNotice": "Only free slots can be edited. Clients can book the new time after saving if the property is published and available.",
+      "editSuccessTitle": "Time slot successfully updated",
+      "noChanges": "No changes made."
+    },
+    "deletion": {
+      "title": "Delete a viewing slot",
+      "badge": "Availability management",
+      "selectedSlot": "Selected time slot",
+      "warningTitle": "Confirm deletion",
+      "warningDescription": "This time slot will be removed from the calendar and will no longer be available for booking.",
+      "warningPermanent": "This action cannot be undone. However, you can create a new slot at the same time.",
+      "submit": "Delete time slot",
+      "submitting": "Deleting...",
+      "successTitle": "Time slot successfully deleted",
+      "errors": {
+        "uncertain": "Unable to confirm deletion. Refresh the calendar before trying again.",
+        "generic": "Unable to delete this time slot."
+      }
     }
   }
 }
