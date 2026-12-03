@@ -36,7 +36,8 @@ const EQUIPMENTS = [
 ] as const;
 
 type EquipmentKey = (typeof EQUIPMENTS)[number]['key'];
-type CounterKey = 'nombreChambres' | 'nombreSallesDeBain' | 'nombreToilettes' | 'nombreEtages';
+type CounterKey =
+  'nombreChambres' | 'nombreSallesDeBain' | 'nombreToilettes' | 'nombreEtages' | 'etage';
 
 @Component({
   selector: 'app-publish-property-characteristics',
@@ -84,6 +85,7 @@ export class CharacteristicsComponent implements OnInit {
     nombreSallesDeBain: this.formBuilder.nonNullable.control(0, Validators.min(0)),
     nombreToilettes: this.formBuilder.nonNullable.control(0, Validators.min(0)),
     nombreEtages: this.formBuilder.nonNullable.control(0, Validators.min(0)),
+    etage: this.formBuilder.control<number | null>(null, Validators.min(0)),
     garage: this.formBuilder.nonNullable.control(false),
     parking: this.formBuilder.nonNullable.control(false),
     jardin: this.formBuilder.nonNullable.control(false),
@@ -148,6 +150,7 @@ export class CharacteristicsComponent implements OnInit {
             nombreSallesDeBain: draft.nombreSallesDeBain ?? 0,
             nombreToilettes: draft.nombreToilettes ?? 0,
             nombreEtages: draft.nombreEtages ?? 0,
+            etage: draft.etage ?? null,
             garage: draft.garage ?? false,
             parking: draft.parking ?? false,
             jardin: draft.jardin ?? false,
@@ -177,7 +180,7 @@ export class CharacteristicsComponent implements OnInit {
 
   adjustCounter(controlName: CounterKey, delta: number): void {
     const control = this.form.controls[controlName];
-    control.setValue(Math.max(0, control.value + delta));
+    control.setValue(Math.max(0, (control.value ?? 0) + delta));
     control.markAsDirty();
     this.resetSaveState();
   }
@@ -313,6 +316,7 @@ export class CharacteristicsComponent implements OnInit {
       nombreSallesDeBain: values.nombreSallesDeBain,
       nombreToilettes: values.nombreToilettes,
       nombreEtages: values.nombreEtages,
+      etage: values.etage,
       garage: values.garage,
       parking: values.parking,
       jardin: values.jardin,

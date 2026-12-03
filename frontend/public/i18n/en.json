@@ -160,7 +160,10 @@
         "bedrooms": "Bedrooms",
         "bathrooms": "Bathrooms",
         "toilets": "Toilets (WC)",
-        "levels": "Levels / Floors"
+        "totalLevels": "Number of floors",
+        "totalLevelsInfo": "Total number of floors in the property or building.",
+        "floor": "Property floor",
+        "floorInfo": "The exact floor where the property is located. The ground floor corresponds to floor 0."
       },
       "equipments": {
         "title": "Amenities and facilities",

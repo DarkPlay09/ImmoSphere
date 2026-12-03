@@ -160,7 +160,10 @@
         "bedrooms": "Slaapkamers",
         "bathrooms": "Badkamers",
         "toilets": "Toiletten (WC)",
-        "levels": "Niveaus / Verdiepingen"
+        "totalLevels": "Aantal verdiepingen",
+        "totalLevelsInfo": "Het totale aantal verdiepingen van het pand of gebouw.",
+        "floor": "Verdieping van het pand",
+        "floorInfo": "De exacte verdieping waar de woning zich bevindt. De begane grond komt overeen met verdieping 0."
       },
       "equipments": {
         "title": "Voorzieningen en inrichting",

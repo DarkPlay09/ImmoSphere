@@ -164,7 +164,10 @@
         "bedrooms": "Chambres",
         "bathrooms": "Salles de bain",
         "toilets": "Toilettes (WC)",
-        "levels": "Niveaux / Étages"
+        "totalLevels": "Nombre d'étages",
+        "totalLevelsInfo": "Nombre total d'étages que compte le bien ou l'immeuble.",
+        "floor": "Étage du bien",
+        "floorInfo": "Étage précis auquel se situe le logement. Le rez-de-chaussée correspond à l'étage 0."
       },
       "equipments": {
         "title": "Équipements et aménagements",

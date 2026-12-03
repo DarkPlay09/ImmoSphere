@@ -170,7 +170,21 @@
               </div>
             </div>
             <div class="counter-card">
-              <span>{{ 'publishProperty.featuresStep.rooms.levels' | translate }}</span>
+              <span class="counter-card__label">
+                {{ 'publishProperty.featuresStep.rooms.totalLevels' | translate }}
+                <span
+                  class="info-tooltip"
+                  tabindex="0"
+                  [attr.aria-label]="
+                    'publishProperty.featuresStep.rooms.totalLevelsInfo' | translate
+                  "
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                  <span class="info-tooltip__content" role="tooltip">
+                    {{ 'publishProperty.featuresStep.rooms.totalLevelsInfo' | translate }}
+                  </span>
+                </span>
+              </span>
               <div>
                 <button
                   type="button"
@@ -184,6 +198,38 @@
                   type="button"
                   (click)="adjustCounter('nombreEtages', 1)"
                   aria-label="Ajouter un niveau"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+            <div class="counter-card">
+              <span class="counter-card__label">
+                {{ 'publishProperty.featuresStep.rooms.floor' | translate }}
+                <span
+                  class="info-tooltip"
+                  tabindex="0"
+                  [attr.aria-label]="'publishProperty.featuresStep.rooms.floorInfo' | translate"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                  <span class="info-tooltip__content" role="tooltip">
+                    {{ 'publishProperty.featuresStep.rooms.floorInfo' | translate }}
+                  </span>
+                </span>
+              </span>
+              <div>
+                <button
+                  type="button"
+                  (click)="adjustCounter('etage', -1)"
+                  aria-label="Descendre le bien d'un étage"
+                >
+                  −
+                </button>
+                <strong>{{ form.controls.etage.value ?? 0 }}</strong>
+                <button
+                  type="button"
+                  (click)="adjustCounter('etage', 1)"
+                  aria-label="Monter le bien d'un étage"
                 >
                   +
                 </button>

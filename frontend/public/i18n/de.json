@@ -166,7 +166,10 @@
         "bedrooms": "Schlafzimmer",
         "bathrooms": "Badezimmer",
         "toilets": "Toiletten (WC)",
-        "levels": "Ebenen / Etagen"
+        "totalLevels": "Anzahl der Etagen",
+        "totalLevelsInfo": "Gesamtzahl der Etagen der Immobilie oder des Gebäudes.",
+        "floor": "Etage der Immobilie",
+        "floorInfo": "Die genaue Etage, in der sich die Wohnung befindet. Das Erdgeschoss entspricht Etage 0."
       },
       "equipments": {
         "title": "Ausstattung und Einrichtungen",
