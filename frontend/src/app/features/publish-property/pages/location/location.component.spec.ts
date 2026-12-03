@@ -13,6 +13,7 @@ describe('LocationComponent', () => {
 
   const draft = {
     id: 42,
+    statutPublication: 'Brouillon' as const,
     typeBienId: 1,
     typeTransactionId: 11,
     typeConfigurationId: 22,
