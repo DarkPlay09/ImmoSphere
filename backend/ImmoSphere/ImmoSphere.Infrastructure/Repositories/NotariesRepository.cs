@@ -18,13 +18,13 @@ public class NotariesRepository : INotariesRepository
         _context = context;
     }
 
-    public async Task<IReadOnlyList<Notary>> GetAllNotariesAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<Notary>> GetAllNotariesAsync()
     {
-        return await ReadNotariesAsync(EligibleNotaries(), cancellationToken);
+        return await ReadNotariesAsync(EligibleNotaries());
     }
 
     public async Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,
-        string? province, CancellationToken cancellationToken = default)
+        string? province)
     {
         var query = EligibleNotaries();
 
@@ -43,7 +43,7 @@ public class NotariesRepository : INotariesRepository
         if (provinceTerm.Length > 0)
             query = query.Where(ContainsText(n => n.Province.Libelle, provinceTerm));
 
-        return await ReadNotariesAsync(query, cancellationToken);
+        return await ReadNotariesAsync(query);
     }
 
     private IQueryable<NotaryEntity> EligibleNotaries()
@@ -64,7 +64,7 @@ public class NotariesRepository : INotariesRepository
     }
 
     private static async Task<IReadOnlyList<Notary>> ReadNotariesAsync(
-        IQueryable<NotaryEntity> query, CancellationToken cancellationToken)
+        IQueryable<NotaryEntity> query)
     {
         var notaries = await query
             .Include(n => n.User).ThenInclude(u => u.IdentityUser)
@@ -73,7 +73,7 @@ public class NotariesRepository : INotariesRepository
             .OrderBy(n => n.User.Nom)
             .ThenBy(n => n.User.Prenom)
             .ThenBy(n => n.UserId)
-            .ToListAsync(cancellationToken);
+            .ToListAsync();
 
         return notaries.Select(NotaryMapper.ToDomain).ToList();
     }

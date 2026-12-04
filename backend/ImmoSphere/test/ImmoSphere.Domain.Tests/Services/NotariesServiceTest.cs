@@ -10,7 +10,7 @@ namespace ImmoSphere.Domain.Tests.Services;
 public sealed class NotariesServiceTest
 {
     [TestMethod]
-    public async Task GetAllReturnsRepositoryResultAndForwardsToken()
+    public async Task GetAllReturnsRepositoryResult()
     {
         IReadOnlyList<Notary> expected = [new Notary
         {
@@ -20,12 +20,10 @@ public sealed class NotariesServiceTest
             PostalCode = "4000", City = "Liège", Description = "Étude notariale de démonstration."
         }];
         var repository = new StubRepository(expected);
-        using var cts = new CancellationTokenSource();
 
-        var result = await new NotariesService(repository).GetAllNotariesAsync(cts.Token);
+        var result = await new NotariesService(repository).GetAllNotariesAsync();
 
         Assert.AreSame(expected, result);
-        Assert.AreEqual(cts.Token, repository.ReceivedToken);
         Assert.AreEqual(1, repository.CallCount);
     }
 
@@ -66,39 +64,22 @@ public sealed class NotariesServiceTest
     }
 
     [TestMethod]
-    public async Task GetAllPropagatesCancellation()
-    {
-        using var cts = new CancellationTokenSource();
-        cts.Cancel();
-        var repository = new StubRepository([], new OperationCanceledException(cts.Token));
-
-        var exception = await Assert.ThrowsExactlyAsync<OperationCanceledException>(
-            () => new NotariesService(repository).GetAllNotariesAsync(cts.Token));
-
-        Assert.AreEqual(cts.Token, exception.CancellationToken);
-        Assert.AreEqual(cts.Token, repository.ReceivedToken);
-        Assert.AreEqual(1, repository.CallCount);
-    }
-
-    [TestMethod]
     [DataRow("  Claire Dubois  ", "  Liège  ", "  Liège  ", "Claire Dubois", "Liège", "Liège")]
     [DataRow(null, "  ", "", null, null, null)]
     [DataRow("Dubois", null, "Namur", "Dubois", null, "Namur")]
-    public async Task SearchNormalizesFiltersAndForwardsToken(string? name, string? city,
+    public async Task SearchNormalizesAndForwardsFilters(string? name, string? city,
         string? province, string? expectedName, string? expectedCity, string? expectedProvince)
     {
         IReadOnlyList<Notary> expected = [new Notary { Id = "notary-1" }];
         var repository = new StubRepository(expected);
-        using var cts = new CancellationTokenSource();
 
         var result = await new NotariesService(repository)
-            .SearchNotariesAsync(name, city, province, cts.Token);
+            .SearchNotariesAsync(name, city, province);
 
         Assert.AreSame(expected, result);
         Assert.AreEqual(expectedName, repository.ReceivedName);
         Assert.AreEqual(expectedCity, repository.ReceivedCity);
         Assert.AreEqual(expectedProvince, repository.ReceivedProvince);
-        Assert.AreEqual(cts.Token, repository.ReceivedToken);
         Assert.AreEqual(1, repository.CallCount);
     }
 
@@ -169,22 +150,9 @@ public sealed class NotariesServiceTest
         Assert.AreSame(failure, error);
     }
 
-    [TestMethod]
-    public async Task SearchPropagatesCancellation()
-    {
-        using var cts = new CancellationTokenSource();
-        cts.Cancel();
-        var repository = new StubRepository([], new OperationCanceledException(cts.Token));
-        var error = await Assert.ThrowsExactlyAsync<OperationCanceledException>(() =>
-            new NotariesService(repository).SearchNotariesAsync(null, null, "Namur", cts.Token));
-        Assert.AreEqual(cts.Token, error.CancellationToken);
-        Assert.AreEqual(cts.Token, repository.ReceivedToken);
-    }
-
     private sealed class StubRepository(IReadOnlyList<Notary> notaries, Exception? exception = null)
         : INotariesRepository
     {
-        public CancellationToken ReceivedToken { get; private set; }
         public int CallCount { get; private set; }
 
         public string? ReceivedName { get; private set; }
@@ -192,17 +160,16 @@ public sealed class NotariesServiceTest
         public string? ReceivedProvince { get; private set; }
 
         public Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,
-            string? province, CancellationToken cancellationToken = default)
+            string? province)
         {
             ReceivedName = name;
             ReceivedCity = city;
             ReceivedProvince = province;
-            return GetAllNotariesAsync(cancellationToken);
+            return GetAllNotariesAsync();
         }
 
-        public Task<IReadOnlyList<Notary>> GetAllNotariesAsync(CancellationToken cancellationToken = default)
+        public Task<IReadOnlyList<Notary>> GetAllNotariesAsync()
         {
-            ReceivedToken = cancellationToken;
             CallCount++;
             return exception is null
                 ? Task.FromResult(notaries)
