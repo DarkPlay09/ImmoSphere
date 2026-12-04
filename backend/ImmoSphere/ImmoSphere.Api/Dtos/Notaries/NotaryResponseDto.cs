@@ -5,4 +5,10 @@ public sealed record NotaryResponseDto(
     string FullName,
     string Province,
     IReadOnlyList<string> Languages,
-    string Email);
+    string Email,
+    string? Street,
+    string? Number,
+    string? Box,
+    string? PostalCode,
+    string? City,
+    string? Description);
