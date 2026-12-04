@@ -1,18 +1,107 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { TranslatePipe } from '@ngx-translate/core';
+import { Observable, Subject, catchError, debounceTime, distinctUntilChanged, map, of, switchMap, tap } from 'rxjs';
 
-import { AgencySectionPlaceholderComponent } from '../../components/agency-section-placeholder/agency-section-placeholder.component';
+import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
+import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
+import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
+import { AgencyTeamRowComponent } from '../../components/agency-team-row/agency-team-row.component';
+import { AgencyTeamToolbarComponent } from '../../components/agency-team-toolbar/agency-team-toolbar.component';
+import { AgencyProfileStore } from '../../data-access/agency-profile.store';
+import { AgencyTeamService } from '../../data-access/agency-team.service';
+import { AgencyTeamFilters, AgencyTeamMember, AgencyTeamRole } from '../../models/agency-team.model';
+import { emptyStateKeys, loadErrorKey } from './agency-team-view';
 
-/** Partie « Équipe » de l'espace de gestion (UC26) : route et menu en place, contenu dans une prochaine US. */
+/** Délai après la dernière frappe avant d'interroger l'API. */
+export const TEAM_SEARCH_DEBOUNCE_MS = 300;
+
+type TeamResult = { members: AgencyTeamMember[] } | { errorKey: string };
+
+/**
+ * Équipe de l'agence (UC26, US 26.2) : agents de l'agence du gestionnaire, recherche et filtre de rôle
+ * traités par l'API. « Ajouter un agent » (US 26.8) et les actions de ligne relèvent de l'UC27 : inactifs.
+ */
 @Component({
   selector: 'app-agency-team-page',
   standalone: true,
-  imports: [AgencySectionPlaceholderComponent],
-  template: `
-    <app-agency-section-placeholder
-      titleKey="agencyManagement.navigation.team"
-      descriptionKey="agencyManagement.placeholder.team"
-    />
-  `,
+  imports: [
+    TranslatePipe,
+    AlertComponent,
+    EmptyStateComponent,
+    LoadingStateComponent,
+    AgencyTeamRowComponent,
+    AgencyTeamToolbarComponent,
+  ],
+  templateUrl: './agency-team-page.component.html',
+  styleUrl: './agency-team-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AgencyTeamPageComponent {}
+export class AgencyTeamPageComponent {
+  private readonly api = inject(AgencyTeamService);
+  private readonly profileStore = inject(AgencyProfileStore);
+
+  readonly agencyName = computed(() => this.profileStore.profile()?.name ?? '');
+
+  /** Texte saisi, affiché tout de suite ; le filtre envoyé à l'API suit après le délai. */
+  readonly queryText = signal('');
+  readonly filters = signal<AgencyTeamFilters>({ query: '', role: null });
+  readonly loading = signal(true);
+  readonly members = signal<AgencyTeamMember[]>([]);
+  readonly errorKey = signal<string | null>(null);
+  readonly emptyKeys = computed(() => emptyStateKeys(this.filters()));
+
+  private readonly typedQueries = new Subject<string>();
+  private readonly attempt = signal(0);
+  private readonly request = computed(() => ({ filters: this.filters(), attempt: this.attempt() }));
+
+  constructor() {
+    this.typedQueries
+      .pipe(debounceTime(TEAM_SEARCH_DEBOUNCE_MS), distinctUntilChanged(), takeUntilDestroyed())
+      .subscribe((query) => this.filters.update((filters) => ({ ...filters, query: query.trim() })));
+
+    // switchMap : une recherche plus récente annule la requête précédente.
+    toObservable(this.request)
+      .pipe(
+        tap(() => this.startLoading()),
+        switchMap(({ filters }) => this.load(filters)),
+        takeUntilDestroyed(),
+      )
+      .subscribe((result) => this.showResult(result));
+  }
+
+  onQueryChange(query: string): void {
+    this.queryText.set(query);
+    this.typedQueries.next(query);
+  }
+
+  onRoleChange(role: AgencyTeamRole | null): void {
+    this.filters.update((filters) => ({ ...filters, role }));
+  }
+
+  retry(): void {
+    this.attempt.update((attempt) => attempt + 1);
+  }
+
+  private load(filters: AgencyTeamFilters): Observable<TeamResult> {
+    return this.api.getTeam(filters).pipe(
+      map((members): TeamResult => ({ members })),
+      catchError((error: unknown) => of<TeamResult>({ errorKey: loadErrorKey(error) })),
+    );
+  }
+
+  private startLoading(): void {
+    this.loading.set(true);
+    this.errorKey.set(null);
+  }
+
+  private showResult(result: TeamResult): void {
+    this.loading.set(false);
+    if ('errorKey' in result) {
+      this.errorKey.set(result.errorKey);
+      this.members.set([]);
+    } else {
+      this.members.set(result.members);
+    }
+  }
+}

@@ -1701,6 +1701,61 @@
       "reviews": "Les avis des clients de l'agence seront bientôt disponibles ici.",
       "subscription": "Le suivi de l'abonnement de l'agence sera bientôt disponible ici."
     },
+    "team": {
+      "title": "Équipe de l’agence",
+      "description": "Consultez, gérez et attribuez les accès des collaborateurs de {{name}}.",
+      "add": "Ajouter un agent",
+      "addUnavailable": "L’invitation d’un agent sera bientôt disponible.",
+      "search": {
+        "label": "Rechercher un collaborateur",
+        "placeholder": "Filtrer par nom ou e-mail..."
+      },
+      "roleFilter": {
+        "label": "Filtrer par rôle",
+        "all": "Tous les rôles"
+      },
+      "roles": {
+        "AGENT_GESTIONNAIRE": "Agent gestionnaire",
+        "AGENT_IMMOBILIER": "Agent immobilier agréé"
+      },
+      "tableLabel": "Collaborateurs de l’agence",
+      "columns": {
+        "member": "Collaborateur",
+        "contact": "Contact professionnel",
+        "role": "Rôle",
+        "properties": "Biens attribués",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "properties": {
+        "zero": "{{count}} bien",
+        "one": "{{count}} bien",
+        "other": "{{count}} biens"
+      },
+      "status": {
+        "ACTIF": "Actif",
+        "EN_ATTENTE": "En attente"
+      },
+      "actions": {
+        "view": "Voir le profil de {{name}} (bientôt disponible)",
+        "edit": "Modifier {{name}} (bientôt disponible)",
+        "more": "Autres actions pour {{name}} (bientôt disponible)"
+      },
+      "loading": "Chargement de l’équipe...",
+      "retry": "Réessayer",
+      "empty": {
+        "title": "Aucun agent dans l’équipe",
+        "description": "Les agents rattachés à votre agence apparaîtront ici."
+      },
+      "noResult": {
+        "title": "Aucun résultat",
+        "description": "Aucun agent ne correspond à votre recherche ou au rôle choisi."
+      },
+      "errors": {
+        "load": "Impossible de charger l’équipe. Réessayez.",
+        "network": "Connexion au serveur impossible. Réessayez."
+      }
+    },
     "accessDenied": {
       "title": "Accès refusé",
       "forbidden": "L'espace de gestion est réservé à l'agent gestionnaire de l'agence.",

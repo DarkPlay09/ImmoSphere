@@ -1697,6 +1697,61 @@
       "reviews": "Your agency's client reviews will be available here soon.",
       "subscription": "Your agency's subscription will be available here soon."
     },
+    "team": {
+      "title": "Agency team",
+      "description": "View, manage and assign access for the team members of {{name}}.",
+      "add": "Add an agent",
+      "addUnavailable": "Inviting an agent will be available soon.",
+      "search": {
+        "label": "Search for a team member",
+        "placeholder": "Filter by name or email..."
+      },
+      "roleFilter": {
+        "label": "Filter by role",
+        "all": "All roles"
+      },
+      "roles": {
+        "AGENT_GESTIONNAIRE": "Managing agent",
+        "AGENT_IMMOBILIER": "Licensed real estate agent"
+      },
+      "tableLabel": "Agency team members",
+      "columns": {
+        "member": "Team member",
+        "contact": "Business contact",
+        "role": "Role",
+        "properties": "Assigned properties",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "properties": {
+        "zero": "{{count}} properties",
+        "one": "{{count}} property",
+        "other": "{{count}} properties"
+      },
+      "status": {
+        "ACTIF": "Active",
+        "EN_ATTENTE": "Pending"
+      },
+      "actions": {
+        "view": "View the profile of {{name}} (coming soon)",
+        "edit": "Edit {{name}} (coming soon)",
+        "more": "More actions for {{name}} (coming soon)"
+      },
+      "loading": "Loading the team...",
+      "retry": "Try again",
+      "empty": {
+        "title": "No agents in the team",
+        "description": "Agents linked to your agency will appear here."
+      },
+      "noResult": {
+        "title": "No results",
+        "description": "No agent matches your search or the selected role."
+      },
+      "errors": {
+        "load": "The team could not be loaded. Please try again.",
+        "network": "Unable to reach the server. Please try again."
+      }
+    },
     "accessDenied": {
       "title": "Access denied",
       "forbidden": "The management area is reserved for the agency's managing agent.",

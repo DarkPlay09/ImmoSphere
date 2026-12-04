@@ -1697,6 +1697,61 @@
       "reviews": "Die Kundenbewertungen Ihrer Agentur sind hier bald verfügbar.",
       "subscription": "Das Abonnement Ihrer Agentur ist hier bald verfügbar."
     },
+    "team": {
+      "title": "Team der Agentur",
+      "description": "Sehen, verwalten und vergeben Sie die Zugänge der Mitarbeitenden von {{name}}.",
+      "add": "Makler hinzufügen",
+      "addUnavailable": "Das Einladen eines Maklers ist bald verfügbar.",
+      "search": {
+        "label": "Mitarbeitende suchen",
+        "placeholder": "Nach Name oder E-Mail filtern..."
+      },
+      "roleFilter": {
+        "label": "Nach Rolle filtern",
+        "all": "Alle Rollen"
+      },
+      "roles": {
+        "AGENT_GESTIONNAIRE": "Verwaltender Makler",
+        "AGENT_IMMOBILIER": "Zugelassener Immobilienmakler"
+      },
+      "tableLabel": "Mitarbeitende der Agentur",
+      "columns": {
+        "member": "Mitarbeitende",
+        "contact": "Geschäftlicher Kontakt",
+        "role": "Rolle",
+        "properties": "Zugewiesene Immobilien",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "properties": {
+        "zero": "{{count}} Immobilien",
+        "one": "{{count}} Immobilie",
+        "other": "{{count}} Immobilien"
+      },
+      "status": {
+        "ACTIF": "Aktiv",
+        "EN_ATTENTE": "Ausstehend"
+      },
+      "actions": {
+        "view": "Profil von {{name}} ansehen (bald verfügbar)",
+        "edit": "{{name}} bearbeiten (bald verfügbar)",
+        "more": "Weitere Aktionen für {{name}} (bald verfügbar)"
+      },
+      "loading": "Team wird geladen...",
+      "retry": "Erneut versuchen",
+      "empty": {
+        "title": "Keine Makler im Team",
+        "description": "Die mit Ihrer Agentur verbundenen Makler werden hier angezeigt."
+      },
+      "noResult": {
+        "title": "Keine Ergebnisse",
+        "description": "Kein Makler entspricht Ihrer Suche oder der gewählten Rolle."
+      },
+      "errors": {
+        "load": "Das Team konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+        "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
+      }
+    },
     "accessDenied": {
       "title": "Zugriff verweigert",
       "forbidden": "Der Verwaltungsbereich ist dem verwaltenden Makler der Agentur vorbehalten.",
