@@ -1260,7 +1260,10 @@
       "breadcrumb": "Brotkrümelnavigation"
     },
     "footer": {
-      "navigation": "Nützliche Links"
+      "navigation": "Nützliche Links",
+      "copyright": "© {{year}} ImmoSphere Belgien. Zertifizierte Plattform für Immobilienmakler",
+      "legal": "Impressum",
+      "privacy": "Datenschutz"
     }
   },
   "ui": {

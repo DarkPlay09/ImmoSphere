@@ -1264,7 +1264,10 @@
       "breadcrumb": "Fil d'Ariane"
     },
     "footer": {
-      "navigation": "Liens utiles"
+      "navigation": "Liens utiles",
+      "copyright": "© {{year}} ImmoSphere Belgique. Plateforme certifiée pour agents immobiliers",
+      "legal": "Mentions légales",
+      "privacy": "Protection des données"
     }
   },
   "ui": {
@@ -1705,9 +1708,9 @@
       "error": "Impossible de vérifier votre accès pour le moment. Réessayez plus tard."
     },
     "information": {
-      "title": "Informations de l'agence",
+      "title": "Informations de l’agence",
       "description": "Gérez les informations légales, coordonnées et spécificités affichées sur la page publique de {{name}}.",
-      "preview": "Voir l'aperçu public",
+      "preview": "Voir l’aperçu public",
       "newTab": "(s'ouvre dans un nouvel onglet)",
       "save": "Enregistrer les modifications",
       "saveShort": "Enregistrer",
@@ -1749,7 +1752,7 @@
         "description": "Description publique & Ligne éditoriale",
         "characters": "{{count}} / {{max}} caractères",
         "areas": "Périmètres d'intervention & Quartiers couverts",
-        "addArea": "+ Ajouter une commune…",
+        "addArea": "+ Ajouter une commune...",
         "addAreaButton": "Ajouter la commune",
         "addAreaHint": "Appuyez sur Entrée pour ajouter la commune.",
         "removeArea": "Retirer {{name}}",

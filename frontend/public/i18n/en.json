@@ -1260,7 +1260,10 @@
       "breadcrumb": "Breadcrumb"
     },
     "footer": {
-      "navigation": "Useful links"
+      "navigation": "Useful links",
+      "copyright": "© {{year}} ImmoSphere Belgium. Certified platform for real estate agents",
+      "legal": "Legal notice",
+      "privacy": "Data protection"
     }
   },
   "ui": {

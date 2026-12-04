@@ -22,15 +22,16 @@
 
     padding: 0 12px;
 
+    // Titre de groupe (maquette 336:6355) : 16/24 semi-gras, majuscules, #81737d.
     color:
-      var(--management-muted, #655a64);
+      var(--management-faint, #81737d);
 
     font-family: Manrope, Inter, sans-serif;
-    font-size: 10px;
+    font-size: 16px;
     font-weight: 600;
-    line-height: 16px;
+    line-height: 24px;
 
-    letter-spacing: 0.6px;
+    letter-spacing: 0.8px;
 
     text-transform: uppercase;
 
@@ -48,6 +49,6 @@
 
     flex-direction: column;
 
-    gap: 3px;
+    gap: 4px;
   }
 }

@@ -50,7 +50,7 @@ export class AgencyManagementLayoutComponent {
 
   readonly userName = computed(() => this.session.displayName() ?? this.session.user()?.email ?? '');
 
-  /** Carte de l'agence en tête du menu : logo (ou initiales), nom, « Espace de gestion », rôle. */
+  /** Carte de l'agence en tête du menu : logo (sinon carré gris sans texte), nom, « Espace de gestion », rôle. */
   readonly agencyCard = computed<ManagementSidebarProfile>(() => {
     const profile = this.store.profile();
     return {
@@ -59,6 +59,7 @@ export class AgencyManagementLayoutComponent {
       roleKey: 'management.roles.agencyManager',
       imageSrc: resolveApiImageUrl(profile?.logoUrl ?? null) ?? undefined,
       avatarShape: 'square',
+      avatarInitials: '',
     };
   });
 

@@ -9,13 +9,13 @@
   box-sizing: border-box;
 
   width: 100%;
-  min-height: 40px;
 
-  padding: 10px 12px;
+  // Entrée (maquette 336:6358) : padding 8/12, écart 12, texte 16/24 #4f434c.
+  padding: 8px 12px;
 
   align-items: center;
 
-  gap: 10px;
+  gap: 12px;
 
   border-radius:
     var(--management-radius-md, 8px);
@@ -23,12 +23,12 @@
   background: transparent;
 
   color:
-    var(--management-muted, #655a64);
+    var(--management-muted, #4f434c);
 
   font-family: Manrope, Inter, sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 20px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
 
   text-decoration: none;
 
@@ -59,19 +59,30 @@
   // LIEN ACTIF
   // ==========================================
 
+  // Entrée active (maquette 336:6382) : bordure gauche violette de 4 px, coins droits arrondis.
   &.is-active {
+    padding-left: 16px;
+
+    border-left: 4px solid
+    var(--management-primary, #521453);
+
+    border-radius: 0
+      var(--management-radius-md, 8px)
+      var(--management-radius-md, 8px)
+      0;
+
     background:
-      var(--management-active, #eae5cc);
+      var(--management-active, #e9e3ca);
 
     color:
       var(--management-primary, #521453);
 
-    font-weight: 700;
+    font-weight: 600;
   }
 
   &.is-active:hover {
     background:
-      var(--management-active, #eae5cc);
+      var(--management-active, #e9e3ca);
   }
 
   // ==========================================
@@ -110,13 +121,12 @@
     align-items: center;
     justify-content: center;
 
+    // Les icônes gardent leurs proportions (certaines ne sont pas carrées).
     img {
       display: block;
 
-      width: 18px;
-      height: 18px;
-
-      object-fit: contain;
+      max-width: 20px;
+      max-height: 20px;
     }
   }
 

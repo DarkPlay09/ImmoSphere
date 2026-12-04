@@ -1260,7 +1260,10 @@
       "breadcrumb": "Kruimelpad"
     },
     "footer": {
-      "navigation": "Nuttige links"
+      "navigation": "Nuttige links",
+      "copyright": "© {{year}} ImmoSphere België. Gecertificeerd platform voor vastgoedmakelaars",
+      "legal": "Juridische vermeldingen",
+      "privacy": "Gegevensbescherming"
     }
   },
   "ui": {

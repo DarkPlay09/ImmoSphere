@@ -1,9 +1,3 @@
-// Couleur de l'entrée active du menu selon la maquette de l'espace agence (nœud 336:6382).
-// Posée sur l'élément hôte de la mise en page partagée, elle remplace sa valeur par défaut.
-app-management-layout {
-  --management-active: #e9e3ca;
-}
-
 .agency-management-layout__alert {
   display: block;
   margin-bottom: 16px;

@@ -69,7 +69,7 @@
   font-size:
     var(--avatar-font-size, var(--avatar-default-font-size));
 
-  font-weight: 700;
+  font-weight: var(--avatar-font-weight, 700);
 
   line-height: 1;
 
@@ -108,7 +108,7 @@
 :host(.is-square) {
   .avatar {
     border-radius:
-      var(--management-radius-md, 8px);
+      var(--avatar-radius, var(--management-radius-md, 8px));
   }
 
   .avatar__image {

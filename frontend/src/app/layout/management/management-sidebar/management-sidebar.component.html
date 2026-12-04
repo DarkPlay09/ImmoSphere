@@ -8,6 +8,7 @@
       [subtitleKey]="profile().subtitleKey ?? null"
       [imageSrc]="profile().imageSrc ?? null"
       [avatarShape]="profile().avatarShape ?? 'circle'"
+      [avatarInitials]="profile().avatarInitials ?? null"
       [verified]="profile().verified ?? false"
     />
 
@@ -83,20 +84,7 @@
           (click)="onPublicLinkClick($event)"
         >
 
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M19 12H5" />
-            <path d="M12 19L5 12L12 5" />
-          </svg>
+          <img src="icons/management/back-to-site.svg" alt="" width="13.3333" height="13.3333" />
 
           <span>
             {{
@@ -126,23 +114,7 @@
           (click)="requestLogout()"
         >
 
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M10 17L15 12L10 7" />
-            <path d="M15 12H3" />
-            <path
-              d="M14 3H19A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H14"
-            />
-          </svg>
+          <img src="icons/management/logout.svg" alt="" width="15" height="15" />
 
           <span>
             {{

@@ -3,7 +3,7 @@
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import type { ManagementFooterLink } from '../models/management-footer-link.model';
+import { MANAGEMENT_FOOTER_LINKS, type ManagementFooterLink } from '../models/management-footer-link.model';
 
 @Component({
   selector: 'app-management-footer',
@@ -24,5 +24,5 @@ export class ManagementFooterComponent {
 
   readonly year = input(new Date().getFullYear());
 
-  readonly links = input<readonly ManagementFooterLink[]>([]);
+  readonly links = input<readonly ManagementFooterLink[]>(MANAGEMENT_FOOTER_LINKS);
 }
