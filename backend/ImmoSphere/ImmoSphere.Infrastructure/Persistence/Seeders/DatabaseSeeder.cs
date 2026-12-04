@@ -114,6 +114,13 @@ public static class DatabaseSeeder
             await db.SaveChangesAsync();
         }
 
+        // Équipe de l'agence de démonstration (UC26) : les agents immobiliers rejoignent l'agence du gestionnaire.
+        var equipeDemo = await db.Utilisateurs
+            .Where(u => IdentitySeeder.EmailsEquipeAgentDemo.Contains(u.IdentityUser.Email!) && u.AgenceId == null)
+            .ToListAsync();
+        equipeDemo.ForEach(agent => agent.AgenceId = agenceAgentDemo.Id);
+        await db.SaveChangesAsync();
+
         // 3) Charger les références existantes et associer chaque bien.
         // Navigation plutôt qu'IDs codés en dur : fonctionne quelle que soit
         // la séquence des identifiants PostgreSQL.

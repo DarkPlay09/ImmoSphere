@@ -82,19 +82,8 @@ public sealed class GestionAgenceService : IGestionAgenceService
         return await LireProfilAsync(agenceId, cancellationToken);
     }
 
-    /// <summary>Refuse un utilisateur qui n'est pas gestionnaire ou qui n'a pas d'agence.</summary>
-    private async Task<int> GetAgenceDuGestionnaireAsync(string identityUserId, CancellationToken cancellationToken)
-    {
-        ArgumentException.ThrowIfNullOrWhiteSpace(identityUserId);
-
-        var gestionnaire = await _repository.FindGestionnaireAsync(identityUserId, cancellationToken);
-        if (gestionnaire is not { EstGestionnaire: true })
-        {
-            throw new AgenceManagerRequiredException();
-        }
-
-        return gestionnaire.AgenceId ?? throw new AgenceNonRattacheeException();
-    }
+    private Task<int> GetAgenceDuGestionnaireAsync(string identityUserId, CancellationToken cancellationToken) =>
+        AccesGestionnaireAgence.GetAgenceIdAsync(_repository, identityUserId, cancellationToken);
 
     private async Task<ProfilGestionAgence> LireProfilAsync(int agenceId, CancellationToken cancellationToken) =>
         await _repository.GetProfilAsync(agenceId, cancellationToken) ?? throw new AgenceNotFoundException(agenceId);
