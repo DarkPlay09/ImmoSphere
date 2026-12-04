@@ -1691,12 +1691,6 @@
       "subscription": "Abonnement",
       "profile": "Mein Profil"
     },
-    "placeholder": {
-      "title": "Noch keine Einträge",
-      "team": "Die Verwaltung des Agenturteams ist hier bald verfügbar.",
-      "reviews": "Die Kundenbewertungen Ihrer Agentur sind hier bald verfügbar.",
-      "subscription": "Das Abonnement Ihrer Agentur ist hier bald verfügbar."
-    },
     "team": {
       "title": "Team der Agentur",
       "description": "Sehen, verwalten und vergeben Sie die Zugänge der Mitarbeitenden von {{name}}.",
@@ -1903,6 +1897,115 @@
       "AGENCE_LIST_TOO_LONG": "Es sind zu viele Gemeinden angegeben.",
       "AGENCE_LOGO_INVALID": "Das Logo muss ein PNG-, JPEG- oder WebP-Bild sein.",
       "AGENCE_LOGO_TOO_LARGE": "Das Logo ist zu groß."
+    },
+    "reviews": {
+      "title": "Kundenbewertungen",
+      "description": "Sehen Sie die verifizierten Bewertungen zu Ihrer Agentur und Ihren Inseraten ein.",
+      "summary": {
+        "scoreTitle": "Gesamtbewertung",
+        "outOf": "/ 5",
+        "noRating": "Ihre Agentur hat noch keine Bewertungen erhalten.",
+        "verified": "{{count}} verifizierte Kundenbewertungen",
+        "verifiedOne": "{{count}} verifizierte Kundenbewertung",
+        "distributionTitle": "Verteilung der Bewertungen",
+        "certified": "{{count}} zertifizierte Rückmeldungen",
+        "certifiedOne": "{{count}} zertifizierte Rückmeldung",
+        "distributionRow": "{{rating}} Sterne: {{percent}} % der Bewertungen ({{count}} Bewertungen)",
+        "distributionRowOne": "{{rating}} Sterne: {{percent}} % der Bewertungen ({{count}} Bewertung)"
+      },
+      "toolbar": {
+        "searchLabel": "Bewertungen nach Kunde, Kommentar oder Gemeinde der Immobilie suchen",
+        "searchPlaceholder": "Kunde, Immobilie suchen...",
+        "sortLabel": "Bewertungen sortieren",
+        "sortRecent": "Neueste"
+      },
+      "card": {
+        "rating": "{{rating}} / 5",
+        "verifiedSale": "Verifizierte Transaktion"
+      },
+      "sale": {
+        "MAISON": "Verkauf eines Hauses",
+        "APPARTEMENT": "Verkauf einer Wohnung",
+        "STUDIO": "Verkauf eines Studios",
+        "VILLA": "Verkauf einer Villa",
+        "TERRAIN": "Verkauf eines Grundstücks",
+        "COMMERCE_BUREAU": "Verkauf einer Gewerbe- oder Bürofläche",
+        "AUTRE": "Verkauf einer Immobilie"
+      },
+      "list": {
+        "label": "Bewertungen der Kunden",
+        "shown": "{{shown}} von {{total}} Bewertungen angezeigt",
+        "shownOne": "{{shown}} von {{total}} Bewertung angezeigt",
+        "loadMore": "Weitere Bewertungen anzeigen",
+        "loadingMore": "Bewertungen werden geladen...",
+        "loadMoreError": "Die nächsten Bewertungen konnten nicht geladen werden."
+      },
+      "loading": "Bewertungen werden geladen...",
+      "retry": "Erneut versuchen",
+      "empty": {
+        "title": "Noch keine Bewertungen",
+        "description": "Die Bewertungen Ihrer Kunden erscheinen hier."
+      },
+      "noResult": {
+        "title": "Keine Bewertungen gefunden",
+        "description": "Keine Bewertung entspricht Ihrer Suche."
+      },
+      "errors": {
+        "load": "Die Bewertungen konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+        "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
+      }
+    },
+    "subscription": {
+      "title": "Mein Abonnement",
+      "description": "Sehen Sie die Informationen zu Ihrem professionellen Abonnement und Ihren Veröffentlichungskapazitäten ein.",
+      "actions": {
+        "plans": "Tarife ansehen",
+        "manage": "Mein Abonnement verwalten",
+        "planOptions": "Tarifoptionen ändern",
+        "unavailable": "Demnächst verfügbar"
+      },
+      "loading": "Abonnement wird geladen...",
+      "retry": "Erneut versuchen",
+      "errors": {
+        "load": "Das Abonnement konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+        "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
+      },
+      "plan": {
+        "status": "Status des Abonnements: Aktiv",
+        "commitment": "Laufzeit",
+        "renewal": "Verlängerung",
+        "duration": "Tarif über {{count}} Tage",
+        "durationOne": "Tarif über {{count}} Tag",
+        "durationSince": "Tarif über {{count}} Tage, seit dem {{date}}",
+        "durationOneSince": "Tarif über {{count}} Tag, seit dem {{date}}",
+        "since": "Seit dem {{date}}",
+        "noDuration": "Laufzeit nicht angegeben",
+        "endsOn": "Endet am {{date}}",
+        "noEnd": "Ohne Enddatum"
+      },
+      "noPlan": {
+        "title": "Kein aktives Abonnement",
+        "description": "Ihre Agentur hat keinen aktiven Tarif: Es gilt die Standardgrenze für Agenturen."
+      },
+      "capacities": {
+        "title": "Veröffentlichungskapazität & aktives Portfolio",
+        "description": "Überblick über die Nutzung Ihres Agenturkontos.",
+        "note": "Die Inseratsgrenze hängt vom Tarif Ihrer Agentur ab; Entwürfe zählen beim Erstellen eines Inserats ebenfalls mit."
+      },
+      "listings": {
+        "label": "Aktive Verbreitung",
+        "value": "{{count}} aktiv",
+        "valueOne": "{{count}} aktiv",
+        "caption": "Gleichzeitig veröffentlichte Inserate",
+        "progressLabel": "Veröffentlichte Inserate im Verhältnis zur Tarifgrenze",
+        "usage": "{{count}} von {{limit}} Inseraten Ihres Tarifs"
+      },
+      "team": {
+        "label": "Team",
+        "value": "{{count}} registrierte Makler",
+        "valueOne": "{{count}} registrierter Makler",
+        "caption": "Zugeordnete Mitarbeitende"
+      }
     }
   }
 }

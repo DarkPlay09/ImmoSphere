@@ -1691,12 +1691,6 @@
       "subscription": "Subscription",
       "profile": "My profile"
     },
-    "placeholder": {
-      "title": "Nothing here yet",
-      "team": "Agency team management will be available here soon.",
-      "reviews": "Your agency's client reviews will be available here soon.",
-      "subscription": "Your agency's subscription will be available here soon."
-    },
     "team": {
       "title": "Agency team",
       "description": "View, manage and assign access for the team members of {{name}}.",
@@ -1903,6 +1897,115 @@
       "AGENCE_LIST_TOO_LONG": "Too many municipalities are listed.",
       "AGENCE_LOGO_INVALID": "The logo must be a PNG, JPEG or WebP image.",
       "AGENCE_LOGO_TOO_LARGE": "The logo is too large."
+    },
+    "reviews": {
+      "title": "Customer reviews",
+      "description": "View the verified reviews left about your agency and your listings.",
+      "summary": {
+        "scoreTitle": "Overall rating",
+        "outOf": "/ 5",
+        "noRating": "Your agency has not received any reviews yet.",
+        "verified": "{{count}} verified customer reviews",
+        "verifiedOne": "{{count}} verified customer review",
+        "distributionTitle": "Rating breakdown",
+        "certified": "{{count}} certified reviews",
+        "certifiedOne": "{{count}} certified review",
+        "distributionRow": "{{rating}} stars: {{percent}}% of reviews ({{count}} reviews)",
+        "distributionRowOne": "{{rating}} stars: {{percent}}% of reviews ({{count}} review)"
+      },
+      "toolbar": {
+        "searchLabel": "Search reviews by customer, comment or property town",
+        "searchPlaceholder": "Search a customer, property...",
+        "sortLabel": "Sort reviews",
+        "sortRecent": "Most recent"
+      },
+      "card": {
+        "rating": "{{rating}} / 5",
+        "verifiedSale": "Verified transaction"
+      },
+      "sale": {
+        "MAISON": "House sale",
+        "APPARTEMENT": "Apartment sale",
+        "STUDIO": "Studio sale",
+        "VILLA": "Villa sale",
+        "TERRAIN": "Land sale",
+        "COMMERCE_BUREAU": "Commercial or office sale",
+        "AUTRE": "Property sale"
+      },
+      "list": {
+        "label": "Customer reviews",
+        "shown": "{{shown}} of {{total}} reviews shown",
+        "shownOne": "{{shown}} of {{total}} review shown",
+        "loadMore": "Show more reviews",
+        "loadingMore": "Loading reviews...",
+        "loadMoreError": "The next reviews could not be loaded."
+      },
+      "loading": "Loading reviews...",
+      "retry": "Try again",
+      "empty": {
+        "title": "No reviews yet",
+        "description": "Reviews left by your customers will appear here."
+      },
+      "noResult": {
+        "title": "No reviews found",
+        "description": "No review matches your search."
+      },
+      "errors": {
+        "load": "The reviews could not be loaded. Please try again.",
+        "network": "Unable to reach the server. Please try again."
+      }
+    },
+    "subscription": {
+      "title": "My subscription",
+      "description": "View the information about your professional subscription and your listing capacity.",
+      "actions": {
+        "plans": "View plans",
+        "manage": "Manage my subscription",
+        "planOptions": "Change plan options",
+        "unavailable": "Coming soon"
+      },
+      "loading": "Loading the subscription...",
+      "retry": "Try again",
+      "errors": {
+        "load": "The subscription could not be loaded. Please try again.",
+        "network": "Unable to reach the server. Please try again."
+      },
+      "plan": {
+        "status": "Subscription status: Active",
+        "commitment": "Commitment",
+        "renewal": "Renewal",
+        "duration": "{{count}}-day plan",
+        "durationOne": "{{count}}-day plan",
+        "durationSince": "{{count}}-day plan, since {{date}}",
+        "durationOneSince": "{{count}}-day plan, since {{date}}",
+        "since": "Since {{date}}",
+        "noDuration": "Duration not specified",
+        "endsOn": "Ends on {{date}}",
+        "noEnd": "No end date"
+      },
+      "noPlan": {
+        "title": "No active subscription",
+        "description": "Your agency has no active plan: the default agency listing limit applies."
+      },
+      "capacities": {
+        "title": "Publishing capacity & active portfolio",
+        "description": "An overview of how your agency account is being used.",
+        "note": "The listing limit depends on your agency’s plan; drafts also count when a listing is created."
+      },
+      "listings": {
+        "label": "Active listings",
+        "value": "{{count}} active",
+        "valueOne": "{{count}} active",
+        "caption": "Listings published at the same time",
+        "progressLabel": "Published listings compared with the plan limit",
+        "usage": "{{count}} of the {{limit}} listings in your plan"
+      },
+      "team": {
+        "label": "Team",
+        "value": "{{count}} registered agents",
+        "valueOne": "{{count}} registered agent",
+        "caption": "Linked colleagues"
+      }
     }
   }
 }

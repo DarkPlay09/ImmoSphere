@@ -1,7 +1,5 @@
-import { HttpErrorResponse } from '@angular/common/http';
-
 import { getMonogram } from '../../../../shared/utils/profile-initials';
-import { apiErrorCode } from '../../forms/agency-api-errors';
+import { loadErrorKey as managementLoadErrorKey } from '../../forms/agency-api-errors';
 import { AgencyTeamFilters, AgencyTeamMember } from '../../models/agency-team.model';
 
 const TEAM_KEYS = 'agencyManagement.team';
@@ -31,10 +29,5 @@ export function emptyStateKeys(filters: AgencyTeamFilters): { title: string; des
 
 /** Message d'un échec de chargement : code de l'espace de gestion traduit, sinon réseau ou serveur. */
 export function loadErrorKey(error: unknown): string {
-  const code = apiErrorCode(error);
-  if (code?.startsWith('AGENCE_')) {
-    return `agencyManagement.errors.${code}`;
-  }
-  const offline = error instanceof HttpErrorResponse && error.status === 0;
-  return `${TEAM_KEYS}.errors.${offline ? 'network' : 'load'}`;
+  return managementLoadErrorKey(error, TEAM_KEYS);
 }

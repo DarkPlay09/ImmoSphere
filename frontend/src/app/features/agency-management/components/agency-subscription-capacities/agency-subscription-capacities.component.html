@@ -1,0 +1,51 @@
+<section class="subscription-capacities" aria-labelledby="agency-subscription-capacities-title">
+  <div>
+    <h2 id="agency-subscription-capacities-title" class="subscription-capacities__section-title">
+      {{ 'agencyManagement.subscription.capacities.title' | translate }}
+    </h2>
+    <p class="subscription-capacities__section-description">{{ 'agencyManagement.subscription.capacities.description' | translate }}</p>
+  </div>
+
+  <div class="subscription-capacities__cards">
+    <article class="subscription-capacities__card">
+      <div class="subscription-capacities__card-header">
+        <span class="subscription-capacities__card-icon" aria-hidden="true">
+          <img src="icons/agency-subscription/listings.svg" alt="" width="19.25" height="19.25" />
+        </span>
+        <h3 class="subscription-capacities__card-label">{{ 'agencyManagement.subscription.listings.label' | translate }}</h3>
+      </div>
+      <p class="subscription-capacities__card-value">{{ listingsKey() | translate: { count: subscription().publishedListingsCount } }}</p>
+      <p class="subscription-capacities__card-caption">{{ 'agencyManagement.subscription.listings.caption' | translate }}</p>
+      <div
+        class="subscription-capacities__progress"
+        role="progressbar"
+        aria-valuemin="0"
+        [attr.aria-valuemax]="subscription().listingLimit"
+        [attr.aria-valuenow]="subscription().publishedListingsCount"
+        [attr.aria-label]="'agencyManagement.subscription.listings.progressLabel' | translate"
+      >
+        <span class="subscription-capacities__progress-fill" [style.width.%]="usagePercent()"></span>
+      </div>
+      <p class="subscription-capacities__usage">
+        <img src="icons/agency-subscription/info.svg" alt="" width="11.6667" height="11.6667" />
+        {{ 'agencyManagement.subscription.listings.usage' | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit } }}
+      </p>
+    </article>
+
+    <article class="subscription-capacities__card">
+      <div class="subscription-capacities__card-header">
+        <span class="subscription-capacities__card-icon subscription-capacities__card-icon--team" aria-hidden="true">
+          <img src="icons/agency-subscription/team.svg" alt="" width="18.3333" height="18.3333" />
+        </span>
+        <h3 class="subscription-capacities__card-label">{{ 'agencyManagement.subscription.team.label' | translate }}</h3>
+      </div>
+      <p class="subscription-capacities__card-value">{{ agentsKey() | translate: { count: subscription().agentsCount } }}</p>
+      <p class="subscription-capacities__card-caption">{{ 'agencyManagement.subscription.team.caption' | translate }}</p>
+    </article>
+  </div>
+
+  <p class="subscription-capacities__note">
+    <img src="icons/agency-subscription/note.svg" alt="" width="11.25" height="15" />
+    {{ 'agencyManagement.subscription.capacities.note' | translate }}
+  </p>
+</section>

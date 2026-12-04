@@ -1,0 +1,46 @@
+<div class="reviews-summary">
+  <section class="reviews-summary__card reviews-summary__score" aria-labelledby="agency-reviews-score-title">
+    <h2 id="agency-reviews-score-title" class="reviews-summary__title">{{ 'agencyManagement.reviews.summary.scoreTitle' | translate }}</h2>
+    @if (score(); as score) {
+      <p class="reviews-summary__average">
+        <span class="reviews-summary__value">{{ score.label }}</span>
+        <span class="reviews-summary__out-of">{{ 'agencyManagement.reviews.summary.outOf' | translate }}</span>
+      </p>
+      <app-agency-review-stars [rating]="score.value" size="score" />
+    } @else {
+      <p class="reviews-summary__no-rating">{{ 'agencyManagement.reviews.summary.noRating' | translate }}</p>
+    }
+    <p class="reviews-summary__verified">
+      <img src="icons/agency-reviews/verified.svg" alt="" width="18.3333" height="17.5" />
+      {{ verifiedKey() | translate: { count: summary().reviewCount } }}
+    </p>
+  </section>
+
+  <section class="reviews-summary__card reviews-summary__distribution" aria-labelledby="agency-reviews-distribution-title">
+    <div class="reviews-summary__distribution-header">
+      <h2 id="agency-reviews-distribution-title" class="reviews-summary__title">
+        {{ 'agencyManagement.reviews.summary.distributionTitle' | translate }}
+      </h2>
+      <p class="reviews-summary__certified">{{ certifiedKey() | translate: { count: summary().reviewCount } }}</p>
+    </div>
+    <ul class="reviews-summary__rows">
+      @for (row of rows(); track row.rating) {
+        <li class="reviews-summary__row" [class.reviews-summary__row--empty]="row.empty">
+          <span class="reviews-summary__level" aria-hidden="true">
+            {{ row.rating }}
+            <img src="icons/agency-reviews/distribution-star.svg" alt="" width="11.6667" height="11.0833" />
+          </span>
+          <span class="reviews-summary__bar" aria-hidden="true">
+            <span class="reviews-summary__fill reviews-summary__fill--{{ row.rating }}" [style.width.%]="row.percent"></span>
+          </span>
+          <span class="reviews-summary__share" aria-hidden="true">
+            {{ row.percent }}% <span class="reviews-summary__count">({{ row.count }})</span>
+          </span>
+          <span class="reviews-summary__sr-only">
+            {{ row.labelKey | translate: { rating: row.rating, percent: row.percent, count: row.count } }}
+          </span>
+        </li>
+      }
+    </ul>
+  </section>
+</div>

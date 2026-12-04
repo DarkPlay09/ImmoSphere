@@ -1695,12 +1695,6 @@
       "subscription": "Abonnement",
       "profile": "Mon profil"
     },
-    "placeholder": {
-      "title": "Aucun élément pour le moment",
-      "team": "La gestion de l'équipe de l'agence sera bientôt disponible ici.",
-      "reviews": "Les avis des clients de l'agence seront bientôt disponibles ici.",
-      "subscription": "Le suivi de l'abonnement de l'agence sera bientôt disponible ici."
-    },
     "team": {
       "title": "Équipe de l’agence",
       "description": "Consultez, gérez et attribuez les accès des collaborateurs de {{name}}.",
@@ -1907,6 +1901,115 @@
       "AGENCE_LIST_TOO_LONG": "Trop de communes sont renseignées.",
       "AGENCE_LOGO_INVALID": "Le logo doit être une image PNG, JPEG ou WebP.",
       "AGENCE_LOGO_TOO_LARGE": "Le logo est trop volumineux."
+    },
+    "reviews": {
+      "title": "Avis clients",
+      "description": "Consultez les avis vérifiés laissés sur votre agence et vos annonces.",
+      "summary": {
+        "scoreTitle": "Note d’évaluation globale",
+        "outOf": "/ 5",
+        "noRating": "Votre agence n’a encore reçu aucun avis.",
+        "verified": "{{count}} avis clients vérifiés",
+        "verifiedOne": "{{count}} avis client vérifié",
+        "distributionTitle": "Répartition des notes",
+        "certified": "{{count}} retours certifiés",
+        "certifiedOne": "{{count}} retour certifié",
+        "distributionRow": "{{rating}} étoiles : {{percent}} % des avis ({{count}} avis)",
+        "distributionRowOne": "{{rating}} étoiles : {{percent}} % des avis ({{count}} avis)"
+      },
+      "toolbar": {
+        "searchLabel": "Rechercher un avis par client, commentaire ou commune du bien",
+        "searchPlaceholder": "Rechercher un client, bien...",
+        "sortLabel": "Trier les avis",
+        "sortRecent": "Plus récents"
+      },
+      "card": {
+        "rating": "{{rating}} / 5",
+        "verifiedSale": "Transaction authentifiée"
+      },
+      "sale": {
+        "MAISON": "Vente de maison",
+        "APPARTEMENT": "Vente d’appartement",
+        "STUDIO": "Vente de studio",
+        "VILLA": "Vente de villa",
+        "TERRAIN": "Vente de terrain",
+        "COMMERCE_BUREAU": "Vente de commerce ou bureau",
+        "AUTRE": "Vente d’un bien"
+      },
+      "list": {
+        "label": "Avis des clients",
+        "shown": "{{shown}} avis affichés sur {{total}}",
+        "shownOne": "{{shown}} avis affiché sur {{total}}",
+        "loadMore": "Afficher plus d’avis",
+        "loadingMore": "Chargement des avis...",
+        "loadMoreError": "Impossible de charger les avis suivants."
+      },
+      "loading": "Chargement des avis...",
+      "retry": "Réessayer",
+      "empty": {
+        "title": "Aucun avis pour le moment",
+        "description": "Les avis laissés par vos clients apparaîtront ici."
+      },
+      "noResult": {
+        "title": "Aucun avis trouvé",
+        "description": "Aucun avis ne correspond à votre recherche."
+      },
+      "errors": {
+        "load": "Impossible de charger les avis. Réessayez.",
+        "network": "Connexion au serveur impossible. Réessayez."
+      }
+    },
+    "subscription": {
+      "title": "Mon abonnement",
+      "description": "Consultez les informations liées à votre abonnement professionnel et vos capacités de diffusion.",
+      "actions": {
+        "plans": "Consulter les formules",
+        "manage": "Gérer mon abonnement",
+        "planOptions": "Modifier les options de formule",
+        "unavailable": "Bientôt disponible"
+      },
+      "loading": "Chargement de l’abonnement...",
+      "retry": "Réessayer",
+      "errors": {
+        "load": "Impossible de charger l’abonnement. Réessayez.",
+        "network": "Connexion au serveur impossible. Réessayez."
+      },
+      "plan": {
+        "status": "Statut de l’abonnement : Actif",
+        "commitment": "Engagement",
+        "renewal": "Renouvellement",
+        "duration": "Formule de {{count}} jours",
+        "durationOne": "Formule de {{count}} jour",
+        "durationSince": "Formule de {{count}} jours, depuis le {{date}}",
+        "durationOneSince": "Formule de {{count}} jour, depuis le {{date}}",
+        "since": "Depuis le {{date}}",
+        "noDuration": "Durée non précisée",
+        "endsOn": "Échéance le {{date}}",
+        "noEnd": "Sans échéance"
+      },
+      "noPlan": {
+        "title": "Aucun abonnement actif",
+        "description": "Votre agence n’a pas de formule active : la limite d’annonces par défaut des agences s’applique."
+      },
+      "capacities": {
+        "title": "Capacités de publication & Portefeuille actif",
+        "description": "Vue synthétique de l’utilisation opérationnelle de votre compte agence.",
+        "note": "La limite d’annonces dépend de la formule de votre agence ; les brouillons comptent aussi lors de la création d’une annonce."
+      },
+      "listings": {
+        "label": "Diffusion active",
+        "value": "{{count}} actives",
+        "valueOne": "{{count}} active",
+        "caption": "Annonces publiées simultanées",
+        "progressLabel": "Annonces publiées par rapport à la limite de la formule",
+        "usage": "{{count}} sur {{limit}} annonces de votre formule"
+      },
+      "team": {
+        "label": "Équipe",
+        "value": "{{count}} agents enregistrés",
+        "valueOne": "{{count}} agent enregistré",
+        "caption": "Collaborateurs rattachés"
+      }
     }
   }
 }
