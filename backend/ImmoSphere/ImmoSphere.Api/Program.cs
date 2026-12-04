@@ -168,7 +168,6 @@ builder.Services.AddRateLimiter(options =>
             partitionKey:
             context.Connection.RemoteIpAddress?.ToString()
             ?? "unknown",
-
             factory: _ => new FixedWindowRateLimiterOptions
             {
                 PermitLimit = 5,
@@ -207,6 +206,7 @@ builder.Services.AddScoped<IAgenceRepository, AgenceRepository>();
 builder.Services.AddScoped<IAvisRepository, AvisRepository>();
 builder.Services.AddScoped<IPasswordResetRepository, PasswordResetRepository>();
 builder.Services.AddScoped<IFaqRepository, FaqRepository>();
+builder.Services.AddScoped<INotariesRepository, NotariesRepository>();
 builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
 builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
 builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
@@ -248,6 +248,7 @@ builder.Services.AddScoped<IAgenceService, AgenceService>();
 builder.Services.AddScoped<IAvisService, AvisService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IFaqService, FaqService>();
+builder.Services.AddScoped<INotariesService, NotariesService>();
 builder.Services.AddScoped<IFavoriService, FavoriService>();
 builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
 builder.Services.AddScoped<IUpdateProfileService, UpdateProfileService>();
