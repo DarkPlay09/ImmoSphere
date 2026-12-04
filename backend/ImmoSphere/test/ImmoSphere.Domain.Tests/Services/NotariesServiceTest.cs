@@ -13,7 +13,9 @@ public sealed class NotariesServiceTest
         IReadOnlyList<Notary> expected = [new Notary
         {
             Id = "notary-1", FullName = "Claire Dubois", Province = "Liège",
-            Languages = ["FR", "NL"], Email = "claire@example.test"
+            Languages = ["FR", "NL"], Email = "claire@example.test",
+            Street = "Rue de la Station", Number = "12A", Box = "3",
+            PostalCode = "4000", City = "Liège", Description = "Étude notariale de démonstration."
         }];
         var repository = new StubRepository(expected);
         using var cts = new CancellationTokenSource();

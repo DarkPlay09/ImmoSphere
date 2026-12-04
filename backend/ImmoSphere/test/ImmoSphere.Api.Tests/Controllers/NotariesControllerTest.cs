@@ -18,7 +18,9 @@ public sealed class NotariesControllerTest
             new Notary
             {
                 Id = "notary-1", FullName = "Claire Dubois", Province = "Liège",
-                Languages = ["FR", "NL"], Email = "claire@example.test"
+                Languages = ["FR", "NL"], Email = "claire@example.test",
+                Street = "Rue de la Station", Number = "12A", Box = "3",
+                PostalCode = "4000", City = "Liège", Description = "Étude notariale de démonstration."
             },
             new Notary
             {
@@ -40,11 +42,23 @@ public sealed class NotariesControllerTest
         Assert.AreEqual("Claire Dubois", notaries[0].FullName);
         Assert.AreEqual("Liège", notaries[0].Province);
         Assert.AreEqual("claire@example.test", notaries[0].Email);
+        Assert.AreEqual("Rue de la Station", notaries[0].Street);
+        Assert.AreEqual("12A", notaries[0].Number);
+        Assert.AreEqual("3", notaries[0].Box);
+        Assert.AreEqual("4000", notaries[0].PostalCode);
+        Assert.AreEqual("Liège", notaries[0].City);
+        Assert.AreEqual("Étude notariale de démonstration.", notaries[0].Description);
         CollectionAssert.AreEqual(new[] { "FR", "NL" }, notaries[0].Languages.ToArray());
         Assert.AreEqual("notary-2", notaries[1].Id);
         Assert.AreEqual("Julien Lambert", notaries[1].FullName);
         Assert.AreEqual("Namur", notaries[1].Province);
         Assert.AreEqual("julien@example.test", notaries[1].Email);
+        Assert.IsNull(notaries[1].Street);
+        Assert.IsNull(notaries[1].Number);
+        Assert.IsNull(notaries[1].Box);
+        Assert.IsNull(notaries[1].PostalCode);
+        Assert.IsNull(notaries[1].City);
+        Assert.IsNull(notaries[1].Description);
         CollectionAssert.AreEqual(new[] { "EN" }, notaries[1].Languages.ToArray());
         Assert.AreEqual(cts.Token, service.ReceivedToken);
         Assert.AreEqual(1, service.CallCount);
