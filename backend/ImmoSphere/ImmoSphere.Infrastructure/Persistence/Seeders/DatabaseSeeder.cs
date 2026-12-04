@@ -121,6 +121,21 @@ public static class DatabaseSeeder
         equipeDemo.ForEach(agent => agent.AgenceId = agenceAgentDemo.Id);
         await db.SaveChangesAsync();
 
+        // Abonnement de l'agence de démonstration (UC26, US 26.7) : souscription active du gestionnaire.
+        if (!await db.Souscriptions.AnyAsync(s => s.UtilisateurId == agentDemo.Id))
+        {
+            var aujourdHui = DateOnly.FromDateTime(DateTime.UtcNow);
+            db.Souscriptions.Add(new SouscriptionEntity
+            {
+                UtilisateurId = agentDemo.Id,
+                Abonnement = await db.Abonnements.SingleAsync(a => a.Nom == "Premium (démo)"),
+                StatutSouscription = await db.StatutsSouscription.SingleAsync(s => s.Libelle == "Actif"),
+                DateDebut = aujourdHui.AddMonths(-1),
+                DateFin = aujourdHui.AddMonths(11),
+            });
+            await db.SaveChangesAsync();
+        }
+
         // 3) Charger les références existantes et associer chaque bien.
         // Navigation plutôt qu'IDs codés en dur : fonctionne quelle que soit
         // la séquence des identifiants PostgreSQL.

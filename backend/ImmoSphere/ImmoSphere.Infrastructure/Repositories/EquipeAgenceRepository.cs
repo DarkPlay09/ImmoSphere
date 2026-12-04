@@ -9,8 +9,8 @@ using Microsoft.EntityFrameworkCore;
 namespace ImmoSphere.Infrastructure.Repositories;
 
 /// <summary>
-/// Équipe d'une agence (UC26, US 26.2) : les utilisateurs rattachés à l'agence qui ont le rôle Identity
-/// « Agent immobilier » ou « Agent gestionnaire ». Tout est filtré, compté et trié par la base, en une requête.
+/// Équipe d'une agence (UC26, US 26.2) : les agents de l'agence (<see cref="AgentsAgenceQuery"/>).
+/// Tout est filtré, compté et trié par la base, en une requête.
 /// </summary>
 public sealed class EquipeAgenceRepository : IEquipeAgenceRepository
 {
@@ -55,18 +55,13 @@ public sealed class EquipeAgenceRepository : IEquipeAgenceRepository
     }
 
     private IQueryable<AgentEquipe> AgentsDeLAgence(int agenceId) =>
-        _db.Utilisateurs
-            .Where(u => u.AgenceId == agenceId)
+        AgentsAgenceQuery.Agents(_db, agenceId)
             .Select(u => new AgentEquipe
             {
                 Utilisateur = u,
                 EstGestionnaire = _db.UserRoles.Any(ur => ur.UserId == u.IdentityUserId
                     && _db.Roles.Any(r => r.Id == ur.RoleId && r.Name == RoleNames.AgentGestionnaire)),
-                EstAgent = _db.UserRoles.Any(ur => ur.UserId == u.IdentityUserId
-                    && _db.Roles.Any(r => r.Id == ur.RoleId
-                        && (r.Name == RoleNames.AgentGestionnaire || r.Name == RoleNames.AgentImmobilier))),
-            })
-            .Where(a => a.EstAgent);
+            });
 
     private static IQueryable<AgentEquipe> Filtrer(IQueryable<AgentEquipe> agents, RechercheEquipeAgence recherche)
     {
@@ -94,6 +89,5 @@ public sealed class EquipeAgenceRepository : IEquipeAgenceRepository
     {
         public UtilisateurEntity Utilisateur { get; init; } = null!;
         public bool EstGestionnaire { get; init; }
-        public bool EstAgent { get; init; }
     }
 }
