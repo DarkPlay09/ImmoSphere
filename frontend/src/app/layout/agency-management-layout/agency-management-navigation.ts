@@ -1,0 +1,39 @@
+import type { ManagementSidebarSection } from '../management/models/management-sidebar.model';
+
+const ICONS = 'icons/agency-management';
+
+/** Racine des routes de l'espace de gestion de l'agence. */
+export const AGENCY_MANAGEMENT_ROOT = '/agency';
+
+/**
+ * Menu de l'espace de gestion, tel que la maquette (UC26).
+ * Une entrée sans route (`null`) reste visible mais inactive tant que sa page n'existe pas.
+ */
+export const AGENCY_MANAGEMENT_SECTIONS: readonly ManagementSidebarSection[] = [
+  {
+    id: 'main',
+    titleKey: 'agencyManagement.navigation.main',
+    links: [
+      { id: 'dashboard', labelKey: 'agencyManagement.navigation.dashboard', route: null, iconSrc: `${ICONS}/nav-dashboard.svg` },
+      { id: 'listings', labelKey: 'agencyManagement.navigation.listings', route: '/account/properties', iconSrc: `${ICONS}/nav-listings.svg` },
+      { id: 'appointments', labelKey: 'agencyManagement.navigation.appointments', route: '/account/appointments', iconSrc: `${ICONS}/nav-appointments.svg` },
+    ],
+  },
+  {
+    id: 'agency',
+    titleKey: 'agencyManagement.navigation.agency',
+    links: [
+      { id: 'team', labelKey: 'agencyManagement.navigation.team', route: `${AGENCY_MANAGEMENT_ROOT}/team`, iconSrc: `${ICONS}/nav-team.svg` },
+      { id: 'reviews', labelKey: 'agencyManagement.navigation.reviews', route: `${AGENCY_MANAGEMENT_ROOT}/reviews`, iconSrc: `${ICONS}/nav-reviews.svg` },
+      { id: 'information', labelKey: 'agencyManagement.navigation.information', route: `${AGENCY_MANAGEMENT_ROOT}/information`, iconSrc: `${ICONS}/nav-information.svg` },
+    ],
+  },
+  {
+    id: 'account',
+    titleKey: 'agencyManagement.navigation.account',
+    links: [
+      { id: 'subscription', labelKey: 'agencyManagement.navigation.subscription', route: `${AGENCY_MANAGEMENT_ROOT}/subscription`, iconSrc: `${ICONS}/nav-subscription.svg` },
+      { id: 'profile', labelKey: 'agencyManagement.navigation.profile', route: '/account/profile', iconSrc: `${ICONS}/nav-profile.svg` },
+    ],
+  },
+];

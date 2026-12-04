@@ -17,6 +17,17 @@ public class AgenceEntity
     public string? LienPlateforme { get; set; }
     public string? Bce { get; set; }
 
+    // Profil géré par l'agent gestionnaire (UC26, US 26.1) ; codes stables pour les listes fermées.
+    public string? NumeroIpi { get; set; }
+    public string? FormeJuridique { get; set; }
+    public int? AnneeFondation { get; set; }
+    public string? Region { get; set; }
+    public string? Horaires { get; set; }
+    public List<string> Perimetres { get; set; } = [];
+    public List<string> Typologies { get; set; } = [];
+    public List<string> Langues { get; set; } = [];
+    public List<string> Services { get; set; } = [];
+
     // Relations EF Core (choix à vérifier contre le MLD Looping)
     public ICollection<UtilisateurEntity> Membres { get; set; } = new List<UtilisateurEntity>();
 

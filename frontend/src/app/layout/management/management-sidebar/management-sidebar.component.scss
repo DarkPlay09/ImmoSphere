@@ -17,7 +17,8 @@
   flex: 1;
   flex-direction: column;
 
-  padding: 20px 16px 16px;
+  // Barre latérale (maquette 336:6331) : padding 16.
+  padding: 16px;
 
   background:
     var(--management-surface, #fff);
@@ -37,7 +38,7 @@
   // ==========================================
 
   &__profile {
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   &__contact {
@@ -102,9 +103,10 @@
   }
 
   // ==========================================
-  // ACTIONS INFÉRIEURES
+  // ACTIONS INFÉRIEURES (maquette 336:6332)
   // ==========================================
 
+  // Filet sur toute la largeur de la barre : les marges négatives annulent son padding.
   &__actions {
     display: flex;
 
@@ -112,25 +114,24 @@
 
     gap: 4px;
 
-    margin-top: auto;
+    margin: auto -16px -16px;
 
-    padding-top: 16px;
+    padding: 16px;
 
     border-top: 1px solid
-    var(--management-border, #e5dce6);
+    var(--management-border, #eae7ee);
   }
 
   &__action {
     display: flex;
 
     width: 100%;
-    min-height: 40px;
 
-    padding: 10px 12px;
+    padding: 8px 12px;
 
     align-items: center;
 
-    gap: 10px;
+    gap: 12px;
 
     border: 0;
 
@@ -140,13 +141,13 @@
     background: transparent;
 
     color:
-      var(--management-muted, #655a64);
+      var(--management-muted, #4f434c);
 
     font: inherit;
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 400;
 
-    line-height: 20px;
+    line-height: 24px;
 
     text-align: left;
     text-decoration: none;
@@ -157,7 +158,9 @@
       background-color 150ms ease,
       color 150ms ease;
 
-    svg {
+    img {
+      display: block;
+
       flex-shrink: 0;
     }
 
@@ -189,13 +192,15 @@
 
   &__logout {
     color:
-      var(--management-danger, #b42318);
+      var(--management-danger, #ba1a1a);
+
+    font-weight: 600;
 
     &:hover:not(:disabled) {
       background: #fef2f2;
 
       color:
-        var(--management-danger, #b42318);
+        var(--management-danger, #ba1a1a);
     }
   }
 }
@@ -203,12 +208,6 @@
 // ==========================================
 // RESPONSIVE
 // ==========================================
-
-@media (max-width: 1200px) {
-  .management-sidebar {
-    padding: 16px 12px;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .management-sidebar__action {

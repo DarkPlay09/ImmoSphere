@@ -1,0 +1,13 @@
+<section class="agency-form-section" [attr.aria-labelledby]="titleId()">
+  <header class="agency-form-section__header">
+    <p class="agency-form-section__eyebrow">
+      <span class="agency-form-section__number">
+        {{ 'agencyManagement.information.section' | translate: { number: numberLabel() } }}
+      </span>
+      <span class="agency-form-section__dot" aria-hidden="true"></span>
+      <span>{{ eyebrowKey() | translate }}</span>
+    </p>
+    <h2 class="agency-form-section__title" [id]="titleId()">{{ titleKey() | translate }}</h2>
+  </header>
+  <ng-content />
+</section>

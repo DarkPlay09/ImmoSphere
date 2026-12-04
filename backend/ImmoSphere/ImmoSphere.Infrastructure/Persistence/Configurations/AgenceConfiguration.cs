@@ -24,5 +24,14 @@ public class AgenceConfiguration : IEntityTypeConfiguration<AgenceEntity>
         builder.Property(e => e.Mail).HasColumnName("mail");
         builder.Property(e => e.LienPlateforme).HasColumnName("lien_plateforme");
         builder.Property(e => e.Bce).HasColumnName("bce");
+        builder.Property(e => e.NumeroIpi).HasColumnName("numero_ipi");
+        builder.Property(e => e.FormeJuridique).HasColumnName("forme_juridique");
+        builder.Property(e => e.AnneeFondation).HasColumnName("annee_fondation");
+        builder.Property(e => e.Region).HasColumnName("region");
+        builder.Property(e => e.Horaires).HasColumnName("horaires");
+        builder.Property(e => e.Perimetres).HasColumnName("perimetres").HasDefaultValueSql("'{}'");
+        builder.Property(e => e.Typologies).HasColumnName("typologies").HasDefaultValueSql("'{}'");
+        builder.Property(e => e.Langues).HasColumnName("langues").HasDefaultValueSql("'{}'");
+        builder.Property(e => e.Services).HasColumnName("services").HasDefaultValueSql("'{}'");
     }
 }

@@ -1,0 +1,82 @@
+@use '../../styles/agency-form' as form;
+
+// Puces de langue rectangulaires (rayon 8, hauteur 26, padding 4/12, pastille 8 px) — maquette 336:6188.
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__chip {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    height: 26px;
+    box-sizing: border-box;
+    padding: 4px 8px 4px 12px;
+    border-radius: form.$radius;
+    background: form.$readonly-background;
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #635f4b;
+
+    &--main {
+      background: form.$primary;
+    }
+  }
+
+  &__remove,
+  &__add {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    border: 0;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
+    }
+  }
+
+  &__remove {
+    padding: 2px;
+    border-radius: 4px;
+    background: transparent;
+  }
+
+  &__add {
+    padding: 4px 12px;
+    border-radius: form.$radius;
+    background: form.$field-background;
+    color: form.$primary;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__picker {
+    @include form.input;
+    width: auto;
+    padding: 3px 12px;
+    font-size: 13px;
+  }
+}

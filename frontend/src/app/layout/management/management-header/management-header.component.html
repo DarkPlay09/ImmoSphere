@@ -60,12 +60,10 @@
 
   <div class="management-header__actions">
     <app-language-picker />
-    <span class="management-header__divider" aria-hidden="true"></span>
     <div class="management-header__profile">
-      <app-avatar [name]="profileName()" size="sm" />
-      <span class="management-header__profile-name">
-      {{ profileName() }}
-    </span>
+      <app-avatar class="management-header__avatar" [name]="profileName()" />
+      <span class="management-header__profile-name">{{ profileName() }}</span>
+      <img src="icons/management/user-chevron.svg" alt="" width="10" height="6.16667" />
     </div>
   </div>
 

@@ -38,8 +38,17 @@
   // AVATAR
   // ==========================================
 
+  // Avatar 44 px gris, rayon 8 et ombre légère (maquette 336:6345).
   &__avatar {
     flex-shrink: 0;
+
+    --avatar-background: #bcbcbc;
+    --avatar-color: var(--management-text, #1b1b20);
+    --avatar-radius: 8px;
+
+    border-radius: 8px;
+
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   }
 
   // ==========================================
@@ -55,12 +64,15 @@
 
     flex-direction: column;
 
-    gap: 3px;
+    align-items: flex-start;
+
+    padding-bottom: 2px;
   }
 
   &__heading {
     display: flex;
 
+    width: 100%;
     min-width: 0;
 
     align-items: center;
@@ -68,15 +80,19 @@
     gap: 5px;
   }
 
+  // Nom 15 px semi-gras sur une ligne (maquette 336:6348).
   &__name {
     min-width: 0;
 
-    font-size: 13px;
-    font-weight: 700;
+    overflow: hidden;
 
-    line-height: 18px;
+    font-size: 15px;
+    font-weight: 600;
 
-    overflow-wrap: anywhere;
+    line-height: 22.5px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   // ==========================================
@@ -99,14 +115,17 @@
   // SOUS-TITRE
   // ==========================================
 
+  // « Espace de gestion » 16/24 (maquette 336:6350).
   &__subtitle {
+    padding-bottom: 6.5px;
+
     color:
-      var(--management-muted, #655a64);
+      var(--management-muted, #4f434c);
 
-    font-size: 11px;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 400;
 
-    line-height: 16px;
+    line-height: 24px;
 
     overflow-wrap: anywhere;
   }
@@ -117,7 +136,7 @@
 
   &__role {
     color:
-      var(--management-muted, #655a64);
+      var(--management-muted, #4f434c);
 
     font-size: 11px;
     font-weight: 500;
@@ -126,11 +145,20 @@
 
     overflow-wrap: anywhere;
 
+    // Sous un sous-titre (espace de gestion), le rôle est une pastille rose (maquette 336:6351).
     &.has-subtitle {
-      color:
-        var(--management-primary, #521453);
+      padding: 0 8px;
 
+      border-radius: 9999px;
+
+      background: #ffd6f7;
+
+      color: #37003a;
+
+      font-size: 10px;
       font-weight: 600;
+
+      line-height: 15px;
     }
   }
 

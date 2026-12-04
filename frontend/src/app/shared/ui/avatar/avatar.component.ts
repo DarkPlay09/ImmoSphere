@@ -43,11 +43,14 @@ export class AvatarComponent {
 
   readonly decorative = input(true);
 
+  /** Initiales imposées (monogramme d'une agence, ou '' pour un avatar sans texte) ; sinon tirées du nom. */
+  readonly initials = input<string | null>(null);
+
   // ==========================================
   // INITIALES
   // ==========================================
 
-  readonly initials = computed(() => getProfileInitials(this.name()));
+  readonly displayedInitials = computed(() => this.initials() ?? getProfileInitials(this.name()));
 
   // ==========================================
   // IMAGE DU PROFIL

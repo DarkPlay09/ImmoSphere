@@ -1260,7 +1260,10 @@
       "breadcrumb": "Breadcrumb"
     },
     "footer": {
-      "navigation": "Useful links"
+      "navigation": "Useful links",
+      "copyright": "© {{year}} ImmoSphere Belgium. Certified platform for real estate agents",
+      "legal": "Legal notice",
+      "privacy": "Data protection"
     }
   },
   "ui": {
@@ -1672,6 +1675,179 @@
         "uncertain": "Unable to confirm deletion. Refresh the calendar before trying again.",
         "generic": "Unable to delete this time slot."
       }
+    }
+  },
+  "agencyManagement": {
+    "navigation": {
+      "main": "Main",
+      "dashboard": "Dashboard",
+      "listings": "My listings",
+      "appointments": "Appointments",
+      "agency": "Agency management",
+      "team": "Team",
+      "reviews": "Client reviews",
+      "information": "Agency information",
+      "account": "Professional account",
+      "subscription": "Subscription",
+      "profile": "My profile"
+    },
+    "placeholder": {
+      "title": "Nothing here yet",
+      "team": "Agency team management will be available here soon.",
+      "reviews": "Your agency's client reviews will be available here soon.",
+      "subscription": "Your agency's subscription will be available here soon."
+    },
+    "accessDenied": {
+      "title": "Access denied",
+      "forbidden": "The management area is reserved for the agency's managing agent.",
+      "no-agency": "Your account is not linked to any agency.",
+      "error": "We cannot check your access right now. Please try again later."
+    },
+    "information": {
+      "title": "Agency information",
+      "description": "Manage the legal details, contact information and specialities shown on {{name}}'s public page.",
+      "preview": "View public page",
+      "newTab": "(opens in a new tab)",
+      "save": "Save changes",
+      "saveShort": "Save",
+      "saving": "Saving…",
+      "cancel": "Discard changes",
+      "cancelShort": "Cancel",
+      "saved": "The agency information has been saved.",
+      "section": "Section {{number}}",
+      "choose": "Choose…",
+      "notProvided": "Not provided",
+      "identity": {
+        "eyebrow": "Land registry status & CBE",
+        "title": "Official identifiers & Company name",
+        "name": "Official agency name",
+        "bce": "Company number (CBE)",
+        "bceVerified": "CBE verified",
+        "ipi": "IPI licence number",
+        "ipiCertified": "Certified {{region}}",
+        "readonlyHint": "The CBE and IPI numbers cannot be changed here.",
+        "legalForm": "Legal form",
+        "founded": "Founding & Seniority",
+        "foundedPrefix": "Founded in"
+      },
+      "contact": {
+        "eyebrow": "Location & Contact",
+        "title": "Contact details & Head office",
+        "street": "Street and number",
+        "postalCode": "Postal code",
+        "city": "Municipality / City",
+        "region": "Region",
+        "phone": "Agency business phone",
+        "email": "Central e-mail (Visits & Leads)",
+        "website": "Official website",
+        "openingHours": "Opening hours & Phone availability"
+      },
+      "presentation": {
+        "eyebrow": "Local expertise",
+        "title": "Presentation & Specialities",
+        "description": "Public description & Editorial line",
+        "characters": "{{count}} / {{max}} characters",
+        "areas": "Areas served & Neighbourhoods covered",
+        "addArea": "+ Add a municipality…",
+        "addAreaButton": "Add the municipality",
+        "addAreaHint": "Press Enter to add the municipality.",
+        "removeArea": "Remove {{name}}",
+        "propertyTypes": "Property types managed",
+        "languages": "Negotiation & reception languages",
+        "addLanguage": "Add",
+        "chooseLanguage": "Choose a language to add",
+        "removeLanguage": "Remove {{name}}",
+        "services": "Certified services"
+      },
+      "logo": {
+        "eyebrow": "Public presentation",
+        "title": "Visual identity & Media",
+        "label": "Agency logo",
+        "description": "Shown on the agency's public page.",
+        "hint": "Recommended: square PNG, JPEG or WebP, at least 400 × 400 px",
+        "replace": "Replace",
+        "add": "Add a logo",
+        "remove": "Delete the logo"
+      }
+    },
+    "regions": {
+      "WALLONIE": "Walloon Region",
+      "BRUXELLES": "Brussels-Capital Region",
+      "FLANDRE": "Flemish Region"
+    },
+    "regionsShort": {
+      "WALLONIE": "Wallonia",
+      "BRUXELLES": "Brussels",
+      "FLANDRE": "Flanders"
+    },
+    "legalForms": {
+      "SRL": "SRL (private limited company)",
+      "SA": "SA (public limited company)",
+      "SC": "SC (cooperative company)",
+      "SNC": "SNC (general partnership)",
+      "SCOMM": "SComm (limited partnership)",
+      "PERSONNE_PHYSIQUE": "Sole trader"
+    },
+    "propertyTypes": {
+      "APPARTEMENTS": "Residential apartments",
+      "MAISONS_DE_MAITRE": "Mansions",
+      "IMMEUBLES_DE_RAPPORT": "Investment buildings",
+      "PROJETS_NEUFS": "New builds & Renovations",
+      "PARKINGS": "Parking & Garages",
+      "COMMERCES": "Commercial premises"
+    },
+    "languages": {
+      "fr": "Français",
+      "nl": "Nederlands",
+      "de": "Deutsch",
+      "en": "English",
+      "es": "Español",
+      "it": "Italiano"
+    },
+    "services": {
+      "VENTE": {
+        "title": "Property sales & Exclusive mandates",
+        "description": "Valuation, negotiation and sale agreement follow-up."
+      },
+      "LOCATION": {
+        "title": "Residential lettings & Leases",
+        "description": "Tenant screening and compliant leases."
+      },
+      "ESTIMATION": {
+        "title": "Free certified valuation within 48h",
+        "description": "Comparative analysis of the local market."
+      },
+      "VISITES_VIRTUELLES": {
+        "title": "360° virtual tours & 2D/3D plans",
+        "description": "HDR photography and architectural survey."
+      },
+      "ACCOMPAGNEMENT_NOTARIAL": {
+        "title": "Notary support & Sale agreement",
+        "description": "Direct follow-up with notaries until the deed of sale."
+      }
+    },
+    "errors": {
+      "required": "This field is required.",
+      "tooLong": "This text is too long.",
+      "format": "The format is not valid.",
+      "invalidForm": "Some fields need to be corrected before saving.",
+      "network": "Cannot reach the server. Your changes are kept: please try again.",
+      "server": "Saving failed. Your changes are kept: please try again.",
+      "AGENCE_NOT_FOUND": "No agency is linked to your account.",
+      "AGENCE_MANAGER_REQUIRED": "This action is reserved for the agency's managing agent.",
+      "AGENCE_NAME_REQUIRED": "The agency name is required.",
+      "AGENCE_NAME_TOO_LONG": "The agency name is too long.",
+      "AGENCE_TEXT_TOO_LONG": "One of the texts is too long.",
+      "AGENCE_DESCRIPTION_TOO_LONG": "The description is too long.",
+      "AGENCE_POSTAL_CODE_INVALID": "The postal code must have 4 digits.",
+      "AGENCE_PHONE_INVALID": "The phone number is not valid.",
+      "AGENCE_EMAIL_INVALID": "The e-mail address is not valid.",
+      "AGENCE_WEBSITE_INVALID": "The website address must start with http:// or https://.",
+      "AGENCE_FOUNDED_YEAR_INVALID": "The founding year is not plausible.",
+      "AGENCE_VALUE_UNKNOWN": "One of the selected values is not recognised.",
+      "AGENCE_LIST_TOO_LONG": "Too many municipalities are listed.",
+      "AGENCE_LOGO_INVALID": "The logo must be a PNG, JPEG or WebP image.",
+      "AGENCE_LOGO_TOO_LARGE": "The logo is too large."
     }
   }
 }
