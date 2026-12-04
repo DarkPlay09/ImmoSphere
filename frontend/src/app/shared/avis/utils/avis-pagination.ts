@@ -9,7 +9,7 @@ export function hasMoreReviews({ page, pageSize, reviewCount }: Pick<AvisPage, '
  * Ajoute la page suivante aux avis affichés. Un avis publié entre deux chargements décale
  * la pagination : les avis déjà affichés qui reviennent dans la page suivante sont ignorés.
  */
-export function appendReviews(current: readonly Avis[], next: readonly Avis[]): Avis[] {
+export function appendReviews<T extends Avis>(current: readonly T[], next: readonly T[]): T[] {
   const displayedIds = new Set(current.map((avis) => avis.id));
   return [...current, ...next.filter((avis) => !displayedIds.has(avis.id))];
 }

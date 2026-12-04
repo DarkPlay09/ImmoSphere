@@ -27,3 +27,16 @@ export function globalErrorKey(error: unknown): string {
   }
   return 'agencyManagement.errors.server';
 }
+
+/**
+ * Message d'un échec de chargement d'une page de l'espace : code de l'espace traduit,
+ * sinon `<prefixe>.errors.network` (serveur injoignable) ou `<prefixe>.errors.load`.
+ */
+export function loadErrorKey(error: unknown, keysPrefix: string): string {
+  const code = apiErrorCode(error);
+  if (code?.startsWith('AGENCE_')) {
+    return `agencyManagement.errors.${code}`;
+  }
+  const offline = error instanceof HttpErrorResponse && error.status === 0;
+  return `${keysPrefix}.errors.${offline ? 'network' : 'load'}`;
+}

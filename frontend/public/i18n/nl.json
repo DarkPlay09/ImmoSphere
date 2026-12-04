@@ -1691,12 +1691,6 @@
       "subscription": "Abonnement",
       "profile": "Mijn profiel"
     },
-    "placeholder": {
-      "title": "Nog niets te tonen",
-      "team": "Het beheer van het kantoorteam is hier binnenkort beschikbaar.",
-      "reviews": "De klantbeoordelingen van uw kantoor zijn hier binnenkort beschikbaar.",
-      "subscription": "Het abonnement van uw kantoor is hier binnenkort beschikbaar."
-    },
     "team": {
       "title": "Team van het kantoor",
       "description": "Bekijk, beheer en verleen de toegang van de medewerkers van {{name}}.",
@@ -1903,6 +1897,115 @@
       "AGENCE_LIST_TOO_LONG": "Er zijn te veel gemeenten ingevuld.",
       "AGENCE_LOGO_INVALID": "Het logo moet een PNG-, JPEG- of WebP-afbeelding zijn.",
       "AGENCE_LOGO_TOO_LARGE": "Het logo is te groot."
+    },
+    "reviews": {
+      "title": "Klantbeoordelingen",
+      "description": "Bekijk de geverifieerde beoordelingen over uw kantoor en uw zoekertjes.",
+      "summary": {
+        "scoreTitle": "Algemene beoordeling",
+        "outOf": "/ 5",
+        "noRating": "Uw kantoor heeft nog geen beoordelingen ontvangen.",
+        "verified": "{{count}} geverifieerde klantbeoordelingen",
+        "verifiedOne": "{{count}} geverifieerde klantbeoordeling",
+        "distributionTitle": "Verdeling van de scores",
+        "certified": "{{count}} gecertificeerde beoordelingen",
+        "certifiedOne": "{{count}} gecertificeerde beoordeling",
+        "distributionRow": "{{rating}} sterren: {{percent}}% van de beoordelingen ({{count}} beoordelingen)",
+        "distributionRowOne": "{{rating}} sterren: {{percent}}% van de beoordelingen ({{count}} beoordeling)"
+      },
+      "toolbar": {
+        "searchLabel": "Beoordelingen zoeken op klant, commentaar of gemeente van het pand",
+        "searchPlaceholder": "Zoek een klant, pand...",
+        "sortLabel": "Beoordelingen sorteren",
+        "sortRecent": "Meest recent"
+      },
+      "card": {
+        "rating": "{{rating}} / 5",
+        "verifiedSale": "Geverifieerde transactie"
+      },
+      "sale": {
+        "MAISON": "Verkoop van een huis",
+        "APPARTEMENT": "Verkoop van een appartement",
+        "STUDIO": "Verkoop van een studio",
+        "VILLA": "Verkoop van een villa",
+        "TERRAIN": "Verkoop van een perceel",
+        "COMMERCE_BUREAU": "Verkoop van een handelspand of kantoor",
+        "AUTRE": "Verkoop van een pand"
+      },
+      "list": {
+        "label": "Beoordelingen van klanten",
+        "shown": "{{shown}} van {{total}} beoordelingen getoond",
+        "shownOne": "{{shown}} van {{total}} beoordeling getoond",
+        "loadMore": "Meer beoordelingen tonen",
+        "loadingMore": "Beoordelingen laden...",
+        "loadMoreError": "De volgende beoordelingen konden niet worden geladen."
+      },
+      "loading": "Beoordelingen laden...",
+      "retry": "Opnieuw proberen",
+      "empty": {
+        "title": "Nog geen beoordelingen",
+        "description": "De beoordelingen van uw klanten verschijnen hier."
+      },
+      "noResult": {
+        "title": "Geen beoordelingen gevonden",
+        "description": "Geen enkele beoordeling komt overeen met uw zoekopdracht."
+      },
+      "errors": {
+        "load": "De beoordelingen konden niet worden geladen. Probeer het opnieuw.",
+        "network": "Geen verbinding met de server. Probeer het opnieuw."
+      }
+    },
+    "subscription": {
+      "title": "Mijn abonnement",
+      "description": "Bekijk de informatie over uw professionele abonnement en uw publicatiecapaciteit.",
+      "actions": {
+        "plans": "Formules bekijken",
+        "manage": "Mijn abonnement beheren",
+        "planOptions": "Opties van de formule wijzigen",
+        "unavailable": "Binnenkort beschikbaar"
+      },
+      "loading": "Abonnement laden...",
+      "retry": "Opnieuw proberen",
+      "errors": {
+        "load": "Het abonnement kon niet worden geladen. Probeer het opnieuw.",
+        "network": "Geen verbinding met de server. Probeer het opnieuw."
+      },
+      "plan": {
+        "status": "Status van het abonnement: Actief",
+        "commitment": "Verbintenis",
+        "renewal": "Verlenging",
+        "duration": "Formule van {{count}} dagen",
+        "durationOne": "Formule van {{count}} dag",
+        "durationSince": "Formule van {{count}} dagen, sinds {{date}}",
+        "durationOneSince": "Formule van {{count}} dag, sinds {{date}}",
+        "since": "Sinds {{date}}",
+        "noDuration": "Duur niet opgegeven",
+        "endsOn": "Vervalt op {{date}}",
+        "noEnd": "Geen vervaldatum"
+      },
+      "noPlan": {
+        "title": "Geen actief abonnement",
+        "description": "Uw kantoor heeft geen actieve formule: de standaardlimiet voor kantoren is van toepassing."
+      },
+      "capacities": {
+        "title": "Publicatiecapaciteit & actieve portefeuille",
+        "description": "Overzicht van het gebruik van uw kantooraccount.",
+        "note": "De limiet van zoekertjes hangt af van de formule van uw kantoor; ontwerpen tellen ook mee bij het aanmaken van een zoekertje."
+      },
+      "listings": {
+        "label": "Actieve verspreiding",
+        "value": "{{count}} actief",
+        "valueOne": "{{count}} actief",
+        "caption": "Gelijktijdig gepubliceerde zoekertjes",
+        "progressLabel": "Gepubliceerde zoekertjes ten opzichte van de limiet van de formule",
+        "usage": "{{count}} van de {{limit}} zoekertjes van uw formule"
+      },
+      "team": {
+        "label": "Team",
+        "value": "{{count}} geregistreerde makelaars",
+        "valueOne": "{{count}} geregistreerde makelaar",
+        "caption": "Verbonden medewerkers"
+      }
     }
   }
 }

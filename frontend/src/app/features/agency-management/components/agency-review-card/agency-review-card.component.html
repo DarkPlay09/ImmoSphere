@@ -1,0 +1,51 @@
+<article class="review-card" [attr.aria-labelledby]="idPrefix() + '-author'">
+  <header class="review-card__header">
+    <div class="review-card__identity">
+      <span class="review-card__avatar" aria-hidden="true">{{ initials() }}</span>
+      <div class="review-card__meta">
+        <h3 class="review-card__author" [id]="idPrefix() + '-author'">{{ review().authorName }}</h3>
+        <p class="review-card__context">
+          <time [attr.datetime]="review().publishedAt">{{ date() }}</time>
+          @if (sale()) {
+            · {{ 'agencyManagement.reviews.card.verifiedSale' | translate }}
+          }
+        </p>
+      </div>
+    </div>
+
+    <div class="review-card__rating">
+      <app-agency-review-stars [rating]="review().rating" />
+      <span class="review-card__rating-value" aria-hidden="true">
+        {{ 'agencyManagement.reviews.card.rating' | translate: { rating: rating() } }}
+      </span>
+    </div>
+  </header>
+
+  @if (sale(); as sale) {
+    <p class="review-card__sale">
+      <img src="icons/agency-reviews/sale.svg" alt="" width="13.125" height="13.125" />
+      <span>
+        {{ sale.labelKey | translate }}
+        @if (sale.locality) {
+          · {{ sale.locality }}
+        }
+      </span>
+    </p>
+  }
+
+  <p class="review-card__comment">{{ 'avis.card.comment' | translate: { comment: review().comment } }}</p>
+
+  <footer class="review-card__footer">
+    <button
+      type="button"
+      class="review-card__report"
+      aria-disabled="true"
+      [attr.title]="'avis.card.reportSoon' | translate"
+      [attr.aria-describedby]="idPrefix() + '-report-soon'"
+    >
+      <img src="icons/agency-reviews/report.svg" alt="" width="10" height="11.3333" />
+      {{ 'avis.card.report' | translate }}
+    </button>
+    <span class="review-card__sr-only" [id]="idPrefix() + '-report-soon'">{{ 'avis.card.reportSoon' | translate }}</span>
+  </footer>
+</article>
