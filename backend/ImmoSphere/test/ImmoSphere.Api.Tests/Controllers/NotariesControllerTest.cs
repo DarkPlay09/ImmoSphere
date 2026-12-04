@@ -30,9 +30,8 @@ public sealed class NotariesControllerTest
                 Languages = ["EN"], Email = "julien@example.test"
             }
         ]);
-        using var cts = new CancellationTokenSource();
 
-        var result = await CreateController(service).GetAllNotariesAsync(cts.Token);
+        var result = await CreateController(service).GetAllNotariesAsync();
 
         var ok = result as OkObjectResult;
         Assert.IsNotNull(ok);
@@ -62,7 +61,6 @@ public sealed class NotariesControllerTest
         Assert.IsNull(notaries[1].City);
         Assert.IsNull(notaries[1].Description);
         CollectionAssert.AreEqual(new[] { "EN" }, notaries[1].Languages.ToArray());
-        Assert.AreEqual(cts.Token, service.ReceivedToken);
         Assert.AreEqual(1, service.CallCount);
     }
 
@@ -83,7 +81,6 @@ public sealed class NotariesControllerTest
     [DataRow("database")]
     [DataRow("timeout")]
     [DataRow("unexpected")]
-    [DataRow("unexpected-cancellation")]
     public async Task GetAllReturnsGenericProblemWhenServiceFails(string failure)
     {
         const string internalMessage = "Internal database details must not be exposed";
@@ -91,7 +88,6 @@ public sealed class NotariesControllerTest
         {
             "database" => new System.Data.DataException(internalMessage),
             "timeout" => new TimeoutException(internalMessage),
-            "unexpected-cancellation" => new OperationCanceledException(internalMessage),
             _ => new InvalidOperationException(internalMessage)
         };
         var service = new StubService([], exception);
@@ -118,9 +114,8 @@ public sealed class NotariesControllerTest
             Street = "Rue de la Station", Number = "12A", Box = null,
             PostalCode = "4000", City = "Liège", Description = "Ventes immobilières."
         }]);
-        using var cts = new CancellationTokenSource();
 
-        var result = await CreateController(service).SearchNotariesAsync("Dubois", "liege", "Liège", cts.Token);
+        var result = await CreateController(service).SearchNotariesAsync("Dubois", "liege", "Liège");
 
         var ok = result as OkObjectResult;
         Assert.IsNotNull(ok);
@@ -143,7 +138,6 @@ public sealed class NotariesControllerTest
         Assert.AreEqual("Dubois", service.ReceivedName);
         Assert.AreEqual("liege", service.ReceivedCity);
         Assert.AreEqual("Liège", service.ReceivedProvince);
-        Assert.AreEqual(cts.Token, service.ReceivedToken);
         Assert.AreEqual(1, service.CallCount);
     }
 
@@ -189,7 +183,6 @@ public sealed class NotariesControllerTest
     [DataRow("database")]
     [DataRow("timeout")]
     [DataRow("unexpected")]
-    [DataRow("unexpected-cancellation")]
     public async Task SearchReturnsGenericProblemWhenServiceFails(string failure)
     {
         const string internalMessage = "Internal database details";
@@ -197,7 +190,6 @@ public sealed class NotariesControllerTest
         {
             "database" => new System.Data.DataException(internalMessage),
             "timeout" => new TimeoutException(internalMessage),
-            "unexpected-cancellation" => new OperationCanceledException(internalMessage),
             _ => new InvalidOperationException(internalMessage)
         };
         var service = new StubService([], exception);
@@ -212,25 +204,12 @@ public sealed class NotariesControllerTest
         Assert.AreEqual(1, service.CallCount);
     }
 
-    [TestMethod]
-    public async Task SearchPropagatesClientCancellation()
-    {
-        using var cts = new CancellationTokenSource();
-        cts.Cancel();
-        var service = new StubService([], new OperationCanceledException(cts.Token));
-        var error = await Assert.ThrowsExactlyAsync<OperationCanceledException>(() =>
-            CreateController(service).SearchNotariesAsync(province: "Liège", cancellationToken: cts.Token));
-        Assert.AreEqual(cts.Token, error.CancellationToken);
-        Assert.AreEqual(cts.Token, service.ReceivedToken);
-    }
-
     private static NotariesController CreateController(INotariesService service) =>
         new(service, NullLogger<NotariesController>.Instance);
 
     private sealed class StubService(IReadOnlyList<Notary> notaries, Exception? exception = null)
         : INotariesService
     {
-        public CancellationToken ReceivedToken { get; private set; }
         public int CallCount { get; private set; }
 
         public string? ReceivedName { get; private set; }
@@ -238,17 +217,16 @@ public sealed class NotariesControllerTest
         public string? ReceivedProvince { get; private set; }
 
         public Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,
-            string? province, CancellationToken cancellationToken = default)
+            string? province)
         {
             ReceivedName = name;
             ReceivedCity = city;
             ReceivedProvince = province;
-            return GetAllNotariesAsync(cancellationToken);
+            return GetAllNotariesAsync();
         }
 
-        public Task<IReadOnlyList<Notary>> GetAllNotariesAsync(CancellationToken cancellationToken = default)
+        public Task<IReadOnlyList<Notary>> GetAllNotariesAsync()
         {
-            ReceivedToken = cancellationToken;
             CallCount++;
             return exception is null
                 ? Task.FromResult(notaries)

@@ -28,12 +28,12 @@ public class NotariesController : ControllerBase
      * l’adresse de son étude notariale et sa description.
      */
     [HttpGet("")]
-    public async Task<IActionResult> GetAllNotariesAsync(CancellationToken cancellationToken = default)
+    public async Task<IActionResult> GetAllNotariesAsync()
     {
         try
         {
             _logger.LogInformation("Nouvelle requête : récupération des notaires");
-            var notaries = await _service.GetAllNotariesAsync(cancellationToken);
+            var notaries = await _service.GetAllNotariesAsync();
             var response = ToResponse(notaries);
 
             _logger.LogInformation("Notaires récupérés : {Count}", response.Count);
@@ -56,14 +56,13 @@ public class NotariesController : ControllerBase
     public async Task<IActionResult> SearchNotariesAsync(
         [FromQuery] string? name = null,
         [FromQuery] string? city = null,
-        [FromQuery] string? province = null,
-        CancellationToken cancellationToken = default)
+        [FromQuery] string? province = null)
     {
         try
         {
             _logger.LogInformation("Nouvelle requête : recherche de notaires");
 
-            var notaries = await _service.SearchNotariesAsync(name, city, province, cancellationToken);
+            var notaries = await _service.SearchNotariesAsync(name, city, province);
             var response = ToResponse(notaries);
 
             _logger.LogInformation("Recherche de notaires terminée : {Count} résultat(s)", response.Count);
@@ -78,10 +77,6 @@ public class NotariesController : ControllerBase
         {
             _logger.LogWarning(e, "Recherche de notaires refusée : critère invalide");
             return BadRequest(new { message = e.Message });
-        }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-        {
-            throw;
         }
         catch (Exception e)
         {

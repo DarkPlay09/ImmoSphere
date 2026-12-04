@@ -173,21 +173,6 @@ public sealed class NotariesRepositoryTest
     }
 
     [TestMethod]
-    public async Task GetAllPropagatesCancellation()
-    {
-        await using var context = CreateContext();
-        AddReferenceData(context);
-        AddProfile(context, 1, "Dubois", true, "notary-role", "claire@example.test");
-        await context.SaveChangesAsync();
-        context.ChangeTracker.Clear();
-        using var cts = new CancellationTokenSource();
-        cts.Cancel();
-
-        await Assert.ThrowsAsync<OperationCanceledException>(
-            () => new NotariesRepository(context).GetAllNotariesAsync(cts.Token));
-    }
-
-    [TestMethod]
     [DataRow("Dub", null, null, "user-1,user-2")]
     [DataRow("claire", null, null, "user-1")]
     [DataRow("DUBOIS Claire", null, null, "user-1")]
@@ -259,17 +244,6 @@ public sealed class NotariesRepositoryTest
         await context.DisposeAsync();
         await Assert.ThrowsExactlyAsync<ObjectDisposedException>(() =>
             repository.SearchNotariesAsync(null, "Liège", null));
-    }
-
-    [TestMethod]
-    public async Task SearchPropagatesCancellation()
-    {
-        await using var context = CreateContext();
-        await AddSearchData(context);
-        using var cts = new CancellationTokenSource();
-        cts.Cancel();
-        await Assert.ThrowsAsync<OperationCanceledException>(() =>
-            new NotariesRepository(context).SearchNotariesAsync("Dubois", null, null, cts.Token));
     }
 
     private static async Task AddSearchData(ApplicationDbContext context)

@@ -16,17 +16,17 @@ public class NotariesService : INotariesService
         _repository = repository;
     }
 
-    public Task<IReadOnlyList<Notary>> GetAllNotariesAsync(CancellationToken cancellationToken = default)
-        => _repository.GetAllNotariesAsync(cancellationToken);
+    public Task<IReadOnlyList<Notary>> GetAllNotariesAsync()
+        => _repository.GetAllNotariesAsync();
 
     public async Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,
-        string? province, CancellationToken cancellationToken = default)
+        string? province)
     {
         name = ValidateSearchTerm(name);
         city = ValidateSearchTerm(city);
         province = ValidateSearchTerm(province);
 
-        return await _repository.SearchNotariesAsync(name, city, province, cancellationToken);
+        return await _repository.SearchNotariesAsync(name, city, province);
     }
 
     private static string? ValidateSearchTerm(string? value)
