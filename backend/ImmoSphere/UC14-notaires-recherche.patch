@@ -1,0 +1,656 @@
+diff --git a/backend/ImmoSphere/ImmoSphere.Api/Controllers/Notaries/NotariesController.cs b/backend/ImmoSphere/ImmoSphere.Api/Controllers/Notaries/NotariesController.cs
+index 5c8aed1..eb6f0ea 100644
+--- a/backend/ImmoSphere/ImmoSphere.Api/Controllers/Notaries/NotariesController.cs
++++ b/backend/ImmoSphere/ImmoSphere.Api/Controllers/Notaries/NotariesController.cs
+@@ -1,4 +1,7 @@
+ using ImmoSphere.Api.Dtos.Notaries;
++using ImmoSphere.Domain.Core.Notaries;
++using ImmoSphere.Domain.Exceptions;
++using ImmoSphere.Domain.Exceptions.Notaries;
+ using ImmoSphere.Domain.Services.Interfaces;
+ using Microsoft.AspNetCore.Mvc;
+ 
+@@ -31,9 +34,7 @@ public class NotariesController : ControllerBase
+         {
+             _logger.LogInformation("Nouvelle requête : récupération des notaires");
+             var notaries = await _service.GetAllNotariesAsync(cancellationToken);
+-            var response = notaries.Select(n => new NotaryResponseDto(
+-                n.Id, n.FullName, n.Province, n.Languages, n.Email,
+-                n.Street, n.Number, n.Box, n.PostalCode, n.City, n.Description)).ToList();
++            var response = ToResponse(notaries);
+ 
+             _logger.LogInformation("Notaires récupérés : {Count}", response.Count);
+             return Ok(response);
+@@ -49,6 +50,57 @@ public class NotariesController : ControllerBase
+         }
+     }
+ 
++    /**
++     * Route : /api/notaries/search
++     * Exemple : /api/notaries/search?name=Dubois&city=Liège&province=Liège
++     * Les trois critères sont facultatifs et cumulables.
++     * Retourne uniquement les notaires vérifiés correspondant aux critères.
++     */
++    [HttpGet("search")]
++    public async Task<IActionResult> SearchNotariesAsync(
++        [FromQuery] string? name = null,
++        [FromQuery] string? city = null,
++        [FromQuery] string? province = null,
++        CancellationToken cancellationToken = default)
++    {
++        try
++        {
++            _logger.LogInformation("Nouvelle requête : recherche de notaires");
++
++            var notaries = await _service.SearchNotariesAsync(name, city, province, cancellationToken);
++            var response = ToResponse(notaries);
++
++            _logger.LogInformation("Recherche de notaires terminée : {Count} résultat(s)", response.Count);
++            return Ok(response);
++        }
++        catch (RechercheTropLongueException e)
++        {
++            _logger.LogWarning(e, "Recherche de notaires refusée : critère trop long");
++            return BadRequest(new { message = e.Message });
++        }
++        catch (InvalidNotarySearchException e)
++        {
++            _logger.LogWarning(e, "Recherche de notaires refusée : critère invalide");
++            return BadRequest(new { message = e.Message });
++        }
++        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
++        {
++            throw;
++        }
++        catch (Exception e)
++        {
++            _logger.LogError(e, "Erreur inattendue lors de la recherche de notaires");
++            return Problem("Une erreur interne est survenue.");
++        }
++    }
++
++    private static List<NotaryResponseDto> ToResponse(IReadOnlyList<Notary> notaries)
++    {
++        return notaries.Select(n => new NotaryResponseDto(
++            n.Id, n.FullName, n.Province, n.Languages, n.Email,
++            n.Street, n.Number, n.Box, n.PostalCode, n.City, n.Description)).ToList();
++    }
++
+     [HttpGet("{id}")]
+     public Task<IActionResult> GetNotaryByIdAsync(string id)
+     {
+diff --git a/backend/ImmoSphere/ImmoSphere.Domain/Exceptions/Notaries/InvalidNotarySearchException.cs b/backend/ImmoSphere/ImmoSphere.Domain/Exceptions/Notaries/InvalidNotarySearchException.cs
+new file mode 100644
+index 0000000..caf4b08
+--- /dev/null
++++ b/backend/ImmoSphere/ImmoSphere.Domain/Exceptions/Notaries/InvalidNotarySearchException.cs
+@@ -0,0 +1,8 @@
++namespace ImmoSphere.Domain.Exceptions.Notaries;
++
++public class InvalidNotarySearchException : Exception
++{
++    public InvalidNotarySearchException(string message) : base(message)
++    {
++    }
++}
+diff --git a/backend/ImmoSphere/ImmoSphere.Domain/Repository/INotariesRepository.cs b/backend/ImmoSphere/ImmoSphere.Domain/Repository/INotariesRepository.cs
+index 979772f..2eebdd7 100644
+--- a/backend/ImmoSphere/ImmoSphere.Domain/Repository/INotariesRepository.cs
++++ b/backend/ImmoSphere/ImmoSphere.Domain/Repository/INotariesRepository.cs
+@@ -5,4 +5,6 @@ namespace ImmoSphere.Domain.Repository;
+ public interface INotariesRepository
+ {
+     Task<IReadOnlyList<Notary>> GetAllNotariesAsync(CancellationToken cancellationToken = default);
++    Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city, string? province,
++        CancellationToken cancellationToken = default);
+ }
+diff --git a/backend/ImmoSphere/ImmoSphere.Domain/Services/Interfaces/INotariesService.cs b/backend/ImmoSphere/ImmoSphere.Domain/Services/Interfaces/INotariesService.cs
+index 738feaa..73b0ef1 100644
+--- a/backend/ImmoSphere/ImmoSphere.Domain/Services/Interfaces/INotariesService.cs
++++ b/backend/ImmoSphere/ImmoSphere.Domain/Services/Interfaces/INotariesService.cs
+@@ -5,4 +5,6 @@ namespace ImmoSphere.Domain.Services.Interfaces;
+ public interface INotariesService
+ {
+     Task<IReadOnlyList<Notary>> GetAllNotariesAsync(CancellationToken cancellationToken = default);
++    Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city, string? province,
++        CancellationToken cancellationToken = default);
+ }
+diff --git a/backend/ImmoSphere/ImmoSphere.Domain/Services/NotariesService.cs b/backend/ImmoSphere/ImmoSphere.Domain/Services/NotariesService.cs
+index 9487846..cf508b2 100644
+--- a/backend/ImmoSphere/ImmoSphere.Domain/Services/NotariesService.cs
++++ b/backend/ImmoSphere/ImmoSphere.Domain/Services/NotariesService.cs
+@@ -1,4 +1,6 @@
+ using ImmoSphere.Domain.Core.Notaries;
++using ImmoSphere.Domain.Exceptions;
++using ImmoSphere.Domain.Exceptions.Notaries;
+ using ImmoSphere.Domain.Repository;
+ using ImmoSphere.Domain.Services.Interfaces;
+ 
+@@ -6,6 +8,7 @@ namespace ImmoSphere.Domain.Services;
+ 
+ public class NotariesService : INotariesService
+ {
++    private const int MaxSearchLength = 100;
+     private readonly INotariesRepository _repository;
+ 
+     public NotariesService(INotariesRepository repository)
+@@ -15,4 +18,29 @@ public class NotariesService : INotariesService
+ 
+     public Task<IReadOnlyList<Notary>> GetAllNotariesAsync(CancellationToken cancellationToken = default)
+         => _repository.GetAllNotariesAsync(cancellationToken);
++
++    public async Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,
++        string? province, CancellationToken cancellationToken = default)
++    {
++        name = ValidateSearchTerm(name);
++        city = ValidateSearchTerm(city);
++        province = ValidateSearchTerm(province);
++
++        return await _repository.SearchNotariesAsync(name, city, province, cancellationToken);
++    }
++
++    private static string? ValidateSearchTerm(string? value)
++    {
++        if (string.IsNullOrWhiteSpace(value))
++            return null;
++
++        value = value.Trim();
++        if (value.Length > MaxSearchLength)
++            throw new RechercheTropLongueException(MaxSearchLength);
++
++        if (value.Contains('\0'))
++            throw new InvalidNotarySearchException("Un critère de recherche contient un caractère invalide.");
++
++        return value;
++    }
+ }
+diff --git a/backend/ImmoSphere/ImmoSphere.Infrastructure/Repositories/NotariesRepository.cs b/backend/ImmoSphere/ImmoSphere.Infrastructure/Repositories/NotariesRepository.cs
+index cb077ec..c47e850 100644
+--- a/backend/ImmoSphere/ImmoSphere.Infrastructure/Repositories/NotariesRepository.cs
++++ b/backend/ImmoSphere/ImmoSphere.Infrastructure/Repositories/NotariesRepository.cs
+@@ -1,8 +1,10 @@
++using System.Linq.Expressions;
+ using ImmoSphere.Domain.Core.Notaries;
+ using ImmoSphere.Domain.Repository;
+ using ImmoSphere.Infrastructure.Identity;
+ using ImmoSphere.Infrastructure.Mappers;
+ using ImmoSphere.Infrastructure.Persistence;
++using ImmoSphere.Infrastructure.Persistence.Entities;
+ using Microsoft.EntityFrameworkCore;
+ 
+ namespace ImmoSphere.Infrastructure.Repositories;
+@@ -18,12 +20,53 @@ public class NotariesRepository : INotariesRepository
+ 
+     public async Task<IReadOnlyList<Notary>> GetAllNotariesAsync(CancellationToken cancellationToken = default)
+     {
+-        var notaries = await _context.Notaries
++        return await ReadNotariesAsync(EligibleNotaries(), cancellationToken);
++    }
++
++    public async Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,
++        string? province, CancellationToken cancellationToken = default)
++    {
++        var query = EligibleNotaries();
++
++        // Chaque mot du nom doit correspondre : le nom et le prénom peuvent être saisis dans les deux ordres.
++        foreach (var term in RechercheTexte.Normaliser(name)
++                     .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
++        {
++            query = query.Where(ContainsText(n => n.User.Prenom + " " + n.User.Nom, term));
++        }
++
++        var cityTerm = RechercheTexte.Normaliser(city);
++        if (cityTerm.Length > 0)
++            query = query.Where(ContainsText(n => n.City, cityTerm));
++
++        var provinceTerm = RechercheTexte.Normaliser(province);
++        if (provinceTerm.Length > 0)
++            query = query.Where(ContainsText(n => n.Province.Libelle, provinceTerm));
++
++        return await ReadNotariesAsync(query, cancellationToken);
++    }
++
++    private IQueryable<NotaryEntity> EligibleNotaries()
++    {
++        return _context.Notaries
+             .AsNoTracking()
+             .Where(n => n.IsVerified
+                 && !string.IsNullOrWhiteSpace(n.User.IdentityUser.Email)
+                 && _context.UserRoles.Any(ur => ur.UserId == n.User.IdentityUserId
+-                    && _context.Roles.Any(r => r.Id == ur.RoleId && r.Name == RoleNames.Notaire)))
++                    && _context.Roles.Any(r => r.Id == ur.RoleId && r.Name == RoleNames.Notaire)));
++    }
++
++    private static Expression<Func<NotaryEntity, bool>> ContainsText(
++        Expression<Func<NotaryEntity, string?>> field, string term)
++    {
++        return Expression.Lambda<Func<NotaryEntity, bool>>(
++            RechercheTexte.Contient(field.Body, term), field.Parameters);
++    }
++
++    private static async Task<IReadOnlyList<Notary>> ReadNotariesAsync(
++        IQueryable<NotaryEntity> query, CancellationToken cancellationToken)
++    {
++        var notaries = await query
+             .Include(n => n.User).ThenInclude(u => u.IdentityUser)
+             .Include(n => n.Province)
+             .Include(n => n.Languages)
+diff --git a/backend/ImmoSphere/test/ImmoSphere.Api.Tests/Controllers/NotariesControllerTest.cs b/backend/ImmoSphere/test/ImmoSphere.Api.Tests/Controllers/NotariesControllerTest.cs
+index fb57575..a2bca8b 100644
+--- a/backend/ImmoSphere/test/ImmoSphere.Api.Tests/Controllers/NotariesControllerTest.cs
++++ b/backend/ImmoSphere/test/ImmoSphere.Api.Tests/Controllers/NotariesControllerTest.cs
+@@ -1,6 +1,8 @@
+ using ImmoSphere.Api.Controllers.Notaries;
+ using ImmoSphere.Api.Dtos.Notaries;
+ using ImmoSphere.Domain.Core.Notaries;
++using ImmoSphere.Domain.Exceptions;
++using ImmoSphere.Domain.Exceptions.Notaries;
+ using ImmoSphere.Domain.Services.Interfaces;
+ using Microsoft.AspNetCore.Http;
+ using Microsoft.AspNetCore.Mvc;
+@@ -162,6 +164,122 @@ public sealed class NotariesControllerTest
+         Assert.AreEqual(1, service.CallCount);
+     }
+ 
++    [TestMethod]
++    public async Task SearchReturnsOkWithMappedNotaryAndForwardsFilters()
++    {
++        var service = new StubService([new Notary
++        {
++            Id = "notary-1", FullName = "Claire Dubois", Province = "Liège",
++            Languages = ["FR", "NL"], Email = "claire@example.test",
++            Street = "Rue de la Station", Number = "12A", Box = null,
++            PostalCode = "4000", City = "Liège", Description = "Ventes immobilières."
++        }]);
++        using var cts = new CancellationTokenSource();
++
++        var result = await CreateController(service).SearchNotariesAsync("Dubois", "liege", "Liège", cts.Token);
++
++        var ok = result as OkObjectResult;
++        Assert.IsNotNull(ok);
++        Assert.AreEqual(StatusCodes.Status200OK, ok.StatusCode);
++        var notaries = ok.Value as List<NotaryResponseDto>;
++        Assert.IsNotNull(notaries);
++        Assert.AreEqual(1, notaries.Count);
++        var notary = notaries[0];
++        Assert.AreEqual("notary-1", notary.Id);
++        Assert.AreEqual("Claire Dubois", notary.FullName);
++        Assert.AreEqual("Liège", notary.Province);
++        CollectionAssert.AreEqual(new[] { "FR", "NL" }, notary.Languages.ToArray());
++        Assert.AreEqual("claire@example.test", notary.Email);
++        Assert.AreEqual("Rue de la Station", notary.Street);
++        Assert.AreEqual("12A", notary.Number);
++        Assert.IsNull(notary.Box);
++        Assert.AreEqual("4000", notary.PostalCode);
++        Assert.AreEqual("Liège", notary.City);
++        Assert.AreEqual("Ventes immobilières.", notary.Description);
++        Assert.AreEqual("Dubois", service.ReceivedName);
++        Assert.AreEqual("liege", service.ReceivedCity);
++        Assert.AreEqual("Liège", service.ReceivedProvince);
++        Assert.AreEqual(cts.Token, service.ReceivedToken);
++        Assert.AreEqual(1, service.CallCount);
++    }
++
++    [TestMethod]
++    public async Task SearchReturnsOkWithEmptyList()
++    {
++        var result = await CreateController(new StubService([])).SearchNotariesAsync(name: "Unknown");
++        var ok = result as OkObjectResult;
++        Assert.IsNotNull(ok);
++        Assert.AreEqual(StatusCodes.Status200OK, ok.StatusCode);
++        Assert.IsNotNull(ok.Value as List<NotaryResponseDto>);
++        Assert.AreEqual(0, ((List<NotaryResponseDto>)ok.Value!).Count);
++    }
++
++    [TestMethod]
++    public async Task SearchWithoutFiltersForwardsNullValues()
++    {
++        var service = new StubService([new Notary { Id = "notary-1" }]);
++        var result = await CreateController(service).SearchNotariesAsync();
++        Assert.IsInstanceOfType<OkObjectResult>(result);
++        Assert.IsNull(service.ReceivedName);
++        Assert.IsNull(service.ReceivedCity);
++        Assert.IsNull(service.ReceivedProvince);
++        Assert.AreEqual(1, service.CallCount);
++    }
++
++    [TestMethod]
++    [DataRow(true)]
++    [DataRow(false)]
++    public async Task SearchReturnsBadRequestForInvalidCriteria(bool tooLong)
++    {
++        Exception failure = tooLong ? new RechercheTropLongueException(100)
++            : new InvalidNotarySearchException("Critère invalide.");
++        var result = await CreateController(new StubService([], failure)).SearchNotariesAsync("Dubois");
++        var badRequest = result as BadRequestObjectResult;
++        Assert.IsNotNull(badRequest);
++        Assert.AreEqual(StatusCodes.Status400BadRequest, badRequest.StatusCode);
++        Assert.IsNotNull(badRequest.Value);
++        Assert.AreEqual(failure.Message, badRequest.Value.GetType().GetProperty("message")?.GetValue(badRequest.Value));
++    }
++
++    [TestMethod]
++    [DataRow("database")]
++    [DataRow("timeout")]
++    [DataRow("unexpected")]
++    [DataRow("unexpected-cancellation")]
++    public async Task SearchReturnsGenericProblemWhenServiceFails(string failure)
++    {
++        const string internalMessage = "Internal database details";
++        Exception exception = failure switch
++        {
++            "database" => new System.Data.DataException(internalMessage),
++            "timeout" => new TimeoutException(internalMessage),
++            "unexpected-cancellation" => new OperationCanceledException(internalMessage),
++            _ => new InvalidOperationException(internalMessage)
++        };
++        var service = new StubService([], exception);
++        var result = await CreateController(service).SearchNotariesAsync(city: "Liège");
++        var error = result as ObjectResult;
++        Assert.IsNotNull(error);
++        Assert.AreEqual(StatusCodes.Status500InternalServerError, error.StatusCode);
++        var problem = error.Value as ProblemDetails;
++        Assert.IsNotNull(problem);
++        Assert.AreEqual(StatusCodes.Status500InternalServerError, problem.Status);
++        Assert.AreEqual("Une erreur interne est survenue.", problem.Detail);
++        Assert.AreEqual(1, service.CallCount);
++    }
++
++    [TestMethod]
++    public async Task SearchPropagatesClientCancellation()
++    {
++        using var cts = new CancellationTokenSource();
++        cts.Cancel();
++        var service = new StubService([], new OperationCanceledException(cts.Token));
++        var error = await Assert.ThrowsExactlyAsync<OperationCanceledException>(() =>
++            CreateController(service).SearchNotariesAsync(province: "Liège", cancellationToken: cts.Token));
++        Assert.AreEqual(cts.Token, error.CancellationToken);
++        Assert.AreEqual(cts.Token, service.ReceivedToken);
++    }
++
+     private static NotariesController CreateController(INotariesService service) =>
+         new(service, NullLogger<NotariesController>.Instance);
+ 
+@@ -171,6 +289,19 @@ public sealed class NotariesControllerTest
+         public CancellationToken ReceivedToken { get; private set; }
+         public int CallCount { get; private set; }
+ 
++        public string? ReceivedName { get; private set; }
++        public string? ReceivedCity { get; private set; }
++        public string? ReceivedProvince { get; private set; }
++
++        public Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,
++            string? province, CancellationToken cancellationToken = default)
++        {
++            ReceivedName = name;
++            ReceivedCity = city;
++            ReceivedProvince = province;
++            return GetAllNotariesAsync(cancellationToken);
++        }
++
+         public Task<IReadOnlyList<Notary>> GetAllNotariesAsync(CancellationToken cancellationToken = default)
+         {
+             ReceivedToken = cancellationToken;
+diff --git a/backend/ImmoSphere/test/ImmoSphere.Domain.Tests/Services/NotariesServiceTest.cs b/backend/ImmoSphere/test/ImmoSphere.Domain.Tests/Services/NotariesServiceTest.cs
+index c744866..61afedb 100644
+--- a/backend/ImmoSphere/test/ImmoSphere.Domain.Tests/Services/NotariesServiceTest.cs
++++ b/backend/ImmoSphere/test/ImmoSphere.Domain.Tests/Services/NotariesServiceTest.cs
+@@ -1,4 +1,6 @@
+ using ImmoSphere.Domain.Core.Notaries;
++using ImmoSphere.Domain.Exceptions;
++using ImmoSphere.Domain.Exceptions.Notaries;
+ using ImmoSphere.Domain.Repository;
+ using ImmoSphere.Domain.Services;
+ 
+@@ -97,12 +99,126 @@ public sealed class NotariesServiceTest
+         Assert.AreEqual(1, repository.CallCount);
+     }
+ 
++    [TestMethod]
++    [DataRow("  Claire Dubois  ", "  Liège  ", "  Liège  ", "Claire Dubois", "Liège", "Liège")]
++    [DataRow(null, "  ", "", null, null, null)]
++    [DataRow("Dubois", null, "Namur", "Dubois", null, "Namur")]
++    public async Task SearchNormalizesFiltersAndForwardsToken(string? name, string? city,
++        string? province, string? expectedName, string? expectedCity, string? expectedProvince)
++    {
++        IReadOnlyList<Notary> expected = [new Notary { Id = "notary-1" }];
++        var repository = new StubRepository(expected);
++        using var cts = new CancellationTokenSource();
++
++        var result = await new NotariesService(repository)
++            .SearchNotariesAsync(name, city, province, cts.Token);
++
++        Assert.AreSame(expected, result);
++        Assert.AreEqual(expectedName, repository.ReceivedName);
++        Assert.AreEqual(expectedCity, repository.ReceivedCity);
++        Assert.AreEqual(expectedProvince, repository.ReceivedProvince);
++        Assert.AreEqual(cts.Token, repository.ReceivedToken);
++        Assert.AreEqual(1, repository.CallCount);
++    }
++
++    [TestMethod]
++    [DataRow(0)]
++    [DataRow(1)]
++    [DataRow(2)]
++    public async Task SearchRejectsTooLongCriterionBeforeCallingRepository(int index)
++    {
++        var filters = new string?[3];
++        filters[index] = new string('a', 101);
++        var repository = new StubRepository([]);
++
++        var error = await Assert.ThrowsExactlyAsync<RechercheTropLongueException>(() =>
++            new NotariesService(repository).SearchNotariesAsync(filters[0], filters[1], filters[2]));
++
++        Assert.AreEqual(100, error.LongueurMax);
++        Assert.AreEqual(0, repository.CallCount);
++    }
++
++    [TestMethod]
++    [DataRow(0)]
++    [DataRow(1)]
++    [DataRow(2)]
++    public async Task SearchRejectsNullCharacterBeforeCallingRepository(int index)
++    {
++        var filters = new string?[3];
++        filters[index] = "Dub\0ois";
++        var repository = new StubRepository([]);
++
++        await Assert.ThrowsExactlyAsync<InvalidNotarySearchException>(() =>
++            new NotariesService(repository).SearchNotariesAsync(filters[0], filters[1], filters[2]));
++
++        Assert.AreEqual(0, repository.CallCount);
++    }
++
++    [TestMethod]
++    public async Task SearchAcceptsExactly100CharactersAfterTrimmingAndReturnsEmptyList()
++    {
++        var repository = new StubRepository([]);
++        var term = new string('a', 100);
++        var result = await new NotariesService(repository).SearchNotariesAsync(" " + term + " ", term, term);
++
++        Assert.AreEqual(0, result.Count);
++        Assert.AreEqual(term, repository.ReceivedName);
++        Assert.AreEqual(term, repository.ReceivedCity);
++        Assert.AreEqual(term, repository.ReceivedProvince);
++        Assert.AreEqual(1, repository.CallCount);
++    }
++
++    [TestMethod]
++    public async Task SearchPropagatesRepositoryFailure()
++    {
++        var failure = new InvalidOperationException("Database unavailable");
++        var repository = new StubRepository([], failure);
++        var error = await Assert.ThrowsExactlyAsync<InvalidOperationException>(() =>
++            new NotariesService(repository).SearchNotariesAsync("Dubois", null, null));
++        Assert.AreSame(failure, error);
++    }
++
++    [TestMethod]
++    public async Task SearchPropagatesTimeout()
++    {
++        var failure = new TimeoutException("Database timeout");
++        var repository = new StubRepository([], failure);
++        var error = await Assert.ThrowsExactlyAsync<TimeoutException>(() =>
++            new NotariesService(repository).SearchNotariesAsync(null, "Liège", null));
++        Assert.AreSame(failure, error);
++    }
++
++    [TestMethod]
++    public async Task SearchPropagatesCancellation()
++    {
++        using var cts = new CancellationTokenSource();
++        cts.Cancel();
++        var repository = new StubRepository([], new OperationCanceledException(cts.Token));
++        var error = await Assert.ThrowsExactlyAsync<OperationCanceledException>(() =>
++            new NotariesService(repository).SearchNotariesAsync(null, null, "Namur", cts.Token));
++        Assert.AreEqual(cts.Token, error.CancellationToken);
++        Assert.AreEqual(cts.Token, repository.ReceivedToken);
++    }
++
+     private sealed class StubRepository(IReadOnlyList<Notary> notaries, Exception? exception = null)
+         : INotariesRepository
+     {
+         public CancellationToken ReceivedToken { get; private set; }
+         public int CallCount { get; private set; }
+ 
++        public string? ReceivedName { get; private set; }
++        public string? ReceivedCity { get; private set; }
++        public string? ReceivedProvince { get; private set; }
++
++        public Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,
++            string? province, CancellationToken cancellationToken = default)
++        {
++            ReceivedName = name;
++            ReceivedCity = city;
++            ReceivedProvince = province;
++            return GetAllNotariesAsync(cancellationToken);
++        }
++
+         public Task<IReadOnlyList<Notary>> GetAllNotariesAsync(CancellationToken cancellationToken = default)
+         {
+             ReceivedToken = cancellationToken;
+diff --git a/backend/ImmoSphere/test/ImmoSphere.Infrastructure.Tests/Repositories/NotariesRepositoryTest.cs b/backend/ImmoSphere/test/ImmoSphere.Infrastructure.Tests/Repositories/NotariesRepositoryTest.cs
+index 4040112..d88dfcd 100644
+--- a/backend/ImmoSphere/test/ImmoSphere.Infrastructure.Tests/Repositories/NotariesRepositoryTest.cs
++++ b/backend/ImmoSphere/test/ImmoSphere.Infrastructure.Tests/Repositories/NotariesRepositoryTest.cs
+@@ -201,6 +201,120 @@ public sealed class NotariesRepositoryTest
+             () => new NotariesRepository(context).GetAllNotariesAsync(cts.Token));
+     }
+ 
++    [TestMethod]
++    [DataRow("Dub", null, null, "user-1,user-2")]
++    [DataRow("claire", null, null, "user-1")]
++    [DataRow("DUBOIS Claire", null, null, "user-1")]
++    [DataRow("  Claire   Dubois  ", null, null, "user-1")]
++    [DataRow("Elodie", null, null, "user-3")]
++    [DataRow(null, "LIEGE", null, "user-1")]
++    [DataRow(null, "bres", null, "user-2")]
++    [DataRow(null, null, "liege", "user-1,user-2")]
++    [DataRow(null, null, "NAM", "user-4,user-3")]
++    [DataRow("Dubois", "Liège", null, "user-1")]
++    [DataRow("Dubois", null, "Liège", "user-1,user-2")]
++    [DataRow(null, "Bressoux", "Liège", "user-2")]
++    [DataRow("Dubois", "Bressoux", "Liège", "user-2")]
++    [DataRow("Dubois", "Liège", "Namur", "")]
++    [DataRow("Inconnu", null, null, "")]
++    [DataRow(null, "Inconnue", null, "")]
++    [DataRow(null, null, "Inconnue", "")]
++    [DataRow("Dubois Inconnu", null, null, "")]
++    [DataRow("%", null, null, "")]
++    [DataRow("_", null, null, "")]
++    [DataRow(null, null, null, "user-4,user-1,user-2,user-3")]
++    [DataRow("  ", "", "  ", "user-4,user-1,user-2,user-3")]
++    public async Task SearchAppliesFiltersAndKeepsOnlyEligibleNotaries(string? name, string? city,
++        string? province, string expectedIds)
++    {
++        await using var context = CreateContext();
++        await AddSearchData(context);
++
++        var result = await new NotariesRepository(context).SearchNotariesAsync(name, city, province);
++
++        CollectionAssert.AreEqual(expectedIds.Split(',', StringSplitOptions.RemoveEmptyEntries),
++            result.Select(n => n.Id).ToArray());
++    }
++
++    [TestMethod]
++    public async Task SearchKeepsTheCompleteNotaryAddressAndDescription()
++    {
++        await using var context = CreateContext();
++        await AddSearchData(context);
++        var result = await new NotariesRepository(context).SearchNotariesAsync("Claire", "Liège", "Liège");
++        Assert.AreEqual(1, result.Count);
++        var notary = result[0];
++        Assert.AreEqual("user-1", notary.Id);
++        Assert.AreEqual("Claire Dubois", notary.FullName);
++        Assert.AreEqual("Liège", notary.Province);
++        Assert.AreEqual("claire@example.test", notary.Email);
++        CollectionAssert.AreEqual(new[] { "FR", "NL" }, notary.Languages.ToArray());
++        Assert.AreEqual("Rue de la Station", notary.Street);
++        Assert.AreEqual("12A", notary.Number);
++        Assert.AreEqual("3", notary.Box);
++        Assert.AreEqual("4000", notary.PostalCode);
++        Assert.AreEqual("Liège", notary.City);
++        Assert.AreEqual("Étude notariale de démonstration.", notary.Description);
++    }
++
++    [TestMethod]
++    public async Task SearchReturnsEmptyListOnEmptyDatabase()
++    {
++        await using var context = CreateContext();
++        var result = await new NotariesRepository(context).SearchNotariesAsync("Dubois", null, null);
++        Assert.AreEqual(0, result.Count);
++    }
++
++    [TestMethod]
++    public async Task SearchPropagatesContextFailure()
++    {
++        var context = CreateContext();
++        var repository = new NotariesRepository(context);
++        await context.DisposeAsync();
++        await Assert.ThrowsExactlyAsync<ObjectDisposedException>(() =>
++            repository.SearchNotariesAsync(null, "Liège", null));
++    }
++
++    [TestMethod]
++    public async Task SearchPropagatesCancellation()
++    {
++        await using var context = CreateContext();
++        await AddSearchData(context);
++        using var cts = new CancellationTokenSource();
++        cts.Cancel();
++        await Assert.ThrowsAsync<OperationCanceledException>(() =>
++            new NotariesRepository(context).SearchNotariesAsync("Dubois", null, null, cts.Token));
++    }
++
++    private static async Task AddSearchData(ApplicationDbContext context)
++    {
++        AddReferenceData(context);
++        context.Provinces.Add(new ProvinceEntity { Id = 2, Libelle = "Namur" });
++        AddProfile(context, 1, "Dubois", true, "notary-role", "claire@example.test");
++        AddProfile(context, 2, "Dubois", true, "notary-role", "julien@example.test", firstName: "Julien");
++        AddProfile(context, 3, "Martin", true, "notary-role", "elodie@example.test", firstName: "Élodie");
++        AddProfile(context, 4, "Adam", true, "notary-role", "alice@example.test", firstName: "Alice");
++        // Tous les profils suivants correspondent aux filtres Dubois/Liège mais doivent être exclus.
++        AddProfile(context, 5, "Dubois", false, "notary-role", "5@example.test");
++        AddProfile(context, 6, "Dubois", true, "client-role", "6@example.test");
++        AddProfile(context, 7, "Dubois", true, null, "7@example.test");
++        AddProfile(context, 8, "Dubois", true, "notary-role", null);
++        AddProfile(context, 9, "Dubois", true, "notary-role", "   ");
++        AddProfile(context, 10, "Dubois", true, "notary-role", "10@example.test", hasNotaryProfile: false);
++        AddProfile(context, 11, "Dubois", true, "notary-role", "");
++        context.UserRoles.Add(new IdentityUserRole<string> { UserId = "user-1", RoleId = "client-role" });
++        context.Notaries.Local.Single(n => n.UserId == 2).City = "Bressoux";
++        var elodie = context.Notaries.Local.Single(n => n.UserId == 3);
++        elodie.City = "Namur";
++        elodie.ProvinceId = 2;
++        var alice = context.Notaries.Local.Single(n => n.UserId == 4);
++        alice.City = null;
++        alice.ProvinceId = 2;
++        // Adam n'a pas de localité, mais doit ressortir lors d'une recherche par province.
++        await context.SaveChangesAsync();
++        context.ChangeTracker.Clear();
++    }
++
+     private static ApplicationDbContext CreateContext() => new(
+         new DbContextOptionsBuilder<ApplicationDbContext>()
+             .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
