@@ -1,0 +1,180 @@
+@use '../../styles/agency-form' as form;
+
+// Ligne d'un agent (maquette 336:4284) : cellules centrées verticalement, 18 px au-dessus et en dessous.
+$avatar-size: 40px;
+$pill-radius: 9999px;
+$neutral-pill-background: #f0edf4;
+$pending-dot: #81737d;
+
+:host {
+  background: #ffffff;
+}
+
+.team-row {
+  &__cell {
+    padding: 18px 16px;
+    font-weight: 400;
+    text-align: start;
+    vertical-align: middle;
+
+    &--center {
+      text-align: center;
+    }
+
+    &--end {
+      text-align: end;
+    }
+  }
+
+  // Collaborateur : avatar de 40 px, nom 14 px gras, icône de gestionnaire à 6 px.
+  &__member {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__avatar {
+    --avatar-size: #{$avatar-size};
+    --avatar-font-size: 13px;
+    --avatar-background: #{form.$chip-background};
+    --avatar-color: #{form.$chip-text};
+
+    filter: drop-shadow(form.$card-shadow);
+
+    &--manager {
+      --avatar-background: #{form.$primary-container};
+      --avatar-color: #ffffff;
+    }
+  }
+
+  &__name {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    color: form.$text;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+
+  // Contact professionnel : e-mail 13 px moyen, téléphone 11 px semi-gras, à 32 px du collaborateur, sans marge droite.
+  &__contact {
+    padding-right: 0;
+    padding-left: 32px;
+  }
+
+  &__email {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__phone {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin-top: 2px;
+
+    @include form.caption;
+  }
+
+  // Rôle : pastille violette pour le gestionnaire, lavande pour l'agent immobilier.
+  &__role {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: $pill-radius;
+    background: $neutral-pill-background;
+    white-space: nowrap;
+
+    @include form.caption;
+
+    &--manager {
+      background: form.$primary-container;
+      color: #ffffff;
+    }
+  }
+
+  // Biens attribués : pastille lavande, chiffre 13 px gras violet.
+  &__properties {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: form.$radius;
+    background: form.$field-background;
+    color: form.$primary;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    text-align: center;
+  }
+
+  // Statut : pastille sable avec un point violet de 6 px.
+  &__status {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: $pill-radius;
+    background: form.$chip-background;
+    white-space: nowrap;
+
+    @include form.caption;
+
+    color: form.$chip-text;
+
+    &--pending {
+      background: $neutral-pill-background;
+      color: form.$text-muted;
+
+      .team-row__status-dot {
+        background: $pending-dot;
+      }
+    }
+  }
+
+  &__status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: $pill-radius;
+    background: form.$primary;
+  }
+
+  &__actions {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  // Actions de l'UC27 : visibles comme sur la maquette mais inactives (aria-disabled).
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border: 0;
+    border-radius: form.$radius;
+    background: transparent;
+    cursor: not-allowed;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+}

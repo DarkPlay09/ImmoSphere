@@ -1,0 +1,26 @@
+<div class="team-toolbar" role="search">
+  <div class="team-toolbar__search">
+    <label class="team-toolbar__sr-only" for="agency-team-search">{{ 'agencyManagement.team.search.label' | translate }}</label>
+    <img class="team-toolbar__search-icon" src="icons/agency-team/search.svg" alt="" width="13.5" height="13.5" />
+    <input
+      id="agency-team-search"
+      class="team-toolbar__input"
+      type="search"
+      autocomplete="off"
+      [value]="query()"
+      [placeholder]="'agencyManagement.team.search.placeholder' | translate"
+      (input)="onQueryInput($event)"
+    />
+  </div>
+
+  <div class="team-toolbar__filter">
+    <label class="team-toolbar__sr-only" for="agency-team-role">{{ 'agencyManagement.team.roleFilter.label' | translate }}</label>
+    <select id="agency-team-role" class="team-toolbar__select" [value]="role() ?? ''" (change)="onRoleChange($event)">
+      <option value="">{{ 'agencyManagement.team.roleFilter.all' | translate }}</option>
+      @for (code of roles; track code) {
+        <option [value]="code" [selected]="role() === code">{{ 'agencyManagement.team.roles.' + code | translate }}</option>
+      }
+    </select>
+    <img class="team-toolbar__chevron" src="icons/agency-team/chevron-down.svg" alt="" width="8" height="4.93333" />
+  </div>
+</div>

@@ -1,0 +1,102 @@
+@use '../../styles/agency-form' as form;
+
+// Barre de filtres (maquette 336:4256) : fond lavande translucide, padding 16, champ et filtre blancs séparés de 8 px.
+$toolbar-background: rgba(245, 242, 249, 0.6);
+$field-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+$search-width: 288px;
+$search-height: 32px;
+
+.team-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 16px;
+  background: $toolbar-background;
+
+  &__search {
+    position: relative;
+    width: $search-width;
+  }
+
+  &__search-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  &__input {
+    box-sizing: border-box;
+    width: 100%;
+    height: $search-height;
+    padding: 6px 12px 7px 36px;
+    border: 0;
+    border-radius: form.$radius;
+    background: #ffffff;
+    box-shadow: $field-shadow;
+    color: form.$text;
+    font: inherit;
+    font-size: 14px;
+
+    &::placeholder {
+      color: form.$text-faint;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  // Filtre « Tous les rôles » : pastille blanche 11 px semi-grasse, chevron à droite.
+  &__filter {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__select {
+    appearance: none;
+    box-sizing: border-box;
+    padding: 4px 24px 4px 8px;
+    border: 0;
+    border-radius: form.$radius;
+    background: #ffffff;
+    color: form.$text-muted;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+    filter: drop-shadow(form.$card-shadow);
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__chevron {
+    position: absolute;
+    right: 8px;
+    pointer-events: none;
+  }
+
+  &__sr-only {
+    @include form.visually-hidden;
+  }
+}
+
+// Mobile (maquette 392:8915) : champ et filtre empilés sur toute la largeur.
+@media (max-width: 700px) {
+  .team-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+
+    &__search,
+    &__filter,
+    &__select {
+      width: 100%;
+    }
+  }
+}

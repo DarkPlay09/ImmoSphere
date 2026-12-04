@@ -1697,6 +1697,61 @@
       "reviews": "De klantbeoordelingen van uw kantoor zijn hier binnenkort beschikbaar.",
       "subscription": "Het abonnement van uw kantoor is hier binnenkort beschikbaar."
     },
+    "team": {
+      "title": "Team van het kantoor",
+      "description": "Bekijk, beheer en verleen de toegang van de medewerkers van {{name}}.",
+      "add": "Makelaar toevoegen",
+      "addUnavailable": "Een makelaar uitnodigen is binnenkort beschikbaar.",
+      "search": {
+        "label": "Een medewerker zoeken",
+        "placeholder": "Filteren op naam of e-mail..."
+      },
+      "roleFilter": {
+        "label": "Filteren op rol",
+        "all": "Alle rollen"
+      },
+      "roles": {
+        "AGENT_GESTIONNAIRE": "Beherende makelaar",
+        "AGENT_IMMOBILIER": "Erkende vastgoedmakelaar"
+      },
+      "tableLabel": "Medewerkers van het kantoor",
+      "columns": {
+        "member": "Medewerker",
+        "contact": "Professioneel contact",
+        "role": "Rol",
+        "properties": "Toegewezen panden",
+        "status": "Status",
+        "actions": "Acties"
+      },
+      "properties": {
+        "zero": "{{count}} panden",
+        "one": "{{count}} pand",
+        "other": "{{count}} panden"
+      },
+      "status": {
+        "ACTIF": "Actief",
+        "EN_ATTENTE": "In afwachting"
+      },
+      "actions": {
+        "view": "Profiel van {{name}} bekijken (binnenkort beschikbaar)",
+        "edit": "{{name}} bewerken (binnenkort beschikbaar)",
+        "more": "Meer acties voor {{name}} (binnenkort beschikbaar)"
+      },
+      "loading": "Team wordt geladen...",
+      "retry": "Opnieuw proberen",
+      "empty": {
+        "title": "Geen makelaars in het team",
+        "description": "De makelaars van uw kantoor verschijnen hier."
+      },
+      "noResult": {
+        "title": "Geen resultaten",
+        "description": "Geen enkele makelaar komt overeen met uw zoekopdracht of de gekozen rol."
+      },
+      "errors": {
+        "load": "Het team kon niet worden geladen. Probeer het opnieuw.",
+        "network": "Geen verbinding met de server. Probeer het opnieuw."
+      }
+    },
     "accessDenied": {
       "title": "Toegang geweigerd",
       "forbidden": "De beheerruimte is voorbehouden aan de beherende makelaar van het kantoor.",
