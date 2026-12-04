@@ -1,3 +1,5 @@
+using ImmoSphere.Api.Dtos.Notaries;
+using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ImmoSphere.Api.Controllers.Notaries;
@@ -6,14 +8,39 @@ namespace ImmoSphere.Api.Controllers.Notaries;
 [Route("api/notaries")]
 public class NotariesController : ControllerBase
 {
+    private readonly INotariesService _service;
+    private readonly ILogger<NotariesController> _logger;
+
+    public NotariesController(INotariesService service, ILogger<NotariesController> logger)
+    {
+        _service = service;
+        _logger = logger;
+    }
+
     /**
-     * Retourne tout les notaires vérifiés.
-     *
+     * Route : /api/notaries
+     * Retourne tous les notaires vérifiés.
+     * Chaque notaire contient son identifiant, son nom complet,
+     * sa province, sa / ses langue(s) et son adresse e-mail.
      */
     [HttpGet("")]
-    public Task<IActionResult> GetAllNotariesAsync()
+    public async Task<IActionResult> GetAllNotariesAsync(CancellationToken cancellationToken = default)
     {
-        return null;
+        try
+        {
+            _logger.LogInformation("Nouvelle requête : récupération des notaires");
+            var notaries = await _service.GetAllNotariesAsync(cancellationToken);
+            var response = notaries.Select(n => new NotaryResponseDto(
+                n.Id, n.FullName, n.Province, n.Languages, n.Email)).ToList();
+
+            _logger.LogInformation("Notaires récupérés : {Count}", response.Count);
+            return Ok(response);
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "Erreur serveur lors de la récupération des notaires");
+            return Problem("Une erreur interne est survenue.");
+        }
     }
 
     [HttpGet("{id}")]

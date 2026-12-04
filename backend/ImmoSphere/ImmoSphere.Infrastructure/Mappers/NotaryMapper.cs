@@ -1,0 +1,16 @@
+using ImmoSphere.Domain.Core.Notaries;
+using ImmoSphere.Infrastructure.Persistence.Entities;
+
+namespace ImmoSphere.Infrastructure.Mappers;
+
+internal static class NotaryMapper
+{
+    public static Notary ToDomain(NotaryEntity entity) => new()
+    {
+        Id = entity.User.IdentityUserId,
+        FullName = $"{entity.User.Prenom} {entity.User.Nom}".Trim(),
+        Province = entity.Province.Libelle,
+        Languages = entity.Languages.Select(l => l.Code).OrderBy(l => l, StringComparer.Ordinal).ToArray(),
+        Email = entity.User.IdentityUser.Email!
+    };
+}
