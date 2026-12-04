@@ -1,0 +1,11 @@
+namespace ImmoSphere.Infrastructure.Persistence.Entities;
+
+public class NotaryEntity
+{
+    public int UserId { get; set; }
+    public UtilisateurEntity User { get; set; } = null!;
+    public int ProvinceId { get; set; }
+    public ProvinceEntity Province { get; set; } = null!;
+    public bool IsVerified { get; set; }
+    public ICollection<NotaryLanguageEntity> Languages { get; set; } = new List<NotaryLanguageEntity>();
+}
