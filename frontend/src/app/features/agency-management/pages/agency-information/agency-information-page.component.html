@@ -1,0 +1,83 @@
+@if (profile(); as agency) {
+  <form class="agency-information" [formGroup]="form" (ngSubmit)="save()" (input)="clearFeedback()" novalidate>
+    <header class="agency-information__header">
+      <div class="agency-information__intro">
+        <h1>{{ 'agencyManagement.information.title' | translate }}</h1>
+        <p>{{ 'agencyManagement.information.description' | translate: { name: agency.name } }}</p>
+      </div>
+      <div class="agency-information__actions">
+        <a
+          class="agency-information__button agency-information__button--secondary"
+          target="_blank"
+          rel="noopener"
+          [routerLink]="['/agences', agency.id]"
+        >
+          <img src="icons/agency-management/open-public.svg" alt="" width="14" height="14" />
+          {{ 'agencyManagement.information.preview' | translate }}
+          <span class="agency-information__sr-only">{{ 'agencyManagement.information.newTab' | translate }}</span>
+        </a>
+        <button
+          type="submit"
+          class="agency-information__button agency-information__button--primary"
+          [disabled]="saving()"
+          [attr.aria-busy]="saving()"
+        >
+          <img src="icons/agency-management/save.svg" alt="" width="14" height="14" />
+          <span class="agency-information__long-label">{{ 'agencyManagement.information.save' | translate }}</span>
+          <span class="agency-information__short-label">
+            {{ 'agencyManagement.information.saveShort' | translate }}
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <div class="agency-information__feedback" aria-live="polite">
+      @if (saved()) {
+        <app-alert titleKey="agencyManagement.information.saved" tone="success" />
+      }
+      @if (errorKey(); as key) {
+        <app-alert [titleKey]="key" tone="danger" />
+      }
+    </div>
+
+    <app-agency-identity-section
+      [group]="form.controls.identity"
+      [profile]="agency"
+      [currentYear]="currentYear"
+      [revision]="revision()"
+    />
+    <app-agency-contact-section [group]="form.controls.contact" [revision]="revision()" />
+    <app-agency-presentation-section [group]="form.controls.presentation" [revision]="revision()" />
+    <app-agency-logo-section
+      [agencyName]="agency.name"
+      [logoUrl]="agency.logoUrl"
+      [busy]="logoBusy()"
+      [errorKey]="logoErrorKey()"
+      (replaceRequested)="replaceLogo($event)"
+      (removeRequested)="removeLogo()"
+    />
+
+    <footer class="agency-information__footer">
+      <button type="button" class="agency-information__cancel" [disabled]="saving()" (click)="cancel()">
+        <span class="agency-information__long-label">{{ 'agencyManagement.information.cancel' | translate }}</span>
+        <span class="agency-information__short-label">
+          {{ 'agencyManagement.information.cancelShort' | translate }}
+        </span>
+      </button>
+      <button
+        type="submit"
+        class="agency-information__button agency-information__button--save"
+        [disabled]="saving()"
+        [attr.aria-busy]="saving()"
+      >
+        <img src="icons/agency-management/check.svg" alt="" width="12" height="9" />
+        <span class="agency-information__long-label">
+          {{ (saving() ? 'agencyManagement.information.saving' : 'agencyManagement.information.save') | translate }}
+        </span>
+        <span class="agency-information__short-label">
+          {{ 'agencyManagement.information.saveShort' | translate }}
+        </span>
+      </button>
+    </footer>
+  </form>
+}

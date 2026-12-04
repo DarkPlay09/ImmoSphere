@@ -1,0 +1,52 @@
+<app-agency-form-section
+  [number]="4"
+  eyebrowKey="agencyManagement.information.logo.eyebrow"
+  titleKey="agencyManagement.information.logo.title"
+>
+  <div class="logo">
+    <div class="logo__identity">
+      <app-avatar class="logo__preview" [name]="agencyName()" [imageSrc]="logoSrc()" size="xl" shape="square" />
+      <div class="logo__text">
+        <strong>{{ 'agencyManagement.information.logo.label' | translate }}</strong>
+        <span>{{ 'agencyManagement.information.logo.description' | translate }}</span>
+        <small id="agency-logo-hint">{{ 'agencyManagement.information.logo.hint' | translate }}</small>
+      </div>
+    </div>
+
+    <div class="logo__actions">
+      <input
+        #fileInput
+        class="logo__file"
+        type="file"
+        tabindex="-1"
+        aria-hidden="true"
+        [accept]="accept"
+        (change)="onFileSelected(fileInput)"
+      />
+      <button
+        type="button"
+        class="logo__replace"
+        aria-describedby="agency-logo-hint"
+        [disabled]="busy()"
+        [attr.aria-busy]="busy()"
+        (click)="chooseFile()"
+      >
+        {{ (logoSrc() ? 'agencyManagement.information.logo.replace' : 'agencyManagement.information.logo.add') | translate }}
+      </button>
+      @if (logoSrc()) {
+        <button
+          type="button"
+          class="logo__remove"
+          [attr.aria-label]="'agencyManagement.information.logo.remove' | translate"
+          [disabled]="busy()"
+          (click)="removeRequested.emit()"
+        >
+          <img src="icons/agency-management/delete.svg" alt="" width="13" height="15" />
+        </button>
+      }
+    </div>
+  </div>
+  @if (errorKey(); as key) {
+    <p class="logo__error" role="alert">{{ key | translate }}</p>
+  }
+</app-agency-form-section>

@@ -1,0 +1,40 @@
+<ul class="chip-list" [attr.aria-labelledby]="labelId()">
+  @for (value of control().value; track value) {
+    <li class="chip-list__chip">
+      <span>{{ value }}</span>
+      <button
+        type="button"
+        class="chip-list__remove"
+        [attr.aria-label]="'agencyManagement.information.presentation.removeArea' | translate: { name: value }"
+        (click)="remove(value)"
+      >
+        <img src="icons/agency-management/chip-remove.svg" alt="" width="9" height="9" />
+      </button>
+    </li>
+  }
+  <li class="chip-list__add">
+    <input
+      #field
+      type="text"
+      [attr.maxlength]="maxLength()"
+      [attr.aria-labelledby]="labelId()"
+      [attr.aria-describedby]="labelId() + '-add-hint'"
+      [placeholder]="'agencyManagement.information.presentation.addArea' | translate"
+      [disabled]="control().disabled"
+      (input)="draft.set(field.value)"
+      (keydown.enter)="add($event)"
+    />
+    <button
+      type="button"
+      class="chip-list__add-button"
+      [attr.aria-label]="'agencyManagement.information.presentation.addAreaButton' | translate"
+      [disabled]="control().disabled"
+      (click)="add()"
+    >
+      <img src="icons/agency-management/add-circle.svg" alt="" width="15" height="15" />
+    </button>
+    <span class="chip-list__sr-only" [id]="labelId() + '-add-hint'">
+      {{ 'agencyManagement.information.presentation.addAreaHint' | translate }}
+    </span>
+  </li>
+</ul>

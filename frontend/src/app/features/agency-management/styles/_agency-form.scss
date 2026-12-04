@@ -1,0 +1,100 @@
+// Valeurs de la maquette « Informations de l'agence » (Figma 336:5943), partagées par les sections du formulaire.
+$primary: #521453;
+$primary-container: #6c2d6b;
+$text: #1b1b20;
+$text-muted: #4f434c;
+$text-faint: #81737d;
+$field-background: #f5f2f9;
+$readonly-background: #f0edf4;
+$chip-background: #e9e3ca;
+$chip-text: #1e1c0d;
+$danger: #ba1a1a;
+$radius: 8px;
+
+@mixin label {
+  color: $text;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.13px;
+}
+
+@mixin caption {
+  color: $text-muted;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.33px;
+}
+
+@mixin focus-ring {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}
+
+// Champ texte, liste déroulante ou zone de texte, fond lavande sans bordure.
+@mixin input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: $radius;
+  background: $field-background;
+  color: $text;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+
+  &::placeholder {
+    color: $text-faint;
+  }
+
+  &:focus-visible {
+    border-color: $primary;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(82, 20, 83, 0.15);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: $danger;
+  }
+}
+
+// Champ préfixé d'une icône de 15 px placée à 14,5 px du bord (maquette).
+@mixin icon-field {
+  position: relative;
+
+  > img {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  > input {
+    padding-left: 40px;
+    padding-right: 16px;
+  }
+}
+
+@mixin field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  > label,
+  &__label {
+    @include label;
+  }
+}
+
+@mixin error {
+  color: $danger;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}

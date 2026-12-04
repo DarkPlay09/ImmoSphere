@@ -1,0 +1,160 @@
+@use '../../styles/agency-form' as form;
+
+// Blocs espacés de 16 px, chacun précédé de 8 px (maquette 336:6108).
+.presentation {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 8px 0 0;
+    border: 0;
+
+    &--first {
+      gap: 6px;
+      padding-top: 0;
+    }
+  }
+
+  &__label-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+
+    label {
+      @include form.label;
+    }
+  }
+
+  &__label {
+    padding: 0;
+    @include form.label;
+  }
+
+  &__counter {
+    @include form.caption;
+  }
+
+  textarea {
+    @include form.input;
+    min-height: 100px;
+    padding: 15px 16px;
+    line-height: 22.75px;
+    resize: vertical;
+  }
+
+  // Typologies : grille 3 colonnes, espacement 8, cases 16 px violettes (maquette 336:6160).
+  &__types {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  &__type {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 36px;
+    box-sizing: border-box;
+    padding: 8px;
+    border-radius: form.$radius;
+    background: form.$field-background;
+    color: form.$text;
+    font-size: 14px;
+    line-height: 20px;
+    cursor: pointer;
+
+    input {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: form.$primary;
+      cursor: pointer;
+
+      &:focus-visible {
+        @include form.focus-ring;
+      }
+    }
+  }
+
+  // Services : grille 2 colonnes, espacement 10, cartes 58 px, la dernière sur toute la largeur (maquette 336:6205).
+  &__services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  &__service {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    min-height: 58px;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid transparent;
+    border-radius: form.$radius;
+    background: #ffffff;
+    color: form.$text;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px #e4dde6;
+
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    // Service sélectionné : fond lavande comme les cartes de la maquette.
+    &[aria-pressed='true'] {
+      background: form.$field-background;
+      box-shadow: inset 0 0 0 1px form.$primary;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    img {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  }
+
+  &__service-text {
+    display: flex;
+    flex-direction: column;
+
+    strong {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 18px;
+      letter-spacing: 0.13px;
+    }
+
+    span {
+      @include form.caption;
+    }
+  }
+
+  &__error {
+    @include form.error;
+  }
+}
+
+@media (max-width: 700px) {
+  .presentation__types,
+  .presentation__services {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,28 @@
+import { HttpErrorResponse } from '@angular/common/http';
+
+const PAYLOAD_TOO_LARGE = 413;
+
+/** Code d'erreur stable renvoyé par l'API (`{ code, message }`), s'il existe. */
+export function apiErrorCode(error: unknown): string | null {
+  if (!(error instanceof HttpErrorResponse)) {
+    return null;
+  }
+  if (error.status === PAYLOAD_TOO_LARGE) {
+    return 'AGENCE_LOGO_TOO_LARGE';
+  }
+  const code = (error.error as { code?: unknown } | null)?.code;
+  return typeof code === 'string' ? code : null;
+}
+
+/** Message général (hors champ) d'un échec d'enregistrement : la saisie est toujours conservée. */
+export function globalErrorKey(error: unknown): string {
+  const status = error instanceof HttpErrorResponse ? error.status : -1;
+  const code = apiErrorCode(error);
+  if (status === 0) {
+    return 'agencyManagement.errors.network';
+  }
+  if (code) {
+    return `agencyManagement.errors.${code}`;
+  }
+  return 'agencyManagement.errors.server';
+}

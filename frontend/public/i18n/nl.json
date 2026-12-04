@@ -1673,5 +1673,178 @@
         "generic": "Dit tijdslot kon niet worden verwijderd."
       }
     }
+  },
+  "agencyManagement": {
+    "navigation": {
+      "main": "Algemeen",
+      "dashboard": "Dashboard",
+      "listings": "Mijn zoekertjes",
+      "appointments": "Afspraken",
+      "agency": "Kantoorbeheer",
+      "team": "Team",
+      "reviews": "Klantbeoordelingen",
+      "information": "Kantoorgegevens",
+      "account": "Professioneel account",
+      "subscription": "Abonnement",
+      "profile": "Mijn profiel"
+    },
+    "placeholder": {
+      "title": "Nog niets te tonen",
+      "team": "Het beheer van het kantoorteam is hier binnenkort beschikbaar.",
+      "reviews": "De klantbeoordelingen van uw kantoor zijn hier binnenkort beschikbaar.",
+      "subscription": "Het abonnement van uw kantoor is hier binnenkort beschikbaar."
+    },
+    "accessDenied": {
+      "title": "Toegang geweigerd",
+      "forbidden": "De beheerruimte is voorbehouden aan de beherende makelaar van het kantoor.",
+      "no-agency": "Uw account is aan geen enkel kantoor gekoppeld.",
+      "error": "Uw toegang kan nu niet worden gecontroleerd. Probeer het later opnieuw."
+    },
+    "information": {
+      "title": "Kantoorgegevens",
+      "description": "Beheer de juridische gegevens, contactgegevens en specialiteiten op de openbare pagina van {{name}}.",
+      "preview": "Openbare pagina bekijken",
+      "newTab": "(opent in een nieuw tabblad)",
+      "save": "Wijzigingen opslaan",
+      "saveShort": "Opslaan",
+      "saving": "Bezig met opslaan…",
+      "cancel": "Wijzigingen annuleren",
+      "cancelShort": "Annuleren",
+      "saved": "De kantoorgegevens zijn opgeslagen.",
+      "section": "Sectie {{number}}",
+      "choose": "Kiezen…",
+      "notProvided": "Niet ingevuld",
+      "identity": {
+        "eyebrow": "Kadastrale status & KBO",
+        "title": "Officiële identificatie & Handelsnaam",
+        "name": "Officiële naam van het kantoor",
+        "bce": "Ondernemingsnummer (KBO)",
+        "bceVerified": "KBO geverifieerd",
+        "ipi": "BIV-erkenningsnummer",
+        "ipiCertified": "Gecertificeerd {{region}}",
+        "readonlyHint": "De KBO- en BIV-nummers kunnen hier niet worden gewijzigd.",
+        "legalForm": "Rechtsvorm",
+        "founded": "Oprichting & Ervaring",
+        "foundedPrefix": "Opgericht in"
+      },
+      "contact": {
+        "eyebrow": "Ligging & Contact",
+        "title": "Contactgegevens & Maatschappelijke zetel",
+        "street": "Straat en nummer",
+        "postalCode": "Postcode",
+        "city": "Gemeente / Stad",
+        "region": "Gewest",
+        "phone": "Professioneel telefoonnummer van het kantoor",
+        "email": "Centraal e-mailadres (Bezoeken & Leads)",
+        "website": "Officiële website",
+        "openingHours": "Openingsuren & Telefonische bereikbaarheid"
+      },
+      "presentation": {
+        "eyebrow": "Lokale expertise",
+        "title": "Voorstelling & Specialiteiten",
+        "description": "Openbare beschrijving & Redactionele lijn",
+        "characters": "{{count}} / {{max}} tekens",
+        "areas": "Werkingsgebieden & Gedekte wijken",
+        "addArea": "+ Gemeente toevoegen…",
+        "addAreaButton": "Gemeente toevoegen",
+        "addAreaHint": "Druk op Enter om de gemeente toe te voegen.",
+        "removeArea": "{{name}} verwijderen",
+        "propertyTypes": "Beheerde vastgoedtypes",
+        "languages": "Onderhandelings- & onthaaltalen",
+        "addLanguage": "Toevoegen",
+        "chooseLanguage": "Kies een taal om toe te voegen",
+        "removeLanguage": "{{name}} verwijderen",
+        "services": "Gecertificeerde diensten"
+      },
+      "logo": {
+        "eyebrow": "Openbare voorstelling",
+        "title": "Visuele identiteit & Media",
+        "label": "Logo van het kantoor",
+        "description": "Getoond op de openbare pagina van het kantoor.",
+        "hint": "Aanbevolen: vierkant PNG, JPEG of WebP, min. 400 × 400 px",
+        "replace": "Vervangen",
+        "add": "Logo toevoegen",
+        "remove": "Logo verwijderen"
+      }
+    },
+    "regions": {
+      "WALLONIE": "Waals Gewest",
+      "BRUXELLES": "Brussels Hoofdstedelijk Gewest",
+      "FLANDRE": "Vlaams Gewest"
+    },
+    "regionsShort": {
+      "WALLONIE": "Wallonië",
+      "BRUXELLES": "Brussel",
+      "FLANDRE": "Vlaanderen"
+    },
+    "legalForms": {
+      "SRL": "BV (Besloten Vennootschap)",
+      "SA": "NV (Naamloze Vennootschap)",
+      "SC": "CV (Coöperatieve Vennootschap)",
+      "SNC": "VOF (Vennootschap onder Firma)",
+      "SCOMM": "CommV (Commanditaire Vennootschap)",
+      "PERSONNE_PHYSIQUE": "Natuurlijk persoon"
+    },
+    "propertyTypes": {
+      "APPARTEMENTS": "Residentiële appartementen",
+      "MAISONS_DE_MAITRE": "Herenhuizen",
+      "IMMEUBLES_DE_RAPPORT": "Opbrengsteigendommen",
+      "PROJETS_NEUFS": "Nieuwbouw & Renovaties",
+      "PARKINGS": "Parkings & Garages",
+      "COMMERCES": "Handelspanden"
+    },
+    "languages": {
+      "fr": "Français",
+      "nl": "Nederlands",
+      "de": "Deutsch",
+      "en": "English",
+      "es": "Español",
+      "it": "Italiano"
+    },
+    "services": {
+      "VENTE": {
+        "title": "Vastgoedverkoop & Exclusieve opdrachten",
+        "description": "Waardering, onderhandeling en opvolging van het compromis."
+      },
+      "LOCATION": {
+        "title": "Residentiële verhuur & Huurcontracten",
+        "description": "Solvabiliteitscontrole en conforme contracten."
+      },
+      "ESTIMATION": {
+        "title": "Gratis gecertificeerde schatting binnen 48 u",
+        "description": "Vergelijkende analyse van de lokale markt."
+      },
+      "VISITES_VIRTUELLES": {
+        "title": "360°-rondleidingen & 2D/3D-plannen",
+        "description": "HDR-fotografie en architecturale opmeting."
+      },
+      "ACCOMPAGNEMENT_NOTARIAL": {
+        "title": "Notariële begeleiding & Verkoopcompromis",
+        "description": "Rechtstreekse opvolging met de notariskantoren tot de authentieke akte."
+      }
+    },
+    "errors": {
+      "required": "Dit veld is verplicht.",
+      "tooLong": "Deze tekst is te lang.",
+      "format": "Het formaat is ongeldig.",
+      "invalidForm": "Enkele velden moeten worden verbeterd voor het opslaan.",
+      "network": "Geen verbinding met de server. Uw wijzigingen blijven bewaard: probeer opnieuw.",
+      "server": "Opslaan mislukt. Uw wijzigingen blijven bewaard: probeer opnieuw.",
+      "AGENCE_NOT_FOUND": "Er is geen kantoor aan uw account gekoppeld.",
+      "AGENCE_MANAGER_REQUIRED": "Deze actie is voorbehouden aan de beherende makelaar van het kantoor.",
+      "AGENCE_NAME_REQUIRED": "De naam van het kantoor is verplicht.",
+      "AGENCE_NAME_TOO_LONG": "De naam van het kantoor is te lang.",
+      "AGENCE_TEXT_TOO_LONG": "Een van de teksten is te lang.",
+      "AGENCE_DESCRIPTION_TOO_LONG": "De beschrijving is te lang.",
+      "AGENCE_POSTAL_CODE_INVALID": "De postcode moet 4 cijfers tellen.",
+      "AGENCE_PHONE_INVALID": "Het telefoonnummer is ongeldig.",
+      "AGENCE_EMAIL_INVALID": "Het e-mailadres is ongeldig.",
+      "AGENCE_WEBSITE_INVALID": "Het websiteadres moet beginnen met http:// of https://.",
+      "AGENCE_FOUNDED_YEAR_INVALID": "Het oprichtingsjaar is niet aannemelijk.",
+      "AGENCE_VALUE_UNKNOWN": "Een van de gekozen waarden is onbekend.",
+      "AGENCE_LIST_TOO_LONG": "Er zijn te veel gemeenten ingevuld.",
+      "AGENCE_LOGO_INVALID": "Het logo moet een PNG-, JPEG- of WebP-afbeelding zijn.",
+      "AGENCE_LOGO_TOO_LARGE": "Het logo is te groot."
+    }
   }
 }

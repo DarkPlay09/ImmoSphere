@@ -1,0 +1,117 @@
+@use '../../styles/agency-form' as form;
+
+// Encadré lavande, rayon 12, padding 16 ; aperçu 80 px violet, rayon 12 (maquette 336:6258).
+.logo {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: 12px;
+  background: form.$field-background;
+
+  &__identity {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__preview {
+    --avatar-size: 80px;
+    --avatar-font-size: 24px;
+    --avatar-background: #{form.$primary-container};
+    --management-radius-md: 12px;
+    flex-shrink: 0;
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    strong {
+      color: form.$text;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 18px;
+      letter-spacing: 0.13px;
+    }
+
+    span {
+      color: form.$text-muted;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    small {
+      padding-top: 4px;
+      @include form.caption;
+      color: form.$text-faint;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 4px;
+    align-items: center;
+  }
+
+  &__file {
+    display: none;
+  }
+
+  &__replace,
+  &__remove {
+    border: 0;
+    border-radius: form.$radius;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+  }
+
+  &__replace {
+    padding: 8px 12px;
+    background: #e4e1e8;
+    color: form.$text;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__remove {
+    display: inline-flex;
+    padding: 8px;
+    background: transparent;
+  }
+
+  &__error {
+    margin: 0;
+    @include form.error;
+  }
+}
+
+@media (max-width: 600px) {
+  .logo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logo__actions {
+    flex-direction: row-reverse;
+  }
+}

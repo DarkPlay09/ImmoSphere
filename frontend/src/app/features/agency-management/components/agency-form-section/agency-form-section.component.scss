@@ -1,0 +1,56 @@
+@use '../../styles/agency-form' as form;
+
+:host {
+  display: block;
+}
+
+// Carte blanche, rayon 12, padding 24, espacement 24 (maquette 336:5967).
+.agency-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
+
+  &__header {
+    padding-bottom: 8px;
+  }
+
+  &__eyebrow {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin: 0;
+    @include form.caption;
+  }
+
+  &__number {
+    color: form.$primary;
+    font-weight: 700;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+  }
+
+  &__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: #d3c2cd;
+  }
+
+  &__title {
+    margin: 0;
+    color: form.$text;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .agency-form-section {
+    padding: 16px;
+  }
+}

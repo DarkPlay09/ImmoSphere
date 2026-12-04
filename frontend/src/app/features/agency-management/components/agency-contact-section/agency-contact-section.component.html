@@ -1,0 +1,114 @@
+<app-agency-form-section
+  [number]="2"
+  eyebrowKey="agencyManagement.information.contact.eyebrow"
+  titleKey="agencyManagement.information.contact.title"
+>
+  <div class="contact" [formGroup]="group()">
+    <div class="contact__field contact__field--street">
+      <label for="agency-street">{{ 'agencyManagement.information.contact.street' | translate }}</label>
+      <input id="agency-street" type="text" formControlName="streetAndNumber" autocomplete="street-address" />
+      @if (errorKey(group().controls.streetAndNumber); as key) {
+        <span class="contact__error">{{ key | translate }}</span>
+      }
+    </div>
+
+    <div class="contact__field contact__field--postal">
+      <label for="agency-postal-code">{{ 'agencyManagement.information.contact.postalCode' | translate }}</label>
+      <input
+        id="agency-postal-code"
+        class="contact__mono"
+        type="text"
+        inputmode="numeric"
+        maxlength="4"
+        formControlName="postalCode"
+        autocomplete="postal-code"
+        [attr.aria-invalid]="!!errorKey(group().controls.postalCode)"
+        [attr.aria-describedby]="errorKey(group().controls.postalCode) ? 'agency-postal-code-error' : null"
+      />
+      @if (errorKey(group().controls.postalCode); as key) {
+        <span class="contact__error" id="agency-postal-code-error">{{ key | translate }}</span>
+      }
+    </div>
+
+    <div class="contact__field contact__field--half">
+      <label for="agency-city">{{ 'agencyManagement.information.contact.city' | translate }}</label>
+      <input id="agency-city" type="text" formControlName="city" autocomplete="address-level2" />
+    </div>
+
+    <div class="contact__field contact__field--half">
+      <label for="agency-region">{{ 'agencyManagement.information.contact.region' | translate }}</label>
+      <select id="agency-region" formControlName="region">
+        <option value="">{{ 'agencyManagement.information.choose' | translate }}</option>
+        @for (region of regions; track region) {
+          <option [value]="region">{{ 'agencyManagement.regions.' + region | translate }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="contact__field contact__field--half contact__field--spaced">
+      <label for="agency-phone">{{ 'agencyManagement.information.contact.phone' | translate }}</label>
+      <div class="contact__icon-field">
+        <img src="icons/agency-management/phone.svg" alt="" width="15" height="15" />
+        <input
+          id="agency-phone"
+          type="tel"
+          formControlName="phone"
+          autocomplete="tel"
+          [attr.aria-invalid]="!!errorKey(group().controls.phone)"
+          [attr.aria-describedby]="errorKey(group().controls.phone) ? 'agency-phone-error' : null"
+        />
+      </div>
+      @if (errorKey(group().controls.phone); as key) {
+        <span class="contact__error" id="agency-phone-error">{{ key | translate }}</span>
+      }
+    </div>
+
+    <div class="contact__field contact__field--half contact__field--spaced">
+      <label for="agency-email">{{ 'agencyManagement.information.contact.email' | translate }}</label>
+      <div class="contact__icon-field">
+        <img src="icons/agency-management/mail.svg" alt="" width="17" height="13" />
+        <input
+          id="agency-email"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          [attr.aria-invalid]="!!errorKey(group().controls.email)"
+          [attr.aria-describedby]="errorKey(group().controls.email) ? 'agency-email-error' : null"
+        />
+      </div>
+      @if (errorKey(group().controls.email); as key) {
+        <span class="contact__error" id="agency-email-error">{{ key | translate }}</span>
+      }
+    </div>
+
+    <div class="contact__field contact__field--full">
+      <label for="agency-website">{{ 'agencyManagement.information.contact.website' | translate }}</label>
+      <div class="contact__icon-field">
+        <img src="icons/agency-management/website.svg" alt="" width="17" height="17" />
+        <input
+          id="agency-website"
+          type="url"
+          formControlName="website"
+          autocomplete="url"
+          placeholder="https://"
+          [attr.aria-invalid]="!!errorKey(group().controls.website)"
+          [attr.aria-describedby]="errorKey(group().controls.website) ? 'agency-website-error' : null"
+        />
+      </div>
+      @if (errorKey(group().controls.website); as key) {
+        <span class="contact__error" id="agency-website-error">{{ key | translate }}</span>
+      }
+    </div>
+
+    <div class="contact__field contact__field--full">
+      <label for="agency-opening-hours">{{ 'agencyManagement.information.contact.openingHours' | translate }}</label>
+      <div class="contact__icon-field">
+        <img src="icons/agency-management/clock.svg" alt="" width="17" height="17" />
+        <input id="agency-opening-hours" type="text" formControlName="openingHours" />
+      </div>
+      @if (errorKey(group().controls.openingHours); as key) {
+        <span class="contact__error">{{ key | translate }}</span>
+      }
+    </div>
+  </div>
+</app-agency-form-section>

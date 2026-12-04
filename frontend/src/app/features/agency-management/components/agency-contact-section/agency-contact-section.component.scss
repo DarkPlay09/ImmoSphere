@@ -1,0 +1,66 @@
+@use '../../styles/agency-form' as form;
+
+// Grille 12 colonnes, espacement 16 (maquette 336:6040) : rue 8/12, code postal 4/12, puis moitiés et pleine largeur.
+.contact {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+
+  &__field {
+    @include form.field;
+    grid-column: 1 / -1;
+
+    &--street {
+      grid-column: span 8;
+    }
+
+    &--postal {
+      grid-column: span 4;
+    }
+
+    &--half {
+      grid-column: span 6;
+    }
+
+    // Le téléphone et l'e-mail sont suivis d'un espace de 38 px dans la maquette.
+    &--spaced {
+      padding-bottom: 22px;
+    }
+
+    input,
+    select {
+      @include form.input;
+    }
+
+    select {
+      padding-left: 16px;
+      padding-right: 28px;
+    }
+  }
+
+  &__mono {
+    font-family: 'Liberation Mono', 'Courier New', monospace;
+  }
+
+  &__icon-field {
+    @include form.icon-field;
+  }
+
+  &__error {
+    @include form.error;
+  }
+}
+
+@media (max-width: 700px) {
+  .contact__field {
+    &--street,
+    &--postal,
+    &--half {
+      grid-column: 1 / -1;
+    }
+
+    &--spaced {
+      padding-bottom: 0;
+    }
+  }
+}

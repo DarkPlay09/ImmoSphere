@@ -1,0 +1,92 @@
+@use '../../styles/agency-form' as form;
+
+// Puces beiges arrondies, padding 4/12, espacement 6 (maquette 336:6122).
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__chip {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: form.$chip-background;
+    color: form.$chip-text;
+    @include form.label;
+    color: form.$chip-text;
+  }
+
+  &__remove,
+  &__add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.5;
+    }
+  }
+
+  // Champ « + Ajouter une commune… » : fond lavande, largeur 198 (maquette 336:6150).
+  &__add {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    width: 198px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: form.$field-background;
+
+    &:focus-within {
+      box-shadow: 0 0 0 2px rgba(82, 20, 83, 0.25);
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: form.$text;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.13px;
+      outline: none;
+
+      &::placeholder {
+        color: form.$text-muted;
+      }
+    }
+  }
+
+  &__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .chip-list__add {
+    width: 100%;
+  }
+}

@@ -1677,5 +1677,178 @@
         "generic": "Impossible de supprimer ce créneau."
       }
     }
+  },
+  "agencyManagement": {
+    "navigation": {
+      "main": "Principal",
+      "dashboard": "Tableau de bord",
+      "listings": "Mes annonces",
+      "appointments": "Rendez-vous",
+      "agency": "Gestion de l'agence",
+      "team": "Équipe",
+      "reviews": "Avis clients",
+      "information": "Informations de l'agence",
+      "account": "Compte professionnel",
+      "subscription": "Abonnement",
+      "profile": "Mon profil"
+    },
+    "placeholder": {
+      "title": "Aucun élément pour le moment",
+      "team": "La gestion de l'équipe de l'agence sera bientôt disponible ici.",
+      "reviews": "Les avis des clients de l'agence seront bientôt disponibles ici.",
+      "subscription": "Le suivi de l'abonnement de l'agence sera bientôt disponible ici."
+    },
+    "accessDenied": {
+      "title": "Accès refusé",
+      "forbidden": "L'espace de gestion est réservé à l'agent gestionnaire de l'agence.",
+      "no-agency": "Votre compte n'est rattaché à aucune agence.",
+      "error": "Impossible de vérifier votre accès pour le moment. Réessayez plus tard."
+    },
+    "information": {
+      "title": "Informations de l'agence",
+      "description": "Gérez les informations légales, coordonnées et spécificités affichées sur la page publique de {{name}}.",
+      "preview": "Voir l'aperçu public",
+      "newTab": "(s'ouvre dans un nouvel onglet)",
+      "save": "Enregistrer les modifications",
+      "saveShort": "Enregistrer",
+      "saving": "Enregistrement…",
+      "cancel": "Annuler les modifications",
+      "cancelShort": "Annuler",
+      "saved": "Les informations de l'agence ont été enregistrées.",
+      "section": "Section {{number}}",
+      "choose": "Choisir…",
+      "notProvided": "Non renseigné",
+      "identity": {
+        "eyebrow": "Statut cadastral & BCE",
+        "title": "Identifiants officiels & Raison sociale",
+        "name": "Nom officiel de l'agence",
+        "bce": "Numéro d'entreprise (BCE)",
+        "bceVerified": "Vérifié BCE",
+        "ipi": "Numéro d'agrément IPI",
+        "ipiCertified": "Certifié {{region}}",
+        "readonlyHint": "Les numéros BCE et IPI ne sont pas modifiables ici.",
+        "legalForm": "Forme juridique",
+        "founded": "Fondation & Ancienneté",
+        "foundedPrefix": "Fondée en"
+      },
+      "contact": {
+        "eyebrow": "Géographie & Contact",
+        "title": "Coordonnées & Siège d'exploitation",
+        "street": "Rue et numéro",
+        "postalCode": "Code postal",
+        "city": "Commune / Ville",
+        "region": "Région",
+        "phone": "Téléphone professionnel de l'agence",
+        "email": "E-mail de centralisation (Visites & Leads)",
+        "website": "Site web officiel",
+        "openingHours": "Horaires d'accueil & Permanences téléphoniques"
+      },
+      "presentation": {
+        "eyebrow": "Expertise territoriale",
+        "title": "Présentation & Spécialités",
+        "description": "Description publique & Ligne éditoriale",
+        "characters": "{{count}} / {{max}} caractères",
+        "areas": "Périmètres d'intervention & Quartiers couverts",
+        "addArea": "+ Ajouter une commune…",
+        "addAreaButton": "Ajouter la commune",
+        "addAreaHint": "Appuyez sur Entrée pour ajouter la commune.",
+        "removeArea": "Retirer {{name}}",
+        "propertyTypes": "Typologies d'actifs gérés",
+        "languages": "Langues de négociation & d'accueil",
+        "addLanguage": "Ajouter",
+        "chooseLanguage": "Choisir une langue à ajouter",
+        "removeLanguage": "Retirer {{name}}",
+        "services": "Services & Prises en charge certifiées"
+      },
+      "logo": {
+        "eyebrow": "Présentation publique",
+        "title": "Identité visuelle & Médias",
+        "label": "Logo de l'agence",
+        "description": "Affiché sur la page publique de l'agence.",
+        "hint": "Recommandé : format carré PNG, JPEG ou WebP, min. 400 × 400 px",
+        "replace": "Remplacer",
+        "add": "Ajouter un logo",
+        "remove": "Supprimer le logo"
+      }
+    },
+    "regions": {
+      "WALLONIE": "Région wallonne",
+      "BRUXELLES": "Région de Bruxelles-Capitale",
+      "FLANDRE": "Région flamande"
+    },
+    "regionsShort": {
+      "WALLONIE": "Wallonie",
+      "BRUXELLES": "Bruxelles",
+      "FLANDRE": "Flandre"
+    },
+    "legalForms": {
+      "SRL": "SRL (Société à Responsabilité Limitée)",
+      "SA": "SA (Société Anonyme)",
+      "SC": "SC (Société Coopérative)",
+      "SNC": "SNC (Société en Nom Collectif)",
+      "SCOMM": "SComm (Société en Commandite)",
+      "PERSONNE_PHYSIQUE": "Personne physique"
+    },
+    "propertyTypes": {
+      "APPARTEMENTS": "Appartements résidentiels",
+      "MAISONS_DE_MAITRE": "Maisons de maître",
+      "IMMEUBLES_DE_RAPPORT": "Immeubles de rapport",
+      "PROJETS_NEUFS": "Projets neufs & Rénovations",
+      "PARKINGS": "Parkings & Garages",
+      "COMMERCES": "Locaux commerciaux"
+    },
+    "languages": {
+      "fr": "Français",
+      "nl": "Nederlands",
+      "de": "Deutsch",
+      "en": "English",
+      "es": "Español",
+      "it": "Italiano"
+    },
+    "services": {
+      "VENTE": {
+        "title": "Vente immobilière & Mandats exclusifs",
+        "description": "Valorisation, négociation et suivi de compromis."
+      },
+      "LOCATION": {
+        "title": "Location résidentielle & Baux locatifs",
+        "description": "Sélection de solvabilité et rédaction conforme."
+      },
+      "ESTIMATION": {
+        "title": "Estimation certifiée gratuite sous 48h",
+        "description": "Analyse comparative du marché local."
+      },
+      "VISITES_VIRTUELLES": {
+        "title": "Visites immersives 360° & Plans 2D/3D",
+        "description": "Photographie HDR et relevé architectural."
+      },
+      "ACCOMPAGNEMENT_NOTARIAL": {
+        "title": "Accompagnement notarial & Compromis de vente",
+        "description": "Suivi direct avec les études notariales jusqu'à l'acte authentique."
+      }
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "tooLong": "Ce texte est trop long.",
+      "format": "Le format n'est pas valide.",
+      "invalidForm": "Certains champs sont à corriger avant l'enregistrement.",
+      "network": "Connexion au serveur impossible. Vos modifications sont conservées : réessayez.",
+      "server": "L'enregistrement a échoué. Vos modifications sont conservées : réessayez.",
+      "AGENCE_NOT_FOUND": "Aucune agence n'est rattachée à votre compte.",
+      "AGENCE_MANAGER_REQUIRED": "Cette action est réservée à l'agent gestionnaire de l'agence.",
+      "AGENCE_NAME_REQUIRED": "Le nom de l'agence est obligatoire.",
+      "AGENCE_NAME_TOO_LONG": "Le nom de l'agence est trop long.",
+      "AGENCE_TEXT_TOO_LONG": "Un des textes saisis est trop long.",
+      "AGENCE_DESCRIPTION_TOO_LONG": "La description est trop longue.",
+      "AGENCE_POSTAL_CODE_INVALID": "Le code postal doit compter 4 chiffres.",
+      "AGENCE_PHONE_INVALID": "Le numéro de téléphone n'est pas valide.",
+      "AGENCE_EMAIL_INVALID": "L'adresse e-mail n'est pas valide.",
+      "AGENCE_WEBSITE_INVALID": "L'adresse du site web doit commencer par http:// ou https://.",
+      "AGENCE_FOUNDED_YEAR_INVALID": "L'année de fondation n'est pas plausible.",
+      "AGENCE_VALUE_UNKNOWN": "Une des valeurs choisies n'est pas reconnue.",
+      "AGENCE_LIST_TOO_LONG": "Trop de communes sont renseignées.",
+      "AGENCE_LOGO_INVALID": "Le logo doit être une image PNG, JPEG ou WebP.",
+      "AGENCE_LOGO_TOO_LARGE": "Le logo est trop volumineux."
+    }
   }
 }

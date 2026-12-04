@@ -1673,5 +1673,178 @@
         "generic": "Dieses Zeitfenster konnte nicht gelöscht werden."
       }
     }
+  },
+  "agencyManagement": {
+    "navigation": {
+      "main": "Allgemein",
+      "dashboard": "Übersicht",
+      "listings": "Meine Anzeigen",
+      "appointments": "Termine",
+      "agency": "Agenturverwaltung",
+      "team": "Team",
+      "reviews": "Kundenbewertungen",
+      "information": "Agenturinformationen",
+      "account": "Geschäftskonto",
+      "subscription": "Abonnement",
+      "profile": "Mein Profil"
+    },
+    "placeholder": {
+      "title": "Noch keine Einträge",
+      "team": "Die Verwaltung des Agenturteams ist hier bald verfügbar.",
+      "reviews": "Die Kundenbewertungen Ihrer Agentur sind hier bald verfügbar.",
+      "subscription": "Das Abonnement Ihrer Agentur ist hier bald verfügbar."
+    },
+    "accessDenied": {
+      "title": "Zugriff verweigert",
+      "forbidden": "Der Verwaltungsbereich ist dem verwaltenden Makler der Agentur vorbehalten.",
+      "no-agency": "Ihr Konto ist keiner Agentur zugeordnet.",
+      "error": "Ihr Zugriff kann gerade nicht geprüft werden. Bitte versuchen Sie es später erneut."
+    },
+    "information": {
+      "title": "Agenturinformationen",
+      "description": "Verwalten Sie die rechtlichen Angaben, Kontaktdaten und Besonderheiten auf der öffentlichen Seite von {{name}}.",
+      "preview": "Öffentliche Seite ansehen",
+      "newTab": "(öffnet in einem neuen Tab)",
+      "save": "Änderungen speichern",
+      "saveShort": "Speichern",
+      "saving": "Wird gespeichert…",
+      "cancel": "Änderungen verwerfen",
+      "cancelShort": "Abbrechen",
+      "saved": "Die Agenturinformationen wurden gespeichert.",
+      "section": "Abschnitt {{number}}",
+      "choose": "Auswählen…",
+      "notProvided": "Nicht angegeben",
+      "identity": {
+        "eyebrow": "Katasterstatus & ZDU",
+        "title": "Offizielle Kennungen & Firmenname",
+        "name": "Offizieller Name der Agentur",
+        "bce": "Unternehmensnummer (ZDU)",
+        "bceVerified": "ZDU geprüft",
+        "ipi": "IPI-Zulassungsnummer",
+        "ipiCertified": "Zertifiziert {{region}}",
+        "readonlyHint": "Die ZDU- und IPI-Nummern können hier nicht geändert werden.",
+        "legalForm": "Rechtsform",
+        "founded": "Gründung & Erfahrung",
+        "foundedPrefix": "Gegründet"
+      },
+      "contact": {
+        "eyebrow": "Lage & Kontakt",
+        "title": "Kontaktdaten & Geschäftssitz",
+        "street": "Straße und Hausnummer",
+        "postalCode": "Postleitzahl",
+        "city": "Gemeinde / Stadt",
+        "region": "Region",
+        "phone": "Geschäftliche Telefonnummer der Agentur",
+        "email": "Zentrale E-Mail (Besichtigungen & Anfragen)",
+        "website": "Offizielle Website",
+        "openingHours": "Öffnungszeiten & Telefonische Erreichbarkeit"
+      },
+      "presentation": {
+        "eyebrow": "Lokale Expertise",
+        "title": "Vorstellung & Spezialgebiete",
+        "description": "Öffentliche Beschreibung & Redaktionelle Linie",
+        "characters": "{{count}} / {{max}} Zeichen",
+        "areas": "Tätigkeitsgebiete & Abgedeckte Viertel",
+        "addArea": "+ Gemeinde hinzufügen…",
+        "addAreaButton": "Gemeinde hinzufügen",
+        "addAreaHint": "Drücken Sie die Eingabetaste, um die Gemeinde hinzuzufügen.",
+        "removeArea": "{{name}} entfernen",
+        "propertyTypes": "Verwaltete Immobilienarten",
+        "languages": "Verhandlungs- & Empfangssprachen",
+        "addLanguage": "Hinzufügen",
+        "chooseLanguage": "Sprache zum Hinzufügen wählen",
+        "removeLanguage": "{{name}} entfernen",
+        "services": "Zertifizierte Leistungen"
+      },
+      "logo": {
+        "eyebrow": "Öffentlicher Auftritt",
+        "title": "Visuelle Identität & Medien",
+        "label": "Logo der Agentur",
+        "description": "Wird auf der öffentlichen Seite der Agentur angezeigt.",
+        "hint": "Empfohlen: quadratisches PNG, JPEG oder WebP, mind. 400 × 400 px",
+        "replace": "Ersetzen",
+        "add": "Logo hinzufügen",
+        "remove": "Logo löschen"
+      }
+    },
+    "regions": {
+      "WALLONIE": "Wallonische Region",
+      "BRUXELLES": "Region Brüssel-Hauptstadt",
+      "FLANDRE": "Flämische Region"
+    },
+    "regionsShort": {
+      "WALLONIE": "Wallonien",
+      "BRUXELLES": "Brüssel",
+      "FLANDRE": "Flandern"
+    },
+    "legalForms": {
+      "SRL": "SRL (Gesellschaft mit beschränkter Haftung)",
+      "SA": "SA (Aktiengesellschaft)",
+      "SC": "SC (Genossenschaft)",
+      "SNC": "SNC (Offene Handelsgesellschaft)",
+      "SCOMM": "SComm (Kommanditgesellschaft)",
+      "PERSONNE_PHYSIQUE": "Einzelunternehmer"
+    },
+    "propertyTypes": {
+      "APPARTEMENTS": "Wohnungen",
+      "MAISONS_DE_MAITRE": "Herrenhäuser",
+      "IMMEUBLES_DE_RAPPORT": "Renditeobjekte",
+      "PROJETS_NEUFS": "Neubauten & Renovierungen",
+      "PARKINGS": "Stellplätze & Garagen",
+      "COMMERCES": "Gewerbeflächen"
+    },
+    "languages": {
+      "fr": "Français",
+      "nl": "Nederlands",
+      "de": "Deutsch",
+      "en": "English",
+      "es": "Español",
+      "it": "Italiano"
+    },
+    "services": {
+      "VENTE": {
+        "title": "Immobilienverkauf & Alleinaufträge",
+        "description": "Bewertung, Verhandlung und Begleitung des Vorvertrags."
+      },
+      "LOCATION": {
+        "title": "Wohnungsvermietung & Mietverträge",
+        "description": "Bonitätsprüfung und rechtskonforme Verträge."
+      },
+      "ESTIMATION": {
+        "title": "Kostenlose zertifizierte Bewertung in 48 h",
+        "description": "Vergleichende Analyse des lokalen Marktes."
+      },
+      "VISITES_VIRTUELLES": {
+        "title": "360°-Rundgänge & 2D/3D-Pläne",
+        "description": "HDR-Fotografie und architektonische Aufnahme."
+      },
+      "ACCOMPAGNEMENT_NOTARIAL": {
+        "title": "Notarielle Begleitung & Kaufvorvertrag",
+        "description": "Direkte Abstimmung mit den Notariaten bis zur Beurkundung."
+      }
+    },
+    "errors": {
+      "required": "Dieses Feld ist erforderlich.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "format": "Das Format ist ungültig.",
+      "invalidForm": "Einige Felder müssen vor dem Speichern korrigiert werden.",
+      "network": "Keine Verbindung zum Server. Ihre Änderungen bleiben erhalten: Bitte erneut versuchen.",
+      "server": "Speichern fehlgeschlagen. Ihre Änderungen bleiben erhalten: Bitte erneut versuchen.",
+      "AGENCE_NOT_FOUND": "Ihrem Konto ist keine Agentur zugeordnet.",
+      "AGENCE_MANAGER_REQUIRED": "Diese Aktion ist dem verwaltenden Makler der Agentur vorbehalten.",
+      "AGENCE_NAME_REQUIRED": "Der Name der Agentur ist erforderlich.",
+      "AGENCE_NAME_TOO_LONG": "Der Name der Agentur ist zu lang.",
+      "AGENCE_TEXT_TOO_LONG": "Einer der Texte ist zu lang.",
+      "AGENCE_DESCRIPTION_TOO_LONG": "Die Beschreibung ist zu lang.",
+      "AGENCE_POSTAL_CODE_INVALID": "Die Postleitzahl muss 4 Ziffern haben.",
+      "AGENCE_PHONE_INVALID": "Die Telefonnummer ist ungültig.",
+      "AGENCE_EMAIL_INVALID": "Die E-Mail-Adresse ist ungültig.",
+      "AGENCE_WEBSITE_INVALID": "Die Website-Adresse muss mit http:// oder https:// beginnen.",
+      "AGENCE_FOUNDED_YEAR_INVALID": "Das Gründungsjahr ist nicht plausibel.",
+      "AGENCE_VALUE_UNKNOWN": "Einer der gewählten Werte ist unbekannt.",
+      "AGENCE_LIST_TOO_LONG": "Es sind zu viele Gemeinden angegeben.",
+      "AGENCE_LOGO_INVALID": "Das Logo muss ein PNG-, JPEG- oder WebP-Bild sein.",
+      "AGENCE_LOGO_TOO_LARGE": "Das Logo ist zu groß."
+    }
   }
 }
