@@ -35,6 +35,12 @@ public sealed class NotariesRepositoryTest
         Assert.AreEqual("Claire Dubois", result[1].FullName);
         Assert.AreEqual("Liège", result[1].Province);
         Assert.AreEqual("claire@example.test", result[1].Email);
+        Assert.AreEqual("Rue de la Station", result[1].Street);
+        Assert.AreEqual("12A", result[1].Number);
+        Assert.AreEqual("3", result[1].Box);
+        Assert.AreEqual("4000", result[1].PostalCode);
+        Assert.AreEqual("Liège", result[1].City);
+        Assert.AreEqual("Étude notariale de démonstration.", result[1].Description);
         CollectionAssert.AreEqual(new[] { "FR", "NL" }, result[1].Languages.ToArray());
     }
 
@@ -104,6 +110,43 @@ public sealed class NotariesRepositoryTest
     }
 
     [TestMethod]
+    public async Task GetAllPreservesMissingAddressAndDescriptionForExistingNotary()
+    {
+        await using var context = CreateContext();
+        AddReferenceData(context);
+        AddProfile(context, 1, "Dubois", true, "notary-role", "claire@example.test", hasAddress: false);
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+
+        var result = await new NotariesRepository(context).GetAllNotariesAsync();
+
+        Assert.AreEqual(1, result.Count);
+        Assert.IsNull(result[0].Street);
+        Assert.IsNull(result[0].Number);
+        Assert.IsNull(result[0].Box);
+        Assert.IsNull(result[0].PostalCode);
+        Assert.IsNull(result[0].City);
+        Assert.IsNull(result[0].Description);
+    }
+
+    [TestMethod]
+    public async Task GetAllPreservesAddressWithoutBox()
+    {
+        await using var context = CreateContext();
+        AddReferenceData(context);
+        AddProfile(context, 1, "Dubois", true, "notary-role", "claire@example.test", box: null);
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+
+        var result = await new NotariesRepository(context).GetAllNotariesAsync();
+
+        Assert.AreEqual(1, result.Count);
+        Assert.AreEqual("12A", result[0].Number);
+        Assert.IsNull(result[0].Box);
+        Assert.AreEqual("Liège", result[0].City);
+    }
+
+    [TestMethod]
     public async Task GetAllDoesNotDuplicateNotaryWithMultipleRoles()
     {
         await using var context = CreateContext();
@@ -157,7 +200,8 @@ public sealed class NotariesRepositoryTest
 
     private static void AddProfile(ApplicationDbContext context, int id, string name,
         bool verified, string? roleId, string? email, bool hasNotaryProfile = true,
-        string firstName = "Claire", bool hasLanguages = true)
+        string firstName = "Claire", bool hasLanguages = true,
+        bool hasAddress = true, string? box = "3")
     {
         var identityId = $"user-{id}";
         context.Users.Add(new ApplicationUser { Id = identityId, Email = email });
@@ -173,6 +217,12 @@ public sealed class NotariesRepositoryTest
         context.Notaries.Add(new NotaryEntity
         {
             UserId = id, ProvinceId = 1, IsVerified = verified,
+            Street = hasAddress ? "Rue de la Station" : null,
+            Number = hasAddress ? "12A" : null,
+            Box = hasAddress ? box : null,
+            PostalCode = hasAddress ? "4000" : null,
+            City = hasAddress ? "Liège" : null,
+            Description = hasAddress ? "Étude notariale de démonstration." : null,
             Languages = hasLanguages
                 ? [new NotaryLanguageEntity { Code = "NL" }, new NotaryLanguageEntity { Code = "FR" }]
                 : []
