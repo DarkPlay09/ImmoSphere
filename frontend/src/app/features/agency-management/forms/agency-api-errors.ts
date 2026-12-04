@@ -21,7 +21,8 @@ export function globalErrorKey(error: unknown): string {
   if (status === 0) {
     return 'agencyManagement.errors.network';
   }
-  if (code) {
+  // Seuls les codes de cet espace ont une traduction (les autres, comme une session expirée, restent génériques).
+  if (code?.startsWith('AGENCE_')) {
     return `agencyManagement.errors.${code}`;
   }
   return 'agencyManagement.errors.server';
