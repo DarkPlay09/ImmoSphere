@@ -187,6 +187,120 @@ public sealed class NotariesRepositoryTest
             () => new NotariesRepository(context).GetAllNotariesAsync(cts.Token));
     }
 
+    [TestMethod]
+    [DataRow("Dub", null, null, "user-1,user-2")]
+    [DataRow("claire", null, null, "user-1")]
+    [DataRow("DUBOIS Claire", null, null, "user-1")]
+    [DataRow("  Claire   Dubois  ", null, null, "user-1")]
+    [DataRow("Elodie", null, null, "user-3")]
+    [DataRow(null, "LIEGE", null, "user-1")]
+    [DataRow(null, "bres", null, "user-2")]
+    [DataRow(null, null, "liege", "user-1,user-2")]
+    [DataRow(null, null, "NAM", "user-4,user-3")]
+    [DataRow("Dubois", "Liège", null, "user-1")]
+    [DataRow("Dubois", null, "Liège", "user-1,user-2")]
+    [DataRow(null, "Bressoux", "Liège", "user-2")]
+    [DataRow("Dubois", "Bressoux", "Liège", "user-2")]
+    [DataRow("Dubois", "Liège", "Namur", "")]
+    [DataRow("Inconnu", null, null, "")]
+    [DataRow(null, "Inconnue", null, "")]
+    [DataRow(null, null, "Inconnue", "")]
+    [DataRow("Dubois Inconnu", null, null, "")]
+    [DataRow("%", null, null, "")]
+    [DataRow("_", null, null, "")]
+    [DataRow(null, null, null, "user-4,user-1,user-2,user-3")]
+    [DataRow("  ", "", "  ", "user-4,user-1,user-2,user-3")]
+    public async Task SearchAppliesFiltersAndKeepsOnlyEligibleNotaries(string? name, string? city,
+        string? province, string expectedIds)
+    {
+        await using var context = CreateContext();
+        await AddSearchData(context);
+
+        var result = await new NotariesRepository(context).SearchNotariesAsync(name, city, province);
+
+        CollectionAssert.AreEqual(expectedIds.Split(',', StringSplitOptions.RemoveEmptyEntries),
+            result.Select(n => n.Id).ToArray());
+    }
+
+    [TestMethod]
+    public async Task SearchKeepsTheCompleteNotaryAddressAndDescription()
+    {
+        await using var context = CreateContext();
+        await AddSearchData(context);
+        var result = await new NotariesRepository(context).SearchNotariesAsync("Claire", "Liège", "Liège");
+        Assert.AreEqual(1, result.Count);
+        var notary = result[0];
+        Assert.AreEqual("user-1", notary.Id);
+        Assert.AreEqual("Claire Dubois", notary.FullName);
+        Assert.AreEqual("Liège", notary.Province);
+        Assert.AreEqual("claire@example.test", notary.Email);
+        CollectionAssert.AreEqual(new[] { "FR", "NL" }, notary.Languages.ToArray());
+        Assert.AreEqual("Rue de la Station", notary.Street);
+        Assert.AreEqual("12A", notary.Number);
+        Assert.AreEqual("3", notary.Box);
+        Assert.AreEqual("4000", notary.PostalCode);
+        Assert.AreEqual("Liège", notary.City);
+        Assert.AreEqual("Étude notariale de démonstration.", notary.Description);
+    }
+
+    [TestMethod]
+    public async Task SearchReturnsEmptyListOnEmptyDatabase()
+    {
+        await using var context = CreateContext();
+        var result = await new NotariesRepository(context).SearchNotariesAsync("Dubois", null, null);
+        Assert.AreEqual(0, result.Count);
+    }
+
+    [TestMethod]
+    public async Task SearchPropagatesContextFailure()
+    {
+        var context = CreateContext();
+        var repository = new NotariesRepository(context);
+        await context.DisposeAsync();
+        await Assert.ThrowsExactlyAsync<ObjectDisposedException>(() =>
+            repository.SearchNotariesAsync(null, "Liège", null));
+    }
+
+    [TestMethod]
+    public async Task SearchPropagatesCancellation()
+    {
+        await using var context = CreateContext();
+        await AddSearchData(context);
+        using var cts = new CancellationTokenSource();
+        cts.Cancel();
+        await Assert.ThrowsAsync<OperationCanceledException>(() =>
+            new NotariesRepository(context).SearchNotariesAsync("Dubois", null, null, cts.Token));
+    }
+
+    private static async Task AddSearchData(ApplicationDbContext context)
+    {
+        AddReferenceData(context);
+        context.Provinces.Add(new ProvinceEntity { Id = 2, Libelle = "Namur" });
+        AddProfile(context, 1, "Dubois", true, "notary-role", "claire@example.test");
+        AddProfile(context, 2, "Dubois", true, "notary-role", "julien@example.test", firstName: "Julien");
+        AddProfile(context, 3, "Martin", true, "notary-role", "elodie@example.test", firstName: "Élodie");
+        AddProfile(context, 4, "Adam", true, "notary-role", "alice@example.test", firstName: "Alice");
+        // Tous les profils suivants correspondent aux filtres Dubois/Liège mais doivent être exclus.
+        AddProfile(context, 5, "Dubois", false, "notary-role", "5@example.test");
+        AddProfile(context, 6, "Dubois", true, "client-role", "6@example.test");
+        AddProfile(context, 7, "Dubois", true, null, "7@example.test");
+        AddProfile(context, 8, "Dubois", true, "notary-role", null);
+        AddProfile(context, 9, "Dubois", true, "notary-role", "   ");
+        AddProfile(context, 10, "Dubois", true, "notary-role", "10@example.test", hasNotaryProfile: false);
+        AddProfile(context, 11, "Dubois", true, "notary-role", "");
+        context.UserRoles.Add(new IdentityUserRole<string> { UserId = "user-1", RoleId = "client-role" });
+        context.Notaries.Local.Single(n => n.UserId == 2).City = "Bressoux";
+        var elodie = context.Notaries.Local.Single(n => n.UserId == 3);
+        elodie.City = "Namur";
+        elodie.ProvinceId = 2;
+        var alice = context.Notaries.Local.Single(n => n.UserId == 4);
+        alice.City = null;
+        alice.ProvinceId = 2;
+        // Adam n'a pas de localité, mais doit ressortir lors d'une recherche par province.
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+    }
+
     private static ApplicationDbContext CreateContext() => new(
         new DbContextOptionsBuilder<ApplicationDbContext>()
             .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
