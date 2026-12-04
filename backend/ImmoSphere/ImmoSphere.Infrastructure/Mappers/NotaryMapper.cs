@@ -11,6 +11,12 @@ internal static class NotaryMapper
         FullName = $"{entity.User.Prenom} {entity.User.Nom}".Trim(),
         Province = entity.Province.Libelle,
         Languages = entity.Languages.Select(l => l.Code).OrderBy(l => l, StringComparer.Ordinal).ToArray(),
-        Email = entity.User.IdentityUser.Email!
+        Email = entity.User.IdentityUser.Email!,
+        Street = entity.Street,
+        Number = entity.Number,
+        Box = entity.Box,
+        PostalCode = entity.PostalCode,
+        City = entity.City,
+        Description = entity.Description
     };
 }
