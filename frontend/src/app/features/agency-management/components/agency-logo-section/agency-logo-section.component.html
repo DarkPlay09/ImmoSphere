@@ -5,7 +5,14 @@
 >
   <div class="logo">
     <div class="logo__identity">
-      <app-avatar class="logo__preview" [name]="agencyName()" [imageSrc]="logoSrc()" size="xl" shape="square" />
+      <app-avatar
+        class="logo__preview"
+        [name]="agencyName()"
+        [initials]="monogram()"
+        [imageSrc]="logoSrc()"
+        size="xl"
+        shape="square"
+      />
       <div class="logo__text">
         <strong>{{ 'agencyManagement.information.logo.label' | translate }}</strong>
         <span>{{ 'agencyManagement.information.logo.description' | translate }}</span>

@@ -9,7 +9,10 @@ $readonly-background: #f0edf4;
 $chip-background: #e9e3ca;
 $chip-text: #1e1c0d;
 $danger: #ba1a1a;
+$checkbox-border: #767676;
 $radius: 8px;
+$card-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+$focus-shadow: 0 0 0 2px rgba(82, 20, 83, 0.15);
 
 @mixin label {
   color: $text;
@@ -32,12 +35,13 @@ $radius: 8px;
   outline-offset: 2px;
 }
 
-// Champ texte, liste déroulante ou zone de texte, fond lavande sans bordure.
+// Champ texte, liste déroulante ou zone de texte, fond lavande sans bordure : 40 px de haut (padding 10/12).
+// Le focus et l'erreur sont dessinés par une ombre pour ne pas changer la hauteur.
 @mixin input {
   box-sizing: border-box;
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: $radius;
   background: $field-background;
   color: $text;
@@ -50,14 +54,53 @@ $radius: 8px;
   }
 
   &:focus-visible {
-    border-color: $primary;
     outline: none;
-    box-shadow: 0 0 0 2px rgba(82, 20, 83, 0.15);
+    box-shadow:
+      inset 0 0 0 1px $primary,
+      $focus-shadow;
   }
 
   &[aria-invalid='true'] {
-    border-color: $danger;
+    box-shadow: inset 0 0 0 1px $danger;
   }
+}
+
+// Case à cocher personnalisée sur un vrai input (maquette 336:6162) : carré 16 px, coin 2,5 px.
+@mixin checkbox {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid $checkbox-border;
+  border-radius: 2.5px;
+  background: #ffffff center / 10px 8px no-repeat;
+  appearance: none;
+  cursor: pointer;
+
+  &:checked {
+    border-color: $primary;
+    background-color: $primary;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M1 4l3 3 5-6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+
+// Texte réservé aux lecteurs d'écran.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 // Champ préfixé d'une icône de 15 px placée à 14,5 px du bord (maquette).

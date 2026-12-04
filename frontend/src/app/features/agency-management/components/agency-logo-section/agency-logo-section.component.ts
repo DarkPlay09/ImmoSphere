@@ -3,6 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 import { AvatarComponent } from '../../../../shared/ui/avatar/avatar.component';
+import { getMonogram } from '../../../../shared/utils/profile-initials';
 import { AgencyFormSectionComponent } from '../agency-form-section/agency-form-section.component';
 
 /** Formats acceptés par l'API (le SVG est refusé : il peut contenir du script). */
@@ -30,6 +31,8 @@ export class AgencyLogoSectionComponent {
 
   readonly accept = AGENCY_LOGO_ACCEPT;
   readonly logoSrc = computed(() => resolveApiImageUrl(this.logoUrl()));
+  /** Monogramme affiché sans logo : « Immo Meuse (démo) » donne « IM ». */
+  readonly monogram = computed(() => getMonogram(this.agencyName()));
 
   chooseFile(): void {
     this.fileInput().nativeElement.click();

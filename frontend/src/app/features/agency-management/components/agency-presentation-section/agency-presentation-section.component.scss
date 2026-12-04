@@ -71,16 +71,7 @@
     cursor: pointer;
 
     input {
-      flex-shrink: 0;
-      width: 16px;
-      height: 16px;
-      margin: 0;
-      accent-color: form.$primary;
-      cursor: pointer;
-
-      &:focus-visible {
-        @include form.focus-ring;
-      }
+      @include form.checkbox;
     }
   }
 
@@ -98,7 +89,7 @@
     min-height: 58px;
     box-sizing: border-box;
     padding: 12px;
-    border: 1px solid transparent;
+    border: 0;
     border-radius: form.$radius;
     background: #ffffff;
     color: form.$text;
@@ -111,10 +102,10 @@
       grid-column: 1 / -1;
     }
 
-    // Service sélectionné : fond lavande comme les cartes de la maquette.
+    // Service sélectionné : la carte lavande de la maquette (336:6206), sans contour.
     &[aria-pressed='true'] {
       background: form.$field-background;
-      box-shadow: inset 0 0 0 1px form.$primary;
+      box-shadow: none;
     }
 
     &:focus-visible {
@@ -152,9 +143,18 @@
   }
 }
 
+// Mobile (maquette 392:10811 et 392:10856) : une colonne, 10 px entre typologies, 15 px entre services.
 @media (max-width: 700px) {
   .presentation__types,
   .presentation__services {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .presentation__types {
+    gap: 10px;
+  }
+
+  .presentation__services {
+    gap: 15px;
   }
 }

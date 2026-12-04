@@ -105,9 +105,11 @@
   }
 }
 
+// Mobile (maquette 392:10909) : poubelle puis « Remplacer », alignés à gauche sous l'aperçu et le texte.
 @media (max-width: 600px) {
   .logo {
     flex-direction: column;
+    gap: 22px;
     align-items: flex-start;
   }
 

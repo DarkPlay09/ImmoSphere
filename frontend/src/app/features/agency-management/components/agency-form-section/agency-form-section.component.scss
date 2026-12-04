@@ -12,7 +12,7 @@
   padding: 24px;
   border-radius: 12px;
   background: #ffffff;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
+  box-shadow: form.$card-shadow;
 
   &__header {
     padding-bottom: 8px;
@@ -46,11 +46,5 @@
     font-size: 20px;
     font-weight: 700;
     line-height: 28px;
-  }
-}
-
-@media (max-width: 600px) {
-  .agency-form-section {
-    padding: 16px;
   }
 }

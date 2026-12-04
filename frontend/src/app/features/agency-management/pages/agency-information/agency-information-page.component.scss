@@ -7,8 +7,10 @@
   font-family: Manrope, Inter, sans-serif;
 
   // En-tête : titre majuscule violet 16 px, texte 16/26, actions de 44 px (maquette 336:5946).
+  // 40 px le séparent du formulaire (24 de l'espacement commun + 16).
   &__header {
     display: flex;
+    margin-bottom: 16px;
     gap: 24px;
     align-items: center;
     justify-content: space-between;
@@ -92,6 +94,7 @@
 
     // Bouton du bas : violet conteneur, padding 10/24, ombre (maquette 336:6286).
     &--save {
+      flex-shrink: 0;
       height: auto;
       padding: 10px 24px;
       background: form.$primary-container;
@@ -122,6 +125,7 @@
   }
 
   &__cancel {
+    flex-shrink: 0;
     padding: 10px 35px;
     border: 0;
     border-radius: form.$radius;
@@ -148,38 +152,27 @@
   }
 
   &__sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
+    @include form.visually-hidden;
   }
 }
 
-// Mobile (maquette 392:10594) : en-tête empilé, boutons côte à côte et libellés courts.
+// Mobile (maquette 392:10594) : en-tête empilé (36 px entre le texte et les boutons), libellés courts.
 @media (max-width: 700px) {
   .agency-information {
     &__header {
       flex-direction: column;
+      gap: 36px;
       align-items: stretch;
     }
 
-    &__actions {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    // « Voir l’aperçu public » à sa largeur, « Enregistrer » occupe le reste (maquette 392:10605).
+    &__actions > :last-child {
+      flex: 1 1 auto;
     }
 
-    &__button {
-      padding: 0 12px;
-    }
-
+    // Panneau du bas : boutons alignés à gauche (maquette 392:10934).
     &__footer {
-      justify-content: space-between;
-    }
-
-    &__cancel {
-      padding: 10px 16px;
+      justify-content: flex-start;
     }
 
     &__long-label {
