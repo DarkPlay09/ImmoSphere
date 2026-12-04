@@ -35,7 +35,8 @@ public sealed class BienPhotoService : IBienPhotoService
         ReadOnlyMemory<byte> content,
         string contentType,
         string alternativeText,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        bool estRetoucheeParIa = false)
     {
         Validate(identityUserId, bienId);
 
@@ -87,7 +88,8 @@ public sealed class BienPhotoService : IBienPhotoService
                 bienId,
                 path,
                 alternativeText.Trim(),
-                cancellationToken);
+                cancellationToken,
+                estRetoucheeParIa);
             return new ResultatAjoutPhotoBrouillon(
                 StatutAjoutPhotoBrouillon.Ajoutee,
                 photo);

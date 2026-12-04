@@ -1002,6 +1002,12 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("text")
                         .HasColumnName("chemin");
 
+                    b.Property<bool>("EstRetoucheeParIa")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("est_retouchee_par_ia");
+
                     b.Property<int>("Ordre")
                         .HasColumnType("integer")
                         .HasColumnName("ordre");

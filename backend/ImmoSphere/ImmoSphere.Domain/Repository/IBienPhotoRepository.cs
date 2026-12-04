@@ -14,7 +14,8 @@ public interface IBienPhotoRepository
         int bienId,
         string path,
         string alternativeText,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken,
+        bool estRetoucheeParIa);
 
     Task<string?> DeleteAsync(
         string identityUserId,

@@ -191,5 +191,5 @@ public sealed class BienPhotosController : ControllerBase
     });
 
     private static PhotoBrouillonResponseDto ToDto(PhotoBrouillon photo) =>
-        new(photo.Id, photo.Chemin, photo.Ordre, photo.TexteAlternatif);
+        new(photo.Id, photo.Chemin, photo.Ordre, photo.TexteAlternatif, photo.EstRetoucheeParIa);
 }

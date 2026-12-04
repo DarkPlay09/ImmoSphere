@@ -35,7 +35,8 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
                 i.Id,
                 i.Chemin,
                 i.Ordre,
-                i.TexteAlternatif))
+                i.TexteAlternatif,
+                i.EstRetoucheeParIa))
             .ToListAsync(cancellationToken);
     }
 
@@ -44,7 +45,8 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         int bienId,
         string path,
         string alternativeText,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        bool estRetoucheeParIa)
     {
         bool exists = await OwnedEditableListings(identityUserId)
             .AnyAsync(b => b.Id == bienId, cancellationToken);
@@ -63,7 +65,8 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
             BienId = bienId,
             Chemin = path,
             Ordre = nextOrder + 1,
-            TexteAlternatif = alternativeText
+            TexteAlternatif = alternativeText,
+            EstRetoucheeParIa = estRetoucheeParIa
         };
         _context.Images.Add(entity);
         await _context.SaveChangesAsync(cancellationToken);
@@ -71,7 +74,8 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
             entity.Id,
             entity.Chemin,
             entity.Ordre,
-            entity.TexteAlternatif);
+            entity.TexteAlternatif,
+            entity.EstRetoucheeParIa);
     }
 
     public async Task<string?> DeleteAsync(

@@ -34,6 +34,8 @@ public sealed class BienResponseMapperTest
         Assert.AreEqual(0, response.Images[0].Ordre);
         Assert.AreEqual("Façade principale", response.Images[0].TexteAlternatif);
         Assert.AreEqual("/images/properties/demo/interieur.png", response.Images[1].Url);
+        Assert.IsFalse(response.Images[0].EstRetoucheeParIa);
+        Assert.IsTrue(response.Images[1].EstRetoucheeParIa);
         Assert.AreEqual(2, response.Vues360.Count);
         Assert.AreEqual("Séjour", response.Vues360[0].Libelle);
         Assert.AreEqual("/images/properties/demo/360/sejour.jpg", response.Vues360[0].Url);
@@ -122,7 +124,8 @@ public sealed class BienResponseMapperTest
                 new ImageBien(
                     "/images/properties/demo/interieur.png",
                     1,
-                    "Pièce de vie"),
+                    "Pièce de vie",
+                    EstRetoucheeParIa: true),
                 new ImageBien(
                     "/images/properties/demo/maison.png",
                     0,

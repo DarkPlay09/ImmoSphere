@@ -18,6 +18,10 @@ public class ImageConfiguration : IEntityTypeConfiguration<ImageEntity>
             .HasColumnName("texte_alternatif")
             .IsRequired();
 
+        builder.Property(e => e.EstRetoucheeParIa)
+            .HasColumnName("est_retouchee_par_ia")
+            .HasDefaultValue(false);
+
         // Associations et clés étrangères
         builder.Property(e => e.BienId).HasColumnName("id_bien");
         builder.HasOne(e => e.Bien)

@@ -9,7 +9,9 @@ namespace ImmoSphere.Domain.Tests.Services;
 public sealed class BienPhotoServiceTest
 {
     [TestMethod]
-    public async Task AddShouldStoreValidPngAndCreatePhoto()
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task AddShouldStoreValidPngAndCreatePhoto(bool estRetoucheeParIa)
     {
         var repository = new StubRepository();
         var storage = new StubStorage();
@@ -22,9 +24,12 @@ public sealed class BienPhotoServiceTest
             png,
             "image/png",
             " Façade ",
-            CancellationToken.None);
+            CancellationToken.None,
+            estRetoucheeParIa);
 
         Assert.AreEqual(StatutAjoutPhotoBrouillon.Ajoutee, result.Statut);
+        Assert.IsNotNull(result.Photo);
+        Assert.AreEqual(estRetoucheeParIa, result.Photo.EstRetoucheeParIa);
         Assert.AreEqual(".png", storage.ReceivedExtension);
         Assert.AreEqual("Façade", repository.ReceivedAlternativeText);
         Assert.AreEqual(1, storage.SaveCallCount);
@@ -123,12 +128,13 @@ public sealed class BienPhotoServiceTest
             int bienId,
             string path,
             string alternativeText,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken,
+            bool estRetoucheeParIa)
         {
             AddCallCount++;
             ReceivedAlternativeText = alternativeText;
             return Task.FromResult(
-                new PhotoBrouillon(7, path, Photos?.Count ?? 0, alternativeText));
+                new PhotoBrouillon(7, path, Photos?.Count ?? 0, alternativeText, estRetoucheeParIa));
         }
 
         public Task<string?> DeleteAsync(
