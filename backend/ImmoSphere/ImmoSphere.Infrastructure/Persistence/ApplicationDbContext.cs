@@ -32,6 +32,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<SouscriptionEntity> Souscriptions => Set<SouscriptionEntity>();
     public DbSet<StatutSouscriptionEntity> StatutsSouscription => Set<StatutSouscriptionEntity>();
     public DbSet<ProvinceEntity> Provinces => Set<ProvinceEntity>();
+    public DbSet<NotaryEntity> Notaries => Set<NotaryEntity>();
+    public DbSet<NotaryLanguageEntity> NotaryLanguages => Set<NotaryLanguageEntity>();
     public DbSet<TypeChauffageEntity> TypesChauffage => Set<TypeChauffageEntity>();
     public DbSet<TypeConfigurationEntity> TypesConfiguration => Set<TypeConfigurationEntity>();
     public DbSet<InformationAnnexeEntity> InformationsAnnexes => Set<InformationAnnexeEntity>();

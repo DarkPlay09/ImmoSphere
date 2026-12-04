@@ -988,6 +988,45 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.ToTable("informations_annexes", (string)null);
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryEntity", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_utilisateur");
+
+                    b.Property<bool>("IsVerified")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("est_verifie");
+
+                    b.Property<int>("ProvinceId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_province");
+
+                    b.HasKey("UserId");
+
+                    b.HasIndex("ProvinceId");
+
+                    b.ToTable("notaire", (string)null);
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryLanguageEntity", b =>
+                {
+                    b.Property<int>("NotaryId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_utilisateur");
+
+                    b.Property<string>("Code")
+                        .HasMaxLength(2)
+                        .HasColumnType("character varying(2)")
+                        .HasColumnName("code_langue");
+
+                    b.HasKey("NotaryId", "Code");
+
+                    b.ToTable("notaire_langue", (string)null);
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotificationRendezVousEntity", b =>
                 {
                     b.Property<long>("Id")
@@ -1956,6 +1995,36 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Bien");
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.ProvinceEntity", "Province")
+                        .WithMany()
+                        .HasForeignKey("ProvinceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "User")
+                        .WithOne()
+                        .HasForeignKey("ImmoSphere.Infrastructure.Persistence.Entities.NotaryEntity", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Province");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryLanguageEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.NotaryEntity", "Notary")
+                        .WithMany("Languages")
+                        .HasForeignKey("NotaryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Notary");
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.RendezVousEntity", b =>
                 {
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "AnnulePar")
@@ -2198,6 +2267,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.InformationAnnexeEntity", b =>
                 {
                     b.Navigation("Biens");
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryEntity", b =>
+                {
+                    b.Navigation("Languages");
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.PebBienEntity", b =>
