@@ -7,5 +7,11 @@ public class NotaryEntity
     public int ProvinceId { get; set; }
     public ProvinceEntity Province { get; set; } = null!;
     public bool IsVerified { get; set; }
+    public string? Street { get; set; }
+    public string? Number { get; set; }
+    public string? Box { get; set; }
+    public string? PostalCode { get; set; }
+    public string? City { get; set; }
+    public string? Description { get; set; }
     public ICollection<NotaryLanguageEntity> Languages { get; set; } = new List<NotaryLanguageEntity>();
 }

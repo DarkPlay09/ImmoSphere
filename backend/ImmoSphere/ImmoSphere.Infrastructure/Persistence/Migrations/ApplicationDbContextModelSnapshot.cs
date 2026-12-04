@@ -1043,15 +1043,39 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("id_utilisateur");
 
+                    b.Property<string>("Box")
+                        .HasColumnType("text")
+                        .HasColumnName("boite");
+
+                    b.Property<string>("City")
+                        .HasColumnType("text")
+                        .HasColumnName("localite");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text")
+                        .HasColumnName("description");
+
                     b.Property<bool>("IsVerified")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
                         .HasDefaultValue(false)
                         .HasColumnName("est_verifie");
 
+                    b.Property<string>("Number")
+                        .HasColumnType("text")
+                        .HasColumnName("numero");
+
+                    b.Property<string>("PostalCode")
+                        .HasColumnType("text")
+                        .HasColumnName("code_postal");
+
                     b.Property<int>("ProvinceId")
                         .HasColumnType("integer")
                         .HasColumnName("id_province");
+
+                    b.Property<string>("Street")
+                        .HasColumnType("text")
+                        .HasColumnName("rue");
 
                     b.HasKey("UserId");
 

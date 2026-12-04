@@ -13,6 +13,12 @@ public class NotaryConfiguration : IEntityTypeConfiguration<NotaryEntity>
         builder.Property(n => n.UserId).HasColumnName("id_utilisateur").ValueGeneratedNever();
         builder.Property(n => n.ProvinceId).HasColumnName("id_province");
         builder.Property(n => n.IsVerified).HasColumnName("est_verifie").HasDefaultValue(false);
+        builder.Property(n => n.Street).HasColumnName("rue");
+        builder.Property(n => n.Number).HasColumnName("numero");
+        builder.Property(n => n.Box).HasColumnName("boite");
+        builder.Property(n => n.PostalCode).HasColumnName("code_postal");
+        builder.Property(n => n.City).HasColumnName("localite");
+        builder.Property(n => n.Description).HasColumnName("description");
 
         builder.HasOne(n => n.User)
             .WithOne()
