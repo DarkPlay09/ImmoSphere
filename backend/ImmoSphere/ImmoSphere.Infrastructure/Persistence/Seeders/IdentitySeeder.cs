@@ -40,6 +40,10 @@ public static class IdentitySeeder
         await EnsureUserAsync(userManager, db,
             EmailAgentDemo, demoPassword,
             "Lambert", "Noah", RoleNames.AgentImmobilier);
+        // L'agent de démonstration gère aussi son agence (UC26, espace de gestion).
+        await EnsureUserAsync(userManager, db,
+            EmailAgentDemo, demoPassword,
+            "Lambert", "Noah", RoleNames.AgentGestionnaire);
 
         await EnsureUserAsync(userManager, db,
             "client.demo@example.test", demoPassword,

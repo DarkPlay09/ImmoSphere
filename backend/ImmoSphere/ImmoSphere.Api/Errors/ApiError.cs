@@ -26,4 +26,18 @@ public static class ApiErrorCodes
     public const string VenteNotFound = "VENTE_NOT_FOUND";
     public const string AvisAlreadyExists = "AVIS_ALREADY_EXISTS";
     public const string AvisNotFound = "AVIS_NOT_FOUND";
+    public const string AgenceManagerRequired = "AGENCE_MANAGER_REQUIRED";
+    public const string AgenceNameRequired = "AGENCE_NAME_REQUIRED";
+    public const string AgenceNameTooLong = "AGENCE_NAME_TOO_LONG";
+    public const string AgenceTextTooLong = "AGENCE_TEXT_TOO_LONG";
+    public const string AgenceDescriptionTooLong = "AGENCE_DESCRIPTION_TOO_LONG";
+    public const string AgencePostalCodeInvalid = "AGENCE_POSTAL_CODE_INVALID";
+    public const string AgencePhoneInvalid = "AGENCE_PHONE_INVALID";
+    public const string AgenceEmailInvalid = "AGENCE_EMAIL_INVALID";
+    public const string AgenceWebsiteInvalid = "AGENCE_WEBSITE_INVALID";
+    public const string AgenceFoundedYearInvalid = "AGENCE_FOUNDED_YEAR_INVALID";
+    public const string AgenceValueUnknown = "AGENCE_VALUE_UNKNOWN";
+    public const string AgenceListTooLong = "AGENCE_LIST_TOO_LONG";
+    public const string AgenceLogoInvalid = "AGENCE_LOGO_INVALID";
+    public const string AgenceLogoTooLarge = "AGENCE_LOGO_TOO_LARGE";
 }

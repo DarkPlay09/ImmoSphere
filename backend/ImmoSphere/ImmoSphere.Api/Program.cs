@@ -212,6 +212,7 @@ builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
 builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
 builder.Services.AddScoped<IRendezVousService, RendezVousService>();
 builder.Services.AddScoped<IAvisVenteRepository, AvisVenteRepository>();
+builder.Services.AddScoped<IGestionAgenceRepository, GestionAgenceRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
@@ -246,6 +247,7 @@ builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
 builder.Services.AddScoped<IUpdateProfileService, UpdateProfileService>();
 builder.Services.AddScoped<IEtatCommercialBienService, EtatCommercialBienService>();
 builder.Services.AddScoped<IGestionDisponibilitesService, GestionDisponibilitesService>();
+builder.Services.AddScoped<IGestionAgenceService, GestionAgenceService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION

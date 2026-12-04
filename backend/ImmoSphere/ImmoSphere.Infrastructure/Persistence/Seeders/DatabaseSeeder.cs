@@ -107,7 +107,7 @@ public static class DatabaseSeeder
             u => u.IdentityUser.Email == IdentitySeeder.EmailAgentDemo);
 
         var agenceAgentDemo = await db.Agences.SingleAsync(
-            a => a.Nom == "Immo Gingelom (démo)");
+            a => a.Nom == "Immo Meuse (démo)");
         if (agentDemo.AgenceId is null)
         {
             agentDemo.AgenceId = agenceAgentDemo.Id;
