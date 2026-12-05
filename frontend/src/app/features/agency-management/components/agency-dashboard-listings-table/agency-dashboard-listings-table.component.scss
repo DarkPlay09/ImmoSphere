@@ -1,14 +1,16 @@
 @use 'sass:list';
 @use '../../styles/agency-form' as form;
 
-// Aperçu des annonces (maquette 336:211) : tableau de 986 px qui défile horizontalement sur mobile (392:4725).
-$table-min-width: 986px;
+// Aperçu des annonces (maquette 336:211) : tableau qui défile horizontalement sur mobile (392:4725).
+// La maquette mesure 986 px pour 971 px de contenu ; la colonne du bien est réduite pour que les actions restent
+// visibles dans la largeur réelle de l'espace de gestion.
+$table-min-width: 900px;
 $photo-size: 48px;
 $pill-radius: 9999px;
 $dot-size: 6px;
 $photo-placeholder: #c4c4c4;
 $column-widths: (
-  property: 416px,
+  property: 370px,
   price: 136px,
   status: 130px,
   agent: 136px,
@@ -90,7 +92,7 @@ $badge-colors: (
   // Décalage de la colonne « Bien immobilier » repris de la maquette (cellules centrées dans 986 px).
   &__table tbody &__property-cell,
   &__table thead th:first-child {
-    padding-left: 72px;
+    padding-left: 48px;
     font-weight: 400;
   }
 

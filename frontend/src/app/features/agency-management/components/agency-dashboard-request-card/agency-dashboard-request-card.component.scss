@@ -78,6 +78,7 @@ $separator: #d3c2cd;
     font-size: 16px;
     font-weight: 600;
     line-height: 24px;
+    white-space: nowrap;
   }
 
   &__dot {
@@ -89,9 +90,8 @@ $separator: #d3c2cd;
 
   &__line {
     display: flex;
-    flex-wrap: wrap;
     gap: 4px;
-    align-items: center;
+    align-items: baseline;
     margin: 0 0 8px;
     color: form.$text-muted;
     font-size: 16px;
@@ -101,6 +101,10 @@ $separator: #d3c2cd;
       color: form.$text;
       font-weight: 600;
     }
+  }
+
+  &__people {
+    flex-wrap: wrap;
   }
 
   &__client {
@@ -119,6 +123,7 @@ $separator: #d3c2cd;
   }
 
   &__schedule {
+    flex-wrap: wrap;
     margin-bottom: 0;
     color: form.$primary;
     font-weight: 600;
@@ -179,6 +184,14 @@ $separator: #d3c2cd;
     flex-direction: column;
     align-items: stretch;
 
+    &__content {
+      gap: 10px;
+    }
+
+    &__badge {
+      font-size: 14px;
+    }
+
     &__actions {
       flex-direction: row-reverse;
       width: auto;
@@ -186,7 +199,9 @@ $separator: #d3c2cd;
 
     &__action {
       flex: 1;
-      padding: 8px 10px;
+      padding: 8px 6px;
+      font-size: 15px;
+      white-space: nowrap;
     }
   }
 }
