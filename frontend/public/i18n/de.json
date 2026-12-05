@@ -1673,5 +1673,34 @@
         "generic": "Dieses Zeitfenster konnte nicht gelöscht werden."
       }
     }
+  },
+  "notaries": {
+    "directory": {
+      "eyebrow": "Notarielle Begleitung",
+      "title": "Finden Sie einen Notar",
+      "subtitle": "Suchen Sie einen Notar anhand seines Standorts, seiner Dienstleistungen und der auf ImmoSphere verfügbaren Informationen.",
+      "resultsTitle": "Notare",
+      "resultsCount": "{{count}} Fachleute gefunden",
+      "loading": "Notare werden geladen...",
+      "errorTitle": "Notare konnten nicht geladen werden",
+      "errorDescription": "Bitte versuchen Sie es später erneut.",
+      "emptyTitle": "Keine Notare gefunden",
+      "emptyDescription": "Keine Fachleute entsprechen Ihrer Suche.",
+      "idleTitle": "Notarverzeichnis",
+      "idleDescription": "Notarinformationen sind noch nicht verfügbar."
+    },
+    "card": {
+      "postalCode": "Postleitzahl",
+      "expertise": "Fachgebiete",
+      "languages": "Gesprochene Sprachen",
+      "reviews": "{{count}} Bewertungen",
+      "viewProfile": "Profil ansehen",
+      "contact": "Kontaktieren"
+    },
+    "information": {
+      "title": "Die Rolle des Notars bei Ihrem Immobilienprojekt",
+      "description": "Der Notar begleitet Sie bei Ihrer Immobilientransaktion. Sie können Ihren Notar frei wählen.",
+      "learnMore": "Mehr über den notariellen Ablauf"
+    }
   }
 }

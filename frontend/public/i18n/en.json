@@ -1673,5 +1673,34 @@
         "generic": "Unable to delete this time slot."
       }
     }
+  },
+  "notaries": {
+    "directory": {
+      "eyebrow": "Notarial assistance",
+      "title": "Find a notary",
+      "subtitle": "Find a notary based on location, services and the information available on ImmoSphere.",
+      "resultsTitle": "Notaries",
+      "resultsCount": "{{count}} professional(s) found",
+      "loading": "Loading notaries...",
+      "errorTitle": "Unable to load notaries",
+      "errorDescription": "Please try again later.",
+      "emptyTitle": "No notaries found",
+      "emptyDescription": "No professionals match your search.",
+      "idleTitle": "Notary directory",
+      "idleDescription": "Notary information is not available yet."
+    },
+    "card": {
+      "postalCode": "Postal code",
+      "expertise": "Expertise",
+      "languages": "Languages spoken",
+      "reviews": "{{count}} reviews",
+      "viewProfile": "View profile",
+      "contact": "Contact"
+    },
+    "information": {
+      "title": "The role of the notary in your property project",
+      "description": "The notary assists you throughout your property transaction. You remain free to choose your own notary.",
+      "learnMore": "Learn more about the notarial process"
+    }
   }
 }

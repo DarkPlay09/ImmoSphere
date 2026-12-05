@@ -1,0 +1,113 @@
+﻿<article
+  class="notary-directory-card"
+  [class.notary-directory-card--highlighted]="highlighted()"
+>
+  <div class="notary-directory-card__header">
+    <app-avatar
+      class="notary-directory-card__avatar"
+      [name]="notary().fullName"
+      [imageSrc]="notary().imageUrl ?? null"
+      shape="square"
+      size="xl"
+    />
+    <div class="notary-directory-card__identity">
+      <h3 class="notary-directory-card__name">
+        {{ notary().fullName }}
+      </h3>
+      @if (notary().officeName; as officeName) {
+        <p class="notary-directory-card__office">
+          {{ officeName }}
+        </p>
+      }
+      @if (location() || notary().postalCode) {
+        <div class="notary-directory-card__location">
+          @if (location()) {
+            <span class="notary-directory-card__city">
+              <img
+                src="/icons/property-detail/location.svg"
+                alt=""
+                aria-hidden="true"
+              />
+              {{ location() }}
+            </span>
+          }
+          @if (notary().postalCode; as postalCode) {
+            <span class="notary-directory-card__postal">
+              {{ 'notaries.card.postalCode' | translate }} : {{ postalCode }}
+            </span>
+          }
+        </div>
+      }
+    </div>
+    @if (rating() !== null) {
+      <div class="notary-directory-card__rating">
+        <span class="notary-directory-card__rating-value">
+          <img
+            src="/icons/property-detail/star.svg"
+            alt=""
+            aria-hidden="true"
+          />
+          <strong>{{ rating() | number: '1.1-1' }}</strong>
+          <span>/ 5</span>
+        </span>
+        @if (notary().reviewCount != null) {
+          <small>
+            {{ 'notaries.card.reviews' | translate: {
+            count: notary().reviewCount
+          } }}
+          </small>
+        }
+      </div>
+    }
+  </div>
+  @if (
+    notary().expertiseKeys?.length
+    || languages().length
+    ) {
+    <div class="notary-directory-card__metadata">
+      @if (notary().expertiseKeys; as expertiseKeys) {
+        @if (expertiseKeys.length) {
+          <div class="notary-directory-card__expertise">
+            <span class="notary-directory-card__label">
+              {{ 'notaries.card.expertise' | translate }} :
+            </span>
+            <div class="notary-directory-card__tags">
+              @for (key of expertiseKeys; track $index) {
+                <span class="notary-directory-card__tag">
+                  {{ key | translate }}
+                </span>
+              }
+            </div>
+          </div>
+        }
+      }
+      @if (languages().length) {
+        <div
+          class="notary-directory-card__languages"
+          [attr.aria-label]="'notaries.card.languages' | translate"
+        >
+          @for (language of languages(); track $index) {
+            <span>{{ language }}</span>
+          }
+        </div>
+      }
+    </div>
+  }
+  <div class="notary-directory-card__actions">
+    <app-action-button
+      labelKey="notaries.card.viewProfile"
+      size="sm"
+      [disabled]="!profileEnabled()"
+      (actionRequested)="openProfile()"
+    />
+    @if (contactHref(); as href) {
+      <a
+        class="notary-directory-card__contact"
+        [href]="href"
+      >
+        <img src="/icons/faq/mail.svg" alt="" aria-hidden="true" />
+        {{ 'notaries.card.contact' | translate }}
+      </a>
+    }
+  </div>
+</article>

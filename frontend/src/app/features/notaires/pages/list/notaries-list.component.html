@@ -1,0 +1,112 @@
+﻿<main class="notaries-list">
+  <header class="notaries-list__hero">
+    <span class="notaries-list__eyebrow">
+      {{ 'notaries.directory.eyebrow' | translate }}
+    </span>
+    <h1 class="notaries-list__title">
+      {{ 'notaries.directory.title' | translate }}
+    </h1>
+    <p class="notaries-list__subtitle">
+      {{ 'notaries.directory.subtitle' | translate }}
+    </p>
+  </header>
+  <section
+    class="notaries-list__results"
+    aria-labelledby="notaries-results-title"
+    [attr.aria-busy]="loading()"
+  >
+    <div class="notaries-list__grid">
+      <div class="notaries-list__column">
+        <div class="notaries-list__toolbar">
+          <div class="notaries-list__count-group">
+            <h2 id="notaries-results-title">
+              {{ 'notaries.directory.resultsTitle' | translate }}
+            </h2>
+            @if (loaded()) {
+              <span class="notaries-list__count" aria-live="polite">
+                {{ 'notaries.directory.resultsCount' | translate: {
+                count: totalItems()
+              } }}
+              </span>
+            }
+          </div>
+        </div>
+        <div class="notaries-list__cards">
+          @if (loading()) {
+            <div class="notaries-list__message">
+              <app-loading-state
+                labelKey="notaries.directory.loading"
+              />
+            </div>
+          } @else if (hasError()) {
+            <app-alert
+              titleKey="notaries.directory.errorTitle"
+              messageKey="notaries.directory.errorDescription"
+              tone="danger"
+            />
+          } @else if (loaded()) {
+            @for (notary of notaries(); track notary.id) {
+              <app-notary-directory-card
+                [notary]="notary"
+              />
+            } @empty {
+              <div class="notaries-list__message">
+                <app-empty-state
+                  titleKey="notaries.directory.emptyTitle"
+                  descriptionKey="notaries.directory.emptyDescription"
+                />
+              </div>
+            }
+          } @else {
+            <div class="notaries-list__message">
+              <app-empty-state
+                titleKey="notaries.directory.idleTitle"
+                descriptionKey="notaries.directory.idleDescription"
+                [showIcon]="false"
+              />
+            </div>
+          }
+        </div>
+        @if (loaded() && totalItems() > state().pageSize) {
+          <app-pagination
+            class="notaries-list__pagination"
+            [page]="state().page"
+            [pageSize]="state().pageSize"
+            [totalItems]="totalItems()"
+            [showPageSize]="false"
+            [showSummary]="false"
+            [showFirstLast]="false"
+            [disabled]="true"
+          />
+        }
+      </div>
+    </div>
+  </section>
+  <section
+    class="notaries-list__information"
+    aria-labelledby="notaries-information-title"
+  >
+    <div class="notaries-list__information-icon">
+      <span class="material-symbols-outlined" aria-hidden="true">
+        balance
+      </span>
+    </div>
+    <div class="notaries-list__information-content">
+      <h2 id="notaries-information-title">
+        {{ 'notaries.information.title' | translate }}
+      </h2>
+      <p>
+        {{ 'notaries.information.description' | translate }}
+      </p>
+    </div>
+    <a
+      class="notaries-list__information-link"
+      routerLink="/faq"
+    >
+      {{ 'notaries.information.learnMore' | translate }}
+      <span class="material-symbols-outlined" aria-hidden="true">
+        arrow_forward
+      </span>
+    </a>
+  </section>
+</main>
