@@ -1002,6 +1002,12 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("text")
                         .HasColumnName("chemin");
 
+                    b.Property<bool>("EstRetoucheeParIa")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .HasColumnName("est_retouchee_par_ia");
+
                     b.Property<int>("Ordre")
                         .HasColumnType("integer")
                         .HasColumnName("ordre");
@@ -1267,6 +1273,57 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("reponse_avis", (string)null);
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.RetouchePhotoIaEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_retouche_photo_ia");
+
+                    b.Property<DateTimeOffset?>("ApercuExpireLeUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("apercu_expire_le_utc");
+
+                    b.Property<string>("CloudinaryAssetSourceId")
+                        .HasColumnType("text")
+                        .HasColumnName("cloudinary_asset_source_id");
+
+                    b.Property<string>("CloudinaryTacheId")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)")
+                        .HasColumnName("cloudinary_tache_id");
+
+                    b.Property<DateTimeOffset>("CreeLeUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("cree_le_utc");
+
+                    b.Property<int?>("PhotoAccepteeId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_photo_acceptee");
+
+                    b.Property<int?>("PhotoSourceId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_photo_source");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("statut");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CloudinaryTacheId")
+                        .IsUnique();
+
+                    b.HasIndex("PhotoAccepteeId")
+                        .IsUnique();
+
+                    b.HasIndex("PhotoSourceId");
+
+                    b.ToTable("retouche_photo_ia", (string)null);
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.RoleEntity", b =>
@@ -2102,6 +2159,23 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Auteur");
 
                     b.Navigation("Avis");
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.RetouchePhotoIaEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.ImageEntity", "PhotoAcceptee")
+                        .WithMany()
+                        .HasForeignKey("PhotoAccepteeId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.ImageEntity", "PhotoSource")
+                        .WithMany()
+                        .HasForeignKey("PhotoSourceId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("PhotoAcceptee");
+
+                    b.Navigation("PhotoSource");
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.SouscriptionEntity", b =>

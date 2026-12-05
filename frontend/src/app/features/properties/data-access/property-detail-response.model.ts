@@ -44,6 +44,7 @@ export interface ImageBienResponseDto {
   url: string;
   ordre: number;
   texteAlternatif: string;
+  estRetoucheeParIa?: boolean;
 }
 
 export interface CaracteristiquesBienResponseDto {

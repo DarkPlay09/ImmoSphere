@@ -1,3 +1,4 @@
+using ImmoSphere.Infrastructure.Cloudinary;
 using ImmoSphere.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,27 @@ public static class DependencyInjection
 
         // Data Protection
         services.AddDataProtection();
+
+        services.AddOptions<CloudinaryOptions>()
+            .Bind(configuration.GetSection("Cloudinary"))
+            .Validate(options =>
+                !string.IsNullOrWhiteSpace(options.CloudName)
+                && options.CloudName.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_')
+                && !string.IsNullOrWhiteSpace(options.ApiKey)
+                && !string.IsNullOrWhiteSpace(options.ApiSecret)
+                && !string.IsNullOrWhiteSpace(options.EditModel),
+                "Configure les identifiants Cloudinary et le modèle d’édition.");
+        services.AddHttpClient<CloudinaryImageEditor>(client =>
+            {
+                client.BaseAddress = new Uri("https://api.cloudinary.com/");
+                client.Timeout = TimeSpan.FromSeconds(30);
+            })
+            .RemoveAllLoggers()
+            .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                AllowAutoRedirect = false
+            });
+        services.AddScoped<RetouchePhotoIaService>();
 
         // ASP.NET Core Identity
         services.AddIdentityCore<ApplicationUser>()

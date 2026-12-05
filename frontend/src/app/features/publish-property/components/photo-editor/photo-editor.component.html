@@ -1,0 +1,231 @@
+<app-modal
+  [open]="true"
+  [size]="'xl'"
+  [fullscreenOnMobile]="true"
+  [titleKey]="labels + (previewUrl() ? 'comparison' : 'title')"
+  [closeOnBackdrop]="false"
+  [closeDisabled]="saving()"
+  (closeRequested)="close()"
+>
+  <span modal-icon class="material-symbols-outlined" aria-hidden="true">auto_fix_high</span>
+
+  @if (previewUrl(); as url) {
+    <div
+      #comparison
+      class="studio__comparison"
+      tabindex="-1"
+      [attr.aria-label]="labels + 'comparison' | translate"
+    >
+      <div
+        class="studio__switch studio__compare-switch"
+        role="group"
+        [attr.aria-label]="labels + 'comparison' | translate"
+      >
+        <button
+          type="button"
+          [attr.aria-pressed]="comparisonView() === 'original'"
+          (click)="comparisonView.set('original')"
+        >
+          {{ labels + 'original' | translate }}
+        </button>
+        <button
+          type="button"
+          [attr.aria-pressed]="comparisonView() === 'preview'"
+          (click)="comparisonView.set('preview')"
+        >
+          {{ labels + 'preview' | translate }}
+        </button>
+      </div>
+      <div class="studio__comparison-grid">
+        <figure [class.studio__mobile-hidden]="comparisonView() !== 'original'">
+          <figcaption>{{ labels + 'original' | translate }}</figcaption>
+          <img [src]="originalUrl()" [alt]="photo().texteAlternatif" />
+        </figure>
+        <figure [class.studio__mobile-hidden]="comparisonView() !== 'preview'">
+          <figcaption>
+            {{ labels + 'preview' | translate }}
+            <span class="studio__badge">{{
+              'propertyDetail.gallery.virtualStaging' | translate
+            }}</span>
+          </figcaption>
+          <img [src]="url" [alt]="'propertyDetail.gallery.virtualStaging' | translate" />
+        </figure>
+      </div>
+      <p class="studio__hint">{{ labels + 'reviewHint' | translate }}</p>
+    </div>
+  } @else {
+    <div class="studio__workspace">
+      <div class="studio__reference">
+        <figure>
+          <figcaption>{{ labels + 'reference' | translate }}</figcaption>
+          <img [src]="originalUrl()" [alt]="photo().texteAlternatif" />
+        </figure>
+      </div>
+      <fieldset class="studio__controls" [disabled]="generating()">
+        <div class="studio__switch" role="group" [attr.aria-label]="labels + 'mode' | translate">
+          <button
+            type="button"
+            data-modal-initial-focus
+            [attr.aria-pressed]="mode() === 'guide'"
+            (click)="mode.set('guide')"
+          >
+            {{ labels + 'guided' | translate }}
+          </button>
+          <button
+            type="button"
+            [attr.aria-pressed]="mode() === 'avance'"
+            (click)="mode.set('avance')"
+          >
+            {{ labels + 'advanced' | translate }}
+          </button>
+        </div>
+        @if (mode() === 'guide') {
+          <fieldset>
+            <legend>{{ labels + 'action' | translate }}</legend>
+            <div class="studio__options">
+              @for (option of actions; track option.id) {
+                <button
+                  type="button"
+                  [attr.aria-pressed]="action() === option.id"
+                  (click)="action.set(option.id)"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">{{
+                    option.icon
+                  }}</span>
+                  {{ labels + 'actions.' + option.id | translate }}
+                </button>
+              }
+            </div>
+          </fieldset>
+          @if (usesRoom()) {
+            <fieldset>
+              <legend>{{ labels + 'room' | translate }}</legend>
+              <div class="studio__rooms">
+                @for (option of rooms; track option) {
+                  <button
+                    type="button"
+                    [attr.aria-pressed]="room() === option"
+                    (click)="room.set(option)"
+                  >
+                    {{ labels + 'rooms.' + option | translate }}
+                  </button>
+                }
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>{{ labels + 'style' | translate }}</legend>
+              <div class="studio__options">
+                @for (option of styles; track option.id) {
+                  <button
+                    type="button"
+                    [attr.aria-pressed]="style() === option.id"
+                    (click)="style.set(option.id)"
+                  >
+                    <span class="studio__swatches" aria-hidden="true">
+                      @for (color of option.colors; track color) {
+                        <span [style.background-color]="color"></span>
+                      }
+                    </span>
+                    {{ labels + 'styles.' + option.id | translate }}
+                  </button>
+                }
+              </div>
+            </fieldset>
+          }
+          @if (usesTarget()) {
+            <label>
+              {{ labels + 'target' | translate }}
+              <input
+                type="text"
+                maxlength="120"
+                required
+                [ngModel]="target()"
+                (ngModelChange)="target.set($event)"
+              />
+            </label>
+          }
+          @if (action() === 'remplacer') {
+            <label>
+              {{ labels + 'replacement' | translate }}
+              <input
+                type="text"
+                maxlength="160"
+                required
+                [ngModel]="replacement()"
+                (ngModelChange)="replacement.set($event)"
+              />
+            </label>
+          }
+          @if (action() === 'recolorer') {
+            <label>
+              {{ labels + 'color' | translate }}
+              <input
+                type="text"
+                maxlength="80"
+                required
+                [ngModel]="color()"
+                (ngModelChange)="color.set($event)"
+              />
+            </label>
+          }
+          <label>
+            {{ labels + 'instructions' | translate }}
+            <textarea
+              rows="2"
+              maxlength="400"
+              [ngModel]="instructions()"
+              (ngModelChange)="instructions.set($event)"
+            ></textarea>
+          </label>
+        } @else {
+          <label>
+            {{ labels + 'prompt' | translate }}
+            <textarea
+              rows="5"
+              maxlength="400"
+              required
+              [ngModel]="prompt()"
+              (ngModelChange)="prompt.set($event)"
+            ></textarea>
+          </label>
+        }
+        <p class="studio__hint">{{ labels + 'architecture' | translate }}</p>
+        @if (generating()) {
+          <p class="studio__status" role="status">{{ labels + 'generating' | translate }}</p>
+        }
+      </fieldset>
+    </div>
+  }
+  @if (error(); as errorKey) {
+    <p class="studio__error" role="alert">{{ labels + errorKey | translate }}</p>
+  }
+
+  <div modal-footer class="studio__footer">
+    @if (previewUrl()) {
+      <button type="button" [disabled]="saving()" (click)="adjust()">
+        {{ labels + 'adjust' | translate }}
+      </button>
+      <button
+        type="button"
+        class="studio__primary"
+        [disabled]="saving() || expired()"
+        (click)="accept()"
+      >
+        {{ labels + (saving() ? 'saving' : 'accept') | translate }}
+      </button>
+    } @else {
+      <button type="button" (click)="close()">{{ labels + 'close' | translate }}</button>
+      @if (canResume()) {
+        <button type="button" (click)="resume()">{{ labels + 'resume' | translate }}</button>
+      }
+      <button
+        type="button"
+        class="studio__primary"
+        [disabled]="busy() || !request()"
+        (click)="generate()"
+      >
+        {{ labels + 'generate' | translate }}
+      </button>
+    }
+  </div>
+</app-modal>
