@@ -33,6 +33,7 @@ public sealed class NotariesRepositoryTest
         Assert.AreEqual("user-5", result[0].Id);
         Assert.AreEqual("user-1", result[1].Id);
         Assert.AreEqual("Claire Dubois", result[1].FullName);
+        Assert.IsTrue(result[1].IsVerified);
         Assert.AreEqual("Liège", result[1].Province);
         Assert.AreEqual("claire@example.test", result[1].Email);
         Assert.AreEqual("Rue de la Station", result[1].Street);
@@ -42,6 +43,41 @@ public sealed class NotariesRepositoryTest
         Assert.AreEqual("Liège", result[1].City);
         Assert.AreEqual("Étude notariale de démonstration.", result[1].Description);
         CollectionAssert.AreEqual(new[] { "FR", "NL" }, result[1].Languages.ToArray());
+    }
+
+    [TestMethod]
+    public async Task BceValidatedNotaryAppearsAsVerifiedAfterEmailConfirmation()
+    {
+        await using var context = CreateContext();
+        AddReferenceData(context);
+        AddProfile(context, 1, "Dubois", false, "notary-role", "claire@example.test");
+        context.Utilisateurs.Local.Single().NotaryBceNumber = "0999999999";
+        await context.SaveChangesAsync();
+        var repository = new NotariesRepository(context);
+        Assert.AreEqual(0, (await repository.GetAllNotariesAsync()).Count);
+
+        context.Users.Local.Single().EmailConfirmed = true;
+        context.Notaries.Local.Single().IsVerified = true;
+        await context.SaveChangesAsync();
+        var result = (await repository.GetAllNotariesAsync()).Single();
+        Assert.IsTrue(result.IsVerified);
+        Assert.IsTrue(result.IsBceValidated);
+        Assert.IsFalse(result.IsIdentityVerified);
+    }
+
+    [TestMethod]
+    public async Task VerifiedNotaryWithoutProvinceIsNotListedUntilProfileIsCompleted()
+    {
+        await using var context = CreateContext();
+        AddReferenceData(context);
+        AddProfile(context, 1, "Dubois", true, "notary-role", "claire@example.test");
+        context.Notaries.Local.Single().ProvinceId = null;
+        await context.SaveChangesAsync();
+        var repository = new NotariesRepository(context);
+        Assert.AreEqual(0, (await repository.GetAllNotariesAsync()).Count);
+        context.Notaries.Local.Single().ProvinceId = 1;
+        await context.SaveChangesAsync();
+        Assert.AreEqual(1, (await repository.GetAllNotariesAsync()).Count);
     }
 
     [TestMethod]
