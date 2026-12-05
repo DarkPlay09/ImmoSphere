@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { Observable, Subject, catchError, debounceTime, distinctUntilChanged, map, of, switchMap, tap } from 'rxjs';
+import { Observable, Subject, catchError, debounceTime, distinctUntilChanged, map, of, skip, switchMap, tap } from 'rxjs';
 
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
@@ -55,6 +55,7 @@ const NO_INDICATORS = { active: 0, underOption: 0, drafts: 0, soldThisQuarter: 0
 })
 export class AgencyListingsPageComponent {
   private readonly api = inject(AgencyListingsService);
+  private readonly route = inject(ActivatedRoute);
 
   readonly pageSize = AGENCY_LISTINGS_PAGE_SIZE;
   readonly options = toSignal(inject(AgencyListingsOptionsService).getOptions());
@@ -63,7 +64,7 @@ export class AgencyListingsPageComponent {
   readonly queryText = signal('');
   readonly filters = signal<AgencyListingsFilters>({
     ...DEFAULT_AGENCY_LISTINGS_FILTERS,
-    agentId: parsePositiveId(inject(ActivatedRoute).snapshot.queryParamMap.get('agent')),
+    agentId: parsePositiveId(this.route.snapshot.queryParamMap.get('agent')),
   });
   readonly loading = signal(true);
   readonly result = signal<AgencyListingsPage | null>(null);
@@ -80,6 +81,18 @@ export class AgencyListingsPageComponent {
   private readonly request = computed(() => ({ filters: this.filters(), attempt: this.attempt() }));
 
   constructor() {
+    this.route.queryParamMap
+      .pipe(
+        skip(1),
+        map((params) => parsePositiveId(params.get('agent'))),
+        takeUntilDestroyed(),
+      )
+      .subscribe((agentId) => {
+        if (this.filters().agentId !== agentId) {
+          this.updateFilters({ agentId });
+        }
+      });
+
     this.typedQueries
       .pipe(debounceTime(LISTINGS_SEARCH_DEBOUNCE_MS), distinctUntilChanged(), takeUntilDestroyed())
       .subscribe((query) => this.updateFilters({ query: query.trim() }));

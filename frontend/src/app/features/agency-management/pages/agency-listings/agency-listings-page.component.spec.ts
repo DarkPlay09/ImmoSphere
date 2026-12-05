@@ -121,6 +121,14 @@ describe('AgencyListingsPageComponent', () => {
 
     expect(lastFilters().agentId).toBe(11);
     expect(element().querySelector<HTMLSelectElement>('#agency-listings-agent')!.value).toBe('11');
+
+    await harness.navigateByUrl('/agency/properties', AgencyListingsPageComponent);
+    harness.detectChanges();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+
+    expect(lastFilters().agentId).toBeNull();
+    expect(element().querySelector<HTMLSelectElement>('#agency-listings-agent')!.value).toBe('');
   });
 
   it('filtre par agent et revient à la première page', async () => {
