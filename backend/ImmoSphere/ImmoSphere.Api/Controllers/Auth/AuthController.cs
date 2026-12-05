@@ -84,9 +84,17 @@ public class AuthController : ControllerBase
         {
             _logger.LogInformation("Nouvelle requête : Inscription");
             await _registerService.CreateUserAsync(request.Name, request.GivenName, request.Email, request.Password,
-                request.AccountType, request.Conditions);
+                request.AccountType, request.Conditions, request.BceNumber);
             _logger.LogInformation("Utilisateur crée, mail envoyé. Fin de processus (code 200)");
             return Ok(new { message = "Register success" });
+        }
+        catch (RegisterException.InvalidBceException e)
+        {
+            return BadRequest(new { message = e.Message, code = "invalidBce" });
+        }
+        catch (RegisterException.BceUnavailableException e)
+        {
+            return StatusCode(503, new { message = e.Message, code = "bceUnavailable" });
         }
         catch (RegisterException.EmailAlreadyExistsException e)
         {
@@ -376,12 +384,19 @@ public class AuthController : ControllerBase
             userId,
             cancellationToken);
 
+        var account = await userRepository.GetAccountInfoAsync(userId);
+        if (account == null)
+            return Unauthorized();
+
         return Ok(new
         {
             id = userId,
-            email,
+            email = account.Value.Email,
             givenName = profil?.Prenom,
-            name = profil?.Nom
+            name = profil?.Nom,
+            phoneNumber = account.Value.PhoneNumber,
+            role = account.Value.Role,
+            isVerified = account.Value.IsVerified
         });
     }
 
