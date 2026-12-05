@@ -1698,12 +1698,39 @@
       "languages": "Languages spoken",
       "reviews": "{{count}} reviews",
       "viewProfile": "View profile",
-      "contact": "Contact"
+      "contact": "Contact",
+      "indicativePrice": "Indicative fee"
     },
     "information": {
       "title": "The role of the notary in your property project",
       "description": "The notary assists you throughout your property transaction. You remain free to choose your own notary.",
       "learnMore": "Learn more about the notarial process"
+    },
+    "search": {
+      "label": "Search for a notary",
+      "name": "Notary name",
+      "namePlaceholder": "Search for a notary...",
+      "location": "Location",
+      "locationPlaceholder": "City or postal code",
+      "province": "Province",
+      "allProvinces": "All provinces",
+      "maximumPrice": "Maximum price",
+      "pricePlaceholder": "Amount in €",
+      "submit": "Search",
+      "reset": "Reset search"
+    },
+    "sort": {
+      "label": "Sort by:",
+      "name": "Name (A-Z)",
+      "rating": "Highest rated"
+    },
+    "provinces": {
+      "walloonBrabant": "Walloon Brabant",
+      "eastFlanders": "East Flanders",
+      "hainaut": "Hainaut",
+      "liege": "Liège",
+      "luxembourg": "Luxembourg",
+      "namur": "Namur"
     }
   },
   "agencyManagement": {

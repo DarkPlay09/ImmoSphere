@@ -38,6 +38,14 @@
           }
         </div>
       }
+      @if (notary().indicativePrice != null) {
+        <p class="notary-directory-card__price">
+          {{ 'notaries.card.indicativePrice' | translate }} :
+          <strong>
+            {{ notary().indicativePrice | currency: 'EUR' : 'symbol' : '1.0-2' }}
+          </strong>
+        </p>
+      }
     </div>
     @if (rating() !== null) {
       <div class="notary-directory-card__rating">
