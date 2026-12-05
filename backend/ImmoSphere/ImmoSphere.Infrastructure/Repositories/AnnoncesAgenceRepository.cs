@@ -64,7 +64,7 @@ public sealed class AnnoncesAgenceRepository : IAnnoncesAgenceRepository
                 (b.Titre != null && b.Titre.ToLower().Contains(motif))
                 || (b.Localite != null && b.Localite.ToLower().Contains(motif))
                 || (b.CodePostal != null && b.CodePostal.Contains(motif))
-                || (b.Rue != null && b.Rue.ToLower().Contains(motif)));
+                || (b.EstAdresseConfidentielle != true && b.Rue != null && b.Rue.ToLower().Contains(motif)));
         }
 
         if (recherche.AgentId is int agentId)

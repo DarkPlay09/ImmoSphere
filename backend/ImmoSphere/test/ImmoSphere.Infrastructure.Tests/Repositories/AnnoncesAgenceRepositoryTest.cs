@@ -65,6 +65,7 @@ public sealed class AnnoncesAgenceRepositoryTest
     [DataRow("MEUSE", new[] { 100 })]
     [DataRow("namur", new[] { 104, 103 })]
     [DataRow("5000", new[] { 104, 103 })]
+    [DataRow("secrète", new int[0])]
     [DataRow("autre agence", new int[0])]
     public async Task SearchShouldMatchTitleCityPostalCodeOrStreetIgnoringCase(string texte, int[] attendus)
     {
