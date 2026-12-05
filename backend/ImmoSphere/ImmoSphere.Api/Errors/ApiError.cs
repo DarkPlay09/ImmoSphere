@@ -50,4 +50,6 @@ public static class ApiErrorCodes
     public const string LastManagerCannotBeRemoved = "LAST_MANAGER_CANNOT_BE_REMOVED";
     public const string CannotRemoveSelf = "CANNOT_REMOVE_SELF";
     public const string AgentHasListings = "AGENT_HAS_LISTINGS";
+    public const string SubscriptionAlreadyCancelled = "SUBSCRIPTION_ALREADY_CANCELLED";
+    public const string NoActiveSubscription = "NO_ACTIVE_SUBSCRIPTION";
 }

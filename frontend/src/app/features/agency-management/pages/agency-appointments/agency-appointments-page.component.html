@@ -1,0 +1,245 @@
+<div class="agency-appointments">
+  <header class="agency-appointments__header">
+    <div class="agency-appointments__intro">
+      <h1>{{ 'agencyManagement.appointments.title' | translate }}</h1>
+      <p>{{ 'agencyManagement.appointments.description' | translate }}</p>
+    </div>
+
+    <div class="agency-appointments__header-actions">
+      <button
+        type="button"
+        class="agency-appointments__availability-btn"
+        aria-disabled="true"
+        [attr.aria-label]="'agencyManagement.appointments.actions.availabilityUnavailable' | translate"
+        [title]="'agencyManagement.appointments.actions.availabilityUnavailable' | translate"
+      >
+        <img src="icons/agency-appointments/add-availability.svg" alt="" width="16.667" height="16.667" />
+        <span>{{ 'agencyManagement.appointments.actions.addAvailability' | translate }}</span>
+      </button>
+
+      <div
+        class="agency-appointments__view-switcher"
+        role="group"
+        [attr.aria-label]="'agencyManagement.appointments.views.label' | translate"
+      >
+        <button type="button" class="agency-appointments__view-btn agency-appointments__view-btn--active" aria-pressed="true">
+          <img src="icons/agency-appointments/view-list.svg" alt="" width="15" height="12" />
+          <span>{{ 'agencyManagement.appointments.views.list' | translate }}</span>
+        </button>
+        <button
+          type="button"
+          class="agency-appointments__view-btn"
+          aria-pressed="false"
+          aria-disabled="true"
+          [attr.aria-label]="'agencyManagement.appointments.views.calendarUnavailable' | translate"
+          [title]="'agencyManagement.appointments.views.calendarUnavailable' | translate"
+        >
+          <img src="icons/agency-appointments/view-calendar.svg" alt="" width="13.5" height="15" />
+          <span>{{ 'agencyManagement.appointments.views.calendar' | translate }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <app-agency-appointments-filters
+    [filters]="filters()"
+    [query]="queryText()"
+    [counts]="counts()"
+    [agents]="agents()"
+    [properties]="properties()"
+    (tabChange)="onTabChange($event)"
+    (propertyChange)="onPropertyChange($event)"
+    (agentChange)="onAgentChange($event)"
+    (periodChange)="onPeriodChange($event)"
+    (queryChange)="onQueryChange($event)"
+    (resetFilters)="onResetFilters()"
+  />
+
+  <div class="agency-appointments__feedback" aria-live="polite">
+    @if (actionSuccessKey(); as key) {
+      <app-alert [titleKey]="key" tone="success" />
+    }
+    @if (actionErrorKey() && !selectedAppointment(); as hasPageError) {
+      @if (hasPageError && actionErrorKey(); as key) {
+        <app-alert [titleKey]="key" tone="danger" />
+      }
+    }
+  </div>
+
+  <div class="agency-appointments__content" aria-live="polite" [attr.aria-busy]="loading()">
+    @if (loading()) {
+      <div class="agency-appointments__state-card">
+        <app-loading-state labelKey="agencyManagement.appointments.loading" [compact]="true" />
+      </div>
+    } @else if (errorKey(); as key) {
+      <div class="agency-appointments__state-card agency-appointments__error">
+        <app-alert [titleKey]="key" tone="danger" />
+        <button type="button" class="agency-appointments__retry" (click)="retry()">
+          {{ 'agencyManagement.appointments.retry' | translate }}
+        </button>
+      </div>
+    } @else if (isCompletelyEmpty()) {
+      <div class="agency-appointments__state-card">
+        <app-empty-state
+          [titleKey]="(filtered() ? 'agencyManagement.appointments.noResult.title' : 'agencyManagement.appointments.empty.title')"
+          [descriptionKey]="(filtered() ? 'agencyManagement.appointments.noResult.description' : 'agencyManagement.appointments.empty.description')"
+          [compact]="true"
+        />
+      </div>
+    } @else {
+      @if (showPrioritySection()) {
+        <section class="agency-appointments__section" aria-labelledby="priority-requests-heading">
+          <div class="agency-appointments__section-header">
+            <h2 id="priority-requests-heading" class="agency-appointments__section-title">
+              {{ 'agencyManagement.appointments.sections.priority' | translate }}
+            </h2>
+          </div>
+
+          @if (pendingItems().length === 0) {
+            <div class="agency-appointments__state-card">
+              <app-empty-state
+                titleKey="agencyManagement.appointments.emptyPending.title"
+                descriptionKey="agencyManagement.appointments.emptyPending.description"
+                [compact]="true"
+              />
+            </div>
+          } @else {
+            <div class="agency-appointments__cards-grid">
+              @for (item of pendingItems(); track item.id) {
+                <app-agency-appointment-request-card
+                  [appointment]="item"
+                  [busy]="actionBusyId() === item.id"
+                  (inspect)="openDrawer($event)"
+                  (confirm)="onConfirmAppointment($event)"
+                  (refuse)="onRefuseAppointment($event)"
+                />
+              }
+            </div>
+          }
+        </section>
+      }
+
+      <section class="agency-appointments__section" aria-labelledby="appointments-table-heading">
+        <div class="agency-appointments__section-header">
+          <div class="agency-appointments__section-heading-group">
+            <h2 id="appointments-table-heading" class="agency-appointments__section-title">
+              {{ tableTitleKey() | translate }}
+            </h2>
+            @if (showWeekBadge()) {
+              <span class="agency-appointments__week-badge">
+                {{
+                  'agencyManagement.appointments.weekSlots'
+                    | translate: { count: counts().upcomingThisWeek }
+                }}
+              </span>
+            }
+          </div>
+
+          <button
+            type="button"
+            class="agency-appointments__export-btn"
+            aria-disabled="true"
+            [attr.aria-label]="'agencyManagement.appointments.actions.exportUnavailable' | translate"
+            [title]="'agencyManagement.appointments.actions.exportUnavailable' | translate"
+          >
+            <img src="icons/agency-appointments/export.svg" alt="" width="10.667" height="10.667" />
+            <span>{{ 'agencyManagement.appointments.actions.exportCsv' | translate }}</span>
+          </button>
+        </div>
+
+        <div class="agency-appointments__table-card">
+          @if (tableItems().length === 0) {
+            <app-empty-state
+              [titleKey]="(filtered() ? 'agencyManagement.appointments.noResult.title' : 'agencyManagement.appointments.emptyTable.title')"
+              [descriptionKey]="(filtered() ? 'agencyManagement.appointments.noResult.description' : 'agencyManagement.appointments.emptyTable.description')"
+              [compact]="true"
+            />
+          } @else {
+            <div
+              class="agency-appointments__scroll"
+              role="region"
+              tabindex="0"
+              [attr.aria-label]="'agencyManagement.appointments.tableLabel' | translate"
+            >
+              <table class="agency-appointments__table">
+                <caption class="agency-appointments__sr-only">
+                  {{ 'agencyManagement.appointments.tableLabel' | translate }}
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" class="agency-appointments__th--property">
+                      {{ 'agencyManagement.appointments.columns.property' | translate }}
+                    </th>
+                    <th scope="col" class="agency-appointments__th--center">
+                      {{ 'agencyManagement.appointments.columns.visitor' | translate }}
+                    </th>
+                    <th scope="col" class="agency-appointments__th--center">
+                      {{ 'agencyManagement.appointments.columns.dateTime' | translate }}
+                    </th>
+                    <th scope="col" class="agency-appointments__th--center">
+                      {{ 'agencyManagement.appointments.columns.agent' | translate }}
+                    </th>
+                    <th scope="col" class="agency-appointments__th--center">
+                      {{ 'agencyManagement.appointments.columns.status' | translate }}
+                    </th>
+                    <th scope="col" class="agency-appointments__th--end">
+                      {{ 'agencyManagement.appointments.columns.actions' | translate }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (item of tableItems(); track item.id) {
+                    <tr app-agency-appointment-row [appointment]="item" (inspect)="openDrawer($event)"></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            <div class="agency-appointments__pagination">
+              <p class="agency-appointments__page-info">
+                {{ 'agencyManagement.appointments.pagination.rowsPerPage' | translate }}
+                <strong>{{ pageSize }}</strong>
+                @if (totalPages() > 1) {
+                  <span>
+                    · {{ 'agencyManagement.appointments.pagination.pageOf' | translate: { page: filters().page, totalPages: totalPages() } }}
+                  </span>
+                }
+              </p>
+              <div class="agency-appointments__page-controls">
+                <button
+                  type="button"
+                  class="agency-appointments__page-btn"
+                  [disabled]="filters().page <= 1"
+                  [attr.aria-label]="'agencyManagement.appointments.pagination.previous' | translate"
+                  (click)="goToPage(filters().page - 1)"
+                >
+                  <img src="icons/agency-appointments/chevron-left.svg" alt="" width="4.933" height="8" />
+                </button>
+                <button
+                  type="button"
+                  class="agency-appointments__page-btn agency-appointments__page-btn--next"
+                  [disabled]="filters().page >= totalPages()"
+                  [attr.aria-label]="'agencyManagement.appointments.pagination.next' | translate"
+                  (click)="goToPage(filters().page + 1)"
+                >
+                  <img src="icons/agency-appointments/chevron-left.svg" alt="" width="4.933" height="8" />
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+  </div>
+</div>
+
+@if (selectedAppointment(); as appointment) {
+  <app-agency-appointment-drawer
+    [appointment]="appointment"
+    [submitting]="actionBusyId() === appointment.id"
+    [errorKey]="actionErrorKey()"
+    (closed)="closeDrawer()"
+    (confirm)="onConfirmAppointment($event)"
+    (refuse)="onRefuseAppointment($event)"
+  />
+}

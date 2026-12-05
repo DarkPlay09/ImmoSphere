@@ -2027,7 +2027,15 @@
         "plans": "Tarife ansehen",
         "manage": "Mein Abonnement verwalten",
         "planOptions": "Tarifoptionen ändern",
-        "unavailable": "Demnächst verfügbar"
+        "unavailable": "Demnächst verfügbar",
+        "optionsUnavailable": "Derzeit sind keine Tarif- oder Abrechnungsoptionen konfigurierbar."
+      },
+      "manageMenu": {
+        "cancel": "Abonnement kündigen",
+        "alreadyCancelled": "Das Abonnement Ihrer Agentur ist bereits gekündigt.",
+        "noActivePlan": "Kein aktives Abonnement zum Kündigen.",
+        "changePlan": "Tarif wechseln",
+        "changePlanUnavailable": "Online nicht verfügbar: Abschluss und Tarifwechsel erfordern eine Zahlung."
       },
       "loading": "Abonnement wird geladen...",
       "retry": "Erneut versuchen",
@@ -2037,6 +2045,8 @@
       },
       "plan": {
         "status": "Status des Abonnements: Aktiv",
+        "statusCancelled": "Status des Abonnements: Gekündigt",
+        "cancelledDescription": "Ihr Abonnement wurde mit sofortiger Wirkung gekündigt: Es gilt die Standardgrenze für Agenturen, ohne Ihre bestehenden Inserate zu löschen.",
         "commitment": "Laufzeit",
         "renewal": "Verlängerung",
         "duration": "Tarif über {{count}} Tage",
@@ -2046,7 +2056,49 @@
         "since": "Seit dem {{date}}",
         "noDuration": "Laufzeit nicht angegeben",
         "endsOn": "Endet am {{date}}",
-        "noEnd": "Ohne Enddatum"
+        "noEnd": "Ohne Enddatum",
+        "cancelledEndsOn": "Gekündigt (ursprüngliches Enddatum: {{date}})",
+        "cancelledNoEnd": "Gekündigt"
+      },
+      "plansDialog": {
+        "eyebrow": "Professionelles Abonnement",
+        "title": "Verfügbare Tarife",
+        "description": "Vergleichen Sie die Tarife für Agenturen und ihre Veröffentlichungskapazitäten.",
+        "loading": "Tarife werden geladen...",
+        "currentBadge": "Aktueller Tarif",
+        "durationLabel": "Laufzeit",
+        "limitLabel": "Inseratskapazität",
+        "listingLimit": "Bis zu {{count}} gleichzeitige Inserate",
+        "listingLimitOne": "Bis zu {{count}} gleichzeitiges Inserat",
+        "note": "Abschluss, Tarifwechsel und Verlängerung sind online nicht verfügbar.",
+        "close": "Schließen",
+        "empty": {
+          "title": "Keine Tarife verfügbar",
+          "description": "Derzeit sind keine Abonnementtarife hinterlegt."
+        },
+        "errors": {
+          "load": "Die Tarife konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+          "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
+        }
+      },
+      "cancelDialog": {
+        "title": "Abonnement kündigen?",
+        "description": "Sie sind dabei, den Tarif „{{planName}}“ Ihrer Agentur zu kündigen.",
+        "consequence": "Die Kündigung wirkt sofort: Das Inseratskontingent fällt auf die Standardgrenze für Agenturen zurück. Keine veröffentlichten Inserate werden gelöscht oder zurückgezogen.",
+        "confirm": "Abonnement kündigen",
+        "cancel": "Tarif behalten",
+        "cancelling": "Kündigung läuft...",
+        "errors": {
+          "SUBSCRIPTION_ALREADY_CANCELLED": "Das Abonnement Ihrer Agentur ist bereits gekündigt.",
+          "NO_ACTIVE_SUBSCRIPTION": "Ihre Agentur hat kein aktives Abonnement zum Kündigen.",
+          "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut.",
+          "failed": "Das Abonnement konnte nicht gekündigt werden. Bitte versuchen Sie es erneut."
+        }
+      },
+      "cancelSuccess": {
+        "title": "Abonnement gekündigt",
+        "description": "Der Tarif wurde gekündigt. Bestehende Inserate bleiben online und es gilt die Standardgrenze für Agenturen.",
+        "announcement": "Das Abonnement Ihrer Agentur wurde gekündigt."
       },
       "noPlan": {
         "title": "Kein aktives Abonnement",
@@ -2218,6 +2270,153 @@
       "errors": {
         "load": "Die Inserate konnten nicht geladen werden. Bitte erneut versuchen.",
         "network": "Keine Verbindung zum Server. Bitte erneut versuchen."
+      }
+    },
+    "appointments": {
+      "title": "Termine",
+      "description": "Prüfen Sie Besichtigungsanfragen und organisieren Sie die Termine Ihrer Agentur.",
+      "untitledProperty": "Immobilie ohne Titel",
+      "pebPrefix": "EPB",
+      "assignedAgent": "Zuständiger Makler",
+      "weekSlots": "{{count}} Termine diese Woche",
+      "tableLabel": "Termine der Agentur",
+      "loading": "Termine werden geladen...",
+      "retry": "Erneut versuchen",
+      "tabs": {
+        "label": "Termine nach Status filtern",
+        "pending": "Zu bearbeiten",
+        "upcoming": "Anstehend",
+        "past": "Vergangen",
+        "cancelled": "Storniert",
+        "refused": "Abgelehnt"
+      },
+      "views": {
+        "label": "Ansichtsmodus",
+        "list": "Listenansicht",
+        "calendar": "Kalenderansicht",
+        "calendarUnavailable": "Die Kalenderansicht wird in Kürze verfügbar sein."
+      },
+      "filters": {
+        "label": "Terminfilter",
+        "propertyLabel": "Nach Immobilie filtern",
+        "allProperties": "Alle Immobilien ({{count}})",
+        "agentLabel": "Nach Makler filtern",
+        "allAgents": "Alle Makler",
+        "periodLabel": "Nach Zeitraum filtern",
+        "allPeriods": "Alle Zeiträume",
+        "thisWeek": "Diese Woche",
+        "thisMonth": "Diesen Monat",
+        "nextMonth": "Nächsten Monat",
+        "searchLabel": "Immobilie oder Besucher suchen",
+        "searchPlaceholder": "Immobilie, Besucher suchen...",
+        "activeSummaryPrefix": "Anzeige von",
+        "activeSummarySuffix": "aktiven Terminen",
+        "reset": "Filter zurücksetzen"
+      },
+      "sections": {
+        "priority": "Prioritäre Besichtigungsanfragen",
+        "upcoming": "Bestätigte anstehende Besichtigungen",
+        "past": "Vergangene Besichtigungen",
+        "cancelled": "Stornierte Besichtigungen",
+        "refused": "Abgelehnte Anfragen"
+      },
+      "columns": {
+        "property": "Immobilie",
+        "visitor": "Besucher",
+        "dateTime": "Datum & Uhrzeit",
+        "agent": "Zuständiger Makler",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "status": {
+        "pending": "Ausstehend",
+        "confirmed": "Bestätigt",
+        "refused": "Abgelehnt",
+        "cancelled": "Storniert",
+        "past": "Vergangen",
+        "expired": "Abgelaufen"
+      },
+      "actions": {
+        "addAvailability": "+ Verfügbarkeiten hinzufügen",
+        "availabilityUnavailable": "Die Verfügbarkeitsverwaltung wird in Kürze hier verfügbar sein.",
+        "exportCsv": "CSV exportieren",
+        "exportUnavailable": "Der CSV-Export wird in Kürze verfügbar sein.",
+        "confirm": "Bestätigen",
+        "refuse": "Ablehnen",
+        "detail": "Details",
+        "reschedule": "Verschieben",
+        "rescheduleUnavailable": "Das Verschieben ist im persönlichen Bereich des zuständigen Maklers verfügbar.",
+        "cancelUnavailable": "Die Stornierung ist im persönlichen Bereich des zuständigen Maklers verfügbar.",
+        "viewProperty": "Immobilie ansehen",
+        "reservedToAgent": "Aktion dem zuständigen Makler vorbehalten ({{name}})."
+      },
+      "relative": {
+        "today": "Heute",
+        "tomorrow": "Morgen",
+        "inDays": "In {{count}} Tagen",
+        "past": "Zeitfenster vorbei"
+      },
+      "pagination": {
+        "rowsPerPage": "Zeilen pro Seite:",
+        "pageOf": "Seite {{page}} von {{totalPages}}",
+        "previous": "Vorherige Seite",
+        "next": "Nächste Seite"
+      },
+      "drawer": {
+        "treatTitle": "Besichtigungsanfrage bearbeiten",
+        "detailTitle": "Termindetails",
+        "pendingEyebrow": "Anfrage wartet auf Bestätigung",
+        "reference": "Ref. RDV-{{id}}",
+        "sectionVisitor": "Abschnitt 01 · Anfragender / Besucher",
+        "email": "E-Mail",
+        "phone": "Mobiltelefon",
+        "sectionProperty": "Abschnitt 02 · Betroffene Immobilie",
+        "referentAgent": "Zuständiger Makler:",
+        "sectionSlot": "Abschnitt 03 · Gewünschtes Zeitfenster",
+        "date": "Datum",
+        "time": "Uhrzeit",
+        "duration": "Feste Dauer {{minutes}} Min.",
+        "modality": "Art",
+        "onSiteVisit": "Besichtigung vor Ort",
+        "directAgent": "Direkt mit Makler",
+        "consequencesTitle": "Auswirkungen der Entscheidung",
+        "consequenceConfirmLabel": "Bei Bestätigung:",
+        "consequenceConfirmText": "der Termin erhält den Status „Bestätigt“ und bleibt im Kalender der Agentur reserviert.",
+        "consequenceRefuseLabel": "Bei Ablehnung:",
+        "consequenceRefuseText": "die Anfrage erhält den Status „Abgelehnt“ und das Zeitfenster wird wieder freigegeben.",
+        "confirmCta": "Besichtigung bestätigen",
+        "refuseCta": "Anfrage ablehnen",
+        "closeWithoutChanges": "Ohne Änderungen schließen",
+        "close": "Schließen"
+      },
+      "feedback": {
+        "confirmed": "Die Besichtigungsanfrage wurde bestätigt.",
+        "refused": "Die Besichtigungsanfrage wurde abgelehnt und das Zeitfenster freigegeben."
+      },
+      "empty": {
+        "title": "Keine Termine in der Agentur",
+        "description": "Besichtigungsanfragen und Termine der Makler Ihrer Agentur erscheinen hier."
+      },
+      "emptyPending": {
+        "title": "Keine offenen Anfragen",
+        "description": "Alle anstehenden Besichtigungsanfragen Ihrer Agentur wurden bearbeitet."
+      },
+      "emptyTable": {
+        "title": "Keine Termine in diesem Reiter",
+        "description": "Derzeit entspricht kein Termin diesem Status."
+      },
+      "noResult": {
+        "title": "Keine Ergebnisse",
+        "description": "Kein Termin entspricht Ihrer Suche oder den gewählten Filtern."
+      },
+      "errors": {
+        "load": "Die Termine konnten nicht geladen werden. Bitte erneut versuchen.",
+        "network": "Keine Verbindung zum Server. Bitte erneut versuchen.",
+        "forbidden": "Nur der für die Immobilie zuständige Makler kann diese Anfrage bearbeiten.",
+        "invalidState": "Diese Anfrage kann nicht mehr bearbeitet werden.",
+        "slotUnavailable": "Das zugehörige Zeitfenster ist nicht mehr verfügbar.",
+        "notFound": "Dieser Termin wurde nicht gefunden.",
+        "action": "Ihre Entscheidung konnte nicht gespeichert werden. Bitte erneut versuchen."
       }
     }
   }

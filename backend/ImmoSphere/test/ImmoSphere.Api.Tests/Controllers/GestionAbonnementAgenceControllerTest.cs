@@ -86,6 +86,75 @@ public sealed class GestionAbonnementAgenceControllerTest
         Assert.AreEqual(20, json.GetProperty("listingLimit").GetInt32());
     }
 
+    [TestMethod]
+    public async Task GetFormulesShouldReturnAvailablePlans()
+    {
+        _service.Formules =
+        [
+            new FormuleAbonnementDisponible(1, "Découverte (démo)", 30, 5, false),
+            new FormuleAbonnementDisponible(2, "Premium (démo)", 30, 50, true),
+        ];
+
+        var result = await CreateController(UserId).GetFormules(CancellationToken.None);
+
+        var json = JsonSerializer.SerializeToElement(((OkObjectResult)result).Value, WebJson);
+        Assert.AreEqual(2, json.GetArrayLength());
+        Assert.AreEqual("Premium (démo)", json[1].GetProperty("name").GetString());
+        Assert.AreEqual(50, json[1].GetProperty("listingLimit").GetInt32());
+        Assert.IsTrue(json[1].GetProperty("isCurrent").GetBoolean());
+    }
+
+    [TestMethod]
+    public async Task ResilierAbonnementShouldReturnUpdatedCancelledSubscription()
+    {
+        _service.Abonnement = new AbonnementAgence(
+            new SouscriptionAgence("Premium (démo)", 30, new DateOnly(2026, 11, 4), new DateOnly(2027, 11, 4), StatutSouscriptionAgence.Resilie, 2),
+            20,
+            new CapacitesAgence(6, 3));
+
+        var result = await CreateController(UserId).ResilierAbonnement(CancellationToken.None);
+
+        var json = JsonSerializer.SerializeToElement(((OkObjectResult)result).Value, WebJson);
+        Assert.AreEqual("CANCELLED", json.GetProperty("subscription").GetProperty("status").GetString());
+        Assert.AreEqual(20, json.GetProperty("listingLimit").GetInt32());
+    }
+
+    [TestMethod]
+    public async Task ResilierAbonnementWhenAlreadyCancelledShouldReturnConflict()
+    {
+        _service.Erreur = new AbonnementDejaResilieException();
+
+        var result = await CreateController(UserId).ResilierAbonnement(CancellationToken.None);
+
+        AssertError<ConflictObjectResult>(result, ApiErrorCodes.SubscriptionAlreadyCancelled);
+    }
+
+    [TestMethod]
+    public async Task ResilierAbonnementWithoutActivePlanShouldReturnConflict()
+    {
+        _service.Erreur = new AucunAbonnementActifException();
+
+        var result = await CreateController(UserId).ResilierAbonnement(CancellationToken.None);
+
+        AssertError<ConflictObjectResult>(result, ApiErrorCodes.NoActiveSubscription);
+    }
+
+    [TestMethod]
+    public async Task ResilierAbonnementShouldReturnUnauthorizedForbiddenAndNotFound()
+    {
+        var unauth = await CreateController(null).ResilierAbonnement(CancellationToken.None);
+        AssertError<UnauthorizedObjectResult>(unauth, ApiErrorCodes.AuthenticationRequired);
+
+        _service.Erreur = new AgenceManagerRequiredException();
+        var forbidden = (ObjectResult)await CreateController(UserId).ResilierAbonnement(CancellationToken.None);
+        Assert.AreEqual(StatusCodes.Status403Forbidden, forbidden.StatusCode);
+        Assert.AreEqual(ApiErrorCodes.AgenceManagerRequired, ((ApiError)forbidden.Value!).Code);
+
+        _service.Erreur = new AgenceNonRattacheeException();
+        var notFound = await CreateController(UserId).ResilierAbonnement(CancellationToken.None);
+        AssertError<NotFoundObjectResult>(notFound, ApiErrorCodes.AgenceNotFound);
+    }
+
     private static void AssertError<TResult>(IActionResult result, string code)
         where TResult : ObjectResult
     {
@@ -118,7 +187,21 @@ public sealed class GestionAbonnementAgenceControllerTest
             50,
             new CapacitesAgence(6, 3));
 
+        public IReadOnlyList<FormuleAbonnementDisponible> Formules { get; set; } = [];
+
         public Task<AbonnementAgence> GetAbonnementAsync(string identityUserId, CancellationToken cancellationToken)
+        {
+            ReceivedUserId = identityUserId;
+            return Erreur is null ? Task.FromResult(Abonnement) : Task.FromException<AbonnementAgence>(Erreur);
+        }
+
+        public Task<IReadOnlyList<FormuleAbonnementDisponible>> GetFormulesAsync(string identityUserId, CancellationToken cancellationToken)
+        {
+            ReceivedUserId = identityUserId;
+            return Erreur is null ? Task.FromResult(Formules) : Task.FromException<IReadOnlyList<FormuleAbonnementDisponible>>(Erreur);
+        }
+
+        public Task<AbonnementAgence> ResilierAbonnementAsync(string identityUserId, CancellationToken cancellationToken)
         {
             ReceivedUserId = identityUserId;
             return Erreur is null ? Task.FromResult(Abonnement) : Task.FromException<AbonnementAgence>(Erreur);

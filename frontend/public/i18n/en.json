@@ -2027,7 +2027,15 @@
         "plans": "View plans",
         "manage": "Manage my subscription",
         "planOptions": "Change plan options",
-        "unavailable": "Coming soon"
+        "unavailable": "Coming soon",
+        "optionsUnavailable": "No plan or billing options are currently configurable."
+      },
+      "manageMenu": {
+        "cancel": "Cancel subscription",
+        "alreadyCancelled": "Your agency’s subscription is already cancelled.",
+        "noActivePlan": "No active subscription to cancel.",
+        "changePlan": "Change plan",
+        "changePlanUnavailable": "Unavailable online: subscribing and switching plans require payment."
       },
       "loading": "Loading the subscription...",
       "retry": "Try again",
@@ -2037,6 +2045,8 @@
       },
       "plan": {
         "status": "Subscription status: Active",
+        "statusCancelled": "Subscription status: Cancelled",
+        "cancelledDescription": "Your subscription has been cancelled with immediate effect: the default agency listing limit applies, without removing your existing listings.",
         "commitment": "Commitment",
         "renewal": "Renewal",
         "duration": "{{count}}-day plan",
@@ -2046,7 +2056,49 @@
         "since": "Since {{date}}",
         "noDuration": "Duration not specified",
         "endsOn": "Ends on {{date}}",
-        "noEnd": "No end date"
+        "noEnd": "No end date",
+        "cancelledEndsOn": "Cancelled (original end date: {{date}})",
+        "cancelledNoEnd": "Cancelled"
+      },
+      "plansDialog": {
+        "eyebrow": "Professional subscription",
+        "title": "Available plans",
+        "description": "Compare the plans offered to agencies and their listing capacities.",
+        "loading": "Loading plans...",
+        "currentBadge": "Current plan",
+        "durationLabel": "Duration",
+        "limitLabel": "Listing capacity",
+        "listingLimit": "Up to {{count}} simultaneous listings",
+        "listingLimitOne": "Up to {{count}} simultaneous listing",
+        "note": "Subscribing, changing plans, and renewing are not available online.",
+        "close": "Close",
+        "empty": {
+          "title": "No plans available",
+          "description": "No subscription plans are currently registered."
+        },
+        "errors": {
+          "load": "The plans could not be loaded. Please try again.",
+          "network": "Unable to reach the server. Please try again."
+        }
+      },
+      "cancelDialog": {
+        "title": "Cancel subscription?",
+        "description": "You are about to cancel the \"{{planName}}\" plan for your agency.",
+        "consequence": "Cancellation takes effect immediately: your listing quota returns to the default agency limit. No published listings are deleted or unpublished.",
+        "confirm": "Cancel subscription",
+        "cancel": "Keep my plan",
+        "cancelling": "Cancelling...",
+        "errors": {
+          "SUBSCRIPTION_ALREADY_CANCELLED": "Your agency’s subscription is already cancelled.",
+          "NO_ACTIVE_SUBSCRIPTION": "Your agency has no active subscription to cancel.",
+          "network": "Unable to reach the server. Please try again.",
+          "failed": "The subscription could not be cancelled. Please try again."
+        }
+      },
+      "cancelSuccess": {
+        "title": "Subscription cancelled",
+        "description": "Your plan has been cancelled. Existing listings stay online and the default agency limit now applies.",
+        "announcement": "Your agency’s subscription has been cancelled."
       },
       "noPlan": {
         "title": "No active subscription",
@@ -2218,6 +2270,153 @@
       "errors": {
         "load": "Unable to load the listings. Please try again.",
         "network": "Unable to reach the server. Please try again."
+      }
+    },
+    "appointments": {
+      "title": "Appointments",
+      "description": "Review visit requests and organize your agency's appointments.",
+      "untitledProperty": "Untitled property",
+      "pebPrefix": "EPC",
+      "assignedAgent": "Assigned agent",
+      "weekSlots": "{{count}} slots this week",
+      "tableLabel": "Agency appointments",
+      "loading": "Loading appointments...",
+      "retry": "Try again",
+      "tabs": {
+        "label": "Filter appointments by status",
+        "pending": "Pending",
+        "upcoming": "Upcoming",
+        "past": "Past",
+        "cancelled": "Cancelled",
+        "refused": "Refused"
+      },
+      "views": {
+        "label": "View mode",
+        "list": "List view",
+        "calendar": "Calendar view",
+        "calendarUnavailable": "Calendar view will be available soon."
+      },
+      "filters": {
+        "label": "Appointment filters",
+        "propertyLabel": "Filter by property",
+        "allProperties": "All properties ({{count}})",
+        "agentLabel": "Filter by agent",
+        "allAgents": "All agents",
+        "periodLabel": "Filter by period",
+        "allPeriods": "All periods",
+        "thisWeek": "This week",
+        "thisMonth": "This month",
+        "nextMonth": "Next month",
+        "searchLabel": "Search property or visitor",
+        "searchPlaceholder": "Search property, visitor...",
+        "activeSummaryPrefix": "Showing",
+        "activeSummarySuffix": "active slots",
+        "reset": "Reset filters"
+      },
+      "sections": {
+        "priority": "Priority visit requests to review",
+        "upcoming": "Upcoming confirmed visits",
+        "past": "Past visits",
+        "cancelled": "Cancelled visits",
+        "refused": "Refused requests"
+      },
+      "columns": {
+        "property": "Property",
+        "visitor": "Visitor",
+        "dateTime": "Date & time",
+        "agent": "Responsible agent",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "status": {
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "refused": "Refused",
+        "cancelled": "Cancelled",
+        "past": "Past",
+        "expired": "Expired"
+      },
+      "actions": {
+        "addAvailability": "+ Add availability",
+        "availabilityUnavailable": "Availability management will be available soon from this space.",
+        "exportCsv": "Export CSV",
+        "exportUnavailable": "CSV export will be available soon.",
+        "confirm": "Confirm",
+        "refuse": "Refuse",
+        "detail": "Details",
+        "reschedule": "Reschedule",
+        "rescheduleUnavailable": "Rescheduling is available from the responsible agent's personal space.",
+        "cancelUnavailable": "Cancellation is available from the responsible agent's personal space.",
+        "viewProperty": "View property",
+        "reservedToAgent": "Action reserved for the responsible agent ({{name}})."
+      },
+      "relative": {
+        "today": "Today",
+        "tomorrow": "Tomorrow",
+        "inDays": "In {{count}} days",
+        "past": "Past slot"
+      },
+      "pagination": {
+        "rowsPerPage": "Rows per page:",
+        "pageOf": "Page {{page}} of {{totalPages}}",
+        "previous": "Previous page",
+        "next": "Next page"
+      },
+      "drawer": {
+        "treatTitle": "Review visit request",
+        "detailTitle": "Appointment details",
+        "pendingEyebrow": "Request awaiting confirmation",
+        "reference": "Ref. RDV-{{id}}",
+        "sectionVisitor": "Section 01 · Requester / visitor",
+        "email": "Email",
+        "phone": "Mobile phone",
+        "sectionProperty": "Section 02 · Property",
+        "referentAgent": "Responsible agent:",
+        "sectionSlot": "Section 03 · Requested slot",
+        "date": "Date",
+        "time": "Time",
+        "duration": "Fixed duration {{minutes}} min",
+        "modality": "Format",
+        "onSiteVisit": "On-site visit",
+        "directAgent": "Direct agent",
+        "consequencesTitle": "Decision impact",
+        "consequenceConfirmLabel": "By confirming:",
+        "consequenceConfirmText": "the slot moves to \"Confirmed\" status and remains reserved in the agency schedule.",
+        "consequenceRefuseLabel": "By refusing:",
+        "consequenceRefuseText": "the request moves to \"Refused\" status and the availability slot is released.",
+        "confirmCta": "Confirm visit",
+        "refuseCta": "Refuse request",
+        "closeWithoutChanges": "Close without changes",
+        "close": "Close"
+      },
+      "feedback": {
+        "confirmed": "The visit request has been confirmed.",
+        "refused": "The visit request has been refused and the slot released."
+      },
+      "empty": {
+        "title": "No appointments in the agency",
+        "description": "Visit requests and appointments for your agency's agents will appear here."
+      },
+      "emptyPending": {
+        "title": "No pending requests",
+        "description": "All upcoming visit requests for your agency have been processed."
+      },
+      "emptyTable": {
+        "title": "No appointments in this tab",
+        "description": "No appointment currently matches this status."
+      },
+      "noResult": {
+        "title": "No results",
+        "description": "No appointment matches your search or selected filters."
+      },
+      "errors": {
+        "load": "Unable to load appointments. Please try again.",
+        "network": "Unable to reach the server. Please try again.",
+        "forbidden": "Only the agent responsible for the property can process this request.",
+        "invalidState": "This request can no longer be processed.",
+        "slotUnavailable": "The associated time slot is no longer available.",
+        "notFound": "This appointment could not be found.",
+        "action": "Unable to save your decision. Please try again."
       }
     }
   }

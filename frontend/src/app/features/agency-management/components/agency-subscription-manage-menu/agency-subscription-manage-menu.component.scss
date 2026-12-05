@@ -1,0 +1,122 @@
+@use '../../styles/agency-form' as form;
+
+$button-height: 44px;
+$separator-color: #f0edf4;
+
+:host {
+  position: relative;
+  display: inline-flex;
+}
+
+.manage-menu {
+  // Même géométrie que le bouton primaire de la maquette (336:6422, mobile 392:11073).
+  &__trigger {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    min-height: $button-height;
+    padding: 0 20px;
+    border: 0;
+    border-radius: form.$radius;
+    background: form.$primary;
+    color: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    white-space: nowrap;
+    filter: drop-shadow(form.$card-shadow);
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  &__list {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    min-width: 260px;
+    padding: 6px;
+    border: 1px solid $separator-color;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(27, 27, 32, 0.12);
+  }
+
+  &__item {
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: form.$text;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &--danger {
+      color: form.$danger;
+    }
+
+    &:hover:not([aria-disabled='true']) {
+      background: form.$field-background;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+
+      outline-offset: -2px;
+    }
+
+    &[aria-disabled='true'] {
+      color: form.$text-faint;
+      cursor: not-allowed;
+    }
+  }
+
+  &__separator {
+    width: 100%;
+    height: 1px;
+    margin: 4px 0;
+    border: 0;
+    background: $separator-color;
+  }
+
+  &__note {
+    @include form.caption;
+
+    max-width: 260px;
+    margin: 0;
+    padding: 0 12px 8px;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 700px) {
+  .manage-menu {
+    &__trigger {
+      min-height: 0;
+      padding: 10px 24px;
+    }
+
+    &__list {
+      right: auto;
+      left: 0;
+    }
+  }
+}

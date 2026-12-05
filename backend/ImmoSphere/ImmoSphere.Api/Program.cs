@@ -218,6 +218,7 @@ builder.Services.AddScoped<IRattachementAgentRepository, RattachementAgentReposi
 builder.Services.AddScoped<IAvisGestionAgenceRepository, AvisGestionAgenceRepository>();
 builder.Services.AddScoped<IAbonnementAgenceRepository, AbonnementAgenceRepository>();
 builder.Services.AddScoped<IAnnoncesAgenceRepository, AnnoncesAgenceRepository>();
+builder.Services.AddScoped<IRendezVousAgenceRepository, RendezVousAgenceRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
@@ -259,6 +260,7 @@ builder.Services.AddScoped<INotificationEquipeAgence, NotificationEquipeAgenceSe
 builder.Services.AddScoped<IAvisGestionAgenceService, AvisGestionAgenceService>();
 builder.Services.AddScoped<IAbonnementAgenceService, AbonnementAgenceService>();
 builder.Services.AddScoped<IAnnoncesAgenceService, AnnoncesAgenceService>();
+builder.Services.AddScoped<IRendezVousAgenceService, RendezVousAgenceService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION
@@ -345,6 +347,7 @@ await using (var scope = app.Services.CreateAsyncScope())
         {
             await AvisSeeder.SeedDemoAvisAsync(db);
             await VenteSeeder.SeedDemoVentesAsync(db);
+            await RendezVousSeeder.SeedDemoRendezVousAsync(db);
         }
     }
 }

@@ -4,26 +4,29 @@
       <h1>{{ 'agencyManagement.subscription.title' | translate }}</h1>
       <p>{{ 'agencyManagement.subscription.description' | translate }}</p>
     </div>
-    <!-- Consulter et gérer les formules relève de l'UC24, absente de main : boutons visibles mais inactifs. -->
     <div class="agency-subscription__actions">
-      <button type="button" class="agency-subscription__button" aria-disabled="true" aria-describedby="agency-subscription-unavailable">
+      <button #plansButton type="button" class="agency-subscription__button" (click)="openPlansDialog()">
         <img src="icons/agency-subscription/plans.svg" alt="" width="16.5" height="12" />
         {{ 'agencyManagement.subscription.actions.plans' | translate }}
       </button>
-      <button
-        type="button"
-        class="agency-subscription__button agency-subscription__button--primary"
-        aria-disabled="true"
-        aria-describedby="agency-subscription-unavailable"
-      >
-        <img src="icons/agency-subscription/manage.svg" alt="" width="13.5" height="13.5" />
-        {{ 'agencyManagement.subscription.actions.manage' | translate }}
-      </button>
+      <app-agency-subscription-manage-menu
+        [subscriptionStatus]="subscriptionStatus()"
+        [disabled]="loading() || data() === null"
+        (cancelRequested)="askCancellation()"
+      />
     </div>
-    <span id="agency-subscription-unavailable" class="agency-subscription__sr-only">
-      {{ 'agencyManagement.subscription.actions.unavailable' | translate }}
+    <span id="agency-subscription-options-unavailable" class="agency-subscription__sr-only">
+      {{ 'agencyManagement.subscription.actions.optionsUnavailable' | translate }}
     </span>
   </header>
+
+  @if (cancelSucceeded()) {
+    <app-alert
+      titleKey="agencyManagement.subscription.cancelSuccess.title"
+      descriptionKey="agencyManagement.subscription.cancelSuccess.description"
+      tone="success"
+    />
+  }
 
   <div class="agency-subscription__content" aria-live="polite" [attr.aria-busy]="loading()">
     @if (loading()) {
@@ -39,11 +42,23 @@
       <section class="agency-subscription__plan" aria-labelledby="agency-subscription-plan-title">
         <div class="agency-subscription__plan-body">
           @if (plan(); as plan) {
-            <p class="agency-subscription__status">
+            <p
+              class="agency-subscription__status"
+              [class.agency-subscription__status--cancelled]="plan.status === 'CANCELLED'"
+            >
               <span class="agency-subscription__status-dot" aria-hidden="true"></span>
-              {{ 'agencyManagement.subscription.plan.status' | translate }}
+              {{
+                (plan.status === 'CANCELLED'
+                  ? 'agencyManagement.subscription.plan.statusCancelled'
+                  : 'agencyManagement.subscription.plan.status') | translate
+              }}
             </p>
             <h2 id="agency-subscription-plan-title" class="agency-subscription__plan-name">{{ plan.planName }}</h2>
+            @if (plan.status === 'CANCELLED') {
+              <p class="agency-subscription__plan-description">
+                {{ 'agencyManagement.subscription.plan.cancelledDescription' | translate }}
+              </p>
+            }
             <dl class="agency-subscription__facts">
               <div class="agency-subscription__fact">
                 <img src="icons/agency-subscription/commitment.svg" alt="" width="31" height="37.6667" />
@@ -67,8 +82,14 @@
             <p class="agency-subscription__plan-description">{{ 'agencyManagement.subscription.noPlan.description' | translate }}</p>
           }
         </div>
+        <!-- Aucune option de formule ou de facturation n'existe dans le modèle : action visible mais inactive. -->
         <div class="agency-subscription__plan-action">
-          <button type="button" class="agency-subscription__button" aria-disabled="true" aria-describedby="agency-subscription-unavailable">
+          <button
+            type="button"
+            class="agency-subscription__button"
+            aria-disabled="true"
+            aria-describedby="agency-subscription-options-unavailable"
+          >
             <img src="icons/agency-subscription/plan-options.svg" alt="" width="13.5" height="12" />
             {{ 'agencyManagement.subscription.actions.planOptions' | translate }}
           </button>
@@ -79,3 +100,36 @@
     }
   </div>
 </div>
+
+<p class="agency-subscription__sr-only" role="status" aria-live="polite">
+  @if (announcementKey(); as key) {
+    {{ key | translate }}
+  }
+</p>
+
+@if (plansDialogOpen()) {
+  <app-agency-subscription-plans-dialog (closed)="closePlansDialog()" />
+}
+
+<app-confirm-dialog
+  variant="danger"
+  titleKey="agencyManagement.subscription.cancelDialog.title"
+  descriptionKey="agencyManagement.subscription.cancelDialog.description"
+  confirmLabelKey="agencyManagement.subscription.cancelDialog.confirm"
+  cancelLabelKey="agencyManagement.subscription.cancelDialog.cancel"
+  loadingLabelKey="agencyManagement.subscription.cancelDialog.cancelling"
+  [open]="cancelDialogOpen()"
+  [descriptionParams]="cancelDialogParams()"
+  [loading]="cancelling()"
+  (confirmed)="confirmCancellation()"
+  (cancelled)="closeCancelDialog()"
+>
+  <p class="agency-subscription__dialog-note">
+    {{ 'agencyManagement.subscription.cancelDialog.consequence' | translate }}
+  </p>
+  @if (cancelErrorKey(); as key) {
+    <div class="agency-subscription__dialog-error" role="alert">
+      <app-alert [titleKey]="key" tone="danger" />
+    </div>
+  }
+</app-confirm-dialog>

@@ -1,0 +1,252 @@
+<app-drawer
+  class="appointment-drawer"
+  [open]="true"
+  side="end"
+  [titleKey]="titleKey()"
+  [closeDisabled]="submitting()"
+  (closeRequested)="onClose()"
+>
+  <span drawer-eyebrow class="appointment-drawer__pill" [class]="'appointment-drawer__pill--' + badge().modifier">
+    <span class="appointment-drawer__pill-dot" aria-hidden="true"></span>
+    {{
+      (pending() ? 'agencyManagement.appointments.drawer.pendingEyebrow' : badge().key) | translate
+    }}
+  </span>
+
+  <p modal-description class="appointment-drawer__reference">
+    {{ 'agencyManagement.appointments.drawer.reference' | translate: { id: appointment().id } }}
+  </p>
+
+  <div class="appointment-drawer__body">
+    @if (errorKey(); as key) {
+      <div role="alert">
+        <app-alert [titleKey]="key" tone="danger" />
+      </div>
+    }
+
+    <section class="appointment-drawer__section" aria-labelledby="drawer-visitor-heading">
+      <h3 id="drawer-visitor-heading" class="appointment-drawer__section-title">
+        {{ 'agencyManagement.appointments.drawer.sectionVisitor' | translate }}
+      </h3>
+      <div class="appointment-drawer__card">
+        <div class="appointment-drawer__visitor-head">
+          <span class="appointment-drawer__avatar" aria-hidden="true">{{ clientInitials() }}</span>
+          <div class="appointment-drawer__visitor-meta">
+            <p class="appointment-drawer__visitor-name">{{ clientName() }}</p>
+          </div>
+        </div>
+
+        @if (appointment().client.email || appointment().client.phone) {
+          <div class="appointment-drawer__contacts">
+            @if (appointment().client.email; as email) {
+              <a class="appointment-drawer__contact" [href]="'mailto:' + email">
+                <img src="icons/agency-appointments/mail.svg" alt="" width="15" height="12" />
+                <span class="appointment-drawer__contact-text">
+                  <span class="appointment-drawer__contact-label">
+                    {{ 'agencyManagement.appointments.drawer.email' | translate }}
+                  </span>
+                  <span class="appointment-drawer__contact-value">{{ email }}</span>
+                </span>
+              </a>
+            }
+            @if (appointment().client.phone; as phone) {
+              <a class="appointment-drawer__contact" [href]="'tel:' + phone">
+                <img src="icons/agency-appointments/phone.svg" alt="" width="13.5" height="13.5" />
+                <span class="appointment-drawer__contact-text">
+                  <span class="appointment-drawer__contact-label">
+                    {{ 'agencyManagement.appointments.drawer.phone' | translate }}
+                  </span>
+                  <span class="appointment-drawer__contact-value">{{ phone }}</span>
+                </span>
+              </a>
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="appointment-drawer__section" aria-labelledby="drawer-property-heading">
+      <h3 id="drawer-property-heading" class="appointment-drawer__section-title">
+        {{ 'agencyManagement.appointments.drawer.sectionProperty' | translate }}
+      </h3>
+      <div class="appointment-drawer__property-card">
+        <div class="appointment-drawer__thumb">
+          @if (imageSrc(); as src) {
+            <img [src]="src" alt="" />
+          }
+          @if (appointment().property.peb; as peb) {
+            <span class="appointment-drawer__peb">
+              {{ 'agencyManagement.appointments.pebPrefix' | translate }} {{ peb }}
+            </span>
+          }
+        </div>
+
+        <div class="appointment-drawer__property-details">
+          <div class="appointment-drawer__property-top">
+            <h4 class="appointment-drawer__property-title">
+              {{ appointment().property.title || ('agencyManagement.appointments.untitledProperty' | translate) }}
+            </h4>
+            @if (price(); as amount) {
+              <span class="appointment-drawer__property-price">{{ amount }}</span>
+            }
+          </div>
+
+          @if (address()) {
+            <p class="appointment-drawer__property-address">
+              <img src="icons/agency-appointments/location.svg" alt="" width="10.667" height="13.333" />
+              <span>{{ address() }}</span>
+            </p>
+          }
+
+          <div class="appointment-drawer__agent-tag">
+            <span class="appointment-drawer__agent-initials" aria-hidden="true">{{ agentInitials() }}</span>
+            <p class="appointment-drawer__agent-text">
+              {{ 'agencyManagement.appointments.drawer.referentAgent' | translate }}
+              <strong>{{ agentName() }}</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="appointment-drawer__section" aria-labelledby="drawer-slot-heading">
+      <h3 id="drawer-slot-heading" class="appointment-drawer__section-title">
+        {{ 'agencyManagement.appointments.drawer.sectionSlot' | translate }}
+      </h3>
+      <div class="appointment-drawer__slot-grid">
+        <div class="appointment-drawer__slot-card">
+          <span class="appointment-drawer__slot-label">
+            <img src="icons/agency-appointments/drawer-date.svg" alt="" width="10.5" height="11.667" />
+            {{ 'agencyManagement.appointments.drawer.date' | translate }}
+          </span>
+          <span class="appointment-drawer__slot-value">{{ shortDate() }}</span>
+          <span class="appointment-drawer__slot-sub">
+            {{ relativeDay().key | translate: relativeDay().params }}
+          </span>
+        </div>
+
+        <div class="appointment-drawer__slot-card">
+          <span class="appointment-drawer__slot-label">
+            <img src="icons/agency-appointments/drawer-time.svg" alt="" width="11.667" height="11.667" />
+            {{ 'agencyManagement.appointments.drawer.time' | translate }}
+          </span>
+          <span class="appointment-drawer__slot-value">{{ timeRange() }}</span>
+          @if (appointment().durationMinutes; as minutes) {
+            <span class="appointment-drawer__slot-sub">
+              {{ 'agencyManagement.appointments.drawer.duration' | translate: { minutes } }}
+            </span>
+          }
+        </div>
+
+        <div class="appointment-drawer__slot-card">
+          <span class="appointment-drawer__slot-label">
+            <img src="icons/agency-appointments/drawer-modality.svg" alt="" width="10.5" height="10.5" />
+            {{ 'agencyManagement.appointments.drawer.modality' | translate }}
+          </span>
+          <span class="appointment-drawer__slot-value">
+            {{ 'agencyManagement.appointments.drawer.onSiteVisit' | translate }}
+          </span>
+          <span class="appointment-drawer__slot-sub appointment-drawer__slot-sub--green">
+            {{ 'agencyManagement.appointments.drawer.directAgent' | translate }}
+          </span>
+        </div>
+      </div>
+    </section>
+
+    @if (pending()) {
+      <section class="appointment-drawer__consequences" aria-labelledby="drawer-consequences-heading">
+        <div class="appointment-drawer__consequences-head">
+          <img src="icons/agency-appointments/info.svg" alt="" width="15" height="15" />
+          <h3 id="drawer-consequences-heading" class="appointment-drawer__consequences-title">
+            {{ 'agencyManagement.appointments.drawer.consequencesTitle' | translate }}
+          </h3>
+        </div>
+
+        @if (!treatable()) {
+          <p class="appointment-drawer__consequences-notice">
+            {{ 'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() } }}
+          </p>
+        }
+
+        <ul class="appointment-drawer__consequences-list">
+          <li>
+            <img src="icons/agency-appointments/consequence-confirm.svg" alt="" width="14.467" height="16.467" />
+            <p>
+              <strong>{{ 'agencyManagement.appointments.drawer.consequenceConfirmLabel' | translate }}</strong>
+              {{ 'agencyManagement.appointments.drawer.consequenceConfirmText' | translate }}
+            </p>
+          </li>
+          <li>
+            <img src="icons/agency-appointments/consequence-refuse.svg" alt="" width="14.467" height="16.467" />
+            <p>
+              <strong>{{ 'agencyManagement.appointments.drawer.consequenceRefuseLabel' | translate }}</strong>
+              {{ 'agencyManagement.appointments.drawer.consequenceRefuseText' | translate }}
+            </p>
+          </li>
+        </ul>
+      </section>
+    }
+  </div>
+
+  <div drawer-footer class="appointment-drawer__footer">
+    @if (pending()) {
+      <div class="appointment-drawer__cta-row">
+        @if (treatable()) {
+          <button
+            type="button"
+            class="appointment-drawer__btn appointment-drawer__btn--confirm"
+            [disabled]="submitting()"
+            data-drawer-initial-focus
+            (click)="onConfirm()"
+          >
+            <img src="icons/agency-appointments/confirm-visit.svg" alt="" width="15" height="16.667" />
+            <span>{{ 'agencyManagement.appointments.drawer.confirmCta' | translate }}</span>
+          </button>
+          <button
+            type="button"
+            class="appointment-drawer__btn appointment-drawer__btn--refuse"
+            [disabled]="submitting()"
+            (click)="onRefuse()"
+          >
+            <img src="icons/agency-appointments/refuse-visit.svg" alt="" width="10.5" height="10.5" />
+            <span>{{ 'agencyManagement.appointments.drawer.refuseCta' | translate }}</span>
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="appointment-drawer__btn appointment-drawer__btn--confirm"
+            aria-disabled="true"
+            [attr.aria-label]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
+            [title]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
+          >
+            <img src="icons/agency-appointments/confirm-visit.svg" alt="" width="15" height="16.667" />
+            <span>{{ 'agencyManagement.appointments.drawer.confirmCta' | translate }}</span>
+          </button>
+          <button
+            type="button"
+            class="appointment-drawer__btn appointment-drawer__btn--refuse"
+            aria-disabled="true"
+            [attr.aria-label]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
+            [title]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
+          >
+            <img src="icons/agency-appointments/refuse-visit.svg" alt="" width="10.5" height="10.5" />
+            <span>{{ 'agencyManagement.appointments.drawer.refuseCta' | translate }}</span>
+          </button>
+        }
+      </div>
+    }
+
+    <button
+      type="button"
+      class="appointment-drawer__close-link"
+      [disabled]="submitting()"
+      (click)="onClose()"
+    >
+      {{
+        (pending()
+          ? 'agencyManagement.appointments.drawer.closeWithoutChanges'
+          : 'agencyManagement.appointments.drawer.close') | translate
+      }}
+    </button>
+  </div>
+</app-drawer>

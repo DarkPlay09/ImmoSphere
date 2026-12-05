@@ -1,0 +1,228 @@
+@use '../../styles/agency-form' as form;
+
+// Même habillage de modale que l'UC27 (agency-add-agent-dialog) : liseré violet 6 px, rayon 16 px.
+$current-badge-bg: #ecfdf5;
+$current-badge-dot: #059669;
+$current-badge-text: #047857;
+$card-border: #e7e1ee;
+
+:host {
+  --modal-custom-width: 580px;
+  --modal-top-border: 6px solid #{form.$primary};
+  --modal-radius: 16px;
+  --modal-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --modal-backdrop: rgba(15, 23, 42, 0.45);
+  --modal-backdrop-blur: 4px;
+  --modal-header-padding: 24px 24px 16px;
+  --modal-header-border: 0;
+  --modal-identity-gap: 4px;
+  --modal-title-size: 24px;
+  --modal-title-line-height: 32px;
+  --modal-title-letter-spacing: -0.6px;
+  --modal-close-size: 36px;
+  --modal-close-radius: 9999px;
+  --modal-close-background: #{form.$field-background};
+  --modal-content-padding: 8px 24px;
+  --modal-footer-margin: 16px;
+  --modal-footer-border: 0;
+  --modal-footer-background: #{form.$field-background};
+  --modal-footer-gap: 8px;
+  --modal-mobile-margin: 24px;
+  --modal-mobile-header-padding: 24px 24px 16px;
+  --modal-mobile-content-padding: 8px 24px;
+  --modal-mobile-footer-padding: 16px 24px;
+  --modal-mobile-title-size: 22px;
+  --modal-mobile-title-line-height: 28px;
+
+  display: contents;
+}
+
+.plans-dialog {
+  &__eyebrow {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    color: form.$primary;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: form.$primary;
+  }
+
+  &__description {
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-family: Manrope, Inter, sans-serif;
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid $card-border;
+    border-radius: 12px;
+    background: #ffffff;
+
+    &--current {
+      border-color: form.$primary;
+      background: form.$field-background;
+    }
+  }
+
+  &__card-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__card-name {
+    margin: 0;
+    color: form.$text;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+  }
+
+  &__badge {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: $current-badge-bg;
+    color: $current-badge-text;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.275px;
+  }
+
+  &__badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: $current-badge-dot;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+  }
+
+  &__fact {
+    padding: 8px 12px;
+    border-radius: form.$radius;
+    background: #ffffff;
+
+    dt {
+      @include form.caption;
+      letter-spacing: 0.55px;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 2px 0 0;
+      @include form.label;
+    }
+  }
+
+  &__card:not(&__card--current) &__fact {
+    background: form.$field-background;
+  }
+
+  &__note {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: form.$radius;
+    background: form.$field-background;
+    color: form.$text-muted;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+
+    img {
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+  }
+
+  &__button {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    border: 0;
+    border-radius: form.$radius;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+
+    &--retry {
+      background: form.$readonly-background;
+      color: form.$text;
+    }
+
+    &--primary {
+      background: form.$primary;
+      color: #ffffff;
+      filter: drop-shadow(form.$card-shadow);
+    }
+  }
+}
+
+@media (max-width: 520px) {
+  .plans-dialog {
+    &__facts {
+      grid-template-columns: 1fr;
+    }
+  }
+}

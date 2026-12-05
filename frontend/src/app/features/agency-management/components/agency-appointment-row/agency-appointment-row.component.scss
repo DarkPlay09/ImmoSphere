@@ -1,0 +1,227 @@
+@use '../../styles/agency-form' as form;
+
+// Ligne du tableau des rendez-vous (maquette 336:4008).
+$row-border: #f0edf4;
+$confirmed-text: #696551;
+$danger-bg: #ffdad6;
+$danger-text: #93000a;
+$past-bg: #eae7ee;
+
+:host {
+  border-top: 1px solid $row-border;
+  background: #ffffff;
+}
+
+.appointment-row {
+  &__cell {
+    padding: 18px 14px;
+    vertical-align: middle;
+    font-weight: 400;
+
+    &--property {
+      padding-left: 16px;
+      text-align: start;
+    }
+
+    &--center {
+      text-align: center;
+    }
+
+    &--end {
+      padding-right: 16px;
+      text-align: end;
+    }
+  }
+
+  &__property {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__photo {
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: form.$radius;
+    background: form.$readonly-background;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__identity {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__title {
+    overflow: hidden;
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__subtitle {
+    overflow: hidden;
+    color: form.$text-faint;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__visitor {
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__date {
+    display: block;
+    color: form.$primary;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__time {
+    display: block;
+    color: form.$text-muted;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+    white-space: nowrap;
+  }
+
+  &__agent {
+    color: form.$text;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__status {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+    white-space: nowrap;
+
+    &--confirmed {
+      background: form.$chip-background;
+      color: $confirmed-text;
+
+      .appointment-row__dot {
+        background: form.$primary-container;
+      }
+    }
+
+    &--pending {
+      background: form.$chip-background;
+      color: form.$chip-text;
+
+      .appointment-row__dot {
+        background: #635f4b;
+      }
+    }
+
+    &--refused,
+    &--cancelled {
+      background: $danger-bg;
+      color: $danger-text;
+
+      .appointment-row__dot {
+        background: $danger-text;
+      }
+    }
+
+    &--past {
+      background: $past-bg;
+      color: form.$text-muted;
+
+      .appointment-row__dot {
+        background: form.$text-faint;
+      }
+    }
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+  }
+
+  &__actions {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  &__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    font: inherit;
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &--detail {
+      color: form.$primary;
+      font-weight: 600;
+
+      &:hover {
+        background: form.$field-background;
+      }
+    }
+
+    &--muted {
+      color: form.$text-muted;
+      font-weight: 500;
+    }
+
+    &--icon {
+      padding: 4px 6px;
+    }
+
+    &[aria-disabled='true'] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+}

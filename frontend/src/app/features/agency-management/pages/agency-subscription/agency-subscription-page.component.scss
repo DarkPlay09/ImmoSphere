@@ -7,6 +7,9 @@ $secondary-background: #f0edf4;
 $status-background: #ecfdf5;
 $status-dot: #059669;
 $status-text: #047857;
+$status-cancelled-background: #fef2f2;
+$status-cancelled-dot: #ba1a1a;
+$status-cancelled-text: #93000a;
 $button-height: 44px;
 
 .agency-subscription {
@@ -139,6 +142,15 @@ $button-height: 44px;
     font-weight: 600;
     line-height: 16px;
     letter-spacing: 0.275px;
+
+    &--cancelled {
+      background: $status-cancelled-background;
+      color: $status-cancelled-text;
+
+      .agency-subscription__status-dot {
+        background: $status-cancelled-dot;
+      }
+    }
   }
 
   &__status-dot {
@@ -214,6 +226,20 @@ $button-height: 44px;
 
   &__sr-only {
     @include form.visually-hidden;
+  }
+
+  &__dialog-note {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: form.$radius;
+    background: form.$field-background;
+    color: form.$text-muted;
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  &__dialog-error {
+    margin-top: 12px;
   }
 }
 

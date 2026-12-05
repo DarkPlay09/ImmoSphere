@@ -1,0 +1,273 @@
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { TranslatePipe } from '@ngx-translate/core';
+import { Observable, Subject, catchError, debounceTime, distinctUntilChanged, forkJoin, map, of, switchMap, tap } from 'rxjs';
+
+import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
+import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
+import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
+import { AgencyAppointmentDrawerComponent } from '../../components/agency-appointment-drawer/agency-appointment-drawer.component';
+import { AgencyAppointmentRequestCardComponent } from '../../components/agency-appointment-request-card/agency-appointment-request-card.component';
+import { AgencyAppointmentRowComponent } from '../../components/agency-appointment-row/agency-appointment-row.component';
+import { AgencyAppointmentsFiltersComponent } from '../../components/agency-appointments-filters/agency-appointments-filters.component';
+import {
+  AGENCY_APPOINTMENTS_PAGE_SIZE,
+  AGENCY_APPOINTMENTS_PENDING_LIMIT,
+  AgencyAppointmentsService,
+} from '../../data-access/agency-appointments.service';
+import { AgencyTeamService } from '../../data-access/agency-team.service';
+import {
+  AgencyAppointmentItem,
+  AgencyAppointmentPeriod,
+  AgencyAppointmentTab,
+  AgencyAppointmentsCounts,
+  AgencyAppointmentsFilters,
+  AgencyAppointmentsOption,
+  AgencyAppointmentsPage,
+  DEFAULT_AGENCY_APPOINTMENTS_FILTERS,
+} from '../../models/agency-appointments.model';
+import { pageCount } from '../agency-listings/agency-listings-view';
+import { memberFullName } from '../agency-team/agency-team-view';
+import {
+  canTreatAppointment,
+  hasActiveAppointmentFilters,
+  loadErrorKey,
+  tableSectionTitleKey,
+  treatmentErrorKey,
+} from './agency-appointments-view';
+
+/** Délai après la dernière frappe avant d'interroger l'API. */
+export const APPOINTMENTS_SEARCH_DEBOUNCE_MS = 300;
+
+interface LoadedAppointments {
+  pendingItems: AgencyAppointmentItem[];
+  tablePage: AgencyAppointmentsPage;
+}
+
+type AppointmentsResult = { data: LoadedAppointments } | { errorKey: string };
+
+const NO_COUNTS: AgencyAppointmentsCounts = {
+  pending: 0,
+  upcoming: 0,
+  past: 0,
+  cancelled: 0,
+  refused: 0,
+  upcomingThisWeek: 0,
+};
+
+/**
+ * Demandes de visite et rendez-vous de l'agence (UC26, US 26.4 et 26.5, maquettes 336:3735 et 392:8403).
+ * L'onglet « À traiter » affiche les demandes prioritaires en cartes et les visites confirmées dans le tableau ;
+ * les autres onglets filtrent le tableau côté API.
+ */
+@Component({
+  selector: 'app-agency-appointments-page',
+  standalone: true,
+  imports: [
+    TranslatePipe,
+    AlertComponent,
+    EmptyStateComponent,
+    LoadingStateComponent,
+    AgencyAppointmentsFiltersComponent,
+    AgencyAppointmentRequestCardComponent,
+    AgencyAppointmentRowComponent,
+    AgencyAppointmentDrawerComponent,
+  ],
+  templateUrl: './agency-appointments-page.component.html',
+  styleUrl: './agency-appointments-page.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AgencyAppointmentsPageComponent {
+  private readonly api = inject(AgencyAppointmentsService);
+  private readonly team = inject(AgencyTeamService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  readonly pageSize = AGENCY_APPOINTMENTS_PAGE_SIZE;
+  readonly agents = toSignal(
+    this.team.getTeam({ query: '', role: null }).pipe(
+      map((members): AgencyAppointmentsOption[] =>
+        members.map((member) => ({ id: member.id, label: memberFullName(member) })),
+      ),
+      catchError(() => of<AgencyAppointmentsOption[]>([])),
+    ),
+    { initialValue: [] },
+  );
+
+  readonly queryText = signal('');
+  readonly filters = signal<AgencyAppointmentsFilters>(DEFAULT_AGENCY_APPOINTMENTS_FILTERS);
+  readonly loading = signal(true);
+  readonly loaded = signal<LoadedAppointments | null>(null);
+  readonly errorKey = signal<string | null>(null);
+
+  readonly selectedAppointment = signal<AgencyAppointmentItem | null>(null);
+  readonly actionBusyId = signal<number | null>(null);
+  readonly actionSuccessKey = signal<string | null>(null);
+  readonly actionErrorKey = signal<string | null>(null);
+
+  readonly pendingItems = computed(() => this.loaded()?.pendingItems ?? []);
+  readonly tableItems = computed(() => this.loaded()?.tablePage.items ?? []);
+  readonly tableTotal = computed(() => this.loaded()?.tablePage.total ?? 0);
+  readonly totalPages = computed(() => pageCount(this.tableTotal(), this.pageSize));
+  readonly counts = computed(() => this.loaded()?.tablePage.counts ?? NO_COUNTS);
+  readonly properties = computed(() => this.loaded()?.tablePage.properties ?? []);
+  readonly showPrioritySection = computed(() => this.filters().tab === 'A_TRAITER');
+  readonly showWeekBadge = computed(() => this.filters().tab === 'A_TRAITER' || this.filters().tab === 'A_VENIR');
+  readonly tableTitleKey = computed(() => tableSectionTitleKey(this.filters().tab));
+  readonly filtered = computed(() => hasActiveAppointmentFilters(this.filters()));
+  readonly isCompletelyEmpty = computed(
+    () =>
+      !this.loading() &&
+      this.errorKey() === null &&
+      this.tableItems().length === 0 &&
+      (!this.showPrioritySection() || this.pendingItems().length === 0),
+  );
+
+  private readonly typedQueries = new Subject<string>();
+  private readonly attempt = signal(0);
+  private readonly request = computed(() => ({ filters: this.filters(), attempt: this.attempt() }));
+
+  constructor() {
+    this.typedQueries
+      .pipe(debounceTime(APPOINTMENTS_SEARCH_DEBOUNCE_MS), distinctUntilChanged(), takeUntilDestroyed())
+      .subscribe((query) => this.updateFilters({ query: query.trim() }));
+
+    toObservable(this.request)
+      .pipe(
+        tap(() => this.startLoading()),
+        switchMap(({ filters }) => this.load(filters)),
+        takeUntilDestroyed(),
+      )
+      .subscribe((result) => this.showResult(result));
+  }
+
+  onTabChange(tab: AgencyAppointmentTab): void {
+    this.updateFilters({ tab });
+  }
+
+  onPropertyChange(propertyId: number | null): void {
+    this.updateFilters({ propertyId });
+  }
+
+  onAgentChange(agentId: number | null): void {
+    this.updateFilters({ agentId });
+  }
+
+  onPeriodChange(period: AgencyAppointmentPeriod | null): void {
+    this.updateFilters({ period });
+  }
+
+  onQueryChange(query: string): void {
+    this.queryText.set(query);
+    this.typedQueries.next(query);
+  }
+
+  onResetFilters(): void {
+    this.queryText.set('');
+    this.filters.update((current) => ({ ...DEFAULT_AGENCY_APPOINTMENTS_FILTERS, tab: current.tab }));
+  }
+
+  goToPage(page: number): void {
+    if (page >= 1 && page <= this.totalPages() && page !== this.filters().page) {
+      this.filters.update((current) => ({ ...current, page }));
+    }
+  }
+
+  retry(): void {
+    this.attempt.update((value) => value + 1);
+  }
+
+  openDrawer(appointment: AgencyAppointmentItem): void {
+    this.actionErrorKey.set(null);
+    this.selectedAppointment.set(appointment);
+  }
+
+  closeDrawer(): void {
+    if (this.actionBusyId() === null) {
+      this.selectedAppointment.set(null);
+      this.actionErrorKey.set(null);
+    }
+  }
+
+  onConfirmAppointment(appointment: AgencyAppointmentItem): void {
+    this.treatAppointment(appointment, true);
+  }
+
+  onRefuseAppointment(appointment: AgencyAppointmentItem): void {
+    this.treatAppointment(appointment, false);
+  }
+
+  private treatAppointment(appointment: AgencyAppointmentItem, accept: boolean): void {
+    if (this.actionBusyId() !== null || !canTreatAppointment(appointment)) {
+      return;
+    }
+
+    this.actionBusyId.set(appointment.id);
+    this.actionErrorKey.set(null);
+    this.actionSuccessKey.set(null);
+
+    const call$ = accept
+      ? this.api.acceptAppointment(appointment.id)
+      : this.api.refuseAppointment(appointment.id);
+
+    call$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: () => {
+        this.actionBusyId.set(null);
+        this.selectedAppointment.set(null);
+        this.actionSuccessKey.set(
+          accept
+            ? 'agencyManagement.appointments.feedback.confirmed'
+            : 'agencyManagement.appointments.feedback.refused',
+        );
+        this.retry();
+      },
+      error: (error: unknown) => {
+        this.actionBusyId.set(null);
+        this.actionErrorKey.set(treatmentErrorKey(error));
+      },
+    });
+  }
+
+  private updateFilters(change: Partial<AgencyAppointmentsFilters>): void {
+    this.filters.update((current) => ({ ...current, ...change, page: 1 }));
+  }
+
+  private load(filters: AgencyAppointmentsFilters): Observable<AppointmentsResult> {
+    const request$ =
+      filters.tab === 'A_TRAITER'
+        ? forkJoin({
+            pending: this.api.getAppointments(filters, {
+              tab: 'A_TRAITER',
+              page: 1,
+              pageSize: AGENCY_APPOINTMENTS_PENDING_LIMIT,
+            }),
+            tablePage: this.api.getAppointments(filters, {
+              tab: 'A_VENIR',
+              page: filters.page,
+              pageSize: this.pageSize,
+            }),
+          }).pipe(map(({ pending, tablePage }): LoadedAppointments => ({ pendingItems: pending.items, tablePage })))
+        : this.api
+            .getAppointments(filters)
+            .pipe(map((tablePage): LoadedAppointments => ({ pendingItems: [], tablePage })));
+
+    return request$.pipe(
+      map((data): AppointmentsResult => ({ data })),
+      catchError((error: unknown) => of<AppointmentsResult>({ errorKey: loadErrorKey(error) })),
+    );
+  }
+
+  private startLoading(): void {
+    this.loading.set(true);
+    this.errorKey.set(null);
+  }
+
+  private showResult(result: AppointmentsResult): void {
+    this.loading.set(false);
+    if ('errorKey' in result) {
+      this.errorKey.set(result.errorKey);
+      this.loaded.set(null);
+    } else {
+      this.loaded.set(result.data);
+    }
+  }
+}

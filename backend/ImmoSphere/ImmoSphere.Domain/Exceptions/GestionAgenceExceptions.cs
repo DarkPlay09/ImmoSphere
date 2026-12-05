@@ -46,3 +46,21 @@ public class ProfilAgenceInvalideException : Exception
         Regle = regle;
     }
 }
+
+/// <summary>La souscription de l'agence a déjà été résiliée.</summary>
+public class AbonnementDejaResilieException : Exception
+{
+    public AbonnementDejaResilieException()
+        : base("L'abonnement de l'agence est déjà résilié.")
+    {
+    }
+}
+
+/// <summary>L'agence ne dispose d'aucun abonnement actif à résilier.</summary>
+public class AucunAbonnementActifException : Exception
+{
+    public AucunAbonnementActifException()
+        : base("Aucun abonnement actif n'est associé à cette agence.")
+    {
+    }
+}

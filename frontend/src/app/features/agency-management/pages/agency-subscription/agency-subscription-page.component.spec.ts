@@ -4,9 +4,20 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 
 import { AgencySubscriptionService } from '../../data-access/agency-subscription.service';
-import { AgencySubscription, AgencySubscriptionPlan } from '../../models/agency-subscription.model';
+import {
+  AgencyAvailablePlan,
+  AgencySubscription,
+  AgencySubscriptionPlan,
+} from '../../models/agency-subscription.model';
 import { AgencySubscriptionPageComponent } from './agency-subscription-page.component';
-import { commitmentText, formatPlanDate, renewalText, usagePercent } from './agency-subscription-view';
+import {
+  cancelErrorKey,
+  commitmentText,
+  formatPlanDate,
+  planDurationText,
+  renewalText,
+  usagePercent,
+} from './agency-subscription-view';
 
 const PLAN: AgencySubscriptionPlan = {
   status: 'ACTIVE',
@@ -16,6 +27,11 @@ const PLAN: AgencySubscriptionPlan = {
   endDate: '2027-01-15',
 };
 
+const CANCELLED_PLAN: AgencySubscriptionPlan = {
+  ...PLAN,
+  status: 'CANCELLED',
+};
+
 const SUBSCRIPTION: AgencySubscription = {
   subscription: PLAN,
   listingLimit: 50,
@@ -23,9 +39,24 @@ const SUBSCRIPTION: AgencySubscription = {
   agentsCount: 3,
 };
 
+const CANCELLED_SUBSCRIPTION: AgencySubscription = {
+  ...SUBSCRIPTION,
+  subscription: CANCELLED_PLAN,
+  listingLimit: 20,
+};
+
+const AVAILABLE_PLANS: AgencyAvailablePlan[] = [
+  { id: 1, name: 'Découverte (démo)', durationDays: 30, listingLimit: 5, isCurrent: false },
+  { id: 2, name: 'Premium', durationDays: 365, listingLimit: 50, isCurrent: true },
+];
+
 describe('AgencySubscriptionPageComponent', () => {
   let fixture: ComponentFixture<AgencySubscriptionPageComponent>;
-  let api: { getSubscription: ReturnType<typeof vi.fn> };
+  let api: {
+    getSubscription: ReturnType<typeof vi.fn>;
+    getPlans: ReturnType<typeof vi.fn>;
+    cancelSubscription: ReturnType<typeof vi.fn>;
+  };
 
   const element = (): HTMLElement => fixture.nativeElement as HTMLElement;
   const render = async (): Promise<void> => {
@@ -35,7 +66,11 @@ describe('AgencySubscriptionPageComponent', () => {
   };
 
   beforeEach(() => {
-    api = { getSubscription: vi.fn(() => of(SUBSCRIPTION)) };
+    api = {
+      getSubscription: vi.fn(() => of(SUBSCRIPTION)),
+      getPlans: vi.fn(() => of(AVAILABLE_PLANS)),
+      cancelSubscription: vi.fn(() => of(CANCELLED_SUBSCRIPTION)),
+    };
     TestBed.configureTestingModule({
       imports: [AgencySubscriptionPageComponent],
       providers: [provideTranslateService(), { provide: AgencySubscriptionService, useValue: api }],
@@ -64,15 +99,75 @@ describe('AgencySubscriptionPageComponent', () => {
     expect(element().textContent).toContain('agencyManagement.subscription.team.value');
   });
 
-  it('laisse les actions de l’UC24 visibles mais inactives', async () => {
+  it('garde « Modifier les options de formule » visible mais inactif', async () => {
     await render();
-    const buttons = Array.from(element().querySelectorAll<HTMLButtonElement>('.agency-subscription__button'));
+    const optionsButton = element().querySelector<HTMLButtonElement>('.agency-subscription__plan-action button')!;
 
-    expect(buttons.length).toBe(3);
-    for (const button of buttons) {
-      expect(button.getAttribute('aria-disabled')).toBe('true');
-      expect(button.getAttribute('aria-describedby')).toBe('agency-subscription-unavailable');
-    }
+    expect(optionsButton.getAttribute('aria-disabled')).toBe('true');
+    expect(optionsButton.getAttribute('aria-describedby')).toBe('agency-subscription-options-unavailable');
+  });
+
+  it('ouvre le catalogue des formules et repère la formule actuelle', async () => {
+    await render();
+    const plansButton = element().querySelector<HTMLButtonElement>('.agency-subscription__actions > button')!;
+    plansButton.click();
+    await render();
+
+    expect(api.getPlans).toHaveBeenCalledTimes(1);
+    const cards = element().querySelectorAll('.plans-dialog__card');
+    expect(cards.length).toBe(2);
+    expect(element().querySelector('.plans-dialog__card--current')?.textContent).toContain('Premium');
+    expect(element().querySelector('.plans-dialog__badge')).not.toBeNull();
+  });
+
+  it('demande confirmation avant de résilier puis met la page à jour à l’état résilié', async () => {
+    await render();
+
+    // Ouvre le menu « Gérer mon abonnement » et clique « Résilier l'abonnement ».
+    element().querySelector<HTMLButtonElement>('.manage-menu__trigger')!.click();
+    await render();
+    const menuItems = element().querySelectorAll<HTMLButtonElement>('[role="menuitem"]');
+    expect(menuItems.length).toBe(2);
+    expect(menuItems[1].getAttribute('aria-disabled')).toBe('true');
+
+    menuItems[0].click();
+    await render();
+
+    // Aucun appel tant que l'utilisateur n'a pas confirmé.
+    expect(api.cancelSubscription).not.toHaveBeenCalled();
+    expect(fixture.componentInstance.cancelDialogOpen()).toBe(true);
+
+    // Confirmation : l'API est appelée et la page affiche l'état résilié.
+    fixture.componentInstance.confirmCancellation();
+    await render();
+
+    expect(api.cancelSubscription).toHaveBeenCalledTimes(1);
+    expect(fixture.componentInstance.cancelDialogOpen()).toBe(false);
+    expect(element().querySelector('.agency-subscription__status--cancelled')).not.toBeNull();
+    expect(element().textContent).toContain('agencyManagement.subscription.plan.statusCancelled');
+    expect(element().textContent).toContain('agencyManagement.subscription.plan.cancelledEndsOn');
+    expect(element().querySelector('[role="progressbar"]')?.getAttribute('aria-valuemax')).toBe('20');
+    expect(element().textContent).toContain('agencyManagement.subscription.cancelSuccess.title');
+  });
+
+  it('affiche le conflit 409 dans la confirmation et recharge l’abonnement', async () => {
+    const conflict = new HttpErrorResponse({
+      status: 409,
+      error: { code: 'SUBSCRIPTION_ALREADY_CANCELLED' },
+    });
+    api.cancelSubscription.mockReturnValueOnce(throwError(() => conflict));
+    await render();
+
+    fixture.componentInstance.askCancellation();
+    await render();
+    fixture.componentInstance.confirmCancellation();
+    await render();
+
+    expect(fixture.componentInstance.cancelDialogOpen()).toBe(true);
+    expect(element().textContent).toContain(
+      'agencyManagement.subscription.cancelDialog.errors.SUBSCRIPTION_ALREADY_CANCELLED',
+    );
+    expect(api.getSubscription).toHaveBeenCalledTimes(2);
   });
 
   it('indique l’absence de formule active sans masquer les capacités', async () => {
@@ -122,9 +217,33 @@ describe('agency-subscription-view', () => {
     );
   });
 
-  it('décrit le renouvellement par l’échéance, ou son absence', () => {
-    expect(renewalText(PLAN, 'fr')).toEqual({ key: 'agencyManagement.subscription.plan.endsOn', params: { date: '15 janvier 2027' } });
+  it('décrit le renouvellement selon le statut actif ou résilié', () => {
+    expect(renewalText(PLAN, 'fr')).toEqual({
+      key: 'agencyManagement.subscription.plan.endsOn',
+      params: { date: '15 janvier 2027' },
+    });
     expect(renewalText({ ...PLAN, endDate: null }, 'fr').key).toBe('agencyManagement.subscription.plan.noEnd');
+    expect(renewalText(CANCELLED_PLAN, 'fr')).toEqual({
+      key: 'agencyManagement.subscription.plan.cancelledEndsOn',
+      params: { date: '15 janvier 2027' },
+    });
+    expect(renewalText({ ...CANCELLED_PLAN, endDate: null }, 'fr').key).toBe(
+      'agencyManagement.subscription.plan.cancelledNoEnd',
+    );
+  });
+
+  it('traduit la durée d’une formule et les erreurs de résiliation', () => {
+    expect(planDurationText(30)).toEqual({
+      key: 'agencyManagement.subscription.plan.duration',
+      params: { count: 30 },
+    });
+    expect(planDurationText(null).key).toBe('agencyManagement.subscription.plan.noDuration');
+    expect(
+      cancelErrorKey(new HttpErrorResponse({ status: 409, error: { code: 'NO_ACTIVE_SUBSCRIPTION' } })),
+    ).toBe('agencyManagement.subscription.cancelDialog.errors.NO_ACTIVE_SUBSCRIPTION');
+    expect(cancelErrorKey(new HttpErrorResponse({ status: 0 }))).toBe(
+      'agencyManagement.subscription.cancelDialog.errors.network',
+    );
   });
 
   it('borne la part utilisée de la limite entre 0 et 100', () => {

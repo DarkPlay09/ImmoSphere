@@ -1,11 +1,15 @@
+import { HttpErrorResponse } from '@angular/common/http';
+
 import { pluralKey } from '../../../../shared/avis/utils/avis-format';
 import { toLocale } from '../../../../shared/utils/format-rating';
+import { apiErrorCode } from '../../forms/agency-api-errors';
 import { AgencySubscription, AgencySubscriptionPlan } from '../../models/agency-subscription.model';
 
 export const SUBSCRIPTION_KEYS = 'agencyManagement.subscription';
 
 const PERCENT = 100;
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const CANCEL_CONFLICT_CODES = new Set(['SUBSCRIPTION_ALREADY_CANCELLED', 'NO_ACTIVE_SUBSCRIPTION']);
 
 /** Texte traduisible : clé et paramètres. */
 export interface TranslatedText {
@@ -36,10 +40,47 @@ export function commitmentText(plan: AgencySubscriptionPlan, language: string | 
     : { key, params: { count: plan.durationDays } };
 }
 
-/** Renouvellement : date d'échéance de la période en cours, ou « Sans échéance ». */
+/** Durée d'une formule dans le catalogue des formules disponibles. */
+export function planDurationText(durationDays: number | null): TranslatedText {
+  if (durationDays === null) {
+    return { key: `${SUBSCRIPTION_KEYS}.plan.noDuration` };
+  }
+  return { key: pluralKey(`${SUBSCRIPTION_KEYS}.plan.duration`, durationDays), params: { count: durationDays } };
+}
+
+/** Limite d'annonces d'une formule dans le catalogue des formules disponibles. */
+export function planLimitKey(listingLimit: number): string {
+  return pluralKey(`${SUBSCRIPTION_KEYS}.plansDialog.listingLimit`, listingLimit);
+}
+
+/** Renouvellement / échéance selon l'état actif ou résilié de la formule. */
 export function renewalText(plan: AgencySubscriptionPlan, language: string | null | undefined): TranslatedText {
   const end = plan.endDate ? formatPlanDate(plan.endDate, language) : '';
+  if (plan.status === 'CANCELLED') {
+    return end
+      ? { key: `${SUBSCRIPTION_KEYS}.plan.cancelledEndsOn`, params: { date: end } }
+      : { key: `${SUBSCRIPTION_KEYS}.plan.cancelledNoEnd` };
+  }
   return end ? { key: `${SUBSCRIPTION_KEYS}.plan.endsOn`, params: { date: end } } : { key: `${SUBSCRIPTION_KEYS}.plan.noEnd` };
+}
+
+/** Clé de message d'erreur pour une demande de résiliation. */
+export function cancelErrorKey(error: unknown): string {
+  const code = apiErrorCode(error);
+  if (code && CANCEL_CONFLICT_CODES.has(code)) {
+    return `${SUBSCRIPTION_KEYS}.cancelDialog.errors.${code}`;
+  }
+  if (code?.startsWith('AGENCE_')) {
+    return `agencyManagement.errors.${code}`;
+  }
+  const offline = error instanceof HttpErrorResponse && error.status === 0;
+  return `${SUBSCRIPTION_KEYS}.cancelDialog.errors.${offline ? 'network' : 'failed'}`;
+}
+
+/** Indique qu'une erreur de résiliation provient d'un conflit d'état serveur (409). */
+export function isCancelConflict(error: unknown): boolean {
+  const code = apiErrorCode(error);
+  return code !== null && CANCEL_CONFLICT_CODES.has(code);
 }
 
 /** Part de la limite d'annonces utilisée, de 0 à 100 (barre de progression). */
