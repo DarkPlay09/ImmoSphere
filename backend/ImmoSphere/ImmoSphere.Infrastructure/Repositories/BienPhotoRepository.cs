@@ -15,6 +15,18 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         _context = context;
     }
 
+    public Task<string?> GetDraftPhotoPathAsync(
+        string identityUserId,
+        int bienId,
+        int photoId,
+        CancellationToken cancellationToken)
+    {
+        return OwnedImages(identityUserId, bienId)
+            .Where(i => i.Id == photoId && i.Bien!.StatutPublication == StatutAnnonce.Brouillon)
+            .Select(i => i.Chemin)
+            .SingleOrDefaultAsync(cancellationToken);
+    }
+
     public async Task<IReadOnlyList<PhotoBrouillon>?> GetAsync(
         string identityUserId,
         int bienId,

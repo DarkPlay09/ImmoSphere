@@ -113,6 +113,10 @@ public sealed class BienPhotoServiceTest
 
     private sealed class StubRepository : IBienPhotoRepository
     {
+        public Task<string?> GetDraftPhotoPathAsync(
+            string identityUserId, int bienId, int photoId, CancellationToken cancellationToken) =>
+            throw new NotSupportedException();
+
         public IReadOnlyList<PhotoBrouillon>? Photos { get; set; } = [];
         public string? DeletedPath { get; set; }
         public int AddCallCount { get; private set; }
@@ -158,6 +162,8 @@ public sealed class BienPhotoServiceTest
 
     private sealed class StubStorage : IPhotoStorage
     {
+        public Stream OpenRead(string path) => throw new NotSupportedException();
+
         public int SaveCallCount { get; private set; }
         public string? ReceivedExtension { get; private set; }
         public string? DeletedPath { get; private set; }
