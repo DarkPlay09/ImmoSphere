@@ -257,6 +257,7 @@ builder.Services.AddScoped<IGestionAgenceService, GestionAgenceService>();
 builder.Services.AddScoped<IEquipeAgenceService, EquipeAgenceService>();
 builder.Services.AddScoped<IRattachementAgentService, RattachementAgentService>();
 builder.Services.AddScoped<INotificationEquipeAgence, NotificationEquipeAgenceService>();
+builder.Services.AddScoped<IPromotionGestionnaireService, PromotionGestionnaireService>();
 builder.Services.AddScoped<IAvisGestionAgenceService, AvisGestionAgenceService>();
 builder.Services.AddScoped<IAbonnementAgenceService, AbonnementAgenceService>();
 builder.Services.AddScoped<IAnnoncesAgenceService, AnnoncesAgenceService>();

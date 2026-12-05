@@ -30,4 +30,10 @@ public interface IRattachementAgentRepository
     /// son compte et son rôle « Agent immobilier » restent. <c>false</c> s'il n'était plus dans l'agence.
     /// </summary>
     Task<bool> DetacherAsync(int agentId, int agenceId, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Symétrique du retrait (US 27.3) : donne le rôle « Agent gestionnaire » à l'agent s'il est toujours dans l'agence.
+    /// <c>false</c> s'il n'y est plus ou s'il est déjà gestionnaire (une promotion concurrente l'a précédé).
+    /// </summary>
+    Task<bool> PromouvoirGestionnaireAsync(int agentId, int agenceId, CancellationToken cancellationToken);
 }

@@ -32,7 +32,8 @@ public sealed record CandidatEquipeAgence(
     EtatRattachementProfessionnel Etat);
 
 /// <summary>
-/// Agent de l'agence avant son retrait : son rôle et son compte servent aux règles (dernier gestionnaire, soi-même).
+/// Agent de l'agence avant son retrait ou sa promotion : son rôle et son compte servent aux règles
+/// (dernier gestionnaire, soi-même, déjà gestionnaire).
 /// Ne sort jamais du domaine.
 /// </summary>
 public sealed record AgentARetirer(
