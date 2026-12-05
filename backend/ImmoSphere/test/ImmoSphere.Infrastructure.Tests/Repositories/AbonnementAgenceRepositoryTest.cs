@@ -21,6 +21,7 @@ public sealed class AbonnementAgenceRepositoryTest
     private const int AgentAutreAgenceId = 20;
     private const int StatutActifId = 1;
     private const int StatutExpireId = 2;
+    private const int StatutAnnuleId = 3;
     private static readonly DateOnly Aujourdhui = new(2026, 12, 4);
 
     [TestMethod]
@@ -33,7 +34,7 @@ public sealed class AbonnementAgenceRepositoryTest
 
         // L'expirée, la terminée hier et celle de l'autre agence sont ignorées.
         Assert.AreEqual(
-            new SouscriptionAgence("Premium (démo)", 30, new DateOnly(2026, 11, 4), new DateOnly(2027, 11, 4)),
+            new SouscriptionAgence("Premium (démo)", 30, new DateOnly(2026, 11, 4), new DateOnly(2027, 11, 4), StatutSouscriptionAgence.Actif, 2),
             souscription);
     }
 
@@ -59,6 +60,49 @@ public sealed class AbonnementAgenceRepositoryTest
         Assert.AreEqual(new CapacitesAgence(AnnoncesPubliees: 2, Agents: 2), capacites);
     }
 
+    [TestMethod]
+    public async Task CancelShouldMarkSelectedActiveSubscriptionCancelledWithoutTouchingOtherAgencyOrListings()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var repo = new AbonnementAgenceRepository(context);
+
+        var resultat = await repo.ResilierSouscriptionActiveAsync(AgenceId, Aujourdhui, CancellationToken.None);
+
+        Assert.AreEqual(ResultatResiliationSouscription.Resiliee, resultat);
+        Assert.AreEqual(StatutAnnuleId, (await context.Souscriptions.FindAsync(1))!.StatutSouscriptionId);
+        Assert.AreEqual(StatutActifId, (await context.Souscriptions.FindAsync(5))!.StatutSouscriptionId);
+        // Aucune annonce publiée n'est supprimée ni dépubliée.
+        Assert.AreEqual(2, await context.Biens.CountAsync(b => b.StatutPublication == StatutAnnonce.Publiee && b.Annonceur.AgenceId == AgenceId));
+    }
+
+    [TestMethod]
+    public async Task CancelWhenOnlyCancelledSubscriptionRemainsShouldReportAlreadyCancelled()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var repo = new AbonnementAgenceRepository(context);
+
+        Assert.AreEqual(ResultatResiliationSouscription.Resiliee, await repo.ResilierSouscriptionActiveAsync(AgenceId, Aujourdhui, CancellationToken.None));
+        Assert.AreEqual(ResultatResiliationSouscription.Resiliee, await repo.ResilierSouscriptionActiveAsync(AgenceId, Aujourdhui, CancellationToken.None));
+        Assert.AreEqual(ResultatResiliationSouscription.DejaResiliee, await repo.ResilierSouscriptionActiveAsync(AgenceId, Aujourdhui, CancellationToken.None));
+
+        var resiliee = await repo.FindSouscriptionResilieeAsync(AgenceId, Aujourdhui, CancellationToken.None);
+        Assert.IsNotNull(resiliee);
+        Assert.AreEqual(StatutSouscriptionAgence.Resilie, resiliee.Statut);
+        Assert.AreEqual("Premium (démo)", resiliee.NomFormule);
+    }
+
+    [TestMethod]
+    public async Task GetFormulesShouldReturnAllDatabasePlans()
+    {
+        await using var context = await CreateSeededContextAsync();
+
+        var formules = await new AbonnementAgenceRepository(context).GetFormulesAsync(CancellationToken.None);
+
+        Assert.AreEqual(2, formules.Count);
+        Assert.AreEqual(new FormuleAbonnement(1, "Découverte (démo)", 30), formules[0]);
+        Assert.AreEqual(new FormuleAbonnement(2, "Premium (démo)", 30), formules[1]);
+    }
+
     private static async Task<ApplicationDbContext> CreateSeededContextAsync()
     {
         var context = new ApplicationDbContext(new DbContextOptionsBuilder<ApplicationDbContext>()
@@ -76,7 +120,8 @@ public sealed class AbonnementAgenceRepositoryTest
 
         context.StatutsSouscription.AddRange(
             new StatutSouscriptionEntity { Id = StatutActifId, Libelle = "Actif" },
-            new StatutSouscriptionEntity { Id = StatutExpireId, Libelle = "Expiré" });
+            new StatutSouscriptionEntity { Id = StatutExpireId, Libelle = "Expiré" },
+            new StatutSouscriptionEntity { Id = StatutAnnuleId, Libelle = "Annulé" });
         context.Abonnements.AddRange(
             new AbonnementEntity { Id = 1, Nom = "Découverte (démo)", Duree = 30 },
             new AbonnementEntity { Id = 2, Nom = "Premium (démo)", Duree = 30 });
