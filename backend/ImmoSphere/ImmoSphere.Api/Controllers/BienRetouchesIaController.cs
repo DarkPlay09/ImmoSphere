@@ -114,4 +114,4 @@ public sealed class BienRetouchesIaController(RetouchePhotoIaService service) : 
     }
 }
 
-public sealed record LancerRetouchePhotoIaRequest([property: Required, StringLength(400)] string Prompt);
+public sealed record LancerRetouchePhotoIaRequest([Required, StringLength(400)] string Prompt);

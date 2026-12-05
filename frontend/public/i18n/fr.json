@@ -262,6 +262,7 @@
       },
       "photos": {
         "title": "Photos du bien",
+        "quota": "{{count}} / {{max}} photos hors IA",
         "subtitle": "Ajoutez des photos représentatives de votre logement (minimum 1 photo requise pour publier).",
         "add": "+ Ajouter des photos",
         "uploading": "Ajout en cours...",
@@ -293,7 +294,7 @@
       "errors": {
         "required": "Ce champ est obligatoire.",
         "description": "La description doit contenir au moins 20 caractères.",
-        "photoLimit": "Vous pouvez ajouter au maximum 20 photos.",
+        "photoLimit": "Vous pouvez ajouter au maximum 20 photos hors IA.",
         "photoFormat": "Les photos doivent être au format JPG, PNG ou WebP.",
         "photoSize": "Chaque photo doit peser au maximum 10 Mo.",
         "tourFormat": "La vue 360° doit être une image JPG, PNG ou WebP.",

@@ -111,6 +111,25 @@ describe('PresentationComponent', () => {
     expect(component.photos()).toHaveLength(4);
   });
 
+  it('compte seulement les photos hors IA pour les places restantes', () => {
+    component.photos.set([
+      ...Array.from({ length: 19 }, (_, i) => ({ ...photos[0], id: i + 10, ordre: i })),
+      { ...photos[1], ordre: 19, estRetoucheeParIa: true },
+    ]);
+
+    const file = new File(['photo'], 'jardin.webp', { type: 'image/webp' });
+    component.uploadPhotos([file]);
+
+    expect(publishApi.uploadPhoto).toHaveBeenCalledTimes(1);
+    expect(component.photos()).toHaveLength(21);
+    expect(component.regularPhotoCount()).toBe(20);
+
+    component.uploadPhotos([file]);
+
+    expect(publishApi.uploadPhoto).toHaveBeenCalledTimes(1);
+    expect(component.mediaErrorKey()).toBe('publishProperty.presentationStep.errors.photoLimit');
+  });
+
   it('refuse un format de photo non pris en charge', () => {
     component.uploadPhotos([new File(['gif'], 'animation.gif', { type: 'image/gif' })]);
 

@@ -24,7 +24,6 @@ public sealed class RetouchePhotoIaService(
     CloudinaryImageEditor cloudinary,
     IBienPhotoService photos,
     IPhotoStorage storage,
-    ConfigurationAnnonces configuration,
     TimeProvider clock,
     ILogger<RetouchePhotoIaService> logger)
 {
@@ -40,7 +39,6 @@ public sealed class RetouchePhotoIaService(
             throw Introuvable();
         }
 
-        await VerifierQuotaAsync(bienId, cancellationToken);
         var retouche = new RetouchePhotoIaEntity
         {
             PhotoSourceId = photoId,
@@ -133,7 +131,7 @@ public sealed class RetouchePhotoIaService(
         CloudinaryPreview preview = await TelechargerApercuAsync(retouche, cancellationToken);
 
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-        // Sérialise les acceptations d’un même bien avant de revérifier l’état et le quota.
+        // Sérialise les acceptations d’un même bien avant de revérifier l’état.
         await db.Database.SqlQuery<int>(
             $"SELECT id_bien AS \"Value\" FROM bien WHERE id_bien = {bienId} FOR NO KEY UPDATE")
             .ToListAsync(cancellationToken);
@@ -157,7 +155,6 @@ public sealed class RetouchePhotoIaService(
         {
             StatutAjoutPhotoBrouillon.Ajoutee when result.Photo is not null => result.Photo,
             StatutAjoutPhotoBrouillon.BrouillonIntrouvable => throw Introuvable(),
-            StatutAjoutPhotoBrouillon.LimiteAtteinte => throw QuotaAtteint(),
             _ => throw new InvalidDataException("Impossible d’enregistrer l’aperçu en tant que photo.")
         };
 
@@ -217,15 +214,6 @@ public sealed class RetouchePhotoIaService(
         }
     }
 
-    private async Task VerifierQuotaAsync(int bienId, CancellationToken cancellationToken)
-    {
-        if (await db.Images.CountAsync(photo => photo.BienId == bienId, cancellationToken)
-            >= configuration.NombrePhotosMaximum)
-        {
-            throw QuotaAtteint();
-        }
-    }
-
     private async Task NettoyerSourceAsync(RetouchePhotoIaEntity retouche, CancellationToken cancellationToken)
     {
         if (retouche.CloudinaryAssetSourceId is not { } assetId)
@@ -266,9 +254,6 @@ public sealed class RetouchePhotoIaService(
 
     private static RetouchePhotoIaException Introuvable() => new(HttpStatusCode.NotFound,
         "draft_photo_or_edit_not_found", "La photo ou la retouche de ce brouillon est introuvable.");
-
-    private static RetouchePhotoIaException QuotaAtteint() => new(HttpStatusCode.Conflict,
-        "photo_limit_reached", "Le nombre maximal de photos est atteint.");
 
     private static RetouchePhotoIaException ApercuExpire() => new(HttpStatusCode.Gone,
         "preview_expired", "L’aperçu a expiré. Lance une nouvelle génération.");

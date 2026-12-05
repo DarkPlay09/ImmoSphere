@@ -258,6 +258,7 @@
       },
       "photos": {
         "title": "Property photos",
+        "quota": "{{count}} / {{max}} non-AI photos",
         "subtitle": "Add representative photos of your property (at least 1 photo is required to publish).",
         "add": "+ Add photos",
         "uploading": "Uploading...",
@@ -289,7 +290,7 @@
       "errors": {
         "required": "This field is required.",
         "description": "The description must contain at least 20 characters.",
-        "photoLimit": "You can add up to 20 photos.",
+        "photoLimit": "You can add up to 20 non-AI photos.",
         "photoFormat": "Photos must be JPG, PNG or WebP files.",
         "photoSize": "Each photo must be no larger than 10 MB.",
         "tourFormat": "The 360° view must be a JPG, PNG or WebP image.",

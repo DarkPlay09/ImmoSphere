@@ -71,6 +71,7 @@ export interface PropertyDraftPhoto {
   chemin: string;
   ordre: number;
   texteAlternatif: string;
+  estRetoucheeParIa?: boolean;
 }
 
 export interface PropertyDraftTour {

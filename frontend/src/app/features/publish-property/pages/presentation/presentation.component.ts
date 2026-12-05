@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   OnInit,
   inject,
@@ -44,6 +45,9 @@ export class PresentationComponent implements OnInit {
   readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
   readonly maxPhotos = MAX_PHOTOS;
   readonly photos = signal<PropertyDraftPhoto[]>([]);
+  readonly regularPhotoCount = computed(
+    () => this.photos().filter((photo) => !photo.estRetoucheeParIa).length,
+  );
   readonly tours = signal<PropertyDraftTour[]>([]);
   readonly loading = signal(true);
   readonly loadError = signal(false);
@@ -132,7 +136,7 @@ export class PresentationComponent implements OnInit {
     if (id === null || files.length === 0 || this.uploadingPhotos()) return;
 
     this.mediaErrorKey.set(null);
-    const remainingSlots = MAX_PHOTOS - this.photos().length;
+    const remainingSlots = MAX_PHOTOS - this.regularPhotoCount();
     if (files.length > remainingSlots) {
       this.mediaErrorKey.set('publishProperty.presentationStep.errors.photoLimit');
       return;

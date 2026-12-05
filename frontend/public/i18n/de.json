@@ -258,6 +258,7 @@
       },
       "photos": {
         "title": "Fotos der Immobilie",
+        "quota": "{{count}} / {{max}} Fotos ohne KI",
         "subtitle": "Fügen Sie aussagekräftige Fotos hinzu (mindestens 1 Foto ist zur Veröffentlichung erforderlich).",
         "add": "+ Fotos hinzufügen",
         "uploading": "Wird hochgeladen...",
@@ -289,7 +290,7 @@
       "errors": {
         "required": "Dieses Feld ist erforderlich.",
         "description": "Die Beschreibung muss mindestens 20 Zeichen enthalten.",
-        "photoLimit": "Sie können maximal 20 Fotos hinzufügen.",
+        "photoLimit": "Sie können maximal 20 Fotos ohne KI hinzufügen.",
         "photoFormat": "Fotos müssen im JPG-, PNG- oder WebP-Format vorliegen.",
         "photoSize": "Jedes Foto darf maximal 10 MB groß sein.",
         "tourFormat": "Die 360°-Ansicht muss ein JPG-, PNG- oder WebP-Bild sein.",

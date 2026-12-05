@@ -59,11 +59,15 @@ public sealed class BienPhotoServiceTest
     }
 
     [TestMethod]
-    public async Task AddShouldRejectWhenPhotoLimitIsReached()
+    [DataRow(false, false, StatutAjoutPhotoBrouillon.LimiteAtteinte)]
+    [DataRow(true, false, StatutAjoutPhotoBrouillon.Ajoutee)]
+    [DataRow(false, true, StatutAjoutPhotoBrouillon.Ajoutee)]
+    public async Task AddShouldOnlyCountRegularPhotosTowardTheLimit(
+        bool photoExistanteRetouchee, bool nouvellePhotoRetouchee, StatutAjoutPhotoBrouillon statutAttendu)
     {
         var repository = new StubRepository
         {
-            Photos = [new PhotoBrouillon(1, "/photo.jpg", 0, "Photo")]
+            Photos = [new PhotoBrouillon(1, "/photo.jpg", 0, "Photo", photoExistanteRetouchee)]
         };
         var storage = new StubStorage();
         var service = CreateService(repository, storage, maximumPhotos: 1);
@@ -75,10 +79,11 @@ public sealed class BienPhotoServiceTest
             jpeg,
             "image/jpeg",
             "Photo",
-            CancellationToken.None);
+            CancellationToken.None,
+            estRetoucheeParIa: nouvellePhotoRetouchee);
 
-        Assert.AreEqual(StatutAjoutPhotoBrouillon.LimiteAtteinte, result.Statut);
-        Assert.AreEqual(0, storage.SaveCallCount);
+        Assert.AreEqual(statutAttendu, result.Statut);
+        Assert.AreEqual(statutAttendu == StatutAjoutPhotoBrouillon.Ajoutee ? 1 : 0, storage.SaveCallCount);
     }
 
     [TestMethod]

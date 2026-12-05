@@ -82,7 +82,7 @@ public sealed class BienPhotosController : ControllerBase
             StatutAjoutPhotoBrouillon.LimiteAtteinte => Conflict(new
             {
                 code = "photo_limit_reached",
-                message = "Le nombre maximal de photos est atteint."
+                message = "Le nombre maximal de photos hors retouches IA est atteint."
             }),
             StatutAjoutPhotoBrouillon.FichierTropVolumineux =>
                 StatusCode(StatusCodes.Status413PayloadTooLarge, new

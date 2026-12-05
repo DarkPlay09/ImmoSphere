@@ -69,7 +69,8 @@ public sealed class BienPhotoService : IBienPhotoService
                 StatutAjoutPhotoBrouillon.BrouillonIntrouvable);
         }
 
-        if (current.Count >= _configuration.NombrePhotosMaximum)
+        if (!estRetoucheeParIa
+            && current.Count(photo => !photo.EstRetoucheeParIa) >= _configuration.NombrePhotosMaximum)
         {
             return new ResultatAjoutPhotoBrouillon(
                 StatutAjoutPhotoBrouillon.LimiteAtteinte);

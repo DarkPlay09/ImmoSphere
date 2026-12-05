@@ -47,14 +47,14 @@ public sealed class RetouchePhotoIaServiceTest
 
         RetouchePhotoIaService CreateService(ApplicationDbContext context)
         {
-            var configuration = new ConfigurationAnnonces { NombrePhotosMaximum = 2 };
+            var configuration = new ConfigurationAnnonces { NombrePhotosMaximum = 1 };
             var repository = new BienPhotoRepository(context);
             var editor = new CloudinaryImageEditor(http, Options.Create(new CloudinaryOptions
             {
                 CloudName = "demo", ApiKey = "key", ApiSecret = "secret"
             }), repository, storage, configuration);
             return new RetouchePhotoIaService(context, editor, new BienPhotoService(repository, storage, configuration),
-                storage, configuration, TimeProvider.System, NullLogger<RetouchePhotoIaService>.Instance);
+                storage, TimeProvider.System, NullLogger<RetouchePhotoIaService>.Instance);
         }
 
         try

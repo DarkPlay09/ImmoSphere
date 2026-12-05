@@ -258,6 +258,7 @@
       },
       "photos": {
         "title": "Foto's van het pand",
+        "quota": "{{count}} / {{max}} foto's zonder AI",
         "subtitle": "Voeg representatieve foto's toe (minstens 1 foto is vereist om te publiceren).",
         "add": "+ Foto's toevoegen",
         "uploading": "Bezig met uploaden...",
@@ -289,7 +290,7 @@
       "errors": {
         "required": "Dit veld is verplicht.",
         "description": "De beschrijving moet minstens 20 tekens bevatten.",
-        "photoLimit": "U kunt maximaal 20 foto's toevoegen.",
+        "photoLimit": "U kunt maximaal 20 foto's zonder AI toevoegen.",
         "photoFormat": "Foto's moeten JPG-, PNG- of WebP-bestanden zijn.",
         "photoSize": "Elke foto mag maximaal 10 MB groot zijn.",
         "tourFormat": "Het 360°-beeld moet een JPG-, PNG- of WebP-afbeelding zijn.",
