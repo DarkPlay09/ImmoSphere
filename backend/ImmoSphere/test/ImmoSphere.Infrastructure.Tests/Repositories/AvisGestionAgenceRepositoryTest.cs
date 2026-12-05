@@ -1,5 +1,6 @@
 using ImmoSphere.Domain.Core.Avis;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using ImmoSphere.Infrastructure.Repositories;
@@ -7,11 +8,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ImmoSphere.Infrastructure.Tests.Repositories;
 
-/// <summary>Avis de l'agence vus par son gestionnaire (UC26, US 26.6) : agence, recherche, pagination et bien vendu.</summary>
+/// <summary>Avis et réponses officielles de l'agence vus par son gestionnaire (UC26, US 26.6 + UC23).</summary>
 [TestClass]
 public sealed class AvisGestionAgenceRepositoryTest
 {
     private const int AgenceId = 1;
+    private const int AutreAgenceId = 2;
     private const int AgentId = 10;
     private const int AgentAutreAgenceId = 20;
     private const int MarieId = 30;
@@ -82,6 +84,77 @@ public sealed class AvisGestionAgenceRepositoryTest
         Assert.AreEqual((3, 0), (auDela.Total, auDela.Avis.Count));
     }
 
+    [TestMethod]
+    public async Task PublishReplyShouldPersistAndExposeOfficialAgencyName()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var repo = new AvisGestionAgenceRepository(context);
+        var date = new DateTime(2026, 10, 20, 11, 0, 0, DateTimeKind.Utc);
+
+        var reponse = await repo.PublierReponseAsync(AgenceId, AvisVenteId, $"user-{AgentId}", "Merci Marie !", date, CancellationToken.None);
+
+        Assert.AreEqual("Merci Marie !", reponse.Texte);
+        Assert.AreEqual("Immo Meuse", reponse.NomAuteur);
+        Assert.AreEqual(date, reponse.DatePublication);
+        Assert.IsNull(reponse.DateModification);
+
+        var avecReponse = await repo.RechercherAsync(AgenceId, new RechercheAvisAgence(null, 0, 10, StatutReponseAvis.AvecReponse), CancellationToken.None);
+        var sansReponse = await repo.RechercherAsync(AgenceId, new RechercheAvisAgence(null, 0, 10, StatutReponseAvis.SansReponse), CancellationToken.None);
+        int nbRepondus = await repo.CompterAvisRepondusAsync(AgenceId, CancellationToken.None);
+
+        Assert.AreEqual(1, nbRepondus);
+        Assert.AreEqual(1, avecReponse.Total);
+        Assert.AreEqual("Merci Marie !", avecReponse.Avis.Single().Reponse!.Texte);
+        Assert.AreEqual(2, sansReponse.Total);
+    }
+
+    [TestMethod]
+    public async Task PublishReplyOnOtherAgencyReviewShouldThrowNotFound()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var repo = new AvisGestionAgenceRepository(context);
+
+        await Assert.ThrowsExactlyAsync<AvisAgenceIntrouvableException>(
+            () => repo.PublierReponseAsync(AgenceId, AvisAutreAgenceId, $"user-{AgentId}", "Tentative.", Date(11), CancellationToken.None));
+    }
+
+    [TestMethod]
+    public async Task PublishSecondReplyShouldThrowAlreadyAnswered()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var repo = new AvisGestionAgenceRepository(context);
+        await repo.PublierReponseAsync(AgenceId, AvisRecentId, $"user-{AgentId}", "Première.", Date(11), CancellationToken.None);
+
+        await Assert.ThrowsExactlyAsync<AvisDejaReponduException>(
+            () => repo.PublierReponseAsync(AgenceId, AvisRecentId, $"user-{AgentId}", "Seconde.", Date(12), CancellationToken.None));
+    }
+
+    [TestMethod]
+    public async Task UpdateReplyShouldModifyTextAndSetUpdatedAt()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var repo = new AvisGestionAgenceRepository(context);
+        var publication = Date(10);
+        var modification = Date(11);
+        await repo.PublierReponseAsync(AgenceId, AvisRecentId, $"user-{AgentId}", "Initiale.", publication, CancellationToken.None);
+
+        var modifiee = await repo.ModifierReponseAsync(AgenceId, AvisRecentId, $"user-{AgentId}", "Corrigée.", modification, CancellationToken.None);
+
+        Assert.AreEqual("Corrigée.", modifiee.Texte);
+        Assert.AreEqual(publication, modifiee.DatePublication);
+        Assert.AreEqual(modification, modifiee.DateModification);
+    }
+
+    [TestMethod]
+    public async Task UpdateReplyWithoutExistingReplyShouldThrowNotFound()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var repo = new AvisGestionAgenceRepository(context);
+
+        await Assert.ThrowsExactlyAsync<ReponseAvisIntrouvableException>(
+            () => repo.ModifierReponseAsync(AgenceId, AvisRecentId, $"user-{AgentId}", "Aucune réponse.", Date(11), CancellationToken.None));
+    }
+
     private static Task<ResultatRechercheAvis> Rechercher(ApplicationDbContext context, RechercheAvisAgence recherche) =>
         new AvisGestionAgenceRepository(context).RechercherAsync(AgenceId, recherche, CancellationToken.None);
 
@@ -91,9 +164,12 @@ public sealed class AvisGestionAgenceRepositoryTest
             .UseInMemoryDatabase(Guid.NewGuid().ToString())
             .Options);
 
+        context.Agences.AddRange(
+            new AgenceEntity { Id = AgenceId, Nom = "Immo Meuse" },
+            new AgenceEntity { Id = AutreAgenceId, Nom = "Autre Agence" });
         context.Utilisateurs.AddRange(
             Utilisateur(AgentId, "Claire", "Renard", AgenceId),
-            Utilisateur(AgentAutreAgenceId, "Autre", "Agent", 2),
+            Utilisateur(AgentAutreAgenceId, "Autre", "Agent", AutreAgenceId),
             Utilisateur(MarieId, "Marie", "Dupont", null),
             Utilisateur(JohnId, "John", "Doe", null));
         context.TypesBien.Add(new TypeBienEntity { Id = 1, Libelle = "Appartement" });
