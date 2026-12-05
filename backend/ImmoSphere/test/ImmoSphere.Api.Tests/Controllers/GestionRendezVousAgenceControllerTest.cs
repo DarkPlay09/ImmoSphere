@@ -152,5 +152,8 @@ public sealed class GestionRendezVousAgenceControllerTest
                 [new OptionBienRendezVousAgence(100, "Appartement lumineux")]);
             return Erreur is null ? Task.FromResult(page) : Task.FromException<PageRendezVousAgence>(Erreur);
         }
+
+        public Task<int> CompterModificationsEnAttenteAsync(string identityUserId, CancellationToken cancellationToken) =>
+            throw new NotSupportedException();
     }
 }

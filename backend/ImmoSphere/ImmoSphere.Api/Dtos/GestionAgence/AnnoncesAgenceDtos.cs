@@ -87,7 +87,7 @@ public static class AnnoncesAgenceDtoMapper
             page.Indicateurs.Brouillons,
             page.Indicateurs.VendusCeTrimestre));
 
-    private static AnnonceAgenceResponseDto ToDto(AnnonceAgence annonce) => new(
+    public static AnnonceAgenceResponseDto ToDto(AnnonceAgence annonce) => new(
         annonce.Id,
         annonce.Titre,
         annonce.ImagePrincipale,

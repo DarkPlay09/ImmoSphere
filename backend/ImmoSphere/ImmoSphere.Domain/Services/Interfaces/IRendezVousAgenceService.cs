@@ -9,4 +9,7 @@ public interface IRendezVousAgenceService
         string identityUserId,
         FiltresRendezVousAgence filtres,
         CancellationToken cancellationToken);
+
+    /// <summary>Nombre de demandes de modification de rendez-vous qui attendent la réponse d'un agent de l'agence.</summary>
+    Task<int> CompterModificationsEnAttenteAsync(string identityUserId, CancellationToken cancellationToken);
 }
