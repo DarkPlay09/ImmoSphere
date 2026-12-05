@@ -108,8 +108,12 @@ describe('AgencyTeamPageComponent – définir un gestionnaire', () => {
     expect(fixture.componentInstance.memberToPromote()).toBeNull();
   });
 
-  it('l’entrée est active pour un agent immobilier', () => {
-    expect(openPromoteItem(1).getAttribute('aria-disabled')).toBe('false');
+  it('l’entrée est active pour un agent immobilier et reçoit le focus à l’ouverture du menu', async () => {
+    const item = openPromoteItem(1);
+    await fixture.whenStable();
+
+    expect(item.getAttribute('aria-disabled')).toBe('false');
+    expect(document.activeElement).toBe(item);
   });
 
   it('un 409 garde la fenêtre ouverte avec le message, bloque la confirmation et recharge l’équipe', () => {

@@ -1,4 +1,15 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 let nextMenuId = 0;
@@ -26,6 +37,7 @@ const MENU_OFFSET_PX = 4;
 })
 export class AgencyTeamRowMenuComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
 
   readonly memberName = input.required<string>();
   readonly removable = input(true);
@@ -51,8 +63,8 @@ export class AgencyTeamRowMenuComponent {
     const bounds = this.trigger().nativeElement.getBoundingClientRect();
     this.position.set({ top: bounds.bottom + MENU_OFFSET_PX, right: document.documentElement.clientWidth - bounds.right });
     this.open.set(true);
-    // Le menu vient d'être rendu : le focus va sur sa première entrée.
-    queueMicrotask(() => this.firstItem()?.nativeElement.focus());
+    // Le focus va sur la première entrée une fois le menu rendu (une micro-tâche passerait avant le rendu).
+    afterNextRender(() => this.firstItem()?.nativeElement.focus(), { injector: this.injector });
   }
 
   remove(): void {
