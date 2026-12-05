@@ -1,0 +1,60 @@
+<app-section-card titleKey="profile.notary.title" [divided]="true">
+  @if (state()?.isVerified ?? user().isVerified) {
+    <app-alert titleKey="profile.notary.accountVerified" tone="success" />
+  }
+  @if (loading()) {
+    <p role="status">{{ 'profile.notary.loading' | translate }}</p>
+  } @else if (ready()) {
+    <form class="notary-profile" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="notary-profile__grid">
+        <div class="notary-profile__field">
+          <label for="notary-street">{{ 'profile.notary.street' | translate }}</label>
+          <input id="notary-street" formControlName="street" autocomplete="address-line1" maxlength="150" required />
+        </div>
+        <div class="notary-profile__field">
+          <label for="notary-number">{{ 'profile.notary.number' | translate }}</label>
+          <input id="notary-number" formControlName="number" maxlength="20" required />
+        </div>
+        <div class="notary-profile__field">
+          <label for="notary-box">{{ 'profile.notary.box' | translate }}</label>
+          <input id="notary-box" formControlName="box" maxlength="20" />
+        </div>
+        <div class="notary-profile__field">
+          <label for="notary-postal">{{ 'profile.notary.postalCode' | translate }}</label>
+          <input id="notary-postal" formControlName="postalCode" inputmode="numeric" autocomplete="postal-code" maxlength="4" required />
+        </div>
+        <div class="notary-profile__field">
+          <label for="notary-city">{{ 'profile.notary.city' | translate }}</label>
+          <input id="notary-city" formControlName="city" autocomplete="address-level2" maxlength="100" required />
+        </div>
+        <div class="notary-profile__field">
+          <label for="notary-province">{{ 'profile.notary.province' | translate }}</label>
+          <select id="notary-province" formControlName="provinceId" required>
+            <option [ngValue]="0">{{ 'profile.notary.chooseProvince' | translate }}</option>
+            @for (province of provinces(); track province.id) {
+              <option [ngValue]="province.id">{{ province.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <fieldset class="notary-profile__languages">
+        <legend>{{ 'profile.notary.languages' | translate }}</legend>
+        @for (code of languages; track code) {
+          <label><input type="checkbox" [checked]="form.controls.languages.value.includes(code)"
+            [disabled]="busy()" (change)="toggleLanguage(code, $any($event.target).checked)" />
+            {{ ('profile.notary.language.' + code) | translate }}</label>
+        }
+      </fieldset>
+      <div class="notary-profile__field">
+        <label for="notary-description">{{ 'profile.notary.description' | translate }}</label>
+        <textarea id="notary-description" formControlName="description" rows="4" maxlength="2000"></textarea>
+      </div>
+      <div class="notary-profile__actions">
+        <app-action-button type="submit" labelKey="profile.personal.save" loadingLabelKey="profile.personal.saving" [loading]="busy()" size="lg" />
+      </div>
+    </form>
+
+  }
+  @if (feedback(); as key) { <app-alert [titleKey]="key" tone="success" /> }
+  @if (error(); as key) { <app-alert [titleKey]="key" tone="danger" /> }
+</app-section-card>

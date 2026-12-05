@@ -11,4 +11,7 @@ public sealed record NotaryResponseDto(
     string? Box,
     string? PostalCode,
     string? City,
-    string? Description);
+    string? Description,
+    bool IsIdentityVerified = false,
+    bool IsBceValidated = false,
+    bool IsVerified = false);

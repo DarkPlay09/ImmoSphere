@@ -432,6 +432,7 @@
       }
     },
     "register": {
+      "bceNumber": "ZDU-Nummer",
       "title": "Konto erstellen",
       "subtitle": "Werden Sie Teil von ImmoSphere und verwalten Sie Ihr Immobilienvorhaben mit wenigen Klicks.",
       "accountType": "Sie sind…",
@@ -477,6 +478,8 @@
         "submitting": "Wird gesendet...",
         "backToLogin": "Zurück zur Anmeldung",
         "errors": {
+        "invalidBce": "Ungültige ZDU-Nummer oder kein aktives Notariat gefunden.",
+        "bceUnavailable": "Die ZDU-Prüfung ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
           "required": "Die E-Mail-Adresse ist erforderlich.",
           "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
           "server": "Der Code kann derzeit nicht gesendet werden. Bitte versuchen Sie es erneut.",
@@ -1020,6 +1023,45 @@
     "pagePending": "Meine Favoriten: {{count}}. Die Favoritenseite ist bald verfügbar."
   },
   "profile": {
+    "notaryAdmin": {
+      "title": "Überprüfungsanträge von Notaren",
+      "instructions": "Prüfen Sie, ob der Notar im offiziellen Verzeichnis aktiv ist. Kontaktieren Sie das Notariat über die dort angegebenen Kontaktdaten und bestätigen Sie, dass der Notar dieses Konto kontrolliert (z. B. mit einem Code über das Notariat). Bestätigen Sie keine fiktiven Profile in der Produktion.",
+      "refresh": "Aktualisieren",
+      "empty": "Keine offenen Anträge.",
+      "directory": "Berufliche Identität und Adresse im offiziellen Verzeichnis geprüft.",
+      "identity": "Kontoinhaberschaft unabhängig beim Notariat bestätigt.",
+      "reject": "Ablehnen",
+      "approve": "Bestätigen"
+    },
+    "notary": {
+      "title": "Berufliche Angaben",
+      "accountVerified": "Ihr Notarkonto ist verifiziert.",
+      "loading": "Wird geladen…",
+      "street": "Straße",
+      "number": "Hausnummer",
+      "box": "Postfach (optional)",
+      "postalCode": "Postleitzahl",
+      "city": "Ort",
+      "province": "Provinz / Region",
+      "chooseProvince": "Provinz auswählen",
+      "languages": "Gesprochene Sprachen",
+      "description": "Beschreibung (optional)",
+      "verification": "Berufliche Überprüfung",
+      "verified": "Verifizierter Notar",
+      "pending": "Überprüfungsantrag in Bearbeitung.",
+      "unverified": "Ihre berufliche Identität wurde noch nicht überprüft.",
+      "instructions": "Speichern Sie Adresse und Sprachen und beantragen Sie die Überprüfung. Ein Administrator prüft Ihre Identität bei Ihrem Notariat und im offiziellen Verzeichnis.",
+      "request": "Überprüfung beantragen",
+      "saved": "Berufliches Profil gespeichert.",
+      "invalid": "Prüfen Sie Pflichtfelder, Postleitzahl und Sprachen.",
+      "error": "Ein Fehler ist aufgetreten. Laden Sie die Seite neu und versuchen Sie es erneut.",
+      "language": {
+        "fr": "Französisch",
+        "nl": "Niederländisch",
+        "de": "Deutsch",
+        "en": "Englisch"
+      }
+    },
     "title": "Mein Profil & Benachrichtigungen",
     "description": "Verwalten Sie Ihre persönlichen Daten und Einstellungen für E-Mail-Benachrichtigungen.",
     "edit": "Mein Profil bearbeiten",

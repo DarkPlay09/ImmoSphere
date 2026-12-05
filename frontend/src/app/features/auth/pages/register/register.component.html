@@ -69,6 +69,18 @@
           }
         </fieldset>
       }
+      @if (accountType() === 'professionnel' && form.controls.professionalRole.value === 'notaire') {
+        <div class="register__field">
+          <label for="register-bce" class="register__label">{{ 'auth.register.bceNumber' | translate }}</label>
+          <input id="register-bce" type="text" formControlName="bceNumber" maxlength="24"
+            placeholder="0123.456.789" required
+            [attr.aria-invalid]="showError('bceNumber')"
+            [attr.aria-describedby]="showError('bceNumber') ? 'register-bce-error' : null" />
+          @if (showError('bceNumber')) {
+            <span id="register-bce-error" class="register__error">{{ 'auth.register.errors.invalidBce' | translate }}</span>
+          }
+        </div>
+      }
       <div class="register__row">
         <div class="register__field">
           <label for="register-first-name" class="register__label">
@@ -214,7 +226,7 @@
         }
       </div>
 
-      <button type="submit" class="register__submit">
+      <button type="submit" class="register__submit" [disabled]="registrationStatus() === 'loading'">
         {{ 'auth.register.submit' | translate }}
         <span aria-hidden="true">→</span>
       </button>
@@ -227,7 +239,7 @@
 
       @if (registrationStatus() === 'error') {
         <p role="alert" class="register__error">
-          {{ 'auth.register.errors.server' | translate }}
+          {{ errorKey() | translate }}
         </p>
       }
     </form>

@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using ImmoSphere.Domain.Services.Interfaces;
+using ImmoSphere.Infrastructure.Identity;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using Microsoft.AspNetCore.Identity;
@@ -155,7 +156,19 @@ public class EmailConfirmationService : IEmailConfirmationService
         user.EmailConfirmed = true;
         confirmation.IsUsed = true;
 
-        // Les deux entités sont suivies par le même DbContext
+        // Le BCE a déjà été contrôlé par RegisterService lors de l'inscription.
+        if (await _userManager.IsInRoleAsync(user, RoleNames.Notaire))
+        {
+            var profil = await _dbContext.Utilisateurs.SingleOrDefaultAsync(p => p.IdentityUserId == user.Id);
+            if (profil != null && !string.IsNullOrWhiteSpace(profil.NotaryBceNumber))
+            {
+                var notary = await _dbContext.Notaries.SingleAsync(n => n.UserId == profil.Id);
+                notary.IsVerified = true;
+                notary.VerificationRequestId = null;
+            }
+        }
+
+        // Enregistrer la confirmation et le statut notaire ensemble.
         await _dbContext.SaveChangesAsync();
 
         return true;

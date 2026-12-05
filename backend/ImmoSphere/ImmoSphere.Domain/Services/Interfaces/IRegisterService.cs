@@ -8,7 +8,8 @@ public interface IRegisterService
         string email,
         string password,
         string accountType,
-        bool conditions
+        bool conditions,
+        string? bceNumber = null
         );
 
     public Task<string?> VerifyCodeAsync(string email, string code);

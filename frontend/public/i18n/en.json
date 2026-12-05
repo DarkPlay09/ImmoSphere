@@ -432,6 +432,7 @@
       }
     },
     "register": {
+      "bceNumber": "CBE number",
       "title": "Create your account",
       "subtitle": "Join ImmoSphere and manage your property journey in just a few clicks.",
       "accountType": "You are…",
@@ -477,6 +478,8 @@
         "submitting": "Sending...",
         "backToLogin": "Back to login",
         "errors": {
+        "invalidBce": "Invalid CBE number or no active notarial practice found.",
+        "bceUnavailable": "CBE verification is temporarily unavailable. Please try again later.",
           "required": "Email address is required.",
           "email": "Please enter a valid email address.",
           "server": "Unable to send the code at the moment. Please try again.",
@@ -1020,6 +1023,45 @@
     "pagePending": "My favorites: {{count}}. The favorites page will be available soon."
   },
   "profile": {
+    "notaryAdmin": {
+      "title": "Notary verification requests",
+      "instructions": "Check the notary is active in the official directory. Contact the office using the directory details and confirm that the notary controls this account (for example via a code sent through the office). Do not approve fictitious profiles in production.",
+      "refresh": "Refresh",
+      "empty": "No pending requests.",
+      "directory": "Professional identity and address verified in the official directory.",
+      "identity": "Account ownership independently confirmed with the notary office.",
+      "reject": "Reject",
+      "approve": "Approve"
+    },
+    "notary": {
+      "title": "Professional information",
+      "accountVerified": "Your notary account is verified.",
+      "loading": "Loading…",
+      "street": "Street",
+      "number": "Number",
+      "box": "Box (optional)",
+      "postalCode": "Postal code",
+      "city": "City",
+      "province": "Province / region",
+      "chooseProvince": "Choose a province",
+      "languages": "Spoken languages",
+      "description": "Description (optional)",
+      "verification": "Professional verification",
+      "verified": "Verified notary",
+      "pending": "Verification request pending.",
+      "unverified": "Your professional identity has not been verified yet.",
+      "instructions": "Save your address and languages, then request verification. An administrator will check your identity with your office and the official directory.",
+      "request": "Request verification",
+      "saved": "Professional profile saved.",
+      "invalid": "Check required fields, postal code and languages.",
+      "error": "An error occurred. Reload the page and try again.",
+      "language": {
+        "fr": "French",
+        "nl": "Dutch",
+        "de": "German",
+        "en": "English"
+      }
+    },
     "title": "My profile & alerts",
     "description": "Manage your personal information and email notification preferences.",
     "edit": "Edit my profile",

@@ -25,6 +25,7 @@ public class UtilisateurConfiguration : IEntityTypeConfiguration<UtilisateurEnti
             .WithOne()
             .HasForeignKey<UtilisateurEntity>(e => e.IdentityUserId)
             .OnDelete(DeleteBehavior.Cascade);
+        builder.Property(e => e.NotaryBceNumber).HasColumnName("notary_bce_number").HasMaxLength(10);
         builder.Property(e => e.Telephone).HasColumnName("telephone");
         builder.Property(e => e.PhotoProfil).HasColumnName("photo_profil");
 

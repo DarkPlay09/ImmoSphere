@@ -436,6 +436,7 @@
       }
     },
     "register": {
+      "bceNumber": "Numéro BCE",
       "title": "Créez votre compte",
       "subtitle": "Rejoignez ImmoSphere et centralisez votre parcours immobilier en quelques clics.",
       "accountType": "Vous êtes…",
@@ -473,6 +474,8 @@
         "lower": "Une minuscule"
       },
       "errors": {
+        "invalidBce": "Numéro BCE invalide ou ne correspondant pas à une étude notariale active.",
+        "bceUnavailable": "La vérification BCE est momentanément indisponible. Réessayez plus tard.",
         "required": "Ce champ est obligatoire.",
         "professionalRole": "Veuillez choisir votre profession.",
         "email": "Saisissez une adresse e-mail valide.",
@@ -1024,6 +1027,45 @@
     "pagePending": "Mes favoris : {{count}}. L’espace favoris sera bientôt disponible."
   },
   "profile": {
+    "notaryAdmin": {
+      "title": "Demandes de vérification des notaires",
+      "instructions": "Vérifiez que le notaire est en activité dans l’annuaire officiel. Contactez l’étude via les coordonnées de l’annuaire et confirmez que le titulaire contrôle ce compte (par exemple avec un code transmis par l’étude). Ne validez pas les profils fictifs en production.",
+      "refresh": "Actualiser",
+      "empty": "Aucune demande en attente.",
+      "directory": "Identité professionnelle et adresse vérifiées dans l’annuaire officiel.",
+      "identity": "Contrôle du titulaire du compte confirmé indépendamment auprès de l’étude.",
+      "reject": "Refuser",
+      "approve": "Valider"
+    },
+    "notary": {
+      "title": "Informations professionnelles",
+      "accountVerified": "Votre compte notaire est vérifié.",
+      "loading": "Chargement…",
+      "street": "Rue",
+      "number": "Numéro",
+      "box": "Boîte (facultatif)",
+      "postalCode": "Code postal",
+      "city": "Ville",
+      "province": "Province / région",
+      "chooseProvince": "Choisir une province",
+      "languages": "Langues parlées",
+      "description": "Description (facultatif)",
+      "verification": "Vérification professionnelle",
+      "verified": "Notaire vérifié",
+      "pending": "Demande en cours de vérification.",
+      "unverified": "Votre identité professionnelle n’est pas encore vérifiée.",
+      "instructions": "Enregistrez votre adresse et vos langues, puis demandez une vérification. Un administrateur contrôlera votre identité auprès de votre étude et dans l’annuaire officiel.",
+      "request": "Demander la vérification",
+      "saved": "Profil professionnel enregistré.",
+      "invalid": "Vérifiez les champs obligatoires, le code postal et les langues.",
+      "error": "Une erreur est survenue. Rechargez la page et réessayez.",
+      "language": {
+        "fr": "Français",
+        "nl": "Néerlandais",
+        "de": "Allemand",
+        "en": "Anglais"
+      }
+    },
     "title": "Mon profil & alertes",
     "description": "Gérez vos informations personnelles et vos critères de notification par e-mail.",
     "edit": "Modifier mon profil",

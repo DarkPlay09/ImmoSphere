@@ -12,7 +12,8 @@ public class NotaryConfiguration : IEntityTypeConfiguration<NotaryEntity>
         builder.HasKey(n => n.UserId);
         builder.Property(n => n.UserId).HasColumnName("id_utilisateur").ValueGeneratedNever();
         builder.Property(n => n.ProvinceId).HasColumnName("id_province");
-        builder.Property(n => n.IsVerified).HasColumnName("est_verifie").HasDefaultValue(false);
+        builder.Property(n => n.IsVerified).HasColumnName("est_verifie").HasDefaultValue(false).IsConcurrencyToken();
+        builder.Property(n => n.VerificationRequestId).HasColumnName("demande_verification_id").IsConcurrencyToken();
         builder.Property(n => n.Street).HasColumnName("rue");
         builder.Property(n => n.Number).HasColumnName("numero");
         builder.Property(n => n.Box).HasColumnName("boite");
