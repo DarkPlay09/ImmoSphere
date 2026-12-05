@@ -9,6 +9,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthApiService } from '../../../auth/data-access/auth-api.service';
 import { AuthSessionService } from '../../../auth/data-access/auth-session.service';
 import type { AuthenticatedUser } from '../../../auth/data-access/auth-session.service';
+import { NotaryProfileApiService } from '../../data-access/notary-profile-api.service';
 import { MyProfileComponent } from './my-profile.component';
 
 const initialUser: AuthenticatedUser = {
@@ -38,6 +39,10 @@ describe('MyProfileComponent', () => {
         provideRouter([]),
         provideTranslateService({ lang: 'fr', fallbackLang: 'fr' }),
         { provide: AuthApiService, useValue: { updateProfile } },
+        { provide: NotaryProfileApiService, useValue: {
+          getProfile: () => of(null), getProvinces: () => of([{ id: 1, name: 'Liège' }]),
+          getVerificationRequests: () => of([]),
+        } },
         { provide: AuthSessionService, useValue: { user, updateCurrentUser, clear: vi.fn() } },
       ],
     }).compileComponents();
@@ -46,6 +51,37 @@ describe('MyProfileComponent', () => {
     fixture = TestBed.createComponent(MyProfileComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  it('affiche les informations professionnelles uniquement pour le notaire', () => {
+    user.set({ ...initialUser, role: 'Client' });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-notary-profile')).toBeNull();
+    user.set({ ...initialUser, role: 'Notaire' });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-notary-profile')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('.notary-profile__verification')).toBeNull();
+    user.set({ ...initialUser, role: 'Administrateur' });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-notary-profile')).toBeNull();
+    expect(fixture.nativeElement.querySelector('app-notary-verification')).not.toBeNull();
+  });
+
+  it('affiche le rappel vert uniquement pour un compte notaire vérifié, même sans adresse', () => {
+    const badge = () => fixture.nativeElement.querySelector(
+      'app-notary-profile app-alert .alert[data-tone="success"]',
+    );
+    user.set({ ...initialUser, role: 'Notaire', isVerified: true });
+    fixture.detectChanges();
+    expect(badge()?.textContent).toContain('profile.notary.accountVerified');
+
+    user.set({ ...initialUser, role: 'Notaire', isVerified: false });
+    fixture.detectChanges();
+    expect(badge()).toBeNull();
+
+    user.set({ ...initialUser, role: 'Client', isVerified: true });
+    fixture.detectChanges();
+    expect(badge()).toBeNull();
   });
 
   it('préremplit les données du compte connecté', () => {

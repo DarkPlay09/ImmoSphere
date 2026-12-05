@@ -16,6 +16,9 @@ import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { FilterTabsComponent } from '../../../../shared/ui/filter-tabs/filter-tabs.component';
 import { SectionCardComponent } from '../../../../shared/ui/section-card/section-card.component';
 
+import { NotaryVerificationComponent } from '../../components/notary-verification/notary-verification.component';
+import { NotaryProfileComponent } from '../../components/notary-profile/notary-profile.component';
+
 type ProfileField = 'givenName' | 'name' | 'email' | 'phoneNumber';
 
 @Component({
@@ -29,6 +32,8 @@ type ProfileField = 'givenName' | 'name' | 'email' | 'phoneNumber';
     AlertComponent,
     FilterTabsComponent,
     SectionCardComponent,
+    NotaryProfileComponent,
+    NotaryVerificationComponent,
   ],
   templateUrl: './my-profile.component.html',
   styleUrl: './my-profile.component.scss',
@@ -39,6 +44,8 @@ export class MyProfileComponent {
   private readonly session = inject(AuthSessionService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+
+  readonly currentUser = this.session.user;
 
   readonly saving = signal(false);
   readonly saved = signal(false);
@@ -137,7 +144,7 @@ export class MyProfileComponent {
       .subscribe({
         next: (user) => {
           if (!user || user.id !== userId || typeof user.email !== 'string') {
-            this.api.updateProfile(data)
+            this.errorKey.set('profile.errors.server');
             return;
           }
           this.session.updateCurrentUser(user);
@@ -149,7 +156,7 @@ export class MyProfileComponent {
             this.session.clear();
             void this.router.navigate(['/login']);
           } else if (error.status === 409) {
-            this.errorKey.set('profile.errors.emailExists');
+            this.errorKey.set(error.error?.code === 'profile_conflict' ? 'profile.errors.server' : 'profile.errors.emailExists');
           } else if (error.status === 400 || error.status === 422) {
             this.errorKey.set('profile.errors.invalid');
           } else if (error.status === 404 || error.status === 405) {

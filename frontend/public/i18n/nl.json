@@ -432,6 +432,7 @@
       }
     },
     "register": {
+      "bceNumber": "KBO-nummer",
       "title": "Maak uw account aan",
       "subtitle": "Word lid van ImmoSphere en beheer uw vastgoedtraject in enkele klikken.",
       "accountType": "U bent…",
@@ -477,6 +478,8 @@
         "submitting": "Bezig met verzenden...",
         "backToLogin": "Terug naar inloggen",
         "errors": {
+        "invalidBce": "Ongeldig KBO-nummer of geen actief notariskantoor gevonden.",
+        "bceUnavailable": "KBO-verificatie is tijdelijk niet beschikbaar. Probeer later opnieuw.",
           "required": "Het e-mailadres is verplicht.",
           "email": "Voer een geldig e-mailadres in.",
           "server": "De code kan momenteel niet worden verzonden. Probeer het opnieuw.",
@@ -1020,6 +1023,45 @@
     "pagePending": "Mijn favorieten: {{count}}. De favorietenpagina is binnenkort beschikbaar."
   },
   "profile": {
+    "notaryAdmin": {
+      "title": "Verificatieaanvragen van notarissen",
+      "instructions": "Controleer of de notaris actief is in de officiële gids. Neem via de gegevens in de gids contact op met het kantoor en bevestig dat de notaris dit account beheert (bijvoorbeeld via een code via het kantoor). Keur geen fictieve profielen goed in productie.",
+      "refresh": "Vernieuwen",
+      "empty": "Geen openstaande aanvragen.",
+      "directory": "Professionele identiteit en adres gecontroleerd in de officiële gids.",
+      "identity": "Eigendom van het account onafhankelijk bevestigd bij het notariskantoor.",
+      "reject": "Weigeren",
+      "approve": "Goedkeuren"
+    },
+    "notary": {
+      "title": "Professionele gegevens",
+      "accountVerified": "Uw notarisaccount is geverifieerd.",
+      "loading": "Laden…",
+      "street": "Straat",
+      "number": "Huisnummer",
+      "box": "Bus (optioneel)",
+      "postalCode": "Postcode",
+      "city": "Gemeente",
+      "province": "Provincie / gewest",
+      "chooseProvince": "Kies een provincie",
+      "languages": "Gesproken talen",
+      "description": "Beschrijving (optioneel)",
+      "verification": "Professionele verificatie",
+      "verified": "Geverifieerde notaris",
+      "pending": "Verificatieaanvraag in behandeling.",
+      "unverified": "Uw professionele identiteit is nog niet geverifieerd.",
+      "instructions": "Sla uw adres en talen op en vraag verificatie aan. Een beheerder controleert uw identiteit bij uw kantoor en in de officiële gids.",
+      "request": "Verificatie aanvragen",
+      "saved": "Professioneel profiel opgeslagen.",
+      "invalid": "Controleer de verplichte velden, postcode en talen.",
+      "error": "Er is een fout opgetreden. Herlaad de pagina en probeer opnieuw.",
+      "language": {
+        "fr": "Frans",
+        "nl": "Nederlands",
+        "de": "Duits",
+        "en": "Engels"
+      }
+    },
     "title": "Mijn profiel & meldingen",
     "description": "Beheer uw persoonlijke gegevens en voorkeuren voor e-mailmeldingen.",
     "edit": "Mijn profiel bewerken",

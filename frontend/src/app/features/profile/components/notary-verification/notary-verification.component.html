@@ -1,0 +1,29 @@
+<app-section-card titleKey="profile.notaryAdmin.title" [divided]="true">
+  <div class="notary-verification">
+    <p>{{ 'profile.notaryAdmin.instructions' | translate }}
+      <a href="https://www.notaire.be/notaire/recherchez" target="_blank" rel="noopener noreferrer">notaire.be</a>
+    </p>
+    <app-action-button labelKey="profile.notaryAdmin.refresh" variant="secondary" [disabled]="busy()" [loading]="loading()" (actionRequested)="refresh()" />
+    @if (error()) { <app-alert titleKey="profile.notary.error" tone="danger" /> }
+    @if (!loading() && !error() && requests().length === 0) {
+      <p role="status">{{ 'profile.notaryAdmin.empty' | translate }}</p>
+    }
+    @for (request of requests(); track request.requestId) {
+      <article class="notary-verification__request">
+        <h3>{{ request.fullName }}</h3>
+        <p>{{ request.email }}</p>
+        @if (request.phoneNumber) { <p>{{ request.phoneNumber }}</p> }
+        <p>{{ request.profile.street }} {{ request.profile.number }} {{ request.profile.box }}<br />
+          {{ request.profile.postalCode }} {{ request.profile.city }} · {{ request.province }}</p>
+        <label><input type="checkbox" [disabled]="busy() || loading()" [checked]="!!checks()[request.requestId]?.directory"
+          (change)="setCheck(request.requestId, 'directory', $any($event.target).checked)" />{{ 'profile.notaryAdmin.directory' | translate }}</label>
+        <label><input type="checkbox" [disabled]="busy() || loading()" [checked]="!!checks()[request.requestId]?.identity"
+          (change)="setCheck(request.requestId, 'identity', $any($event.target).checked)" />{{ 'profile.notaryAdmin.identity' | translate }}</label>
+        <div class="notary-verification__actions">
+          <app-action-button labelKey="profile.notaryAdmin.reject" variant="danger" [disabled]="busy() || loading() || error()" (actionRequested)="decide(request, false)" />
+          <app-action-button labelKey="profile.notaryAdmin.approve" [disabled]="busy() || loading() || error() || !checks()[request.requestId]?.directory || !checks()[request.requestId]?.identity" (actionRequested)="decide(request, true)" />
+        </div>
+      </article>
+    }
+  </div>
+</app-section-card>
