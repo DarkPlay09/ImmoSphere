@@ -79,32 +79,45 @@
     padding-top: 4px;
   }
 
-  // Signalement pas encore disponible (US 9.3) : visible, focalisable, mais sans action.
+  // Bouton « Signaler » (US 9.3, maquette 183:2441) ; passe à « Signalé » une fois envoyé.
   &__report {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 2px 4px;
+    padding: 2px 6px;
 
     background: none;
     border: 0;
     border-radius: 4px;
     color: #81737d;
-    cursor: not-allowed;
+    cursor: pointer;
 
     font: inherit;
     font-size: 13px;
     font-weight: 500;
     line-height: 18px;
     letter-spacing: 0.13px;
+    transition: color 140ms ease, background-color 140ms ease;
 
     .material-symbols-outlined {
       font-size: 14px;
     }
 
+    &:hover:not(:disabled) {
+      background: #f5f2f9;
+      color: $primary;
+    }
+
     &:focus-visible {
       outline: 2px solid $primary;
       outline-offset: 2px;
+    }
+
+    &--reported,
+    &:disabled {
+      color: #635f4b;
+      cursor: default;
+      opacity: 0.85;
     }
   }
 

@@ -1354,7 +1354,8 @@
     "card": {
       "comment": "« {{comment}} »",
       "report": "Signaler",
-      "reportSoon": "Bientôt disponible"
+      "reported": "Signalé",
+      "reportedExplanation": "Vous avez déjà signalé cet avis ; il est en cours d’examen."
     },
     "list": {
       "empty": "Cette agence n’a pas encore reçu d’avis.",
@@ -2019,6 +2020,12 @@
           "save": "L’enregistrement de votre réponse a échoué. Votre saisie est conservée : réessayez."
         }
       },
+      "reportDialog": {
+        "eyebrow": "Modération des avis",
+        "title": "Signaler cet avis",
+        "description": "Indiquez la raison de votre signalement. Notre équipe de modération l’examinera dans les plus brefs délais.",
+        "reportedSuccess": "Votre signalement a bien été enregistré et transmis à la modération. L’avis reste visible pendant son examen."
+      },
       "errors": {
         "load": "Impossible de charger les avis. Réessayez.",
         "network": "Connexion au serveur impossible. Réessayez."
@@ -2565,6 +2572,42 @@
           "description": "Les annonces créées par les agents de votre agence apparaîtront ici."
         }
       }
+    }
+  },
+  "reviewReport": {
+    "eyebrow": "Signalement",
+    "title": "Signaler cet avis",
+    "description": "Indiquez pourquoi cet avis vous semble inapproprié afin que notre équipe puisse l’examiner.",
+    "targetReviewAria": "Avis concerné par le signalement",
+    "reasonLabel": "Motif du signalement",
+    "reasons": {
+      "INAPPROPRIATE_LANGUAGE": "Propos inappropriés ou offensants",
+      "FALSE_INFORMATION": "Informations fausses ou trompeuses",
+      "SPAM": "Spam ou contenu publicitaire",
+      "PERSONAL_DATA": "Divulgation de données personnelles",
+      "OFF_TOPIC": "Contenu hors sujet",
+      "OTHER": "Autre motif"
+    },
+    "commentLabel": "Précisions complémentaires",
+    "commentOptional": "Facultatif",
+    "commentPlaceholder": "Ajoutez des éléments utiles pour aider la modération...",
+    "counter": "{{count}} / {{max}} caractères",
+    "callout": "Cet avis reste visible pendant son examen par notre équipe de modération. Votre identité n’est jamais communiquée à l’auteur de l’avis.",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "submit": "Signaler",
+    "submitting": "Envoi...",
+    "retry": "Réessayer",
+    "success": "Merci, votre signalement a bien été enregistré et transmis à la modération.",
+    "errors": {
+      "REPORT_REASON_REQUIRED": "Veuillez choisir un motif de signalement.",
+      "REPORT_REASON_INVALID": "Le motif choisi n’est pas reconnu.",
+      "REPORT_COMMENT_TOO_LONG": "Le commentaire ne peut pas dépasser 500 caractères.",
+      "AVIS_ALREADY_REPORTED": "Cet avis a déjà été signalé et est en cours d’examen.",
+      "AVIS_NOT_FOUND": "Cet avis n’est plus disponible.",
+      "CANNOT_REPORT_OWN_REVIEW": "Vous ne pouvez pas signaler votre propre avis.",
+      "network": "Connexion au serveur impossible. Votre saisie est conservée : réessayez.",
+      "save": "L’enregistrement du signalement a échoué. Votre saisie est conservée : réessayez."
     }
   }
 }

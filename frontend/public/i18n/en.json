@@ -1350,7 +1350,8 @@
     "card": {
       "comment": "“{{comment}}”",
       "report": "Report",
-      "reportSoon": "Coming soon"
+      "reported": "Reported",
+      "reportedExplanation": "You have already reported this review; it is currently under review."
     },
     "list": {
       "empty": "This agency has not received any reviews yet.",
@@ -2015,6 +2016,12 @@
           "save": "Saving your reply failed. Your text is preserved: please try again."
         }
       },
+      "reportDialog": {
+        "eyebrow": "Review moderation",
+        "title": "Report this review",
+        "description": "Select the reason for your report. Our moderation team will review it as soon as possible.",
+        "reportedSuccess": "Your report has been recorded and sent for moderation. The review remains visible while under review."
+      },
       "errors": {
         "load": "The reviews could not be loaded. Please try again.",
         "network": "Unable to reach the server. Please try again."
@@ -2561,6 +2568,42 @@
           "description": "Listings created by your agency’s agents will appear here."
         }
       }
+    }
+  },
+  "reviewReport": {
+    "eyebrow": "Report",
+    "title": "Report this review",
+    "description": "Tell us why this review appears inappropriate so our moderation team can examine it.",
+    "targetReviewAria": "Review being reported",
+    "reasonLabel": "Reason for reporting",
+    "reasons": {
+      "INAPPROPRIATE_LANGUAGE": "Inappropriate or offensive language",
+      "FALSE_INFORMATION": "False or misleading information",
+      "SPAM": "Spam or promotional content",
+      "PERSONAL_DATA": "Disclosure of personal data",
+      "OFF_TOPIC": "Off-topic content",
+      "OTHER": "Other reason"
+    },
+    "commentLabel": "Additional details",
+    "commentOptional": "Optional",
+    "commentPlaceholder": "Add helpful context for our moderation team...",
+    "counter": "{{count}} / {{max}} characters",
+    "callout": "This review remains visible while being examined by our moderation team. Your identity is never shared with the review author.",
+    "cancel": "Cancel",
+    "close": "Close",
+    "submit": "Report",
+    "submitting": "Sending...",
+    "retry": "Try again",
+    "success": "Thank you, your report has been recorded and sent to moderation.",
+    "errors": {
+      "REPORT_REASON_REQUIRED": "Please select a reason for reporting.",
+      "REPORT_REASON_INVALID": "The selected reason is not recognized.",
+      "REPORT_COMMENT_TOO_LONG": "The comment cannot exceed 500 characters.",
+      "AVIS_ALREADY_REPORTED": "This review has already been reported and is under review.",
+      "AVIS_NOT_FOUND": "This review is no longer available.",
+      "CANNOT_REPORT_OWN_REVIEW": "You cannot report your own review.",
+      "network": "Unable to reach the server. Your input has been kept: please try again.",
+      "save": "Submitting the report failed. Your input has been kept: please try again."
     }
   }
 }

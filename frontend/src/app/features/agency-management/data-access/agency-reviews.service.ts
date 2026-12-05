@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../../../environments/environments';
+import { AvisReportRequest, AvisReportResponse } from '../../../shared/avis/models/avis-report.model';
 import { AgencyReviewReply, AgencyReviewStatusFilter, AgencyReviewsPage } from '../models/agency-reviews.model';
 
 /** Nombre d'avis par page, comme sur la page publique des avis. */
@@ -49,6 +50,15 @@ export class AgencyReviewsService {
     return this.http.put<AgencyReviewReply>(
       `${this.apiUrl}/${reviewId}/reponse`,
       { texte: text },
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
+
+  /** Signale un avis client de l'agence pour modération (US 23.2). */
+  reportReview(reviewId: number, request: AvisReportRequest): Observable<AvisReportResponse> {
+    return this.http.post<AvisReportResponse>(
+      `${this.apiUrl}/${reviewId}/signalement`,
+      request,
       { withCredentials: environment.authSessionCookiesEnabled },
     );
   }

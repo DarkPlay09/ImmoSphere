@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { AvisCardComponent } from '../../../../shared/avis/components/avis-card/avis-card.component';
+import { PublicAvisReportHostComponent } from '../../../../shared/avis/components/avis-report-dialog/public-avis-report-host.component';
 import { AvisBienStore } from '../../../../shared/avis/services/avis-bien.store';
 import { pluralKey } from '../../../../shared/avis/utils/avis-format';
 
@@ -16,7 +17,7 @@ export const RECENT_REVIEWS_COUNT = 2;
  */
 @Component({
   selector: 'app-property-reviews',
-  imports: [AvisCardComponent, RouterLink, TranslatePipe],
+  imports: [AvisCardComponent, PublicAvisReportHostComponent, RouterLink, TranslatePipe],
   templateUrl: './property-reviews.component.html',
   styleUrl: './property-reviews.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

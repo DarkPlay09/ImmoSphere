@@ -5,6 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { map } from 'rxjs';
 
 import { AvisListComponent } from '../../../../shared/avis/components/avis-list/avis-list.component';
+import { PublicAvisReportHostComponent } from '../../../../shared/avis/components/avis-report-dialog/public-avis-report-host.component';
 import { AvisSummaryComponent } from '../../../../shared/avis/components/avis-summary/avis-summary.component';
 import { AvisBienStore } from '../../../../shared/avis/services/avis-bien.store';
 
@@ -15,7 +16,7 @@ import { AvisBienStore } from '../../../../shared/avis/services/avis-bien.store'
 @Component({
   selector: 'app-property-seller-reviews',
   standalone: true,
-  imports: [AvisListComponent, AvisSummaryComponent, RouterLink, TranslatePipe],
+  imports: [AvisListComponent, AvisSummaryComponent, PublicAvisReportHostComponent, RouterLink, TranslatePipe],
   providers: [AvisBienStore],
   templateUrl: './property-seller-reviews.component.html',
   styleUrl: './property-seller-reviews.component.scss',

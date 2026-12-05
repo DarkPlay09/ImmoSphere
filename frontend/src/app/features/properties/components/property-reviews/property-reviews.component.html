@@ -23,10 +23,15 @@
     }
 
     @case ('ready') {
+      <app-public-avis-report-host
+        #reportHost
+        (reported)="store.markReported($event)"
+        (unavailable)="store.retry()"
+      />
       @if (recentReviews().length > 0) {
         <div class="reviews__list">
           @for (avis of recentReviews(); track avis.id) {
-            <app-avis-card [avis]="avis" />
+            <app-avis-card [avis]="avis" (reportRequested)="reportHost.openFor($event)" />
           }
         </div>
       } @else {

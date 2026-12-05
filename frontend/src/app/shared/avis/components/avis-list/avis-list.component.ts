@@ -35,6 +35,7 @@ export class AvisListComponent {
   readonly emptyKey = input('avis.list.empty');
 
   readonly loadMore = output<void>();
+  readonly reportRequested = output<Avis>();
 
   readonly shownKey = computed(() => pluralKey('avis.list.shown', this.reviewCount()));
 

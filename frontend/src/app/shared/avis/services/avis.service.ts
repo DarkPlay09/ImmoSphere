@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import { environment } from '../../../../../environments/environments';
 import { AvisPage } from '../models/avis.model';
+import { AvisReportRequest, AvisReportResponse } from '../models/avis-report.model';
 
 /** Nombre d'avis chargés par page (premier affichage et « Voir plus d'avis »). */
 export const AVIS_PAGE_SIZE = 10;
@@ -27,8 +28,20 @@ export class AvisService {
     return this.getPage(`biens/${bienId}`, page, pageSize);
   }
 
+  /** Enregistre le signalement d'un avis public par l'utilisateur connecté (US 9.3). */
+  reportReview(avisId: number, request: AvisReportRequest): Observable<AvisReportResponse> {
+    return this.http.post<AvisReportResponse>(
+      `${environment.apiUrl}/api/avis/${avisId}/signalement`,
+      request,
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
+
   private getPage(resource: string, page: number, pageSize: number): Observable<AvisPage> {
     const params = new HttpParams().set('page', page).set('pageSize', pageSize);
-    return this.http.get<AvisPage>(`${environment.apiUrl}/api/${resource}/avis`, { params });
+    return this.http.get<AvisPage>(`${environment.apiUrl}/api/${resource}/avis`, {
+      params,
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
   }
 }
