@@ -44,7 +44,7 @@ public sealed class AbonnementAgenceRepository : IAbonnementAgenceRepository
         await _db.Abonnements
             .AsNoTracking()
             .OrderBy(a => a.Id)
-            .Select(a => new FormuleAbonnement(a.Id, a.Nom, a.Duree))
+            .Select(a => new FormuleAbonnement(a.Id, a.Nom, a.Duree, a.Prix))
             .ToListAsync(cancellationToken);
 
     public async Task<ResultatResiliationSouscription> ResilierSouscriptionActiveAsync(
@@ -89,6 +89,116 @@ public sealed class AbonnementAgenceRepository : IAbonnementAgenceRepository
         return modifiee
             ? ResultatResiliationSouscription.Resiliee
             : ResultatResiliationSouscription.DejaResiliee;
+    }
+
+    public Task<FormuleAbonnement?> FindFormuleAsync(int formuleId, CancellationToken cancellationToken) =>
+        _db.Abonnements
+            .AsNoTracking()
+            .Where(a => a.Id == formuleId)
+            .Select(a => new FormuleAbonnement(a.Id, a.Nom, a.Duree, a.Prix))
+            .FirstOrDefaultAsync(cancellationToken);
+
+    /// <summary>
+    /// En base relationnelle, la ligne de l'agence est verrouillée jusqu'à la fin de la transaction : une souscription
+    /// simultanée pour la même agence attend, puis voit la souscription créée et renonce.
+    /// </summary>
+    public async Task<bool> CreerSouscriptionSiAucuneActiveAsync(NouvelleSouscription souscription, CancellationToken cancellationToken)
+    {
+        if (!_db.Database.IsRelational())
+        {
+            return await CreerSiAucuneActiveAsync(souscription, cancellationToken);
+        }
+
+        await using var transaction = await _db.Database.BeginTransactionAsync(cancellationToken);
+
+        // Mise à jour neutre : elle pose un verrou d'écriture sur la ligne de l'agence.
+        await _db.Agences
+            .Where(a => a.Id == souscription.AgenceId)
+            .ExecuteUpdateAsync(set => set.SetProperty(a => a.Nom, a => a.Nom), cancellationToken);
+
+        bool creee = await CreerSiAucuneActiveAsync(souscription, cancellationToken);
+        if (creee)
+        {
+            await transaction.CommitAsync(cancellationToken);
+        }
+
+        return creee;
+    }
+
+    public Task<SouscriptionARenouveler?> FindSouscriptionARenouvelerAsync(int agenceId, DateOnly date, CancellationToken cancellationToken) =>
+        SouscriptionsDeLAgence(agenceId, RegleAbonnementAgence.StatutActif, date)
+            .AsNoTracking()
+            .OrderByDescending(s => s.DateFin)
+            .ThenByDescending(s => s.Id)
+            .Select(s => new SouscriptionARenouveler(
+                s.Id,
+                new FormuleAbonnement(s.Abonnement!.Id, s.Abonnement.Nom, s.Abonnement.Duree, s.Abonnement.Prix),
+                s.DateFin))
+            .FirstOrDefaultAsync(cancellationToken);
+
+    /// <summary>
+    /// Mise à jour conditionnelle atomique : seule une souscription encore active et dont la date de fin
+    /// n'a pas changé est prolongée (un seul gagnant en cas d'appels concurrents).
+    /// </summary>
+    public async Task<bool> ProlongerSouscriptionAsync(
+        int souscriptionId,
+        DateOnly dateFinLue,
+        DateOnly nouvelleDateFin,
+        CancellationToken cancellationToken)
+    {
+        var cible = _db.Souscriptions.Where(s => s.Id == souscriptionId
+            && s.DateFin == dateFinLue
+            && s.StatutSouscription != null
+            && s.StatutSouscription.Libelle == RegleAbonnementAgence.StatutActif);
+
+        if (_db.Database.IsRelational())
+        {
+            int modifiees = await cible.ExecuteUpdateAsync(
+                set => set.SetProperty(s => s.DateFin, nouvelleDateFin),
+                cancellationToken);
+            return modifiees == 1;
+        }
+
+        var entity = await cible.SingleOrDefaultAsync(cancellationToken);
+        if (entity is null)
+        {
+            return false;
+        }
+
+        entity.DateFin = nouvelleDateFin;
+        await _db.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
+    /// <summary>Crée la souscription « Actif » du gestionnaire, sauf si une souscription active couvre déjà sa date de début.</summary>
+    private async Task<bool> CreerSiAucuneActiveAsync(NouvelleSouscription souscription, CancellationToken cancellationToken)
+    {
+        bool dejaActive = await SouscriptionsDeLAgence(souscription.AgenceId, RegleAbonnementAgence.StatutActif, souscription.DateDebut)
+            .AnyAsync(cancellationToken);
+        if (dejaActive)
+        {
+            return false;
+        }
+
+        int utilisateurId = await _db.Utilisateurs
+            .Where(u => u.IdentityUserId == souscription.IdentityUserId && u.AgenceId == souscription.AgenceId)
+            .Select(u => u.Id)
+            .SingleAsync(cancellationToken);
+        int statutActifId = await _db.StatutsSouscription
+            .Where(st => st.Libelle == RegleAbonnementAgence.StatutActif)
+            .Select(st => st.Id)
+            .SingleAsync(cancellationToken);
+
+        _db.Souscriptions.Add(new SouscriptionEntity
+        {
+            UtilisateurId = utilisateurId,
+            AbonnementId = souscription.FormuleId,
+            StatutSouscriptionId = statutActifId,
+            DateDebut = souscription.DateDebut,
+            DateFin = souscription.DateFin,
+        });
+        await _db.SaveChangesAsync(cancellationToken);
+        return true;
     }
 
     private Task<SouscriptionAgence?> FindSouscriptionAsync(

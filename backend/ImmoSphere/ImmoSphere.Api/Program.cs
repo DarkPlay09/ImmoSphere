@@ -13,6 +13,7 @@ using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Seeders;
 using ImmoSphere.Infrastructure.Repositories;
 using ImmoSphere.Infrastructure.Services.Email;
+using ImmoSphere.Infrastructure.Services.Paiement;
 using ImmoSphere.Infrastructure.Storage;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -217,6 +218,10 @@ builder.Services.AddScoped<IEquipeAgenceRepository, EquipeAgenceRepository>();
 builder.Services.AddScoped<IRattachementAgentRepository, RattachementAgentRepository>();
 builder.Services.AddScoped<IAvisGestionAgenceRepository, AvisGestionAgenceRepository>();
 builder.Services.AddScoped<IAbonnementAgenceRepository, AbonnementAgenceRepository>();
+builder.Services.AddSingleton(
+    builder.Configuration.GetSection("Paiement:Simulation").Get<ConfigurationPaiementSimule>()
+    ?? new ConfigurationPaiementSimule());
+builder.Services.AddSingleton<IPasserelleDePaiement, PasserelleDePaiementSimulee>();
 builder.Services.AddScoped<IAnnoncesAgenceRepository, AnnoncesAgenceRepository>();
 builder.Services.AddScoped<IRendezVousAgenceRepository, RendezVousAgenceRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
@@ -260,6 +265,7 @@ builder.Services.AddScoped<INotificationEquipeAgence, NotificationEquipeAgenceSe
 builder.Services.AddScoped<IPromotionGestionnaireService, PromotionGestionnaireService>();
 builder.Services.AddScoped<IAvisGestionAgenceService, AvisGestionAgenceService>();
 builder.Services.AddScoped<IAbonnementAgenceService, AbonnementAgenceService>();
+builder.Services.AddScoped<ISouscriptionAgenceService, SouscriptionAgenceService>();
 builder.Services.AddScoped<IAnnoncesAgenceService, AnnoncesAgenceService>();
 builder.Services.AddScoped<IRendezVousAgenceService, RendezVousAgenceService>();
 builder.Services.AddScoped<ITableauDeBordAgenceService, TableauDeBordAgenceService>();

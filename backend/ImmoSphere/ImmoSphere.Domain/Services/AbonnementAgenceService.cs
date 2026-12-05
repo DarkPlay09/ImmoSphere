@@ -47,7 +47,8 @@ public sealed class AbonnementAgenceService : IAbonnementAgenceService
                 formule.Nom,
                 formule.DureeJours,
                 RegleAbonnementAgence.LimiteAnnonces(_configuration, formule.Nom),
-                EstFormuleActuelle(formule, souscriptionActive)))
+                EstFormuleActuelle(formule, souscriptionActive),
+                formule.Prix))
             .ToList();
     }
 

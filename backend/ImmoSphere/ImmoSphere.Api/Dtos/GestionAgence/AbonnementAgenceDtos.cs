@@ -47,6 +47,9 @@ public sealed class FormuleAbonnementResponseDto
     public int ListingLimit { get; init; }
 
     public bool IsCurrent { get; init; }
+
+    /// <summary>Prix de la période en euros ; <c>null</c> s'il n'est pas renseigné.</summary>
+    public decimal? Price { get; init; }
 }
 
 public static class AbonnementAgenceDtoMapper
@@ -81,6 +84,7 @@ public static class AbonnementAgenceDtoMapper
                 DurationDays = formule.DureeJours,
                 ListingLimit = formule.LimiteAnnonces,
                 IsCurrent = formule.EstActuelle,
+                Price = formule.Prix,
             })
             .ToList();
 }
