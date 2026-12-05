@@ -1,0 +1,189 @@
+﻿import { CurrencyPipe, DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+
+import { AvatarComponent } from '../../../../shared/ui/avatar/avatar.component';
+import { ActionButtonComponent } from '../../../../shared/ui/action-button/action-button.component';
+import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
+import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
+import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
+
+import { AvisStarsComponent } from '../../../../shared/avis/components/avis-stars/avis-stars.component';
+import { AvisRatingBadgeComponent } from '../../../../shared/avis/components/avis-rating-badge/avis-rating-badge.component';
+import { AvisSummaryComponent } from '../../../../shared/avis/components/avis-summary/avis-summary.component';
+import { AvisCardComponent } from '../../../../shared/avis/components/avis-card/avis-card.component';
+
+import { NotaryLocationMapComponent } from '../../components/notary-location-map/notary-location-map.component';
+
+import type { NotaryDetailState } from '../../models/notary-detail.model';
+
+@Component({
+  selector: 'app-notary-detail',
+  standalone: true,
+  imports: [
+    CurrencyPipe,
+    DecimalPipe,
+    RouterLink,
+    TranslatePipe,
+    AvatarComponent,
+    ActionButtonComponent,
+    AlertComponent,
+    LoadingStateComponent,
+    EmptyStateComponent,
+    AvisStarsComponent,
+    AvisRatingBadgeComponent,
+    AvisSummaryComponent,
+    AvisCardComponent,
+    NotaryLocationMapComponent,
+  ],
+  templateUrl: './notary-detail.component.html',
+  styleUrl: './notary-detail.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class NotaryDetailComponent {
+  private readonly route = inject(ActivatedRoute);
+
+  private readonly routeParams = toSignal(this.route.paramMap, {
+    initialValue: this.route.snapshot.paramMap,
+  });
+
+  readonly notaryId = computed(() => this.routeParams().get('id')?.trim() ?? '');
+
+  readonly state = linkedSignal({
+    source: this.notaryId,
+    computation: (): NotaryDetailState => ({
+      status: 'idle',
+    }),
+  });
+
+  readonly notary = computed(() => {
+    const state = this.state();
+
+    return state.status === 'success' && state.notary.id === this.notaryId() ? state.notary : null;
+  });
+
+  readonly location = computed(() => {
+    const notary = this.notary();
+
+    return [...new Set([notary?.city, notary?.province].filter(Boolean))].join(' · ');
+  });
+
+  readonly address = computed(() => {
+    const notary = this.notary();
+
+    if (!notary) {
+      return '';
+    }
+
+    const street = [notary.street, notary.number].filter(Boolean).join(' ');
+
+    const fullStreet = [street, notary.box].filter(Boolean).join(' / ');
+
+    const city = [notary.postalCode, notary.city].filter(Boolean).join(' ');
+
+    return [fullStreet, city].filter(Boolean).join(', ');
+  });
+
+  readonly languages = computed(() => [
+    ...new Set(
+      this.notary()
+        ?.languages.map((language) => language.trim().toUpperCase())
+        .filter(Boolean) ?? [],
+    ),
+  ]);
+
+  readonly rating = computed(() => {
+    const notary = this.notary();
+    const rating = notary?.reviewSummary?.averageRating ?? notary?.rating;
+
+    return typeof rating === 'number' && Number.isFinite(rating) && rating >= 0 && rating <= 5
+      ? rating
+      : null;
+  });
+
+  readonly contactHref = computed(() => {
+    const email = this.notary()?.email?.trim();
+
+    return email && /^[^\s@?&#]+@[^\s@?&#]+$/.test(email) ? `mailto:${email}` : null;
+  });
+
+  readonly phoneHref = computed(() => {
+    const phone = this.notary()?.phone?.replace(/[\s().-]/g, '');
+
+    return phone && /^\+?\d+$/.test(phone) ? `tel:${phone}` : null;
+  });
+
+  readonly coordinates = computed(() => {
+    const latitude = this.notary()?.latitude;
+    const longitude = this.notary()?.longitude;
+
+    return typeof latitude === 'number' &&
+      typeof longitude === 'number' &&
+      Number.isFinite(latitude) &&
+      Number.isFinite(longitude) &&
+      Math.abs(latitude) <= 90 &&
+      Math.abs(longitude) <= 180
+      ? { latitude, longitude }
+      : null;
+  });
+
+  readonly directionsHref = computed(() => {
+    const coordinates = this.coordinates();
+
+    const destination = coordinates
+      ? `${coordinates.latitude},${coordinates.longitude}`
+      : this.address()
+        ? `${this.address()}, Belgique`
+        : '';
+
+    if (!destination) {
+      return null;
+    }
+
+    return (
+      'https://www.google.com/maps/dir/?api=1' + `&destination=${encodeURIComponent(destination)}`
+    );
+  });
+
+  readonly accessInformation = computed(() => {
+    const notary = this.notary();
+
+    return [
+      {
+        icon: 'local_parking',
+        titleKey: 'notaries.detail.parking',
+        description: notary?.parkingInformation,
+      },
+      {
+        icon: 'directions_bus',
+        titleKey: 'notaries.detail.transport',
+        description: notary?.transportInformation,
+      },
+      {
+        icon: 'accessible',
+        titleKey: 'notaries.detail.accessibility',
+        description: notary?.accessibilityInformation,
+      },
+    ].filter((item) => Boolean(item.description?.trim()));
+  });
+
+  readonly commitments = [
+    {
+      icon: 'gavel',
+      titleKey: 'notaries.detail.legalTitle',
+      descriptionKey: 'notaries.detail.legalDescription',
+    },
+    {
+      icon: 'balance',
+      titleKey: 'notaries.detail.neutralityTitle',
+      descriptionKey: 'notaries.detail.neutralityDescription',
+    },
+    {
+      icon: 'receipt_long',
+      titleKey: 'notaries.detail.feesTitle',
+      descriptionKey: 'notaries.detail.feesDescription',
+    },
+  ];
+}

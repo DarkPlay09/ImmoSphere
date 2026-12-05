@@ -1,0 +1,383 @@
+﻿<main class="notary-detail">
+  <nav
+    class="notary-detail__breadcrumbs"
+    [attr.aria-label]="'notaries.detail.breadcrumbs' | translate"
+  >
+    <a routerLink="/">
+      {{ 'notaries.detail.home' | translate }}
+    </a>
+    <span aria-hidden="true">/</span>
+    <a
+      routerLink="/notaires"
+      queryParamsHandling="preserve"
+    >
+      {{ 'notaries.directory.resultsTitle' | translate }}
+    </a>
+    <span aria-hidden="true">/</span>
+    <strong aria-current="page">
+      {{ notary()?.fullName || ('notaries.detail.title' | translate) }}
+    </strong>
+  </nav>
+  @if (state().status === 'loading') {
+    <section class="notary-detail__panel notary-detail__message">
+      <app-loading-state labelKey="notaries.detail.loading" />
+    </section>
+  } @else if (state().status === 'error') {
+    <app-alert
+      titleKey="notaries.detail.errorTitle"
+      messageKey="notaries.directory.errorDescription"
+      tone="danger"
+    />
+  } @else if (state().status === 'not-found' || !notaryId()) {
+    <section class="notary-detail__panel notary-detail__message">
+      <app-empty-state
+        titleKey="notaries.detail.notFound"
+        descriptionKey="notaries.detail.notFoundDescription"
+      />
+    </section>
+  } @else if (notary(); as n) {
+    <section class="notary-detail__hero">
+      <div class="notary-detail__hero-top">
+        <div class="notary-detail__identity">
+          <app-avatar
+            class="notary-detail__avatar"
+            [name]="n.fullName"
+            [imageSrc]="n.imageUrl ?? null"
+            shape="square"
+            size="xl"
+          />
+          <div class="notary-detail__identity-content">
+            <h1>{{ n.fullName }}</h1>
+            @if (n.officeName) {
+              <strong class="notary-detail__office">
+                {{ n.officeName }}
+              </strong>
+            }
+            @if (location()) {
+              <div class="notary-detail__location">
+                <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                {{ location() }}
+              </div>
+            }
+            @if (n.summary) {
+              <p class="notary-detail__summary">
+                {{ n.summary }}
+              </p>
+            }
+            @if (languages().length) {
+              <div class="notary-detail__languages">
+                <span>{{ 'notaries.card.languages' | translate }} :</span>
+                @for (language of languages(); track language) {
+                  <strong>{{ language }}</strong>
+                }
+              </div>
+            }
+          </div>
+        </div>
+        <div class="notary-detail__actions">
+          @if (n.reviewSummary; as summary) {
+            <app-avis-rating-badge [summary]="summary" />
+          } @else if (rating() !== null) {
+            <div class="notary-detail__rating">
+              <div>
+                <strong>{{ rating() | number: '1.1-1' }}</strong>
+                <span> / 5</span>
+              </div>
+              <app-avis-stars [rating]="rating()!" />
+              @if (n.reviewCount != null) {
+                <small>
+                  {{ 'notaries.card.reviews' | translate: { count: n.reviewCount } }}
+                </small>
+              }
+            </div>
+          }
+          @if (n.indicativePrice != null) {
+            <div class="notary-detail__price">
+              <span>{{ 'notaries.card.indicativePrice' | translate }}</span>
+              <strong>
+                {{ n.indicativePrice | currency: 'EUR' : 'symbol' : '1.0-2' }}
+              </strong>
+            </div>
+          }
+          <app-action-button
+            labelKey="notaries.detail.choose"
+            [fullWidth]="true"
+            [disabled]="true"
+          />
+          <div class="notary-detail__secondary-actions">
+            @if (contactHref(); as href) {
+              <a class="notary-detail__contact" [href]="href">
+                <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                {{ 'notaries.detail.contact' | translate }}
+              </a>
+            }
+            <button
+              type="button"
+              class="notary-detail__favorite"
+              [attr.aria-label]="'notaries.detail.favorite' | translate"
+              disabled
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="notary-detail__contact-strip">
+        @if (address()) {
+          <div class="notary-detail__contact-item">
+            <span class="notary-detail__icon material-symbols-outlined" aria-hidden="true">
+              location_on
+            </span>
+            <div>
+              <small>{{ 'notaries.detail.address' | translate }}</small>
+              <span>{{ address() }}</span>
+            </div>
+          </div>
+        }
+        @if (phoneHref(); as href) {
+          <div class="notary-detail__contact-item">
+            <span class="notary-detail__icon material-symbols-outlined" aria-hidden="true">
+              call
+            </span>
+            <div>
+              <small>{{ 'notaries.detail.phone' | translate }}</small>
+              <a [href]="href">{{ n.phone }}</a>
+            </div>
+          </div>
+        }
+        @if (n.openingHours) {
+          <div class="notary-detail__contact-item">
+            <span class="notary-detail__icon material-symbols-outlined" aria-hidden="true">
+              schedule
+            </span>
+            <div>
+              <small>{{ 'notaries.detail.openingHours' | translate }}</small>
+              <span>{{ n.openingHours }}</span>
+              @if (n.openingHoursNote) {
+                <small>{{ n.openingHoursNote }}</small>
+              }
+            </div>
+          </div>
+        }
+        @if (contactHref(); as href) {
+          <div class="notary-detail__contact-item">
+            <span class="notary-detail__icon material-symbols-outlined" aria-hidden="true">
+              mail
+            </span>
+            <div>
+              <small>{{ 'notaries.detail.email' | translate }}</small>
+              <a [href]="href">{{ n.email }}</a>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+    <div class="notary-detail__layout">
+      <div class="notary-detail__content">
+        <section class="notary-detail__panel">
+          <div class="notary-detail__section-heading">
+            <span class="notary-detail__section-icon material-symbols-outlined" aria-hidden="true">
+              account_circle
+            </span>
+            <div>
+              <h2>
+                {{ 'notaries.detail.about' | translate: { name: n.fullName } }}
+              </h2>
+              @if (n.judicialDistrict) {
+                <small>{{ n.judicialDistrict }}</small>
+              }
+            </div>
+          </div>
+          @if (n.description || n.summary) {
+            <p class="notary-detail__description">
+              {{ n.description || n.summary }}
+            </p>
+          } @else {
+            <p class="notary-detail__muted">
+              {{ 'notaries.detail.noDescription' | translate }}
+            </p>
+          }
+          @if (n.expertiseKeys; as expertiseKeys) {
+            @if (expertiseKeys.length) {
+              <div class="notary-detail__expertises">
+                <h3>{{ 'notaries.card.expertise' | translate }}</h3>
+                <div class="notary-detail__tags">
+                  @for (key of expertiseKeys; track $index) {
+                    <span>{{ key | translate }}</span>
+                  }
+                </div>
+              </div>
+            }
+          }
+          <div class="notary-detail__features">
+            @for (commitment of commitments; track commitment.titleKey) {
+              <article class="notary-detail__feature">
+                <h3>
+                  <span class="material-symbols-outlined" aria-hidden="true">
+                    {{ commitment.icon }}
+                  </span>
+                  {{ commitment.titleKey | translate }}
+                </h3>
+                <p>{{ commitment.descriptionKey | translate }}</p>
+              </article>
+            }
+          </div>
+        </section>
+        @if (address() || coordinates()) {
+          <section class="notary-detail__panel">
+            <div class="notary-detail__map-heading">
+              <div>
+                <h2>{{ 'notaries.detail.officeLocation' | translate }}</h2>
+                @if (address()) {
+                  <small>{{ address() }}</small>
+                }
+              </div>
+              @if (directionsHref(); as href) {
+                <a
+                  class="notary-detail__directions"
+                  [href]="href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">directions</span>
+                  {{ 'notaries.detail.directions' | translate }}
+                </a>
+              }
+            </div>
+            @if (coordinates(); as position) {
+              <app-notary-location-map
+                [latitude]="position.latitude"
+                [longitude]="position.longitude"
+                [ariaLabel]="'notaries.detail.officeLocation' | translate"
+              />
+            } @else {
+              <div class="notary-detail__map-placeholder">
+                <span class="material-symbols-outlined" aria-hidden="true">map</span>
+                <p>{{ 'notaries.detail.mapUnavailable' | translate }}</p>
+              </div>
+            }
+            @if (accessInformation().length) {
+              <div class="notary-detail__features">
+                @for (item of accessInformation(); track item.titleKey) {
+                  <article class="notary-detail__feature">
+                    <h3>
+                      <span class="material-symbols-outlined" aria-hidden="true">
+                        {{ item.icon }}
+                      </span>
+                      {{ item.titleKey | translate }}
+                    </h3>
+                    <p>{{ item.description }}</p>
+                  </article>
+                }
+              </div>
+            }
+          </section>
+        }
+        <section class="notary-detail__association">
+          <span class="notary-detail__eyebrow">
+            {{ 'notaries.detail.associationEyebrow' | translate }}
+          </span>
+          <h2>
+            {{ 'notaries.detail.associationTitle' | translate: { name: n.fullName } }}
+          </h2>
+          <p>{{ 'notaries.detail.associationDescription' | translate }}</p>
+          <div class="notary-detail__association-notice">
+            <span class="material-symbols-outlined" aria-hidden="true">info</span>
+            <p>{{ 'notaries.detail.associationNotice' | translate }}</p>
+          </div>
+          <div class="notary-detail__association-actions">
+            <app-action-button
+              labelKey="notaries.detail.chooseForFile"
+              [disabled]="true"
+            />
+            <a routerLink="/faq">
+              {{ 'notaries.detail.learnMore' | translate }}
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </section>
+        <section class="notary-detail__reviews">
+          <span class="notary-detail__eyebrow">
+            {{ 'notaries.detail.reviewsEyebrow' | translate }}
+          </span>
+          <div class="notary-detail__reviews-heading">
+            <div>
+              <h2>{{ 'notaries.detail.reviewsTitle' | translate }}</h2>
+              <p>{{ 'notaries.detail.reviewsDescription' | translate }}</p>
+            </div>
+            <app-action-button
+              labelKey="notaries.detail.writeReview"
+              variant="secondary"
+              size="sm"
+              [disabled]="true"
+            />
+          </div>
+          @if (n.reviewSummary; as summary) {
+            <app-avis-summary
+              [summary]="summary"
+              noRatingKey="notaries.detail.noReviews"
+            />
+          }
+          @if (n.reviews; as reviews) {
+            @for (review of reviews; track review.id) {
+              <app-avis-card [avis]="review" />
+            } @empty {
+              <section class="notary-detail__panel">
+                <app-empty-state
+                  titleKey="notaries.detail.noReviews"
+                  [descriptionKey]="null"
+                  [compact]="true"
+                />
+              </section>
+            }
+          } @else {
+            <section class="notary-detail__panel">
+              <p class="notary-detail__muted">
+                {{ 'notaries.detail.reviewsUnavailable' | translate }}
+              </p>
+            </section>
+          }
+        </section>
+      </div>
+      <aside class="notary-detail__sidebar">
+        <section class="notary-detail__legal">
+          <span class="notary-detail__eyebrow">
+            <span class="material-symbols-outlined" aria-hidden="true">gavel</span>
+            {{ 'notaries.detail.didYouKnow' | translate }}
+          </span>
+          <h3>{{ 'notaries.detail.freeChoiceTitle' | translate }}</h3>
+          <p>{{ 'notaries.detail.freeChoiceDescription' | translate }}</p>
+        </section>
+        <section class="notary-detail__simulator">
+          <span class="notary-detail__section-icon material-symbols-outlined" aria-hidden="true">
+            calculate
+          </span>
+          <div>
+            <h3>{{ 'notaries.detail.simulatorTitle' | translate }}</h3>
+            <p>{{ 'notaries.detail.simulatorDescription' | translate }}</p>
+            <button type="button" disabled>
+              {{ 'notaries.detail.simulator' | translate }}
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  } @else {
+    <section class="notary-detail__panel notary-detail__message">
+      <app-empty-state
+        titleKey="notaries.detail.title"
+        descriptionKey="notaries.directory.idleDescription"
+        [showIcon]="false"
+      />
+    </section>
+  }
+  <a
+    class="notary-detail__back"
+    routerLink="/notaires"
+    queryParamsHandling="preserve"
+  >
+    <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+    {{ 'notaries.detail.back' | translate }}
+  </a>
+</main>

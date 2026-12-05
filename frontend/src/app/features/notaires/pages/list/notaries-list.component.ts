@@ -206,6 +206,16 @@ export class NotariesListComponent {
     });
   }
 
+  openProfile(notaryId: string): void {
+    if (!notaryId.trim()) {
+      return;
+    }
+
+    void this.router.navigate(['/notaires', notaryId], {
+      queryParamsHandling: 'preserve',
+    });
+  }
+
   private navigate(query: NotarySearchQuery): void {
     const criteria = query.criteria;
 

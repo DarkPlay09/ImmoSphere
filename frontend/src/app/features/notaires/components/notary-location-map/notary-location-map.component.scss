@@ -1,0 +1,20 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.notary-location-map {
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e4e1e8;
+  isolation: isolate;
+}
+
+@media (max-width: 600px) {
+  .notary-location-map {
+    height: 250px;
+  }
+}
