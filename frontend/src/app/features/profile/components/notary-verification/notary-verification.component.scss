@@ -1,0 +1,18 @@
+:host { display: block; min-width: 0; }
+.notary-verification {
+  display: grid; gap: 16px; overflow-wrap: anywhere;
+  p { margin: 0; font-size: 14px; }
+  &__request {
+    display: grid; gap: 8px; padding: 16px; min-width: 0;
+    border-radius: var(--management-radius-md, 8px);
+    background: var(--management-background, #f5f2f9);
+    h3 { margin: 0; font-size: 16px; }
+    label { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; font-size: 14px; }
+    input { flex: 0 0 18px; width: 18px; height: 18px; accent-color: var(--management-primary, #521453); }
+  }
+  &__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+}
+@media (max-width: 600px) {
+  .notary-verification__actions { flex-direction: column; }
+  .notary-verification app-action-button { width: 100%; }
+}

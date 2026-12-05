@@ -1,18 +1,25 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 
 import { RegisterComponent } from './register.component';
+import { AuthApiService } from '../../data-access/auth-api.service';
+import { of, throwError } from 'rxjs';
 
 describe('RegisterComponent - type professionnel', () => {
   let component: RegisterComponent;
+  const postRegisterForm = vi.fn();
 
   beforeEach(async () => {
+    postRegisterForm.mockReset();
+    postRegisterForm.mockReturnValue(of(undefined));
     await TestBed.configureTestingModule({
       imports: [RegisterComponent],
-      providers: [provideRouter([]), provideTranslateService({ lang: 'fr' })],
+      providers: [provideRouter([]), provideTranslateService({ lang: 'fr' }),
+        { provide: AuthApiService, useValue: { postRegisterForm } }],
     }).compileComponents();
 
+    vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     component = TestBed.createComponent(RegisterComponent).componentInstance;
   });
 
@@ -44,23 +51,37 @@ describe('RegisterComponent - type professionnel', () => {
     expect(component.form.valid).toBe(true);
   });
 
-  it.each(['agent', 'notaire'] as const)(
-    'émet le type de compte %s',
-    (role) => {
-      fillValidForm();
-      component.setAccountType('professionnel');
-      component.form.controls.professionalRole.setValue(role);
-      const handler = vi.fn();
-      const subscription = component.registerRequested.subscribe(handler);
+  it('ne transmet pas de BCE pour un agent', () => {
+    fillValidForm();
+    component.setAccountType('professionnel');
+    component.form.controls.professionalRole.setValue('agent');
+    component.submit();
+    expect(postRegisterForm).toHaveBeenCalledWith(expect.objectContaining({ accountType: 'agent' }));
+    expect(postRegisterForm.mock.calls[0][0]).not.toHaveProperty('bceNumber');
+  });
 
-      component.submit();
+  it('exige un BCE pour un notaire et transmet le numéro', () => {
+    fillValidForm();
+    component.setAccountType('professionnel');
+    component.form.controls.professionalRole.setValue('notaire');
+    expect(component.form.controls.bceNumber.enabled).toBe(true);
+    component.submit();
+    expect(postRegisterForm).not.toHaveBeenCalled();
+    component.form.controls.bceNumber.setValue('0403.170.701');
+    component.submit();
+    expect(postRegisterForm).toHaveBeenCalledWith(expect.objectContaining({ accountType: 'notaire', bceNumber: '0403.170.701' }));
+  });
 
-      expect(handler).toHaveBeenCalledWith(
-        expect.objectContaining({ accountType: role }),
-      );
-      subscription.unsubscribe();
-    },
-  );
+  it('affiche une erreur BCE et ne redirige pas après un refus', () => {
+    fillValidForm();
+    component.setAccountType('professionnel');
+    component.form.controls.professionalRole.setValue('notaire');
+    component.form.controls.bceNumber.setValue('0403.170.701');
+    postRegisterForm.mockReturnValue(throwError(() => ({ error: { code: 'invalidBce' } })));
+    component.submit();
+    expect(component.errorKey()).toBe('auth.register.errors.invalidBce');
+    expect(TestBed.inject(Router).navigate).not.toHaveBeenCalled();
+  });
 
   it('efface le rôle professionnel lorsqu’on revient à Particulier', () => {
     component.setAccountType('professionnel');
@@ -69,18 +90,13 @@ describe('RegisterComponent - type professionnel', () => {
 
     expect(component.form.controls.professionalRole.value).toBeNull();
     expect(component.form.controls.professionalRole.disabled).toBe(true);
+    expect(component.form.controls.bceNumber.disabled).toBe(true);
   });
 
-  it('émet utilisateur pour un particulier', () => {
+  it('transmet utilisateur pour un particulier', () => {
     fillValidForm();
-    const handler = vi.fn();
-    const subscription = component.registerRequested.subscribe(handler);
-
     component.submit();
-
-    expect(handler).toHaveBeenCalledWith(
-      expect.objectContaining({ accountType: 'utilisateur' }),
-    );
-    subscription.unsubscribe();
+    expect(postRegisterForm).toHaveBeenCalledWith(expect.objectContaining({ accountType: 'utilisateur' }));
+    expect(postRegisterForm.mock.calls[0][0]).not.toHaveProperty('bceNumber');
   });
 });
