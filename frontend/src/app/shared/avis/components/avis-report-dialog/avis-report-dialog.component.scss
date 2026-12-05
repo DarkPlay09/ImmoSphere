@@ -12,7 +12,7 @@ $danger: #ba1a1a;
 $radius: 8px;
 
 :host {
-  --modal-custom-width: 600px;
+  --modal-custom-width: 640px;
   --modal-top-border: 6px solid #{$primary};
   --modal-radius: 16px;
   --modal-shadow: 0 20px 40px -12px rgba(42, 19, 42, 0.22), 0 4px 16px 0 rgba(42, 19, 42, 0.06);
@@ -33,11 +33,11 @@ $radius: 8px;
   --modal-footer-background: transparent;
   --modal-footer-gap: 12px;
   --modal-mobile-margin: 13.5px;
-  --modal-mobile-header-padding: 24px 20px 12px;
-  --modal-mobile-content-padding: 4px 20px 12px;
-  --modal-mobile-footer-padding: 12px 20px 24px;
-  --modal-mobile-title-size: 22px;
-  --modal-mobile-title-line-height: 28px;
+  --modal-mobile-header-padding: 24px 24px 12px;
+  --modal-mobile-content-padding: 4px 24px 12px;
+  --modal-mobile-footer-padding: 12px 24px 24px;
+  --modal-mobile-title-size: 24px;
+  --modal-mobile-title-line-height: 32px;
 
   display: contents;
 }
@@ -113,9 +113,9 @@ $radius: 8px;
     border-radius: 50%;
     background: $cream;
     color: $cream-text;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 700;
-    line-height: 24px;
+    line-height: 26px;
   }
 
   &__review-meta {
@@ -146,7 +146,7 @@ $radius: 8px;
   }
 
   &__review-date {
-    color: $muted-olive;
+    color: $text-muted;
     font-size: 11px;
     font-weight: 600;
     line-height: 16px;
