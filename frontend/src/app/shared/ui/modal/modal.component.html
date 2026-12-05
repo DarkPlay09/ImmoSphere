@@ -2,6 +2,7 @@
   #dialog
   class="ui-modal"
   [attr.data-size]="size()"
+  [class.ui-modal--mobile-fullscreen]="fullscreenOnMobile()"
   [attr.data-position]="panelPosition"
   [attr.aria-labelledby]="titleId"
   [attr.aria-describedby]="descriptionKey() ? descriptionId : null"

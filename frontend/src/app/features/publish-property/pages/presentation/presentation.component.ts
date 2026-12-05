@@ -1,8 +1,10 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
+  Injector,
   OnInit,
   inject,
   signal,
@@ -14,6 +16,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { concatMap, finalize, forkJoin, from, toArray } from 'rxjs';
 
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
+import { PhotoEditorComponent } from '../../components/photo-editor/photo-editor.component';
 import {
   PropertyDraftDetail,
   PropertyDraftPhoto,
@@ -30,7 +33,7 @@ const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 @Component({
   selector: 'app-publish-property-presentation',
   standalone: true,
-  imports: [ReactiveFormsModule, TranslatePipe],
+  imports: [ReactiveFormsModule, TranslatePipe, PhotoEditorComponent],
   templateUrl: './presentation.component.html',
   styleUrl: './presentation.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,6 +44,7 @@ export class PresentationComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly publishApi = inject(PublishPropertyApiService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
 
   readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
   readonly maxPhotos = MAX_PHOTOS;
@@ -62,6 +66,12 @@ export class PresentationComponent implements OnInit {
 
   private readonly draft = signal<PropertyDraftDetail | null>(null);
   private draftId: number | null = null;
+  readonly canEditPhotos = computed(() => this.draft()?.statutPublication === 'Brouillon');
+  readonly photoEditor = signal<{
+    bienId: number;
+    photo: PropertyDraftPhoto;
+    trigger: HTMLButtonElement;
+  } | null>(null);
 
   readonly form = this.formBuilder.nonNullable.group({
     titre: ['', [Validators.required, Validators.maxLength(150)]],
@@ -109,6 +119,27 @@ export class PresentationComponent implements OnInit {
 
   photoUrl(photo: PropertyDraftPhoto): string {
     return resolveApiImageUrl(photo.chemin) ?? '';
+  }
+
+  openPhotoEditor(photo: PropertyDraftPhoto, trigger: HTMLButtonElement): void {
+    if (this.draftId !== null && this.canEditPhotos()) {
+      this.photoEditor.set({ bienId: this.draftId, photo, trigger });
+    }
+  }
+
+  closePhotoEditor(): void {
+    const editor = this.photoEditor();
+    this.photoEditor.set(null);
+    if (editor) {
+      afterNextRender(() => editor.trigger.focus(), { injector: this.injector });
+    }
+  }
+
+  onPhotoEditAccepted(photo: PropertyDraftPhoto): void {
+    this.photos.update((photos) =>
+      this.sortByOrder([...photos.filter(({ id }) => id !== photo.id), photo]),
+    );
+    this.closePhotoEditor();
   }
 
   tourUrl(tour: PropertyDraftTour): string {

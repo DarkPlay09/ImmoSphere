@@ -30,6 +30,61 @@
     "closeMenu": "Navigationsmenü schließen"
   },
   "publishProperty": {
+    "photoEditor": {
+      "title": "ImmoSphere Studio",
+      "comparison": "Vergleich vor dem Speichern",
+      "open": "Dieses Foto mit KI bearbeiten",
+      "reference": "Referenzfoto",
+      "mode": "Bearbeitungsmodus",
+      "guided": "Geführt",
+      "advanced": "Erweitert",
+      "action": "Bearbeitung",
+      "room": "Raumtyp",
+      "style": "Gewünschter Stil",
+      "instructions": "Zusätzliche Anweisungen (optional)",
+      "prompt": "Beschreiben Sie Ihre gewünschten Änderungen",
+      "target": "Objekt oder Oberfläche zum Bearbeiten",
+      "replacement": "Neues Objekt",
+      "color": "Neue Farbe",
+      "architecture": "Die Anweisung sieht vor, Wände, Türen, Fenster und Raumproportionen zu erhalten.",
+      "reviewHint": "Prüfen Sie, ob die Architektur dem Original entspricht. Beim Hinzufügen bleibt das Originalfoto in der Galerie.",
+      "close": "Abbrechen",
+      "generate": "Vorschau erstellen",
+      "generating": "Vorschau wird erstellt…",
+      "resume": "Status erneut abrufen",
+      "original": "Original",
+      "preview": "Vorschau",
+      "adjust": "Bearbeitung anpassen",
+      "accept": "Zur Anzeige hinzufügen",
+      "saving": "Wird hinzugefügt…",
+      "generationError": "Die Vorschau konnte nicht geladen werden. Versuchen Sie es erneut.",
+      "saveError": "Das bearbeitete Foto konnte nicht hinzugefügt werden. Versuchen Sie es erneut.",
+      "expired": "Die Vorschau ist abgelaufen. Erstellen Sie eine neue.",
+      "rateLimit": "Zu viele Bearbeitungsanfragen. Versuchen Sie es gleich erneut.",
+      "actions": {
+        "amenager": "Einrichten",
+        "supprimer": "Entfernen",
+        "remplacer": "Ersetzen",
+        "recolorer": "Umfärben",
+        "renover": "Renovieren",
+        "ameliorer": "Verbessern"
+      },
+      "rooms": {
+        "salon": "Wohnzimmer",
+        "cuisine": "Küche",
+        "chambre": "Schlafzimmer",
+        "salle-de-bain": "Badezimmer",
+        "bureau": "Arbeitszimmer"
+      },
+      "styles": {
+        "moderne": "Modern",
+        "scandinave": "Skandinavisch",
+        "industriel": "Industriell",
+        "minimaliste": "Minimalistisch",
+        "classique": "Klassisch",
+        "contemporain": "Zeitgenössisch"
+      }
+    },
     "progress": {
       "label": "Veröffentlichungsschritte",
       "property": "Immobilie",
@@ -869,6 +924,7 @@
       "title": "Aktuelle Käuferbewertungen"
     },
     "gallery": {
+      "virtualStaging": "Virtuelle Einrichtung",
       "label": "Fotos der Immobilie",
       "photoCountOne": "{{count}} Foto",
       "photoCount": "{{count}} Fotos",
