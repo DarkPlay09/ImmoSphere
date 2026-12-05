@@ -1,0 +1,81 @@
+<div class="agency-listings">
+  <header class="agency-listings__header">
+    <div class="agency-listings__intro">
+      <h1>{{ 'agencyManagement.listings.title' | translate }}</h1>
+      <p>{{ 'agencyManagement.listings.description' | translate }}</p>
+    </div>
+    <a class="agency-listings__create" routerLink="/publier-un-bien">
+      <img src="icons/agency-listings/create.svg" alt="" width="16.6667" height="16.6667" />
+      {{ 'agencyManagement.listings.create' | translate }}
+    </a>
+  </header>
+
+  <app-agency-listings-stats [indicators]="indicators()" />
+
+  <app-agency-listings-filters
+    [filters]="filters()"
+    [query]="queryText()"
+    [counts]="counts()"
+    [agents]="options()?.agents ?? []"
+    [transactionTypes]="options()?.transactionTypes ?? []"
+    [propertyTypes]="options()?.propertyTypes ?? []"
+    (queryChange)="onQueryChange($event)"
+    (tabChange)="onTabChange($event)"
+    (agentChange)="onAgentChange($event)"
+    (transactionTypeChange)="onTransactionTypeChange($event)"
+    (propertyTypeChange)="onPropertyTypeChange($event)"
+    (sortChange)="onSortChange($event)"
+  />
+
+  <section class="agency-listings__card" aria-live="polite" [attr.aria-busy]="loading()">
+    @if (loading()) {
+      <app-loading-state labelKey="agencyManagement.listings.loading" [compact]="true" />
+    } @else if (errorKey(); as key) {
+      <div class="agency-listings__error">
+        <app-alert [titleKey]="key" tone="danger" />
+        <button type="button" class="agency-listings__retry" (click)="retry()">
+          {{ 'agencyManagement.listings.retry' | translate }}
+        </button>
+      </div>
+    } @else if (listings().length === 0) {
+      <app-empty-state [titleKey]="emptyKeys().title" [descriptionKey]="emptyKeys().description" [compact]="true" />
+    } @else {
+      <div class="agency-listings__scroll" role="region" tabindex="0" [attr.aria-label]="'agencyManagement.listings.tableLabel' | translate">
+        <table class="agency-listings__table">
+          <caption class="agency-listings__sr-only">{{ 'agencyManagement.listings.tableLabel' | translate }}</caption>
+          <colgroup>
+            <col class="agency-listings__col--property" />
+            <col class="agency-listings__col--price" />
+            <col class="agency-listings__col--publication" />
+            <col class="agency-listings__col--state" />
+            <col class="agency-listings__col--agent" />
+            <col class="agency-listings__col--modified" />
+            <col class="agency-listings__col--actions" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'agencyManagement.listings.columns.property' | translate }}</th>
+              <th scope="col" class="agency-listings__th--price">{{ 'agencyManagement.listings.columns.price' | translate }}</th>
+              <th scope="col">{{ 'agencyManagement.listings.columns.publication' | translate }}</th>
+              <th scope="col">{{ 'agencyManagement.listings.columns.state' | translate }}</th>
+              <th scope="col">{{ 'agencyManagement.listings.columns.agent' | translate }}</th>
+              <th scope="col" class="agency-listings__th--price">{{ 'agencyManagement.listings.columns.modified' | translate }}</th>
+              <th scope="col" class="agency-listings__th--end">{{ 'agencyManagement.listings.columns.actions' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (listing of listings(); track listing.id) {
+              <tr app-agency-listing-row [listing]="listing"></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-agency-listings-pagination
+        [page]="filters().page"
+        [pageSize]="pageSize"
+        [total]="total()"
+        (pageChange)="onPageChange($event)"
+      />
+    }
+  </section>
+</div>

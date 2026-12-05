@@ -1719,7 +1719,8 @@
       "properties": {
         "zero": "{{count}} properties",
         "one": "{{count}} property",
-        "other": "{{count}} properties"
+        "other": "{{count}} properties",
+        "link": "View the listings of {{name}} ({{count}})"
       },
       "status": {
         "ACTIF": "Active",
@@ -2063,6 +2064,95 @@
         "CANNOT_REMOVE_SELF": "You cannot remove yourself.",
         "AGENT_HAS_LISTINGS": "This agent still has listings in progress (drafts or published) and cannot be removed for now.",
         "AGENT_NOT_FOUND": "This agent is no longer part of the team."
+      }
+    },
+    "listings": {
+      "title": "My listings",
+      "description": "View, publish and manage your agency's property listings.",
+      "create": "Create a listing",
+      "stats": {
+        "active": "Active listings",
+        "underOption": "Under option",
+        "drafts": "Drafts in progress",
+        "soldThisQuarter": "Sold this quarter"
+      },
+      "tabs": {
+        "label": "Filter by status",
+        "ALL": "All",
+        "PUBLIEE": "Published",
+        "BROUILLON": "Drafts",
+        "RETIREE": "Withdrawn",
+        "ARCHIVEE": "Archived"
+      },
+      "search": {
+        "label": "Search for a listing",
+        "placeholder": "Search for a listing, an address..."
+      },
+      "transactionFilter": {
+        "label": "Filter by transaction type",
+        "all": "All transactions",
+        "option": "Transaction: {{value}}"
+      },
+      "typeFilter": {
+        "label": "Filter by property type",
+        "all": "All types"
+      },
+      "agentFilter": {
+        "label": "Filter by responsible agent",
+        "all": "All agents"
+      },
+      "sort": {
+        "label": "Sort listings",
+        "RECENTES": "Most recent",
+        "PRIX_CROISSANT": "Price ascending",
+        "PRIX_DECROISSANT": "Price descending"
+      },
+      "tableLabel": "Agency listings",
+      "columns": {
+        "property": "Property",
+        "price": "Price",
+        "publication": "Listing status",
+        "state": "Property status",
+        "agent": "Responsible agent",
+        "modified": "Last modified",
+        "actions": "Actions"
+      },
+      "reference": "Ref. {{id}}",
+      "untitled": "Untitled listing",
+      "perMonth": "/ month",
+      "perSquareMeter": "{{value}}/m²",
+      "noPrice": "No price",
+      "noDate": "—",
+      "archived": "Archived",
+      "actions": {
+        "manageShort": "Manage",
+        "manage": "Manage the listing “{{title}}”",
+        "manageUnavailable": "Manage: coming soon for listings by {{name}}",
+        "view": "View the property “{{title}}”"
+      },
+      "pagination": {
+        "label": "Listings pagination",
+        "before": "Showing",
+        "to": "to",
+        "of": "of",
+        "after": "listings",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {{page}}"
+      },
+      "loading": "Loading listings...",
+      "retry": "Try again",
+      "empty": {
+        "title": "No listings in the agency",
+        "description": "Listings from your agency's agents will appear here."
+      },
+      "noResult": {
+        "title": "No results",
+        "description": "No listing matches your search or the selected filters."
+      },
+      "errors": {
+        "load": "Unable to load the listings. Please try again.",
+        "network": "Unable to reach the server. Please try again."
       }
     }
   }

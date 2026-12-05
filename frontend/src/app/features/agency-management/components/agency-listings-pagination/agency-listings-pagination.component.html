@@ -1,0 +1,50 @@
+<nav class="listings-pagination" [attr.aria-label]="'agencyManagement.listings.pagination.label' | translate">
+  <p class="listings-pagination__summary">
+    {{ 'agencyManagement.listings.pagination.before' | translate }}
+    <strong>{{ range().from }}</strong>
+    {{ 'agencyManagement.listings.pagination.to' | translate }}
+    <strong>{{ range().to }}</strong>
+    {{ 'agencyManagement.listings.pagination.of' | translate }}
+    <strong>{{ range().total }}</strong>
+    {{ 'agencyManagement.listings.pagination.after' | translate }}
+  </p>
+
+  <div class="listings-pagination__buttons">
+    <button
+      type="button"
+      class="listings-pagination__button listings-pagination__button--step"
+      [attr.aria-disabled]="isFirst()"
+      [attr.aria-label]="'agencyManagement.listings.pagination.previous' | translate"
+      (click)="goTo(page() - 1)"
+    >
+      <img class="listings-pagination__arrow" src="icons/agency-listings/previous.svg" alt="" width="4.93333" height="8" />
+      <img class="listings-pagination__arrow-mobile" src="icons/agency-listings/page-previous.svg" alt="" width="5.55" height="9" />
+      <span class="listings-pagination__step-label">{{ 'agencyManagement.listings.pagination.previous' | translate }}</span>
+    </button>
+
+    @for (number of pages(); track number) {
+      <button
+        type="button"
+        class="listings-pagination__button listings-pagination__button--page"
+        [class.listings-pagination__button--current]="number === page()"
+        [attr.aria-current]="number === page() ? 'page' : null"
+        [attr.aria-label]="'agencyManagement.listings.pagination.page' | translate: { page: number }"
+        (click)="goTo(number)"
+      >
+        {{ number }}
+      </button>
+    }
+
+    <button
+      type="button"
+      class="listings-pagination__button listings-pagination__button--step"
+      [attr.aria-disabled]="isLast()"
+      [attr.aria-label]="'agencyManagement.listings.pagination.next' | translate"
+      (click)="goTo(page() + 1)"
+    >
+      <span class="listings-pagination__step-label">{{ 'agencyManagement.listings.pagination.next' | translate }}</span>
+      <img class="listings-pagination__arrow" src="icons/agency-listings/next.svg" alt="" width="4.93333" height="8" />
+      <img class="listings-pagination__arrow-mobile listings-pagination__arrow-mobile--next" src="icons/agency-listings/page-previous.svg" alt="" width="5.55" height="9" />
+    </button>
+  </div>
+</nav>

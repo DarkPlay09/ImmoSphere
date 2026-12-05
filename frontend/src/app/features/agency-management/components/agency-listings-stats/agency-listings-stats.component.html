@@ -1,0 +1,13 @@
+<ul class="listings-stats">
+  @for (card of cards(); track card.id) {
+    <li class="listings-stats__card" [class]="'listings-stats__card--' + card.id">
+      <div class="listings-stats__text">
+        <span class="listings-stats__label">{{ card.labelKey | translate }}</span>
+        <strong class="listings-stats__value">{{ card.value }}</strong>
+      </div>
+      <span class="listings-stats__icon" aria-hidden="true">
+        <img [src]="card.icon.src" alt="" [attr.width]="card.icon.width" [attr.height]="card.icon.height" />
+      </span>
+    </li>
+  }
+</ul>

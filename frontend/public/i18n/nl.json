@@ -1719,7 +1719,8 @@
       "properties": {
         "zero": "{{count}} panden",
         "one": "{{count}} pand",
-        "other": "{{count}} panden"
+        "other": "{{count}} panden",
+        "link": "Advertenties van {{name}} bekijken ({{count}})"
       },
       "status": {
         "ACTIF": "Actief",
@@ -2063,6 +2064,95 @@
         "CANNOT_REMOVE_SELF": "U kunt uzelf niet verwijderen.",
         "AGENT_HAS_LISTINGS": "Deze makelaar heeft nog lopende advertenties (concepten of gepubliceerd) en kan voorlopig niet worden verwijderd.",
         "AGENT_NOT_FOUND": "Deze makelaar maakt geen deel meer uit van het team."
+      }
+    },
+    "listings": {
+      "title": "Mijn advertenties",
+      "description": "Bekijk, publiceer en beheer de vastgoedadvertenties van uw agentschap.",
+      "create": "Advertentie aanmaken",
+      "stats": {
+        "active": "Actieve advertenties",
+        "underOption": "Onder optie",
+        "drafts": "Concepten in behandeling",
+        "soldThisQuarter": "Verkocht dit kwartaal"
+      },
+      "tabs": {
+        "label": "Filteren op status",
+        "ALL": "Alle",
+        "PUBLIEE": "Gepubliceerd",
+        "BROUILLON": "Concepten",
+        "RETIREE": "Ingetrokken",
+        "ARCHIVEE": "Gearchiveerd"
+      },
+      "search": {
+        "label": "Een advertentie zoeken",
+        "placeholder": "Zoek een advertentie, een adres..."
+      },
+      "transactionFilter": {
+        "label": "Filteren op transactietype",
+        "all": "Alle transacties",
+        "option": "Transactie: {{value}}"
+      },
+      "typeFilter": {
+        "label": "Filteren op type pand",
+        "all": "Alle types"
+      },
+      "agentFilter": {
+        "label": "Filteren op verantwoordelijke makelaar",
+        "all": "Alle makelaars"
+      },
+      "sort": {
+        "label": "Advertenties sorteren",
+        "RECENTES": "Meest recent",
+        "PRIX_CROISSANT": "Prijs oplopend",
+        "PRIX_DECROISSANT": "Prijs aflopend"
+      },
+      "tableLabel": "Advertenties van het agentschap",
+      "columns": {
+        "property": "Pand",
+        "price": "Prijs",
+        "publication": "Status advertentie",
+        "state": "Status pand",
+        "agent": "Verantwoordelijke makelaar",
+        "modified": "Laatst gewijzigd",
+        "actions": "Acties"
+      },
+      "reference": "Ref. {{id}}",
+      "untitled": "Advertentie zonder titel",
+      "perMonth": "/ maand",
+      "perSquareMeter": "{{value}}/m²",
+      "noPrice": "Geen prijs opgegeven",
+      "noDate": "—",
+      "archived": "Gearchiveerd",
+      "actions": {
+        "manageShort": "Beheren",
+        "manage": "Advertentie „{{title}}” beheren",
+        "manageUnavailable": "Beheren: binnenkort beschikbaar voor advertenties van {{name}}",
+        "view": "Pand „{{title}}” bekijken"
+      },
+      "pagination": {
+        "label": "Paginering van de advertenties",
+        "before": "Weergave van",
+        "to": "tot",
+        "of": "van",
+        "after": "advertenties",
+        "previous": "Vorige",
+        "next": "Volgende",
+        "page": "Pagina {{page}}"
+      },
+      "loading": "Advertenties worden geladen...",
+      "retry": "Opnieuw proberen",
+      "empty": {
+        "title": "Geen advertenties in het agentschap",
+        "description": "De advertenties van de makelaars van uw agentschap verschijnen hier."
+      },
+      "noResult": {
+        "title": "Geen resultaten",
+        "description": "Geen enkele advertentie komt overeen met uw zoekopdracht of de gekozen filters."
+      },
+      "errors": {
+        "load": "De advertenties konden niet worden geladen. Probeer opnieuw.",
+        "network": "Geen verbinding met de server. Probeer opnieuw."
       }
     }
   }

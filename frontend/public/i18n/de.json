@@ -1719,7 +1719,8 @@
       "properties": {
         "zero": "{{count}} Immobilien",
         "one": "{{count}} Immobilie",
-        "other": "{{count}} Immobilien"
+        "other": "{{count}} Immobilien",
+        "link": "Inserate von {{name}} ansehen ({{count}})"
       },
       "status": {
         "ACTIF": "Aktiv",
@@ -2063,6 +2064,95 @@
         "CANNOT_REMOVE_SELF": "Sie können sich nicht selbst entfernen.",
         "AGENT_HAS_LISTINGS": "Dieser Makler hat noch laufende Anzeigen (Entwürfe oder veröffentlicht) und kann vorerst nicht entfernt werden.",
         "AGENT_NOT_FOUND": "Dieser Makler gehört nicht mehr zum Team."
+      }
+    },
+    "listings": {
+      "title": "Meine Inserate",
+      "description": "Sehen, veröffentlichen und verwalten Sie die Immobilieninserate Ihrer Agentur.",
+      "create": "Inserat erstellen",
+      "stats": {
+        "active": "Aktive Inserate",
+        "underOption": "Reserviert",
+        "drafts": "Entwürfe in Bearbeitung",
+        "soldThisQuarter": "Verkauft in diesem Quartal"
+      },
+      "tabs": {
+        "label": "Nach Status filtern",
+        "ALL": "Alle",
+        "PUBLIEE": "Veröffentlicht",
+        "BROUILLON": "Entwürfe",
+        "RETIREE": "Zurückgezogen",
+        "ARCHIVEE": "Archiviert"
+      },
+      "search": {
+        "label": "Inserat suchen",
+        "placeholder": "Inserat oder Adresse suchen..."
+      },
+      "transactionFilter": {
+        "label": "Nach Transaktionsart filtern",
+        "all": "Alle Transaktionen",
+        "option": "Transaktion: {{value}}"
+      },
+      "typeFilter": {
+        "label": "Nach Immobilientyp filtern",
+        "all": "Alle Typen"
+      },
+      "agentFilter": {
+        "label": "Nach verantwortlichem Makler filtern",
+        "all": "Alle Makler"
+      },
+      "sort": {
+        "label": "Inserate sortieren",
+        "RECENTES": "Neueste zuerst",
+        "PRIX_CROISSANT": "Preis aufsteigend",
+        "PRIX_DECROISSANT": "Preis absteigend"
+      },
+      "tableLabel": "Inserate der Agentur",
+      "columns": {
+        "property": "Immobilie",
+        "price": "Preis",
+        "publication": "Inseratstatus",
+        "state": "Objektstatus",
+        "agent": "Verantwortlicher Makler",
+        "modified": "Letzte Änderung",
+        "actions": "Aktionen"
+      },
+      "reference": "Ref. {{id}}",
+      "untitled": "Inserat ohne Titel",
+      "perMonth": "/ Monat",
+      "perSquareMeter": "{{value}}/m²",
+      "noPrice": "Kein Preis angegeben",
+      "noDate": "—",
+      "archived": "Archiviert",
+      "actions": {
+        "manageShort": "Verwalten",
+        "manage": "Inserat „{{title}}“ verwalten",
+        "manageUnavailable": "Verwalten: bald verfügbar für Inserate von {{name}}",
+        "view": "Immobilie „{{title}}“ ansehen"
+      },
+      "pagination": {
+        "label": "Seitennavigation der Inserate",
+        "before": "Anzeige",
+        "to": "bis",
+        "of": "von",
+        "after": "Inseraten",
+        "previous": "Zurück",
+        "next": "Weiter",
+        "page": "Seite {{page}}"
+      },
+      "loading": "Inserate werden geladen...",
+      "retry": "Erneut versuchen",
+      "empty": {
+        "title": "Keine Inserate in der Agentur",
+        "description": "Die Inserate der Makler Ihrer Agentur erscheinen hier."
+      },
+      "noResult": {
+        "title": "Keine Ergebnisse",
+        "description": "Kein Inserat entspricht Ihrer Suche oder den gewählten Filtern."
+      },
+      "errors": {
+        "load": "Die Inserate konnten nicht geladen werden. Bitte erneut versuchen.",
+        "network": "Keine Verbindung zum Server. Bitte erneut versuchen."
       }
     }
   }

@@ -1,0 +1,81 @@
+<div class="listings-filters" role="search">
+  <div class="listings-filters__tabs-strip">
+    <div class="listings-filters__tabs" role="group" [attr.aria-label]="'agencyManagement.listings.tabs.label' | translate">
+      @for (tab of tabs; track $index) {
+        <button
+          type="button"
+          class="listings-filters__tab"
+          [class.listings-filters__tab--active]="filters().tab === tab"
+          [attr.aria-pressed]="filters().tab === tab"
+          (click)="tabChange.emit(tab)"
+        >
+          {{ tabKey(tab) | translate }}
+          <span class="listings-filters__count">{{ countOf(counts(), tab) }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="listings-filters__grid">
+    <div class="listings-filters__search">
+      <label class="listings-filters__sr-only" for="agency-listings-search">{{ 'agencyManagement.listings.search.label' | translate }}</label>
+      <img class="listings-filters__search-icon" src="icons/agency-listings/search.svg" alt="" width="15" height="15" />
+      <input
+        id="agency-listings-search"
+        class="listings-filters__input"
+        type="search"
+        autocomplete="off"
+        [value]="query()"
+        [placeholder]="'agencyManagement.listings.search.placeholder' | translate"
+        (input)="onQueryInput($event)"
+      />
+    </div>
+
+    <div class="listings-filters__selects">
+      <div class="listings-filters__select-field">
+        <label class="listings-filters__sr-only" for="agency-listings-transaction">{{ 'agencyManagement.listings.transactionFilter.label' | translate }}</label>
+        <select id="agency-listings-transaction" class="listings-filters__select" (change)="onTransactionTypeChange($event)">
+          <option value="" [selected]="filters().transactionTypeId === null">{{ 'agencyManagement.listings.transactionFilter.all' | translate }}</option>
+          @for (option of transactionTypes(); track option.id) {
+            <option [value]="option.id" [selected]="filters().transactionTypeId === option.id">
+              {{ 'agencyManagement.listings.transactionFilter.option' | translate: { value: option.label } }}
+            </option>
+          }
+        </select>
+        <img class="listings-filters__chevron" src="icons/agency-listings/chevron-down.svg" alt="" width="9" height="6" />
+      </div>
+
+      <div class="listings-filters__select-field">
+        <label class="listings-filters__sr-only" for="agency-listings-type">{{ 'agencyManagement.listings.typeFilter.label' | translate }}</label>
+        <select id="agency-listings-type" class="listings-filters__select" (change)="onPropertyTypeChange($event)">
+          <option value="" [selected]="filters().propertyTypeId === null">{{ 'agencyManagement.listings.typeFilter.all' | translate }}</option>
+          @for (option of propertyTypes(); track option.id) {
+            <option [value]="option.id" [selected]="filters().propertyTypeId === option.id">{{ option.label }}</option>
+          }
+        </select>
+        <img class="listings-filters__chevron" src="icons/agency-listings/chevron-down.svg" alt="" width="9" height="6" />
+      </div>
+
+      <div class="listings-filters__select-field">
+        <label class="listings-filters__sr-only" for="agency-listings-agent">{{ 'agencyManagement.listings.agentFilter.label' | translate }}</label>
+        <select id="agency-listings-agent" class="listings-filters__select" (change)="onAgentChange($event)">
+          <option value="" [selected]="filters().agentId === null">{{ 'agencyManagement.listings.agentFilter.all' | translate }}</option>
+          @for (option of agents(); track option.id) {
+            <option [value]="option.id" [selected]="filters().agentId === option.id">{{ option.label }}</option>
+          }
+        </select>
+        <img class="listings-filters__chevron" src="icons/agency-listings/chevron-down.svg" alt="" width="9" height="6" />
+      </div>
+
+      <div class="listings-filters__select-field">
+        <label class="listings-filters__sr-only" for="agency-listings-sort">{{ 'agencyManagement.listings.sort.label' | translate }}</label>
+        <select id="agency-listings-sort" class="listings-filters__select" (change)="onSortChange($event)">
+          @for (sort of sorts; track sort) {
+            <option [value]="sort" [selected]="filters().sort === sort">{{ 'agencyManagement.listings.sort.' + sort | translate }}</option>
+          }
+        </select>
+        <img class="listings-filters__chevron listings-filters__chevron--sort" src="icons/agency-listings/sort.svg" alt="" width="13.5" height="9" />
+      </div>
+    </div>
+  </div>
+</div>
