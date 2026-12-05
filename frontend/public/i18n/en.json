@@ -2027,7 +2027,15 @@
         "plans": "View plans",
         "manage": "Manage my subscription",
         "planOptions": "Change plan options",
-        "unavailable": "Coming soon"
+        "unavailable": "Coming soon",
+        "optionsUnavailable": "No plan or billing options are currently configurable."
+      },
+      "manageMenu": {
+        "cancel": "Cancel subscription",
+        "alreadyCancelled": "Your agency’s subscription is already cancelled.",
+        "noActivePlan": "No active subscription to cancel.",
+        "changePlan": "Change plan",
+        "changePlanUnavailable": "Unavailable online: subscribing and switching plans require payment."
       },
       "loading": "Loading the subscription...",
       "retry": "Try again",
@@ -2037,6 +2045,8 @@
       },
       "plan": {
         "status": "Subscription status: Active",
+        "statusCancelled": "Subscription status: Cancelled",
+        "cancelledDescription": "Your subscription has been cancelled with immediate effect: the default agency listing limit applies, without removing your existing listings.",
         "commitment": "Commitment",
         "renewal": "Renewal",
         "duration": "{{count}}-day plan",
@@ -2046,7 +2056,49 @@
         "since": "Since {{date}}",
         "noDuration": "Duration not specified",
         "endsOn": "Ends on {{date}}",
-        "noEnd": "No end date"
+        "noEnd": "No end date",
+        "cancelledEndsOn": "Cancelled (original end date: {{date}})",
+        "cancelledNoEnd": "Cancelled"
+      },
+      "plansDialog": {
+        "eyebrow": "Professional subscription",
+        "title": "Available plans",
+        "description": "Compare the plans offered to agencies and their listing capacities.",
+        "loading": "Loading plans...",
+        "currentBadge": "Current plan",
+        "durationLabel": "Duration",
+        "limitLabel": "Listing capacity",
+        "listingLimit": "Up to {{count}} simultaneous listings",
+        "listingLimitOne": "Up to {{count}} simultaneous listing",
+        "note": "Subscribing, changing plans, and renewing are not available online.",
+        "close": "Close",
+        "empty": {
+          "title": "No plans available",
+          "description": "No subscription plans are currently registered."
+        },
+        "errors": {
+          "load": "The plans could not be loaded. Please try again.",
+          "network": "Unable to reach the server. Please try again."
+        }
+      },
+      "cancelDialog": {
+        "title": "Cancel subscription?",
+        "description": "You are about to cancel the \"{{planName}}\" plan for your agency.",
+        "consequence": "Cancellation takes effect immediately: your listing quota returns to the default agency limit. No published listings are deleted or unpublished.",
+        "confirm": "Cancel subscription",
+        "cancel": "Keep my plan",
+        "cancelling": "Cancelling...",
+        "errors": {
+          "SUBSCRIPTION_ALREADY_CANCELLED": "Your agency’s subscription is already cancelled.",
+          "NO_ACTIVE_SUBSCRIPTION": "Your agency has no active subscription to cancel.",
+          "network": "Unable to reach the server. Please try again.",
+          "failed": "The subscription could not be cancelled. Please try again."
+        }
+      },
+      "cancelSuccess": {
+        "title": "Subscription cancelled",
+        "description": "Your plan has been cancelled. Existing listings stay online and the default agency limit now applies.",
+        "announcement": "Your agency’s subscription has been cancelled."
       },
       "noPlan": {
         "title": "No active subscription",

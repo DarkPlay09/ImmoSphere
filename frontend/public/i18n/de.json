@@ -2027,7 +2027,15 @@
         "plans": "Tarife ansehen",
         "manage": "Mein Abonnement verwalten",
         "planOptions": "Tarifoptionen ändern",
-        "unavailable": "Demnächst verfügbar"
+        "unavailable": "Demnächst verfügbar",
+        "optionsUnavailable": "Derzeit sind keine Tarif- oder Abrechnungsoptionen konfigurierbar."
+      },
+      "manageMenu": {
+        "cancel": "Abonnement kündigen",
+        "alreadyCancelled": "Das Abonnement Ihrer Agentur ist bereits gekündigt.",
+        "noActivePlan": "Kein aktives Abonnement zum Kündigen.",
+        "changePlan": "Tarif wechseln",
+        "changePlanUnavailable": "Online nicht verfügbar: Abschluss und Tarifwechsel erfordern eine Zahlung."
       },
       "loading": "Abonnement wird geladen...",
       "retry": "Erneut versuchen",
@@ -2037,6 +2045,8 @@
       },
       "plan": {
         "status": "Status des Abonnements: Aktiv",
+        "statusCancelled": "Status des Abonnements: Gekündigt",
+        "cancelledDescription": "Ihr Abonnement wurde mit sofortiger Wirkung gekündigt: Es gilt die Standardgrenze für Agenturen, ohne Ihre bestehenden Inserate zu löschen.",
         "commitment": "Laufzeit",
         "renewal": "Verlängerung",
         "duration": "Tarif über {{count}} Tage",
@@ -2046,7 +2056,49 @@
         "since": "Seit dem {{date}}",
         "noDuration": "Laufzeit nicht angegeben",
         "endsOn": "Endet am {{date}}",
-        "noEnd": "Ohne Enddatum"
+        "noEnd": "Ohne Enddatum",
+        "cancelledEndsOn": "Gekündigt (ursprüngliches Enddatum: {{date}})",
+        "cancelledNoEnd": "Gekündigt"
+      },
+      "plansDialog": {
+        "eyebrow": "Professionelles Abonnement",
+        "title": "Verfügbare Tarife",
+        "description": "Vergleichen Sie die Tarife für Agenturen und ihre Veröffentlichungskapazitäten.",
+        "loading": "Tarife werden geladen...",
+        "currentBadge": "Aktueller Tarif",
+        "durationLabel": "Laufzeit",
+        "limitLabel": "Inseratskapazität",
+        "listingLimit": "Bis zu {{count}} gleichzeitige Inserate",
+        "listingLimitOne": "Bis zu {{count}} gleichzeitiges Inserat",
+        "note": "Abschluss, Tarifwechsel und Verlängerung sind online nicht verfügbar.",
+        "close": "Schließen",
+        "empty": {
+          "title": "Keine Tarife verfügbar",
+          "description": "Derzeit sind keine Abonnementtarife hinterlegt."
+        },
+        "errors": {
+          "load": "Die Tarife konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+          "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
+        }
+      },
+      "cancelDialog": {
+        "title": "Abonnement kündigen?",
+        "description": "Sie sind dabei, den Tarif „{{planName}}“ Ihrer Agentur zu kündigen.",
+        "consequence": "Die Kündigung wirkt sofort: Das Inseratskontingent fällt auf die Standardgrenze für Agenturen zurück. Keine veröffentlichten Inserate werden gelöscht oder zurückgezogen.",
+        "confirm": "Abonnement kündigen",
+        "cancel": "Tarif behalten",
+        "cancelling": "Kündigung läuft...",
+        "errors": {
+          "SUBSCRIPTION_ALREADY_CANCELLED": "Das Abonnement Ihrer Agentur ist bereits gekündigt.",
+          "NO_ACTIVE_SUBSCRIPTION": "Ihre Agentur hat kein aktives Abonnement zum Kündigen.",
+          "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut.",
+          "failed": "Das Abonnement konnte nicht gekündigt werden. Bitte versuchen Sie es erneut."
+        }
+      },
+      "cancelSuccess": {
+        "title": "Abonnement gekündigt",
+        "description": "Der Tarif wurde gekündigt. Bestehende Inserate bleiben online und es gilt die Standardgrenze für Agenturen.",
+        "announcement": "Das Abonnement Ihrer Agentur wurde gekündigt."
       },
       "noPlan": {
         "title": "Kein aktives Abonnement",

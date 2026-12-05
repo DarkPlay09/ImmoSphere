@@ -2031,7 +2031,15 @@
         "plans": "Consulter les formules",
         "manage": "Gérer mon abonnement",
         "planOptions": "Modifier les options de formule",
-        "unavailable": "Bientôt disponible"
+        "unavailable": "Bientôt disponible",
+        "optionsUnavailable": "Aucune option de formule ni de facturation n’est configurable pour le moment."
+      },
+      "manageMenu": {
+        "cancel": "Résilier l’abonnement",
+        "alreadyCancelled": "L’abonnement de votre agence est déjà résilié.",
+        "noActivePlan": "Aucun abonnement actif à résilier.",
+        "changePlan": "Changer de formule",
+        "changePlanUnavailable": "Indisponible en ligne : la souscription et le changement de formule nécessitent un paiement."
       },
       "loading": "Chargement de l’abonnement...",
       "retry": "Réessayer",
@@ -2041,6 +2049,8 @@
       },
       "plan": {
         "status": "Statut de l’abonnement : Actif",
+        "statusCancelled": "Statut de l’abonnement : Résilié",
+        "cancelledDescription": "Votre abonnement a été résilié avec effet immédiat : la limite d’annonces par défaut des agences s’applique, sans supprimer vos annonces existantes.",
         "commitment": "Engagement",
         "renewal": "Renouvellement",
         "duration": "Formule de {{count}} jours",
@@ -2050,7 +2060,49 @@
         "since": "Depuis le {{date}}",
         "noDuration": "Durée non précisée",
         "endsOn": "Échéance le {{date}}",
-        "noEnd": "Sans échéance"
+        "noEnd": "Sans échéance",
+        "cancelledEndsOn": "Résilié (échéance initiale le {{date}})",
+        "cancelledNoEnd": "Résilié"
+      },
+      "plansDialog": {
+        "eyebrow": "Abonnement professionnel",
+        "title": "Formules disponibles",
+        "description": "Comparez les formules proposées aux agences et leurs capacités de diffusion.",
+        "loading": "Chargement des formules...",
+        "currentBadge": "Formule actuelle",
+        "durationLabel": "Durée",
+        "limitLabel": "Capacité d’annonces",
+        "listingLimit": "Jusqu’à {{count}} annonces simultanées",
+        "listingLimitOne": "Jusqu’à {{count}} annonce simultanée",
+        "note": "La souscription, le changement de formule et le renouvellement ne sont pas disponibles en ligne.",
+        "close": "Fermer",
+        "empty": {
+          "title": "Aucune formule disponible",
+          "description": "Aucune formule d’abonnement n’est actuellement enregistrée."
+        },
+        "errors": {
+          "load": "Impossible de charger les formules. Réessayez.",
+          "network": "Connexion au serveur impossible. Réessayez."
+        }
+      },
+      "cancelDialog": {
+        "title": "Résilier l’abonnement ?",
+        "description": "Vous êtes sur le point de résilier la formule « {{planName}} » de votre agence.",
+        "consequence": "La résiliation prend effet immédiatement : le quota d’annonces revient à la limite par défaut des agences. Aucune annonce publiée n’est supprimée ni dépubliée.",
+        "confirm": "Résilier l’abonnement",
+        "cancel": "Conserver ma formule",
+        "cancelling": "Résiliation...",
+        "errors": {
+          "SUBSCRIPTION_ALREADY_CANCELLED": "L’abonnement de votre agence est déjà résilié.",
+          "NO_ACTIVE_SUBSCRIPTION": "Votre agence n’a aucun abonnement actif à résilier.",
+          "network": "Connexion au serveur impossible. Réessayez.",
+          "failed": "Impossible de résilier l’abonnement. Réessayez."
+        }
+      },
+      "cancelSuccess": {
+        "title": "Abonnement résilié",
+        "description": "La formule a été résiliée. Vos annonces existantes restent en ligne et la limite par défaut des agences s’applique.",
+        "announcement": "L’abonnement de votre agence a été résilié."
       },
       "noPlan": {
         "title": "Aucun abonnement actif",

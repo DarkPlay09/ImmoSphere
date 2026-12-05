@@ -2027,7 +2027,15 @@
         "plans": "Formules bekijken",
         "manage": "Mijn abonnement beheren",
         "planOptions": "Opties van de formule wijzigen",
-        "unavailable": "Binnenkort beschikbaar"
+        "unavailable": "Binnenkort beschikbaar",
+        "optionsUnavailable": "Er zijn momenteel geen formule- of facturatieopties instelbaar."
+      },
+      "manageMenu": {
+        "cancel": "Abonnement opzeggen",
+        "alreadyCancelled": "Het abonnement van uw kantoor is al opgezegd.",
+        "noActivePlan": "Geen actief abonnement om op te zeggen.",
+        "changePlan": "Formule wijzigen",
+        "changePlanUnavailable": "Online niet beschikbaar: afsluiten en wijzigen van een formule vereisen een betaling."
       },
       "loading": "Abonnement laden...",
       "retry": "Opnieuw proberen",
@@ -2037,6 +2045,8 @@
       },
       "plan": {
         "status": "Status van het abonnement: Actief",
+        "statusCancelled": "Status van het abonnement: Opgezegd",
+        "cancelledDescription": "Uw abonnement is met onmiddellijke ingang opgezegd: de standaardlimiet voor kantoren is van toepassing, zonder uw bestaande zoekertjes te verwijderen.",
         "commitment": "Verbintenis",
         "renewal": "Verlenging",
         "duration": "Formule van {{count}} dagen",
@@ -2046,7 +2056,49 @@
         "since": "Sinds {{date}}",
         "noDuration": "Duur niet opgegeven",
         "endsOn": "Vervalt op {{date}}",
-        "noEnd": "Geen vervaldatum"
+        "noEnd": "Geen vervaldatum",
+        "cancelledEndsOn": "Opgezegd (oorspronkelijke vervaldatum: {{date}})",
+        "cancelledNoEnd": "Opgezegd"
+      },
+      "plansDialog": {
+        "eyebrow": "Professioneel abonnement",
+        "title": "Beschikbare formules",
+        "description": "Vergelijk de formules voor kantoren en hun publicatiecapaciteit.",
+        "loading": "Formules laden...",
+        "currentBadge": "Huidige formule",
+        "durationLabel": "Duur",
+        "limitLabel": "Zoekertjescapaciteit",
+        "listingLimit": "Tot {{count}} gelijktijdige zoekertjes",
+        "listingLimitOne": "Tot {{count}} gelijktijdig zoekertje",
+        "note": "Afsluiten, wijzigen van formule en verlengen zijn online niet beschikbaar.",
+        "close": "Sluiten",
+        "empty": {
+          "title": "Geen formules beschikbaar",
+          "description": "Er zijn momenteel geen abonnementsformules geregistreerd."
+        },
+        "errors": {
+          "load": "De formules konden niet worden geladen. Probeer het opnieuw.",
+          "network": "Geen verbinding met de server. Probeer het opnieuw."
+        }
+      },
+      "cancelDialog": {
+        "title": "Abonnement opzeggen?",
+        "description": "U staat op het punt de formule “{{planName}}” van uw kantoor op te zeggen.",
+        "consequence": "De opzegging gaat onmiddellijk in: uw limiet valt terug op de standaardlimiet voor kantoren. Geen enkel gepubliceerd zoekertje wordt verwijderd of offline gehaald.",
+        "confirm": "Abonnement opzeggen",
+        "cancel": "Mijn formule behouden",
+        "cancelling": "Opzeggen...",
+        "errors": {
+          "SUBSCRIPTION_ALREADY_CANCELLED": "Het abonnement van uw kantoor is al opgezegd.",
+          "NO_ACTIVE_SUBSCRIPTION": "Uw kantoor heeft geen actief abonnement om op te zeggen.",
+          "network": "Geen verbinding met de server. Probeer het opnieuw.",
+          "failed": "Het abonnement kon niet worden opgezegd. Probeer het opnieuw."
+        }
+      },
+      "cancelSuccess": {
+        "title": "Abonnement opgezegd",
+        "description": "De formule is opgezegd. Uw bestaande zoekertjes blijven online en de standaardlimiet voor kantoren is nu van toepassing.",
+        "announcement": "Het abonnement van uw kantoor is opgezegd."
       },
       "noPlan": {
         "title": "Geen actief abonnement",
