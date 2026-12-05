@@ -15,6 +15,14 @@ namespace ImmoSphere.Infrastructure.Persistence.Seeders;
 /// </summary>
 public static class DatabaseSeeder
 {
+    public static async Task SeedProvincesAsync(ApplicationDbContext db)
+    {
+        await SeedLookupAsync(db.Provinces, x => x.Libelle, s => new ProvinceEntity { Libelle = s },
+            "Liège", "Namur", "Hainaut", "Brabant wallon", "Luxembourg", "Flandre-Orientale",
+            "Flandre-Occidentale", "Anvers", "Limbourg", "Brabant flamand", "Bruxelles-Capitale");
+        await db.SaveChangesAsync();
+    }
+
     public static async Task SeedAsync(ApplicationDbContext db)
     {
         await using var transaction = await db.Database.BeginTransactionAsync();
@@ -38,8 +46,7 @@ public static class DatabaseSeeder
             StatutsDisponibilite.Libre, StatutsDisponibilite.Reserve, StatutsDisponibilite.Retire);
         await SeedLookupAsync(db.StatutsSouscription, x => x.Libelle, s => new StatutSouscriptionEntity { Libelle = s },
             "Actif", "Expiré", "Annulé");
-        await SeedLookupAsync(db.Provinces, x => x.Libelle, s => new ProvinceEntity { Libelle = s },
-            "Liège", "Namur", "Hainaut", "Brabant wallon", "Luxembourg", "Flandre-Orientale");
+        await SeedProvincesAsync(db);
         await SeedLookupAsync(db.TypesChauffage, x => x.Libelle, s => new TypeChauffageEntity { Libelle = s },
             "Gaz", "Mazout", "Électrique", "Pompe à chaleur", "Bois / pellets");
         await SeedLookupAsync(db.TypesConfiguration, x => x.Libelle, s => new TypeConfigurationEntity { Libelle = s },
@@ -68,6 +75,17 @@ public static class DatabaseSeeder
                 Nom = "Clés & Quartiers (démo)", Description = "Agence immobilière fictive de démonstration.",
                 Localite = "Mons", Rue = "Rue de Nimy", Numero = "31",
                 CodePostal = "7000", Mail = "mons@example.test", NumeroTel = "000000000"
+            },
+            new AgenceEntity
+            {
+                Nom = "Immo Gingelom (démo)",
+                Description = "Agence immobilière fictive de démonstration.",
+                Localite = "Gingelom",
+                Rue = "Rue de la Station",
+                Numero = "10",
+                CodePostal = "3890",
+                Mail = "gingelom@example.test",
+                NumeroTel = "000000000"
             }
         };
         foreach (var agence in agencesDemo)
