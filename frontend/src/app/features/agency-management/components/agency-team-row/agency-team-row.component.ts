@@ -1,25 +1,30 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 import { AvatarComponent } from '../../../../shared/ui/avatar/avatar.component';
 import { AgencyTeamMember } from '../../models/agency-team.model';
+import { AgencyTeamRowMenuComponent } from '../agency-team-row-menu/agency-team-row-menu.component';
 import { memberFullName, memberInitials, propertiesCountKey } from '../../pages/agency-team/agency-team-view';
 
 /**
  * Ligne d'un agent dans le tableau de l'équipe (maquette 336:4284).
- * Les actions (profil, modification, menu) relèvent de l'UC27 ou d'une page absente : visibles mais inactives.
+ * Le menu « ⋮ » permet de retirer l'agent (UC27) ; le profil et la modification n'existent pas encore :
+ * ces deux actions restent visibles mais inactives.
  */
 @Component({
   selector: 'tr[app-agency-team-row]',
   standalone: true,
-  imports: [TranslatePipe, AvatarComponent],
+  imports: [TranslatePipe, AvatarComponent, AgencyTeamRowMenuComponent],
   templateUrl: './agency-team-row.component.html',
   styleUrl: './agency-team-row.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AgencyTeamRowComponent {
   readonly member = input.required<AgencyTeamMember>();
+  /** Faux pour la ligne de l'utilisateur connecté : il ne peut pas se retirer lui-même. */
+  readonly removable = input(true);
+  readonly removeRequested = output<AgencyTeamMember>();
 
   readonly fullName = computed(() => memberFullName(this.member()));
   readonly initials = computed(() => memberInitials(this.member()));

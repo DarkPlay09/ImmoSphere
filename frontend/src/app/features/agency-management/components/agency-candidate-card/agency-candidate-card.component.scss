@@ -1,0 +1,194 @@
+@use '../../styles/agency-form' as form;
+
+// Carte du professionnel trouvé (maquette 336:4752, mobile 392:9411).
+$avatar-size: 48px;
+$badge-size: 20px;
+$pill-radius: 9999px;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.candidate-card {
+  &__heading {
+    margin: 0;
+    color: form.$text-faint;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+  }
+
+  &__body {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(82, 20, 83, 0.05);
+  }
+
+  &__identity {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__avatar {
+    position: relative;
+    flex-shrink: 0;
+
+    app-avatar {
+      --avatar-size: #{$avatar-size};
+      --avatar-font-size: 18px;
+
+      filter: drop-shadow(form.$card-shadow);
+    }
+  }
+
+  &__verified {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    display: grid;
+    width: $badge-size;
+    height: $badge-size;
+    place-items: center;
+    border-radius: $pill-radius;
+    background: form.$chip-background;
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__name {
+    margin: 0;
+    color: form.$text;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+  }
+
+  &__status {
+    padding: 2px 8px;
+    border-radius: $pill-radius;
+    background: form.$chip-background;
+    color: form.$chip-text;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 15px;
+    letter-spacing: 0.25px;
+    text-transform: uppercase;
+
+    &--blocked {
+      background: form.$readonly-background;
+      color: form.$text-muted;
+    }
+  }
+
+  &__role {
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__email {
+    @include form.caption;
+
+    margin: 0;
+    padding-top: 2px;
+    color: form.$text-faint;
+    overflow-wrap: anywhere;
+  }
+
+  // Indicateur « Sélectionné » : un vrai input type="checkbox", dessiné en bouton radio comme sur la maquette.
+  &__select {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: form.$radius;
+    background: #ffffff;
+    filter: drop-shadow(form.$card-shadow);
+    cursor: pointer;
+  }
+
+  &__checkbox {
+    display: grid;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    place-items: center;
+    border: 1px solid form.$primary;
+    border-radius: 50px;
+    background: #ffffff;
+    appearance: none;
+    cursor: pointer;
+
+    &::after {
+      width: 9.6px;
+      height: 9.6px;
+      border-radius: 50px;
+      background: form.$primary;
+      content: '';
+      opacity: 0;
+    }
+
+    &:checked::after {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__select-label {
+    color: form.$primary;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+  }
+
+  &__blocked {
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+}
+
+// Mobile (maquette 392:9411) : sans pastille de situation ni libellé « Sélectionné », seulement la case.
+@media (max-width: 600px) {
+  .candidate-card {
+    &__status:not(.candidate-card__status--blocked) {
+      display: none;
+    }
+
+    &__select-label {
+      display: none;
+    }
+  }
+}

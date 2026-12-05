@@ -1,26 +1,37 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, Subject, catchError, debounceTime, distinctUntilChanged, map, of, switchMap, tap } from 'rxjs';
 
+import { AuthSessionService } from '../../../auth/data-access/auth-session.service';
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
+import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/confirm-dialog.component';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
+import { AgencyAddAgentDialogComponent } from '../../components/agency-add-agent-dialog/agency-add-agent-dialog.component';
 import { AgencyTeamRowComponent } from '../../components/agency-team-row/agency-team-row.component';
 import { AgencyTeamToolbarComponent } from '../../components/agency-team-toolbar/agency-team-toolbar.component';
 import { AgencyProfileStore } from '../../data-access/agency-profile.store';
+import { AgencyTeamMembershipService } from '../../data-access/agency-team-membership.service';
 import { AgencyTeamService } from '../../data-access/agency-team.service';
 import { AgencyTeamFilters, AgencyTeamMember, AgencyTeamRole } from '../../models/agency-team.model';
-import { emptyStateKeys, loadErrorKey } from './agency-team-view';
+import { isCurrentUser, removeErrorKey } from './agency-team-membership-view';
+import { emptyStateKeys, loadErrorKey, memberFullName } from './agency-team-view';
 
 /** Délai après la dernière frappe avant d'interroger l'API. */
 export const TEAM_SEARCH_DEBOUNCE_MS = 300;
 
 type TeamResult = { members: AgencyTeamMember[] } | { errorKey: string };
 
+/** Message annoncé aux lecteurs d'écran après un ajout ou un retrait. */
+interface TeamAnnouncement {
+  key: string;
+  params: Record<string, string>;
+}
+
 /**
  * Équipe de l'agence (UC26, US 26.2) : agents de l'agence du gestionnaire, recherche et filtre de rôle
- * traités par l'API. « Ajouter un agent » (US 26.8) et les actions de ligne relèvent de l'UC27 : inactifs.
+ * traités par l'API. « Ajouter un agent » et « Retirer de l'équipe » (UC27) modifient l'équipe puis rechargent la liste.
  */
 @Component({
   selector: 'app-agency-team-page',
@@ -30,6 +41,8 @@ type TeamResult = { members: AgencyTeamMember[] } | { errorKey: string };
     AlertComponent,
     EmptyStateComponent,
     LoadingStateComponent,
+    ConfirmDialogComponent,
+    AgencyAddAgentDialogComponent,
     AgencyTeamRowComponent,
     AgencyTeamToolbarComponent,
   ],
@@ -40,6 +53,9 @@ type TeamResult = { members: AgencyTeamMember[] } | { errorKey: string };
 export class AgencyTeamPageComponent {
   private readonly api = inject(AgencyTeamService);
   private readonly profileStore = inject(AgencyProfileStore);
+  private readonly membership = inject(AgencyTeamMembershipService);
+  private readonly session = inject(AuthSessionService);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly agencyName = computed(() => this.profileStore.profile()?.name ?? '');
 
@@ -50,6 +66,18 @@ export class AgencyTeamPageComponent {
   readonly members = signal<AgencyTeamMember[]>([]);
   readonly errorKey = signal<string | null>(null);
   readonly emptyKeys = computed(() => emptyStateKeys(this.filters()));
+
+  readonly addDialogOpen = signal(false);
+  readonly memberToRemove = signal<AgencyTeamMember | null>(null);
+  readonly removing = signal(false);
+  readonly removeErrorKey = signal<string | null>(null);
+  readonly announcement = signal<TeamAnnouncement | null>(null);
+  readonly removalParams = computed(() => {
+    const member = this.memberToRemove();
+    return { name: member ? memberFullName(member) : '', agency: this.agencyName() };
+  });
+
+  private readonly addButton = viewChild.required<ElementRef<HTMLButtonElement>>('addButton');
 
   private readonly typedQueries = new Subject<string>();
   private readonly attempt = signal(0);
@@ -81,6 +109,66 @@ export class AgencyTeamPageComponent {
 
   retry(): void {
     this.attempt.update((attempt) => attempt + 1);
+  }
+
+  isRemovable(member: AgencyTeamMember): boolean {
+    return !isCurrentUser(member, this.session.user()?.email);
+  }
+
+  openAddDialog(): void {
+    this.announcement.set(null);
+    this.addDialogOpen.set(true);
+  }
+
+  closeAddDialog(): void {
+    this.addDialogOpen.set(false);
+    // La fenêtre est détruite (et non refermée) : le focus est rendu explicitement au bouton d'origine.
+    this.addButton().nativeElement.focus();
+  }
+
+  onAgentAdded(member: AgencyTeamMember): void {
+    this.closeAddDialog();
+    this.announce('agencyManagement.addAgent.success', member);
+    this.retry();
+  }
+
+  askRemoval(member: AgencyTeamMember): void {
+    this.announcement.set(null);
+    this.removeErrorKey.set(null);
+    this.memberToRemove.set(member);
+  }
+
+  cancelRemoval(): void {
+    this.memberToRemove.set(null);
+  }
+
+  confirmRemoval(): void {
+    const member = this.memberToRemove();
+    if (member === null) {
+      return;
+    }
+
+    this.removing.set(true);
+    this.removeErrorKey.set(null);
+    this.membership
+      .removeAgent(member.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.removing.set(false);
+          this.memberToRemove.set(null);
+          this.announce('agencyManagement.removeAgent.success', member);
+          this.retry();
+        },
+        error: (error: unknown) => {
+          this.removing.set(false);
+          this.removeErrorKey.set(removeErrorKey(error));
+        },
+      });
+  }
+
+  private announce(key: string, member: AgencyTeamMember): void {
+    this.announcement.set({ key, params: { name: memberFullName(member) } });
   }
 
   private load(filters: AgencyTeamFilters): Observable<TeamResult> {

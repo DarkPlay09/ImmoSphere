@@ -1699,7 +1699,6 @@
       "title": "Équipe de l’agence",
       "description": "Consultez, gérez et attribuez les accès des collaborateurs de {{name}}.",
       "add": "Ajouter un agent",
-      "addUnavailable": "L’invitation d’un agent sera bientôt disponible.",
       "search": {
         "label": "Rechercher un collaborateur",
         "placeholder": "Filtrer par nom ou e-mail..."
@@ -1733,7 +1732,7 @@
       "actions": {
         "view": "Voir le profil de {{name}} (bientôt disponible)",
         "edit": "Modifier {{name}} (bientôt disponible)",
-        "more": "Autres actions pour {{name}} (bientôt disponible)"
+        "more": "Autres actions pour {{name}}"
       },
       "loading": "Chargement de l’équipe...",
       "retry": "Réessayer",
@@ -2009,6 +2008,65 @@
         "value": "{{count}} agents enregistrés",
         "valueOne": "{{count}} agent enregistré",
         "caption": "Collaborateurs rattachés"
+      }
+    },
+    "addAgent": {
+      "eyebrow": "Gestion de l’équipe",
+      "title": "Ajouter un agent",
+      "description": {
+        "before": "Associez un professionnel existant à ",
+        "after": "."
+      },
+      "email": {
+        "label": "Adresse e-mail du professionnel",
+        "placeholder": "adresse@exemple.be",
+        "hint": "Le professionnel doit déjà disposer d’un compte ImmoSphere professionnel.",
+        "invalid": "Saisissez une adresse e-mail complète."
+      },
+      "loading": "Recherche du professionnel...",
+      "noResult": "Aucun professionnel ne correspond à cette adresse.",
+      "retry": "Réessayer",
+      "result": {
+        "heading": "Résultat correspondant ({{count}})",
+        "status": {
+          "AUCUNE_AGENCE": "Aucune agence associée",
+          "DEJA_DANS_VOTRE_AGENCE": "Déjà dans votre agence",
+          "AUTRE_AGENCE": "Rattaché à une autre agence"
+        },
+        "blocked": {
+          "DEJA_DANS_VOTRE_AGENCE": "Ce professionnel fait déjà partie de votre équipe.",
+          "AUTRE_AGENCE": "Ce professionnel est déjà rattaché à une autre agence : il ne peut pas être ajouté."
+        },
+        "selected": "Sélectionné",
+        "select": "Sélectionner {{name}}"
+      },
+      "note": {
+        "before": "Ce professionnel sera rattaché à ",
+        "after": " selon les autorisations prévues pour son rôle d’agent immobilier. Il recevra une notification de rattachement immédiate."
+      },
+      "cancel": "Annuler",
+      "submit": "Ajouter à l’équipe",
+      "submitting": "Ajout en cours...",
+      "success": "{{name}} a été ajouté à l’équipe.",
+      "errors": {
+        "server": "L’opération a échoué. Réessayez.",
+        "AGENT_ALREADY_IN_YOUR_AGENCY": "Ce professionnel fait déjà partie de votre équipe.",
+        "AGENT_ALREADY_IN_ANOTHER_AGENCY": "Ce professionnel vient d’être rattaché à une autre agence : il ne peut plus être ajouté."
+      }
+    },
+    "removeAgent": {
+      "menuItem": "Retirer de l’équipe",
+      "selfHint": "Vous ne pouvez pas vous retirer vous-même.",
+      "title": "Retirer de l’équipe ?",
+      "description": "{{name}} ne fera plus partie de {{agency}}. Son compte professionnel reste actif et il sera prévenu par e-mail.",
+      "confirm": "Retirer de l’équipe",
+      "removing": "Retrait en cours...",
+      "success": "{{name}} a été retiré de l’équipe.",
+      "errors": {
+        "LAST_MANAGER_CANNOT_BE_REMOVED": "Le dernier agent gestionnaire de l’agence ne peut pas être retiré.",
+        "CANNOT_REMOVE_SELF": "Vous ne pouvez pas vous retirer vous-même.",
+        "AGENT_HAS_LISTINGS": "Cet agent a encore des annonces en cours (brouillons ou publiées) : il ne peut pas être retiré pour l’instant.",
+        "AGENT_NOT_FOUND": "Cet agent ne fait plus partie de l’équipe."
       }
     }
   }

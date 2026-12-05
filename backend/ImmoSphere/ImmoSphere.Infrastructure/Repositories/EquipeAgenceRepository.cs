@@ -30,13 +30,28 @@ public sealed class EquipeAgenceRepository : IEquipeAgenceRepository
         int limite,
         CancellationToken cancellationToken)
     {
+        var membres = Projeter(Filtrer(AgentsDeLAgence(agenceId), recherche));
+        return await membres.AsNoTracking().Take(limite).ToListAsync(cancellationToken);
+    }
+
+    public Task<MembreEquipeAgence?> FindMembreAsync(int agenceId, int agentId, CancellationToken cancellationToken) =>
+        Projeter(AgentsDeLAgence(agenceId).Where(a => a.Utilisateur.Id == agentId))
+            .AsNoTracking()
+            .FirstOrDefaultAsync(cancellationToken);
+
+    /// <summary>
+    /// Agents tels qu'ils apparaissent dans l'équipe (gestionnaires d'abord, puis par nom),
+    /// avec le nombre de biens dont chacun est l'annonceur.
+    /// </summary>
+    private IQueryable<MembreEquipeAgence> Projeter(IQueryable<AgentEquipe> agents)
+    {
         var biensParAnnonceur = _db.Biens
             .Where(b => StatutsBiensAttribues.Contains(b.StatutPublication))
             .GroupBy(b => b.AnnonceurId)
             .Select(g => new { AnnonceurId = g.Key, Nombre = g.Count() });
 
-        var membres =
-            from agent in Filtrer(AgentsDeLAgence(agenceId), recherche)
+        return
+            from agent in agents
             join biens in biensParAnnonceur on agent.Utilisateur.Id equals biens.AnnonceurId into decomptes
             from biens in decomptes.DefaultIfEmpty()
             orderby agent.EstGestionnaire descending, agent.Utilisateur.Nom, agent.Utilisateur.Prenom
@@ -50,8 +65,6 @@ public sealed class EquipeAgenceRepository : IEquipeAgenceRepository
                 new ContactMembreEquipe(agent.Utilisateur.IdentityUser.Email, agent.Utilisateur.Telephone),
                 (int?)biens!.Nombre ?? 0,
                 agent.Utilisateur.IdentityUser.EmailConfirmed ? StatutMembreEquipe.Actif : StatutMembreEquipe.EnAttente);
-
-        return await membres.AsNoTracking().Take(limite).ToListAsync(cancellationToken);
     }
 
     private IQueryable<AgentEquipe> AgentsDeLAgence(int agenceId) =>

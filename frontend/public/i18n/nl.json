@@ -1695,7 +1695,6 @@
       "title": "Team van het kantoor",
       "description": "Bekijk, beheer en verleen de toegang van de medewerkers van {{name}}.",
       "add": "Makelaar toevoegen",
-      "addUnavailable": "Een makelaar uitnodigen is binnenkort beschikbaar.",
       "search": {
         "label": "Een medewerker zoeken",
         "placeholder": "Filteren op naam of e-mail..."
@@ -1729,7 +1728,7 @@
       "actions": {
         "view": "Profiel van {{name}} bekijken (binnenkort beschikbaar)",
         "edit": "{{name}} bewerken (binnenkort beschikbaar)",
-        "more": "Meer acties voor {{name}} (binnenkort beschikbaar)"
+        "more": "Meer acties voor {{name}}"
       },
       "loading": "Team wordt geladen...",
       "retry": "Opnieuw proberen",
@@ -2005,6 +2004,65 @@
         "value": "{{count}} geregistreerde makelaars",
         "valueOne": "{{count}} geregistreerde makelaar",
         "caption": "Verbonden medewerkers"
+      }
+    },
+    "addAgent": {
+      "eyebrow": "Teambeheer",
+      "title": "Makelaar toevoegen",
+      "description": {
+        "before": "Koppel een bestaande professional aan ",
+        "after": "."
+      },
+      "email": {
+        "label": "E-mailadres van de professional",
+        "placeholder": "adres@voorbeeld.be",
+        "hint": "De professional moet al een professioneel ImmoSphere-account hebben.",
+        "invalid": "Voer een volledig e-mailadres in."
+      },
+      "loading": "Professional wordt gezocht...",
+      "noResult": "Geen enkele professional komt overeen met dit adres.",
+      "retry": "Opnieuw proberen",
+      "result": {
+        "heading": "Overeenkomend resultaat ({{count}})",
+        "status": {
+          "AUCUNE_AGENCE": "Geen gekoppeld kantoor",
+          "DEJA_DANS_VOTRE_AGENCE": "Al in uw kantoor",
+          "AUTRE_AGENCE": "Gekoppeld aan een ander kantoor"
+        },
+        "blocked": {
+          "DEJA_DANS_VOTRE_AGENCE": "Deze professional maakt al deel uit van uw team.",
+          "AUTRE_AGENCE": "Deze professional is al gekoppeld aan een ander kantoor en kan niet worden toegevoegd."
+        },
+        "selected": "Geselecteerd",
+        "select": "{{name}} selecteren"
+      },
+      "note": {
+        "before": "Deze professional wordt gekoppeld aan ",
+        "after": " met de rechten van zijn rol als vastgoedmakelaar. Hij ontvangt onmiddellijk een melding van de koppeling."
+      },
+      "cancel": "Annuleren",
+      "submit": "Aan het team toevoegen",
+      "submitting": "Bezig met toevoegen...",
+      "success": "{{name}} is aan het team toegevoegd.",
+      "errors": {
+        "server": "De bewerking is mislukt. Probeer het opnieuw.",
+        "AGENT_ALREADY_IN_YOUR_AGENCY": "Deze professional maakt al deel uit van uw team.",
+        "AGENT_ALREADY_IN_ANOTHER_AGENCY": "Deze professional is net gekoppeld aan een ander kantoor en kan niet meer worden toegevoegd."
+      }
+    },
+    "removeAgent": {
+      "menuItem": "Uit het team verwijderen",
+      "selfHint": "U kunt uzelf niet verwijderen.",
+      "title": "Uit het team verwijderen?",
+      "description": "{{name}} maakt dan geen deel meer uit van {{agency}}. Het professionele account blijft actief en de persoon wordt per e-mail verwittigd.",
+      "confirm": "Uit het team verwijderen",
+      "removing": "Bezig met verwijderen...",
+      "success": "{{name}} is uit het team verwijderd.",
+      "errors": {
+        "LAST_MANAGER_CANNOT_BE_REMOVED": "De laatste beherende makelaar van het kantoor kan niet worden verwijderd.",
+        "CANNOT_REMOVE_SELF": "U kunt uzelf niet verwijderen.",
+        "AGENT_HAS_LISTINGS": "Deze makelaar heeft nog lopende advertenties (concepten of gepubliceerd) en kan voorlopig niet worden verwijderd.",
+        "AGENT_NOT_FOUND": "Deze makelaar maakt geen deel meer uit van het team."
       }
     }
   }

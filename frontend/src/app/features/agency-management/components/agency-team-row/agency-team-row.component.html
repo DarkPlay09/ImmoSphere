@@ -69,13 +69,10 @@
     >
       <img src="icons/agency-team/edit.svg" alt="" width="13.5" height="12" />
     </button>
-    <button
-      type="button"
-      class="team-row__action"
-      aria-disabled="true"
-      [attr.aria-label]="'agencyManagement.team.actions.more' | translate: { name: fullName() }"
-    >
-      <img src="icons/agency-team/more.svg" alt="" width="3" height="12" />
-    </button>
+    <app-agency-team-row-menu
+      [memberName]="fullName()"
+      [removable]="removable()"
+      (removeRequested)="removeRequested.emit(member())"
+    />
   </div>
 </td>
