@@ -1695,12 +1695,39 @@
       "languages": "Gesproken talen",
       "reviews": "{{count}} beoordelingen",
       "viewProfile": "Profiel bekijken",
-      "contact": "Contact opnemen"
+      "contact": "Contact opnemen",
+      "indicativePrice": "Indicatief tarief"
     },
     "information": {
       "title": "De rol van de notaris in uw vastgoedproject",
       "description": "De notaris begeleidt u tijdens uw vastgoedtransactie. U blijft vrij om uw eigen notaris te kiezen.",
       "learnMore": "Meer over de notariële stappen"
+    },
+    "search": {
+      "label": "Een notaris zoeken",
+      "name": "Naam van de notaris",
+      "namePlaceholder": "Zoek een notaris...",
+      "location": "Locatie",
+      "locationPlaceholder": "Stad of postcode",
+      "province": "Provincie",
+      "allProvinces": "Alle provincies",
+      "maximumPrice": "Maximumprijs",
+      "pricePlaceholder": "Bedrag in €",
+      "submit": "Zoeken",
+      "reset": "Zoekopdracht resetten"
+    },
+    "sort": {
+      "label": "Sorteren op:",
+      "name": "Naam (A-Z)",
+      "rating": "Best beoordeeld"
+    },
+    "provinces": {
+      "walloonBrabant": "Waals-Brabant",
+      "eastFlanders": "Oost-Vlaanderen",
+      "hainaut": "Henegouwen",
+      "liege": "Luik",
+      "luxembourg": "Luxemburg",
+      "namur": "Namen"
     }
   }
 }

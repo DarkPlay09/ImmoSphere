@@ -1699,12 +1699,39 @@
       "languages": "Langues parlées",
       "reviews": "{{count}} avis",
       "viewProfile": "Voir le profil",
-      "contact": "Contacter"
+      "contact": "Contacter",
+      "indicativePrice": "Tarif indicatif"
     },
     "information": {
       "title": "Le rôle du notaire dans votre projet immobilier",
       "description": "Le notaire vous accompagne dans les différentes étapes de votre transaction immobilière. Vous restez libre de choisir votre propre notaire pour votre projet.",
       "learnMore": "En savoir plus sur les étapes notariales"
+    },
+    "search": {
+      "label": "Rechercher un notaire",
+      "name": "Nom du notaire",
+      "namePlaceholder": "Rechercher un notaire...",
+      "location": "Localisation",
+      "locationPlaceholder": "Ville ou code postal",
+      "province": "Province",
+      "allProvinces": "Toutes les provinces",
+      "maximumPrice": "Prix maximal",
+      "pricePlaceholder": "Montant en €",
+      "submit": "Rechercher",
+      "reset": "Réinitialiser la recherche"
+    },
+    "sort": {
+      "label": "Trier par :",
+      "name": "Nom (A-Z)",
+      "rating": "Mieux notés"
+    },
+    "provinces": {
+      "walloonBrabant": "Brabant wallon",
+      "eastFlanders": "Flandre-Orientale",
+      "hainaut": "Hainaut",
+      "liege": "Liège",
+      "luxembourg": "Luxembourg",
+      "namur": "Namur"
     }
   }
 }

@@ -1695,12 +1695,39 @@
       "languages": "Gesprochene Sprachen",
       "reviews": "{{count}} Bewertungen",
       "viewProfile": "Profil ansehen",
-      "contact": "Kontaktieren"
+      "contact": "Kontaktieren",
+      "indicativePrice": "Richtpreis"
     },
     "information": {
       "title": "Die Rolle des Notars bei Ihrem Immobilienprojekt",
       "description": "Der Notar begleitet Sie bei Ihrer Immobilientransaktion. Sie können Ihren Notar frei wählen.",
       "learnMore": "Mehr über den notariellen Ablauf"
+    },
+    "search": {
+      "label": "Einen Notar suchen",
+      "name": "Name des Notars",
+      "namePlaceholder": "Notar suchen...",
+      "location": "Standort",
+      "locationPlaceholder": "Stadt oder Postleitzahl",
+      "province": "Provinz",
+      "allProvinces": "Alle Provinzen",
+      "maximumPrice": "Höchstpreis",
+      "pricePlaceholder": "Betrag in €",
+      "submit": "Suchen",
+      "reset": "Suche zurücksetzen"
+    },
+    "sort": {
+      "label": "Sortieren nach:",
+      "name": "Name (A-Z)",
+      "rating": "Bestbewertet"
+    },
+    "provinces": {
+      "walloonBrabant": "Wallonisch-Brabant",
+      "eastFlanders": "Ostflandern",
+      "hainaut": "Hennegau",
+      "liege": "Lüttich",
+      "luxembourg": "Luxemburg",
+      "namur": "Namur"
     }
   }
 }

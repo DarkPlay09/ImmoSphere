@@ -10,6 +10,13 @@
       {{ 'notaries.directory.subtitle' | translate }}
     </p>
   </header>
+  <app-notaries-search-form
+    class="notaries-list__search"
+    [criteria]="criteria()"
+    [priceFilterEnabled]="priceFilterEnabled()"
+    (searched)="onSearch($event)"
+    (resetRequested)="onReset()"
+  />
   <section
     class="notaries-list__results"
     aria-labelledby="notaries-results-title"
@@ -24,11 +31,39 @@
             </h2>
             @if (loaded()) {
               <span class="notaries-list__count" aria-live="polite">
-                {{ 'notaries.directory.resultsCount' | translate: {
+        {{ 'notaries.directory.resultsCount' | translate: {
                 count: totalItems()
               } }}
-              </span>
+      </span>
             }
+          </div>
+          <div class="notaries-list__sort">
+            <label for="notaries-sort">
+              {{ 'notaries.sort.label' | translate }}
+            </label>
+            <div class="notaries-list__sort-select">
+              <select
+                #sortSelect
+                id="notaries-sort"
+                [disabled]="loading()"
+                (change)="onSortChange(sortSelect.value)"
+              >
+                <option value="name" [selected]="sort() === 'name'">
+                  {{ 'notaries.sort.name' | translate }}
+                </option>
+                @if (hasRatings() || sort() === 'rating') {
+                  <option value="rating" [selected]="sort() === 'rating'">
+                    {{ 'notaries.sort.rating' | translate }}
+                  </option>
+                }
+              </select>
+              <span
+                class="material-symbols-outlined notaries-list__sort-icon"
+                aria-hidden="true"
+              >
+        expand_more
+      </span>
+            </div>
           </div>
         </div>
         <div class="notaries-list__cards">
@@ -55,6 +90,15 @@
                   titleKey="notaries.directory.emptyTitle"
                   descriptionKey="notaries.directory.emptyDescription"
                 />
+                @if (hasActiveFilters()) {
+                  <button
+                    type="button"
+                    class="notaries-list__reset"
+                    (click)="onReset()"
+                  >
+                    {{ 'notaries.search.reset' | translate }}
+                  </button>
+                }
               </div>
             }
           } @else {
@@ -67,16 +111,17 @@
             </div>
           }
         </div>
-        @if (loaded() && totalItems() > state().pageSize) {
+        @if (loaded() && totalPages() > 1) {
           <app-pagination
             class="notaries-list__pagination"
-            [page]="state().page"
-            [pageSize]="state().pageSize"
+            [page]="page()"
+            [pageSize]="pageSize"
             [totalItems]="totalItems()"
             [showPageSize]="false"
             [showSummary]="false"
             [showFirstLast]="false"
-            [disabled]="true"
+            [loading]="loading()"
+            (paginationChange)="onPaginationChange($event)"
           />
         }
       </div>
