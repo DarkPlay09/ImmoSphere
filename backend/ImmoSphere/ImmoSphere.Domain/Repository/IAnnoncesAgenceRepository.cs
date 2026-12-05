@@ -1,0 +1,18 @@
+using ImmoSphere.Domain.Core.Agence;
+
+namespace ImmoSphere.Domain.Repository;
+
+/// <summary>Lecture des annonces des agents d'une agence (UC26, US 26.3).</summary>
+public interface IAnnoncesAgenceRepository
+{
+    /// <summary>Vrai si l'utilisateur est un agent de l'agence (même définition que la page Équipe).</summary>
+    Task<bool> IsAgentOfAgenceAsync(int agenceId, int agentId, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Annonces dont l'annonceur est un agent de l'agence, filtrées, triées, comptées et paginées par la base.
+    /// </summary>
+    Task<PageAnnoncesAgence> ListAnnoncesAsync(
+        ContexteAnnoncesAgence contexte,
+        RechercheAnnoncesAgence recherche,
+        CancellationToken cancellationToken);
+}

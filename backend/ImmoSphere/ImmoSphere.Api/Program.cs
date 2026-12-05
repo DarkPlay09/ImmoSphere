@@ -217,6 +217,7 @@ builder.Services.AddScoped<IEquipeAgenceRepository, EquipeAgenceRepository>();
 builder.Services.AddScoped<IRattachementAgentRepository, RattachementAgentRepository>();
 builder.Services.AddScoped<IAvisGestionAgenceRepository, AvisGestionAgenceRepository>();
 builder.Services.AddScoped<IAbonnementAgenceRepository, AbonnementAgenceRepository>();
+builder.Services.AddScoped<IAnnoncesAgenceRepository, AnnoncesAgenceRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
@@ -257,6 +258,7 @@ builder.Services.AddScoped<IRattachementAgentService, RattachementAgentService>(
 builder.Services.AddScoped<INotificationEquipeAgence, NotificationEquipeAgenceService>();
 builder.Services.AddScoped<IAvisGestionAgenceService, AvisGestionAgenceService>();
 builder.Services.AddScoped<IAbonnementAgenceService, AbonnementAgenceService>();
+builder.Services.AddScoped<IAnnoncesAgenceService, AnnoncesAgenceService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION
