@@ -39,10 +39,12 @@ public static class DependencyInjection
                 client.BaseAddress = new Uri("https://api.cloudinary.com/");
                 client.Timeout = TimeSpan.FromSeconds(30);
             })
+            .RemoveAllLoggers()
             .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
             {
                 AllowAutoRedirect = false
             });
+        services.AddScoped<RetouchePhotoIaService>();
 
         // ASP.NET Core Identity
         services.AddIdentityCore<ApplicationUser>()

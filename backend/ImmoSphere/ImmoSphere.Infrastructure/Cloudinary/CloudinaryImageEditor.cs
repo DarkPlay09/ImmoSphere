@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Repository;
+using ImmoSphere.Domain.Services;
 using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.Extensions.Options;
 
@@ -15,6 +16,8 @@ public sealed record CloudinaryImageTask(
     Uri? PreviewUrl,
     DateTimeOffset? ExpiresAt,
     string? Format);
+
+public sealed record CloudinaryPreview(byte[] Content, string ContentType);
 
 public sealed class CloudinaryImageEditor(
     HttpClient httpClient,
@@ -48,13 +51,13 @@ public sealed class CloudinaryImageEditor(
             ".jpg" or ".jpeg" => "image/jpeg",
             ".png" => "image/png",
             ".webp" => "image/webp",
-            _ => throw new InvalidOperationException("Format de photo non pris en charge.")
+            _ => throw new InvalidDataException("Format de photo non pris en charge.")
         };
 
         await using Stream source = storage.OpenRead(path);
         if (source.Length == 0 || source.Length > configuration.TaillePhotoMaximumOctets)
         {
-            throw new InvalidOperationException("La taille de la photo est invalide.");
+            throw new InvalidDataException("La taille de la photo est invalide.");
         }
 
         using var form = new MultipartFormDataContent();
@@ -104,6 +107,11 @@ public sealed class CloudinaryImageEditor(
             $"v2/generate/{options.Value.CloudName}/tasks/{taskId}");
         TaskResponse response = await SendAsync<TaskResponse>(request, cancellationToken);
         TaskData? data = response.Data;
+        if (data?.TaskId != taskId)
+        {
+            throw new InvalidDataException("La tâche renvoyée par Cloudinary est inattendue.");
+        }
+
         GeneratedAsset? asset = data?.Result?.Assets?.FirstOrDefault();
 
         return new CloudinaryImageTask(
@@ -112,6 +120,76 @@ public sealed class CloudinaryImageEditor(
             asset?.Storage?.SecureUrl,
             asset?.Storage?.ExpiresAt,
             asset?.Format);
+    }
+
+    public async Task<CloudinaryPreview> DownloadPreviewAsync(
+        CloudinaryImageTask task, CancellationToken cancellationToken)
+    {
+        Uri? url = task.PreviewUrl;
+        if (url is null || !url.IsAbsoluteUri || url.Scheme != Uri.UriSchemeHttps
+            || !url.IsDefaultPort || url.UserInfo.Length != 0
+            || !url.IdnHost.EndsWith(".cloudinary.com", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidDataException("URL d’aperçu Cloudinary invalide.");
+        }
+
+        string contentType = task.Format?.ToLowerInvariant() switch
+        {
+            "jpg" or "jpeg" => "image/jpeg",
+            "png" => "image/png",
+            "webp" => "image/webp",
+            _ => throw new InvalidDataException("Format d’aperçu inattendu.")
+        };
+
+        // L’en-tête Basic est réservé aux requêtes adressées à l’API de gestion.
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(TimeSpan.FromSeconds(30));
+        using var request = new HttpRequestMessage(HttpMethod.Get, url);
+        using HttpResponseMessage response = await httpClient.SendAsync(
+            request, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
+        response.EnsureSuccessStatusCode();
+
+        long limit = configuration.TaillePhotoMaximumOctets;
+        if (response.Content.Headers.ContentLength > limit)
+        {
+            throw new InvalidDataException("L’aperçu dépasse la taille maximale.");
+        }
+
+        await using Stream input = await response.Content.ReadAsStreamAsync(timeout.Token);
+        using var output = new MemoryStream();
+        var buffer = new byte[81920];
+        int read;
+        while ((read = await input.ReadAsync(buffer.AsMemory(), timeout.Token)) > 0)
+        {
+            if (output.Length + read > limit)
+            {
+                throw new InvalidDataException("L’aperçu dépasse la taille maximale.");
+            }
+
+            output.Write(buffer, 0, read);
+        }
+
+        byte[] content = output.ToArray();
+        if (ImageRaster.DetecterExtension(content, contentType) is null)
+        {
+            throw new InvalidDataException("L’aperçu Cloudinary n’est pas une image valide.");
+        }
+
+        return new CloudinaryPreview(content, contentType);
+    }
+
+    public async Task DeleteSourceAsync(string assetId, CancellationToken cancellationToken)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Post,
+            $"v1_1/{options.Value.CloudName}/destroy")
+        {
+            Content = new FormUrlEncodedContent([new("asset_id", assetId)])
+        };
+        DestroyResponse response = await SendAsync<DestroyResponse>(request, cancellationToken);
+        if (response.Result is not ("ok" or "not found"))
+        {
+            throw new InvalidDataException("Cloudinary n’a pas confirmé le nettoyage de la source.");
+        }
     }
 
     private async Task<T> SendAsync<T>(
@@ -134,6 +212,7 @@ public sealed class CloudinaryImageEditor(
             : value;
 
     private sealed record UploadResponse(string? AssetId);
+    private sealed record DestroyResponse(string? Result);
     private sealed record TaskResponse(TaskData? Data);
     private sealed record TaskData(string? TaskId, string? Status, TaskResult? Result);
     private sealed record TaskResult(GeneratedAsset[]? Assets);
