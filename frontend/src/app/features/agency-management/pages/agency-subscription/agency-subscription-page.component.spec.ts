@@ -184,6 +184,64 @@ describe('AgencySubscriptionPageComponent', () => {
     expect(element().querySelector('[role="progressbar"]')?.getAttribute('aria-valuemax')).toBe('10');
   });
 
+  it('sans abonnement actif, propose « Souscrire » puis ouvre le parcours de la formule choisie', async () => {
+    api.getSubscription.mockReturnValue(of({ ...SUBSCRIPTION, subscription: null, listingLimit: 20 }));
+    api.getPlans.mockReturnValue(of({ ...CATALOGUE, plans: AVAILABLE_PLANS.map((plan) => ({ ...plan, isCurrent: false })) }));
+    await render();
+
+    element().querySelector<HTMLButtonElement>('.agency-subscription__subscribe')!.click();
+    await render();
+    const subscribeButtons = element().querySelectorAll<HTMLButtonElement>('.plans-dialog__subscribe');
+    expect(subscribeButtons.length).toBe(2);
+
+    subscribeButtons[1].click();
+    await render();
+
+    expect(fixture.componentInstance.plansDialogOpen()).toBe(false);
+    expect(fixture.componentInstance.checkout()).toEqual({ mode: 'subscribe', plan: { ...AVAILABLE_PLANS[1], isCurrent: false }, paymentSimulationEnabled: true });
+    expect(element().querySelector('app-agency-subscription-checkout-dialog .subscription-summary')).not.toBeNull();
+  });
+
+  it('avec un abonnement actif, le catalogue ne propose pas de souscrire', async () => {
+    await render();
+
+    fixture.componentInstance.openPlansDialog();
+    await render();
+
+    expect(element().querySelectorAll('.plans-dialog__subscribe').length).toBe(0);
+    expect(element().querySelector('.agency-subscription__subscribe')).toBeNull();
+    expect(element().textContent).toContain('agencyManagement.subscription.plansDialog.noteActive');
+  });
+
+  it('« Renouveler l’abonnement » ouvre le parcours de renouvellement et la page reprend l’abonnement renvoyé', async () => {
+    await render();
+
+    element().querySelector<HTMLButtonElement>('.manage-menu__trigger')!.click();
+    await render();
+    element().querySelectorAll<HTMLButtonElement>('[role="menuitem"]')[0].click();
+    await render();
+
+    expect(fixture.componentInstance.checkout()).toEqual({ mode: 'renew' });
+    const renewed = { ...SUBSCRIPTION, subscription: { ...PLAN, endDate: '2028-01-15' } };
+    fixture.componentInstance.onCheckoutCompleted(renewed);
+    fixture.componentInstance.closeCheckout('unchanged');
+    await render();
+
+    expect(fixture.componentInstance.checkout()).toBeNull();
+    expect(fixture.componentInstance.data()).toEqual(renewed);
+    expect(api.getSubscription).toHaveBeenCalledTimes(1);
+  });
+
+  it('relit l’abonnement quand le parcours se ferme sur un conflit ou une erreur', async () => {
+    await render();
+    fixture.componentInstance.startRenewal();
+
+    fixture.componentInstance.closeCheckout('refresh');
+    await render();
+
+    expect(api.getSubscription).toHaveBeenCalledTimes(2);
+  });
+
   it('affiche l’erreur de l’espace de gestion puis recharge avec « Réessayer »', async () => {
     const forbidden = new HttpErrorResponse({ status: 403, error: { code: 'AGENCE_MANAGER_REQUIRED' } });
     api.getSubscription.mockReturnValueOnce(throwError(() => forbidden));

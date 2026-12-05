@@ -1,0 +1,269 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTranslateService } from '@ngx-translate/core';
+import { Subject, of, throwError } from 'rxjs';
+
+import { AgencySubscriptionService } from '../../data-access/agency-subscription.service';
+import {
+  AgencyAvailablePlan,
+  AgencySubscription,
+  AgencySubscriptionPlan,
+} from '../../models/agency-subscription.model';
+import {
+  addDays,
+  checkoutFailure,
+  formatPrice,
+  isPlanSubscribable,
+  renewOffer,
+  subscribeOffer,
+  todayIso,
+} from '../../pages/agency-subscription/agency-subscription-checkout';
+import { AgencySubscriptionCheckoutDialogComponent, CheckoutCloseResult } from './agency-subscription-checkout-dialog.component';
+
+const PREMIUM: AgencyAvailablePlan = {
+  id: 2,
+  name: 'Premium (démo)',
+  durationDays: 30,
+  listingLimit: 50,
+  isCurrent: true,
+  price: 19.99,
+};
+
+const CURRENT: AgencySubscriptionPlan = {
+  status: 'ACTIVE',
+  planName: 'Premium (démo)',
+  durationDays: 30,
+  startDate: '2026-11-05',
+  endDate: '2027-11-05',
+};
+
+const UPDATED: AgencySubscription = {
+  subscription: { ...CURRENT, startDate: '2026-12-04', endDate: '2027-01-03' },
+  listingLimit: 50,
+  publishedListingsCount: 6,
+  agentsCount: 3,
+};
+
+const httpError = (status: number, code?: string): HttpErrorResponse =>
+  new HttpErrorResponse({ status, error: code ? { code } : null });
+
+describe('agency-subscription-checkout (fonctions pures)', () => {
+  it('ajoute des jours sans décalage de fuseau, y compris en fin de mois et d’année', () => {
+    expect(addDays('2026-12-04', 30)).toBe('2027-01-03');
+    expect(addDays('2027-02-27', 2)).toBe('2027-03-01');
+    expect(addDays('2026-03-28', 2)).toBe('2026-03-30');
+    expect(todayIso(new Date(Date.UTC(2026, 11, 4, 23, 30)))).toBe('2026-12-04');
+  });
+
+  it('calcule l’offre de souscription du jour à la fin de la durée et refuse une formule incomplète', () => {
+    expect(subscribeOffer(PREMIUM, '2026-12-04')).toEqual({
+      planName: 'Premium (démo)',
+      durationDays: 30,
+      price: 19.99,
+      period: { startDate: '2026-12-04', endDate: '2027-01-03', previousEndDate: null },
+    });
+    expect(subscribeOffer({ ...PREMIUM, price: null }, '2026-12-04')).toBeNull();
+    expect(isPlanSubscribable({ ...PREMIUM, durationDays: 0 })).toBe(false);
+    expect(isPlanSubscribable({ ...PREMIUM, price: 0 })).toBe(true);
+  });
+
+  it('prolonge le renouvellement à partir de l’échéance actuelle', () => {
+    expect(renewOffer(CURRENT, PREMIUM)?.period).toEqual({
+      startDate: '2026-11-05',
+      endDate: '2027-12-05',
+      previousEndDate: '2027-11-05',
+    });
+    expect(renewOffer({ ...CURRENT, endDate: null }, PREMIUM)).toBeNull();
+  });
+
+  it('formate le prix en euros selon la langue', () => {
+    expect(formatPrice(19.99, 'fr')).toMatch(/19,99\s€/);
+    expect(formatPrice(19.99, 'en')).toContain('€19.99');
+  });
+
+  it('classe les échecs : refus, conflit, erreur de l’espace, réseau et erreur technique', () => {
+    expect(checkoutFailure(httpError(402, 'PAYMENT_DECLINED')).kind).toBe('declined');
+    expect(checkoutFailure(httpError(409, 'SUBSCRIPTION_ALREADY_ACTIVE'))).toEqual({
+      kind: 'conflict',
+      key: 'agencyManagement.subscription.checkout.errors.SUBSCRIPTION_ALREADY_ACTIVE',
+    });
+    expect(checkoutFailure(httpError(404, 'AGENCE_NOT_FOUND')).key).toBe('agencyManagement.errors.AGENCE_NOT_FOUND');
+    expect(checkoutFailure(httpError(0)).key).toBe('agencyManagement.subscription.checkout.errors.network');
+    expect(checkoutFailure(httpError(500))).toEqual({
+      kind: 'error',
+      key: 'agencyManagement.subscription.checkout.errors.failed',
+    });
+  });
+});
+
+describe('AgencySubscriptionCheckoutDialogComponent', () => {
+  let fixture: ComponentFixture<AgencySubscriptionCheckoutDialogComponent>;
+  let api: {
+    getPlans: ReturnType<typeof vi.fn>;
+    subscribe: ReturnType<typeof vi.fn>;
+    renew: ReturnType<typeof vi.fn>;
+  };
+  let closed: CheckoutCloseResult[];
+  let completed: AgencySubscription[];
+
+  const element = (): HTMLElement => fixture.nativeElement as HTMLElement;
+  const component = (): AgencySubscriptionCheckoutDialogComponent => fixture.componentInstance;
+  const render = async (): Promise<void> => {
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+  };
+  const create = async (inputs: Record<string, unknown>): Promise<void> => {
+    fixture = TestBed.createComponent(AgencySubscriptionCheckoutDialogComponent);
+    for (const [name, value] of Object.entries(inputs)) {
+      fixture.componentRef.setInput(name, value);
+    }
+    component().closed.subscribe((result) => closed.push(result));
+    component().completed.subscribe((result) => completed.push(result));
+    await render();
+  };
+  const pay = async (): Promise<void> => {
+    component().goToPayment();
+    await render();
+    component().confirmPayment();
+    await render();
+  };
+
+  beforeEach(() => {
+    closed = [];
+    completed = [];
+    api = {
+      getPlans: vi.fn(() => of({ plans: [PREMIUM], paymentSimulationEnabled: true })),
+      subscribe: vi.fn(() => of(UPDATED)),
+      renew: vi.fn(() => of(UPDATED)),
+    };
+    TestBed.configureTestingModule({
+      imports: [AgencySubscriptionCheckoutDialogComponent],
+      providers: [provideTranslateService(), { provide: AgencySubscriptionService, useValue: api }],
+    });
+  });
+
+  it('affiche le récapitulatif puis l’encart de paiement simulé sans aucun champ bancaire', async () => {
+    await create({ mode: 'subscribe', plan: { ...PREMIUM, isCurrent: false }, paymentSimulationEnabled: true });
+
+    expect(element().querySelector('.subscription-summary')?.textContent).toContain('Premium (démo)');
+    expect(element().querySelector('.checkout-dialog__simulation')).toBeNull();
+
+    component().goToPayment();
+    await render();
+
+    expect(element().querySelector('.checkout-dialog__simulation')).not.toBeNull();
+    expect(element().querySelectorAll('input[type="radio"]').length).toBe(2);
+    expect(element().querySelectorAll('input:not([type="radio"])').length).toBe(0);
+  });
+
+  it('masque le choix du résultat quand le serveur n’autorise pas la simulation', async () => {
+    await create({ mode: 'subscribe', plan: PREMIUM, paymentSimulationEnabled: false });
+    component().goToPayment();
+    await render();
+
+    expect(element().querySelector('.checkout-dialog__choices')).toBeNull();
+  });
+
+  it('souscrit, affiche le succès avec les dates et transmet l’abonnement à la page', async () => {
+    await create({ mode: 'subscribe', plan: PREMIUM, paymentSimulationEnabled: true });
+
+    await pay();
+
+    expect(api.subscribe).toHaveBeenCalledWith(2, false);
+    expect(completed).toEqual([UPDATED]);
+    expect(component().step()).toBe('success');
+    expect(element().querySelector('[role="status"]')?.textContent).toContain(
+      'agencyManagement.subscription.checkout.subscribe.success.title',
+    );
+  });
+
+  it('affiche le refus de paiement, ne transmet rien et permet de réessayer', async () => {
+    api.subscribe.mockReturnValueOnce(throwError(() => httpError(402, 'PAYMENT_DECLINED')));
+    await create({ mode: 'subscribe', plan: PREMIUM, paymentSimulationEnabled: true });
+    component().onSimulationChange(true);
+
+    await pay();
+
+    expect(api.subscribe).toHaveBeenCalledWith(2, true);
+    expect(component().step()).toBe('declined');
+    expect(completed).toEqual([]);
+    expect(element().textContent).toContain('agencyManagement.subscription.checkout.subscribe.declined.title');
+
+    component().retryPayment();
+    await render();
+    expect(component().step()).toBe('payment');
+  });
+
+  it('erreur technique : message et fermeture qui demande de relire l’état de l’abonnement', async () => {
+    api.subscribe.mockReturnValueOnce(throwError(() => httpError(500)));
+    await create({ mode: 'subscribe', plan: PREMIUM });
+
+    await pay();
+
+    expect(component().step()).toBe('error');
+    expect(element().textContent).toContain('agencyManagement.subscription.checkout.errors.failed');
+    component().close();
+    expect(closed).toEqual(['refresh']);
+  });
+
+  it('conflit 409 : message du code et relecture à la fermeture', async () => {
+    api.subscribe.mockReturnValueOnce(throwError(() => httpError(409, 'SUBSCRIPTION_ALREADY_ACTIVE')));
+    await create({ mode: 'subscribe', plan: PREMIUM });
+
+    await pay();
+
+    expect(component().step()).toBe('conflict');
+    expect(element().textContent).toContain('agencyManagement.subscription.checkout.errors.SUBSCRIPTION_ALREADY_ACTIVE');
+    component().close();
+    expect(closed).toEqual(['refresh']);
+  });
+
+  it('annuler ferme sans appeler l’API et conserve l’abonnement', async () => {
+    await create({ mode: 'subscribe', plan: PREMIUM });
+
+    component().close();
+
+    expect(closed).toEqual(['unchanged']);
+    expect(api.subscribe).not.toHaveBeenCalled();
+    expect(api.renew).not.toHaveBeenCalled();
+  });
+
+  it('empêche la fermeture et un second envoi pendant le paiement', async () => {
+    const pending = new Subject<AgencySubscription>();
+    api.subscribe.mockReturnValueOnce(pending);
+    await create({ mode: 'subscribe', plan: PREMIUM });
+
+    await pay();
+    component().confirmPayment();
+    component().close();
+
+    expect(api.subscribe).toHaveBeenCalledTimes(1);
+    expect(closed).toEqual([]);
+    expect(element().textContent).toContain('agencyManagement.subscription.checkout.actions.paying');
+  });
+
+  it('renouvellement : lit la formule actuelle, montre l’échéance actuelle et prolonge', async () => {
+    await create({ mode: 'renew', currentPlan: CURRENT });
+
+    expect(api.getPlans).toHaveBeenCalledTimes(1);
+    expect(element().querySelector('.subscription-summary')?.textContent).toContain(
+      'agencyManagement.subscription.checkout.summary.currentEnd',
+    );
+    expect(component().offer()?.period.endDate).toBe('2027-12-05');
+
+    await pay();
+
+    expect(api.renew).toHaveBeenCalledWith(false);
+    expect(component().step()).toBe('success');
+  });
+
+  it('renouvellement impossible sans formule actuelle souscriptible', async () => {
+    api.getPlans.mockReturnValueOnce(of({ plans: [{ ...PREMIUM, isCurrent: false }], paymentSimulationEnabled: false }));
+
+    await create({ mode: 'renew', currentPlan: CURRENT });
+
+    expect(component().step()).toBe('conflict');
+    expect(api.renew).not.toHaveBeenCalled();
+  });
+});
