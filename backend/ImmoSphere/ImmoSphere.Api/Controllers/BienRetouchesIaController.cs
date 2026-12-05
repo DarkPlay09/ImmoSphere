@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Text.Json;
@@ -29,7 +28,7 @@ public sealed class BienRetouchesIaController(RetouchePhotoIaService service) : 
         RunAsync(async identity =>
         {
             SuiviRetouchePhotoIa retouche = await service.StartAsync(
-                identity, bienId, photoId, request.Prompt, cancellationToken);
+                identity, bienId, photoId, ConstructeurPromptRetoucheIa.Construire(request), cancellationToken);
             return AcceptedAtRoute(SuiviRoute, new { bienId, photoId, retoucheId = retouche.Id },
                 ToDto(retouche, bienId, photoId));
         }, cancellationToken);
@@ -113,5 +112,3 @@ public sealed class BienRetouchesIaController(RetouchePhotoIaService service) : 
         }
     }
 }
-
-public sealed record LancerRetouchePhotoIaRequest([Required, StringLength(400)] string Prompt);
