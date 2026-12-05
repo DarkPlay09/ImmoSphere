@@ -1059,6 +1059,7 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("boolean")
                         .HasDefaultValue(false)
+                        .IsConcurrencyToken()
                         .HasColumnName("est_verifie");
 
                     b.Property<string>("Number")
@@ -1069,13 +1070,18 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("text")
                         .HasColumnName("code_postal");
 
-                    b.Property<int>("ProvinceId")
+                    b.Property<int?>("ProvinceId")
                         .HasColumnType("integer")
                         .HasColumnName("id_province");
 
                     b.Property<string>("Street")
                         .HasColumnType("text")
                         .HasColumnName("rue");
+
+                    b.Property<Guid?>("VerificationRequestId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid")
+                        .HasColumnName("demande_verification_id");
 
                     b.HasKey("UserId");
 
@@ -1580,6 +1586,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("nom");
+
+                    b.Property<string>("NotaryBceNumber")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("notary_bce_number");
 
                     b.Property<string>("PhotoProfil")
                         .HasColumnType("text")
@@ -2116,8 +2127,7 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.ProvinceEntity", "Province")
                         .WithMany()
                         .HasForeignKey("ProvinceId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "User")
                         .WithOne()
