@@ -19,6 +19,15 @@ export interface AgencyAvailablePlan {
   durationDays: number | null;
   listingLimit: number;
   isCurrent: boolean;
+  /** Prix de la période en euros, `null` s'il n'est pas renseigné (formule non souscriptible en ligne). */
+  price: number | null;
+}
+
+/** Contrat de `GET /api/gestion/agence/abonnement/formules`. */
+export interface AgencyPlansCatalogue {
+  plans: AgencyAvailablePlan[];
+  /** Vrai si le serveur accepte un refus de paiement simulé (démonstration). */
+  paymentSimulationEnabled: boolean;
 }
 
 /** Contrat de `GET /api/gestion/agence/abonnement` et `POST /api/gestion/agence/abonnement/resiliation`. */

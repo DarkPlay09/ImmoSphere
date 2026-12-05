@@ -49,13 +49,31 @@
                 <dt>{{ 'agencyManagement.subscription.plansDialog.limitLabel' | translate }}</dt>
                 <dd>{{ plan.limitKey | translate: { count: plan.listingLimit } }}</dd>
               </div>
+              <div class="plans-dialog__fact">
+                <dt>{{ 'agencyManagement.subscription.plansDialog.priceLabel' | translate }}</dt>
+                <dd>{{ plan.price ?? ('agencyManagement.subscription.plansDialog.noPrice' | translate) }}</dd>
+              </div>
             </dl>
+            @if (plan.canSubscribe) {
+              <button
+                type="button"
+                class="plans-dialog__button plans-dialog__button--primary plans-dialog__subscribe"
+                [attr.aria-label]="'agencyManagement.subscription.plansDialog.subscribeLabel' | translate: { plan: plan.name }"
+                (click)="subscribe(plan.plan)"
+              >
+                {{ 'agencyManagement.subscription.plansDialog.subscribe' | translate }}
+              </button>
+            }
           </li>
         }
       </ul>
       <p class="plans-dialog__note">
         <img src="icons/agency-subscription/info.svg" alt="" width="11.6667" height="11.6667" />
-        {{ 'agencyManagement.subscription.plansDialog.note' | translate }}
+        {{
+          (subscriptionAllowed()
+            ? 'agencyManagement.subscription.plansDialog.noteSubscribe'
+            : 'agencyManagement.subscription.plansDialog.noteActive') | translate
+        }}
       </p>
     }
   </div>

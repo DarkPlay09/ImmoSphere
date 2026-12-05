@@ -1,0 +1,49 @@
+@use '../../styles/agency-form' as form;
+
+// Carte lavande des modales de l'UC24 (pas de cadre Figma pour le récapitulatif).
+.subscription-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: form.$field-background;
+  font-family: Manrope, Inter, sans-serif;
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 8px 0;
+
+    & + & {
+      border-top: 1px solid form.$readonly-background;
+    }
+
+    dt {
+      @include form.caption;
+      letter-spacing: 0.55px;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 0;
+      @include form.label;
+      text-align: right;
+    }
+
+    &--total dd {
+      color: form.$primary;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 24px;
+    }
+  }
+
+  &__plan {
+    font-weight: 700;
+  }
+}

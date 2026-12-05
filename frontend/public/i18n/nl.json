@@ -2028,14 +2028,16 @@
         "manage": "Mijn abonnement beheren",
         "planOptions": "Opties van de formule wijzigen",
         "unavailable": "Binnenkort beschikbaar",
-        "optionsUnavailable": "Er zijn momenteel geen formule- of facturatieopties instelbaar."
+        "optionsUnavailable": "Er zijn momenteel geen formule- of facturatieopties instelbaar.",
+        "subscribe": "Formule afsluiten"
       },
       "manageMenu": {
         "cancel": "Abonnement opzeggen",
         "alreadyCancelled": "Het abonnement van uw kantoor is al opgezegd.",
-        "noActivePlan": "Geen actief abonnement om op te zeggen.",
+        "noActivePlan": "Geen actief abonnement om te verlengen of op te zeggen.",
         "changePlan": "Formule wijzigen",
-        "changePlanUnavailable": "Online niet beschikbaar: afsluiten en wijzigen van een formule vereisen een betaling."
+        "changePlanUnavailable": "Van formule veranderen is momenteel niet online mogelijk.",
+        "renew": "Abonnement verlengen"
       },
       "loading": "Abonnement laden...",
       "retry": "Opnieuw proberen",
@@ -2070,7 +2072,6 @@
         "limitLabel": "Zoekertjescapaciteit",
         "listingLimit": "Tot {{count}} gelijktijdige zoekertjes",
         "listingLimitOne": "Tot {{count}} gelijktijdig zoekertje",
-        "note": "Afsluiten, wijzigen van formule en verlengen zijn online niet beschikbaar.",
         "close": "Sluiten",
         "empty": {
           "title": "Geen formules beschikbaar",
@@ -2079,7 +2080,13 @@
         "errors": {
           "load": "De formules konden niet worden geladen. Probeer het opnieuw.",
           "network": "Geen verbinding met de server. Probeer het opnieuw."
-        }
+        },
+        "priceLabel": "Prijs",
+        "noPrice": "Niet vermeld",
+        "subscribe": "Afsluiten",
+        "subscribeLabel": "Formule “{{plan}}” afsluiten",
+        "noteSubscribe": "Prijs per periode, in euro. De betaling is gesimuleerd: er worden geen bankgegevens gevraagd.",
+        "noteActive": "Uw kantoor heeft al een actief abonnement: verleng het via “Mijn abonnement beheren”. Van formule veranderen is niet online mogelijk."
       },
       "cancelDialog": {
         "title": "Abonnement opzeggen?",
@@ -2122,6 +2129,68 @@
         "value": "{{count}} geregistreerde makelaars",
         "valueOne": "{{count}} geregistreerde makelaar",
         "caption": "Verbonden medewerkers"
+      },
+      "checkout": {
+        "loading": "Uw formule wordt geladen...",
+        "subscribe": {
+          "title": "Formule afsluiten",
+          "description": "Controleer het overzicht voordat u naar de betaling gaat.",
+          "success": {
+            "title": "Abonnement geactiveerd",
+            "message": "De formule “{{plan}}” is actief van {{start}} tot {{end}}."
+          },
+          "declined": {
+            "title": "Het abonnement is niet bevestigd"
+          }
+        },
+        "renew": {
+          "title": "Abonnement verlengen",
+          "description": "De verlenging gaat in vanaf de huidige einddatum: u verliest geen enkele dag.",
+          "success": {
+            "title": "Abonnement verlengd",
+            "message": "De formule “{{plan}}” is nu geldig tot {{end}}."
+          },
+          "declined": {
+            "title": "De verlenging is niet bevestigd"
+          }
+        },
+        "declined": {
+          "description": "De betaling is geweigerd: uw abonnement is niet gewijzigd. U kunt het opnieuw proberen."
+        },
+        "summary": {
+          "plan": "Formule",
+          "duration": "Duur",
+          "currentEnd": "Huidige einddatum",
+          "validity": "Geldigheid",
+          "validityValue": "Van {{start}} tot {{end}}",
+          "price": "Te betalen bedrag"
+        },
+        "payment": {
+          "title": "Gesimuleerde betaling (demonstratie)",
+          "description": "Er wordt geen echte betaling uitgevoerd en er worden geen bankgegevens gevraagd.",
+          "resultLegend": "Resultaat van de betaling",
+          "accepted": "Aanvaard",
+          "declined": "Geweigerd"
+        },
+        "actions": {
+          "cancel": "Annuleren",
+          "continue": "Verder naar betaling",
+          "back": "Terug",
+          "pay": "Betaling bevestigen",
+          "paying": "Betaling bezig...",
+          "close": "Sluiten",
+          "retry": "Betaling opnieuw proberen",
+          "viewStatus": "Status van het abonnement bekijken"
+        },
+        "errors": {
+          "PLAN_NOT_FOUND": "Deze formule bestaat niet meer.",
+          "PLAN_NOT_SUBSCRIBABLE": "Deze formule kan niet online worden afgesloten of verlengd.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "Uw kantoor heeft al een actief abonnement.",
+          "SUBSCRIPTION_CHANGED": "Uw abonnement is intussen gewijzigd: controleer de status voordat u het opnieuw probeert.",
+          "NO_ACTIVE_SUBSCRIPTION": "Uw kantoor heeft geen actief abonnement meer om te verlengen.",
+          "network": "Geen verbinding met de server: controleer de status van uw abonnement voordat u het opnieuw probeert.",
+          "failed": "De bewerking kon niet worden voltooid: controleer de status van uw abonnement voordat u het opnieuw probeert."
+        }
       }
     },
     "addAgent": {

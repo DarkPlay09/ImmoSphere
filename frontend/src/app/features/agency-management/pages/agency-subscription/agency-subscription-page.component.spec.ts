@@ -6,6 +6,7 @@ import { of, throwError } from 'rxjs';
 import { AgencySubscriptionService } from '../../data-access/agency-subscription.service';
 import {
   AgencyAvailablePlan,
+  AgencyPlansCatalogue,
   AgencySubscription,
   AgencySubscriptionPlan,
 } from '../../models/agency-subscription.model';
@@ -46,9 +47,11 @@ const CANCELLED_SUBSCRIPTION: AgencySubscription = {
 };
 
 const AVAILABLE_PLANS: AgencyAvailablePlan[] = [
-  { id: 1, name: 'Découverte (démo)', durationDays: 30, listingLimit: 5, isCurrent: false },
-  { id: 2, name: 'Premium', durationDays: 365, listingLimit: 50, isCurrent: true },
+  { id: 1, name: 'Découverte (démo)', durationDays: 30, listingLimit: 5, isCurrent: false, price: 0 },
+  { id: 2, name: 'Premium', durationDays: 365, listingLimit: 50, isCurrent: true, price: 19.99 },
 ];
+
+const CATALOGUE: AgencyPlansCatalogue = { plans: AVAILABLE_PLANS, paymentSimulationEnabled: true };
 
 describe('AgencySubscriptionPageComponent', () => {
   let fixture: ComponentFixture<AgencySubscriptionPageComponent>;
@@ -68,7 +71,7 @@ describe('AgencySubscriptionPageComponent', () => {
   beforeEach(() => {
     api = {
       getSubscription: vi.fn(() => of(SUBSCRIPTION)),
-      getPlans: vi.fn(() => of(AVAILABLE_PLANS)),
+      getPlans: vi.fn(() => of(CATALOGUE)),
       cancelSubscription: vi.fn(() => of(CANCELLED_SUBSCRIPTION)),
     };
     TestBed.configureTestingModule({
@@ -127,10 +130,11 @@ describe('AgencySubscriptionPageComponent', () => {
     element().querySelector<HTMLButtonElement>('.manage-menu__trigger')!.click();
     await render();
     const menuItems = element().querySelectorAll<HTMLButtonElement>('[role="menuitem"]');
-    expect(menuItems.length).toBe(2);
-    expect(menuItems[1].getAttribute('aria-disabled')).toBe('true');
+    // Renouveler, Résilier, puis Changer de formule (inactif).
+    expect(menuItems.length).toBe(3);
+    expect(menuItems[2].getAttribute('aria-disabled')).toBe('true');
 
-    menuItems[0].click();
+    menuItems[1].click();
     await render();
 
     // Aucun appel tant que l'utilisateur n'a pas confirmé.

@@ -2028,14 +2028,16 @@
         "manage": "Mein Abonnement verwalten",
         "planOptions": "Tarifoptionen ändern",
         "unavailable": "Demnächst verfügbar",
-        "optionsUnavailable": "Derzeit sind keine Tarif- oder Abrechnungsoptionen konfigurierbar."
+        "optionsUnavailable": "Derzeit sind keine Tarif- oder Abrechnungsoptionen konfigurierbar.",
+        "subscribe": "Tarif abonnieren"
       },
       "manageMenu": {
         "cancel": "Abonnement kündigen",
         "alreadyCancelled": "Das Abonnement Ihrer Agentur ist bereits gekündigt.",
-        "noActivePlan": "Kein aktives Abonnement zum Kündigen.",
+        "noActivePlan": "Kein aktives Abonnement zum Verlängern oder Kündigen.",
         "changePlan": "Tarif wechseln",
-        "changePlanUnavailable": "Online nicht verfügbar: Abschluss und Tarifwechsel erfordern eine Zahlung."
+        "changePlanUnavailable": "Ein Tarifwechsel ist derzeit online nicht möglich.",
+        "renew": "Abonnement verlängern"
       },
       "loading": "Abonnement wird geladen...",
       "retry": "Erneut versuchen",
@@ -2070,7 +2072,6 @@
         "limitLabel": "Inseratskapazität",
         "listingLimit": "Bis zu {{count}} gleichzeitige Inserate",
         "listingLimitOne": "Bis zu {{count}} gleichzeitiges Inserat",
-        "note": "Abschluss, Tarifwechsel und Verlängerung sind online nicht verfügbar.",
         "close": "Schließen",
         "empty": {
           "title": "Keine Tarife verfügbar",
@@ -2079,7 +2080,13 @@
         "errors": {
           "load": "Die Tarife konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
           "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
-        }
+        },
+        "priceLabel": "Preis",
+        "noPrice": "Nicht angegeben",
+        "subscribe": "Abonnieren",
+        "subscribeLabel": "Tarif „{{plan}}“ abonnieren",
+        "noteSubscribe": "Preis pro Zeitraum, in Euro. Die Zahlung wird simuliert: Es werden keine Bankdaten abgefragt.",
+        "noteActive": "Ihre Agentur hat bereits ein aktives Abonnement: Verlängern Sie es über „Mein Abonnement verwalten“. Ein Tarifwechsel ist online nicht möglich."
       },
       "cancelDialog": {
         "title": "Abonnement kündigen?",
@@ -2122,6 +2129,68 @@
         "value": "{{count}} registrierte Makler",
         "valueOne": "{{count}} registrierter Makler",
         "caption": "Zugeordnete Mitarbeitende"
+      },
+      "checkout": {
+        "loading": "Ihr Tarif wird geladen...",
+        "subscribe": {
+          "title": "Tarif abonnieren",
+          "description": "Prüfen Sie die Zusammenfassung, bevor Sie zur Zahlung übergehen.",
+          "success": {
+            "title": "Abonnement aktiviert",
+            "message": "Der Tarif „{{plan}}“ ist vom {{start}} bis zum {{end}} aktiv."
+          },
+          "declined": {
+            "title": "Das Abonnement wurde nicht bestätigt"
+          }
+        },
+        "renew": {
+          "title": "Abonnement verlängern",
+          "description": "Die Verlängerung setzt ab dem aktuellen Ablaufdatum an: Sie verlieren keinen Tag.",
+          "success": {
+            "title": "Abonnement verlängert",
+            "message": "Der Tarif „{{plan}}“ ist jetzt bis zum {{end}} gültig."
+          },
+          "declined": {
+            "title": "Die Verlängerung wurde nicht bestätigt"
+          }
+        },
+        "declined": {
+          "description": "Die Zahlung wurde abgelehnt: Ihr Abonnement wurde nicht geändert. Sie können es erneut versuchen."
+        },
+        "summary": {
+          "plan": "Tarif",
+          "duration": "Laufzeit",
+          "currentEnd": "Aktuelles Ablaufdatum",
+          "validity": "Gültigkeit",
+          "validityValue": "Vom {{start}} bis zum {{end}}",
+          "price": "Zu zahlender Betrag"
+        },
+        "payment": {
+          "title": "Simulierte Zahlung (Demonstration)",
+          "description": "Es erfolgt keine echte Zahlung und es werden keine Bankdaten abgefragt.",
+          "resultLegend": "Ergebnis der Zahlung",
+          "accepted": "Akzeptiert",
+          "declined": "Abgelehnt"
+        },
+        "actions": {
+          "cancel": "Abbrechen",
+          "continue": "Weiter zur Zahlung",
+          "back": "Zurück",
+          "pay": "Zahlung bestätigen",
+          "paying": "Zahlung läuft...",
+          "close": "Schließen",
+          "retry": "Zahlung erneut versuchen",
+          "viewStatus": "Status des Abonnements anzeigen"
+        },
+        "errors": {
+          "PLAN_NOT_FOUND": "Dieser Tarif existiert nicht mehr.",
+          "PLAN_NOT_SUBSCRIBABLE": "Dieser Tarif kann online weder abonniert noch verlängert werden.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "Ihre Agentur hat bereits ein aktives Abonnement.",
+          "SUBSCRIPTION_CHANGED": "Ihr Abonnement wurde inzwischen geändert: Prüfen Sie seinen Status, bevor Sie es erneut versuchen.",
+          "NO_ACTIVE_SUBSCRIPTION": "Ihre Agentur hat kein aktives Abonnement mehr, das verlängert werden kann.",
+          "network": "Keine Verbindung zum Server: Prüfen Sie den Status Ihres Abonnements, bevor Sie es erneut versuchen.",
+          "failed": "Der Vorgang konnte nicht abgeschlossen werden: Prüfen Sie den Status Ihres Abonnements, bevor Sie es erneut versuchen."
+        }
       }
     },
     "addAgent": {

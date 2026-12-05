@@ -1,0 +1,162 @@
+<app-modal
+  [open]="true"
+  [titleKey]="keys() + '.title'"
+  [closeDisabled]="processing()"
+  (closeRequested)="close()"
+>
+  <span modal-eyebrow class="checkout-dialog__eyebrow">
+    <span class="checkout-dialog__dot" aria-hidden="true"></span>
+    {{ 'agencyManagement.subscription.plansDialog.eyebrow' | translate }}
+  </span>
+  <p modal-description class="checkout-dialog__description">
+    {{ (keys() + '.description') | translate }}
+  </p>
+
+  <div class="checkout-dialog__body" aria-live="polite" [attr.aria-busy]="step() === 'loading' || processing()">
+    @switch (step()) {
+      @case ('loading') {
+        <app-loading-state labelKey="agencyManagement.subscription.checkout.loading" [compact]="true" />
+      }
+      @case ('success') {
+        <app-alert
+          [titleKey]="keys() + '.success.title'"
+          [messageKey]="keys() + '.success.message'"
+          [messageParams]="successParams()"
+          tone="success"
+        />
+      }
+      @case ('declined') {
+        <app-alert
+          [titleKey]="keys() + '.declined.title'"
+          messageKey="agencyManagement.subscription.checkout.declined.description"
+          tone="danger"
+        />
+      }
+      @case ('conflict') {
+        <app-alert [titleKey]="failureKey() ?? ''" tone="danger" />
+      }
+      @case ('error') {
+        <app-alert [titleKey]="failureKey() ?? ''" tone="danger" />
+      }
+      @default {
+        @if (offer(); as offer) {
+          <app-agency-subscription-summary [offer]="offer" />
+        }
+        @if (step() === 'payment') {
+          <section class="checkout-dialog__simulation" aria-labelledby="checkout-simulation-title">
+            <h3 id="checkout-simulation-title" class="checkout-dialog__simulation-title">
+              {{ 'agencyManagement.subscription.checkout.payment.title' | translate }}
+            </h3>
+            <p class="checkout-dialog__simulation-text">
+              {{ 'agencyManagement.subscription.checkout.payment.description' | translate }}
+            </p>
+            @if (simulationAvailable()) {
+              <fieldset class="checkout-dialog__choices" [disabled]="processing()">
+                <legend class="checkout-dialog__legend">
+                  {{ 'agencyManagement.subscription.checkout.payment.resultLegend' | translate }}
+                </legend>
+                <label class="checkout-dialog__choice">
+                  <input
+                    type="radio"
+                    [name]="simulationId"
+                    [checked]="!simulateDecline()"
+                    (change)="onSimulationChange(false)"
+                  />
+                  {{ 'agencyManagement.subscription.checkout.payment.accepted' | translate }}
+                </label>
+                <label class="checkout-dialog__choice">
+                  <input
+                    type="radio"
+                    [name]="simulationId"
+                    [checked]="simulateDecline()"
+                    (change)="onSimulationChange(true)"
+                  />
+                  {{ 'agencyManagement.subscription.checkout.payment.declined' | translate }}
+                </label>
+              </fieldset>
+            }
+          </section>
+        }
+      }
+    }
+  </div>
+
+  <div modal-footer class="checkout-dialog__actions" data-modal-initial-focus>
+    @switch (step()) {
+      @case ('summary') {
+        <button type="button" class="checkout-dialog__button checkout-dialog__button--secondary" (click)="close()">
+          {{ 'agencyManagement.subscription.checkout.actions.cancel' | translate }}
+        </button>
+        <button
+          #primaryAction
+          type="button"
+          class="checkout-dialog__button checkout-dialog__button--primary"
+          (click)="goToPayment()"
+        >
+          {{ 'agencyManagement.subscription.checkout.actions.continue' | translate }}
+        </button>
+      }
+      @case ('payment') {
+        <button
+          type="button"
+          class="checkout-dialog__button checkout-dialog__button--secondary"
+          [disabled]="processing()"
+          (click)="backToSummary()"
+        >
+          {{ 'agencyManagement.subscription.checkout.actions.back' | translate }}
+        </button>
+        <button
+          #primaryAction
+          type="button"
+          class="checkout-dialog__button checkout-dialog__button--primary"
+          [attr.aria-disabled]="processing()"
+          (click)="confirmPayment()"
+        >
+          {{
+            (processing()
+              ? 'agencyManagement.subscription.checkout.actions.paying'
+              : 'agencyManagement.subscription.checkout.actions.pay') | translate
+          }}
+        </button>
+      }
+      @case ('declined') {
+        <button type="button" class="checkout-dialog__button checkout-dialog__button--secondary" (click)="close()">
+          {{ 'agencyManagement.subscription.checkout.actions.close' | translate }}
+        </button>
+        <button
+          #primaryAction
+          type="button"
+          class="checkout-dialog__button checkout-dialog__button--primary"
+          (click)="retryPayment()"
+        >
+          {{ 'agencyManagement.subscription.checkout.actions.retry' | translate }}
+        </button>
+      }
+      @case ('error') {
+        <button
+          #primaryAction
+          type="button"
+          class="checkout-dialog__button checkout-dialog__button--primary"
+          (click)="close()"
+        >
+          {{ 'agencyManagement.subscription.checkout.actions.viewStatus' | translate }}
+        </button>
+      }
+      @case ('loading') {
+        <button type="button" class="checkout-dialog__button checkout-dialog__button--secondary" (click)="close()">
+          {{ 'agencyManagement.subscription.checkout.actions.cancel' | translate }}
+        </button>
+      }
+      @default {
+        <button
+          #primaryAction
+          type="button"
+          class="checkout-dialog__button checkout-dialog__button--primary"
+          (click)="close()"
+        >
+          {{ 'agencyManagement.subscription.checkout.actions.close' | translate }}
+        </button>
+      }
+    }
+  </div>
+</app-modal>
