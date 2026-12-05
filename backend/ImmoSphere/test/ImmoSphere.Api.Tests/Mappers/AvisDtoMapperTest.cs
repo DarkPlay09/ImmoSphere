@@ -43,9 +43,10 @@ public sealed class AvisDtoMapperTest
 
         var review = root.GetProperty("reviews")[0];
         CollectionAssert.AreEqual(
-            new[] { "id", "authorName", "rating", "comment", "publishedAt" },
+            new[] { "id", "authorName", "rating", "comment", "publishedAt", "reportedByCurrentUser" },
             review.EnumerateObject().Select(p => p.Name).ToArray());
         Assert.AreEqual("2026-09-15T09:30:00Z", review.GetProperty("publishedAt").GetString());
+        Assert.IsFalse(review.GetProperty("reportedByCurrentUser").GetBoolean());
     }
 
     [TestMethod]
