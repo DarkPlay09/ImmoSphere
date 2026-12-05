@@ -111,6 +111,9 @@ public sealed class EquipeAgenceServiceTest
             ];
             return Task.FromResult(membres);
         }
+
+        public Task<MembreEquipeAgence?> FindMembreAsync(int agenceId, int agentId, CancellationToken cancellationToken) =>
+            Task.FromResult<MembreEquipeAgence?>(null);
     }
 
     private sealed class FakeGestionAgenceRepository : IGestionAgenceRepository

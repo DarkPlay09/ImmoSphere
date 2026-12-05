@@ -40,4 +40,11 @@ public static class ApiErrorCodes
     public const string AgenceListTooLong = "AGENCE_LIST_TOO_LONG";
     public const string AgenceLogoInvalid = "AGENCE_LOGO_INVALID";
     public const string AgenceLogoTooLarge = "AGENCE_LOGO_TOO_LARGE";
+    public const string AgentNotFound = "AGENT_NOT_FOUND";
+    public const string AgentEmailInvalid = "AGENT_EMAIL_INVALID";
+    public const string AgentAlreadyInYourAgency = "AGENT_ALREADY_IN_YOUR_AGENCY";
+    public const string AgentAlreadyInAnotherAgency = "AGENT_ALREADY_IN_ANOTHER_AGENCY";
+    public const string LastManagerCannotBeRemoved = "LAST_MANAGER_CANNOT_BE_REMOVED";
+    public const string CannotRemoveSelf = "CANNOT_REMOVE_SELF";
+    public const string AgentHasListings = "AGENT_HAS_LISTINGS";
 }

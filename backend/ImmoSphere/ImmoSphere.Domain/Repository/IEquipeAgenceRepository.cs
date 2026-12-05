@@ -14,4 +14,7 @@ public interface IEquipeAgenceRepository
         RechercheEquipeAgence recherche,
         int limite,
         CancellationToken cancellationToken);
+
+    /// <summary>Agent de l'agence tel qu'il apparaît dans l'équipe ; <c>null</c> s'il n'en fait pas partie.</summary>
+    Task<MembreEquipeAgence?> FindMembreAsync(int agenceId, int agentId, CancellationToken cancellationToken);
 }
