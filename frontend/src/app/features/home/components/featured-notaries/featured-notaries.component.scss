@@ -116,8 +116,20 @@
 
     font: 600 14px/20px Manrope, Inter, sans-serif;
 
-    &:disabled {
-      cursor: not-allowed;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      background: #521453;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+    }
+
+    .material-symbols-outlined {
+      font-size: 18px;
     }
   }
 }

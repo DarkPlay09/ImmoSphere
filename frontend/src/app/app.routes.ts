@@ -250,6 +250,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'notaires',
+        loadComponent: () =>
+          import('./features/notaires/pages/list/notaries-list.component').then(
+            (m) => m.NotariesListComponent,
+          ),
+      },
+      {
         path: 'faq',
         loadComponent: () =>
           import('./features/faq/pages/faq/faq.component').then((m) => m.FaqComponent),
