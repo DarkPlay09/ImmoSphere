@@ -1,0 +1,186 @@
+@use '../../styles/agency-form' as form;
+
+.agency-information {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-family: Manrope, Inter, sans-serif;
+
+  // En-tête : titre majuscule violet 16 px, texte 16/26, actions de 44 px (maquette 336:5946).
+  // 40 px le séparent du formulaire (24 de l'espacement commun + 16).
+  &__header {
+    display: flex;
+    margin-bottom: 16px;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 672px;
+
+    h1 {
+      margin: 0;
+      color: form.$primary;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0;
+      color: form.$text-muted;
+      font-size: 16px;
+      line-height: 26px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__button {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    box-sizing: border-box;
+    padding: 0 20px;
+    border: 0;
+    border-radius: form.$radius;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.7;
+    }
+
+    &--secondary {
+      gap: 6px;
+      padding: 0 16px;
+      background: form.$readonly-background;
+      color: form.$text;
+    }
+
+    &--primary {
+      background: form.$primary;
+      color: #ffffff;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.05));
+
+      img {
+        filter: brightness(0) invert(1);
+      }
+    }
+
+    // Bouton du bas : violet conteneur, padding 10/24, ombre (maquette 336:6286).
+    &--save {
+      flex-shrink: 0;
+      height: auto;
+      padding: 10px 24px;
+      background: form.$primary-container;
+      color: #ffffff;
+      box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -2px rgba(0, 0, 0, 0.1);
+
+      img {
+        filter: brightness(0) invert(1);
+      }
+    }
+  }
+
+  &__feedback:empty {
+    display: none;
+  }
+
+  // Panneau d'actions du bas : fond lavande, rayon 12, padding 16 (maquette 336:6277).
+  &__footer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 16px;
+    border-radius: 12px;
+    background: form.$field-background;
+  }
+
+  &__cancel {
+    flex-shrink: 0;
+    padding: 10px 35px;
+    border: 0;
+    border-radius: form.$radius;
+    background: transparent;
+    color: form.$text-muted;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: #ece7f1;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__short-label {
+    display: none;
+  }
+
+  &__sr-only {
+    @include form.visually-hidden;
+  }
+}
+
+// Mobile (maquette 392:10594) : en-tête empilé (36 px entre le texte et les boutons), libellés courts.
+@media (max-width: 700px) {
+  .agency-information {
+    &__header {
+      flex-direction: column;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    // « Voir l’aperçu public » à sa largeur, « Enregistrer » occupe le reste (maquette 392:10605).
+    &__actions > :last-child {
+      flex: 1 1 auto;
+    }
+
+    // Panneau du bas : boutons alignés à gauche (maquette 392:10934).
+    &__footer {
+      justify-content: flex-start;
+    }
+
+    &__long-label {
+      display: none;
+    }
+
+    &__short-label {
+      display: inline;
+    }
+  }
+}

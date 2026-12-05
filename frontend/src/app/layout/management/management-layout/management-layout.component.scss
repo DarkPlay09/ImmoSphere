@@ -7,21 +7,27 @@
 
   min-width: 0;
 
-  --management-header-height: 72px;
-  --management-sidebar-width: 280px;
-  --management-content-padding: 32px;
+  // Valeurs de la maquette de l'espace professionnel (Figma 336:2 et 336:5943).
+  --management-header-height: 64px;
+  --management-sidebar-width: 260px;
+  --management-content-padding-block: 24px;
+  --management-content-padding-inline: 40px;
+  --management-content-max-width: 1360px;
 
   --management-primary: #521453;
+  --management-page-background: #fbf8ff;
   --management-background: #f5f2f9;
   --management-surface: #ffffff;
   --management-surface-alt: #f1e8f4;
-  --management-active: #eae5cc;
+  --management-active: #e9e3ca;
 
   --management-text: #1b1b20;
-  --management-muted: #655a64;
-  --management-border: #e5dce6;
+  --management-muted: #4f434c;
+  --management-faint: #81737d;
+  --management-border: #eae7ee;
+  --management-shadow: 0 1px 8px rgba(42, 19, 42, 0.04);
 
-  --management-danger: #b42318;
+  --management-danger: #ba1a1a;
 
   --management-radius-sm: 6px;
   --management-radius-md: 8px;
@@ -56,7 +62,7 @@
     'sidebar content'
     'sidebar footer';
 
-  background: var(--management-background);
+  background: var(--management-page-background);
 
   // ==========================================
   // HEADER
@@ -75,11 +81,11 @@
     min-height:
       var(--management-header-height);
 
-    background:
-      var(--management-surface);
+    background: rgba(255, 255, 255, 0.9);
 
-    border-bottom: 1px solid
-    var(--management-border);
+    backdrop-filter: blur(6px);
+
+    box-shadow: var(--management-shadow);
   }
 
   // ==========================================
@@ -98,8 +104,7 @@
     background:
       var(--management-surface);
 
-    border-right: 1px solid
-    var(--management-border);
+    box-shadow: var(--management-shadow);
   }
 
   &__sidebar-panel {
@@ -123,8 +128,13 @@
 
     min-width: 0;
 
+    // Contenu limité à 1360 px et centré au-delà.
     padding:
-      var(--management-content-padding);
+      var(--management-content-padding-block)
+      max(
+        var(--management-content-padding-inline),
+        calc((100% - var(--management-content-max-width)) / 2)
+      );
   }
 
   // ==========================================
@@ -153,8 +163,7 @@
 
 @media (max-width: 1200px) {
   :host {
-    --management-sidebar-width: 248px;
-    --management-content-padding: 24px;
+    --management-content-padding-inline: 24px;
   }
 }
 
@@ -163,9 +172,9 @@
 // ==========================================
 
 @media (max-width: 900px) {
+  // Mobile (maquette 392:10594) : contenu de 360 px dans un cadre de 440 px, soit 40 px de marge.
   :host {
-    --management-header-height: 64px;
-    --management-content-padding: 16px;
+    --management-content-padding-inline: 40px;
   }
 
   .management-layout {
@@ -334,9 +343,9 @@
 // PETITS ÉCRANS
 // ==========================================
 
-@media (max-width: 480px) {
+@media (max-width: 400px) {
   :host {
-    --management-content-padding: 12px;
+    --management-content-padding-inline: 20px;
   }
 }
 

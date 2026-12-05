@@ -1,0 +1,82 @@
+@use '../../styles/agency-form' as form;
+
+// Pas de maquette pour ce menu : même style que les cartes de l'espace (fond blanc, coin 8 px, ombre légère).
+:host {
+  position: relative;
+  display: inline-flex;
+}
+
+.row-menu {
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border: 0;
+    border-radius: form.$radius;
+    background: transparent;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-expanded='true'] {
+      background: form.$field-background;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__list {
+    position: fixed;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+    padding: 4px;
+    border-radius: form.$radius;
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(27, 27, 32, 0.12);
+  }
+
+  &__item {
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &--danger {
+      color: form.$danger;
+    }
+
+    &:hover:not([aria-disabled='true']) {
+      background: form.$field-background;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+
+      outline-offset: -2px;
+    }
+
+    &[aria-disabled='true'] {
+      color: form.$text-faint;
+      cursor: not-allowed;
+    }
+  }
+
+  &__note {
+    @include form.caption;
+
+    max-width: 220px;
+    margin: 0;
+    padding: 0 12px 8px;
+  }
+}

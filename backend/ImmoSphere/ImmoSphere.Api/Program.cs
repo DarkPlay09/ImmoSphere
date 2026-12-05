@@ -213,6 +213,13 @@ builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
 builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
 builder.Services.AddScoped<IRendezVousService, RendezVousService>();
 builder.Services.AddScoped<IAvisVenteRepository, AvisVenteRepository>();
+builder.Services.AddScoped<IGestionAgenceRepository, GestionAgenceRepository>();
+builder.Services.AddScoped<IEquipeAgenceRepository, EquipeAgenceRepository>();
+builder.Services.AddScoped<IRattachementAgentRepository, RattachementAgentRepository>();
+builder.Services.AddScoped<IAvisGestionAgenceRepository, AvisGestionAgenceRepository>();
+builder.Services.AddScoped<IAbonnementAgenceRepository, AbonnementAgenceRepository>();
+builder.Services.AddScoped<IAnnoncesAgenceRepository, AnnoncesAgenceRepository>();
+builder.Services.AddScoped<IRendezVousAgenceRepository, RendezVousAgenceRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
@@ -255,6 +262,14 @@ builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
 builder.Services.AddScoped<IUpdateProfileService, UpdateProfileService>();
 builder.Services.AddScoped<IEtatCommercialBienService, EtatCommercialBienService>();
 builder.Services.AddScoped<IGestionDisponibilitesService, GestionDisponibilitesService>();
+builder.Services.AddScoped<IGestionAgenceService, GestionAgenceService>();
+builder.Services.AddScoped<IEquipeAgenceService, EquipeAgenceService>();
+builder.Services.AddScoped<IRattachementAgentService, RattachementAgentService>();
+builder.Services.AddScoped<INotificationEquipeAgence, NotificationEquipeAgenceService>();
+builder.Services.AddScoped<IAvisGestionAgenceService, AvisGestionAgenceService>();
+builder.Services.AddScoped<IAbonnementAgenceService, AbonnementAgenceService>();
+builder.Services.AddScoped<IAnnoncesAgenceService, AnnoncesAgenceService>();
+builder.Services.AddScoped<IRendezVousAgenceService, RendezVousAgenceService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION
@@ -344,6 +359,7 @@ await using (var scope = app.Services.CreateAsyncScope())
         {
             await AvisSeeder.SeedDemoAvisAsync(db);
             await VenteSeeder.SeedDemoVentesAsync(db);
+            await RendezVousSeeder.SeedDemoRendezVousAsync(db);
         }
     }
 }

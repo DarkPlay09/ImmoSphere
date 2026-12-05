@@ -1,0 +1,38 @@
+<p class="candidate-card__heading">{{ 'agencyManagement.addAgent.result.heading' | translate: { count: 1 } }}</p>
+<div class="candidate-card__body">
+  <div class="candidate-card__identity">
+    <span class="candidate-card__avatar">
+      <app-avatar [name]="fullName()" [initials]="initials()" />
+      <span class="candidate-card__verified">
+        <img src="icons/agency-team/modal-verified.svg" alt="" width="13.1083" height="12.5396" />
+      </span>
+    </span>
+    <div class="candidate-card__details">
+      <div class="candidate-card__title">
+        <h3 class="candidate-card__name">{{ fullName() }}</h3>
+        <span class="candidate-card__status" [class.candidate-card__status--blocked]="!selectable()">
+          {{ statusKey() | translate }}
+        </span>
+      </div>
+      <p class="candidate-card__role">{{ 'agencyManagement.team.roles.' + candidate().role | translate }}</p>
+      <p class="candidate-card__email">{{ candidate().email }}</p>
+    </div>
+  </div>
+  @if (selectable()) {
+    <label class="candidate-card__select">
+      <input
+        class="candidate-card__checkbox"
+        type="checkbox"
+        [checked]="selected()"
+        [attr.aria-label]="'agencyManagement.addAgent.result.select' | translate: { name: fullName() }"
+        (change)="onToggle($event)"
+      />
+      <span class="candidate-card__select-label" aria-hidden="true">
+        {{ 'agencyManagement.addAgent.result.selected' | translate }}
+      </span>
+    </label>
+  }
+</div>
+@if (blockedKey(); as key) {
+  <p class="candidate-card__blocked">{{ key | translate }}</p>
+}

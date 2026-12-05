@@ -1,0 +1,92 @@
+<app-agency-form-section
+  [number]="3"
+  eyebrowKey="agencyManagement.information.presentation.eyebrow"
+  titleKey="agencyManagement.information.presentation.title"
+>
+  <div class="presentation" [formGroup]="group()">
+    <div class="presentation__block presentation__block--first">
+      <div class="presentation__label-row">
+        <label for="agency-description">{{ 'agencyManagement.information.presentation.description' | translate }}</label>
+        <span class="presentation__counter" id="agency-description-counter" aria-live="polite">
+          {{
+            'agencyManagement.information.presentation.characters'
+              | translate: { count: group().controls.description.value.length, max: limits.descriptionMaxLength }
+          }}
+        </span>
+      </div>
+      <textarea
+        id="agency-description"
+        rows="4"
+        formControlName="description"
+        [attr.maxlength]="limits.descriptionMaxLength"
+        [attr.aria-invalid]="!!errorKey(group().controls.description)"
+        aria-describedby="agency-description-counter"
+      ></textarea>
+      @if (errorKey(group().controls.description); as key) {
+        <span class="presentation__error">{{ key | translate }}</span>
+      }
+    </div>
+
+    <div class="presentation__block">
+      <span class="presentation__label" id="agency-areas-label">
+        {{ 'agencyManagement.information.presentation.areas' | translate }}
+      </span>
+      <app-agency-chip-list
+        labelId="agency-areas-label"
+        [control]="group().controls.serviceAreas"
+        [maxCount]="limits.serviceAreasMax"
+        [maxLength]="limits.serviceAreaMaxLength"
+        [revision]="revision()"
+      />
+    </div>
+
+    <fieldset class="presentation__block">
+      <legend class="presentation__label">{{ 'agencyManagement.information.presentation.propertyTypes' | translate }}</legend>
+      <div class="presentation__types">
+        @for (type of propertyTypes; track type) {
+          <label class="presentation__type">
+            <input
+              type="checkbox"
+              [checked]="group().controls.propertyTypes.value.includes(type)"
+              [disabled]="group().disabled"
+              (change)="toggle(group().controls.propertyTypes, type)"
+            />
+            <span>{{ 'agencyManagement.propertyTypes.' + type | translate }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <div class="presentation__block">
+      <span class="presentation__label" id="agency-languages-label">
+        {{ 'agencyManagement.information.presentation.languages' | translate }}
+      </span>
+      <app-agency-languages
+        labelId="agency-languages-label"
+        [control]="group().controls.languages"
+        [revision]="revision()"
+      />
+    </div>
+
+    <fieldset class="presentation__block">
+      <legend class="presentation__label">{{ 'agencyManagement.information.presentation.services' | translate }}</legend>
+      <div class="presentation__services">
+        @for (service of services; track service.code) {
+          <button
+            type="button"
+            class="presentation__service"
+            [attr.aria-pressed]="group().controls.services.value.includes(service.code)"
+            [disabled]="group().disabled"
+            (click)="toggle(group().controls.services, service.code)"
+          >
+            <img [src]="service.icon" alt="" width="18" height="18" />
+            <span class="presentation__service-text">
+              <strong>{{ 'agencyManagement.services.' + service.code + '.title' | translate }}</strong>
+              <span>{{ 'agencyManagement.services.' + service.code + '.description' | translate }}</span>
+            </span>
+          </button>
+        }
+      </div>
+    </fieldset>
+  </div>
+</app-agency-form-section>

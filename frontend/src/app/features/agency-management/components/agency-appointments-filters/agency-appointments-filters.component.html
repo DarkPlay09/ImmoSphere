@@ -1,0 +1,117 @@
+<section class="appointments-filters" [attr.aria-label]="'agencyManagement.appointments.filters.label' | translate">
+  <div class="appointments-filters__tabs-strip">
+    <div
+      class="appointments-filters__tabs"
+      role="tablist"
+      [attr.aria-label]="'agencyManagement.appointments.tabs.label' | translate"
+    >
+      @for (tab of tabs; track tab.value) {
+        <button
+          type="button"
+          role="tab"
+          class="appointments-filters__tab"
+          [class.appointments-filters__tab--active]="filters().tab === tab.value"
+          [attr.aria-selected]="filters().tab === tab.value"
+          (click)="tabChange.emit(tab.value)"
+        >
+          <span>{{ tab.labelKey | translate }}</span>
+          <span class="appointments-filters__count">{{ countFor(tab.value) }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="appointments-filters__controls">
+    <div class="appointments-filters__inputs">
+      <div class="appointments-filters__select-field appointments-filters__select-field--property">
+        <label class="appointments-filters__sr-only" for="agency-appointments-property">
+          {{ 'agencyManagement.appointments.filters.propertyLabel' | translate }}
+        </label>
+        <select
+          id="agency-appointments-property"
+          class="appointments-filters__select"
+          [value]="filters().propertyId ?? ''"
+          (change)="onPropertySelect($event)"
+        >
+          <option value="">
+            {{ 'agencyManagement.appointments.filters.allProperties' | translate: { count: properties().length } }}
+          </option>
+          @for (property of properties(); track property.id) {
+            <option [value]="property.id">{{ property.title }}</option>
+          }
+        </select>
+        <img class="appointments-filters__chevron" src="icons/agency-appointments/chevron-down.svg" alt="" width="9" height="6" />
+      </div>
+
+      <div class="appointments-filters__select-field appointments-filters__select-field--agent">
+        <label class="appointments-filters__sr-only" for="agency-appointments-agent">
+          {{ 'agencyManagement.appointments.filters.agentLabel' | translate }}
+        </label>
+        <select
+          id="agency-appointments-agent"
+          class="appointments-filters__select"
+          [value]="filters().agentId ?? ''"
+          (change)="onAgentSelect($event)"
+        >
+          <option value="">{{ 'agencyManagement.appointments.filters.allAgents' | translate }}</option>
+          @for (agent of agents(); track agent.id) {
+            <option [value]="agent.id">{{ agent.label }}</option>
+          }
+        </select>
+        <img class="appointments-filters__chevron" src="icons/agency-appointments/chevron-down.svg" alt="" width="9" height="6" />
+      </div>
+
+      <div class="appointments-filters__select-field appointments-filters__select-field--period">
+        <label class="appointments-filters__sr-only" for="agency-appointments-period">
+          {{ 'agencyManagement.appointments.filters.periodLabel' | translate }}
+        </label>
+        <select
+          id="agency-appointments-period"
+          class="appointments-filters__select"
+          [value]="filters().period ?? ''"
+          (change)="onPeriodSelect($event)"
+        >
+          <option value="">{{ 'agencyManagement.appointments.filters.allPeriods' | translate }}</option>
+          @for (period of periods; track period.value) {
+            <option [value]="period.value">{{ period.labelKey | translate }}</option>
+          }
+        </select>
+        <img class="appointments-filters__chevron" src="icons/agency-appointments/chevron-down.svg" alt="" width="9" height="6" />
+      </div>
+
+      <div class="appointments-filters__search" role="search">
+        <label class="appointments-filters__sr-only" for="agency-appointments-search">
+          {{ 'agencyManagement.appointments.filters.searchLabel' | translate }}
+        </label>
+        <img class="appointments-filters__search-icon" src="icons/agency-reviews/search.svg" alt="" width="13.5" height="13.5" />
+        <input
+          id="agency-appointments-search"
+          type="search"
+          class="appointments-filters__input"
+          autocomplete="off"
+          [value]="query()"
+          [placeholder]="'agencyManagement.appointments.filters.searchPlaceholder' | translate"
+          (input)="onSearchInput($event)"
+        />
+      </div>
+    </div>
+
+    <div class="appointments-filters__summary">
+      <p class="appointments-filters__summary-text">
+        {{ 'agencyManagement.appointments.filters.activeSummaryPrefix' | translate }}
+        <strong>{{ activeCount() }}</strong>
+        {{ 'agencyManagement.appointments.filters.activeSummarySuffix' | translate: { count: activeCount() } }}
+      </p>
+      <button
+        type="button"
+        class="appointments-filters__reset"
+        [disabled]="!canReset()"
+        [attr.aria-label]="'agencyManagement.appointments.filters.reset' | translate"
+        [title]="'agencyManagement.appointments.filters.reset' | translate"
+        (click)="resetFilters.emit()"
+      >
+        <img src="icons/agency-appointments/reset.svg" alt="" width="13.333" height="15.375" />
+      </button>
+    </div>
+  </div>
+</section>

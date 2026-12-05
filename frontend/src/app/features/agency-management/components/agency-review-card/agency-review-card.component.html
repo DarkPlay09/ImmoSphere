@@ -1,0 +1,121 @@
+<article
+  class="review-card"
+  [class.review-card--pending]="!hasReply()"
+  [attr.aria-labelledby]="idPrefix() + '-author'"
+>
+  <header class="review-card__header">
+    <div class="review-card__identity">
+      <span
+        class="review-card__avatar"
+        [class.review-card__avatar--pending]="!hasReply()"
+        aria-hidden="true"
+      >
+        {{ initials() }}
+      </span>
+      <div class="review-card__meta">
+        <div class="review-card__author-row">
+          <h3 class="review-card__author" [id]="idPrefix() + '-author'">{{ review().authorName }}</h3>
+          @if (!hasReply()) {
+            <span class="review-card__pending-badge">
+              {{ 'agencyManagement.reviews.card.pendingReply' | translate }}
+            </span>
+          }
+        </div>
+        <p class="review-card__context">
+          <time [attr.datetime]="review().publishedAt">{{ date() }}</time>
+          @if (sale()) {
+            · {{ 'agencyManagement.reviews.card.verifiedSale' | translate }}
+          }
+        </p>
+      </div>
+    </div>
+
+    <div class="review-card__rating">
+      <app-agency-review-stars [rating]="review().rating" />
+      <span class="review-card__rating-value" aria-hidden="true">
+        {{ 'agencyManagement.reviews.card.rating' | translate: { rating: rating() } }}
+      </span>
+    </div>
+  </header>
+
+  @if (sale(); as sale) {
+    <p class="review-card__sale">
+      <img src="icons/agency-reviews/sale.svg" alt="" width="13.125" height="13.125" />
+      <span>
+        {{ sale.labelKey | translate }}
+        @if (sale.locality) {
+          · {{ sale.locality }}
+        }
+      </span>
+    </p>
+  }
+
+  <p class="review-card__comment">{{ 'avis.card.comment' | translate: { comment: review().comment } }}</p>
+
+  @if (review().reply; as reply) {
+    <section
+      class="review-card__reply"
+      [attr.aria-label]="'agencyManagement.reviews.card.officialReplyAria' | translate"
+    >
+      <div class="review-card__reply-header">
+        <div class="review-card__reply-identity">
+          <span class="review-card__reply-avatar" aria-hidden="true">{{ replyInitial() }}</span>
+          <div class="review-card__reply-meta">
+            <span class="review-card__reply-author">{{ reply.authorName }}</span>
+            @if (replyDate()) {
+              <time
+                class="review-card__reply-date"
+                [attr.datetime]="reply.updatedAt ?? reply.publishedAt"
+              >
+                {{
+                  (replyWasEdited()
+                    ? 'agencyManagement.reviews.card.replyUpdatedOn'
+                    : 'agencyManagement.reviews.card.replyPublishedOn'
+                  ) | translate: { date: replyDate() }
+                }}
+              </time>
+            }
+          </div>
+        </div>
+        <span class="review-card__reply-badge">
+          {{ 'agencyManagement.reviews.card.officialBadge' | translate }}
+        </span>
+      </div>
+      <p class="review-card__reply-text">{{ reply.text }}</p>
+    </section>
+  }
+
+  <footer class="review-card__footer">
+    @if (hasReply()) {
+      <button
+        type="button"
+        class="review-card__action review-card__action--edit"
+        (click)="replyRequested.emit(review())"
+      >
+        <img src="icons/agency-reviews/edit-reply.svg" alt="" width="12" height="10.6667" />
+        {{ 'agencyManagement.reviews.card.editReply' | translate }}
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="review-card__action review-card__action--reply"
+        (click)="replyRequested.emit(review())"
+      >
+        <img src="icons/agency-reviews/reply.svg" alt="" width="13.5" height="10.5" />
+        {{ 'agencyManagement.reviews.card.reply' | translate }}
+      </button>
+    }
+
+    <button
+      type="button"
+      class="review-card__report"
+      aria-disabled="true"
+      [attr.title]="'avis.card.reportSoon' | translate"
+      [attr.aria-describedby]="idPrefix() + '-report-soon'"
+    >
+      <img src="icons/agency-reviews/report.svg" alt="" width="10" height="11.3333" />
+      {{ 'avis.card.report' | translate }}
+    </button>
+    <span class="review-card__sr-only" [id]="idPrefix() + '-report-soon'">{{ 'avis.card.reportSoon' | translate }}</span>
+  </footer>
+</article>

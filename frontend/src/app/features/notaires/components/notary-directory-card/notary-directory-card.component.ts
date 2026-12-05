@@ -10,7 +10,7 @@ import type { NotaryDirectoryEntry } from '../../models/notary-directory.model';
 @Component({
   selector: 'app-notary-directory-card',
   standalone: true,
-  imports: [DecimalPipe, TranslatePipe, AvatarComponent, ActionButtonComponent],
+  imports: [DecimalPipe, TranslatePipe, AvatarComponent, ActionButtonComponent, CurrencyPipe],
   templateUrl: './notary-directory-card.component.html',
   styleUrl: './notary-directory-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,0 +1,89 @@
+<th class="team-row__cell" scope="row">
+  <div class="team-row__member">
+    <app-avatar
+      class="team-row__avatar"
+      [class.team-row__avatar--manager]="isManager()"
+      [name]="fullName()"
+      [initials]="initials()"
+      [imageSrc]="photoSrc()"
+    />
+    <span class="team-row__name">
+      {{ fullName() }}
+      @if (isManager()) {
+        <img src="icons/agency-team/manager.svg" alt="" width="10.6667" height="13.3333" />
+      }
+    </span>
+  </div>
+</th>
+
+<td class="team-row__cell team-row__contact">
+  @if (member().email; as email) {
+    <a class="team-row__email" [href]="'mailto:' + email">
+      <img src="icons/agency-team/mail.svg" alt="" width="12.5" height="10" />
+      <span>{{ email }}</span>
+    </a>
+  }
+  @if (member().phone; as phone) {
+    <span class="team-row__phone">
+      <img src="icons/agency-team/phone.svg" alt="" width="11.25" height="11.25" />
+      {{ phone }}
+    </span>
+  }
+</td>
+
+<td class="team-row__cell team-row__cell--center">
+  <span class="team-row__role" [class.team-row__role--manager]="isManager()">
+    {{ 'agencyManagement.team.roles.' + member().role | translate }}
+  </span>
+</td>
+
+<td class="team-row__cell team-row__cell--center">
+  @if (member().assignedPropertiesCount > 0) {
+    <a
+      class="team-row__properties team-row__properties--link"
+      [routerLink]="listingsRoute"
+      [queryParams]="{ agent: member().id }"
+      [attr.aria-label]="'agencyManagement.team.properties.link' | translate: { count: member().assignedPropertiesCount, name: fullName() }"
+    >
+      <span>{{ propertiesKey() | translate: { count: member().assignedPropertiesCount } }}</span>
+      <img src="icons/agency-team/open.svg" alt="" width="11.25" height="11.25" />
+    </a>
+  } @else {
+    <span class="team-row__properties">
+      <span>{{ propertiesKey() | translate: { count: member().assignedPropertiesCount } }}</span>
+    </span>
+  }
+</td>
+
+<td class="team-row__cell">
+  <span class="team-row__status" [class.team-row__status--pending]="!isActive()">
+    <span class="team-row__status-dot" aria-hidden="true"></span>
+    {{ 'agencyManagement.team.status.' + member().status | translate }}
+  </span>
+</td>
+
+<td class="team-row__cell team-row__cell--end">
+  <div class="team-row__actions">
+    <button
+      type="button"
+      class="team-row__action"
+      aria-disabled="true"
+      [attr.aria-label]="'agencyManagement.team.actions.view' | translate: { name: fullName() }"
+    >
+      <img src="icons/agency-team/view.svg" alt="" width="16.5" height="11.25" />
+    </button>
+    <button
+      type="button"
+      class="team-row__action"
+      aria-disabled="true"
+      [attr.aria-label]="'agencyManagement.team.actions.edit' | translate: { name: fullName() }"
+    >
+      <img src="icons/agency-team/edit.svg" alt="" width="13.5" height="12" />
+    </button>
+    <app-agency-team-row-menu
+      [memberName]="fullName()"
+      [removable]="removable()"
+      (removeRequested)="removeRequested.emit(member())"
+    />
+  </div>
+</td>

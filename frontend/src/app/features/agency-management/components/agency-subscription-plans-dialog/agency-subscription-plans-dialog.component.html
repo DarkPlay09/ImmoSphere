@@ -1,0 +1,72 @@
+<app-modal
+  [open]="true"
+  titleKey="agencyManagement.subscription.plansDialog.title"
+  (closeRequested)="close()"
+>
+  <span modal-eyebrow class="plans-dialog__eyebrow">
+    <span class="plans-dialog__dot" aria-hidden="true"></span>
+    {{ 'agencyManagement.subscription.plansDialog.eyebrow' | translate }}
+  </span>
+  <p modal-description class="plans-dialog__description">
+    {{ 'agencyManagement.subscription.plansDialog.description' | translate }}
+  </p>
+
+  <div class="plans-dialog__body" aria-live="polite" [attr.aria-busy]="loading()">
+    @if (loading()) {
+      <app-loading-state labelKey="agencyManagement.subscription.plansDialog.loading" [compact]="true" />
+    } @else if (errorKey(); as key) {
+      <div class="plans-dialog__error">
+        <app-alert [titleKey]="key" tone="danger" />
+        <button type="button" class="plans-dialog__button plans-dialog__button--retry" (click)="retry()">
+          {{ 'agencyManagement.subscription.retry' | translate }}
+        </button>
+      </div>
+    } @else if (cards().length === 0) {
+      <app-empty-state
+        titleKey="agencyManagement.subscription.plansDialog.empty.title"
+        descriptionKey="agencyManagement.subscription.plansDialog.empty.description"
+        [compact]="true"
+      />
+    } @else {
+      <ul class="plans-dialog__list">
+        @for (plan of cards(); track plan.id) {
+          <li class="plans-dialog__card" [class.plans-dialog__card--current]="plan.isCurrent">
+            <div class="plans-dialog__card-header">
+              <h3 class="plans-dialog__card-name">{{ plan.name }}</h3>
+              @if (plan.isCurrent) {
+                <span class="plans-dialog__badge">
+                  <span class="plans-dialog__badge-dot" aria-hidden="true"></span>
+                  {{ 'agencyManagement.subscription.plansDialog.currentBadge' | translate }}
+                </span>
+              }
+            </div>
+            <dl class="plans-dialog__facts">
+              <div class="plans-dialog__fact">
+                <dt>{{ 'agencyManagement.subscription.plansDialog.durationLabel' | translate }}</dt>
+                <dd>{{ plan.duration.key | translate: plan.duration.params }}</dd>
+              </div>
+              <div class="plans-dialog__fact">
+                <dt>{{ 'agencyManagement.subscription.plansDialog.limitLabel' | translate }}</dt>
+                <dd>{{ plan.limitKey | translate: { count: plan.listingLimit } }}</dd>
+              </div>
+            </dl>
+          </li>
+        }
+      </ul>
+      <p class="plans-dialog__note">
+        <img src="icons/agency-subscription/info.svg" alt="" width="11.6667" height="11.6667" />
+        {{ 'agencyManagement.subscription.plansDialog.note' | translate }}
+      </p>
+    }
+  </div>
+
+  <button
+    modal-footer
+    data-modal-initial-focus
+    type="button"
+    class="plans-dialog__button plans-dialog__button--primary"
+    (click)="close()"
+  >
+    {{ 'agencyManagement.subscription.plansDialog.close' | translate }}
+  </button>
+</app-modal>

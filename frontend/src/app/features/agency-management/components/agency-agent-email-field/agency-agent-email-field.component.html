@@ -1,0 +1,29 @@
+<label class="email-field__label" [for]="inputId">{{ 'agencyManagement.addAgent.email.label' | translate }}</label>
+<div class="email-field__control">
+  <img class="email-field__icon" src="icons/agency-team/modal-search.svg" alt="" width="15" height="15" />
+  <input
+    data-modal-initial-focus
+    class="email-field__input"
+    type="email"
+    inputmode="email"
+    autocomplete="off"
+    spellcheck="false"
+    [id]="inputId"
+    [maxLength]="maxLength"
+    [value]="value()"
+    [placeholder]="'agencyManagement.addAgent.email.placeholder' | translate"
+    [attr.aria-invalid]="invalid()"
+    [attr.aria-describedby]="describedBy()"
+    (input)="onInput($event)"
+  />
+</div>
+<p class="email-field__hint" [id]="hintId">
+  <img src="icons/agency-team/modal-hint.svg" alt="" width="12.5" height="12.5" />
+  <span>{{ 'agencyManagement.addAgent.email.hint' | translate }}</span>
+</p>
+<!-- Toujours présent pour que l'apparition du message soit annoncée. -->
+<p class="email-field__error" aria-live="polite" [id]="errorId">
+  @if (invalid()) {
+    {{ 'agencyManagement.addAgent.email.invalid' | translate }}
+  }
+</p>

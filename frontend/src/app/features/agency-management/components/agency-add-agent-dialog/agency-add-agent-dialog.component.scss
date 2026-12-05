@@ -1,0 +1,130 @@
+@use '../../styles/agency-form' as form;
+
+// Fenêtre « Ajouter un agent » (maquette 336:4720, mobile 392:9379) : réglages de la modale partagée.
+:host {
+  --modal-custom-width: 580px;
+  --modal-top-border: 6px solid #{form.$primary};
+  --modal-radius: 16px;
+  --modal-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --modal-backdrop: rgba(15, 23, 42, 0.45);
+  --modal-backdrop-blur: 4px;
+  --modal-header-padding: 24px 24px 16px;
+  --modal-header-border: 0;
+  --modal-identity-gap: 4px;
+  --modal-title-size: 24px;
+  --modal-title-line-height: 32px;
+  --modal-title-letter-spacing: -0.6px;
+  --modal-close-size: 36px;
+  --modal-close-radius: 9999px;
+  --modal-close-background: #{form.$field-background};
+  --modal-content-padding: 8px 24px;
+  --modal-footer-margin: 16px;
+  --modal-footer-border: 0;
+  --modal-footer-background: #{form.$field-background};
+  --modal-footer-gap: 8px;
+  --modal-mobile-margin: 33.5px;
+  --modal-mobile-header-padding: 24px 24px 16px;
+  --modal-mobile-content-padding: 8px 24px;
+  --modal-mobile-footer-padding: 16px 24px;
+  --modal-mobile-title-size: 24px;
+  --modal-mobile-title-line-height: 32px;
+
+  display: contents;
+}
+
+.add-agent {
+  &__eyebrow {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    color: form.$primary;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: form.$primary;
+  }
+
+  &__description {
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__result:empty,
+  &__submit-error:empty {
+    display: none;
+  }
+
+  &__message {
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  // Boutons du pied (maquette 336:4790) : 38 px de haut, padding 10/24, texte 13 px semi-gras.
+  &__button {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    border: 0;
+    border-radius: form.$radius;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &--secondary {
+      background: #ffffff;
+      color: form.$text;
+    }
+
+    &--retry {
+      background: form.$readonly-background;
+      color: form.$text;
+    }
+
+    &--primary {
+      background: form.$primary;
+      color: #ffffff;
+      filter: drop-shadow(form.$card-shadow);
+    }
+  }
+}

@@ -17,6 +17,8 @@ import { INITIAL_NOTARY_DIRECTORY_STATE } from '../../models/notary-directory.mo
 
 import type { NotaryDirectoryState } from '../../models/notary-directory.model';
 
+import { NotariesApiService } from '../../data-acces/notaries-api.service';
+
 import {
   DEFAULT_NOTARY_SEARCH,
   NOTARY_PAGE_SIZE,
@@ -54,9 +56,40 @@ export class NotariesListComponent {
 
   private readonly router = inject(Router);
 
+  private readonly notariesApiService = inject(NotariesApiService);
+
   private readonly queryParams = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
   });
+
+  ngOnInit(): void {
+    this.loadNotaries();
+  }
+
+  private loadNotaries(): void {
+    this.state.update((state) => ({
+      ...state,
+      status: 'loading',
+    }));
+
+    this.notariesApiService.getAllNotaries().subscribe({
+      next: (notaries) => {
+        this.state.update((state) => ({
+          ...state,
+          items: notaries,
+          status: 'success',
+        }));
+      },
+      error: (error) => {
+        console.error('Erreur lors de la récupération des notaires', error);
+
+        this.state.update((state) => ({
+          ...state,
+          status: 'error',
+        }));
+      },
+    });
+  }
 
   readonly state = signal<NotaryDirectoryState>(INITIAL_NOTARY_DIRECTORY_STATE);
 

@@ -1,0 +1,301 @@
+@use '../../styles/agency-form' as form;
+
+// Note globale (336:4963), répartition (336:4912) et engagement client (336:4989).
+$card-radius: 12px;
+$card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+$bar-background: #f0edf4;
+$gauge-size: 64px;
+$fill-opacities: (
+  5: 1,
+  4: 0.7,
+  3: 0.4,
+  2: 0.4,
+  1: 0.4,
+);
+$empty-row-opacity: 0.6;
+
+.reviews-summary {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+  padding: 16px 0;
+
+  &__card {
+    box-sizing: border-box;
+    border-radius: $card-radius;
+    background: #ffffff;
+    box-shadow: $card-shadow;
+  }
+
+  &__score {
+    position: relative;
+    display: flex;
+    grid-column: 1 / span 4;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+    padding: 26.5px 24px 24px;
+
+    // Halo décoratif de la maquette (Overlay+Blur 336:4988).
+    &::after {
+      position: absolute;
+      right: -32px;
+      bottom: -32px;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      background: rgba(82, 20, 83, 0.05);
+      filter: blur(20px);
+      content: '';
+    }
+  }
+
+  &__distribution {
+    display: flex;
+    grid-column: 5 / span 5;
+    flex-direction: column;
+    justify-content: center;
+    padding: 50px 24px;
+  }
+
+  &__engagement {
+    display: flex;
+    grid-column: 10 / span 3;
+    flex-direction: column;
+    gap: 17.5px;
+    padding: 26.5px 24px 24px;
+  }
+
+  &__title {
+    margin: 0;
+    @include form.caption;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+  }
+
+  &__average {
+    display: flex;
+    gap: 4px;
+    align-items: baseline;
+    margin: 0;
+    padding-top: 5.5px;
+  }
+
+  &__value {
+    color: form.$primary;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 56px;
+    letter-spacing: -0.96px;
+  }
+
+  &__out-of {
+    color: form.$text-muted;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: -0.24px;
+  }
+
+  &__no-rating {
+    margin: 0;
+    padding-top: 5.5px;
+    color: form.$text-muted;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__verified {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: auto 0 0;
+    padding: 16px 16px 8px;
+    border-radius: form.$radius;
+    background: form.$field-background;
+    @include form.label;
+  }
+
+  &__distribution-header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+  }
+
+  &__certified {
+    margin: 0;
+    @include form.caption;
+  }
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 9.5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    &--empty {
+      opacity: $empty-row-opacity;
+    }
+  }
+
+  &__level {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2px;
+    align-items: center;
+    width: 48px;
+    color: form.$text;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+  }
+
+  &__bar {
+    flex: 1;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: $bar-background;
+  }
+
+  &__fill {
+    display: block;
+    height: 100%;
+    border-radius: 9999px;
+
+    @each $rating, $opacity in $fill-opacities {
+      &--#{$rating} {
+        background: rgba(form.$primary-container, $opacity);
+      }
+    }
+  }
+
+  &__share {
+    flex-shrink: 0;
+    width: 64px;
+    color: form.$text;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+    text-align: right;
+  }
+
+  &__count {
+    color: form.$text-muted;
+    font-weight: 400;
+  }
+
+  &__engagement-body {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  &__gauge {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: $gauge-size;
+    height: $gauge-size;
+  }
+
+  &__gauge-svg {
+    display: block;
+    transform: rotate(-90deg);
+  }
+
+  &__gauge-track,
+  &__gauge-progress {
+    fill: none;
+    stroke-width: 6.2;
+  }
+
+  &__gauge-track {
+    stroke: $bar-background;
+  }
+
+  &__gauge-progress {
+    stroke: form.$primary-container;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 220ms ease-out;
+  }
+
+  &__gauge-value {
+    position: absolute;
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__engagement-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__engagement-label {
+    margin: 0;
+    color: form.$text;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 25px;
+  }
+
+  &__engagement-count {
+    margin: 0;
+    @include form.caption;
+  }
+
+  &__sr-only {
+    @include form.visually-hidden;
+  }
+}
+
+// Largeur intermédiaire : les 2 premières cartes restent côte à côte et l'engagement passe dessous.
+@media (max-width: 1120px) {
+  .reviews-summary {
+    &__score {
+      grid-column: 1 / span 5;
+    }
+
+    &__distribution {
+      grid-column: 6 / span 7;
+    }
+
+    &__engagement {
+      grid-column: 1 / span 12;
+    }
+  }
+}
+
+// Mobile (maquette 392:9570) : cartes empilées, la répartition en premier.
+@media (max-width: 700px) {
+  .reviews-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+
+    &__distribution {
+      order: -1;
+    }
+  }
+}

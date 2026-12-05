@@ -1,0 +1,525 @@
+@use '../../styles/agency-form' as form;
+
+// Tiroir « Traiter la demande de visite » (maquette 336:2905) : 520 px à droite, sections 01-04.
+$cream-soft: rgba(233, 227, 202, 0.65);
+$cream-text: #4a4735;
+$amber-dot: #b87333;
+$peb-green: #43a047;
+$direct-green: #2e6b35;
+$refuse-bg: #ffdad6;
+$refuse-text: #93000a;
+
+.appointment-drawer {
+  --drawer-width: 520px;
+  --modal-backdrop: rgba(27, 27, 32, 0.5);
+  --modal-backdrop-blur: 6px;
+  --modal-header-padding: 24px 24px 16px;
+  --modal-header-border: 0;
+  --modal-title-size: 24px;
+  --modal-title-line-height: 32px;
+  --modal-title-letter-spacing: -0.6px;
+  --modal-close-size: 32px;
+  --modal-close-radius: 9999px;
+  --modal-close-background: #f0edf4;
+  --modal-content-padding: 8px 24px 24px;
+  --modal-footer-border: 0;
+  --modal-footer-background: #ffffff;
+
+  &__pill {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 9999px;
+    background: form.$chip-background;
+    color: form.$chip-text;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.275px;
+    text-transform: uppercase;
+
+    &--refused,
+    &--cancelled {
+      background: $refuse-bg;
+      color: $refuse-text;
+    }
+
+    &--past {
+      background: #eae7ee;
+      color: form.$text-muted;
+    }
+  }
+
+  &__pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: $amber-dot;
+  }
+
+  &__pill--confirmed &__pill-dot {
+    background: form.$primary-container;
+  }
+
+  &__pill--refused &__pill-dot,
+  &__pill--cancelled &__pill-dot {
+    background: $refuse-text;
+  }
+
+  &__pill--past &__pill-dot {
+    background: form.$text-faint;
+  }
+
+  &__reference {
+    margin: 0;
+    color: form.$primary;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__section-title {
+    margin: 0;
+    color: form.$text-faint;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    background: form.$field-background;
+  }
+
+  &__visitor-head {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  &__avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    background: form.$primary-container;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 28px;
+    filter: drop-shadow(form.$card-shadow);
+  }
+
+  &__visitor-name {
+    margin: 0;
+    color: form.$text;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 22.5px;
+  }
+
+  &__contacts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  &__contact {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+    padding: 8px;
+    border-radius: form.$radius;
+    background: #ffffff;
+    text-decoration: none;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__contact-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__contact-label {
+    color: form.$text-faint;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 15px;
+    text-transform: uppercase;
+  }
+
+  &__contact-value {
+    overflow: hidden;
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__property-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px;
+    border-radius: 12px;
+    background: form.$field-background;
+  }
+
+  &__thumb {
+    position: relative;
+    flex-shrink: 0;
+    width: 144px;
+    height: 112px;
+    overflow: hidden;
+    border-radius: form.$radius;
+    background: form.$readonly-background;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__peb {
+    position: absolute;
+    top: 10px;
+    left: 8px;
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: $peb-green;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16.5px;
+    filter: drop-shadow(form.$card-shadow);
+  }
+
+  &__property-details {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &__property-top {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__property-title {
+    margin: 0;
+    color: form.$text;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 22px;
+  }
+
+  &__property-price {
+    flex-shrink: 0;
+    color: form.$primary;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 26px;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+  }
+
+  &__property-address {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__agent-tag {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding-top: 6px;
+  }
+
+  &__agent-initials {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: form.$chip-background;
+    color: form.$chip-text;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  &__agent-text {
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+
+    strong {
+      color: form.$text;
+    }
+  }
+
+  &__slot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  &__slot-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 14px 18px;
+    border-radius: 12px;
+    background: form.$field-background;
+  }
+
+  &__slot-label {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    color: form.$text-faint;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16.5px;
+    text-transform: uppercase;
+  }
+
+  &__slot-value {
+    color: form.$text;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+
+  &__slot-sub {
+    color: form.$text-muted;
+    font-size: 11px;
+    line-height: 16.5px;
+
+    &--green {
+      color: $direct-green;
+      font-weight: 600;
+    }
+  }
+
+  &__consequences {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 12px;
+    background: $cream-soft;
+  }
+
+  &__consequences-head {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  &__consequences-title {
+    margin: 0;
+    color: form.$chip-text;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__consequences-notice {
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: form.$radius;
+    background: #ffffff;
+    color: form.$primary;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+
+  &__consequences-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+
+      img {
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      p {
+        margin: 0;
+        color: $cream-text;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 20px;
+        letter-spacing: 0.13px;
+
+        strong {
+          color: form.$chip-text;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  &__cta-row {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+
+  &__btn {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: form.$radius;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &--confirm {
+      flex: 1 1 auto;
+      background: form.$primary;
+      color: #ffffff;
+      filter: drop-shadow(form.$card-shadow);
+
+      &:hover:not(:disabled, [aria-disabled='true']) {
+        background: form.$primary-container;
+      }
+    }
+
+    &--refuse {
+      flex-shrink: 0;
+      background: $refuse-bg;
+      color: $refuse-text;
+
+      &:hover:not(:disabled, [aria-disabled='true']) {
+        background: #ffc8c2;
+      }
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__close-link {
+    width: 100%;
+    height: 32px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: form.$text-muted;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: form.$field-background;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .appointment-drawer__contacts,
+  .appointment-drawer__slot-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .appointment-drawer__property-card {
+    flex-direction: column;
+  }
+
+  .appointment-drawer__thumb {
+    width: 100%;
+    height: 150px;
+  }
+
+  .appointment-drawer__cta-row {
+    flex-direction: column;
+  }
+}

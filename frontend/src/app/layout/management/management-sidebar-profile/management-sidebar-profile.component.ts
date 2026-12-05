@@ -37,6 +37,9 @@ export class ManagementSidebarProfileComponent {
 
   readonly avatarShape = input<AvatarShape>('circle');
 
+  /** Initiales imposées ('' : avatar sans texte) ; par défaut, celles du nom. */
+  readonly avatarInitials = input<string | null>(null);
+
   // ==========================================
   // VÉRIFICATION
   // ==========================================

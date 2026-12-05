@@ -1,0 +1,187 @@
+@use '../../styles/agency-form' as form;
+
+// Page « Mes annonces » de l'agence (maquette 336:406) : en-tête de 86 px, indicateurs (40 px dessous),
+// filtres (24 px dessous) puis le tableau, qui défile horizontalement comme sur la maquette (1 345 px de colonnes).
+$header-height: 86px;
+$stats-spacing: 40px;
+$filters-spacing: 24px;
+$card-radius: 12px;
+$card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+$column-widths: (
+  property: 504px,
+  price: 163px,
+  publication: 114px,
+  state: 127px,
+  agent: 167px,
+  modified: 132px,
+  actions: 138px,
+);
+$table-min-width: 1345px;
+
+.agency-listings {
+  display: flex;
+  flex-direction: column;
+  font-family: Manrope, Inter, sans-serif;
+
+  &__header {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: $header-height;
+  }
+
+  // Même en-tête que les autres pages de l'espace : titre majuscule violet 16 px, texte 16/26.
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 672px;
+
+    h1 {
+      margin: 0;
+      color: form.$primary;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0;
+      color: form.$text-muted;
+      font-size: 16px;
+      line-height: 26px;
+    }
+  }
+
+  // « Créer une annonce » : bouton violet de 44 px (même style que « Ajouter un agent »).
+  &__create {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 8px;
+    align-items: center;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: form.$radius;
+    background: form.$primary;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    text-decoration: none;
+    white-space: nowrap;
+    filter: drop-shadow(form.$card-shadow);
+
+    &:hover {
+      background: form.$primary-container;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  app-agency-listings-stats {
+    margin-bottom: $stats-spacing;
+  }
+
+  app-agency-listings-filters {
+    margin-bottom: $filters-spacing;
+  }
+
+  &__card {
+    overflow: hidden;
+    border-radius: $card-radius;
+    background: #ffffff;
+    box-shadow: $card-shadow;
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  &__retry {
+    padding: 10px 24px;
+    border: 0;
+    border-radius: form.$radius;
+    background: form.$readonly-background;
+    color: form.$text;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__scroll {
+    overflow-x: auto;
+
+    &:focus-visible {
+      @include form.focus-ring;
+
+      outline-offset: -2px;
+    }
+  }
+
+  &__table {
+    width: 100%;
+    min-width: $table-min-width;
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    thead {
+      background: form.$field-background;
+    }
+
+    thead th {
+      box-sizing: border-box;
+      height: 56px;
+      padding: 12px 16px;
+      color: form.$text-faint;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 16px;
+      letter-spacing: 0.55px;
+      text-align: start;
+      text-transform: uppercase;
+
+      &.agency-listings__th--price {
+        padding-left: 32px;
+      }
+
+      &.agency-listings__th--end {
+        text-align: end;
+      }
+    }
+  }
+
+  @each $column, $width in $column-widths {
+    &__col--#{$column} {
+      width: $width;
+    }
+  }
+
+  &__sr-only {
+    @include form.visually-hidden;
+  }
+}
+
+// Mobile (maquette 392:5132) : bouton sous le texte d'introduction, le tableau défile.
+@media (max-width: 700px) {
+  .agency-listings__header {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+}

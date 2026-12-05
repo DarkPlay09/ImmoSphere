@@ -1,0 +1,281 @@
+@use '../../styles/agency-form' as form;
+
+// Page « Avis clients » (maquette 336:4902, mobile 392:9561) : sections séparées de 24 px, cartes de 16 px.
+$card-radius: 12px;
+$field-background: #f0edf4;
+$cream-badge: #e9e3ca;
+$cream-badge-text: #4a4735;
+$neutral-badge: #fbf8ff;
+$search-width: 256px;
+$sort-width: 150px;
+$field-height: 36px;
+
+.agency-reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-family: Manrope, Inter, sans-serif;
+
+  // Même en-tête que les autres pages de l'espace : titre majuscule violet 16 px, texte 16/26.
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 672px;
+
+    h1 {
+      margin: 0;
+      color: form.$primary;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0;
+      color: form.$text-muted;
+      font-size: 16px;
+      line-height: 26px;
+    }
+  }
+
+  &__feedback:empty {
+    display: none;
+  }
+
+  // Barre de contrôle (336:5003) : carte blanche, onglets d'état à gauche, recherche et tri à droite.
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-radius: $card-radius;
+    background: #ffffff;
+    filter: drop-shadow(form.$card-shadow);
+  }
+
+  &__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+
+  &__tab {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: form.$radius;
+    background: $field-background;
+    color: form.$text-muted;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &--active {
+      background: form.$primary-container;
+      color: #ffffff;
+      font-weight: 600;
+      filter: drop-shadow(form.$card-shadow);
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    border-radius: 9999px;
+    background: $neutral-badge;
+    color: form.$text-muted;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+
+    &--active {
+      background: $cream-badge;
+      color: $cream-badge-text;
+    }
+
+    &--highlight {
+      background: form.$primary-container;
+      color: #ffffff;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__search {
+    position: relative;
+    width: $search-width;
+  }
+
+  &__search-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  &__input {
+    box-sizing: border-box;
+    width: 100%;
+    height: $field-height;
+    padding: 8px 12px 9px 36px;
+    border: 0;
+    border-radius: form.$radius;
+    background: $field-background;
+    color: form.$text;
+    font: inherit;
+    font-size: 14px;
+
+    &::placeholder {
+      color: rgba(form.$text-muted, 0.6);
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__sort {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: $sort-width;
+  }
+
+  &__select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 32px 8px 12px;
+    border: 0;
+    border-radius: form.$radius;
+    background: $field-background;
+    color: form.$text;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    appearance: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__chevron {
+    position: absolute;
+    right: 10px;
+    pointer-events: none;
+  }
+
+  &__results {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__status {
+    margin: 0;
+    @include form.caption;
+    text-align: center;
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+
+    p {
+      margin: 0;
+      color: form.$text-muted;
+      font-size: 14px;
+    }
+  }
+
+  // Bouton secondaire de l'espace (« Réessayer », « Afficher plus d'avis ») : padding 10/24, jamais écrasé.
+  &__button {
+    padding: 10px 24px;
+    border: 0;
+    border-radius: form.$radius;
+    background: $field-background;
+    color: form.$primary;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &[aria-disabled='true'] {
+      cursor: progress;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__more {
+    align-self: center;
+  }
+
+  &__sr-only {
+    @include form.visually-hidden;
+  }
+}
+
+// Mobile (maquette 392:9662) : onglets au-dessus, recherche et tri empilés sur toute la largeur.
+@media (max-width: 700px) {
+  .agency-reviews {
+    &__toolbar {
+      flex-direction: column;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    &__controls {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__search,
+    &__sort {
+      width: 100%;
+    }
+  }
+}

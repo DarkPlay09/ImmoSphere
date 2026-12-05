@@ -125,10 +125,32 @@ public static class DatabaseSeeder
             u => u.IdentityUser.Email == IdentitySeeder.EmailAgentDemo);
 
         var agenceAgentDemo = await db.Agences.SingleAsync(
-            a => a.Nom == "Immo Gingelom (démo)");
+            a => a.Nom == "Immo Meuse (démo)");
         if (agentDemo.AgenceId is null)
         {
             agentDemo.AgenceId = agenceAgentDemo.Id;
+            await db.SaveChangesAsync();
+        }
+
+        // Équipe de l'agence de démonstration (UC26) : les agents immobiliers rejoignent l'agence du gestionnaire.
+        var equipeDemo = await db.Utilisateurs
+            .Where(u => IdentitySeeder.EmailsEquipeAgentDemo.Contains(u.IdentityUser.Email!) && u.AgenceId == null)
+            .ToListAsync();
+        equipeDemo.ForEach(agent => agent.AgenceId = agenceAgentDemo.Id);
+        await db.SaveChangesAsync();
+
+        // Abonnement de l'agence de démonstration (UC26, US 26.7) : souscription active du gestionnaire.
+        if (!await db.Souscriptions.AnyAsync(s => s.UtilisateurId == agentDemo.Id))
+        {
+            var aujourdHui = DateOnly.FromDateTime(DateTime.UtcNow);
+            db.Souscriptions.Add(new SouscriptionEntity
+            {
+                UtilisateurId = agentDemo.Id,
+                Abonnement = await db.Abonnements.SingleAsync(a => a.Nom == "Premium (démo)"),
+                StatutSouscription = await db.StatutsSouscription.SingleAsync(s => s.Libelle == "Actif"),
+                DateDebut = aujourdHui.AddMonths(-1),
+                DateFin = aujourdHui.AddMonths(11),
+            });
             await db.SaveChangesAsync();
         }
 

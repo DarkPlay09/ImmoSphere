@@ -1302,7 +1302,10 @@
       "breadcrumb": "Kruimelpad"
     },
     "footer": {
-      "navigation": "Nuttige links"
+      "navigation": "Nuttige links",
+      "copyright": "© {{year}} ImmoSphere België. Gecertificeerd platform voor vastgoedmakelaars",
+      "legal": "Juridische vermeldingen",
+      "privacy": "Gegevensbescherming"
     }
   },
   "ui": {
@@ -1819,6 +1822,805 @@
       "writeReview": "Een beoordeling schrijven",
       "noReviews": "Nog geen beoordelingen",
       "reviewsUnavailable": "De beoordelingen zijn nog niet beschikbaar."
+    }
+  },
+  "agencyManagement": {
+    "navigation": {
+      "main": "Algemeen",
+      "dashboard": "Dashboard",
+      "listings": "Mijn zoekertjes",
+      "appointments": "Afspraken",
+      "agency": "Kantoorbeheer",
+      "team": "Team",
+      "reviews": "Klantbeoordelingen",
+      "information": "Kantoorgegevens",
+      "account": "Professioneel account",
+      "subscription": "Abonnement",
+      "profile": "Mijn profiel"
+    },
+    "team": {
+      "title": "Team van het kantoor",
+      "description": "Bekijk, beheer en verleen de toegang van de medewerkers van {{name}}.",
+      "add": "Makelaar toevoegen",
+      "search": {
+        "label": "Een medewerker zoeken",
+        "placeholder": "Filteren op naam of e-mail..."
+      },
+      "roleFilter": {
+        "label": "Filteren op rol",
+        "all": "Alle rollen"
+      },
+      "roles": {
+        "AGENT_GESTIONNAIRE": "Beherende makelaar",
+        "AGENT_IMMOBILIER": "Erkende vastgoedmakelaar"
+      },
+      "tableLabel": "Medewerkers van het kantoor",
+      "columns": {
+        "member": "Medewerker",
+        "contact": "Professioneel contact",
+        "role": "Rol",
+        "properties": "Toegewezen panden",
+        "status": "Status",
+        "actions": "Acties"
+      },
+      "properties": {
+        "zero": "{{count}} panden",
+        "one": "{{count}} pand",
+        "other": "{{count}} panden",
+        "link": "Advertenties van {{name}} bekijken ({{count}})"
+      },
+      "status": {
+        "ACTIF": "Actief",
+        "EN_ATTENTE": "In afwachting"
+      },
+      "actions": {
+        "view": "Profiel van {{name}} bekijken (binnenkort beschikbaar)",
+        "edit": "{{name}} bewerken (binnenkort beschikbaar)",
+        "more": "Meer acties voor {{name}}"
+      },
+      "loading": "Team wordt geladen...",
+      "retry": "Opnieuw proberen",
+      "empty": {
+        "title": "Geen makelaars in het team",
+        "description": "De makelaars van uw kantoor verschijnen hier."
+      },
+      "noResult": {
+        "title": "Geen resultaten",
+        "description": "Geen enkele makelaar komt overeen met uw zoekopdracht of de gekozen rol."
+      },
+      "errors": {
+        "load": "Het team kon niet worden geladen. Probeer het opnieuw.",
+        "network": "Geen verbinding met de server. Probeer het opnieuw."
+      }
+    },
+    "accessDenied": {
+      "title": "Toegang geweigerd",
+      "forbidden": "De beheerruimte is voorbehouden aan de beherende makelaar van het kantoor.",
+      "no-agency": "Uw account is aan geen enkel kantoor gekoppeld.",
+      "error": "Uw toegang kan nu niet worden gecontroleerd. Probeer het later opnieuw."
+    },
+    "information": {
+      "title": "Kantoorgegevens",
+      "description": "Beheer de juridische gegevens, contactgegevens en specialiteiten op de openbare pagina van {{name}}.",
+      "preview": "Openbare pagina bekijken",
+      "newTab": "(opent in een nieuw tabblad)",
+      "save": "Wijzigingen opslaan",
+      "saveShort": "Opslaan",
+      "saving": "Bezig met opslaan…",
+      "cancel": "Wijzigingen annuleren",
+      "cancelShort": "Annuleren",
+      "saved": "De kantoorgegevens zijn opgeslagen.",
+      "section": "Sectie {{number}}",
+      "choose": "Kiezen…",
+      "notProvided": "Niet ingevuld",
+      "identity": {
+        "eyebrow": "Kadastrale status & KBO",
+        "title": "Officiële identificatie & Handelsnaam",
+        "name": "Officiële naam van het kantoor",
+        "bce": "Ondernemingsnummer (KBO)",
+        "bceVerified": "KBO geverifieerd",
+        "ipi": "BIV-erkenningsnummer",
+        "ipiCertified": "Gecertificeerd {{region}}",
+        "readonlyHint": "De KBO- en BIV-nummers kunnen hier niet worden gewijzigd.",
+        "legalForm": "Rechtsvorm",
+        "founded": "Oprichting & Ervaring",
+        "foundedPrefix": "Opgericht in"
+      },
+      "contact": {
+        "eyebrow": "Ligging & Contact",
+        "title": "Contactgegevens & Maatschappelijke zetel",
+        "street": "Straat en nummer",
+        "postalCode": "Postcode",
+        "city": "Gemeente / Stad",
+        "region": "Gewest",
+        "phone": "Professioneel telefoonnummer van het kantoor",
+        "email": "Centraal e-mailadres (Bezoeken & Leads)",
+        "website": "Officiële website",
+        "openingHours": "Openingsuren & Telefonische bereikbaarheid"
+      },
+      "presentation": {
+        "eyebrow": "Lokale expertise",
+        "title": "Voorstelling & Specialiteiten",
+        "description": "Openbare beschrijving & Redactionele lijn",
+        "characters": "{{count}} / {{max}} tekens",
+        "areas": "Werkingsgebieden & Gedekte wijken",
+        "addArea": "+ Gemeente toevoegen…",
+        "addAreaButton": "Gemeente toevoegen",
+        "addAreaHint": "Druk op Enter om de gemeente toe te voegen.",
+        "removeArea": "{{name}} verwijderen",
+        "propertyTypes": "Beheerde vastgoedtypes",
+        "languages": "Onderhandelings- & onthaaltalen",
+        "addLanguage": "Toevoegen",
+        "chooseLanguage": "Kies een taal om toe te voegen",
+        "removeLanguage": "{{name}} verwijderen",
+        "services": "Gecertificeerde diensten"
+      },
+      "logo": {
+        "eyebrow": "Openbare voorstelling",
+        "title": "Visuele identiteit & Media",
+        "label": "Logo van het kantoor",
+        "description": "Getoond op de openbare pagina van het kantoor.",
+        "hint": "Aanbevolen: vierkant PNG, JPEG of WebP, min. 400 × 400 px",
+        "replace": "Vervangen",
+        "add": "Logo toevoegen",
+        "remove": "Logo verwijderen"
+      }
+    },
+    "regions": {
+      "WALLONIE": "Waals Gewest",
+      "BRUXELLES": "Brussels Hoofdstedelijk Gewest",
+      "FLANDRE": "Vlaams Gewest"
+    },
+    "regionsShort": {
+      "WALLONIE": "Wallonië",
+      "BRUXELLES": "Brussel",
+      "FLANDRE": "Vlaanderen"
+    },
+    "legalForms": {
+      "SRL": "BV (Besloten Vennootschap)",
+      "SA": "NV (Naamloze Vennootschap)",
+      "SC": "CV (Coöperatieve Vennootschap)",
+      "SNC": "VOF (Vennootschap onder Firma)",
+      "SCOMM": "CommV (Commanditaire Vennootschap)",
+      "PERSONNE_PHYSIQUE": "Natuurlijk persoon"
+    },
+    "propertyTypes": {
+      "APPARTEMENTS": "Residentiële appartementen",
+      "MAISONS_DE_MAITRE": "Herenhuizen",
+      "IMMEUBLES_DE_RAPPORT": "Opbrengsteigendommen",
+      "PROJETS_NEUFS": "Nieuwbouw & Renovaties",
+      "PARKINGS": "Parkings & Garages",
+      "COMMERCES": "Handelspanden"
+    },
+    "languages": {
+      "fr": "Français",
+      "nl": "Nederlands",
+      "de": "Deutsch",
+      "en": "English",
+      "es": "Español",
+      "it": "Italiano"
+    },
+    "services": {
+      "VENTE": {
+        "title": "Vastgoedverkoop & Exclusieve opdrachten",
+        "description": "Waardering, onderhandeling en opvolging van het compromis."
+      },
+      "LOCATION": {
+        "title": "Residentiële verhuur & Huurcontracten",
+        "description": "Solvabiliteitscontrole en conforme contracten."
+      },
+      "ESTIMATION": {
+        "title": "Gratis gecertificeerde schatting binnen 48 u",
+        "description": "Vergelijkende analyse van de lokale markt."
+      },
+      "VISITES_VIRTUELLES": {
+        "title": "360°-rondleidingen & 2D/3D-plannen",
+        "description": "HDR-fotografie en architecturale opmeting."
+      },
+      "ACCOMPAGNEMENT_NOTARIAL": {
+        "title": "Notariële begeleiding & Verkoopcompromis",
+        "description": "Rechtstreekse opvolging met de notariskantoren tot de authentieke akte."
+      }
+    },
+    "errors": {
+      "required": "Dit veld is verplicht.",
+      "tooLong": "Deze tekst is te lang.",
+      "format": "Het formaat is ongeldig.",
+      "invalidForm": "Enkele velden moeten worden verbeterd voor het opslaan.",
+      "network": "Geen verbinding met de server. Uw wijzigingen blijven bewaard: probeer opnieuw.",
+      "server": "Opslaan mislukt. Uw wijzigingen blijven bewaard: probeer opnieuw.",
+      "AGENCE_NOT_FOUND": "Er is geen kantoor aan uw account gekoppeld.",
+      "AGENCE_MANAGER_REQUIRED": "Deze actie is voorbehouden aan de beherende makelaar van het kantoor.",
+      "AGENCE_NAME_REQUIRED": "De naam van het kantoor is verplicht.",
+      "AGENCE_NAME_TOO_LONG": "De naam van het kantoor is te lang.",
+      "AGENCE_TEXT_TOO_LONG": "Een van de teksten is te lang.",
+      "AGENCE_DESCRIPTION_TOO_LONG": "De beschrijving is te lang.",
+      "AGENCE_POSTAL_CODE_INVALID": "De postcode moet 4 cijfers tellen.",
+      "AGENCE_PHONE_INVALID": "Het telefoonnummer is ongeldig.",
+      "AGENCE_EMAIL_INVALID": "Het e-mailadres is ongeldig.",
+      "AGENCE_WEBSITE_INVALID": "Het websiteadres moet beginnen met http:// of https://.",
+      "AGENCE_FOUNDED_YEAR_INVALID": "Het oprichtingsjaar is niet aannemelijk.",
+      "AGENCE_VALUE_UNKNOWN": "Een van de gekozen waarden is onbekend.",
+      "AGENCE_LIST_TOO_LONG": "Er zijn te veel gemeenten ingevuld.",
+      "AGENCE_LOGO_INVALID": "Het logo moet een PNG-, JPEG- of WebP-afbeelding zijn.",
+      "AGENCE_LOGO_TOO_LARGE": "Het logo is te groot."
+    },
+    "reviews": {
+      "title": "Klantbeoordelingen",
+      "description": "Bekijk de geverifieerde beoordelingen over uw kantoor en uw zoekertjes.",
+      "summary": {
+        "scoreTitle": "Algemene beoordeling",
+        "outOf": "/ 5",
+        "noRating": "Uw kantoor heeft nog geen beoordelingen ontvangen.",
+        "verified": "{{count}} geverifieerde klantbeoordelingen",
+        "verifiedOne": "{{count}} geverifieerde klantbeoordeling",
+        "distributionTitle": "Verdeling van de scores",
+        "certified": "{{count}} gecertificeerde beoordelingen",
+        "certifiedOne": "{{count}} gecertificeerde beoordeling",
+        "distributionRow": "{{rating}} sterren: {{percent}}% van de beoordelingen ({{count}} beoordelingen)",
+        "distributionRowOne": "{{rating}} sterren: {{percent}}% van de beoordelingen ({{count}} beoordeling)",
+        "engagementTitle": "Klantbetrokkenheid",
+        "responseRateLabel": "Antwoordpercentage",
+        "answeredOf": "{{answered}} van {{total}} beoordelingen beantwoord",
+        "answeredOfOne": "{{answered}} van {{total}} beoordeling beantwoord",
+        "responseRateAria": "Antwoordpercentage: {{rate}}%"
+      },
+      "tabs": {
+        "label": "Beoordelingen filteren op antwoordstatus",
+        "all": "Alle",
+        "unanswered": "Zonder antwoord",
+        "answered": "Met antwoord"
+      },
+      "toolbar": {
+        "searchLabel": "Beoordelingen zoeken op klant, commentaar of gemeente van het pand",
+        "searchPlaceholder": "Zoek een klant, pand...",
+        "sortLabel": "Beoordelingen sorteren",
+        "sortRecent": "Meest recent"
+      },
+      "card": {
+        "rating": "{{rating}} / 5",
+        "verifiedSale": "Geverifieerde transactie",
+        "pendingReply": "In afwachting van antwoord",
+        "officialReplyAria": "Officieel antwoord van het kantoor",
+        "officialBadge": "Officieel",
+        "replyPublishedOn": "(op {{date}})",
+        "replyUpdatedOn": "(gewijzigd op {{date}})",
+        "reply": "Op deze beoordeling antwoorden",
+        "editReply": "Antwoord bewerken"
+      },
+      "sale": {
+        "MAISON": "Verkoop van een huis",
+        "APPARTEMENT": "Verkoop van een appartement",
+        "STUDIO": "Verkoop van een studio",
+        "VILLA": "Verkoop van een villa",
+        "TERRAIN": "Verkoop van een perceel",
+        "COMMERCE_BUREAU": "Verkoop van een handelspand of kantoor",
+        "AUTRE": "Verkoop van een pand"
+      },
+      "list": {
+        "label": "Beoordelingen van klanten",
+        "shown": "{{shown}} van {{total}} beoordelingen getoond",
+        "shownOne": "{{shown}} van {{total}} beoordeling getoond",
+        "loadMore": "Meer beoordelingen tonen",
+        "loadingMore": "Beoordelingen laden...",
+        "loadMoreError": "De volgende beoordelingen konden niet worden geladen."
+      },
+      "loading": "Beoordelingen laden...",
+      "retry": "Opnieuw proberen",
+      "empty": {
+        "title": "Nog geen beoordelingen",
+        "description": "De beoordelingen van uw klanten verschijnen hier."
+      },
+      "noResult": {
+        "title": "Geen beoordelingen gevonden",
+        "description": "Geen enkele beoordeling komt overeen met uw zoekopdracht."
+      },
+      "noUnanswered": {
+        "title": "Geen beoordelingen in afwachting van antwoord",
+        "description": "Alle klantbeoordelingen hebben al een officieel antwoord ontvangen."
+      },
+      "noAnswered": {
+        "title": "Geen beantwoorde beoordelingen",
+        "description": "U heeft nog geen officieel antwoord gepubliceerd."
+      },
+      "replyDialog": {
+        "eyebrow": "Reputatiebeheer",
+        "title": "Op de beoordeling antwoorden",
+        "editTitle": "Antwoord bewerken",
+        "description": "Uw antwoord is publiek zichtbaar onder deze beoordeling.",
+        "originalReviewAria": "Oorspronkelijke klantbeoordeling",
+        "certifiedBuyer": "Geverifieerde koper",
+        "rating": "Score {{rating}} / 5",
+        "fieldLabel": "Uw antwoord",
+        "officialBadge": "Officieel antwoord van het kantoor",
+        "writtenBy": "Geschreven door {{name}} (Kantoorbeheerder)",
+        "placeholder": "Schrijf uw officieel antwoord op deze beoordeling...",
+        "counter": "{{count}} / {{max}} tekens",
+        "callout": {
+          "before": "Uw antwoord wordt onder de beoordeling gepubliceerd onder de officiële naam van ",
+          "after": ". Volgens de BIV-deontologie is slechts één antwoord per beoordeling toegestaan."
+        },
+        "previewTitle": "Live voorbeeld voor het publiek",
+        "previewPublicView": "Publieke weergave ImmoSphere",
+        "previewAgencyReplied": "{{agency}} heeft geantwoord",
+        "previewJustNow": "Zojuist",
+        "previewEmpty": "Uw antwoord verschijnt hier terwijl u typt...",
+        "cancel": "Annuleren",
+        "close": "Sluiten",
+        "publishSubmit": "Antwoord publiceren",
+        "publishing": "Publiceren...",
+        "updateSubmit": "Antwoord opslaan",
+        "updating": "Opslaan...",
+        "publishedSuccess": "Uw officieel antwoord is gepubliceerd.",
+        "updatedSuccess": "Uw officieel antwoord is bijgewerkt.",
+        "errors": {
+          "AVIS_NOT_FOUND": "Deze beoordeling is niet meer beschikbaar.",
+          "AVIS_ALREADY_ANSWERED": "Er is al een officieel antwoord gepubliceerd voor deze beoordeling. De lijst is vernieuwd.",
+          "AVIS_REPLY_REQUIRED": "Vul de tekst van uw antwoord in.",
+          "AVIS_REPLY_NOT_FOUND": "Er bestaat nog geen antwoord voor deze beoordeling.",
+          "network": "Geen verbinding met de server. Uw invoer blijft bewaard: probeer het opnieuw.",
+          "save": "Het opslaan van uw antwoord is mislukt. Uw invoer blijft bewaard: probeer het opnieuw."
+        }
+      },
+      "errors": {
+        "load": "De beoordelingen konden niet worden geladen. Probeer het opnieuw.",
+        "network": "Geen verbinding met de server. Probeer het opnieuw."
+      }
+    },
+    "subscription": {
+      "title": "Mijn abonnement",
+      "description": "Bekijk de informatie over uw professionele abonnement en uw publicatiecapaciteit.",
+      "actions": {
+        "plans": "Formules bekijken",
+        "manage": "Mijn abonnement beheren",
+        "planOptions": "Opties van de formule wijzigen",
+        "unavailable": "Binnenkort beschikbaar",
+        "optionsUnavailable": "Er zijn momenteel geen formule- of facturatieopties instelbaar."
+      },
+      "manageMenu": {
+        "cancel": "Abonnement opzeggen",
+        "alreadyCancelled": "Het abonnement van uw kantoor is al opgezegd.",
+        "noActivePlan": "Geen actief abonnement om op te zeggen.",
+        "changePlan": "Formule wijzigen",
+        "changePlanUnavailable": "Online niet beschikbaar: afsluiten en wijzigen van een formule vereisen een betaling."
+      },
+      "loading": "Abonnement laden...",
+      "retry": "Opnieuw proberen",
+      "errors": {
+        "load": "Het abonnement kon niet worden geladen. Probeer het opnieuw.",
+        "network": "Geen verbinding met de server. Probeer het opnieuw."
+      },
+      "plan": {
+        "status": "Status van het abonnement: Actief",
+        "statusCancelled": "Status van het abonnement: Opgezegd",
+        "cancelledDescription": "Uw abonnement is met onmiddellijke ingang opgezegd: de standaardlimiet voor kantoren is van toepassing, zonder uw bestaande zoekertjes te verwijderen.",
+        "commitment": "Verbintenis",
+        "renewal": "Verlenging",
+        "duration": "Formule van {{count}} dagen",
+        "durationOne": "Formule van {{count}} dag",
+        "durationSince": "Formule van {{count}} dagen, sinds {{date}}",
+        "durationOneSince": "Formule van {{count}} dag, sinds {{date}}",
+        "since": "Sinds {{date}}",
+        "noDuration": "Duur niet opgegeven",
+        "endsOn": "Vervalt op {{date}}",
+        "noEnd": "Geen vervaldatum",
+        "cancelledEndsOn": "Opgezegd (oorspronkelijke vervaldatum: {{date}})",
+        "cancelledNoEnd": "Opgezegd"
+      },
+      "plansDialog": {
+        "eyebrow": "Professioneel abonnement",
+        "title": "Beschikbare formules",
+        "description": "Vergelijk de formules voor kantoren en hun publicatiecapaciteit.",
+        "loading": "Formules laden...",
+        "currentBadge": "Huidige formule",
+        "durationLabel": "Duur",
+        "limitLabel": "Zoekertjescapaciteit",
+        "listingLimit": "Tot {{count}} gelijktijdige zoekertjes",
+        "listingLimitOne": "Tot {{count}} gelijktijdig zoekertje",
+        "note": "Afsluiten, wijzigen van formule en verlengen zijn online niet beschikbaar.",
+        "close": "Sluiten",
+        "empty": {
+          "title": "Geen formules beschikbaar",
+          "description": "Er zijn momenteel geen abonnementsformules geregistreerd."
+        },
+        "errors": {
+          "load": "De formules konden niet worden geladen. Probeer het opnieuw.",
+          "network": "Geen verbinding met de server. Probeer het opnieuw."
+        }
+      },
+      "cancelDialog": {
+        "title": "Abonnement opzeggen?",
+        "description": "U staat op het punt de formule “{{planName}}” van uw kantoor op te zeggen.",
+        "consequence": "De opzegging gaat onmiddellijk in: uw limiet valt terug op de standaardlimiet voor kantoren. Geen enkel gepubliceerd zoekertje wordt verwijderd of offline gehaald.",
+        "confirm": "Abonnement opzeggen",
+        "cancel": "Mijn formule behouden",
+        "cancelling": "Opzeggen...",
+        "errors": {
+          "SUBSCRIPTION_ALREADY_CANCELLED": "Het abonnement van uw kantoor is al opgezegd.",
+          "NO_ACTIVE_SUBSCRIPTION": "Uw kantoor heeft geen actief abonnement om op te zeggen.",
+          "network": "Geen verbinding met de server. Probeer het opnieuw.",
+          "failed": "Het abonnement kon niet worden opgezegd. Probeer het opnieuw."
+        }
+      },
+      "cancelSuccess": {
+        "title": "Abonnement opgezegd",
+        "description": "De formule is opgezegd. Uw bestaande zoekertjes blijven online en de standaardlimiet voor kantoren is nu van toepassing.",
+        "announcement": "Het abonnement van uw kantoor is opgezegd."
+      },
+      "noPlan": {
+        "title": "Geen actief abonnement",
+        "description": "Uw kantoor heeft geen actieve formule: de standaardlimiet voor kantoren is van toepassing."
+      },
+      "capacities": {
+        "title": "Publicatiecapaciteit & actieve portefeuille",
+        "description": "Overzicht van het gebruik van uw kantooraccount.",
+        "note": "De limiet van zoekertjes hangt af van de formule van uw kantoor; ontwerpen tellen ook mee bij het aanmaken van een zoekertje."
+      },
+      "listings": {
+        "label": "Actieve verspreiding",
+        "value": "{{count}} actief",
+        "valueOne": "{{count}} actief",
+        "caption": "Gelijktijdig gepubliceerde zoekertjes",
+        "progressLabel": "Gepubliceerde zoekertjes ten opzichte van de limiet van de formule",
+        "usage": "{{count}} van de {{limit}} zoekertjes van uw formule"
+      },
+      "team": {
+        "label": "Team",
+        "value": "{{count}} geregistreerde makelaars",
+        "valueOne": "{{count}} geregistreerde makelaar",
+        "caption": "Verbonden medewerkers"
+      }
+    },
+    "addAgent": {
+      "eyebrow": "Teambeheer",
+      "title": "Makelaar toevoegen",
+      "description": {
+        "before": "Koppel een bestaande professional aan ",
+        "after": "."
+      },
+      "email": {
+        "label": "E-mailadres van de professional",
+        "placeholder": "adres@voorbeeld.be",
+        "hint": "De professional moet al een professioneel ImmoSphere-account hebben.",
+        "invalid": "Voer een volledig e-mailadres in."
+      },
+      "loading": "Professional wordt gezocht...",
+      "noResult": "Geen enkele professional komt overeen met dit adres.",
+      "retry": "Opnieuw proberen",
+      "result": {
+        "heading": "Overeenkomend resultaat ({{count}})",
+        "status": {
+          "AUCUNE_AGENCE": "Geen gekoppeld kantoor",
+          "DEJA_DANS_VOTRE_AGENCE": "Al in uw kantoor",
+          "AUTRE_AGENCE": "Gekoppeld aan een ander kantoor"
+        },
+        "blocked": {
+          "DEJA_DANS_VOTRE_AGENCE": "Deze professional maakt al deel uit van uw team.",
+          "AUTRE_AGENCE": "Deze professional is al gekoppeld aan een ander kantoor en kan niet worden toegevoegd."
+        },
+        "selected": "Geselecteerd",
+        "select": "{{name}} selecteren"
+      },
+      "note": {
+        "before": "Deze professional wordt gekoppeld aan ",
+        "after": " met de rechten van zijn rol als vastgoedmakelaar. Hij ontvangt onmiddellijk een melding van de koppeling."
+      },
+      "cancel": "Annuleren",
+      "submit": "Aan het team toevoegen",
+      "submitting": "Bezig met toevoegen...",
+      "success": "{{name}} is aan het team toegevoegd.",
+      "errors": {
+        "server": "De bewerking is mislukt. Probeer het opnieuw.",
+        "AGENT_ALREADY_IN_YOUR_AGENCY": "Deze professional maakt al deel uit van uw team.",
+        "AGENT_ALREADY_IN_ANOTHER_AGENCY": "Deze professional is net gekoppeld aan een ander kantoor en kan niet meer worden toegevoegd."
+      }
+    },
+    "removeAgent": {
+      "menuItem": "Uit het team verwijderen",
+      "selfHint": "U kunt uzelf niet verwijderen.",
+      "title": "Uit het team verwijderen?",
+      "description": "{{name}} maakt dan geen deel meer uit van {{agency}}. Het professionele account blijft actief en de persoon wordt per e-mail verwittigd.",
+      "confirm": "Uit het team verwijderen",
+      "removing": "Bezig met verwijderen...",
+      "success": "{{name}} is uit het team verwijderd.",
+      "errors": {
+        "LAST_MANAGER_CANNOT_BE_REMOVED": "De laatste beherende makelaar van het kantoor kan niet worden verwijderd.",
+        "CANNOT_REMOVE_SELF": "U kunt uzelf niet verwijderen.",
+        "AGENT_HAS_LISTINGS": "Deze makelaar heeft nog lopende advertenties (concepten of gepubliceerd) en kan voorlopig niet worden verwijderd.",
+        "AGENT_NOT_FOUND": "Deze makelaar maakt geen deel meer uit van het team."
+      }
+    },
+    "listings": {
+      "title": "Mijn advertenties",
+      "description": "Bekijk, publiceer en beheer de vastgoedadvertenties van uw agentschap.",
+      "create": "Advertentie aanmaken",
+      "stats": {
+        "active": "Actieve advertenties",
+        "underOption": "Onder optie",
+        "drafts": "Concepten in behandeling",
+        "soldThisQuarter": "Verkocht dit kwartaal"
+      },
+      "tabs": {
+        "label": "Filteren op status",
+        "ALL": "Alle",
+        "PUBLIEE": "Gepubliceerd",
+        "BROUILLON": "Concepten",
+        "RETIREE": "Ingetrokken",
+        "ARCHIVEE": "Gearchiveerd"
+      },
+      "search": {
+        "label": "Een advertentie zoeken",
+        "placeholder": "Zoek een advertentie, een adres..."
+      },
+      "transactionFilter": {
+        "label": "Filteren op transactietype",
+        "all": "Alle transacties",
+        "option": "Transactie: {{value}}"
+      },
+      "typeFilter": {
+        "label": "Filteren op type pand",
+        "all": "Alle types"
+      },
+      "agentFilter": {
+        "label": "Filteren op verantwoordelijke makelaar",
+        "all": "Alle makelaars"
+      },
+      "sort": {
+        "label": "Advertenties sorteren",
+        "RECENTES": "Meest recent",
+        "PRIX_CROISSANT": "Prijs oplopend",
+        "PRIX_DECROISSANT": "Prijs aflopend"
+      },
+      "tableLabel": "Advertenties van het agentschap",
+      "columns": {
+        "property": "Pand",
+        "price": "Prijs",
+        "publication": "Status advertentie",
+        "state": "Status pand",
+        "agent": "Verantwoordelijke makelaar",
+        "modified": "Laatst gewijzigd",
+        "actions": "Acties"
+      },
+      "reference": "Ref. {{id}}",
+      "untitled": "Advertentie zonder titel",
+      "perMonth": "/ maand",
+      "perSquareMeter": "{{value}}/m²",
+      "noPrice": "Geen prijs opgegeven",
+      "noDate": "—",
+      "archived": "Gearchiveerd",
+      "actions": {
+        "manageShort": "Beheren",
+        "manage": "Advertentie „{{title}}” beheren",
+        "manageUnavailable": "Beheren: binnenkort beschikbaar voor advertenties van {{name}}",
+        "view": "Pand „{{title}}” bekijken"
+      },
+      "pagination": {
+        "label": "Paginering van de advertenties",
+        "before": "Weergave van",
+        "to": "tot",
+        "of": "van",
+        "after": "advertenties",
+        "previous": "Vorige",
+        "next": "Volgende",
+        "page": "Pagina {{page}}"
+      },
+      "loading": "Advertenties worden geladen...",
+      "retry": "Opnieuw proberen",
+      "empty": {
+        "title": "Geen advertenties in het agentschap",
+        "description": "De advertenties van de makelaars van uw agentschap verschijnen hier."
+      },
+      "noResult": {
+        "title": "Geen resultaten",
+        "description": "Geen enkele advertentie komt overeen met uw zoekopdracht of de gekozen filters."
+      },
+      "errors": {
+        "load": "De advertenties konden niet worden geladen. Probeer opnieuw.",
+        "network": "Geen verbinding met de server. Probeer opnieuw."
+      }
+    },
+    "appointments": {
+      "title": "Afspraken",
+      "description": "Bekijk bezoekaanvragen en organiseer de afspraken van uw kantoor.",
+      "untitledProperty": "Pand zonder titel",
+      "pebPrefix": "EPC",
+      "assignedAgent": "Toegewezen makelaar",
+      "weekSlots": "{{count}} tijdsloten deze week",
+      "tableLabel": "Afspraken van het kantoor",
+      "loading": "Afspraken worden geladen...",
+      "retry": "Opnieuw proberen",
+      "tabs": {
+        "label": "Afspraken filteren op status",
+        "pending": "Te behandelen",
+        "upcoming": "Aankomend",
+        "past": "Voorbij",
+        "cancelled": "Geannuleerd",
+        "refused": "Geweigerd"
+      },
+      "views": {
+        "label": "Weergavemodus",
+        "list": "Lijstweergave",
+        "calendar": "Kalenderweergave",
+        "calendarUnavailable": "De kalenderweergave is binnenkort beschikbaar."
+      },
+      "filters": {
+        "label": "Afspraakfilters",
+        "propertyLabel": "Filteren op pand",
+        "allProperties": "Alle panden ({{count}})",
+        "agentLabel": "Filteren op makelaar",
+        "allAgents": "Alle makelaars",
+        "periodLabel": "Filteren op periode",
+        "allPeriods": "Alle periodes",
+        "thisWeek": "Deze week",
+        "thisMonth": "Deze maand",
+        "nextMonth": "Volgende maand",
+        "searchLabel": "Zoek een pand of bezoeker",
+        "searchPlaceholder": "Zoek een pand, bezoeker...",
+        "activeSummaryPrefix": "Weergave van",
+        "activeSummarySuffix": "actieve tijdsloten",
+        "reset": "Filters resetten"
+      },
+      "sections": {
+        "priority": "Prioritaire bezoekaanvragen om te behandelen",
+        "upcoming": "Bevestigde aankomende bezoeken",
+        "past": "Voorbije bezoeken",
+        "cancelled": "Geannuleerde bezoeken",
+        "refused": "Geweigerde aanvragen"
+      },
+      "columns": {
+        "property": "Vastgoed",
+        "visitor": "Bezoeker",
+        "dateTime": "Datum & tijd",
+        "agent": "Verantwoordelijke makelaar",
+        "status": "Status",
+        "actions": "Acties"
+      },
+      "status": {
+        "pending": "In afwachting",
+        "confirmed": "Bevestigd",
+        "refused": "Geweigerd",
+        "cancelled": "Geannuleerd",
+        "past": "Voorbij",
+        "expired": "Verlopen"
+      },
+      "actions": {
+        "addAvailability": "+ Beschikbaarheden toevoegen",
+        "availabilityUnavailable": "Beschikbaarheidsbeheer is binnenkort beschikbaar in deze ruimte.",
+        "exportCsv": "CSV exporteren",
+        "exportUnavailable": "CSV-export is binnenkort beschikbaar.",
+        "confirm": "Bevestigen",
+        "refuse": "Weigeren",
+        "detail": "Details",
+        "reschedule": "Verplaatsen",
+        "rescheduleUnavailable": "Verplaatsen is beschikbaar vanuit de persoonlijke ruimte van de verantwoordelijke makelaar.",
+        "cancelUnavailable": "Annuleren is beschikbaar vanuit de persoonlijke ruimte van de verantwoordelijke makelaar.",
+        "viewProperty": "Pand bekijken",
+        "reservedToAgent": "Actie voorbehouden aan de verantwoordelijke makelaar ({{name}})."
+      },
+      "relative": {
+        "today": "Vandaag",
+        "tomorrow": "Morgen",
+        "inDays": "Over {{count}} dagen",
+        "past": "Tijdslot voorbij"
+      },
+      "pagination": {
+        "rowsPerPage": "Rijen per pagina:",
+        "pageOf": "Pagina {{page}} van {{totalPages}}",
+        "previous": "Vorige pagina",
+        "next": "Volgende pagina"
+      },
+      "drawer": {
+        "treatTitle": "Bezoekaanvraag behandelen",
+        "detailTitle": "Details van de afspraak",
+        "pendingEyebrow": "Aanvraag in afwachting van bevestiging",
+        "reference": "Ref. RDV-{{id}}",
+        "sectionVisitor": "Sectie 01 · Aanvrager / bezoeker",
+        "email": "E-mail",
+        "phone": "Mobiele telefoon",
+        "sectionProperty": "Sectie 02 · Betrokken pand",
+        "referentAgent": "Verantwoordelijke makelaar:",
+        "sectionSlot": "Sectie 03 · Aangevraagd tijdslot",
+        "date": "Datum",
+        "time": "Tijdstip",
+        "duration": "Vaste duur {{minutes}} min",
+        "modality": "Modaliteit",
+        "onSiteVisit": "Bezoek ter plaatse",
+        "directAgent": "Rechtstreeks met makelaar",
+        "consequencesTitle": "Gevolgen van de beslissing",
+        "consequenceConfirmLabel": "Bij bevestiging:",
+        "consequenceConfirmText": "het tijdslot krijgt de status \"Bevestigd\" en blijft gereserveerd in de kantooragenda.",
+        "consequenceRefuseLabel": "Bij weigering:",
+        "consequenceRefuseText": "de aanvraag krijgt de status \"Geweigerd\" en het tijdslot komt opnieuw vrij.",
+        "confirmCta": "Bezoek bevestigen",
+        "refuseCta": "Aanvraag weigeren",
+        "closeWithoutChanges": "Sluiten zonder wijzigingen",
+        "close": "Sluiten"
+      },
+      "feedback": {
+        "confirmed": "De bezoekaanvraag is bevestigd.",
+        "refused": "De bezoekaanvraag is geweigerd en het tijdslot is vrijgegeven."
+      },
+      "empty": {
+        "title": "Geen afspraken in het kantoor",
+        "description": "Bezoekaanvragen en afspraken van de makelaars van uw kantoor verschijnen hier."
+      },
+      "emptyPending": {
+        "title": "Geen openstaande aanvragen",
+        "description": "Alle aankomende bezoekaanvragen van uw kantoor zijn behandeld."
+      },
+      "emptyTable": {
+        "title": "Geen afspraken in dit tabblad",
+        "description": "Geen enkele afspraak komt momenteel overeen met deze status."
+      },
+      "noResult": {
+        "title": "Geen resultaten",
+        "description": "Geen enkele afspraak komt overeen met uw zoekopdracht of gekozen filters."
+      },
+      "errors": {
+        "load": "De afspraken konden niet worden geladen. Probeer opnieuw.",
+        "network": "Geen verbinding met de server. Probeer opnieuw.",
+        "forbidden": "Alleen de verantwoordelijke makelaar van het pand kan deze aanvraag behandelen.",
+        "invalidState": "Deze aanvraag kan niet meer worden behandeld.",
+        "slotUnavailable": "Het bijbehorende tijdslot is niet meer beschikbaar.",
+        "notFound": "Deze afspraak werd niet gevonden.",
+        "action": "Uw beslissing kon niet worden opgeslagen. Probeer opnieuw."
+      }
+    }
+  },
+  "notaries": {
+    "directory": {
+      "eyebrow": "Notariële begeleiding",
+      "title": "Vind een notaris",
+      "subtitle": "Zoek een notaris op basis van locatie, diensten en beschikbare informatie op ImmoSphere.",
+      "resultsTitle": "Notarissen",
+      "resultsCount": "{{count}} professional(s) gevonden",
+      "loading": "Notarissen laden...",
+      "errorTitle": "Notarissen konden niet worden geladen",
+      "errorDescription": "Probeer het later opnieuw.",
+      "emptyTitle": "Geen notarissen gevonden",
+      "emptyDescription": "Geen professionals komen overeen met uw zoekopdracht.",
+      "idleTitle": "Notarissengids",
+      "idleDescription": "De gegevens van notarissen zijn nog niet beschikbaar."
+    },
+    "card": {
+      "postalCode": "Postcode",
+      "expertise": "Expertise",
+      "languages": "Gesproken talen",
+      "reviews": "{{count}} beoordelingen",
+      "viewProfile": "Profiel bekijken",
+      "contact": "Contact opnemen",
+      "indicativePrice": "Indicatief tarief"
+    },
+    "information": {
+      "title": "De rol van de notaris in uw vastgoedproject",
+      "description": "De notaris begeleidt u tijdens uw vastgoedtransactie. U blijft vrij om uw eigen notaris te kiezen.",
+      "learnMore": "Meer over de notariële stappen"
+    },
+    "search": {
+      "label": "Een notaris zoeken",
+      "name": "Naam van de notaris",
+      "namePlaceholder": "Zoek een notaris...",
+      "location": "Locatie",
+      "locationPlaceholder": "Stad of postcode",
+      "province": "Provincie",
+      "allProvinces": "Alle provincies",
+      "maximumPrice": "Maximumprijs",
+      "pricePlaceholder": "Bedrag in €",
+      "submit": "Zoeken",
+      "reset": "Zoekopdracht resetten"
+    },
+    "sort": {
+      "label": "Sorteren op:",
+      "name": "Naam (A-Z)",
+      "rating": "Best beoordeeld"
+    },
+    "provinces": {
+      "walloonBrabant": "Waals-Brabant",
+      "eastFlanders": "Oost-Vlaanderen",
+      "hainaut": "Henegouwen",
+      "liege": "Luik",
+      "luxembourg": "Luxemburg",
+      "namur": "Namen"
     }
   }
 }

@@ -1,0 +1,123 @@
+<article class="request-card">
+  <span class="request-card__bar" aria-hidden="true"></span>
+
+  <div class="request-card__upper">
+    <div class="request-card__header">
+      <div class="request-card__property">
+        <h3 class="request-card__title">
+          <button type="button" class="request-card__title-btn" (click)="inspect.emit(appointment())">
+            {{ appointment().property.title || ('agencyManagement.appointments.untitledProperty' | translate) }}
+          </button>
+        </h3>
+        @if (location()) {
+          <p class="request-card__location">
+            <img src="icons/agency-appointments/location.svg" alt="" width="10.667" height="13.333" />
+            <span>{{ location() }}</span>
+          </p>
+        }
+      </div>
+
+      @if (price(); as amount) {
+        <div class="request-card__pricing">
+          <span class="request-card__price">{{ amount }}</span>
+          @if (specs()) {
+            <span class="request-card__specs">{{ specs() }}</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="request-card__banner">
+      <div class="request-card__schedule">
+        <img src="icons/agency-appointments/calendar.svg" alt="" width="15" height="16.667" />
+        <span class="request-card__date">{{ fullDate() }}</span>
+        <span class="request-card__separator" aria-hidden="true">•</span>
+        <span class="request-card__time">{{ timeRange() }}</span>
+      </div>
+      <span class="request-card__badge" [class]="'request-card__badge--' + badge().modifier">
+        <span class="request-card__dot" aria-hidden="true"></span>
+        {{ badge().key | translate }}
+      </span>
+    </div>
+
+    <div class="request-card__visitor-box">
+      <div class="request-card__visitor">
+        <span class="request-card__visitor-avatar" aria-hidden="true">{{ clientInitials() }}</span>
+        <div class="request-card__visitor-info">
+          <span class="request-card__visitor-name">{{ clientName() }}</span>
+          @if (appointment().client.phone; as phone) {
+            <span class="request-card__visitor-phone">{{ phone }}</span>
+          }
+        </div>
+      </div>
+
+      <button type="button" class="request-card__detail-btn" (click)="inspect.emit(appointment())">
+        {{ 'agencyManagement.appointments.actions.detail' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <div class="request-card__footer">
+    <div class="request-card__footer-row">
+      <div class="request-card__agent">
+        <app-avatar
+          class="request-card__agent-avatar"
+          [name]="agentName()"
+          [initials]="agentInitials()"
+          [imageSrc]="agentPhoto()"
+        />
+        <div class="request-card__agent-meta">
+          <span class="request-card__agent-label">{{ 'agencyManagement.appointments.assignedAgent' | translate }}</span>
+          <span class="request-card__agent-name">{{ agentName() }}</span>
+        </div>
+      </div>
+
+      <div class="request-card__actions">
+        @if (treatable()) {
+          <button
+            type="button"
+            class="request-card__btn request-card__btn--refuse"
+            [disabled]="busy()"
+            (click)="onRefuse()"
+          >
+            {{ 'agencyManagement.appointments.actions.refuse' | translate }}
+          </button>
+          <button
+            type="button"
+            class="request-card__btn request-card__btn--confirm"
+            [disabled]="busy()"
+            (click)="onConfirm()"
+          >
+            <img src="icons/agency-appointments/check.svg" alt="" width="12.225" height="9.019" />
+            <span>{{ 'agencyManagement.appointments.actions.confirm' | translate }}</span>
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="request-card__btn request-card__btn--refuse"
+            aria-disabled="true"
+            [attr.aria-label]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
+            [title]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
+          >
+            {{ 'agencyManagement.appointments.actions.refuse' | translate }}
+          </button>
+          <button
+            type="button"
+            class="request-card__btn request-card__btn--confirm"
+            aria-disabled="true"
+            [attr.aria-label]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
+            [title]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
+          >
+            <img src="icons/agency-appointments/check.svg" alt="" width="12.225" height="9.019" />
+            <span>{{ 'agencyManagement.appointments.actions.confirm' | translate }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <a class="request-card__property-link" [routerLink]="['/properties', appointment().property.id]">
+      <span>{{ 'agencyManagement.appointments.actions.viewProperty' | translate }}</span>
+      <img src="icons/agency-appointments/external-link.svg" alt="" width="10.5" height="10.5" />
+    </a>
+  </div>
+</article>

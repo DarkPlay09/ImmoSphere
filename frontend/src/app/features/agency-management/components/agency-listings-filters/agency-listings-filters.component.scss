@@ -1,0 +1,200 @@
+@use 'sass:list';
+@use '../../styles/agency-form' as form;
+
+// Filtres (maquette 336:467) : panneau lavande, onglets avec compteur, recherche de 329 px et 4 listes de 40 px à droite.
+$panel-radius: 12px;
+$tab-radius: 6px;
+$count-inactive-background: #e4e1e8;
+$field-height: 40px;
+$field-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+$search-width: 329px;
+$select-widths: (150px, 129px, 129px, 130px);
+
+.listings-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border-radius: $panel-radius;
+  background: form.$field-background;
+
+  &__tabs-strip {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  &__tabs {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 4px;
+    border-radius: form.$radius;
+    background: form.$readonly-background;
+  }
+
+  &__tab {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: $tab-radius;
+    background: transparent;
+    color: form.$text-muted;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+
+    &--active {
+      background: #ffffff;
+      color: form.$primary;
+      font-weight: 600;
+      filter: drop-shadow(form.$card-shadow);
+    }
+  }
+
+  &__count {
+    padding: 0 6px;
+    border-radius: 9999px;
+    background: $count-inactive-background;
+    color: form.$text-muted;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+  }
+
+  &__tab--active &__count {
+    background: form.$primary;
+    color: #ffffff;
+  }
+
+  &__grid {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__search {
+    position: relative;
+    flex: 0 1 $search-width;
+  }
+
+  &__search-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  &__input {
+    box-sizing: border-box;
+    width: 100%;
+    height: $field-height;
+    padding: 0 16px 0 40px;
+    border: 0;
+    border-radius: form.$radius;
+    background: #ffffff;
+    box-shadow: $field-shadow;
+    color: form.$text;
+    font: inherit;
+    font-size: 14px;
+
+    &::placeholder {
+      color: form.$text-faint;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__selects {
+    display: flex;
+    gap: 4px;
+  }
+
+  &__select-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    @for $index from 1 through list.length($select-widths) {
+      &:nth-child(#{$index}) {
+        width: list.nth($select-widths, $index);
+      }
+    }
+  }
+
+  &__select {
+    appearance: none;
+    box-sizing: border-box;
+    width: 100%;
+    height: $field-height;
+    padding: 0 32px 0 12px;
+    overflow: hidden;
+    border: 0;
+    border-radius: form.$radius;
+    background: #ffffff;
+    color: form.$text;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    filter: drop-shadow(form.$card-shadow);
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__chevron {
+    position: absolute;
+    right: 10px;
+    pointer-events: none;
+  }
+
+  &__sr-only {
+    @include form.visually-hidden;
+  }
+}
+
+// Mobile (maquette 392:5213) : recherche pleine largeur, listes en grille 2 × 2 séparées de 4 px.
+@media (max-width: 1100px) {
+  .listings-filters__grid {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .listings-filters__search {
+    flex-basis: auto;
+  }
+
+  .listings-filters__selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .listings-filters__select-field:nth-child(n) {
+    width: auto;
+  }
+
+  .listings-filters__tabs {
+    flex-wrap: wrap;
+  }
+}

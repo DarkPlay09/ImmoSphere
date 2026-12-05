@@ -1,0 +1,104 @@
+<app-agency-form-section
+  [number]="1"
+  eyebrowKey="agencyManagement.information.identity.eyebrow"
+  titleKey="agencyManagement.information.identity.title"
+>
+  <div class="identity" [formGroup]="group()">
+    <div class="identity__field identity__field--wide">
+      <label for="agency-name">{{ 'agencyManagement.information.identity.name' | translate }}</label>
+      <div class="identity__icon-field">
+        <img src="icons/agency-management/agency.svg" alt="" width="15" height="15" />
+        <input
+          id="agency-name"
+          type="text"
+          formControlName="name"
+          autocomplete="organization"
+          required
+          [attr.aria-invalid]="!!errorKey(group().controls.name)"
+          [attr.aria-describedby]="errorKey(group().controls.name) ? 'agency-name-error' : null"
+        />
+      </div>
+      @if (errorKey(group().controls.name); as key) {
+        <span class="identity__error" id="agency-name-error">{{ key | translate }}</span>
+      }
+    </div>
+
+    <div class="identity__official">
+      <div class="identity__official-heading">
+        <span class="identity__official-label" id="agency-bce-label">
+          <img src="icons/agency-management/lock.svg" alt="" width="11" height="14" />
+          {{ 'agencyManagement.information.identity.bce' | translate }}
+        </span>
+        @if (profile().bce) {
+          <span class="identity__badge identity__badge--verified">
+            <img src="icons/agency-management/verified.svg" alt="" width="12" height="12" />
+            {{ 'agencyManagement.information.identity.bceVerified' | translate }}
+          </span>
+        }
+      </div>
+      <input
+        class="identity__readonly"
+        type="text"
+        readonly
+        aria-labelledby="agency-bce-label"
+        aria-describedby="agency-readonly-hint"
+        [value]="profile().bce ?? ('agencyManagement.information.notProvided' | translate)"
+      />
+    </div>
+
+    <div class="identity__official">
+      <div class="identity__official-heading">
+        <span class="identity__official-label" id="agency-ipi-label">
+          <img src="icons/agency-management/certified.svg" alt="" width="15" height="14" />
+          {{ 'agencyManagement.information.identity.ipi' | translate }}
+        </span>
+        @if (profile().ipiNumber && ipiBadgeKey(); as regionKey) {
+          <span class="identity__badge identity__badge--certified">
+            {{ 'agencyManagement.information.identity.ipiCertified' | translate: { region: (regionKey | translate) } }}
+          </span>
+        }
+      </div>
+      <input
+        class="identity__readonly"
+        type="text"
+        readonly
+        aria-labelledby="agency-ipi-label"
+        aria-describedby="agency-readonly-hint"
+        [value]="profile().ipiNumber ?? ('agencyManagement.information.notProvided' | translate)"
+      />
+    </div>
+    <p class="identity__sr-only" id="agency-readonly-hint">
+      {{ 'agencyManagement.information.identity.readonlyHint' | translate }}
+    </p>
+
+    <div class="identity__field">
+      <label for="agency-legal-form">{{ 'agencyManagement.information.identity.legalForm' | translate }}</label>
+      <select id="agency-legal-form" formControlName="legalForm">
+        <option value="">{{ 'agencyManagement.information.choose' | translate }}</option>
+        @for (form of legalForms; track form) {
+          <option [value]="form">{{ 'agencyManagement.legalForms.' + form | translate }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="identity__field">
+      <label for="agency-founded-year">{{ 'agencyManagement.information.identity.founded' | translate }}</label>
+      <div class="identity__year">
+        <span aria-hidden="true">{{ 'agencyManagement.information.identity.foundedPrefix' | translate }}</span>
+        <input
+          id="agency-founded-year"
+          type="number"
+          inputmode="numeric"
+          min="1800"
+          [max]="currentYear()"
+          formControlName="foundedYear"
+          [attr.aria-invalid]="!!errorKey(group().controls.foundedYear)"
+          [attr.aria-describedby]="errorKey(group().controls.foundedYear) ? 'agency-founded-year-error' : null"
+        />
+      </div>
+      @if (errorKey(group().controls.foundedYear); as key) {
+        <span class="identity__error" id="agency-founded-year-error">{{ key | translate }}</span>
+      }
+    </div>
+  </div>
+</app-agency-form-section>

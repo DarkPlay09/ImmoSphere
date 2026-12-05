@@ -16,6 +16,9 @@ export interface ManagementSidebarProfile {
 
   avatarShape?: 'circle' | 'square';
 
+  /** Initiales imposées dans l'avatar ('' pour un avatar sans texte). */
+  avatarInitials?: string;
+
   verified?: boolean;
 }
 

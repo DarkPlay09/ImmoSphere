@@ -1,0 +1,42 @@
+<ul class="languages" [attr.aria-labelledby]="labelId()">
+  @for (code of control().value; track code; let first = $first) {
+    <li class="languages__chip">
+      <span class="languages__dot" [class.languages__dot--main]="first" aria-hidden="true"></span>
+      <span>{{ 'agencyManagement.languages.' + code | translate }}</span>
+      <button
+        type="button"
+        class="languages__remove"
+        [attr.aria-label]="
+          'agencyManagement.information.presentation.removeLanguage'
+            | translate: { name: ('agencyManagement.languages.' + code | translate) }
+        "
+        [disabled]="control().disabled"
+        (click)="remove(code)"
+      >
+        <img src="icons/agency-management/chip-remove.svg" alt="" width="8" height="8" />
+      </button>
+    </li>
+  }
+  <li>
+    @if (picking()) {
+      <select
+        #picker
+        class="languages__picker"
+        [attr.aria-label]="'agencyManagement.information.presentation.chooseLanguage' | translate"
+        (change)="add(picker.value)"
+        (keydown.escape)="picking.set(false)"
+        (blur)="picking.set(false)"
+      >
+        <option value="">{{ 'agencyManagement.information.choose' | translate }}</option>
+        @for (code of available(); track code) {
+          <option [value]="code">{{ 'agencyManagement.languages.' + code | translate }}</option>
+        }
+      </select>
+    } @else if (control().value.length < maxLanguages) {
+      <button type="button" class="languages__add" [disabled]="control().disabled" (click)="openPicker()">
+        <img src="icons/agency-management/add.svg" alt="" width="9" height="9" />
+        {{ 'agencyManagement.information.presentation.addLanguage' | translate }}
+      </button>
+    }
+  </li>
+</ul>

@@ -1302,7 +1302,10 @@
       "breadcrumb": "Brotkrümelnavigation"
     },
     "footer": {
-      "navigation": "Nützliche Links"
+      "navigation": "Nützliche Links",
+      "copyright": "© {{year}} ImmoSphere Belgien. Zertifizierte Plattform für Immobilienmakler",
+      "legal": "Impressum",
+      "privacy": "Datenschutz"
     }
   },
   "ui": {
@@ -1819,6 +1822,805 @@
       "writeReview": "Bewertung schreiben",
       "noReviews": "Noch keine Bewertungen",
       "reviewsUnavailable": "Bewertungen sind noch nicht verfügbar."
+    }
+  },
+  "agencyManagement": {
+    "navigation": {
+      "main": "Allgemein",
+      "dashboard": "Übersicht",
+      "listings": "Meine Anzeigen",
+      "appointments": "Termine",
+      "agency": "Agenturverwaltung",
+      "team": "Team",
+      "reviews": "Kundenbewertungen",
+      "information": "Agenturinformationen",
+      "account": "Geschäftskonto",
+      "subscription": "Abonnement",
+      "profile": "Mein Profil"
+    },
+    "team": {
+      "title": "Team der Agentur",
+      "description": "Sehen, verwalten und vergeben Sie die Zugänge der Mitarbeitenden von {{name}}.",
+      "add": "Makler hinzufügen",
+      "search": {
+        "label": "Mitarbeitende suchen",
+        "placeholder": "Nach Name oder E-Mail filtern..."
+      },
+      "roleFilter": {
+        "label": "Nach Rolle filtern",
+        "all": "Alle Rollen"
+      },
+      "roles": {
+        "AGENT_GESTIONNAIRE": "Verwaltender Makler",
+        "AGENT_IMMOBILIER": "Zugelassener Immobilienmakler"
+      },
+      "tableLabel": "Mitarbeitende der Agentur",
+      "columns": {
+        "member": "Mitarbeitende",
+        "contact": "Geschäftlicher Kontakt",
+        "role": "Rolle",
+        "properties": "Zugewiesene Immobilien",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "properties": {
+        "zero": "{{count}} Immobilien",
+        "one": "{{count}} Immobilie",
+        "other": "{{count}} Immobilien",
+        "link": "Inserate von {{name}} ansehen ({{count}})"
+      },
+      "status": {
+        "ACTIF": "Aktiv",
+        "EN_ATTENTE": "Ausstehend"
+      },
+      "actions": {
+        "view": "Profil von {{name}} ansehen (bald verfügbar)",
+        "edit": "{{name}} bearbeiten (bald verfügbar)",
+        "more": "Weitere Aktionen für {{name}}"
+      },
+      "loading": "Team wird geladen...",
+      "retry": "Erneut versuchen",
+      "empty": {
+        "title": "Keine Makler im Team",
+        "description": "Die mit Ihrer Agentur verbundenen Makler werden hier angezeigt."
+      },
+      "noResult": {
+        "title": "Keine Ergebnisse",
+        "description": "Kein Makler entspricht Ihrer Suche oder der gewählten Rolle."
+      },
+      "errors": {
+        "load": "Das Team konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+        "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
+      }
+    },
+    "accessDenied": {
+      "title": "Zugriff verweigert",
+      "forbidden": "Der Verwaltungsbereich ist dem verwaltenden Makler der Agentur vorbehalten.",
+      "no-agency": "Ihr Konto ist keiner Agentur zugeordnet.",
+      "error": "Ihr Zugriff kann gerade nicht geprüft werden. Bitte versuchen Sie es später erneut."
+    },
+    "information": {
+      "title": "Agenturinformationen",
+      "description": "Verwalten Sie die rechtlichen Angaben, Kontaktdaten und Besonderheiten auf der öffentlichen Seite von {{name}}.",
+      "preview": "Öffentliche Seite ansehen",
+      "newTab": "(öffnet in einem neuen Tab)",
+      "save": "Änderungen speichern",
+      "saveShort": "Speichern",
+      "saving": "Wird gespeichert…",
+      "cancel": "Änderungen verwerfen",
+      "cancelShort": "Abbrechen",
+      "saved": "Die Agenturinformationen wurden gespeichert.",
+      "section": "Abschnitt {{number}}",
+      "choose": "Auswählen…",
+      "notProvided": "Nicht angegeben",
+      "identity": {
+        "eyebrow": "Katasterstatus & ZDU",
+        "title": "Offizielle Kennungen & Firmenname",
+        "name": "Offizieller Name der Agentur",
+        "bce": "Unternehmensnummer (ZDU)",
+        "bceVerified": "ZDU geprüft",
+        "ipi": "IPI-Zulassungsnummer",
+        "ipiCertified": "Zertifiziert {{region}}",
+        "readonlyHint": "Die ZDU- und IPI-Nummern können hier nicht geändert werden.",
+        "legalForm": "Rechtsform",
+        "founded": "Gründung & Erfahrung",
+        "foundedPrefix": "Gegründet"
+      },
+      "contact": {
+        "eyebrow": "Lage & Kontakt",
+        "title": "Kontaktdaten & Geschäftssitz",
+        "street": "Straße und Hausnummer",
+        "postalCode": "Postleitzahl",
+        "city": "Gemeinde / Stadt",
+        "region": "Region",
+        "phone": "Geschäftliche Telefonnummer der Agentur",
+        "email": "Zentrale E-Mail (Besichtigungen & Anfragen)",
+        "website": "Offizielle Website",
+        "openingHours": "Öffnungszeiten & Telefonische Erreichbarkeit"
+      },
+      "presentation": {
+        "eyebrow": "Lokale Expertise",
+        "title": "Vorstellung & Spezialgebiete",
+        "description": "Öffentliche Beschreibung & Redaktionelle Linie",
+        "characters": "{{count}} / {{max}} Zeichen",
+        "areas": "Tätigkeitsgebiete & Abgedeckte Viertel",
+        "addArea": "+ Gemeinde hinzufügen…",
+        "addAreaButton": "Gemeinde hinzufügen",
+        "addAreaHint": "Drücken Sie die Eingabetaste, um die Gemeinde hinzuzufügen.",
+        "removeArea": "{{name}} entfernen",
+        "propertyTypes": "Verwaltete Immobilienarten",
+        "languages": "Verhandlungs- & Empfangssprachen",
+        "addLanguage": "Hinzufügen",
+        "chooseLanguage": "Sprache zum Hinzufügen wählen",
+        "removeLanguage": "{{name}} entfernen",
+        "services": "Zertifizierte Leistungen"
+      },
+      "logo": {
+        "eyebrow": "Öffentlicher Auftritt",
+        "title": "Visuelle Identität & Medien",
+        "label": "Logo der Agentur",
+        "description": "Wird auf der öffentlichen Seite der Agentur angezeigt.",
+        "hint": "Empfohlen: quadratisches PNG, JPEG oder WebP, mind. 400 × 400 px",
+        "replace": "Ersetzen",
+        "add": "Logo hinzufügen",
+        "remove": "Logo löschen"
+      }
+    },
+    "regions": {
+      "WALLONIE": "Wallonische Region",
+      "BRUXELLES": "Region Brüssel-Hauptstadt",
+      "FLANDRE": "Flämische Region"
+    },
+    "regionsShort": {
+      "WALLONIE": "Wallonien",
+      "BRUXELLES": "Brüssel",
+      "FLANDRE": "Flandern"
+    },
+    "legalForms": {
+      "SRL": "SRL (Gesellschaft mit beschränkter Haftung)",
+      "SA": "SA (Aktiengesellschaft)",
+      "SC": "SC (Genossenschaft)",
+      "SNC": "SNC (Offene Handelsgesellschaft)",
+      "SCOMM": "SComm (Kommanditgesellschaft)",
+      "PERSONNE_PHYSIQUE": "Einzelunternehmer"
+    },
+    "propertyTypes": {
+      "APPARTEMENTS": "Wohnungen",
+      "MAISONS_DE_MAITRE": "Herrenhäuser",
+      "IMMEUBLES_DE_RAPPORT": "Renditeobjekte",
+      "PROJETS_NEUFS": "Neubauten & Renovierungen",
+      "PARKINGS": "Stellplätze & Garagen",
+      "COMMERCES": "Gewerbeflächen"
+    },
+    "languages": {
+      "fr": "Français",
+      "nl": "Nederlands",
+      "de": "Deutsch",
+      "en": "English",
+      "es": "Español",
+      "it": "Italiano"
+    },
+    "services": {
+      "VENTE": {
+        "title": "Immobilienverkauf & Alleinaufträge",
+        "description": "Bewertung, Verhandlung und Begleitung des Vorvertrags."
+      },
+      "LOCATION": {
+        "title": "Wohnungsvermietung & Mietverträge",
+        "description": "Bonitätsprüfung und rechtskonforme Verträge."
+      },
+      "ESTIMATION": {
+        "title": "Kostenlose zertifizierte Bewertung in 48 h",
+        "description": "Vergleichende Analyse des lokalen Marktes."
+      },
+      "VISITES_VIRTUELLES": {
+        "title": "360°-Rundgänge & 2D/3D-Pläne",
+        "description": "HDR-Fotografie und architektonische Aufnahme."
+      },
+      "ACCOMPAGNEMENT_NOTARIAL": {
+        "title": "Notarielle Begleitung & Kaufvorvertrag",
+        "description": "Direkte Abstimmung mit den Notariaten bis zur Beurkundung."
+      }
+    },
+    "errors": {
+      "required": "Dieses Feld ist erforderlich.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "format": "Das Format ist ungültig.",
+      "invalidForm": "Einige Felder müssen vor dem Speichern korrigiert werden.",
+      "network": "Keine Verbindung zum Server. Ihre Änderungen bleiben erhalten: Bitte erneut versuchen.",
+      "server": "Speichern fehlgeschlagen. Ihre Änderungen bleiben erhalten: Bitte erneut versuchen.",
+      "AGENCE_NOT_FOUND": "Ihrem Konto ist keine Agentur zugeordnet.",
+      "AGENCE_MANAGER_REQUIRED": "Diese Aktion ist dem verwaltenden Makler der Agentur vorbehalten.",
+      "AGENCE_NAME_REQUIRED": "Der Name der Agentur ist erforderlich.",
+      "AGENCE_NAME_TOO_LONG": "Der Name der Agentur ist zu lang.",
+      "AGENCE_TEXT_TOO_LONG": "Einer der Texte ist zu lang.",
+      "AGENCE_DESCRIPTION_TOO_LONG": "Die Beschreibung ist zu lang.",
+      "AGENCE_POSTAL_CODE_INVALID": "Die Postleitzahl muss 4 Ziffern haben.",
+      "AGENCE_PHONE_INVALID": "Die Telefonnummer ist ungültig.",
+      "AGENCE_EMAIL_INVALID": "Die E-Mail-Adresse ist ungültig.",
+      "AGENCE_WEBSITE_INVALID": "Die Website-Adresse muss mit http:// oder https:// beginnen.",
+      "AGENCE_FOUNDED_YEAR_INVALID": "Das Gründungsjahr ist nicht plausibel.",
+      "AGENCE_VALUE_UNKNOWN": "Einer der gewählten Werte ist unbekannt.",
+      "AGENCE_LIST_TOO_LONG": "Es sind zu viele Gemeinden angegeben.",
+      "AGENCE_LOGO_INVALID": "Das Logo muss ein PNG-, JPEG- oder WebP-Bild sein.",
+      "AGENCE_LOGO_TOO_LARGE": "Das Logo ist zu groß."
+    },
+    "reviews": {
+      "title": "Kundenbewertungen",
+      "description": "Sehen Sie die verifizierten Bewertungen zu Ihrer Agentur und Ihren Inseraten ein.",
+      "summary": {
+        "scoreTitle": "Gesamtbewertung",
+        "outOf": "/ 5",
+        "noRating": "Ihre Agentur hat noch keine Bewertungen erhalten.",
+        "verified": "{{count}} verifizierte Kundenbewertungen",
+        "verifiedOne": "{{count}} verifizierte Kundenbewertung",
+        "distributionTitle": "Verteilung der Bewertungen",
+        "certified": "{{count}} zertifizierte Rückmeldungen",
+        "certifiedOne": "{{count}} zertifizierte Rückmeldung",
+        "distributionRow": "{{rating}} Sterne: {{percent}} % der Bewertungen ({{count}} Bewertungen)",
+        "distributionRowOne": "{{rating}} Sterne: {{percent}} % der Bewertungen ({{count}} Bewertung)",
+        "engagementTitle": "Kundenengagement",
+        "responseRateLabel": "Antwortquote",
+        "answeredOf": "{{answered}} von {{total}} Bewertungen beantwortet",
+        "answeredOfOne": "{{answered}} von {{total}} Bewertung beantwortet",
+        "responseRateAria": "Antwortquote: {{rate}} %"
+      },
+      "tabs": {
+        "label": "Bewertungen nach Antwortstatus filtern",
+        "all": "Alle",
+        "unanswered": "Ohne Antwort",
+        "answered": "Mit Antwort"
+      },
+      "toolbar": {
+        "searchLabel": "Bewertungen nach Kunde, Kommentar oder Gemeinde der Immobilie suchen",
+        "searchPlaceholder": "Kunde, Immobilie suchen...",
+        "sortLabel": "Bewertungen sortieren",
+        "sortRecent": "Neueste"
+      },
+      "card": {
+        "rating": "{{rating}} / 5",
+        "verifiedSale": "Verifizierte Transaktion",
+        "pendingReply": "Antwort ausstehend",
+        "officialReplyAria": "Offizielle Antwort der Agentur",
+        "officialBadge": "Offiziell",
+        "replyPublishedOn": "(am {{date}})",
+        "replyUpdatedOn": "(bearbeitet am {{date}})",
+        "reply": "Auf diese Bewertung antworten",
+        "editReply": "Antwort bearbeiten"
+      },
+      "sale": {
+        "MAISON": "Verkauf eines Hauses",
+        "APPARTEMENT": "Verkauf einer Wohnung",
+        "STUDIO": "Verkauf eines Studios",
+        "VILLA": "Verkauf einer Villa",
+        "TERRAIN": "Verkauf eines Grundstücks",
+        "COMMERCE_BUREAU": "Verkauf einer Gewerbe- oder Bürofläche",
+        "AUTRE": "Verkauf einer Immobilie"
+      },
+      "list": {
+        "label": "Bewertungen der Kunden",
+        "shown": "{{shown}} von {{total}} Bewertungen angezeigt",
+        "shownOne": "{{shown}} von {{total}} Bewertung angezeigt",
+        "loadMore": "Weitere Bewertungen anzeigen",
+        "loadingMore": "Bewertungen werden geladen...",
+        "loadMoreError": "Die nächsten Bewertungen konnten nicht geladen werden."
+      },
+      "loading": "Bewertungen werden geladen...",
+      "retry": "Erneut versuchen",
+      "empty": {
+        "title": "Noch keine Bewertungen",
+        "description": "Die Bewertungen Ihrer Kunden erscheinen hier."
+      },
+      "noResult": {
+        "title": "Keine Bewertungen gefunden",
+        "description": "Keine Bewertung entspricht Ihrer Suche."
+      },
+      "noUnanswered": {
+        "title": "Keine Bewertungen ohne Antwort",
+        "description": "Alle Kundenbewertungen haben bereits eine offizielle Antwort erhalten."
+      },
+      "noAnswered": {
+        "title": "Keine beantworteten Bewertungen",
+        "description": "Sie haben noch keine offizielle Antwort veröffentlicht."
+      },
+      "replyDialog": {
+        "eyebrow": "Reputationsmanagement",
+        "title": "Auf die Bewertung antworten",
+        "editTitle": "Antwort bearbeiten",
+        "description": "Ihre Antwort wird öffentlich unter dieser Bewertung sichtbar sein.",
+        "originalReviewAria": "Ursprüngliche Kundenbewertung",
+        "certifiedBuyer": "Verifizierter Käufer",
+        "rating": "Bewertung {{rating}} / 5",
+        "fieldLabel": "Ihre Antwort",
+        "officialBadge": "Offizielle Antwort der Agentur",
+        "writtenBy": "Verfasst von {{name}} (Agenturleiter)",
+        "placeholder": "Verfassen Sie Ihre offizielle Antwort auf diese Bewertung...",
+        "counter": "{{count}} / {{max}} Zeichen",
+        "callout": {
+          "before": "Ihre Antwort wird unter der Bewertung unter dem offiziellen Namen von ",
+          "after": " veröffentlicht. Gemäß den IPI-Standesregeln ist nur eine Antwort pro Bewertung zulässig."
+        },
+        "previewTitle": "Live-Vorschau für die Öffentlichkeit",
+        "previewPublicView": "Öffentliche Ansicht ImmoSphere",
+        "previewAgencyReplied": "{{agency}} hat geantwortet",
+        "previewJustNow": "Gerade eben",
+        "previewEmpty": "Ihre Antwort erscheint hier während der Eingabe...",
+        "cancel": "Abbrechen",
+        "close": "Schließen",
+        "publishSubmit": "Antwort veröffentlichen",
+        "publishing": "Wird veröffentlicht...",
+        "updateSubmit": "Antwort speichern",
+        "updating": "Wird gespeichert...",
+        "publishedSuccess": "Ihre offizielle Antwort wurde veröffentlicht.",
+        "updatedSuccess": "Ihre offizielle Antwort wurde aktualisiert.",
+        "errors": {
+          "AVIS_NOT_FOUND": "Diese Bewertung ist nicht mehr verfügbar.",
+          "AVIS_ALREADY_ANSWERED": "Für diese Bewertung wurde bereits eine offizielle Antwort veröffentlicht. Die Liste wurde aktualisiert.",
+          "AVIS_REPLY_REQUIRED": "Bitte geben Sie den Text Ihrer Antwort ein.",
+          "AVIS_REPLY_NOT_FOUND": "Für diese Bewertung liegt noch keine Antwort vor.",
+          "network": "Keine Verbindung zum Server. Ihre Eingabe bleibt erhalten: Bitte versuchen Sie es erneut.",
+          "save": "Das Speichern Ihrer Antwort ist fehlgeschlagen. Ihre Eingabe bleibt erhalten: Bitte versuchen Sie es erneut."
+        }
+      },
+      "errors": {
+        "load": "Die Bewertungen konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+        "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
+      }
+    },
+    "subscription": {
+      "title": "Mein Abonnement",
+      "description": "Sehen Sie die Informationen zu Ihrem professionellen Abonnement und Ihren Veröffentlichungskapazitäten ein.",
+      "actions": {
+        "plans": "Tarife ansehen",
+        "manage": "Mein Abonnement verwalten",
+        "planOptions": "Tarifoptionen ändern",
+        "unavailable": "Demnächst verfügbar",
+        "optionsUnavailable": "Derzeit sind keine Tarif- oder Abrechnungsoptionen konfigurierbar."
+      },
+      "manageMenu": {
+        "cancel": "Abonnement kündigen",
+        "alreadyCancelled": "Das Abonnement Ihrer Agentur ist bereits gekündigt.",
+        "noActivePlan": "Kein aktives Abonnement zum Kündigen.",
+        "changePlan": "Tarif wechseln",
+        "changePlanUnavailable": "Online nicht verfügbar: Abschluss und Tarifwechsel erfordern eine Zahlung."
+      },
+      "loading": "Abonnement wird geladen...",
+      "retry": "Erneut versuchen",
+      "errors": {
+        "load": "Das Abonnement konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+        "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
+      },
+      "plan": {
+        "status": "Status des Abonnements: Aktiv",
+        "statusCancelled": "Status des Abonnements: Gekündigt",
+        "cancelledDescription": "Ihr Abonnement wurde mit sofortiger Wirkung gekündigt: Es gilt die Standardgrenze für Agenturen, ohne Ihre bestehenden Inserate zu löschen.",
+        "commitment": "Laufzeit",
+        "renewal": "Verlängerung",
+        "duration": "Tarif über {{count}} Tage",
+        "durationOne": "Tarif über {{count}} Tag",
+        "durationSince": "Tarif über {{count}} Tage, seit dem {{date}}",
+        "durationOneSince": "Tarif über {{count}} Tag, seit dem {{date}}",
+        "since": "Seit dem {{date}}",
+        "noDuration": "Laufzeit nicht angegeben",
+        "endsOn": "Endet am {{date}}",
+        "noEnd": "Ohne Enddatum",
+        "cancelledEndsOn": "Gekündigt (ursprüngliches Enddatum: {{date}})",
+        "cancelledNoEnd": "Gekündigt"
+      },
+      "plansDialog": {
+        "eyebrow": "Professionelles Abonnement",
+        "title": "Verfügbare Tarife",
+        "description": "Vergleichen Sie die Tarife für Agenturen und ihre Veröffentlichungskapazitäten.",
+        "loading": "Tarife werden geladen...",
+        "currentBadge": "Aktueller Tarif",
+        "durationLabel": "Laufzeit",
+        "limitLabel": "Inseratskapazität",
+        "listingLimit": "Bis zu {{count}} gleichzeitige Inserate",
+        "listingLimitOne": "Bis zu {{count}} gleichzeitiges Inserat",
+        "note": "Abschluss, Tarifwechsel und Verlängerung sind online nicht verfügbar.",
+        "close": "Schließen",
+        "empty": {
+          "title": "Keine Tarife verfügbar",
+          "description": "Derzeit sind keine Abonnementtarife hinterlegt."
+        },
+        "errors": {
+          "load": "Die Tarife konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+          "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
+        }
+      },
+      "cancelDialog": {
+        "title": "Abonnement kündigen?",
+        "description": "Sie sind dabei, den Tarif „{{planName}}“ Ihrer Agentur zu kündigen.",
+        "consequence": "Die Kündigung wirkt sofort: Das Inseratskontingent fällt auf die Standardgrenze für Agenturen zurück. Keine veröffentlichten Inserate werden gelöscht oder zurückgezogen.",
+        "confirm": "Abonnement kündigen",
+        "cancel": "Tarif behalten",
+        "cancelling": "Kündigung läuft...",
+        "errors": {
+          "SUBSCRIPTION_ALREADY_CANCELLED": "Das Abonnement Ihrer Agentur ist bereits gekündigt.",
+          "NO_ACTIVE_SUBSCRIPTION": "Ihre Agentur hat kein aktives Abonnement zum Kündigen.",
+          "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut.",
+          "failed": "Das Abonnement konnte nicht gekündigt werden. Bitte versuchen Sie es erneut."
+        }
+      },
+      "cancelSuccess": {
+        "title": "Abonnement gekündigt",
+        "description": "Der Tarif wurde gekündigt. Bestehende Inserate bleiben online und es gilt die Standardgrenze für Agenturen.",
+        "announcement": "Das Abonnement Ihrer Agentur wurde gekündigt."
+      },
+      "noPlan": {
+        "title": "Kein aktives Abonnement",
+        "description": "Ihre Agentur hat keinen aktiven Tarif: Es gilt die Standardgrenze für Agenturen."
+      },
+      "capacities": {
+        "title": "Veröffentlichungskapazität & aktives Portfolio",
+        "description": "Überblick über die Nutzung Ihres Agenturkontos.",
+        "note": "Die Inseratsgrenze hängt vom Tarif Ihrer Agentur ab; Entwürfe zählen beim Erstellen eines Inserats ebenfalls mit."
+      },
+      "listings": {
+        "label": "Aktive Verbreitung",
+        "value": "{{count}} aktiv",
+        "valueOne": "{{count}} aktiv",
+        "caption": "Gleichzeitig veröffentlichte Inserate",
+        "progressLabel": "Veröffentlichte Inserate im Verhältnis zur Tarifgrenze",
+        "usage": "{{count}} von {{limit}} Inseraten Ihres Tarifs"
+      },
+      "team": {
+        "label": "Team",
+        "value": "{{count}} registrierte Makler",
+        "valueOne": "{{count}} registrierter Makler",
+        "caption": "Zugeordnete Mitarbeitende"
+      }
+    },
+    "addAgent": {
+      "eyebrow": "Teamverwaltung",
+      "title": "Makler hinzufügen",
+      "description": {
+        "before": "Verknüpfen Sie einen bestehenden Fachmann mit ",
+        "after": "."
+      },
+      "email": {
+        "label": "E-Mail-Adresse des Fachmanns",
+        "placeholder": "adresse@beispiel.be",
+        "hint": "Der Fachmann muss bereits ein professionelles ImmoSphere-Konto haben.",
+        "invalid": "Geben Sie eine vollständige E-Mail-Adresse ein."
+      },
+      "loading": "Fachmann wird gesucht...",
+      "noResult": "Kein Fachmann entspricht dieser Adresse.",
+      "retry": "Erneut versuchen",
+      "result": {
+        "heading": "Passendes Ergebnis ({{count}})",
+        "status": {
+          "AUCUNE_AGENCE": "Keine Agentur verknüpft",
+          "DEJA_DANS_VOTRE_AGENCE": "Bereits in Ihrer Agentur",
+          "AUTRE_AGENCE": "Mit einer anderen Agentur verknüpft"
+        },
+        "blocked": {
+          "DEJA_DANS_VOTRE_AGENCE": "Dieser Fachmann gehört bereits zu Ihrem Team.",
+          "AUTRE_AGENCE": "Dieser Fachmann ist bereits mit einer anderen Agentur verknüpft und kann nicht hinzugefügt werden."
+        },
+        "selected": "Ausgewählt",
+        "select": "{{name}} auswählen"
+      },
+      "note": {
+        "before": "Dieser Fachmann wird mit ",
+        "after": " verknüpft, mit den Berechtigungen seiner Rolle als Immobilienmakler. Er wird sofort über die Verknüpfung benachrichtigt."
+      },
+      "cancel": "Abbrechen",
+      "submit": "Zum Team hinzufügen",
+      "submitting": "Wird hinzugefügt...",
+      "success": "{{name}} wurde dem Team hinzugefügt.",
+      "errors": {
+        "server": "Der Vorgang ist fehlgeschlagen. Bitte erneut versuchen.",
+        "AGENT_ALREADY_IN_YOUR_AGENCY": "Dieser Fachmann gehört bereits zu Ihrem Team.",
+        "AGENT_ALREADY_IN_ANOTHER_AGENCY": "Dieser Fachmann wurde soeben mit einer anderen Agentur verknüpft und kann nicht mehr hinzugefügt werden."
+      }
+    },
+    "removeAgent": {
+      "menuItem": "Aus dem Team entfernen",
+      "selfHint": "Sie können sich nicht selbst entfernen.",
+      "title": "Aus dem Team entfernen?",
+      "description": "{{name}} gehört dann nicht mehr zu {{agency}}. Das professionelle Konto bleibt aktiv, und die Person wird per E-Mail benachrichtigt.",
+      "confirm": "Aus dem Team entfernen",
+      "removing": "Wird entfernt...",
+      "success": "{{name}} wurde aus dem Team entfernt.",
+      "errors": {
+        "LAST_MANAGER_CANNOT_BE_REMOVED": "Der letzte verwaltende Makler der Agentur kann nicht entfernt werden.",
+        "CANNOT_REMOVE_SELF": "Sie können sich nicht selbst entfernen.",
+        "AGENT_HAS_LISTINGS": "Dieser Makler hat noch laufende Anzeigen (Entwürfe oder veröffentlicht) und kann vorerst nicht entfernt werden.",
+        "AGENT_NOT_FOUND": "Dieser Makler gehört nicht mehr zum Team."
+      }
+    },
+    "listings": {
+      "title": "Meine Inserate",
+      "description": "Sehen, veröffentlichen und verwalten Sie die Immobilieninserate Ihrer Agentur.",
+      "create": "Inserat erstellen",
+      "stats": {
+        "active": "Aktive Inserate",
+        "underOption": "Reserviert",
+        "drafts": "Entwürfe in Bearbeitung",
+        "soldThisQuarter": "Verkauft in diesem Quartal"
+      },
+      "tabs": {
+        "label": "Nach Status filtern",
+        "ALL": "Alle",
+        "PUBLIEE": "Veröffentlicht",
+        "BROUILLON": "Entwürfe",
+        "RETIREE": "Zurückgezogen",
+        "ARCHIVEE": "Archiviert"
+      },
+      "search": {
+        "label": "Inserat suchen",
+        "placeholder": "Inserat oder Adresse suchen..."
+      },
+      "transactionFilter": {
+        "label": "Nach Transaktionsart filtern",
+        "all": "Alle Transaktionen",
+        "option": "Transaktion: {{value}}"
+      },
+      "typeFilter": {
+        "label": "Nach Immobilientyp filtern",
+        "all": "Alle Typen"
+      },
+      "agentFilter": {
+        "label": "Nach verantwortlichem Makler filtern",
+        "all": "Alle Makler"
+      },
+      "sort": {
+        "label": "Inserate sortieren",
+        "RECENTES": "Neueste zuerst",
+        "PRIX_CROISSANT": "Preis aufsteigend",
+        "PRIX_DECROISSANT": "Preis absteigend"
+      },
+      "tableLabel": "Inserate der Agentur",
+      "columns": {
+        "property": "Immobilie",
+        "price": "Preis",
+        "publication": "Inseratstatus",
+        "state": "Objektstatus",
+        "agent": "Verantwortlicher Makler",
+        "modified": "Letzte Änderung",
+        "actions": "Aktionen"
+      },
+      "reference": "Ref. {{id}}",
+      "untitled": "Inserat ohne Titel",
+      "perMonth": "/ Monat",
+      "perSquareMeter": "{{value}}/m²",
+      "noPrice": "Kein Preis angegeben",
+      "noDate": "—",
+      "archived": "Archiviert",
+      "actions": {
+        "manageShort": "Verwalten",
+        "manage": "Inserat „{{title}}“ verwalten",
+        "manageUnavailable": "Verwalten: bald verfügbar für Inserate von {{name}}",
+        "view": "Immobilie „{{title}}“ ansehen"
+      },
+      "pagination": {
+        "label": "Seitennavigation der Inserate",
+        "before": "Anzeige",
+        "to": "bis",
+        "of": "von",
+        "after": "Inseraten",
+        "previous": "Zurück",
+        "next": "Weiter",
+        "page": "Seite {{page}}"
+      },
+      "loading": "Inserate werden geladen...",
+      "retry": "Erneut versuchen",
+      "empty": {
+        "title": "Keine Inserate in der Agentur",
+        "description": "Die Inserate der Makler Ihrer Agentur erscheinen hier."
+      },
+      "noResult": {
+        "title": "Keine Ergebnisse",
+        "description": "Kein Inserat entspricht Ihrer Suche oder den gewählten Filtern."
+      },
+      "errors": {
+        "load": "Die Inserate konnten nicht geladen werden. Bitte erneut versuchen.",
+        "network": "Keine Verbindung zum Server. Bitte erneut versuchen."
+      }
+    },
+    "appointments": {
+      "title": "Termine",
+      "description": "Prüfen Sie Besichtigungsanfragen und organisieren Sie die Termine Ihrer Agentur.",
+      "untitledProperty": "Immobilie ohne Titel",
+      "pebPrefix": "EPB",
+      "assignedAgent": "Zuständiger Makler",
+      "weekSlots": "{{count}} Termine diese Woche",
+      "tableLabel": "Termine der Agentur",
+      "loading": "Termine werden geladen...",
+      "retry": "Erneut versuchen",
+      "tabs": {
+        "label": "Termine nach Status filtern",
+        "pending": "Zu bearbeiten",
+        "upcoming": "Anstehend",
+        "past": "Vergangen",
+        "cancelled": "Storniert",
+        "refused": "Abgelehnt"
+      },
+      "views": {
+        "label": "Ansichtsmodus",
+        "list": "Listenansicht",
+        "calendar": "Kalenderansicht",
+        "calendarUnavailable": "Die Kalenderansicht wird in Kürze verfügbar sein."
+      },
+      "filters": {
+        "label": "Terminfilter",
+        "propertyLabel": "Nach Immobilie filtern",
+        "allProperties": "Alle Immobilien ({{count}})",
+        "agentLabel": "Nach Makler filtern",
+        "allAgents": "Alle Makler",
+        "periodLabel": "Nach Zeitraum filtern",
+        "allPeriods": "Alle Zeiträume",
+        "thisWeek": "Diese Woche",
+        "thisMonth": "Diesen Monat",
+        "nextMonth": "Nächsten Monat",
+        "searchLabel": "Immobilie oder Besucher suchen",
+        "searchPlaceholder": "Immobilie, Besucher suchen...",
+        "activeSummaryPrefix": "Anzeige von",
+        "activeSummarySuffix": "aktiven Terminen",
+        "reset": "Filter zurücksetzen"
+      },
+      "sections": {
+        "priority": "Prioritäre Besichtigungsanfragen",
+        "upcoming": "Bestätigte anstehende Besichtigungen",
+        "past": "Vergangene Besichtigungen",
+        "cancelled": "Stornierte Besichtigungen",
+        "refused": "Abgelehnte Anfragen"
+      },
+      "columns": {
+        "property": "Immobilie",
+        "visitor": "Besucher",
+        "dateTime": "Datum & Uhrzeit",
+        "agent": "Zuständiger Makler",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "status": {
+        "pending": "Ausstehend",
+        "confirmed": "Bestätigt",
+        "refused": "Abgelehnt",
+        "cancelled": "Storniert",
+        "past": "Vergangen",
+        "expired": "Abgelaufen"
+      },
+      "actions": {
+        "addAvailability": "+ Verfügbarkeiten hinzufügen",
+        "availabilityUnavailable": "Die Verfügbarkeitsverwaltung wird in Kürze hier verfügbar sein.",
+        "exportCsv": "CSV exportieren",
+        "exportUnavailable": "Der CSV-Export wird in Kürze verfügbar sein.",
+        "confirm": "Bestätigen",
+        "refuse": "Ablehnen",
+        "detail": "Details",
+        "reschedule": "Verschieben",
+        "rescheduleUnavailable": "Das Verschieben ist im persönlichen Bereich des zuständigen Maklers verfügbar.",
+        "cancelUnavailable": "Die Stornierung ist im persönlichen Bereich des zuständigen Maklers verfügbar.",
+        "viewProperty": "Immobilie ansehen",
+        "reservedToAgent": "Aktion dem zuständigen Makler vorbehalten ({{name}})."
+      },
+      "relative": {
+        "today": "Heute",
+        "tomorrow": "Morgen",
+        "inDays": "In {{count}} Tagen",
+        "past": "Zeitfenster vorbei"
+      },
+      "pagination": {
+        "rowsPerPage": "Zeilen pro Seite:",
+        "pageOf": "Seite {{page}} von {{totalPages}}",
+        "previous": "Vorherige Seite",
+        "next": "Nächste Seite"
+      },
+      "drawer": {
+        "treatTitle": "Besichtigungsanfrage bearbeiten",
+        "detailTitle": "Termindetails",
+        "pendingEyebrow": "Anfrage wartet auf Bestätigung",
+        "reference": "Ref. RDV-{{id}}",
+        "sectionVisitor": "Abschnitt 01 · Anfragender / Besucher",
+        "email": "E-Mail",
+        "phone": "Mobiltelefon",
+        "sectionProperty": "Abschnitt 02 · Betroffene Immobilie",
+        "referentAgent": "Zuständiger Makler:",
+        "sectionSlot": "Abschnitt 03 · Gewünschtes Zeitfenster",
+        "date": "Datum",
+        "time": "Uhrzeit",
+        "duration": "Feste Dauer {{minutes}} Min.",
+        "modality": "Art",
+        "onSiteVisit": "Besichtigung vor Ort",
+        "directAgent": "Direkt mit Makler",
+        "consequencesTitle": "Auswirkungen der Entscheidung",
+        "consequenceConfirmLabel": "Bei Bestätigung:",
+        "consequenceConfirmText": "der Termin erhält den Status „Bestätigt“ und bleibt im Kalender der Agentur reserviert.",
+        "consequenceRefuseLabel": "Bei Ablehnung:",
+        "consequenceRefuseText": "die Anfrage erhält den Status „Abgelehnt“ und das Zeitfenster wird wieder freigegeben.",
+        "confirmCta": "Besichtigung bestätigen",
+        "refuseCta": "Anfrage ablehnen",
+        "closeWithoutChanges": "Ohne Änderungen schließen",
+        "close": "Schließen"
+      },
+      "feedback": {
+        "confirmed": "Die Besichtigungsanfrage wurde bestätigt.",
+        "refused": "Die Besichtigungsanfrage wurde abgelehnt und das Zeitfenster freigegeben."
+      },
+      "empty": {
+        "title": "Keine Termine in der Agentur",
+        "description": "Besichtigungsanfragen und Termine der Makler Ihrer Agentur erscheinen hier."
+      },
+      "emptyPending": {
+        "title": "Keine offenen Anfragen",
+        "description": "Alle anstehenden Besichtigungsanfragen Ihrer Agentur wurden bearbeitet."
+      },
+      "emptyTable": {
+        "title": "Keine Termine in diesem Reiter",
+        "description": "Derzeit entspricht kein Termin diesem Status."
+      },
+      "noResult": {
+        "title": "Keine Ergebnisse",
+        "description": "Kein Termin entspricht Ihrer Suche oder den gewählten Filtern."
+      },
+      "errors": {
+        "load": "Die Termine konnten nicht geladen werden. Bitte erneut versuchen.",
+        "network": "Keine Verbindung zum Server. Bitte erneut versuchen.",
+        "forbidden": "Nur der für die Immobilie zuständige Makler kann diese Anfrage bearbeiten.",
+        "invalidState": "Diese Anfrage kann nicht mehr bearbeitet werden.",
+        "slotUnavailable": "Das zugehörige Zeitfenster ist nicht mehr verfügbar.",
+        "notFound": "Dieser Termin wurde nicht gefunden.",
+        "action": "Ihre Entscheidung konnte nicht gespeichert werden. Bitte erneut versuchen."
+      }
+    }
+  },
+  "notaries": {
+    "directory": {
+      "eyebrow": "Notarielle Begleitung",
+      "title": "Finden Sie einen Notar",
+      "subtitle": "Suchen Sie einen Notar anhand seines Standorts, seiner Dienstleistungen und der auf ImmoSphere verfügbaren Informationen.",
+      "resultsTitle": "Notare",
+      "resultsCount": "{{count}} Fachleute gefunden",
+      "loading": "Notare werden geladen...",
+      "errorTitle": "Notare konnten nicht geladen werden",
+      "errorDescription": "Bitte versuchen Sie es später erneut.",
+      "emptyTitle": "Keine Notare gefunden",
+      "emptyDescription": "Keine Fachleute entsprechen Ihrer Suche.",
+      "idleTitle": "Notarverzeichnis",
+      "idleDescription": "Notarinformationen sind noch nicht verfügbar."
+    },
+    "card": {
+      "postalCode": "Postleitzahl",
+      "expertise": "Fachgebiete",
+      "languages": "Gesprochene Sprachen",
+      "reviews": "{{count}} Bewertungen",
+      "viewProfile": "Profil ansehen",
+      "contact": "Kontaktieren",
+      "indicativePrice": "Richtpreis"
+    },
+    "information": {
+      "title": "Die Rolle des Notars bei Ihrem Immobilienprojekt",
+      "description": "Der Notar begleitet Sie bei Ihrer Immobilientransaktion. Sie können Ihren Notar frei wählen.",
+      "learnMore": "Mehr über den notariellen Ablauf"
+    },
+    "search": {
+      "label": "Einen Notar suchen",
+      "name": "Name des Notars",
+      "namePlaceholder": "Notar suchen...",
+      "location": "Standort",
+      "locationPlaceholder": "Stadt oder Postleitzahl",
+      "province": "Provinz",
+      "allProvinces": "Alle Provinzen",
+      "maximumPrice": "Höchstpreis",
+      "pricePlaceholder": "Betrag in €",
+      "submit": "Suchen",
+      "reset": "Suche zurücksetzen"
+    },
+    "sort": {
+      "label": "Sortieren nach:",
+      "name": "Name (A-Z)",
+      "rating": "Bestbewertet"
+    },
+    "provinces": {
+      "walloonBrabant": "Wallonisch-Brabant",
+      "eastFlanders": "Ostflandern",
+      "hainaut": "Hennegau",
+      "liege": "Lüttich",
+      "luxembourg": "Luxemburg",
+      "namur": "Namur"
     }
   }
 }

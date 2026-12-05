@@ -10,6 +10,13 @@ public static class IdentitySeeder
     public const string EmailProprietaireDemo = "proprietaire.demo@example.test";
     public const string EmailAgentDemo = "agent.demo@example.test";
 
+    /// <summary>Agents immobiliers de l'agence de démonstration (UC26, page « Équipe »).</summary>
+    public static readonly string[] EmailsEquipeAgentDemo =
+        ["agent2.demo@example.test", "agent3.demo@example.test"];
+
+    /// <summary>Professionnel sans agence, à rattacher depuis la page « Équipe » (UC27).</summary>
+    public const string EmailAgentSansAgenceDemo = "agent4.demo@example.test";
+
     // Rôles fonctionnels, insérés par Identity (AspNetRoles), pas dans l'ancienne table 'role'.
     public static async Task SeedRolesAsync(RoleManager<IdentityRole> roleManager)
     {
@@ -40,6 +47,19 @@ public static class IdentitySeeder
         await EnsureUserAsync(userManager, db,
             EmailAgentDemo, demoPassword,
             "Lambert", "Noah", RoleNames.AgentImmobilier);
+        // L'agent de démonstration gère aussi son agence (UC26, espace de gestion).
+        await EnsureUserAsync(userManager, db,
+            EmailAgentDemo, demoPassword,
+            "Lambert", "Noah", RoleNames.AgentGestionnaire);
+        await EnsureUserAsync(userManager, db,
+            EmailsEquipeAgentDemo[0], demoPassword,
+            "Renard", "Claire", RoleNames.AgentImmobilier);
+        await EnsureUserAsync(userManager, db,
+            EmailsEquipeAgentDemo[1], demoPassword,
+            "Masset", "Julien", RoleNames.AgentImmobilier);
+        await EnsureUserAsync(userManager, db,
+            EmailAgentSansAgenceDemo, demoPassword,
+            "Laurent", "Antoine", RoleNames.AgentImmobilier);
 
         await EnsureUserAsync(userManager, db,
             "client.demo@example.test", demoPassword,

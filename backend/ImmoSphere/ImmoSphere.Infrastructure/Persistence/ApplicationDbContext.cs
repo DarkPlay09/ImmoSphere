@@ -21,6 +21,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<AgenceEntity> Agences => Set<AgenceEntity>();
     public DbSet<DemandeCreationAgenceEntity> DemandesCreationAgence => Set<DemandeCreationAgenceEntity>();
     public DbSet<AvisEntity> Avis => Set<AvisEntity>();
+    public DbSet<ReponseAvisEntity> ReponsesAvis => Set<ReponseAvisEntity>();
     public DbSet<VenteEntity> Ventes => Set<VenteEntity>();
     public DbSet<RendezVousEntity> RendezVous => Set<RendezVousEntity>();
     public DbSet<DemandeModificationRendezVousEntity> DemandesModificationRendezVous => Set<DemandeModificationRendezVousEntity>();

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
+import { agencyManagerGuard } from './features/agency-management/guards/agency-manager.guard';
 
 export const routes: Routes = [
   {
@@ -105,9 +106,74 @@ export const routes: Routes = [
     ],
   },
   {
+    // Espace de gestion de l'agence (UC26), réservé à l'agent gestionnaire.
+    path: 'agency',
+    canActivate: [agencyManagerGuard],
+    loadComponent: () =>
+      import('./layout/agency-management-layout/agency-management-layout.component').then(
+        (m) => m.AgencyManagementLayoutComponent,
+      ),
+    children: [
+      {
+        path: '',
+        redirectTo: 'information',
+        pathMatch: 'full',
+      },
+      {
+        path: 'information',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-information/agency-information-page.component').then(
+            (m) => m.AgencyInformationPageComponent,
+          ),
+      },
+      {
+        path: 'properties',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-listings/agency-listings-page.component').then(
+            (m) => m.AgencyListingsPageComponent,
+          ),
+      },
+      {
+        path: 'appointments',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-appointments/agency-appointments-page.component').then(
+            (m) => m.AgencyAppointmentsPageComponent,
+          ),
+      },
+      {
+        path: 'team',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-team/agency-team-page.component').then(
+            (m) => m.AgencyTeamPageComponent,
+          ),
+      },
+      {
+        path: 'reviews',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-reviews/agency-reviews-page.component').then(
+            (m) => m.AgencyReviewsPageComponent,
+          ),
+      },
+      {
+        path: 'subscription',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-subscription/agency-subscription-page.component').then(
+            (m) => m.AgencySubscriptionPageComponent,
+          ),
+      },
+    ],
+  },
+  {
     path: '',
     component: MainLayoutComponent,
     children: [
+      {
+        path: 'agency-access-denied',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-access-denied/agency-access-denied-page.component').then(
+            (m) => m.AgencyAccessDeniedPageComponent,
+          ),
+      },
       {
         path: '',
         loadComponent: () =>

@@ -1,0 +1,94 @@
+<th class="listing-row__cell listing-row__cell--property" scope="row">
+  <div class="listing-row__property">
+    <span class="listing-row__photo">
+      @if (imageSrc(); as src) {
+        <img [src]="src" alt="" />
+      }
+    </span>
+    <span class="listing-row__identity">
+      <span class="listing-row__title">{{ listing().title || ('agencyManagement.listings.untitled' | translate) }}</span>
+      <span class="listing-row__meta">
+        <span class="listing-row__reference">{{ 'agencyManagement.listings.reference' | translate: { id: listing().id } }}</span>
+        @if (location()) {
+          <span aria-hidden="true">·</span>
+          <span class="listing-row__location">
+            <img src="icons/agency-listings/location.svg" alt="" width="8.66667" height="10.8333" />
+            {{ location() }}
+          </span>
+        }
+      </span>
+    </span>
+  </div>
+</th>
+
+<td class="listing-row__cell listing-row__cell--price">
+  @if (price(); as amount) {
+    <span class="listing-row__price">
+      {{ amount }}
+      @if (rental()) {
+        <span class="listing-row__price-unit">{{ 'agencyManagement.listings.perMonth' | translate }}</span>
+      }
+    </span>
+    @if (squareMeterPrice(); as perSquareMeter) {
+      <span class="listing-row__price-detail">{{ 'agencyManagement.listings.perSquareMeter' | translate: { value: perSquareMeter } }}</span>
+    }
+  } @else {
+    <span class="listing-row__missing">{{ 'agencyManagement.listings.noPrice' | translate }}</span>
+  }
+</td>
+
+<td class="listing-row__cell">
+  <span class="listing-row__publication" [class]="'listing-row__publication--' + publication().modifier">
+    <span class="listing-row__dot" aria-hidden="true"></span>
+    {{ publication().key | translate }}
+  </span>
+</td>
+
+<td class="listing-row__cell">
+  <span class="listing-row__state" [class]="'listing-row__state--' + commercial().modifier">{{ commercial().key | translate }}</span>
+</td>
+
+<td class="listing-row__cell">
+  <span class="listing-row__agent">
+    <app-avatar class="listing-row__avatar" [name]="agentName()" [initials]="agentInitials()" [imageSrc]="agentPhoto()" />
+    <span class="listing-row__agent-name">{{ agentName() }}</span>
+  </span>
+</td>
+
+<td class="listing-row__cell listing-row__cell--date">
+  {{ lastModified() ?? ('agencyManagement.listings.noDate' | translate) }}
+</td>
+
+<td class="listing-row__cell listing-row__cell--end">
+  <div class="listing-row__actions">
+    @if (listing().isOwnListing) {
+      <a
+        class="listing-row__manage"
+        [routerLink]="['/publier-un-bien']"
+        [queryParams]="{ draftId: listing().id }"
+        [attr.aria-label]="'agencyManagement.listings.actions.manage' | translate: { title: listing().title }"
+      >
+        {{ 'agencyManagement.listings.actions.manageShort' | translate }}
+      </a>
+    } @else {
+      <button
+        type="button"
+        class="listing-row__manage"
+        aria-disabled="true"
+        [attr.aria-label]="'agencyManagement.listings.actions.manageUnavailable' | translate: { name: agentName() }"
+        [title]="'agencyManagement.listings.actions.manageUnavailable' | translate: { name: agentName() }"
+      >
+        {{ 'agencyManagement.listings.actions.manageShort' | translate }}
+      </button>
+    }
+    @if (published()) {
+      <a
+        class="listing-row__view"
+        [routerLink]="['/properties', listing().id]"
+        [attr.aria-label]="'agencyManagement.listings.actions.view' | translate: { title: listing().title }"
+      >
+        <img src="icons/agency-team/view.svg" alt="" width="16.5" height="11.25" />
+      </a>
+    }
+  </div>
+</td>

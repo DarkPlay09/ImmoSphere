@@ -1,0 +1,139 @@
+<div class="agency-reviews">
+  <header class="agency-reviews__intro">
+    <h1>{{ 'agencyManagement.reviews.title' | translate }}</h1>
+    <p>{{ 'agencyManagement.reviews.description' | translate }}</p>
+  </header>
+
+  @if (lastPage(); as page) {
+    <app-agency-reviews-summary [summary]="page" />
+  }
+
+  <div class="agency-reviews__feedback" aria-live="polite">
+    @if (feedbackKey(); as key) {
+      <app-alert [titleKey]="key" tone="success" />
+    }
+  </div>
+
+  <div class="agency-reviews__toolbar">
+    <div
+      class="agency-reviews__tabs"
+      role="tablist"
+      [attr.aria-label]="'agencyManagement.reviews.tabs.label' | translate"
+    >
+      @for (tab of statusTabs; track tab.value) {
+        <button
+          type="button"
+          role="tab"
+          class="agency-reviews__tab"
+          [class.agency-reviews__tab--active]="status() === tab.value"
+          [attr.aria-selected]="status() === tab.value"
+          (click)="selectStatus(tab.value)"
+        >
+          <span>{{ tab.labelKey | translate }}</span>
+          @if (tabCount(tab.value); as count) {
+            <span
+              class="agency-reviews__tab-count"
+              [class.agency-reviews__tab-count--active]="status() === tab.value"
+              [class.agency-reviews__tab-count--highlight]="status() !== tab.value && tab.value === 'sans_reponse' && count > 0"
+            >
+              {{ count }}
+            </span>
+          } @else if (lastPage() !== null) {
+            <span
+              class="agency-reviews__tab-count"
+              [class.agency-reviews__tab-count--active]="status() === tab.value"
+            >
+              0
+            </span>
+          }
+        </button>
+      }
+    </div>
+
+    <div class="agency-reviews__controls" role="search">
+      <div class="agency-reviews__search">
+        <label class="agency-reviews__sr-only" for="agency-reviews-search">{{ 'agencyManagement.reviews.toolbar.searchLabel' | translate }}</label>
+        <img class="agency-reviews__search-icon" src="icons/agency-reviews/search.svg" alt="" width="13.5" height="13.5" />
+        <input
+          id="agency-reviews-search"
+          class="agency-reviews__input"
+          type="search"
+          autocomplete="off"
+          [value]="queryText()"
+          [placeholder]="'agencyManagement.reviews.toolbar.searchPlaceholder' | translate"
+          (input)="onQueryInput($event)"
+        />
+      </div>
+      <!-- Seul le tri « Plus récents » apparaît dans la maquette : c'est l'ordre renvoyé par l'API. -->
+      <div class="agency-reviews__sort">
+        <label class="agency-reviews__sr-only" for="agency-reviews-sort">{{ 'agencyManagement.reviews.toolbar.sortLabel' | translate }}</label>
+        <select id="agency-reviews-sort" class="agency-reviews__select">
+          <option value="recent">{{ 'agencyManagement.reviews.toolbar.sortRecent' | translate }}</option>
+        </select>
+        <img class="agency-reviews__chevron" src="icons/agency-reviews/chevron-down.svg" alt="" width="9" height="5.55" />
+      </div>
+    </div>
+  </div>
+
+  <section
+    class="agency-reviews__results"
+    aria-live="polite"
+    [attr.aria-busy]="loading() || loadingMore()"
+    [attr.aria-label]="'agencyManagement.reviews.list.label' | translate"
+  >
+    @if (loading()) {
+      <app-loading-state labelKey="agencyManagement.reviews.loading" [compact]="true" />
+    } @else if (errorKey(); as key) {
+      <div class="agency-reviews__error">
+        <app-alert [titleKey]="key" tone="danger" />
+        <button type="button" class="agency-reviews__button" (click)="retry()">
+          {{ 'agencyManagement.reviews.retry' | translate }}
+        </button>
+      </div>
+    } @else if (reviews().length === 0) {
+      <app-empty-state [titleKey]="emptyKeys().title" [descriptionKey]="emptyKeys().description" [compact]="true" />
+    } @else {
+      <ul class="agency-reviews__list">
+        @for (review of reviews(); track review.id) {
+          <li>
+            <app-agency-review-card [review]="review" (replyRequested)="openReplyDialog($event)" />
+          </li>
+        }
+      </ul>
+
+      <p class="agency-reviews__status">
+        {{ shownKey() | translate: { shown: reviews().length, total: lastPage()?.resultCount } }}
+      </p>
+
+      @if (loadMoreError()) {
+        <div class="agency-reviews__error" role="alert">
+          <p>{{ 'agencyManagement.reviews.list.loadMoreError' | translate }}</p>
+          <button type="button" class="agency-reviews__button" (click)="loadMore()">
+            {{ 'agencyManagement.reviews.retry' | translate }}
+          </button>
+        </div>
+      } @else if (hasMore()) {
+        <button
+          type="button"
+          class="agency-reviews__button agency-reviews__more"
+          [attr.aria-disabled]="loadingMore()"
+          (click)="loadMore()"
+        >
+          {{ (loadingMore() ? 'agencyManagement.reviews.list.loadingMore' : 'agencyManagement.reviews.list.loadMore') | translate }}
+        </button>
+      }
+    }
+  </section>
+
+  @if (activeReview(); as review) {
+    <app-agency-review-reply-dialog
+      [review]="review"
+      [agencyName]="agencyName()"
+      [managerName]="managerName()"
+      (closed)="closeReplyDialog()"
+      (saved)="onReplySaved($event)"
+      (unavailable)="onReviewListStale()"
+      (conflict)="onReviewListStale()"
+    />
+  }
+</div>

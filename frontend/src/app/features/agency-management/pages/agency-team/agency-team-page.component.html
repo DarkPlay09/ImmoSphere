@@ -1,0 +1,97 @@
+<div class="agency-team">
+  <header class="agency-team__header">
+    <div class="agency-team__intro">
+      <h1>{{ 'agencyManagement.team.title' | translate }}</h1>
+      <p>{{ 'agencyManagement.team.description' | translate: { name: agencyName() } }}</p>
+    </div>
+    <button #addButton type="button" class="agency-team__add" (click)="openAddDialog()">
+      <img src="icons/agency-team/add-agent.svg" alt="" width="16.6667" height="16.6667" />
+      {{ 'agencyManagement.team.add' | translate }}
+    </button>
+  </header>
+
+  <section class="agency-team__card">
+    <app-agency-team-toolbar
+      [query]="queryText()"
+      [role]="filters().role"
+      (queryChange)="onQueryChange($event)"
+      (roleChange)="onRoleChange($event)"
+    />
+
+    <div class="agency-team__results" aria-live="polite" [attr.aria-busy]="loading()">
+      @if (loading()) {
+        <app-loading-state labelKey="agencyManagement.team.loading" [compact]="true" />
+      } @else if (errorKey(); as key) {
+        <div class="agency-team__error">
+          <app-alert [titleKey]="key" tone="danger" />
+          <button type="button" class="agency-team__retry" (click)="retry()">
+            {{ 'agencyManagement.team.retry' | translate }}
+          </button>
+        </div>
+      } @else if (members().length === 0) {
+        <app-empty-state [titleKey]="emptyKeys().title" [descriptionKey]="emptyKeys().description" [compact]="true" />
+      } @else {
+        <div class="agency-team__scroll" role="region" tabindex="0" [attr.aria-label]="'agencyManagement.team.tableLabel' | translate">
+          <table class="agency-team__table">
+            <caption class="agency-team__sr-only">{{ 'agencyManagement.team.tableLabel' | translate }}</caption>
+            <colgroup>
+              <col class="agency-team__col--member" />
+              <col class="agency-team__col--contact" />
+              <col class="agency-team__col--role" />
+              <col class="agency-team__col--properties" />
+              <col class="agency-team__col--status" />
+              <col class="agency-team__col--actions" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'agencyManagement.team.columns.member' | translate }}</th>
+                <th scope="col">{{ 'agencyManagement.team.columns.contact' | translate }}</th>
+                <th scope="col" class="agency-team__th--center">{{ 'agencyManagement.team.columns.role' | translate }}</th>
+                <th scope="col" class="agency-team__th--center">{{ 'agencyManagement.team.columns.properties' | translate }}</th>
+                <th scope="col">{{ 'agencyManagement.team.columns.status' | translate }}</th>
+                <th scope="col" class="agency-team__th--end">{{ 'agencyManagement.team.columns.actions' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (member of members(); track member.id) {
+                <tr
+                  app-agency-team-row
+                  [member]="member"
+                  [removable]="isRemovable(member)"
+                  (removeRequested)="askRemoval($event)"
+                ></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </section>
+</div>
+
+<p class="agency-team__sr-only" aria-live="polite">
+  @if (announcement(); as message) {
+    {{ message.key | translate: message.params }}
+  }
+</p>
+
+@if (addDialogOpen()) {
+  <app-agency-add-agent-dialog [agencyName]="agencyName()" (closed)="closeAddDialog()" (added)="onAgentAdded($event)" />
+}
+
+<app-confirm-dialog
+  variant="danger"
+  titleKey="agencyManagement.removeAgent.title"
+  descriptionKey="agencyManagement.removeAgent.description"
+  confirmLabelKey="agencyManagement.removeAgent.confirm"
+  loadingLabelKey="agencyManagement.removeAgent.removing"
+  [open]="memberToRemove() !== null"
+  [descriptionParams]="removalParams()"
+  [loading]="removing()"
+  (confirmed)="confirmRemoval()"
+  (cancelled)="cancelRemoval()"
+>
+  @if (removeErrorKey(); as key) {
+    <app-alert [titleKey]="key" tone="danger" role="alert" />
+  }
+</app-confirm-dialog>
