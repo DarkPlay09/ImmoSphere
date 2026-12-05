@@ -29,6 +29,18 @@ public sealed class NotificationEquipeAgenceServiceTest
         Assert.Contains("&lt;b&gt;Immo&lt;/b&gt;", email.Contenu!);
     }
 
+    [TestMethod]
+    public async Task PromotionEmailShouldBeSentAndItsFailureNotPropagated()
+    {
+        var email = new FakeEmailService { Erreur = new InvalidOperationException() };
+        var service = new NotificationEquipeAgenceService(email, NullLogger<NotificationEquipeAgenceService>.Instance);
+
+        await service.NotifierPromotionGestionnaireAsync("claire@example.test", "Claire", "Immo Meuse");
+
+        Assert.AreEqual("claire@example.test", email.Destinataire);
+        Assert.Contains("gestionnaire", email.Contenu!);
+    }
+
     private sealed class FakeEmailService : IEmailService
     {
         public Exception? Erreur { get; init; }
