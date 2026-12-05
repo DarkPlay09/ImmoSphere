@@ -83,7 +83,9 @@
     <app-agency-team-row-menu
       [memberName]="fullName()"
       [removable]="removable()"
+      [promotable]="!isManager()"
       (removeRequested)="removeRequested.emit(member())"
+      (promoteRequested)="promoteRequested.emit(member())"
     />
   </div>
 </td>

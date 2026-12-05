@@ -2187,6 +2187,22 @@
         "AGENT_NOT_FOUND": "Cet agent ne fait plus partie de l’équipe."
       }
     },
+    "promoteManager": {
+      "menuItem": "Définir comme gestionnaire",
+      "alreadyManagerHint": "Cet agent est déjà gestionnaire de l’agence.",
+      "title": "Définir comme gestionnaire ?",
+      "description": "{{name}} deviendra agent gestionnaire de {{agency}}. Il pourra gérer le profil de l’agence, son équipe, ses annonces, ses rendez-vous, ses avis et son abonnement. Il sera prévenu par e-mail.",
+      "confirm": "Définir comme gestionnaire",
+      "retry": "Réessayer",
+      "promoting": "Enregistrement en cours...",
+      "success": "{{name}} est maintenant agent gestionnaire de l’agence.",
+      "errors": {
+        "AGENT_NOT_FOUND": "Cet agent n’est plus dans votre équipe.",
+        "AGENT_ALREADY_MANAGER": "Cet agent est déjà gestionnaire de l’agence.",
+        "network": "Connexion au serveur impossible. Vérifiez votre connexion, puis réessayez.",
+        "server": "L’opération a échoué. Réessayez."
+      }
+    },
     "listings": {
       "title": "Mes annonces",
       "description": "Consultez, publiez et gérez les annonces immobilières de votre agence.",

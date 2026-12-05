@@ -2183,6 +2183,22 @@
         "AGENT_NOT_FOUND": "Deze makelaar maakt geen deel meer uit van het team."
       }
     },
+    "promoteManager": {
+      "menuItem": "Als beheerder aanstellen",
+      "alreadyManagerHint": "Deze makelaar is al beheerder van het kantoor.",
+      "title": "Als beheerder aanstellen?",
+      "description": "{{name}} wordt beherende makelaar van {{agency}}. De persoon kan dan het profiel, het team, de advertenties, de afspraken, de beoordelingen en het abonnement van het kantoor beheren. De persoon wordt per e-mail verwittigd.",
+      "confirm": "Als beheerder aanstellen",
+      "retry": "Opnieuw proberen",
+      "promoting": "Bezig met opslaan...",
+      "success": "{{name}} is nu beherende makelaar van het kantoor.",
+      "errors": {
+        "AGENT_NOT_FOUND": "Deze makelaar maakt geen deel meer uit van uw team.",
+        "AGENT_ALREADY_MANAGER": "Deze makelaar is al beheerder van het kantoor.",
+        "network": "Geen verbinding met de server. Controleer uw verbinding en probeer opnieuw.",
+        "server": "De bewerking is mislukt. Probeer opnieuw."
+      }
+    },
     "listings": {
       "title": "Mijn advertenties",
       "description": "Bekijk, publiceer en beheer de vastgoedadvertenties van uw agentschap.",

@@ -2183,6 +2183,22 @@
         "AGENT_NOT_FOUND": "This agent is no longer part of the team."
       }
     },
+    "promoteManager": {
+      "menuItem": "Set as manager",
+      "alreadyManagerHint": "This agent is already a manager of the agency.",
+      "title": "Set as manager?",
+      "description": "{{name}} will become a managing agent of {{agency}}. They will be able to manage the agency’s profile, team, listings, appointments, reviews and subscription. They will be notified by email.",
+      "confirm": "Set as manager",
+      "retry": "Try again",
+      "promoting": "Saving...",
+      "success": "{{name}} is now a managing agent of the agency.",
+      "errors": {
+        "AGENT_NOT_FOUND": "This agent is no longer in your team.",
+        "AGENT_ALREADY_MANAGER": "This agent is already a manager of the agency.",
+        "network": "Cannot reach the server. Check your connection, then try again.",
+        "server": "The operation failed. Please try again."
+      }
+    },
     "listings": {
       "title": "My listings",
       "description": "View, publish and manage your agency's property listings.",

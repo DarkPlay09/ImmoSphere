@@ -9,6 +9,7 @@ import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/con
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
 import { AgencyAddAgentDialogComponent } from '../../components/agency-add-agent-dialog/agency-add-agent-dialog.component';
+import { AgencyPromoteManagerDialogComponent } from '../../components/agency-promote-manager-dialog/agency-promote-manager-dialog.component';
 import { AgencyTeamRowComponent } from '../../components/agency-team-row/agency-team-row.component';
 import { AgencyTeamToolbarComponent } from '../../components/agency-team-toolbar/agency-team-toolbar.component';
 import { AgencyProfileStore } from '../../data-access/agency-profile.store';
@@ -23,7 +24,7 @@ export const TEAM_SEARCH_DEBOUNCE_MS = 300;
 
 type TeamResult = { members: AgencyTeamMember[] } | { errorKey: string };
 
-/** Message annoncé aux lecteurs d'écran après un ajout ou un retrait. */
+/** Message annoncé aux lecteurs d'écran après un ajout, un retrait ou une promotion. */
 interface TeamAnnouncement {
   key: string;
   params: Record<string, string>;
@@ -31,7 +32,8 @@ interface TeamAnnouncement {
 
 /**
  * Équipe de l'agence (UC26, US 26.2) : agents de l'agence du gestionnaire, recherche et filtre de rôle
- * traités par l'API. « Ajouter un agent » et « Retirer de l'équipe » (UC27) modifient l'équipe puis rechargent la liste.
+ * traités par l'API. « Ajouter un agent », « Retirer de l'équipe » et « Définir comme gestionnaire » (UC27)
+ * modifient l'équipe puis rechargent la liste.
  */
 @Component({
   selector: 'app-agency-team-page',
@@ -43,6 +45,7 @@ interface TeamAnnouncement {
     LoadingStateComponent,
     ConfirmDialogComponent,
     AgencyAddAgentDialogComponent,
+    AgencyPromoteManagerDialogComponent,
     AgencyTeamRowComponent,
     AgencyTeamToolbarComponent,
   ],
@@ -71,6 +74,7 @@ export class AgencyTeamPageComponent {
   readonly memberToRemove = signal<AgencyTeamMember | null>(null);
   readonly removing = signal(false);
   readonly removeErrorKey = signal<string | null>(null);
+  readonly memberToPromote = signal<AgencyTeamMember | null>(null);
   readonly announcement = signal<TeamAnnouncement | null>(null);
   readonly removalParams = computed(() => {
     const member = this.memberToRemove();
@@ -165,6 +169,21 @@ export class AgencyTeamPageComponent {
           this.removeErrorKey.set(removeErrorKey(error));
         },
       });
+  }
+
+  askPromotion(member: AgencyTeamMember): void {
+    this.announcement.set(null);
+    this.memberToPromote.set(member);
+  }
+
+  cancelPromotion(): void {
+    this.memberToPromote.set(null);
+  }
+
+  onManagerPromoted(member: AgencyTeamMember): void {
+    this.memberToPromote.set(null);
+    this.announce('agencyManagement.promoteManager.success', member);
+    this.retry();
   }
 
   private announce(key: string, member: AgencyTeamMember): void {

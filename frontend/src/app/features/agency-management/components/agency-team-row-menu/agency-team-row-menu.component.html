@@ -12,6 +12,7 @@
 </button>
 @if (open()) {
   <div
+    #list
     class="row-menu__list"
     role="menu"
     [id]="menuId"
@@ -21,6 +22,21 @@
   >
     <button
       #firstItem
+      type="button"
+      role="menuitem"
+      class="row-menu__item"
+      [attr.aria-disabled]="!promotable()"
+      [attr.aria-describedby]="promotable() ? null : menuId + '-manager'"
+      (click)="promote()"
+    >
+      {{ 'agencyManagement.promoteManager.menuItem' | translate }}
+    </button>
+    @if (!promotable()) {
+      <p class="row-menu__note" [id]="menuId + '-manager'">
+        {{ 'agencyManagement.promoteManager.alreadyManagerHint' | translate }}
+      </p>
+    }
+    <button
       type="button"
       role="menuitem"
       class="row-menu__item row-menu__item--danger"

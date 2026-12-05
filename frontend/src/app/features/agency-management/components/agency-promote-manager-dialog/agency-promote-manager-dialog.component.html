@@ -1,0 +1,17 @@
+<app-confirm-dialog
+  variant="primary"
+  titleKey="agencyManagement.promoteManager.title"
+  descriptionKey="agencyManagement.promoteManager.description"
+  loadingLabelKey="agencyManagement.promoteManager.promoting"
+  [confirmLabelKey]="confirmLabelKey()"
+  [open]="member() !== null"
+  [descriptionParams]="descriptionParams()"
+  [loading]="promoting()"
+  [confirmDisabled]="confirmDisabled()"
+  (confirmed)="confirm()"
+  (cancelled)="cancel()"
+>
+  @if (failure(); as current) {
+    <app-alert [titleKey]="current.messageKey" tone="danger" role="alert" />
+  }
+</app-confirm-dialog>
