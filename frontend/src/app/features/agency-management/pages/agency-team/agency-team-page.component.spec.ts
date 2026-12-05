@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 
@@ -48,7 +49,7 @@ describe('AgencyTeamPageComponent', () => {
     api = { getTeam: vi.fn(() => of([MANAGER, AGENT])) };
     TestBed.configureTestingModule({
       imports: [AgencyTeamPageComponent],
-      providers: [provideTranslateService(), { provide: AgencyTeamService, useValue: api }],
+      providers: [provideTranslateService(), provideRouter([]), { provide: AgencyTeamService, useValue: api }],
     });
     fixture = TestBed.createComponent(AgencyTeamPageComponent);
   });
@@ -65,6 +66,18 @@ describe('AgencyTeamPageComponent', () => {
     expect(rows()[0].textContent).toContain('Noah Lambert');
     expect(rows()[0].textContent).toContain('noah.lambert@example.test');
     expect(rows()[1].querySelector('th')?.textContent).toContain('Claire Renard');
+  });
+
+  it('relie la pastille « N biens » aux annonces de l’agent, sauf sans bien', async () => {
+    api.getTeam.mockReturnValue(of([MANAGER, { ...AGENT, assignedPropertiesCount: 0 }]));
+
+    await render();
+
+    const link = rows()[0].querySelector<HTMLAnchorElement>('a.team-row__properties');
+    expect(link?.getAttribute('href')).toBe('/agency/properties?agent=8');
+    expect(link?.getAttribute('aria-label')).toBe('agencyManagement.team.properties.link');
+    expect(rows()[1].querySelector('a.team-row__properties')).toBeNull();
+    expect(rows()[1].querySelector('.team-row__properties')).not.toBeNull();
   });
 
   it('n’interroge l’API qu’après le délai de saisie, avec la recherche', async () => {
