@@ -1,0 +1,212 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { provideTranslateService } from '@ngx-translate/core';
+import { of, throwError } from 'rxjs';
+
+import { AgencyListingsOptionsService } from '../../data-access/agency-listings-options.service';
+import { AgencyListingsService } from '../../data-access/agency-listings.service';
+import { AgencyListing, AgencyListingsFilters, AgencyListingsPage } from '../../models/agency-listings.model';
+import { AgencyListingsPageComponent } from './agency-listings-page.component';
+import { listingLocation, pageRange, pricePerSquareMeter } from './agency-listings-view';
+
+const OWN_LISTING: AgencyListing = {
+  id: 25,
+  title: 'Villa au bord de l’eau',
+  imageUrl: null,
+  street: 'Quai de la Meuse',
+  postalCode: '4000',
+  city: 'Liège',
+  price: 285000,
+  livingArea: 115,
+  transactionType: 'Vente',
+  publicationStatus: 'Publiee',
+  commercialStatus: 'Disponible',
+  archived: false,
+  lastModifiedUtc: '2026-10-14T08:00:00Z',
+  agent: { id: 8, firstName: 'Noah', lastName: 'Lambert', photoUrl: null },
+  isOwnListing: true,
+};
+
+const COLLEAGUE_LISTING: AgencyListing = {
+  ...OWN_LISTING,
+  id: 31,
+  title: 'Duplex avec terrasse',
+  price: 1150,
+  transactionType: 'Location',
+  publicationStatus: 'Brouillon',
+  commercialStatus: null,
+  agent: { id: 11, firstName: 'Claire', lastName: 'Renard', photoUrl: null },
+  isOwnListing: false,
+};
+
+const PAGE: AgencyListingsPage = {
+  items: [OWN_LISTING, COLLEAGUE_LISTING],
+  total: 2,
+  page: 1,
+  pageSize: 10,
+  counts: { all: 2, published: 1, drafts: 1, withdrawn: 0, archived: 0 },
+  indicators: { active: 1, underOption: 0, drafts: 1, soldThisQuarter: 0 },
+};
+
+const EMPTY_PAGE: AgencyListingsPage = { ...PAGE, items: [], total: 0 };
+
+describe('AgencyListingsPageComponent', () => {
+  let harness: RouterTestingHarness;
+  let api: { getListings: ReturnType<typeof vi.fn> };
+
+  const element = (): HTMLElement => harness.routeNativeElement as HTMLElement;
+  const rows = (): HTMLTableRowElement[] => Array.from(element().querySelectorAll<HTMLTableRowElement>('tbody tr'));
+  const lastFilters = (): AgencyListingsFilters => api.getListings.mock.calls.at(-1)![0] as AgencyListingsFilters;
+  const open = async (url = '/agency/properties'): Promise<void> => {
+    harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(url, AgencyListingsPageComponent);
+    harness.detectChanges();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+  };
+  const choose = async (selector: string, value: string): Promise<void> => {
+    const select = element().querySelector<HTMLSelectElement>(selector)!;
+    select.value = value;
+    select.dispatchEvent(new Event('change'));
+    harness.detectChanges();
+    await harness.fixture.whenStable();
+  };
+
+  beforeEach(() => {
+    api = { getListings: vi.fn(() => of(PAGE)) };
+    const options = {
+      getOptions: () =>
+        of({
+          agents: [
+            { id: 8, label: 'Noah Lambert' },
+            { id: 11, label: 'Claire Renard' },
+          ],
+          transactionTypes: [{ id: 1, label: 'Vente' }],
+          propertyTypes: [{ id: 2, label: 'Maison' }],
+        }),
+    };
+    TestBed.configureTestingModule({
+      providers: [
+        provideTranslateService(),
+        provideRouter([{ path: 'agency/properties', component: AgencyListingsPageComponent }]),
+        { provide: AgencyListingsService, useValue: api },
+        { provide: AgencyListingsOptionsService, useValue: options },
+      ],
+    });
+  });
+
+  it('affiche les annonces de l’agence avec leur agent responsable', async () => {
+    await open();
+
+    expect(lastFilters()).toEqual({
+      query: '',
+      tab: null,
+      agentId: null,
+      transactionTypeId: null,
+      propertyTypeId: null,
+      sort: 'RECENTES',
+      page: 1,
+    });
+    expect(rows().length).toBe(2);
+    expect(rows()[0].textContent).toContain('Villa au bord de l’eau');
+    expect(rows()[0].textContent).toContain('Noah Lambert');
+    expect(rows()[1].textContent).toContain('Claire Renard');
+    expect(rows()[1].textContent).toContain('agencyManagement.listings.perMonth');
+  });
+
+  it('applique le filtre par agent reçu dans l’adresse (lien de la page Équipe)', async () => {
+    await open('/agency/properties?agent=11');
+
+    expect(lastFilters().agentId).toBe(11);
+    expect(element().querySelector<HTMLSelectElement>('#agency-listings-agent')!.value).toBe('11');
+
+    await harness.navigateByUrl('/agency/properties', AgencyListingsPageComponent);
+    harness.detectChanges();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+
+    expect(lastFilters().agentId).toBeNull();
+    expect(element().querySelector<HTMLSelectElement>('#agency-listings-agent')!.value).toBe('');
+  });
+
+  it('filtre par agent et revient à la première page', async () => {
+    api.getListings.mockReturnValue(of({ ...PAGE, total: 25 }));
+    await open();
+    element().querySelectorAll<HTMLButtonElement>('.listings-pagination__button--page')[1].click();
+    harness.detectChanges();
+    expect(lastFilters().page).toBe(2);
+
+    await choose('#agency-listings-agent', '11');
+
+    expect(lastFilters()).toEqual(expect.objectContaining({ agentId: 11, page: 1 }));
+  });
+
+  it('change d’onglet et de tri', async () => {
+    await open();
+    const tabs = element().querySelectorAll<HTMLButtonElement>('.listings-filters__tab');
+
+    tabs[2].click();
+    await choose('#agency-listings-sort', 'PRIX_DECROISSANT');
+
+    expect(lastFilters()).toEqual(expect.objectContaining({ tab: 'BROUILLON', sort: 'PRIX_DECROISSANT' }));
+    expect(tabs[2].getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('affiche l’état vide quand l’agence n’a aucune annonce, et « aucun résultat » avec un filtre', async () => {
+    api.getListings.mockReturnValue(of(EMPTY_PAGE));
+
+    await open();
+    expect(element().querySelector('table')).toBeNull();
+    expect(element().textContent).toContain('agencyManagement.listings.empty.title');
+
+    await choose('#agency-listings-agent', '8');
+    harness.detectChanges();
+    expect(element().textContent).toContain('agencyManagement.listings.noResult.title');
+  });
+
+  it('affiche l’erreur puis recharge avec « Réessayer »', async () => {
+    api.getListings.mockReturnValueOnce(throwError(() => new HttpErrorResponse({ status: 500 })));
+
+    await open();
+    expect(element().textContent).toContain('agencyManagement.listings.errors.load');
+
+    element().querySelector<HTMLButtonElement>('.agency-listings__retry')!.click();
+    harness.detectChanges();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+
+    expect(api.getListings).toHaveBeenCalledTimes(2);
+    expect(rows().length).toBe(2);
+  });
+
+  it('ne permet de gérer que ses propres annonces', async () => {
+    await open();
+
+    const ownManage = rows()[0].querySelector<HTMLAnchorElement>('a.listing-row__manage');
+    const colleagueManage = rows()[1].querySelector<HTMLButtonElement>('button.listing-row__manage');
+    expect(ownManage?.getAttribute('href')).toBe('/publier-un-bien?draftId=25');
+    expect(colleagueManage?.getAttribute('aria-disabled')).toBe('true');
+    expect(rows()[0].querySelector('a.listing-row__view')?.getAttribute('href')).toBe('/properties/25');
+    expect(rows()[1].querySelector('a.listing-row__view')).toBeNull();
+  });
+});
+
+describe('agency-listings-view', () => {
+  it('calcule le prix au m² d’une vente seulement', () => {
+    expect(pricePerSquareMeter(OWN_LISTING)).toBe(2478);
+    expect(pricePerSquareMeter(COLLEAGUE_LISTING)).toBeNull();
+    expect(pricePerSquareMeter({ ...OWN_LISTING, livingArea: null })).toBeNull();
+  });
+
+  it('compose l’adresse comme la maquette, sans rue masquée', () => {
+    expect(listingLocation(OWN_LISTING)).toBe('Liège 4000 - Quai de la Meuse');
+    expect(listingLocation({ ...OWN_LISTING, street: null })).toBe('Liège 4000');
+  });
+
+  it('borne l’intervalle affiché à la dernière page', () => {
+    expect(pageRange(4, 10, 36)).toEqual({ from: 31, to: 36, total: 36 });
+    expect(pageRange(1, 10, 0)).toEqual({ from: 0, to: 0, total: 0 });
+  });
+});

@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 
@@ -49,6 +50,7 @@ describe('AgencyTeamPageComponent – retrait d’un agent', () => {
       imports: [AgencyTeamPageComponent],
       providers: [
         provideTranslateService(),
+        provideRouter([]),
         { provide: AgencyTeamService, useValue: team },
         { provide: AgencyTeamMembershipService, useValue: membership },
         { provide: AuthSessionService, useValue: { user: signal({ email: 'AGENT.demo@example.test' }) } },

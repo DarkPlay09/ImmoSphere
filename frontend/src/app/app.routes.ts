@@ -127,6 +127,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'properties',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-listings/agency-listings-page.component').then(
+            (m) => m.AgencyListingsPageComponent,
+          ),
+      },
+      {
         path: 'team',
         loadComponent: () =>
           import('./features/agency-management/pages/agency-team/agency-team-page.component').then(

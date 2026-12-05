@@ -1723,7 +1723,8 @@
       "properties": {
         "zero": "{{count}} bien",
         "one": "{{count}} bien",
-        "other": "{{count}} biens"
+        "other": "{{count}} biens",
+        "link": "Voir les annonces de {{name}} ({{count}})"
       },
       "status": {
         "ACTIF": "Actif",
@@ -2067,6 +2068,95 @@
         "CANNOT_REMOVE_SELF": "Vous ne pouvez pas vous retirer vous-même.",
         "AGENT_HAS_LISTINGS": "Cet agent a encore des annonces en cours (brouillons ou publiées) : il ne peut pas être retiré pour l’instant.",
         "AGENT_NOT_FOUND": "Cet agent ne fait plus partie de l’équipe."
+      }
+    },
+    "listings": {
+      "title": "Mes annonces",
+      "description": "Consultez, publiez et gérez les annonces immobilières de votre agence.",
+      "create": "Créer une annonce",
+      "stats": {
+        "active": "Annonces actives",
+        "underOption": "Sous option",
+        "drafts": "Brouillons en cours",
+        "soldThisQuarter": "Vendus ce trimestre"
+      },
+      "tabs": {
+        "label": "Filtrer par statut",
+        "ALL": "Toutes",
+        "PUBLIEE": "Publiées",
+        "BROUILLON": "Brouillons",
+        "RETIREE": "Retirées",
+        "ARCHIVEE": "Archivées"
+      },
+      "search": {
+        "label": "Rechercher une annonce",
+        "placeholder": "Rechercher une annonce, une adresse..."
+      },
+      "transactionFilter": {
+        "label": "Filtrer par type de transaction",
+        "all": "Toutes les transactions",
+        "option": "Transaction : {{value}}"
+      },
+      "typeFilter": {
+        "label": "Filtrer par type de bien",
+        "all": "Tous les types"
+      },
+      "agentFilter": {
+        "label": "Filtrer par agent responsable",
+        "all": "Tous les agents"
+      },
+      "sort": {
+        "label": "Trier les annonces",
+        "RECENTES": "Plus récentes",
+        "PRIX_CROISSANT": "Prix croissant",
+        "PRIX_DECROISSANT": "Prix décroissant"
+      },
+      "tableLabel": "Annonces de l’agence",
+      "columns": {
+        "property": "Bien immobilier",
+        "price": "Prix",
+        "publication": "Statut annonce",
+        "state": "État du bien",
+        "agent": "Agent responsable",
+        "modified": "Dernière modif.",
+        "actions": "Actions"
+      },
+      "reference": "Réf. {{id}}",
+      "untitled": "Annonce sans titre",
+      "perMonth": "/ mois",
+      "perSquareMeter": "{{value}}/m²",
+      "noPrice": "Prix non renseigné",
+      "noDate": "—",
+      "archived": "Archivé",
+      "actions": {
+        "manageShort": "Gérer",
+        "manage": "Gérer l’annonce « {{title}} »",
+        "manageUnavailable": "Gérer : bientôt disponible pour les annonces de {{name}}",
+        "view": "Voir le bien « {{title}} »"
+      },
+      "pagination": {
+        "label": "Pagination des annonces",
+        "before": "Affichage de",
+        "to": "à",
+        "of": "sur",
+        "after": "annonces",
+        "previous": "Précédent",
+        "next": "Suivant",
+        "page": "Page {{page}}"
+      },
+      "loading": "Chargement des annonces...",
+      "retry": "Réessayer",
+      "empty": {
+        "title": "Aucune annonce dans l’agence",
+        "description": "Les annonces des agents de votre agence apparaîtront ici."
+      },
+      "noResult": {
+        "title": "Aucun résultat",
+        "description": "Aucune annonce ne correspond à votre recherche ou aux filtres choisis."
+      },
+      "errors": {
+        "load": "Impossible de charger les annonces. Réessayez.",
+        "network": "Connexion au serveur impossible. Réessayez."
       }
     }
   }

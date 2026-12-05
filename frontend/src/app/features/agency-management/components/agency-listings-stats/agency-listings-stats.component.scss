@@ -1,0 +1,93 @@
+@use '../../styles/agency-form' as form;
+
+// Cartes d'indicateurs (maquette 336:428) : 4 colonnes séparées de 16 px, padding 16, rayon 12 ; une colonne en mobile (392:5146).
+$card-radius: 12px;
+$icon-size: 40px;
+$icon-backgrounds: (
+  active: rgba(233, 227, 202, 0.6),
+  underOption: #fdd7f7,
+  drafts: form.$readonly-background,
+  soldThisQuarter: form.$chip-background,
+);
+$value-colors: (
+  active: form.$text,
+  underOption: form.$primary,
+  drafts: form.$text-muted,
+  soldThisQuarter: form.$text,
+);
+
+.listings-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-radius: $card-radius;
+    background: #ffffff;
+    filter: drop-shadow(form.$card-shadow);
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__label {
+    color: form.$text-muted;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+  }
+
+  &__value {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+    letter-spacing: -0.24px;
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: $icon-size;
+    height: $icon-size;
+    border-radius: form.$radius;
+  }
+
+  @each $id, $background in $icon-backgrounds {
+    &__card--#{$id} &__icon {
+      background: $background;
+    }
+  }
+
+  @each $id, $color in $value-colors {
+    &__card--#{$id} &__value {
+      color: $color;
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  .listings-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .listings-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

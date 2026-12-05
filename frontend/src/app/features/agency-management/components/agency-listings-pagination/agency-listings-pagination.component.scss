@@ -1,0 +1,123 @@
+@use '../../styles/agency-form' as form;
+
+// Pagination (maquette 336:808) : boutons de 32 px, rayon 4, page courante #6c2d6b ; précédent inactif à 40 %.
+// Mobile (392:5526) : boutons blancs de 36 px, rayon 8, page courante #521453, flèches seules, sans résumé.
+$border: rgba(211, 194, 205, 0.3);
+$button-size: 32px;
+$button-radius: 4px;
+$mobile-button-size: 36px;
+$disabled-opacity: 0.4;
+
+.listings-pagination {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px 8px;
+  border-top: 1px solid $border;
+  background: #ffffff;
+
+  &__summary {
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+
+    strong {
+      color: form.$text;
+      font-weight: 600;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+
+  &__button {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    min-width: $button-size;
+    height: $button-size;
+    padding: 0 10px;
+    border: 0;
+    border-radius: $button-radius;
+    background: form.$readonly-background;
+    color: form.$text;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+    cursor: pointer;
+
+    &--page {
+      padding: 0;
+    }
+
+    &--step {
+      color: form.$text-muted;
+      font-weight: 600;
+    }
+
+    &--current {
+      background: form.$primary-container;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    &[aria-disabled='true'] {
+      opacity: $disabled-opacity;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__arrow-mobile {
+    display: none;
+
+    &--next {
+      transform: scaleX(-1);
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .listings-pagination {
+    justify-content: flex-end;
+  }
+
+  .listings-pagination__summary,
+  .listings-pagination__step-label,
+  .listings-pagination__arrow {
+    display: none;
+  }
+
+  .listings-pagination__arrow-mobile {
+    display: block;
+  }
+
+  .listings-pagination__button {
+    min-width: $mobile-button-size;
+    height: $mobile-button-size;
+    padding: 0;
+    border-radius: form.$radius;
+    background: #ffffff;
+    font-size: 13px;
+    letter-spacing: 0.13px;
+  }
+
+  .listings-pagination__button--current {
+    background: form.$primary;
+    filter: drop-shadow(form.$card-shadow);
+  }
+}

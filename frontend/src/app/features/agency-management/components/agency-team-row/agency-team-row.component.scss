@@ -123,6 +123,18 @@ $pending-dot: #81737d;
     line-height: 18px;
     letter-spacing: 0.13px;
     text-align: center;
+
+    &--link {
+      text-decoration: none;
+
+      &:hover {
+        background: form.$readonly-background;
+      }
+
+      &:focus-visible {
+        @include form.focus-ring;
+      }
+    }
   }
 
   // Statut : pastille sable avec un point violet de 6 px.
