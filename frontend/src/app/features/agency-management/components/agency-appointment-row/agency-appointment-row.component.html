@@ -1,0 +1,67 @@
+<th class="appointment-row__cell appointment-row__cell--property" scope="row">
+  <div class="appointment-row__property">
+    <span class="appointment-row__photo">
+      @if (imageSrc(); as src) {
+        <img [src]="src" alt="" />
+      }
+    </span>
+    <span class="appointment-row__identity">
+      <span class="appointment-row__title">
+        {{ appointment().property.title || ('agencyManagement.appointments.untitledProperty' | translate) }}
+      </span>
+      @if (subtitle()) {
+        <span class="appointment-row__subtitle">{{ subtitle() }}</span>
+      }
+    </span>
+  </div>
+</th>
+
+<td class="appointment-row__cell appointment-row__cell--center">
+  <span class="appointment-row__visitor">{{ clientName() }}</span>
+</td>
+
+<td class="appointment-row__cell appointment-row__cell--center">
+  <span class="appointment-row__date">{{ shortDate() }}</span>
+  <span class="appointment-row__time">{{ timeRange() }}</span>
+</td>
+
+<td class="appointment-row__cell appointment-row__cell--center">
+  <span class="appointment-row__agent">{{ agentName() }}</span>
+</td>
+
+<td class="appointment-row__cell appointment-row__cell--center">
+  <span class="appointment-row__status" [class]="'appointment-row__status--' + badge().modifier">
+    <span class="appointment-row__dot" aria-hidden="true"></span>
+    {{ badge().key | translate }}
+  </span>
+</td>
+
+<td class="appointment-row__cell appointment-row__cell--end">
+  <div class="appointment-row__actions">
+    <button
+      type="button"
+      class="appointment-row__action appointment-row__action--detail"
+      (click)="inspect.emit(appointment())"
+    >
+      {{ 'agencyManagement.appointments.actions.detail' | translate }}
+    </button>
+    <button
+      type="button"
+      class="appointment-row__action appointment-row__action--muted"
+      aria-disabled="true"
+      [attr.aria-label]="'agencyManagement.appointments.actions.rescheduleUnavailable' | translate"
+      [title]="'agencyManagement.appointments.actions.rescheduleUnavailable' | translate"
+    >
+      {{ 'agencyManagement.appointments.actions.reschedule' | translate }}
+    </button>
+    <button
+      type="button"
+      class="appointment-row__action appointment-row__action--icon"
+      aria-disabled="true"
+      [attr.aria-label]="'agencyManagement.appointments.actions.cancelUnavailable' | translate"
+      [title]="'agencyManagement.appointments.actions.cancelUnavailable' | translate"
+    >
+      <img src="icons/agency-appointments/cancel.svg" alt="" width="10.5" height="10.5" />
+    </button>
+  </div>
+</td>

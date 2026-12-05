@@ -2271,6 +2271,153 @@
         "load": "De advertenties konden niet worden geladen. Probeer opnieuw.",
         "network": "Geen verbinding met de server. Probeer opnieuw."
       }
+    },
+    "appointments": {
+      "title": "Afspraken",
+      "description": "Bekijk bezoekaanvragen en organiseer de afspraken van uw kantoor.",
+      "untitledProperty": "Pand zonder titel",
+      "pebPrefix": "EPC",
+      "assignedAgent": "Toegewezen makelaar",
+      "weekSlots": "{{count}} tijdsloten deze week",
+      "tableLabel": "Afspraken van het kantoor",
+      "loading": "Afspraken worden geladen...",
+      "retry": "Opnieuw proberen",
+      "tabs": {
+        "label": "Afspraken filteren op status",
+        "pending": "Te behandelen",
+        "upcoming": "Aankomend",
+        "past": "Voorbij",
+        "cancelled": "Geannuleerd",
+        "refused": "Geweigerd"
+      },
+      "views": {
+        "label": "Weergavemodus",
+        "list": "Lijstweergave",
+        "calendar": "Kalenderweergave",
+        "calendarUnavailable": "De kalenderweergave is binnenkort beschikbaar."
+      },
+      "filters": {
+        "label": "Afspraakfilters",
+        "propertyLabel": "Filteren op pand",
+        "allProperties": "Alle panden ({{count}})",
+        "agentLabel": "Filteren op makelaar",
+        "allAgents": "Alle makelaars",
+        "periodLabel": "Filteren op periode",
+        "allPeriods": "Alle periodes",
+        "thisWeek": "Deze week",
+        "thisMonth": "Deze maand",
+        "nextMonth": "Volgende maand",
+        "searchLabel": "Zoek een pand of bezoeker",
+        "searchPlaceholder": "Zoek een pand, bezoeker...",
+        "activeSummaryPrefix": "Weergave van",
+        "activeSummarySuffix": "actieve tijdsloten",
+        "reset": "Filters resetten"
+      },
+      "sections": {
+        "priority": "Prioritaire bezoekaanvragen om te behandelen",
+        "upcoming": "Bevestigde aankomende bezoeken",
+        "past": "Voorbije bezoeken",
+        "cancelled": "Geannuleerde bezoeken",
+        "refused": "Geweigerde aanvragen"
+      },
+      "columns": {
+        "property": "Vastgoed",
+        "visitor": "Bezoeker",
+        "dateTime": "Datum & tijd",
+        "agent": "Verantwoordelijke makelaar",
+        "status": "Status",
+        "actions": "Acties"
+      },
+      "status": {
+        "pending": "In afwachting",
+        "confirmed": "Bevestigd",
+        "refused": "Geweigerd",
+        "cancelled": "Geannuleerd",
+        "past": "Voorbij",
+        "expired": "Verlopen"
+      },
+      "actions": {
+        "addAvailability": "+ Beschikbaarheden toevoegen",
+        "availabilityUnavailable": "Beschikbaarheidsbeheer is binnenkort beschikbaar in deze ruimte.",
+        "exportCsv": "CSV exporteren",
+        "exportUnavailable": "CSV-export is binnenkort beschikbaar.",
+        "confirm": "Bevestigen",
+        "refuse": "Weigeren",
+        "detail": "Details",
+        "reschedule": "Verplaatsen",
+        "rescheduleUnavailable": "Verplaatsen is beschikbaar vanuit de persoonlijke ruimte van de verantwoordelijke makelaar.",
+        "cancelUnavailable": "Annuleren is beschikbaar vanuit de persoonlijke ruimte van de verantwoordelijke makelaar.",
+        "viewProperty": "Pand bekijken",
+        "reservedToAgent": "Actie voorbehouden aan de verantwoordelijke makelaar ({{name}})."
+      },
+      "relative": {
+        "today": "Vandaag",
+        "tomorrow": "Morgen",
+        "inDays": "Over {{count}} dagen",
+        "past": "Tijdslot voorbij"
+      },
+      "pagination": {
+        "rowsPerPage": "Rijen per pagina:",
+        "pageOf": "Pagina {{page}} van {{totalPages}}",
+        "previous": "Vorige pagina",
+        "next": "Volgende pagina"
+      },
+      "drawer": {
+        "treatTitle": "Bezoekaanvraag behandelen",
+        "detailTitle": "Details van de afspraak",
+        "pendingEyebrow": "Aanvraag in afwachting van bevestiging",
+        "reference": "Ref. RDV-{{id}}",
+        "sectionVisitor": "Sectie 01 · Aanvrager / bezoeker",
+        "email": "E-mail",
+        "phone": "Mobiele telefoon",
+        "sectionProperty": "Sectie 02 · Betrokken pand",
+        "referentAgent": "Verantwoordelijke makelaar:",
+        "sectionSlot": "Sectie 03 · Aangevraagd tijdslot",
+        "date": "Datum",
+        "time": "Tijdstip",
+        "duration": "Vaste duur {{minutes}} min",
+        "modality": "Modaliteit",
+        "onSiteVisit": "Bezoek ter plaatse",
+        "directAgent": "Rechtstreeks met makelaar",
+        "consequencesTitle": "Gevolgen van de beslissing",
+        "consequenceConfirmLabel": "Bij bevestiging:",
+        "consequenceConfirmText": "het tijdslot krijgt de status \"Bevestigd\" en blijft gereserveerd in de kantooragenda.",
+        "consequenceRefuseLabel": "Bij weigering:",
+        "consequenceRefuseText": "de aanvraag krijgt de status \"Geweigerd\" en het tijdslot komt opnieuw vrij.",
+        "confirmCta": "Bezoek bevestigen",
+        "refuseCta": "Aanvraag weigeren",
+        "closeWithoutChanges": "Sluiten zonder wijzigingen",
+        "close": "Sluiten"
+      },
+      "feedback": {
+        "confirmed": "De bezoekaanvraag is bevestigd.",
+        "refused": "De bezoekaanvraag is geweigerd en het tijdslot is vrijgegeven."
+      },
+      "empty": {
+        "title": "Geen afspraken in het kantoor",
+        "description": "Bezoekaanvragen en afspraken van de makelaars van uw kantoor verschijnen hier."
+      },
+      "emptyPending": {
+        "title": "Geen openstaande aanvragen",
+        "description": "Alle aankomende bezoekaanvragen van uw kantoor zijn behandeld."
+      },
+      "emptyTable": {
+        "title": "Geen afspraken in dit tabblad",
+        "description": "Geen enkele afspraak komt momenteel overeen met deze status."
+      },
+      "noResult": {
+        "title": "Geen resultaten",
+        "description": "Geen enkele afspraak komt overeen met uw zoekopdracht of gekozen filters."
+      },
+      "errors": {
+        "load": "De afspraken konden niet worden geladen. Probeer opnieuw.",
+        "network": "Geen verbinding met de server. Probeer opnieuw.",
+        "forbidden": "Alleen de verantwoordelijke makelaar van het pand kan deze aanvraag behandelen.",
+        "invalidState": "Deze aanvraag kan niet meer worden behandeld.",
+        "slotUnavailable": "Het bijbehorende tijdslot is niet meer beschikbaar.",
+        "notFound": "Deze afspraak werd niet gevonden.",
+        "action": "Uw beslissing kon niet worden opgeslagen. Probeer opnieuw."
+      }
     }
   }
 }

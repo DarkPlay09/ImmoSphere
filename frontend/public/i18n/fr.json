@@ -2275,6 +2275,153 @@
         "load": "Impossible de charger les annonces. Réessayez.",
         "network": "Connexion au serveur impossible. Réessayez."
       }
+    },
+    "appointments": {
+      "title": "Rendez-vous",
+      "description": "Consultez les demandes de visite et organisez les rendez-vous de votre agence.",
+      "untitledProperty": "Bien sans titre",
+      "pebPrefix": "PEB",
+      "assignedAgent": "Agent assigné",
+      "weekSlots": "{{count}} créneaux cette semaine",
+      "tableLabel": "Rendez-vous de l’agence",
+      "loading": "Chargement des rendez-vous...",
+      "retry": "Réessayer",
+      "tabs": {
+        "label": "Filtrer les rendez-vous par état",
+        "pending": "À traiter",
+        "upcoming": "À venir",
+        "past": "Passés",
+        "cancelled": "Annulés",
+        "refused": "Refusés"
+      },
+      "views": {
+        "label": "Mode d’affichage",
+        "list": "Vue Liste",
+        "calendar": "Vue Calendrier",
+        "calendarUnavailable": "La vue calendrier sera disponible prochainement."
+      },
+      "filters": {
+        "label": "Filtres des rendez-vous",
+        "propertyLabel": "Filtrer par bien",
+        "allProperties": "Tous les biens ({{count}})",
+        "agentLabel": "Filtrer par agent",
+        "allAgents": "Tous les agents",
+        "periodLabel": "Filtrer par période",
+        "allPeriods": "Toutes les périodes",
+        "thisWeek": "Cette semaine",
+        "thisMonth": "Ce mois-ci",
+        "nextMonth": "Mois prochain",
+        "searchLabel": "Rechercher un bien ou un visiteur",
+        "searchPlaceholder": "Rechercher un bien, un visiteur...",
+        "activeSummaryPrefix": "Affichage de",
+        "activeSummarySuffix": "créneaux actifs",
+        "reset": "Réinitialiser les filtres"
+      },
+      "sections": {
+        "priority": "Demandes de visite prioritaires à traiter",
+        "upcoming": "Visites confirmées à venir",
+        "past": "Visites passées",
+        "cancelled": "Visites annulées",
+        "refused": "Demandes refusées"
+      },
+      "columns": {
+        "property": "Bien immobilier",
+        "visitor": "Visiteur",
+        "dateTime": "Date & heure",
+        "agent": "Agent responsable",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "status": {
+        "pending": "En attente",
+        "confirmed": "Confirmé",
+        "refused": "Refusé",
+        "cancelled": "Annulé",
+        "past": "Passé",
+        "expired": "Expiré"
+      },
+      "actions": {
+        "addAvailability": "+ Ajouter des disponibilités",
+        "availabilityUnavailable": "La gestion des disponibilités sera disponible prochainement depuis cet espace.",
+        "exportCsv": "Exporter CSV",
+        "exportUnavailable": "L’export CSV sera disponible prochainement.",
+        "confirm": "Confirmer",
+        "refuse": "Refuser",
+        "detail": "Détail",
+        "reschedule": "Replanifier",
+        "rescheduleUnavailable": "La replanification est disponible depuis l’espace personnel de l’agent concerné.",
+        "cancelUnavailable": "L’annulation est disponible depuis l’espace personnel de l’agent concerné.",
+        "viewProperty": "Voir le bien",
+        "reservedToAgent": "Action réservée à l’agent responsable ({{name}})."
+      },
+      "relative": {
+        "today": "Aujourd’hui",
+        "tomorrow": "Demain",
+        "inDays": "Dans {{count}} jours",
+        "past": "Horaire dépassé"
+      },
+      "pagination": {
+        "rowsPerPage": "Lignes par page :",
+        "pageOf": "Page {{page}} sur {{totalPages}}",
+        "previous": "Page précédente",
+        "next": "Page suivante"
+      },
+      "drawer": {
+        "treatTitle": "Traiter la demande de visite",
+        "detailTitle": "Détail du rendez-vous",
+        "pendingEyebrow": "Demande en attente de confirmation",
+        "reference": "Réf. RDV-{{id}}",
+        "sectionVisitor": "Section 01 · Demandeur / visiteur",
+        "email": "Courriel",
+        "phone": "Téléphone mobile",
+        "sectionProperty": "Section 02 · Bien immobilier concerné",
+        "referentAgent": "Agent référent :",
+        "sectionSlot": "Section 03 · Créneau sollicité",
+        "date": "Date",
+        "time": "Horaire",
+        "duration": "Durée fixée {{minutes}} min",
+        "modality": "Modalité",
+        "onSiteVisit": "Visite sur place",
+        "directAgent": "Direct agent",
+        "consequencesTitle": "Conséquences de la décision",
+        "consequenceConfirmLabel": "En confirmant :",
+        "consequenceConfirmText": "le créneau passe à l’état « Confirmé » et reste réservé dans l’agenda de l’agence.",
+        "consequenceRefuseLabel": "En refusant :",
+        "consequenceRefuseText": "la demande passe à l’état « Refusé » et le créneau de disponibilité est libéré.",
+        "confirmCta": "Confirmer la visite",
+        "refuseCta": "Refuser la demande",
+        "closeWithoutChanges": "Fermer sans modifier",
+        "close": "Fermer"
+      },
+      "feedback": {
+        "confirmed": "La demande de visite a bien été confirmée.",
+        "refused": "La demande de visite a été refusée et le créneau libéré."
+      },
+      "empty": {
+        "title": "Aucun rendez-vous dans l’agence",
+        "description": "Les demandes de visite et rendez-vous des agents de votre agence apparaîtront ici."
+      },
+      "emptyPending": {
+        "title": "Aucune demande en attente",
+        "description": "Toutes les demandes de visite à venir de votre agence ont été traitées."
+      },
+      "emptyTable": {
+        "title": "Aucun rendez-vous dans cet onglet",
+        "description": "Aucun rendez-vous ne correspond actuellement à cet état."
+      },
+      "noResult": {
+        "title": "Aucun résultat",
+        "description": "Aucun rendez-vous ne correspond à votre recherche ou aux filtres choisis."
+      },
+      "errors": {
+        "load": "Impossible de charger les rendez-vous. Réessayez.",
+        "network": "Connexion au serveur impossible. Réessayez.",
+        "forbidden": "Seul l’agent responsable du bien peut traiter cette demande.",
+        "invalidState": "Cette demande ne peut plus être traitée.",
+        "slotUnavailable": "Le créneau associé n’est plus disponible.",
+        "notFound": "Ce rendez-vous est introuvable.",
+        "action": "Impossible d’enregistrer votre décision. Réessayez."
+      }
     }
   }
 }

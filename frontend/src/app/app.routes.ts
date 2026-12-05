@@ -134,6 +134,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'appointments',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-appointments/agency-appointments-page.component').then(
+            (m) => m.AgencyAppointmentsPageComponent,
+          ),
+      },
+      {
         path: 'team',
         loadComponent: () =>
           import('./features/agency-management/pages/agency-team/agency-team-page.component').then(

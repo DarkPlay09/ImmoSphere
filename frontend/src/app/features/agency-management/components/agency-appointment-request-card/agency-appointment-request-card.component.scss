@@ -1,0 +1,414 @@
+@use '../../styles/agency-form' as form;
+
+// Carte de demande de visite prioritaire (maquette 336:3824, mobile 392:8492).
+$card-radius: 12px;
+$card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+$visitor-bg: #fbf8ff;
+$amber-dot: #635f4b;
+
+.request-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: $card-radius;
+  background: #ffffff;
+  box-shadow: $card-shadow;
+
+  &__bar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: form.$primary;
+  }
+
+  &__upper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__header {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__property {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+  }
+
+  &__title-btn {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: form.$text;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+      color: form.$primary;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+
+      border-radius: 4px;
+    }
+  }
+
+  &__location {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__pricing {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-end;
+  }
+
+  &__price {
+    color: form.$primary;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 30px;
+    letter-spacing: -0.24px;
+    white-space: nowrap;
+  }
+
+  &__specs {
+    color: form.$text-faint;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+    white-space: nowrap;
+  }
+
+  &__banner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: form.$radius;
+    background: form.$field-background;
+  }
+
+  &__schedule {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__date {
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__separator {
+    color: form.$text-faint;
+    font-size: 16px;
+    line-height: 18px;
+  }
+
+  &__time {
+    color: form.$text-muted;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__badge {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: form.$chip-background;
+    color: form.$chip-text;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+    white-space: nowrap;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: $amber-dot;
+  }
+
+  &__visitor-box {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: form.$radius;
+    background: $visitor-bg;
+  }
+
+  &__visitor {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__visitor-avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    background: form.$primary-container;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__visitor-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__visitor-name {
+    overflow: hidden;
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__visitor-phone {
+    color: form.$primary;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+  }
+
+  &__detail-btn {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: form.$primary;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    filter: drop-shadow(form.$card-shadow);
+    cursor: pointer;
+
+    &:hover {
+      background: form.$readonly-background;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+    padding-top: 8px;
+  }
+
+  &__footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  &__agent {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__agent-avatar {
+    --avatar-size: 24px;
+    --avatar-font-size: 10px;
+  }
+
+  &__agent-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__agent-label {
+    color: form.$text-faint;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 0.33px;
+  }
+
+  &__agent-name {
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__btn {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: form.$radius;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &--refuse {
+      padding: 8px 12px;
+      background: form.$readonly-background;
+      color: form.$text-muted;
+
+      &:hover:not(:disabled, [aria-disabled='true']) {
+        background: #e4e1e8;
+      }
+    }
+
+    &--confirm {
+      padding: 8px 16px;
+      background: form.$primary;
+      color: #ffffff;
+      filter: drop-shadow(form.$card-shadow);
+
+      &:hover:not(:disabled, [aria-disabled='true']) {
+        background: form.$primary-container;
+      }
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__property-link {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    color: form.$primary;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+
+      border-radius: 4px;
+    }
+  }
+}
+
+// Mobile (maquette 392:8492) : prix sous le titre aligné à droite, boutons avec padding confortable.
+@media (max-width: 640px) {
+  .request-card__header {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .request-card__pricing {
+    width: 100%;
+  }
+
+  .request-card__banner {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .request-card__schedule {
+    width: 100%;
+  }
+
+  .request-card__footer-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .request-card__btn {
+    padding: 10px 20px;
+  }
+}

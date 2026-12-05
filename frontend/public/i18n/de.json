@@ -2271,6 +2271,153 @@
         "load": "Die Inserate konnten nicht geladen werden. Bitte erneut versuchen.",
         "network": "Keine Verbindung zum Server. Bitte erneut versuchen."
       }
+    },
+    "appointments": {
+      "title": "Termine",
+      "description": "Prüfen Sie Besichtigungsanfragen und organisieren Sie die Termine Ihrer Agentur.",
+      "untitledProperty": "Immobilie ohne Titel",
+      "pebPrefix": "EPB",
+      "assignedAgent": "Zuständiger Makler",
+      "weekSlots": "{{count}} Termine diese Woche",
+      "tableLabel": "Termine der Agentur",
+      "loading": "Termine werden geladen...",
+      "retry": "Erneut versuchen",
+      "tabs": {
+        "label": "Termine nach Status filtern",
+        "pending": "Zu bearbeiten",
+        "upcoming": "Anstehend",
+        "past": "Vergangen",
+        "cancelled": "Storniert",
+        "refused": "Abgelehnt"
+      },
+      "views": {
+        "label": "Ansichtsmodus",
+        "list": "Listenansicht",
+        "calendar": "Kalenderansicht",
+        "calendarUnavailable": "Die Kalenderansicht wird in Kürze verfügbar sein."
+      },
+      "filters": {
+        "label": "Terminfilter",
+        "propertyLabel": "Nach Immobilie filtern",
+        "allProperties": "Alle Immobilien ({{count}})",
+        "agentLabel": "Nach Makler filtern",
+        "allAgents": "Alle Makler",
+        "periodLabel": "Nach Zeitraum filtern",
+        "allPeriods": "Alle Zeiträume",
+        "thisWeek": "Diese Woche",
+        "thisMonth": "Diesen Monat",
+        "nextMonth": "Nächsten Monat",
+        "searchLabel": "Immobilie oder Besucher suchen",
+        "searchPlaceholder": "Immobilie, Besucher suchen...",
+        "activeSummaryPrefix": "Anzeige von",
+        "activeSummarySuffix": "aktiven Terminen",
+        "reset": "Filter zurücksetzen"
+      },
+      "sections": {
+        "priority": "Prioritäre Besichtigungsanfragen",
+        "upcoming": "Bestätigte anstehende Besichtigungen",
+        "past": "Vergangene Besichtigungen",
+        "cancelled": "Stornierte Besichtigungen",
+        "refused": "Abgelehnte Anfragen"
+      },
+      "columns": {
+        "property": "Immobilie",
+        "visitor": "Besucher",
+        "dateTime": "Datum & Uhrzeit",
+        "agent": "Zuständiger Makler",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "status": {
+        "pending": "Ausstehend",
+        "confirmed": "Bestätigt",
+        "refused": "Abgelehnt",
+        "cancelled": "Storniert",
+        "past": "Vergangen",
+        "expired": "Abgelaufen"
+      },
+      "actions": {
+        "addAvailability": "+ Verfügbarkeiten hinzufügen",
+        "availabilityUnavailable": "Die Verfügbarkeitsverwaltung wird in Kürze hier verfügbar sein.",
+        "exportCsv": "CSV exportieren",
+        "exportUnavailable": "Der CSV-Export wird in Kürze verfügbar sein.",
+        "confirm": "Bestätigen",
+        "refuse": "Ablehnen",
+        "detail": "Details",
+        "reschedule": "Verschieben",
+        "rescheduleUnavailable": "Das Verschieben ist im persönlichen Bereich des zuständigen Maklers verfügbar.",
+        "cancelUnavailable": "Die Stornierung ist im persönlichen Bereich des zuständigen Maklers verfügbar.",
+        "viewProperty": "Immobilie ansehen",
+        "reservedToAgent": "Aktion dem zuständigen Makler vorbehalten ({{name}})."
+      },
+      "relative": {
+        "today": "Heute",
+        "tomorrow": "Morgen",
+        "inDays": "In {{count}} Tagen",
+        "past": "Zeitfenster vorbei"
+      },
+      "pagination": {
+        "rowsPerPage": "Zeilen pro Seite:",
+        "pageOf": "Seite {{page}} von {{totalPages}}",
+        "previous": "Vorherige Seite",
+        "next": "Nächste Seite"
+      },
+      "drawer": {
+        "treatTitle": "Besichtigungsanfrage bearbeiten",
+        "detailTitle": "Termindetails",
+        "pendingEyebrow": "Anfrage wartet auf Bestätigung",
+        "reference": "Ref. RDV-{{id}}",
+        "sectionVisitor": "Abschnitt 01 · Anfragender / Besucher",
+        "email": "E-Mail",
+        "phone": "Mobiltelefon",
+        "sectionProperty": "Abschnitt 02 · Betroffene Immobilie",
+        "referentAgent": "Zuständiger Makler:",
+        "sectionSlot": "Abschnitt 03 · Gewünschtes Zeitfenster",
+        "date": "Datum",
+        "time": "Uhrzeit",
+        "duration": "Feste Dauer {{minutes}} Min.",
+        "modality": "Art",
+        "onSiteVisit": "Besichtigung vor Ort",
+        "directAgent": "Direkt mit Makler",
+        "consequencesTitle": "Auswirkungen der Entscheidung",
+        "consequenceConfirmLabel": "Bei Bestätigung:",
+        "consequenceConfirmText": "der Termin erhält den Status „Bestätigt“ und bleibt im Kalender der Agentur reserviert.",
+        "consequenceRefuseLabel": "Bei Ablehnung:",
+        "consequenceRefuseText": "die Anfrage erhält den Status „Abgelehnt“ und das Zeitfenster wird wieder freigegeben.",
+        "confirmCta": "Besichtigung bestätigen",
+        "refuseCta": "Anfrage ablehnen",
+        "closeWithoutChanges": "Ohne Änderungen schließen",
+        "close": "Schließen"
+      },
+      "feedback": {
+        "confirmed": "Die Besichtigungsanfrage wurde bestätigt.",
+        "refused": "Die Besichtigungsanfrage wurde abgelehnt und das Zeitfenster freigegeben."
+      },
+      "empty": {
+        "title": "Keine Termine in der Agentur",
+        "description": "Besichtigungsanfragen und Termine der Makler Ihrer Agentur erscheinen hier."
+      },
+      "emptyPending": {
+        "title": "Keine offenen Anfragen",
+        "description": "Alle anstehenden Besichtigungsanfragen Ihrer Agentur wurden bearbeitet."
+      },
+      "emptyTable": {
+        "title": "Keine Termine in diesem Reiter",
+        "description": "Derzeit entspricht kein Termin diesem Status."
+      },
+      "noResult": {
+        "title": "Keine Ergebnisse",
+        "description": "Kein Termin entspricht Ihrer Suche oder den gewählten Filtern."
+      },
+      "errors": {
+        "load": "Die Termine konnten nicht geladen werden. Bitte erneut versuchen.",
+        "network": "Keine Verbindung zum Server. Bitte erneut versuchen.",
+        "forbidden": "Nur der für die Immobilie zuständige Makler kann diese Anfrage bearbeiten.",
+        "invalidState": "Diese Anfrage kann nicht mehr bearbeitet werden.",
+        "slotUnavailable": "Das zugehörige Zeitfenster ist nicht mehr verfügbar.",
+        "notFound": "Dieser Termin wurde nicht gefunden.",
+        "action": "Ihre Entscheidung konnte nicht gespeichert werden. Bitte erneut versuchen."
+      }
     }
   }
 }
