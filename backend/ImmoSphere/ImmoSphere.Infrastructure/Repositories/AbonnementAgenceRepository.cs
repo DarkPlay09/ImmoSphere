@@ -2,13 +2,14 @@ using ImmoSphere.Domain.Core.Agence;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Infrastructure.Persistence;
+using ImmoSphere.Infrastructure.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace ImmoSphere.Infrastructure.Repositories;
 
 /// <summary>
-/// Abonnement d'une agence (UC26, US 26.7), lu sur le modèle existant : une souscription (<c>souscription</c>)
-/// appartient à un utilisateur ; celle de l'agence est la souscription active d'un de ses membres.
+/// Abonnement d'une agence (UC26, US 26.7 + UC24), lu et résilié sur le modèle existant : une souscription
+/// (<c>souscription</c>) appartient à un utilisateur ; celle de l'agence est celle d'un de ses membres.
 /// </summary>
 public sealed class AbonnementAgenceRepository : IAbonnementAgenceRepository
 {
@@ -21,18 +22,11 @@ public sealed class AbonnementAgenceRepository : IAbonnementAgenceRepository
 
     /// <summary>Même définition d'une souscription active que le quota de création d'annonces (<see cref="BienRepository"/>).</summary>
     public Task<SouscriptionAgence?> FindSouscriptionActiveAsync(int agenceId, DateOnly date, CancellationToken cancellationToken) =>
-        _db.Souscriptions
-            .AsNoTracking()
-            .Where(s => s.Utilisateur != null && s.Utilisateur.AgenceId == agenceId
-                && s.StatutSouscription != null
-                && s.StatutSouscription.Libelle == RegleAbonnementAgence.StatutActif
-                && (s.DateDebut == null || s.DateDebut <= date)
-                && (s.DateFin == null || s.DateFin >= date)
-                && s.Abonnement != null)
-            .OrderByDescending(s => s.DateFin)
-            .ThenByDescending(s => s.Id)
-            .Select(s => new SouscriptionAgence(s.Abonnement!.Nom, s.Abonnement.Duree, s.DateDebut, s.DateFin))
-            .FirstOrDefaultAsync(cancellationToken);
+        FindSouscriptionAsync(agenceId, RegleAbonnementAgence.StatutActif, StatutSouscriptionAgence.Actif, date, cancellationToken);
+
+    /// <summary>Souscription résiliée (<c>Annulé</c>) dont la période couvre encore la date donnée.</summary>
+    public Task<SouscriptionAgence?> FindSouscriptionResilieeAsync(int agenceId, DateOnly date, CancellationToken cancellationToken) =>
+        FindSouscriptionAsync(agenceId, RegleAbonnementAgence.StatutAnnule, StatutSouscriptionAgence.Resilie, date, cancellationToken);
 
     /// <summary>Annonces publiées : même règle que le reste du site (statut « publiée »), annonceur membre de l'agence.</summary>
     public async Task<CapacitesAgence> GetCapacitesAsync(int agenceId, CancellationToken cancellationToken)
@@ -44,5 +38,114 @@ public sealed class AbonnementAgenceRepository : IAbonnementAgenceRepository
         int agents = await AgentsAgenceQuery.Agents(_db, agenceId).AsNoTracking().CountAsync(cancellationToken);
 
         return new CapacitesAgence(annoncesPubliees, agents);
+    }
+
+    public async Task<IReadOnlyList<FormuleAbonnement>> GetFormulesAsync(CancellationToken cancellationToken) =>
+        await _db.Abonnements
+            .AsNoTracking()
+            .OrderBy(a => a.Id)
+            .Select(a => new FormuleAbonnement(a.Id, a.Nom, a.Duree))
+            .ToListAsync(cancellationToken);
+
+    public async Task<ResultatResiliationSouscription> ResilierSouscriptionActiveAsync(
+        int agenceId,
+        DateOnly date,
+        CancellationToken cancellationToken)
+    {
+        var cible = await SouscriptionsDeLAgence(agenceId, RegleAbonnementAgence.StatutActif, date)
+            .AsNoTracking()
+            .OrderByDescending(s => s.DateFin)
+            .ThenByDescending(s => s.Id)
+            .Select(s => new { s.Id, s.StatutSouscriptionId })
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (cible is null)
+        {
+            bool dejaResiliee = await SouscriptionsDeLAgence(agenceId, RegleAbonnementAgence.StatutAnnule, date)
+                .AsNoTracking()
+                .AnyAsync(cancellationToken);
+            return dejaResiliee
+                ? ResultatResiliationSouscription.DejaResiliee
+                : ResultatResiliationSouscription.AucuneSouscriptionActive;
+        }
+
+        int statutAnnuleId = await _db.StatutsSouscription
+            .AsNoTracking()
+            .Where(st => st.Libelle == RegleAbonnementAgence.StatutAnnule)
+            .Select(st => st.Id)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (statutAnnuleId == 0)
+        {
+            throw new InvalidOperationException($"Le statut de souscription « {RegleAbonnementAgence.StatutAnnule} » est introuvable.");
+        }
+
+        bool modifiee = await MarquerAnnuleeSiActiveAsync(
+            cible.Id,
+            cible.StatutSouscriptionId!.Value,
+            statutAnnuleId,
+            cancellationToken);
+
+        return modifiee
+            ? ResultatResiliationSouscription.Resiliee
+            : ResultatResiliationSouscription.DejaResiliee;
+    }
+
+    private Task<SouscriptionAgence?> FindSouscriptionAsync(
+        int agenceId,
+        string libelleStatut,
+        StatutSouscriptionAgence statut,
+        DateOnly date,
+        CancellationToken cancellationToken) =>
+        SouscriptionsDeLAgence(agenceId, libelleStatut, date)
+            .AsNoTracking()
+            .OrderByDescending(s => s.DateFin)
+            .ThenByDescending(s => s.Id)
+            .Select(s => new SouscriptionAgence(
+                s.Abonnement!.Nom,
+                s.Abonnement.Duree,
+                s.DateDebut,
+                s.DateFin,
+                statut,
+                s.AbonnementId))
+            .FirstOrDefaultAsync(cancellationToken);
+
+    private IQueryable<SouscriptionEntity> SouscriptionsDeLAgence(int agenceId, string libelleStatut, DateOnly date) =>
+        _db.Souscriptions.Where(s => s.Utilisateur != null
+            && s.Utilisateur.AgenceId == agenceId
+            && s.StatutSouscription != null
+            && s.StatutSouscription.Libelle == libelleStatut
+            && (s.DateDebut == null || s.DateDebut <= date)
+            && (s.DateFin == null || s.DateFin >= date)
+            && s.Abonnement != null);
+
+    /// <summary>
+    /// Mise à jour conditionnelle atomique en base relationnelle (un seul gagnant en cas d'appels concurrents),
+    /// avec équivalent en mémoire pour les tests unitaires EF InMemory.
+    /// </summary>
+    private async Task<bool> MarquerAnnuleeSiActiveAsync(
+        int souscriptionId,
+        int statutActifId,
+        int statutAnnuleId,
+        CancellationToken cancellationToken)
+    {
+        if (_db.Database.IsRelational())
+        {
+            int modifies = await _db.Souscriptions
+                .Where(s => s.Id == souscriptionId && s.StatutSouscriptionId == statutActifId)
+                .ExecuteUpdateAsync(set => set.SetProperty(s => s.StatutSouscriptionId, statutAnnuleId), cancellationToken);
+            return modifies == 1;
+        }
+
+        var entity = await _db.Souscriptions
+            .SingleOrDefaultAsync(s => s.Id == souscriptionId && s.StatutSouscriptionId == statutActifId, cancellationToken);
+        if (entity is null)
+        {
+            return false;
+        }
+
+        entity.StatutSouscriptionId = statutAnnuleId;
+        await _db.SaveChangesAsync(cancellationToken);
+        return true;
     }
 }
