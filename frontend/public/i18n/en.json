@@ -2418,6 +2418,64 @@
         "notFound": "This appointment could not be found.",
         "action": "Unable to save your decision. Please try again."
       }
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welcome to the management area of {{name}}. Find your listings, visit requests and your agency’s activity.",
+      "welcomeGeneric": "Welcome to your agency’s management area. Find your listings, visit requests and your agency’s activity.",
+      "create": "Create a listing",
+      "loading": "Loading the dashboard…",
+      "retry": "Try again",
+      "errors": {
+        "load": "Unable to load the dashboard. Please try again.",
+        "network": "Unable to reach the server. Please try again."
+      },
+      "stats": {
+        "activeListings": "Active listings",
+        "activeListingsLink": "View listings",
+        "drafts": "Drafts",
+        "draftsLink": "Listings to complete",
+        "pendingVisits": "To confirm",
+        "pendingVisitsLink": "Visit requests received",
+        "pendingModifications": "Changes",
+        "pendingModificationsLink": "Replies needed"
+      },
+      "requests": {
+        "title": "Visit requests to handle",
+        "newOne": "1 new",
+        "newMany": "{{count}} new",
+        "description": "Confirm or decline the requests received for your properties.",
+        "viewAll": "See all appointments",
+        "pendingBadge": "Awaiting confirmation",
+        "client": "Client:",
+        "agent": "Agent:",
+        "treat": "Handle request",
+        "treatLabel": "Handle the visit request for “{{title}}”",
+        "viewProperty": "View property",
+        "viewPropertyLabel": "View the property “{{title}}”",
+        "empty": {
+          "title": "No requests to handle",
+          "description": "New visit requests for your properties will appear here."
+        }
+      },
+      "listings": {
+        "title": "My listings",
+        "description": "View and manage the properties handled by your agency.",
+        "manageAll": "Manage all listings",
+        "tableLabel": "Latest listings of the agency",
+        "columns": {
+          "property": "Property",
+          "price": "Price",
+          "status": "Listing status",
+          "agent": "Agent",
+          "actions": "Actions"
+        },
+        "moreUnavailable": "More actions are available on the “My listings” page",
+        "empty": {
+          "title": "No listings yet",
+          "description": "Listings created by your agency’s agents will appear here."
+        }
+      }
     }
   }
 }

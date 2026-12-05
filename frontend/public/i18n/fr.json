@@ -2422,6 +2422,64 @@
         "notFound": "Ce rendez-vous est introuvable.",
         "action": "Impossible d’enregistrer votre décision. Réessayez."
       }
+    },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "welcome": "Bienvenue dans l’espace de gestion de {{name}}. Retrouvez vos annonces, les demandes de visite et les activités de votre agence.",
+      "welcomeGeneric": "Bienvenue dans l’espace de gestion de votre agence. Retrouvez vos annonces, les demandes de visite et les activités de votre agence.",
+      "create": "Créer une annonce",
+      "loading": "Chargement du tableau de bord…",
+      "retry": "Réessayer",
+      "errors": {
+        "load": "Impossible de charger le tableau de bord. Réessayez.",
+        "network": "Connexion au serveur impossible. Réessayez."
+      },
+      "stats": {
+        "activeListings": "Annonces actives",
+        "activeListingsLink": "Consulter les annonces",
+        "drafts": "Brouillons",
+        "draftsLink": "Annonces à compléter",
+        "pendingVisits": "À confirmer",
+        "pendingVisitsLink": "Demandes de visite reçues",
+        "pendingModifications": "Modifications",
+        "pendingModificationsLink": "Réponses nécessaires"
+      },
+      "requests": {
+        "title": "Demandes de visites à traiter",
+        "newOne": "1 nouvelle",
+        "newMany": "{{count}} nouvelles",
+        "description": "Confirmez ou refusez les demandes reçues pour vos biens.",
+        "viewAll": "Voir tous les rendez-vous",
+        "pendingBadge": "En attente de confirmation",
+        "client": "Client :",
+        "agent": "Agent :",
+        "treat": "Traiter la demande",
+        "treatLabel": "Traiter la demande de visite pour « {{title}} »",
+        "viewProperty": "Voir le bien",
+        "viewPropertyLabel": "Voir le bien « {{title}} »",
+        "empty": {
+          "title": "Aucune demande à traiter",
+          "description": "Les nouvelles demandes de visite de vos biens apparaîtront ici."
+        }
+      },
+      "listings": {
+        "title": "Mes annonces",
+        "description": "Consultez et gérez les biens gérés par votre agence.",
+        "manageAll": "Gérer toutes les annonces",
+        "tableLabel": "Dernières annonces de l’agence",
+        "columns": {
+          "property": "Bien immobilier",
+          "price": "Prix",
+          "status": "Statut annonce",
+          "agent": "Agent",
+          "actions": "Actions"
+        },
+        "moreUnavailable": "Autres actions disponibles depuis la page « Mes annonces »",
+        "empty": {
+          "title": "Aucune annonce pour le moment",
+          "description": "Les annonces créées par les agents de votre agence apparaîtront ici."
+        }
+      }
     }
   }
 }

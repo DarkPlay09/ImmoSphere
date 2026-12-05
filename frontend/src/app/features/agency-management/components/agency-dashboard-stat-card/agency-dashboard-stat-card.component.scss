@@ -1,0 +1,141 @@
+@use '../../styles/agency-form' as form;
+
+// Carte de chiffre (maquette 336:46) : 164 px de haut, padding 20, rayon 12, lien collé en bas.
+$card-min-height: 164px;
+$card-radius: 12px;
+$icon-size: 40px;
+$glow-size: 96px;
+// Fonds de l'icône de chaque variante (maquette 336:52, 336:68, 336:85 et 336:101).
+$icon-backgrounds: (
+  accent: rgba(233, 227, 202, 0.6),
+  neutral: #eae7ee,
+  warning: #fffbeb,
+  soft: rgba(233, 227, 202, 0.4),
+);
+$warning-label: #78350f;
+$warning-value: #b45309;
+$warning-link: #92400e;
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.stat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  height: 100%;
+  min-height: $card-min-height;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: $card-radius;
+  background: #ffffff;
+  filter: drop-shadow(form.$card-shadow);
+  font-family: Manrope, Inter, sans-serif;
+
+  &__glow {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: $glow-size;
+    height: $glow-size;
+    border-radius: 50%;
+    background: rgba(245, 158, 11, 0.05);
+    filter: blur(12px);
+  }
+
+  &__top {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__figures {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+  }
+
+  &__label {
+    color: form.$text-muted;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  &__value {
+    color: form.$text;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    letter-spacing: -0.4px;
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: $icon-size;
+    height: $icon-size;
+    border-radius: form.$radius;
+  }
+
+  @each $tone, $background in $icon-backgrounds {
+    &--#{$tone} &__icon {
+      background: $background;
+    }
+  }
+
+  &__link {
+    position: relative;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    align-self: flex-start;
+    padding-top: 24px;
+    color: form.$text-muted;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    text-decoration: none;
+
+    &:hover span {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &--accent &__link {
+    color: form.$primary;
+    font-weight: 700;
+  }
+
+  &--warning {
+    filter: none;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  &--warning &__label {
+    color: $warning-label;
+    font-weight: 600;
+  }
+
+  &--warning &__value {
+    color: $warning-value;
+  }
+
+  &--warning &__link {
+    color: $warning-link;
+    font-weight: 700;
+  }
+}

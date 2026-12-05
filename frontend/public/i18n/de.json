@@ -2418,6 +2418,64 @@
         "notFound": "Dieser Termin wurde nicht gefunden.",
         "action": "Ihre Entscheidung konnte nicht gespeichert werden. Bitte erneut versuchen."
       }
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Willkommen im Verwaltungsbereich von {{name}}. Hier finden Sie Ihre Anzeigen, die Besichtigungsanfragen und die Aktivitäten Ihrer Agentur.",
+      "welcomeGeneric": "Willkommen im Verwaltungsbereich Ihrer Agentur. Hier finden Sie Ihre Anzeigen, die Besichtigungsanfragen und die Aktivitäten Ihrer Agentur.",
+      "create": "Anzeige erstellen",
+      "loading": "Dashboard wird geladen…",
+      "retry": "Erneut versuchen",
+      "errors": {
+        "load": "Das Dashboard konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+        "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
+      },
+      "stats": {
+        "activeListings": "Aktive Anzeigen",
+        "activeListingsLink": "Anzeigen ansehen",
+        "drafts": "Entwürfe",
+        "draftsLink": "Zu vervollständigende Anzeigen",
+        "pendingVisits": "Zu bestätigen",
+        "pendingVisitsLink": "Erhaltene Besichtigungsanfragen",
+        "pendingModifications": "Änderungen",
+        "pendingModificationsLink": "Antworten erforderlich"
+      },
+      "requests": {
+        "title": "Zu bearbeitende Besichtigungsanfragen",
+        "newOne": "1 neue",
+        "newMany": "{{count}} neue",
+        "description": "Bestätigen oder lehnen Sie die Anfragen für Ihre Immobilien ab.",
+        "viewAll": "Alle Termine ansehen",
+        "pendingBadge": "Wartet auf Bestätigung",
+        "client": "Kunde:",
+        "agent": "Makler:",
+        "treat": "Anfrage bearbeiten",
+        "treatLabel": "Besichtigungsanfrage für „{{title}}“ bearbeiten",
+        "viewProperty": "Immobilie ansehen",
+        "viewPropertyLabel": "Immobilie „{{title}}“ ansehen",
+        "empty": {
+          "title": "Keine Anfragen zu bearbeiten",
+          "description": "Neue Besichtigungsanfragen für Ihre Immobilien erscheinen hier."
+        }
+      },
+      "listings": {
+        "title": "Meine Anzeigen",
+        "description": "Sehen und verwalten Sie die Immobilien Ihrer Agentur.",
+        "manageAll": "Alle Anzeigen verwalten",
+        "tableLabel": "Neueste Anzeigen der Agentur",
+        "columns": {
+          "property": "Immobilie",
+          "price": "Preis",
+          "status": "Anzeigenstatus",
+          "agent": "Makler",
+          "actions": "Aktionen"
+        },
+        "moreUnavailable": "Weitere Aktionen finden Sie auf der Seite „Meine Anzeigen“",
+        "empty": {
+          "title": "Noch keine Anzeigen",
+          "description": "Von den Maklern Ihrer Agentur erstellte Anzeigen erscheinen hier."
+        }
+      }
     }
   }
 }

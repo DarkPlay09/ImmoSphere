@@ -1,0 +1,64 @@
+<article class="request-card">
+  <div class="request-card__content">
+    <span class="request-card__photo">
+      @if (imageSrc(); as src) {
+        <img [src]="src" alt="" />
+      }
+    </span>
+
+    <div class="request-card__details">
+      <h3 class="request-card__title">
+        {{ request().property.title || ('agencyManagement.appointments.untitledProperty' | translate) }}
+      </h3>
+      <span class="request-card__badge">
+        <span class="request-card__dot" aria-hidden="true"></span>
+        {{ 'agencyManagement.dashboard.requests.pendingBadge' | translate }}
+      </span>
+
+      @if (location()) {
+        <p class="request-card__line">
+          <img src="icons/agency-dashboard/location.svg" alt="" width="10" height="12.5" />
+          <span>{{ location() }}</span>
+        </p>
+      }
+
+      <p class="request-card__line request-card__people">
+        <span class="request-card__client">
+          <img src="icons/agency-dashboard/client.svg" alt="" width="12.5" height="12.5" />
+          <span class="request-card__sr-only">{{ 'agencyManagement.dashboard.requests.client' | translate }}</span>
+          <strong>{{ clientName() }}</strong>
+        </span>
+        <span class="request-card__separator" aria-hidden="true">•</span>
+        <span class="request-card__agent">
+          <strong>{{ 'agencyManagement.dashboard.requests.agent' | translate }}</strong>
+          {{ agentName() }}
+        </span>
+      </p>
+
+      <p class="request-card__line request-card__schedule">
+        <img src="icons/agency-dashboard/calendar.svg" alt="" width="11.25" height="12.5" />
+        <span>{{ date() }}</span>
+        <span aria-hidden="true">•</span>
+        <span>{{ timeRange() }}</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="request-card__actions">
+    <a
+      class="request-card__action request-card__action--primary"
+      routerLink="/agency/appointments"
+      [queryParams]="treatQueryParams()"
+      [attr.aria-label]="'agencyManagement.dashboard.requests.treatLabel' | translate: { title: request().property.title }"
+    >
+      {{ 'agencyManagement.dashboard.requests.treat' | translate }}
+    </a>
+    <a
+      class="request-card__action request-card__action--secondary"
+      [routerLink]="['/properties', request().property.id]"
+      [attr.aria-label]="'agencyManagement.dashboard.requests.viewPropertyLabel' | translate: { title: request().property.title }"
+    >
+      {{ 'agencyManagement.dashboard.requests.viewProperty' | translate }}
+    </a>
+  </div>
+</article>

@@ -1,0 +1,240 @@
+@use 'sass:list';
+@use '../../styles/agency-form' as form;
+
+// Aperçu des annonces (maquette 336:211) : tableau de 986 px qui défile horizontalement sur mobile (392:4725).
+$table-min-width: 986px;
+$photo-size: 48px;
+$pill-radius: 9999px;
+$dot-size: 6px;
+$photo-placeholder: #c4c4c4;
+$column-widths: (
+  property: 416px,
+  price: 136px,
+  status: 130px,
+  agent: 136px,
+  actions: 168px,
+);
+// Statut de l'annonce : fond, point et texte de la maquette du tableau de bord (336:236, 336:282, 336:306).
+$badge-colors: (
+  published: (#ecfdf5, #10b981, #065f46),
+  draft: (#fffbeb, #f59e0b, #78350f),
+  withdrawn: (#eae7ee, form.$text-faint, form.$text-muted),
+);
+
+:host {
+  display: block;
+  font-family: Manrope, Inter, sans-serif;
+}
+
+.dashboard-listings {
+  &__scroll {
+    overflow-x: auto;
+
+    &:focus-visible {
+      @include form.focus-ring;
+
+      outline-offset: -2px;
+    }
+  }
+
+  &__table {
+    width: 100%;
+    min-width: $table-min-width;
+    border-collapse: collapse;
+    table-layout: fixed;
+
+    thead {
+      background: form.$field-background;
+    }
+
+    thead th {
+      padding: 24px 16px;
+      color: form.$text-faint;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 24px;
+      letter-spacing: 0.8px;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 14px 16px;
+      color: form.$text;
+      font-size: 16px;
+      line-height: 24px;
+      text-align: left;
+      vertical-align: middle;
+    }
+  }
+
+  @each $column, $width in $column-widths {
+    &__col--#{$column} {
+      width: $width;
+    }
+  }
+
+  &__head--center {
+    text-align: center;
+  }
+
+  &__head--end {
+    text-align: right;
+  }
+
+  &__sr-only {
+    @include form.visually-hidden;
+  }
+
+  // Décalage de la colonne « Bien immobilier » repris de la maquette (cellules centrées dans 986 px).
+  &__table tbody &__property-cell,
+  &__table thead th:first-child {
+    padding-left: 72px;
+    font-weight: 400;
+  }
+
+  &__table thead th:first-child {
+    font-weight: 600;
+  }
+
+  &__property {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__identity {
+    min-width: 0;
+  }
+
+  &__photo {
+    flex-shrink: 0;
+    width: $photo-size;
+    height: $photo-size;
+    overflow: hidden;
+    border-radius: form.$radius;
+    background: $photo-placeholder;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__identity {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title,
+  &__meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__title {
+    font-weight: 600;
+  }
+
+  &__meta {
+    color: form.$text-muted;
+  }
+
+  &__price {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  &__price-unit {
+    color: form.$text-muted;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+  }
+
+  &__missing {
+    color: form.$text-muted;
+    font-weight: 400;
+  }
+
+  &__badge {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: $pill-radius;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  &__dot {
+    width: $dot-size;
+    height: $dot-size;
+    border-radius: $pill-radius;
+  }
+
+  @each $status, $colors in $badge-colors {
+    &__badge--#{$status} {
+      background: list.nth($colors, 1);
+      color: list.nth($colors, 3);
+    }
+
+    &__badge--#{$status} &__dot {
+      background: list.nth($colors, 2);
+    }
+  }
+
+  &__agent {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  &__manage {
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 4px;
+    background: form.$field-background;
+    color: form.$primary;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+
+    &[aria-disabled='true'] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 4px 10px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    cursor: not-allowed;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+}

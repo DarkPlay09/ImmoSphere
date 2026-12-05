@@ -1,0 +1,260 @@
+@use '../../styles/agency-form' as form;
+
+// Tableau de bord (maquette 336:30) : en-tête de 80 px, cartes de chiffres 40 px dessous,
+// puis les demandes à traiter et l'aperçu des annonces, séparés de 40 px.
+$header-min-height: 80px;
+$section-spacing: 40px;
+$card-radius: 12px;
+$card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+$count-background: #fef3c7;
+$count-text: #78350f;
+$skeleton-card-height: 164px;
+$skeleton-block-height: 240px;
+
+.agency-dashboard {
+  display: flex;
+  flex-direction: column;
+  font-family: Manrope, Inter, sans-serif;
+
+  &__header {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: $header-min-height;
+  }
+
+  // Même en-tête que les autres pages de l'espace : titre majuscule violet 16 px, texte 16/26.
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 543px;
+
+    h1 {
+      margin: 0;
+      color: form.$primary;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0;
+      color: form.$text-muted;
+      font-size: 16px;
+      line-height: 26px;
+    }
+  }
+
+  // « Créer une annonce » : bouton violet de 44 px, comme sur la page « Mes annonces ».
+  &__create {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 8px;
+    align-items: center;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: form.$radius;
+    background: form.$primary;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    text-decoration: none;
+    white-space: nowrap;
+    filter: drop-shadow(form.$card-shadow);
+
+    &:hover {
+      background: form.$primary-container;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__live {
+    display: flex;
+    flex-direction: column;
+    gap: $section-spacing;
+    margin-top: $section-spacing;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__section-header {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    h2 {
+      margin: 0;
+      color: form.$primary;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+    }
+
+    p {
+      margin: 2px 0 0;
+      color: form.$text-muted;
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+
+  &__section-title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__count {
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: $count-background;
+    color: $count-text;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16.5px;
+  }
+
+  &__more {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 4px;
+    align-items: center;
+    color: form.$primary;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__card {
+    overflow: hidden;
+    border-radius: $card-radius;
+    background: #ffffff;
+    box-shadow: $card-shadow;
+
+    &--requests {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+    }
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  &__retry {
+    padding: 10px 24px;
+    border: 0;
+    border-radius: form.$radius;
+    background: form.$readonly-background;
+    color: form.$text;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__sr-only {
+    @include form.visually-hidden;
+  }
+
+  &__skeleton {
+    display: block;
+    border-radius: $card-radius;
+    background: linear-gradient(90deg, form.$field-background, form.$readonly-background, form.$field-background);
+    background-size: 200% 100%;
+    animation: agency-dashboard-skeleton 1.2s ease-in-out infinite;
+
+    &--card {
+      height: $skeleton-card-height;
+    }
+
+    &--block {
+      height: $skeleton-block-height;
+    }
+  }
+}
+
+@keyframes agency-dashboard-skeleton {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-dashboard__skeleton {
+    animation: none;
+  }
+}
+
+// Tablette : deux cartes par ligne.
+@media (max-width: 1100px) {
+  .agency-dashboard__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Mobile (maquette 392:4725) : en-tête et cartes empilés, liens sous les titres de section.
+@media (max-width: 700px) {
+  .agency-dashboard {
+    &__header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &__stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__section-header {
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+  }
+}

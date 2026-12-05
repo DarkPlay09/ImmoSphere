@@ -13,7 +13,10 @@ import {
 import { formatPrice } from '../agency-listings/agency-listings-view';
 
 const APPOINTMENTS_KEYS = 'agencyManagement.appointments';
-const BELGIUM_TIMEZONE = 'Europe/Brussels';
+export const BELGIUM_TIMEZONE = 'Europe/Brussels';
+
+/** Paramètre d'URL qui ouvre le tiroir d'une demande à traiter (« Traiter la demande » du tableau de bord, US 26.9). */
+export const APPOINTMENT_REQUEST_QUERY_PARAM = 'demande';
 const MS_PER_DAY = 86_400_000;
 const MS_PER_MINUTE = 60_000;
 
