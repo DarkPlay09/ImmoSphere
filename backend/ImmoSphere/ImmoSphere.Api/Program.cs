@@ -217,6 +217,7 @@ builder.Services.AddScoped<IGestionAgenceRepository, GestionAgenceRepository>();
 builder.Services.AddScoped<IEquipeAgenceRepository, EquipeAgenceRepository>();
 builder.Services.AddScoped<IRattachementAgentRepository, RattachementAgentRepository>();
 builder.Services.AddScoped<IAvisGestionAgenceRepository, AvisGestionAgenceRepository>();
+builder.Services.AddScoped<ISignalementAvisRepository, SignalementAvisRepository>();
 builder.Services.AddScoped<IAbonnementAgenceRepository, AbonnementAgenceRepository>();
 builder.Services.AddSingleton(
     builder.Configuration.GetSection("Paiement:Simulation").Get<ConfigurationPaiementSimule>()
@@ -264,6 +265,7 @@ builder.Services.AddScoped<IRattachementAgentService, RattachementAgentService>(
 builder.Services.AddScoped<INotificationEquipeAgence, NotificationEquipeAgenceService>();
 builder.Services.AddScoped<IPromotionGestionnaireService, PromotionGestionnaireService>();
 builder.Services.AddScoped<IAvisGestionAgenceService, AvisGestionAgenceService>();
+builder.Services.AddScoped<ISignalementAvisService, SignalementAvisService>();
 builder.Services.AddScoped<IAbonnementAgenceService, AbonnementAgenceService>();
 builder.Services.AddScoped<ISouscriptionAgenceService, SouscriptionAgenceService>();
 builder.Services.AddScoped<IAnnoncesAgenceService, AnnoncesAgenceService>();

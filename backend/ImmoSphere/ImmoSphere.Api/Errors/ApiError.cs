@@ -29,6 +29,11 @@ public static class ApiErrorCodes
     public const string AvisReplyRequired = "AVIS_REPLY_REQUIRED";
     public const string AvisAlreadyAnswered = "AVIS_ALREADY_ANSWERED";
     public const string AvisReplyNotFound = "AVIS_REPLY_NOT_FOUND";
+    public const string AvisAlreadyReported = "AVIS_ALREADY_REPORTED";
+    public const string CannotReportOwnReview = "CANNOT_REPORT_OWN_REVIEW";
+    public const string ReportReasonRequired = "REPORT_REASON_REQUIRED";
+    public const string ReportReasonInvalid = "REPORT_REASON_INVALID";
+    public const string ReportCommentTooLong = "REPORT_COMMENT_TOO_LONG";
     public const string AgenceManagerRequired = "AGENCE_MANAGER_REQUIRED";
     public const string AgenceNameRequired = "AGENCE_NAME_REQUIRED";
     public const string AgenceNameTooLong = "AGENCE_NAME_TOO_LONG";

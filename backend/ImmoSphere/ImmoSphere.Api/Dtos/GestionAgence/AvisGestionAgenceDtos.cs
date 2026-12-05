@@ -55,6 +55,9 @@ public sealed class AvisGestionResponseDto
 
     /// <summary>Réponse officielle de l'agence (UC23) ; <c>null</c> si l'avis est en attente de réponse.</summary>
     public ReponseAvisResponseDto? Reply { get; init; }
+
+    /// <summary><c>true</c> uniquement si le gestionnaire connecté a déjà signalé cet avis.</summary>
+    public bool ReportedByCurrentUser { get; init; }
 }
 
 public sealed class BienVenduResponseDto
@@ -88,7 +91,9 @@ public sealed class ReponseAvisRequestDto
 
 public static class AvisGestionAgenceDtoMapper
 {
-    public static AvisGestionPageResponseDto ToDto(PageAvisGestionAgence page) => new()
+    public static AvisGestionPageResponseDto ToDto(
+        PageAvisGestionAgence page,
+        IReadOnlySet<int>? avisSignales = null) => new()
     {
         AverageRating = page.Resume.NoteMoyenne,
         ReviewCount = page.Resume.NombreAvis,
@@ -101,7 +106,7 @@ public static class AvisGestionAgenceDtoMapper
         Page = page.Page,
         PageSize = page.TaillePage,
         ResultCount = page.NombreResultats,
-        Reviews = page.Avis.Select(ToDto).ToList(),
+        Reviews = page.Avis.Select(recu => ToDto(recu, avisSignales)).ToList(),
     };
 
     public static ReponseAvisResponseDto ToDto(ReponseAvis reponse) => new()
@@ -112,7 +117,9 @@ public static class AvisGestionAgenceDtoMapper
         UpdatedAt = reponse.DateModification,
     };
 
-    private static AvisGestionResponseDto ToDto(AvisRecuParAgence recu) => new()
+    private static AvisGestionResponseDto ToDto(
+        AvisRecuParAgence recu,
+        IReadOnlySet<int>? avisSignales) => new()
     {
         Id = recu.Avis.Id,
         AuthorName = recu.Avis.NomAuteur,
@@ -123,5 +130,6 @@ public static class AvisGestionAgenceDtoMapper
             ? new BienVenduResponseDto { PropertyType = bien.CodeTypeBien, Locality = bien.Localite }
             : null,
         Reply = recu.Reponse is { } reponse ? ToDto(reponse) : null,
+        ReportedByCurrentUser = avisSignales?.Contains(recu.Avis.Id) ?? false,
     };
 }
