@@ -52,7 +52,7 @@ $table-min-width: 944px;
     }
   }
 
-  // « Ajouter un agent » : bouton violet de 44 px, inactif tant que l'UC27 n'existe pas.
+  // « Ajouter un agent » : bouton violet de 44 px, qui ouvre la fenêtre d'ajout (UC27).
   &__add {
     display: inline-flex;
     flex-shrink: 0;
@@ -71,7 +71,11 @@ $table-min-width: 944px;
     letter-spacing: 0.13px;
     white-space: nowrap;
     filter: drop-shadow(form.$card-shadow);
-    cursor: not-allowed;
+    cursor: pointer;
+
+    &:hover {
+      background: form.$primary-container;
+    }
 
     &:focus-visible {
       @include form.focus-ring;

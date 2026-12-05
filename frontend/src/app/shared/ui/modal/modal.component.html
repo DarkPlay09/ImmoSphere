@@ -27,6 +27,7 @@
             {{ description | translate: descriptionParams() }}
           </p>
         }
+        <ng-content select="[modal-description]" />
       </div>
       @if (showClose()) {
         <button

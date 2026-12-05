@@ -1,0 +1,26 @@
+@use '../../styles/agency-form' as form;
+
+// Note crème (maquette 336:4784) : fond #e9e3ca à 70 %, texte 13 px medium.
+:host {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(233, 227, 202, 0.7);
+}
+
+.add-agent-note {
+  &__icon {
+    flex-shrink: 0;
+  }
+
+  &__text {
+    margin: 0;
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 17.88px;
+    letter-spacing: 0.13px;
+  }
+}

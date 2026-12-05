@@ -2,22 +2,24 @@
   display: contents;
 }
 
+// Les variables --modal-* facultatives permettent à une fenêtre de suivre sa maquette sans changer les autres.
 .ui-modal {
   --modal-width: 560px;
   --modal-max-height: min(85dvh, 800px);
 
   box-sizing: border-box;
-  width: min(var(--modal-width), calc(100% - 32px));
+  width: min(var(--modal-custom-width, var(--modal-width)), calc(100% - 32px));
   max-width: none;
   max-height: var(--modal-max-height);
   margin: auto;
   padding: 0;
   overflow: hidden;
   border: 0;
-  border-radius: var(--management-radius-lg, 12px);
+  border-top: var(--modal-top-border, 0);
+  border-radius: var(--modal-radius, var(--management-radius-lg, 12px));
   background: var(--management-surface, #fff);
   color: var(--management-text, #1b1b20);
-  box-shadow: 0 24px 80px rgb(0 0 0 / 22%);
+  box-shadow: var(--modal-shadow, 0 24px 80px rgb(0 0 0 / 22%));
   font-family: Manrope, Inter, sans-serif;
 
   &[data-size='sm'] {
@@ -37,8 +39,8 @@
   }
 
   &::backdrop {
-    background: rgb(27 27 32 / 48%);
-    backdrop-filter: blur(2px);
+    background: var(--modal-backdrop, rgb(27 27 32 / 48%));
+    backdrop-filter: blur(var(--modal-backdrop-blur, 2px));
   }
 
   &__panel {
@@ -53,11 +55,11 @@
   &__header {
     display: flex;
     min-width: 0;
-    padding: 24px;
+    padding: var(--modal-header-padding, 24px);
     flex-shrink: 0;
     align-items: flex-start;
     gap: 16px;
-    border-bottom: 1px solid var(--management-border, #e5dce6);
+    border-bottom: var(--modal-header-border, 1px solid var(--management-border, #e5dce6));
   }
 
   &__identity {
@@ -65,7 +67,7 @@
     min-width: 0;
     flex: 1;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--modal-identity-gap, 6px);
   }
 
   &__header-icon {
@@ -82,7 +84,8 @@
     color: var(--management-text, #1b1b20);
     font-size: var(--modal-title-size, 20px);
     font-weight: 700;
-    line-height: 28px;
+    line-height: var(--modal-title-line-height, 28px);
+    letter-spacing: var(--modal-title-letter-spacing, normal);
     overflow-wrap: anywhere;
   }
 
@@ -97,13 +100,13 @@
 
   &__close {
     display: grid;
-    width: 32px;
-    height: 32px;
-    flex: 0 0 32px;
+    width: var(--modal-close-size, 32px);
+    height: var(--modal-close-size, 32px);
+    flex: 0 0 var(--modal-close-size, 32px);
     padding: 0;
     place-items: center;
     border: 0;
-    border-radius: 6px;
+    border-radius: var(--modal-close-radius, 6px);
     background: var(--modal-close-background, transparent);
     color: var(--management-muted, #655a64);
     cursor: pointer;
@@ -127,7 +130,7 @@
   &__content {
     min-width: 0;
     min-height: 0;
-    padding: 24px;
+    padding: var(--modal-content-padding, 24px);
     flex: 1 1 auto;
     overflow: auto;
     overscroll-behavior: contain;
@@ -141,13 +144,14 @@
 
   &__footer {
     display: flex;
+    margin-top: var(--modal-footer-margin, 0);
     padding: 16px 24px;
     flex-shrink: 0;
     align-items: center;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 12px;
-    border-top: 1px solid var(--management-border, #e5dce6);
+    gap: var(--modal-footer-gap, 12px);
+    border-top: var(--modal-footer-border, 1px solid var(--management-border, #e5dce6));
     background: var(--modal-footer-background, transparent);
 
     &:empty {
@@ -191,24 +195,24 @@
   .ui-modal {
     --modal-max-height: calc(100dvh - 24px);
 
-    width: calc(100% - 24px);
+    width: calc(100% - var(--modal-mobile-margin, 12px) * 2);
 
     &__header {
-      padding: 16px;
+      padding: var(--modal-mobile-header-padding, 16px);
       gap: 12px;
     }
 
     &__title {
-      font-size: 18px;
-      line-height: 24px;
+      font-size: var(--modal-mobile-title-size, 18px);
+      line-height: var(--modal-mobile-title-line-height, 24px);
     }
 
     &__content {
-      padding: 16px;
+      padding: var(--modal-mobile-content-padding, 16px);
     }
 
     &__footer {
-      padding: 12px 16px;
+      padding: var(--modal-mobile-footer-padding, 12px 16px);
       gap: 8px;
     }
 

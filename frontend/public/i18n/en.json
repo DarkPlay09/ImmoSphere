@@ -1695,7 +1695,6 @@
       "title": "Agency team",
       "description": "View, manage and assign access for the team members of {{name}}.",
       "add": "Add an agent",
-      "addUnavailable": "Inviting an agent will be available soon.",
       "search": {
         "label": "Search for a team member",
         "placeholder": "Filter by name or email..."
@@ -1729,7 +1728,7 @@
       "actions": {
         "view": "View the profile of {{name}} (coming soon)",
         "edit": "Edit {{name}} (coming soon)",
-        "more": "More actions for {{name}} (coming soon)"
+        "more": "More actions for {{name}}"
       },
       "loading": "Loading the team...",
       "retry": "Try again",
@@ -2005,6 +2004,65 @@
         "value": "{{count}} registered agents",
         "valueOne": "{{count}} registered agent",
         "caption": "Linked colleagues"
+      }
+    },
+    "addAgent": {
+      "eyebrow": "Team management",
+      "title": "Add an agent",
+      "description": {
+        "before": "Link an existing professional to ",
+        "after": "."
+      },
+      "email": {
+        "label": "Professional’s email address",
+        "placeholder": "address@example.com",
+        "hint": "The professional must already have an ImmoSphere professional account.",
+        "invalid": "Enter a complete email address."
+      },
+      "loading": "Looking for the professional...",
+      "noResult": "No professional matches this address.",
+      "retry": "Try again",
+      "result": {
+        "heading": "Matching result ({{count}})",
+        "status": {
+          "AUCUNE_AGENCE": "No linked agency",
+          "DEJA_DANS_VOTRE_AGENCE": "Already in your agency",
+          "AUTRE_AGENCE": "Linked to another agency"
+        },
+        "blocked": {
+          "DEJA_DANS_VOTRE_AGENCE": "This professional is already part of your team.",
+          "AUTRE_AGENCE": "This professional is already linked to another agency and cannot be added."
+        },
+        "selected": "Selected",
+        "select": "Select {{name}}"
+      },
+      "note": {
+        "before": "This professional will be linked to ",
+        "after": " with the permissions of their real estate agent role. They will be notified of the link immediately."
+      },
+      "cancel": "Cancel",
+      "submit": "Add to the team",
+      "submitting": "Adding...",
+      "success": "{{name}} has been added to the team.",
+      "errors": {
+        "server": "The operation failed. Please try again.",
+        "AGENT_ALREADY_IN_YOUR_AGENCY": "This professional is already part of your team.",
+        "AGENT_ALREADY_IN_ANOTHER_AGENCY": "This professional has just been linked to another agency and can no longer be added."
+      }
+    },
+    "removeAgent": {
+      "menuItem": "Remove from the team",
+      "selfHint": "You cannot remove yourself.",
+      "title": "Remove from the team?",
+      "description": "{{name}} will no longer be part of {{agency}}. Their professional account stays active and they will be notified by email.",
+      "confirm": "Remove from the team",
+      "removing": "Removing...",
+      "success": "{{name}} has been removed from the team.",
+      "errors": {
+        "LAST_MANAGER_CANNOT_BE_REMOVED": "The agency’s last managing agent cannot be removed.",
+        "CANNOT_REMOVE_SELF": "You cannot remove yourself.",
+        "AGENT_HAS_LISTINGS": "This agent still has listings in progress (drafts or published) and cannot be removed for now.",
+        "AGENT_NOT_FOUND": "This agent is no longer part of the team."
       }
     }
   }

@@ -1,0 +1,37 @@
+<button
+  #trigger
+  type="button"
+  class="row-menu__trigger"
+  aria-haspopup="menu"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="open() ? menuId : null"
+  [attr.aria-label]="'agencyManagement.team.actions.more' | translate: { name: memberName() }"
+  (click)="toggle()"
+>
+  <img src="icons/agency-team/more.svg" alt="" width="3" height="12" />
+</button>
+@if (open()) {
+  <div
+    class="row-menu__list"
+    role="menu"
+    [id]="menuId"
+    [style.top.px]="position().top"
+    [style.right.px]="position().right"
+    (keydown)="onMenuKeydown($event)"
+  >
+    <button
+      #firstItem
+      type="button"
+      role="menuitem"
+      class="row-menu__item row-menu__item--danger"
+      [attr.aria-disabled]="!removable()"
+      [attr.aria-describedby]="removable() ? null : menuId + '-self'"
+      (click)="remove()"
+    >
+      {{ 'agencyManagement.removeAgent.menuItem' | translate }}
+    </button>
+    @if (!removable()) {
+      <p class="row-menu__note" [id]="menuId + '-self'">{{ 'agencyManagement.removeAgent.selfHint' | translate }}</p>
+    }
+  </div>
+}

@@ -1695,7 +1695,6 @@
       "title": "Team der Agentur",
       "description": "Sehen, verwalten und vergeben Sie die Zugänge der Mitarbeitenden von {{name}}.",
       "add": "Makler hinzufügen",
-      "addUnavailable": "Das Einladen eines Maklers ist bald verfügbar.",
       "search": {
         "label": "Mitarbeitende suchen",
         "placeholder": "Nach Name oder E-Mail filtern..."
@@ -1729,7 +1728,7 @@
       "actions": {
         "view": "Profil von {{name}} ansehen (bald verfügbar)",
         "edit": "{{name}} bearbeiten (bald verfügbar)",
-        "more": "Weitere Aktionen für {{name}} (bald verfügbar)"
+        "more": "Weitere Aktionen für {{name}}"
       },
       "loading": "Team wird geladen...",
       "retry": "Erneut versuchen",
@@ -2005,6 +2004,65 @@
         "value": "{{count}} registrierte Makler",
         "valueOne": "{{count}} registrierter Makler",
         "caption": "Zugeordnete Mitarbeitende"
+      }
+    },
+    "addAgent": {
+      "eyebrow": "Teamverwaltung",
+      "title": "Makler hinzufügen",
+      "description": {
+        "before": "Verknüpfen Sie einen bestehenden Fachmann mit ",
+        "after": "."
+      },
+      "email": {
+        "label": "E-Mail-Adresse des Fachmanns",
+        "placeholder": "adresse@beispiel.be",
+        "hint": "Der Fachmann muss bereits ein professionelles ImmoSphere-Konto haben.",
+        "invalid": "Geben Sie eine vollständige E-Mail-Adresse ein."
+      },
+      "loading": "Fachmann wird gesucht...",
+      "noResult": "Kein Fachmann entspricht dieser Adresse.",
+      "retry": "Erneut versuchen",
+      "result": {
+        "heading": "Passendes Ergebnis ({{count}})",
+        "status": {
+          "AUCUNE_AGENCE": "Keine Agentur verknüpft",
+          "DEJA_DANS_VOTRE_AGENCE": "Bereits in Ihrer Agentur",
+          "AUTRE_AGENCE": "Mit einer anderen Agentur verknüpft"
+        },
+        "blocked": {
+          "DEJA_DANS_VOTRE_AGENCE": "Dieser Fachmann gehört bereits zu Ihrem Team.",
+          "AUTRE_AGENCE": "Dieser Fachmann ist bereits mit einer anderen Agentur verknüpft und kann nicht hinzugefügt werden."
+        },
+        "selected": "Ausgewählt",
+        "select": "{{name}} auswählen"
+      },
+      "note": {
+        "before": "Dieser Fachmann wird mit ",
+        "after": " verknüpft, mit den Berechtigungen seiner Rolle als Immobilienmakler. Er wird sofort über die Verknüpfung benachrichtigt."
+      },
+      "cancel": "Abbrechen",
+      "submit": "Zum Team hinzufügen",
+      "submitting": "Wird hinzugefügt...",
+      "success": "{{name}} wurde dem Team hinzugefügt.",
+      "errors": {
+        "server": "Der Vorgang ist fehlgeschlagen. Bitte erneut versuchen.",
+        "AGENT_ALREADY_IN_YOUR_AGENCY": "Dieser Fachmann gehört bereits zu Ihrem Team.",
+        "AGENT_ALREADY_IN_ANOTHER_AGENCY": "Dieser Fachmann wurde soeben mit einer anderen Agentur verknüpft und kann nicht mehr hinzugefügt werden."
+      }
+    },
+    "removeAgent": {
+      "menuItem": "Aus dem Team entfernen",
+      "selfHint": "Sie können sich nicht selbst entfernen.",
+      "title": "Aus dem Team entfernen?",
+      "description": "{{name}} gehört dann nicht mehr zu {{agency}}. Das professionelle Konto bleibt aktiv, und die Person wird per E-Mail benachrichtigt.",
+      "confirm": "Aus dem Team entfernen",
+      "removing": "Wird entfernt...",
+      "success": "{{name}} wurde aus dem Team entfernt.",
+      "errors": {
+        "LAST_MANAGER_CANNOT_BE_REMOVED": "Der letzte verwaltende Makler der Agentur kann nicht entfernt werden.",
+        "CANNOT_REMOVE_SELF": "Sie können sich nicht selbst entfernen.",
+        "AGENT_HAS_LISTINGS": "Dieser Makler hat noch laufende Anzeigen (Entwürfe oder veröffentlicht) und kann vorerst nicht entfernt werden.",
+        "AGENT_NOT_FOUND": "Dieser Makler gehört nicht mehr zum Team."
       }
     }
   }

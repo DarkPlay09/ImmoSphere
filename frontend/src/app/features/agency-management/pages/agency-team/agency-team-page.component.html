@@ -4,17 +4,10 @@
       <h1>{{ 'agencyManagement.team.title' | translate }}</h1>
       <p>{{ 'agencyManagement.team.description' | translate: { name: agencyName() } }}</p>
     </div>
-    <!-- L'invitation d'un agent relève de l'UC27, absente de main : bouton visible mais inactif. -->
-    <button
-      type="button"
-      class="agency-team__add"
-      aria-disabled="true"
-      aria-describedby="agency-team-add-hint"
-    >
+    <button #addButton type="button" class="agency-team__add" (click)="openAddDialog()">
       <img src="icons/agency-team/add-agent.svg" alt="" width="16.6667" height="16.6667" />
       {{ 'agencyManagement.team.add' | translate }}
     </button>
-    <span id="agency-team-add-hint" class="agency-team__sr-only">{{ 'agencyManagement.team.addUnavailable' | translate }}</span>
   </header>
 
   <section class="agency-team__card">
@@ -61,7 +54,12 @@
             </thead>
             <tbody>
               @for (member of members(); track member.id) {
-                <tr app-agency-team-row [member]="member"></tr>
+                <tr
+                  app-agency-team-row
+                  [member]="member"
+                  [removable]="isRemovable(member)"
+                  (removeRequested)="askRemoval($event)"
+                ></tr>
               }
             </tbody>
           </table>
@@ -70,3 +68,30 @@
     </div>
   </section>
 </div>
+
+<p class="agency-team__sr-only" aria-live="polite">
+  @if (announcement(); as message) {
+    {{ message.key | translate: message.params }}
+  }
+</p>
+
+@if (addDialogOpen()) {
+  <app-agency-add-agent-dialog [agencyName]="agencyName()" (closed)="closeAddDialog()" (added)="onAgentAdded($event)" />
+}
+
+<app-confirm-dialog
+  variant="danger"
+  titleKey="agencyManagement.removeAgent.title"
+  descriptionKey="agencyManagement.removeAgent.description"
+  confirmLabelKey="agencyManagement.removeAgent.confirm"
+  loadingLabelKey="agencyManagement.removeAgent.removing"
+  [open]="memberToRemove() !== null"
+  [descriptionParams]="removalParams()"
+  [loading]="removing()"
+  (confirmed)="confirmRemoval()"
+  (cancelled)="cancelRemoval()"
+>
+  @if (removeErrorKey(); as key) {
+    <app-alert [titleKey]="key" tone="danger" role="alert" />
+  }
+</app-confirm-dialog>
