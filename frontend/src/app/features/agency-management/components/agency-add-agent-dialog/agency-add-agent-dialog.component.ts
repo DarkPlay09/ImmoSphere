@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, input, output, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
-import { Observable, Subject, catchError, concat, debounceTime, distinctUntilChanged, map, merge, of, switchMap } from 'rxjs';
+import { Observable, Subject, catchError, concat, debounceTime, map, merge, of, switchMap } from 'rxjs';
 
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
@@ -77,7 +77,7 @@ export class AgencyAddAgentDialogComponent {
   constructor() {
     // switchMap : une adresse plus récente annule la recherche précédente.
     merge(
-      this.typedEmails.pipe(debounceTime(CANDIDATE_SEARCH_DEBOUNCE_MS), distinctUntilChanged()),
+      this.typedEmails.pipe(debounceTime(CANDIDATE_SEARCH_DEBOUNCE_MS)),
       this.retries.pipe(map(() => this.email())),
     )
       .pipe(
@@ -90,6 +90,8 @@ export class AgencyAddAgentDialogComponent {
   onEmailChange(text: string): void {
     this.email.set(text);
     this.submitErrorKey.set(null);
+    // Le résultat affiché ne correspond plus à la saisie : il disparaît jusqu'à la nouvelle recherche.
+    this.showSearch({ kind: 'idle' });
     this.typedEmails.next(text);
   }
 

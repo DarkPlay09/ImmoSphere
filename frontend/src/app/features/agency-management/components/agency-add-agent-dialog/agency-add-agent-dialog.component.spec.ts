@@ -91,6 +91,18 @@ describe('AgencyAddAgentDialogComponent', () => {
     expect(submitButton().disabled).toBe(true);
   });
 
+  it('retire le résultat dès que l’adresse change, avant la nouvelle recherche', () => {
+    type(CANDIDATE.email);
+    const input = element().querySelector<HTMLInputElement>('input[type="email"]')!;
+
+    input.value = 'autre@example.test';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+
+    expect(element().querySelector('.candidate-card__name')).toBeNull();
+    expect(submitButton().disabled).toBe(true);
+  });
+
   it('affiche l’état vide quand aucun professionnel ne correspond', () => {
     api.findCandidate.mockReturnValue(throwError(() => httpError(404, 'AGENT_NOT_FOUND')));
 
