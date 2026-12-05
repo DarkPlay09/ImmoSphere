@@ -55,7 +55,8 @@ public class UserRepository : IUserRepository
         string givenName,
         string email,
         string password,
-        string accountType)
+        string accountType,
+        string? bceNumber = null)
     {
         // 1. Déterminer le rôle
         string role = accountType.Trim().ToLowerInvariant() switch
@@ -102,12 +103,20 @@ public class UserRepository : IUserRepository
         {
             IdentityUserId = user.Id,
             Nom = name.Trim(),
-            Prenom = givenName.Trim()
+            Prenom = givenName.Trim(),
+            NotaryBceNumber = role == RoleNames.Notaire ? bceNumber : null
         };
 
         _context.Utilisateurs.Add(profil);
 
         await _context.SaveChangesAsync();
+
+        // Créer le profil notaire dès l'inscription, même sans adresse.
+        if (role == RoleNames.Notaire)
+        {
+            _context.Notaries.Add(new NotaryEntity { UserId = profil.Id });
+            await _context.SaveChangesAsync();
+        }
 
         // 6. Valider la transaction
         await transaction.CommitAsync();
@@ -155,6 +164,27 @@ public class UserRepository : IUserRepository
             : (profil.Prenom, profil.Nom);
     }
 
+    public async Task<(string Email, string? PhoneNumber, string? Role, bool IsVerified)?> GetAccountInfoAsync(string userId)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user?.Email == null)
+            return null;
+
+        var roles = await _userManager.GetRolesAsync(user);
+        var role = new[] { RoleNames.Administrateur, RoleNames.Notaire,
+            RoleNames.AgentGestionnaire, RoleNames.AgentImmobilier, RoleNames.Client }
+            .FirstOrDefault(roles.Contains);
+        if (role == null && roles.Contains(RoleNames.ProprietaireParticulier))
+            role = RoleNames.Client;
+
+        var profile = await _context.Utilisateurs.AsNoTracking()
+            .FirstOrDefaultAsync(p => p.IdentityUserId == userId);
+        bool isVerified = role == RoleNames.Notaire && profile != null &&
+            await _context.Notaries.AsNoTracking().AnyAsync(n => n.UserId == profile.Id && n.IsVerified);
+
+        return (user.Email, profile?.Telephone ?? user.PhoneNumber, role, isVerified);
+    }
+
     public async Task<bool> IsEmailAvailableAsync(
         string userId,
         string email)
@@ -198,6 +228,17 @@ public class UserRepository : IUserRepository
         // 3. Démarrer une transaction
         await using var transaction =
             await _context.Database.BeginTransactionAsync();
+
+        // Annuler une ancienne demande en cours, sans perdre le statut acquis.
+        if (profil.Prenom != givenName || profil.Nom != name ||
+            !string.Equals(user.Email, email, StringComparison.OrdinalIgnoreCase) || profil.Telephone != phoneNumber)
+        {
+            var notary = await _context.Notaries.SingleOrDefaultAsync(n => n.UserId == profil.Id);
+            if (notary?.VerificationRequestId != null)
+            {
+                notary.VerificationRequestId = null;
+            }
+        }
 
         // 4. Modifier les informations personnelles
         profil.Prenom = givenName;

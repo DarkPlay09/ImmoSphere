@@ -89,7 +89,7 @@ public class NotariesController : ControllerBase
     {
         return notaries.Select(n => new NotaryResponseDto(
             n.Id, n.FullName, n.Province, n.Languages, n.Email,
-            n.Street, n.Number, n.Box, n.PostalCode, n.City, n.Description)).ToList();
+            n.Street, n.Number, n.Box, n.PostalCode, n.City, n.Description, n.IsIdentityVerified, n.IsBceValidated, n.IsVerified)).ToList();
     }
 
     [HttpGet("{id}")]

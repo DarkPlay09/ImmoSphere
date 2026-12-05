@@ -6,6 +6,10 @@ public class RegisterException : Exception
     {
     }
 
+    public class InvalidBceException(string message) : RegisterException(message) { }
+
+    public class BceUnavailableException(string message) : RegisterException(message) { }
+
     public class EmailAlreadyExistsException : RegisterException
     {
         public EmailAlreadyExistsException(string message) : base(message)
