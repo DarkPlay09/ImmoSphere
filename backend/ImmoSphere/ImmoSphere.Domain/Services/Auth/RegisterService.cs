@@ -13,19 +13,22 @@ public class RegisterService : IRegisterService
     private readonly IEmailConfirmationService _emailConfirmationService;
     private readonly ITokenService _tokenService;
     private readonly ILogger<RegisterService> _logger;
+    private readonly BceVerificationService _bceVerificationService;
 
     public RegisterService(
         IUserRepository repo,
         IEmailService emailService,
         IEmailConfirmationService emailConfirmationService,
         ITokenService tokenService,
-        ILogger<RegisterService> logger)
+        ILogger<RegisterService> logger,
+        BceVerificationService bceVerificationService)
     {
         _userRepository = repo;
         _emailService = emailService;
         _emailConfirmationService = emailConfirmationService;
         _tokenService = tokenService;
         _logger =  logger;
+        _bceVerificationService = bceVerificationService;
     }
 
     public async Task CreateUserAsync(
@@ -34,12 +37,18 @@ public class RegisterService : IRegisterService
         string email,
         string password,
         string accountType,
-        bool conditions)
+        bool conditions,
+        string? bceNumber = null)
     {
         // 1. Vérification des données
         _logger.LogInformation("Vérification des entrées");
         CheckEntries(conditions, email, password);
         _logger.LogInformation("Les informations sont correctes");
+
+        // Seuls les comptes notaires doivent fournir un numéro BCE.
+        var verifiedBce = accountType.Trim().Equals("notaire", StringComparison.OrdinalIgnoreCase)
+            ? await _bceVerificationService.VerifyNotaryAsync(bceNumber)
+            : null;
 
         // 2. Création de l'utilisateur
         var userId = await _userRepository.CreateUserAsync(
@@ -47,7 +56,8 @@ public class RegisterService : IRegisterService
             givenName,
             email,
             password,
-            accountType
+            accountType,
+            verifiedBce
         );
         _logger.LogInformation($"L'utilisateur {email} à été crée");
         // 3. Génération du code

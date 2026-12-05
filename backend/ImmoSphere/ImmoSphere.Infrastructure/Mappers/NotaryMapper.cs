@@ -9,7 +9,7 @@ internal static class NotaryMapper
     {
         Id = entity.User.IdentityUserId,
         FullName = $"{entity.User.Prenom} {entity.User.Nom}".Trim(),
-        Province = entity.Province.Libelle,
+        Province = entity.Province?.Libelle ?? "",
         Languages = entity.Languages.Select(l => l.Code).OrderBy(l => l, StringComparer.Ordinal).ToArray(),
         Email = entity.User.IdentityUser.Email!,
         Street = entity.Street,
@@ -17,6 +17,9 @@ internal static class NotaryMapper
         Box = entity.Box,
         PostalCode = entity.PostalCode,
         City = entity.City,
+        IsVerified = entity.IsVerified,
+        IsIdentityVerified = entity.IsVerified && entity.User.NotaryBceNumber == null,
+        IsBceValidated = entity.User.NotaryBceNumber != null,
         Description = entity.Description
     };
 }

@@ -207,6 +207,7 @@ builder.Services.AddScoped<IAvisRepository, AvisRepository>();
 builder.Services.AddScoped<IPasswordResetRepository, PasswordResetRepository>();
 builder.Services.AddScoped<IFaqRepository, FaqRepository>();
 builder.Services.AddScoped<INotariesRepository, NotariesRepository>();
+builder.Services.AddScoped<INotaryProfileRepository, NotaryProfileRepository>();
 builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
 builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
 builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
@@ -243,12 +244,19 @@ builder.Services.AddScoped<IBienService, BienService>();
 builder.Services.AddScoped<IBienPhotoService, BienPhotoService>();
 builder.Services.AddScoped<IBienMediaService, BienMediaService>();
 builder.Services.AddScoped<IRegisterService, RegisterService>();
+builder.Services.AddScoped<BceVerificationService>();
+builder.Services.AddHttpClient<IBceRepository, BceRepository>(client =>
+{
+    client.BaseAddress = new Uri("https://api.busibee.be/");
+    client.Timeout = TimeSpan.FromSeconds(10);
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddScoped<IEmailConfirmationService, EmailConfirmationService>();
 builder.Services.AddScoped<IAgenceService, AgenceService>();
 builder.Services.AddScoped<IAvisService, AvisService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IFaqService, FaqService>();
 builder.Services.AddScoped<INotariesService, NotariesService>();
+builder.Services.AddScoped<INotaryProfileService, NotaryProfileService>();
 builder.Services.AddScoped<IFavoriService, FavoriService>();
 builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
 builder.Services.AddScoped<IUpdateProfileService, UpdateProfileService>();
@@ -321,6 +329,7 @@ await using (var scope = app.Services.CreateAsyncScope())
     // 1. Toujours créer les rôles manquants (idempotent).
     await IdentitySeeder.SeedRolesAsync(roleManager);
     app.Logger.LogInformation("Rôles Identity initialisés.");
+    await DatabaseSeeder.SeedProvincesAsync(db);
 
     // 2. Comptes de démonstration, créés avant les annonces qui les référencent.
     if (seedDemoUsers)
@@ -334,6 +343,8 @@ await using (var scope = app.Services.CreateAsyncScope())
 
         var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
         await IdentitySeeder.SeedDemoUsersAsync(userManager, db, demoPassword);
+        if (app.Environment.IsDevelopment())
+            await IdentitySeeder.SeedDemoNotariesAsync(userManager, db, demoPassword);
         app.Logger.LogWarning("Des comptes de démonstration ont été initialisés.");
     }
 

@@ -41,7 +41,7 @@ public class NotariesRepository : INotariesRepository
 
         var provinceTerm = RechercheTexte.Normaliser(province);
         if (provinceTerm.Length > 0)
-            query = query.Where(ContainsText(n => n.Province.Libelle, provinceTerm));
+            query = query.Where(ContainsText(n => n.Province == null ? null : n.Province.Libelle, provinceTerm));
 
         return await ReadNotariesAsync(query);
     }
@@ -50,7 +50,7 @@ public class NotariesRepository : INotariesRepository
     {
         return _context.Notaries
             .AsNoTracking()
-            .Where(n => n.IsVerified
+            .Where(n => n.IsVerified && n.ProvinceId != null
                 && !string.IsNullOrWhiteSpace(n.User.IdentityUser.Email)
                 && _context.UserRoles.Any(ur => ur.UserId == n.User.IdentityUserId
                     && _context.Roles.Any(r => r.Id == ur.RoleId && r.Name == RoleNames.Notaire)));

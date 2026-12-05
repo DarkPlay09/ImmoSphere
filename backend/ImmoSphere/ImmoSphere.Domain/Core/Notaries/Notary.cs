@@ -12,5 +12,8 @@ public class Notary
     public string? Box { get; init; }
     public string? PostalCode { get; init; }
     public string? City { get; init; }
+    public bool IsVerified { get; init; }
+    public bool IsIdentityVerified { get; init; }
+    public bool IsBceValidated { get; init; }
     public string? Description { get; init; }
 }
