@@ -1,15 +1,22 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { AvisSummary } from '../../../../shared/avis/models/avis.model';
 import { pluralKey } from '../../../../shared/avis/utils/avis-format';
 import { formatRating } from '../../../../shared/utils/format-rating';
-import { REVIEWS_KEYS, distributionRows } from '../../pages/agency-reviews/agency-reviews-view';
+import { AgencyReviewsPage } from '../../models/agency-reviews.model';
+import {
+  GAUGE_CIRCUMFERENCE,
+  GAUGE_RADIUS,
+  REVIEWS_KEYS,
+  distributionRows,
+  gaugeDashOffset,
+} from '../../pages/agency-reviews/agency-reviews-view';
 import { AgencyReviewStarsComponent } from '../agency-review-stars/agency-review-stars.component';
 
 /**
- * Note globale et répartition des notes de l'agence (maquette 336:4911). La note vient de l'API,
- * déjà arrondie comme sur la page publique ; seule sa mise en forme dépend de la langue.
+ * Note globale, répartition des notes et carte « Engagement client » (maquette 336:4911, mobile 392:9570).
+ * La note et la répartition viennent de l'API, identiques à la page publique ; le taux de réponse porte sur
+ * tous les avis de l'agence.
  */
 @Component({
   selector: 'app-agency-reviews-summary',
@@ -22,7 +29,10 @@ import { AgencyReviewStarsComponent } from '../agency-review-stars/agency-review
 export class AgencyReviewsSummaryComponent {
   private readonly translate = inject(TranslateService);
 
-  readonly summary = input.required<AvisSummary>();
+  readonly summary = input.required<AgencyReviewsPage>();
+
+  readonly gaugeRadius = GAUGE_RADIUS;
+  readonly gaugeCircumference = GAUGE_CIRCUMFERENCE;
 
   /** Note moyenne et sa mise en forme ; `null` sans avis. */
   readonly score = computed(() => {
@@ -32,5 +42,7 @@ export class AgencyReviewsSummaryComponent {
 
   readonly verifiedKey = computed(() => pluralKey(`${REVIEWS_KEYS}.summary.verified`, this.summary().reviewCount));
   readonly certifiedKey = computed(() => pluralKey(`${REVIEWS_KEYS}.summary.certified`, this.summary().reviewCount));
+  readonly answeredKey = computed(() => pluralKey(`${REVIEWS_KEYS}.summary.answeredOf`, this.summary().answeredCount));
   readonly rows = computed(() => distributionRows(this.summary().ratingDistribution, this.summary().reviewCount));
+  readonly dashOffset = computed(() => gaugeDashOffset(this.summary().responseRate));
 }

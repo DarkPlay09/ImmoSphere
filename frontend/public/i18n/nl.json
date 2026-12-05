@@ -1911,7 +1911,18 @@
         "certified": "{{count}} gecertificeerde beoordelingen",
         "certifiedOne": "{{count}} gecertificeerde beoordeling",
         "distributionRow": "{{rating}} sterren: {{percent}}% van de beoordelingen ({{count}} beoordelingen)",
-        "distributionRowOne": "{{rating}} sterren: {{percent}}% van de beoordelingen ({{count}} beoordeling)"
+        "distributionRowOne": "{{rating}} sterren: {{percent}}% van de beoordelingen ({{count}} beoordeling)",
+        "engagementTitle": "Klantbetrokkenheid",
+        "responseRateLabel": "Antwoordpercentage",
+        "answeredOf": "{{answered}} van {{total}} beoordelingen beantwoord",
+        "answeredOfOne": "{{answered}} van {{total}} beoordeling beantwoord",
+        "responseRateAria": "Antwoordpercentage: {{rate}}%"
+      },
+      "tabs": {
+        "label": "Beoordelingen filteren op antwoordstatus",
+        "all": "Alle",
+        "unanswered": "Zonder antwoord",
+        "answered": "Met antwoord"
       },
       "toolbar": {
         "searchLabel": "Beoordelingen zoeken op klant, commentaar of gemeente van het pand",
@@ -1921,7 +1932,14 @@
       },
       "card": {
         "rating": "{{rating}} / 5",
-        "verifiedSale": "Geverifieerde transactie"
+        "verifiedSale": "Geverifieerde transactie",
+        "pendingReply": "In afwachting van antwoord",
+        "officialReplyAria": "Officieel antwoord van het kantoor",
+        "officialBadge": "Officieel",
+        "replyPublishedOn": "(op {{date}})",
+        "replyUpdatedOn": "(gewijzigd op {{date}})",
+        "reply": "Op deze beoordeling antwoorden",
+        "editReply": "Antwoord bewerken"
       },
       "sale": {
         "MAISON": "Verkoop van een huis",
@@ -1949,6 +1967,53 @@
       "noResult": {
         "title": "Geen beoordelingen gevonden",
         "description": "Geen enkele beoordeling komt overeen met uw zoekopdracht."
+      },
+      "noUnanswered": {
+        "title": "Geen beoordelingen in afwachting van antwoord",
+        "description": "Alle klantbeoordelingen hebben al een officieel antwoord ontvangen."
+      },
+      "noAnswered": {
+        "title": "Geen beantwoorde beoordelingen",
+        "description": "U heeft nog geen officieel antwoord gepubliceerd."
+      },
+      "replyDialog": {
+        "eyebrow": "Reputatiebeheer",
+        "title": "Op de beoordeling antwoorden",
+        "editTitle": "Antwoord bewerken",
+        "description": "Uw antwoord is publiek zichtbaar onder deze beoordeling.",
+        "originalReviewAria": "Oorspronkelijke klantbeoordeling",
+        "certifiedBuyer": "Geverifieerde koper",
+        "rating": "Score {{rating}} / 5",
+        "fieldLabel": "Uw antwoord",
+        "officialBadge": "Officieel antwoord van het kantoor",
+        "writtenBy": "Geschreven door {{name}} (Kantoorbeheerder)",
+        "placeholder": "Schrijf uw officieel antwoord op deze beoordeling...",
+        "counter": "{{count}} / {{max}} tekens",
+        "callout": {
+          "before": "Uw antwoord wordt onder de beoordeling gepubliceerd onder de officiële naam van ",
+          "after": ". Volgens de BIV-deontologie is slechts één antwoord per beoordeling toegestaan."
+        },
+        "previewTitle": "Live voorbeeld voor het publiek",
+        "previewPublicView": "Publieke weergave ImmoSphere",
+        "previewAgencyReplied": "{{agency}} heeft geantwoord",
+        "previewJustNow": "Zojuist",
+        "previewEmpty": "Uw antwoord verschijnt hier terwijl u typt...",
+        "cancel": "Annuleren",
+        "close": "Sluiten",
+        "publishSubmit": "Antwoord publiceren",
+        "publishing": "Publiceren...",
+        "updateSubmit": "Antwoord opslaan",
+        "updating": "Opslaan...",
+        "publishedSuccess": "Uw officieel antwoord is gepubliceerd.",
+        "updatedSuccess": "Uw officieel antwoord is bijgewerkt.",
+        "errors": {
+          "AVIS_NOT_FOUND": "Deze beoordeling is niet meer beschikbaar.",
+          "AVIS_ALREADY_ANSWERED": "Er is al een officieel antwoord gepubliceerd voor deze beoordeling. De lijst is vernieuwd.",
+          "AVIS_REPLY_REQUIRED": "Vul de tekst van uw antwoord in.",
+          "AVIS_REPLY_NOT_FOUND": "Er bestaat nog geen antwoord voor deze beoordeling.",
+          "network": "Geen verbinding met de server. Uw invoer blijft bewaard: probeer het opnieuw.",
+          "save": "Het opslaan van uw antwoord is mislukt. Uw invoer blijft bewaard: probeer het opnieuw."
+        }
       },
       "errors": {
         "load": "De beoordelingen konden niet worden geladen. Probeer het opnieuw.",

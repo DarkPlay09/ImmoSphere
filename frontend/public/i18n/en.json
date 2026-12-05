@@ -1911,7 +1911,18 @@
         "certified": "{{count}} certified reviews",
         "certifiedOne": "{{count}} certified review",
         "distributionRow": "{{rating}} stars: {{percent}}% of reviews ({{count}} reviews)",
-        "distributionRowOne": "{{rating}} stars: {{percent}}% of reviews ({{count}} review)"
+        "distributionRowOne": "{{rating}} stars: {{percent}}% of reviews ({{count}} review)",
+        "engagementTitle": "Customer engagement",
+        "responseRateLabel": "Response rate",
+        "answeredOf": "{{answered}} reviews answered out of {{total}}",
+        "answeredOfOne": "{{answered}} review answered out of {{total}}",
+        "responseRateAria": "Response rate: {{rate}}%"
+      },
+      "tabs": {
+        "label": "Filter reviews by reply status",
+        "all": "All",
+        "unanswered": "Unanswered",
+        "answered": "Answered"
       },
       "toolbar": {
         "searchLabel": "Search reviews by customer, comment or property town",
@@ -1921,7 +1932,14 @@
       },
       "card": {
         "rating": "{{rating}} / 5",
-        "verifiedSale": "Verified transaction"
+        "verifiedSale": "Verified transaction",
+        "pendingReply": "Awaiting reply",
+        "officialReplyAria": "Official agency reply",
+        "officialBadge": "Official",
+        "replyPublishedOn": "({{date}})",
+        "replyUpdatedOn": "(updated {{date}})",
+        "reply": "Reply to this review",
+        "editReply": "Edit reply"
       },
       "sale": {
         "MAISON": "House sale",
@@ -1949,6 +1967,53 @@
       "noResult": {
         "title": "No reviews found",
         "description": "No review matches your search."
+      },
+      "noUnanswered": {
+        "title": "No reviews awaiting a reply",
+        "description": "All your customer reviews have already received an official reply."
+      },
+      "noAnswered": {
+        "title": "No answered reviews",
+        "description": "You have not published any official reply yet."
+      },
+      "replyDialog": {
+        "eyebrow": "Reputation management",
+        "title": "Reply to the review",
+        "editTitle": "Edit reply",
+        "description": "Your reply will be publicly visible beneath this review.",
+        "originalReviewAria": "Original customer review",
+        "certifiedBuyer": "Verified buyer",
+        "rating": "Rating {{rating}} / 5",
+        "fieldLabel": "Your reply",
+        "officialBadge": "Official agency reply",
+        "writtenBy": "Written by {{name}} (Agency manager)",
+        "placeholder": "Write your official reply to this review...",
+        "counter": "{{count}} / {{max}} characters",
+        "callout": {
+          "before": "Your reply will be published beneath the review under the official name of ",
+          "after": ". Only one reply per review is allowed under IPI professional ethics rules."
+        },
+        "previewTitle": "Live public preview",
+        "previewPublicView": "ImmoSphere public view",
+        "previewAgencyReplied": "{{agency}} replied",
+        "previewJustNow": "Just now",
+        "previewEmpty": "Your reply will appear here as you type...",
+        "cancel": "Cancel",
+        "close": "Close",
+        "publishSubmit": "Publish reply",
+        "publishing": "Publishing...",
+        "updateSubmit": "Save reply",
+        "updating": "Saving...",
+        "publishedSuccess": "Your official reply has been published.",
+        "updatedSuccess": "Your official reply has been updated.",
+        "errors": {
+          "AVIS_NOT_FOUND": "This review is no longer available.",
+          "AVIS_ALREADY_ANSWERED": "An official reply has already been published for this review. The list has been refreshed.",
+          "AVIS_REPLY_REQUIRED": "Please enter your reply text.",
+          "AVIS_REPLY_NOT_FOUND": "No reply exists for this review yet.",
+          "network": "Unable to reach the server. Your text is preserved: please try again.",
+          "save": "Saving your reply failed. Your text is preserved: please try again."
+        }
       },
       "errors": {
         "load": "The reviews could not be loaded. Please try again.",

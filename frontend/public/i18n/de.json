@@ -1911,7 +1911,18 @@
         "certified": "{{count}} zertifizierte Rückmeldungen",
         "certifiedOne": "{{count}} zertifizierte Rückmeldung",
         "distributionRow": "{{rating}} Sterne: {{percent}} % der Bewertungen ({{count}} Bewertungen)",
-        "distributionRowOne": "{{rating}} Sterne: {{percent}} % der Bewertungen ({{count}} Bewertung)"
+        "distributionRowOne": "{{rating}} Sterne: {{percent}} % der Bewertungen ({{count}} Bewertung)",
+        "engagementTitle": "Kundenengagement",
+        "responseRateLabel": "Antwortquote",
+        "answeredOf": "{{answered}} von {{total}} Bewertungen beantwortet",
+        "answeredOfOne": "{{answered}} von {{total}} Bewertung beantwortet",
+        "responseRateAria": "Antwortquote: {{rate}} %"
+      },
+      "tabs": {
+        "label": "Bewertungen nach Antwortstatus filtern",
+        "all": "Alle",
+        "unanswered": "Ohne Antwort",
+        "answered": "Mit Antwort"
       },
       "toolbar": {
         "searchLabel": "Bewertungen nach Kunde, Kommentar oder Gemeinde der Immobilie suchen",
@@ -1921,7 +1932,14 @@
       },
       "card": {
         "rating": "{{rating}} / 5",
-        "verifiedSale": "Verifizierte Transaktion"
+        "verifiedSale": "Verifizierte Transaktion",
+        "pendingReply": "Antwort ausstehend",
+        "officialReplyAria": "Offizielle Antwort der Agentur",
+        "officialBadge": "Offiziell",
+        "replyPublishedOn": "(am {{date}})",
+        "replyUpdatedOn": "(bearbeitet am {{date}})",
+        "reply": "Auf diese Bewertung antworten",
+        "editReply": "Antwort bearbeiten"
       },
       "sale": {
         "MAISON": "Verkauf eines Hauses",
@@ -1949,6 +1967,53 @@
       "noResult": {
         "title": "Keine Bewertungen gefunden",
         "description": "Keine Bewertung entspricht Ihrer Suche."
+      },
+      "noUnanswered": {
+        "title": "Keine Bewertungen ohne Antwort",
+        "description": "Alle Kundenbewertungen haben bereits eine offizielle Antwort erhalten."
+      },
+      "noAnswered": {
+        "title": "Keine beantworteten Bewertungen",
+        "description": "Sie haben noch keine offizielle Antwort veröffentlicht."
+      },
+      "replyDialog": {
+        "eyebrow": "Reputationsmanagement",
+        "title": "Auf die Bewertung antworten",
+        "editTitle": "Antwort bearbeiten",
+        "description": "Ihre Antwort wird öffentlich unter dieser Bewertung sichtbar sein.",
+        "originalReviewAria": "Ursprüngliche Kundenbewertung",
+        "certifiedBuyer": "Verifizierter Käufer",
+        "rating": "Bewertung {{rating}} / 5",
+        "fieldLabel": "Ihre Antwort",
+        "officialBadge": "Offizielle Antwort der Agentur",
+        "writtenBy": "Verfasst von {{name}} (Agenturleiter)",
+        "placeholder": "Verfassen Sie Ihre offizielle Antwort auf diese Bewertung...",
+        "counter": "{{count}} / {{max}} Zeichen",
+        "callout": {
+          "before": "Ihre Antwort wird unter der Bewertung unter dem offiziellen Namen von ",
+          "after": " veröffentlicht. Gemäß den IPI-Standesregeln ist nur eine Antwort pro Bewertung zulässig."
+        },
+        "previewTitle": "Live-Vorschau für die Öffentlichkeit",
+        "previewPublicView": "Öffentliche Ansicht ImmoSphere",
+        "previewAgencyReplied": "{{agency}} hat geantwortet",
+        "previewJustNow": "Gerade eben",
+        "previewEmpty": "Ihre Antwort erscheint hier während der Eingabe...",
+        "cancel": "Abbrechen",
+        "close": "Schließen",
+        "publishSubmit": "Antwort veröffentlichen",
+        "publishing": "Wird veröffentlicht...",
+        "updateSubmit": "Antwort speichern",
+        "updating": "Wird gespeichert...",
+        "publishedSuccess": "Ihre offizielle Antwort wurde veröffentlicht.",
+        "updatedSuccess": "Ihre offizielle Antwort wurde aktualisiert.",
+        "errors": {
+          "AVIS_NOT_FOUND": "Diese Bewertung ist nicht mehr verfügbar.",
+          "AVIS_ALREADY_ANSWERED": "Für diese Bewertung wurde bereits eine offizielle Antwort veröffentlicht. Die Liste wurde aktualisiert.",
+          "AVIS_REPLY_REQUIRED": "Bitte geben Sie den Text Ihrer Antwort ein.",
+          "AVIS_REPLY_NOT_FOUND": "Für diese Bewertung liegt noch keine Antwort vor.",
+          "network": "Keine Verbindung zum Server. Ihre Eingabe bleibt erhalten: Bitte versuchen Sie es erneut.",
+          "save": "Das Speichern Ihrer Antwort ist fehlgeschlagen. Ihre Eingabe bleibt erhalten: Bitte versuchen Sie es erneut."
+        }
       },
       "errors": {
         "load": "Die Bewertungen konnten nicht geladen werden. Bitte versuchen Sie es erneut.",

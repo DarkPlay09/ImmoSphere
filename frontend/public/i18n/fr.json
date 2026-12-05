@@ -1915,7 +1915,18 @@
         "certified": "{{count}} retours certifiés",
         "certifiedOne": "{{count}} retour certifié",
         "distributionRow": "{{rating}} étoiles : {{percent}} % des avis ({{count}} avis)",
-        "distributionRowOne": "{{rating}} étoiles : {{percent}} % des avis ({{count}} avis)"
+        "distributionRowOne": "{{rating}} étoiles : {{percent}} % des avis ({{count}} avis)",
+        "engagementTitle": "Engagement client",
+        "responseRateLabel": "Taux de réponse",
+        "answeredOf": "{{answered}} avis traités sur {{total}}",
+        "answeredOfOne": "{{answered}} avis traité sur {{total}}",
+        "responseRateAria": "Taux de réponse : {{rate}} %"
+      },
+      "tabs": {
+        "label": "Filtrer les avis par état de réponse",
+        "all": "Tous",
+        "unanswered": "Sans réponse",
+        "answered": "Avec réponse"
       },
       "toolbar": {
         "searchLabel": "Rechercher un avis par client, commentaire ou commune du bien",
@@ -1925,7 +1936,14 @@
       },
       "card": {
         "rating": "{{rating}} / 5",
-        "verifiedSale": "Transaction authentifiée"
+        "verifiedSale": "Transaction authentifiée",
+        "pendingReply": "En attente de réponse",
+        "officialReplyAria": "Réponse officielle de l’agence",
+        "officialBadge": "Officielle",
+        "replyPublishedOn": "(le {{date}})",
+        "replyUpdatedOn": "(modifiée le {{date}})",
+        "reply": "Répondre à cet avis",
+        "editReply": "Modifier la réponse"
       },
       "sale": {
         "MAISON": "Vente de maison",
@@ -1953,6 +1971,53 @@
       "noResult": {
         "title": "Aucun avis trouvé",
         "description": "Aucun avis ne correspond à votre recherche."
+      },
+      "noUnanswered": {
+        "title": "Aucun avis en attente de réponse",
+        "description": "Tous vos avis clients ont déjà reçu une réponse officielle."
+      },
+      "noAnswered": {
+        "title": "Aucun avis avec réponse",
+        "description": "Vous n’avez pas encore publié de réponse officielle."
+      },
+      "replyDialog": {
+        "eyebrow": "Gestion de la réputation",
+        "title": "Répondre à l’avis",
+        "editTitle": "Modifier la réponse",
+        "description": "Votre réponse sera visible publiquement sous cet avis.",
+        "originalReviewAria": "Avis client d’origine",
+        "certifiedBuyer": "Acheteur certifié",
+        "rating": "Note {{rating}} / 5",
+        "fieldLabel": "Votre réponse",
+        "officialBadge": "Réponse officielle de l’agence",
+        "writtenBy": "Rédigé par {{name}} (Agent gestionnaire)",
+        "placeholder": "Rédigez votre réponse officielle à cet avis...",
+        "counter": "{{count}} / {{max}} caractères",
+        "callout": {
+          "before": "Votre réponse sera publiée sous l’avis et associée au nom officiel de ",
+          "after": ". Une seule réponse par avis est autorisée selon les règles de déontologie IPI."
+        },
+        "previewTitle": "Aperçu en direct pour le public",
+        "previewPublicView": "Vue publique ImmoSphere",
+        "previewAgencyReplied": "{{agency}} a répondu",
+        "previewJustNow": "À l’instant",
+        "previewEmpty": "Votre réponse apparaîtra ici au fur et à mesure de la saisie...",
+        "cancel": "Annuler",
+        "close": "Fermer",
+        "publishSubmit": "Publier la réponse",
+        "publishing": "Publication...",
+        "updateSubmit": "Enregistrer la réponse",
+        "updating": "Enregistrement...",
+        "publishedSuccess": "Votre réponse officielle a été publiée.",
+        "updatedSuccess": "Votre réponse officielle a été mise à jour.",
+        "errors": {
+          "AVIS_NOT_FOUND": "Cet avis n’est plus disponible.",
+          "AVIS_ALREADY_ANSWERED": "Une réponse officielle a déjà été publiée pour cet avis. La liste a été actualisée.",
+          "AVIS_REPLY_REQUIRED": "Veuillez saisir le texte de votre réponse.",
+          "AVIS_REPLY_NOT_FOUND": "Aucune réponse n’existe encore pour cet avis.",
+          "network": "Connexion au serveur impossible. Votre saisie est conservée : réessayez.",
+          "save": "L’enregistrement de votre réponse a échoué. Votre saisie est conservée : réessayez."
+        }
       },
       "errors": {
         "load": "Impossible de charger les avis. Réessayez.",
