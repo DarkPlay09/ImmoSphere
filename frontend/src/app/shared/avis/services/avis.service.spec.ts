@@ -98,4 +98,23 @@ describe('AvisService', () => {
     http.expectOne((req) => req.url === url).error(new ProgressEvent('error'));
     await expect(networkError).rejects.toMatchObject({ status: 0 });
   });
+
+  it('envoie POST /api/avis/{avisId}/signalement pour signaler un avis public', async () => {
+    const response = {
+      id: 4,
+      avisId: 12,
+      motif: 'SPAM' as const,
+      commentaire: 'Pub',
+      reportedAt: '2026-12-05T20:00:00Z',
+      status: 'EN_ATTENTE',
+    };
+    const result = firstValueFrom(service.reportReview(12, { motif: 'SPAM', commentaire: 'Pub' }));
+
+    const request = http.expectOne(`${environment.apiUrl}/api/avis/12/signalement`);
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual({ motif: 'SPAM', commentaire: 'Pub' });
+    request.flush(response);
+
+    expect(await result).toEqual(response);
+  });
 });
