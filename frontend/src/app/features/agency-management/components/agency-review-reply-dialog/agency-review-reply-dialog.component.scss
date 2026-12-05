@@ -17,7 +17,7 @@ $danger: #ba1a1a;
   --modal-shadow: 0 20px 40px -12px rgba(42, 19, 42, 0.22), 0 4px 16px 0 rgba(42, 19, 42, 0.06);
   --modal-backdrop: rgba(42, 19, 42, 0.5);
   --modal-backdrop-blur: 2px;
-  --modal-header-padding: 32px 32px 16px;
+  --modal-header-padding: 24px 32px 12px;
   --modal-header-border: 0;
   --modal-identity-gap: 4px;
   --modal-title-size: 24px;
@@ -83,7 +83,7 @@ $danger: #ba1a1a;
   &__body {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
   }
 
   &__review {
