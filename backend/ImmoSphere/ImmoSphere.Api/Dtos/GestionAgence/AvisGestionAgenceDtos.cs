@@ -5,7 +5,7 @@ namespace ImmoSphere.Api.Dtos.GestionAgence;
 
 /// <summary>
 /// Réponse de <c>GET /api/gestion/agence/avis</c> : le résumé du contrat public <c>AvisPage</c> (UC9),
-/// sur tous les avis de l'agence, puis une page des avis qui correspondent à la recherche.
+/// les chiffres d'engagement (UC23) sur tous les avis de l'agence, puis une page des avis filtrés.
 /// </summary>
 public sealed class AvisGestionPageResponseDto
 {
@@ -17,11 +17,20 @@ public sealed class AvisGestionPageResponseDto
     /// <summary>Toujours les notes de 5 à 1, avec 0 pour une note sans avis.</summary>
     public List<RatingCountDto> RatingDistribution { get; init; } = [];
 
+    /// <summary>Nombre d'avis de l'agence ayant déjà reçu une réponse officielle (non filtré).</summary>
+    public int AnsweredCount { get; init; }
+
+    /// <summary>Nombre d'avis de l'agence encore sans réponse (non filtré).</summary>
+    public int UnansweredCount { get; init; }
+
+    /// <summary>Pourcentage arrondi d'avis traités (0 à 100).</summary>
+    public int ResponseRate { get; init; }
+
     public int Page { get; init; }
 
     public int PageSize { get; init; }
 
-    /// <summary>Nombre d'avis qui correspondent à la recherche, toutes pages confondues.</summary>
+    /// <summary>Nombre d'avis qui correspondent aux filtres, toutes pages confondues.</summary>
     public int ResultCount { get; init; }
 
     public List<AvisGestionResponseDto> Reviews { get; init; } = [];
@@ -43,6 +52,9 @@ public sealed class AvisGestionResponseDto
 
     /// <summary>Bien de la vente évaluée (UC13) ; <c>null</c> si l'avis n'est lié à aucune vente.</summary>
     public BienVenduResponseDto? Sale { get; init; }
+
+    /// <summary>Réponse officielle de l'agence (UC23) ; <c>null</c> si l'avis est en attente de réponse.</summary>
+    public ReponseAvisResponseDto? Reply { get; init; }
 }
 
 public sealed class BienVenduResponseDto
@@ -51,6 +63,27 @@ public sealed class BienVenduResponseDto
     public string PropertyType { get; init; } = string.Empty;
 
     public string? Locality { get; init; }
+}
+
+/// <summary>Réponse officielle de l'agence associée à un avis (UC23).</summary>
+public sealed class ReponseAvisResponseDto
+{
+    public string Text { get; init; } = string.Empty;
+
+    /// <summary>Nom officiel de l'agence ; aucune donnée personnelle d'un agent.</summary>
+    public string AuthorName { get; init; } = string.Empty;
+
+    /// <summary>Date de publication initiale en UTC, sérialisée en ISO 8601.</summary>
+    public DateTime PublishedAt { get; init; }
+
+    /// <summary>Date de dernière modification en UTC ; <c>null</c> si jamais modifiée.</summary>
+    public DateTime? UpdatedAt { get; init; }
+}
+
+/// <summary>Corps de <c>POST</c> et <c>PUT /api/gestion/agence/avis/{avisId}/reponse</c>.</summary>
+public sealed class ReponseAvisRequestDto
+{
+    public string? Texte { get; init; }
 }
 
 public static class AvisGestionAgenceDtoMapper
@@ -62,10 +95,21 @@ public static class AvisGestionAgenceDtoMapper
         RatingDistribution = page.Resume.Repartition
             .Select(niveau => new RatingCountDto { Rating = niveau.Note, Count = niveau.Nombre })
             .ToList(),
+        AnsweredCount = page.Engagement.NombreReponses,
+        UnansweredCount = page.Engagement.NombreSansReponse,
+        ResponseRate = page.Engagement.TauxReponse,
         Page = page.Page,
         PageSize = page.TaillePage,
         ResultCount = page.NombreResultats,
         Reviews = page.Avis.Select(ToDto).ToList(),
+    };
+
+    public static ReponseAvisResponseDto ToDto(ReponseAvis reponse) => new()
+    {
+        Text = reponse.Texte,
+        AuthorName = reponse.NomAuteur,
+        PublishedAt = reponse.DatePublication,
+        UpdatedAt = reponse.DateModification,
     };
 
     private static AvisGestionResponseDto ToDto(AvisRecuParAgence recu) => new()
@@ -78,5 +122,6 @@ public static class AvisGestionAgenceDtoMapper
         Sale = recu.BienVendu is { } bien
             ? new BienVenduResponseDto { PropertyType = bien.CodeTypeBien, Locality = bien.Localite }
             : null,
+        Reply = recu.Reponse is { } reponse ? ToDto(reponse) : null,
     };
 }

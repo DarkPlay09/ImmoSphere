@@ -1,11 +1,17 @@
 @use '../../styles/agency-form' as form;
 
-// Carte d'avis (maquette 336:5035, mobile 392:9694) : padding 24, coin 12, éléments espacés de 8 px.
+// Carte d'avis (maquette 336:5035 répondu, 336:5096 en attente, mobile 392:9694 / 392:9751).
 $card-radius: 12px;
 $avatar-size: 48px;
 $avatar-background: rgba(82, 20, 83, 0.1);
+$avatar-pending-background: #e9e3ca;
+$avatar-pending-text: #4a4735;
+$pending-badge-background: rgba(108, 45, 107, 0.1);
+$control-background: #f0edf4;
+$reply-avatar-size: 24px;
 
 .review-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -13,6 +19,19 @@ $avatar-background: rgba(82, 20, 83, 0.1);
   border-radius: $card-radius;
   background: #ffffff;
   filter: drop-shadow(form.$card-shadow);
+
+  // Avis en attente de réponse (336:5141) : bordure gauche violette 4 px.
+  &--pending {
+    overflow: hidden;
+
+    &::before {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: form.$primary-container;
+      content: '';
+    }
+  }
 
   &__header {
     display: flex;
@@ -41,6 +60,11 @@ $avatar-background: rgba(82, 20, 83, 0.1);
     font-size: 18px;
     font-weight: 700;
     line-height: 26px;
+
+    &--pending {
+      background: $avatar-pending-background;
+      color: $avatar-pending-text;
+    }
   }
 
   &__meta {
@@ -50,12 +74,33 @@ $avatar-background: rgba(82, 20, 83, 0.1);
     min-width: 0;
   }
 
+  &__author-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
   &__author {
     margin: 0;
     color: form.$text;
     font-size: 18px;
     font-weight: 700;
     line-height: 26px;
+  }
+
+  &__pending-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: $pending-badge-background;
+    color: form.$primary;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+    white-space: nowrap;
   }
 
   &__context {
@@ -114,10 +159,130 @@ $avatar-background: rgba(82, 20, 83, 0.1);
     overflow-wrap: anywhere;
   }
 
+  // Bloc de réponse officielle de l'agence (maquette 336:5071).
+  &__reply {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 4px;
+    padding: 24px 16px 16px;
+    border-radius: $card-radius;
+    background: form.$field-background;
+  }
+
+  &__reply-header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__reply-identity {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__reply-avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: $reply-avatar-size;
+    height: $reply-avatar-size;
+    border-radius: 50%;
+    background: form.$primary-container;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+
+  &__reply-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    align-items: baseline;
+    min-width: 0;
+  }
+
+  &__reply-author {
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__reply-date {
+    @include form.caption;
+  }
+
+  &__reply-badge {
+    flex-shrink: 0;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: $control-background;
+    color: form.$primary;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+    white-space: nowrap;
+  }
+
+  &__reply-text {
+    margin: 0;
+    padding-left: 32px;
+    color: form.$text-muted;
+    font-size: 14px;
+    line-height: 22.75px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
   &__footer {
     display: flex;
-    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
     padding-top: 16px;
+  }
+
+  &__action {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: form.$radius;
+    font: inherit;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+
+    &--reply {
+      padding: 8px 16px;
+      background: form.$primary-container;
+      color: #ffffff;
+      font-weight: 600;
+      filter: drop-shadow(form.$card-shadow);
+    }
+
+    &--edit {
+      padding: 6px 12px;
+      background: $control-background;
+      color: form.$text;
+      font-weight: 500;
+    }
   }
 
   // « Signaler » : visible mais inactif, comme sur la page publique des avis.
@@ -147,15 +312,26 @@ $avatar-background: rgba(82, 20, 83, 0.1);
   }
 }
 
-// Mobile (maquette 392:9695) : la note passe sous l'auteur, alignée à droite.
+// Mobile (maquette 392:9695 et 392:9726) : note sous l'auteur, date sous le nom de l'agence.
 @media (max-width: 700px) {
-  .review-card__header {
-    flex-direction: column;
-    gap: 10px;
-    align-items: stretch;
-  }
+  .review-card {
+    &__header {
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+    }
 
-  .review-card__rating {
-    align-self: flex-end;
+    &__rating {
+      align-self: flex-end;
+    }
+
+    &__reply-header {
+      align-items: flex-start;
+    }
+
+    &__reply-meta {
+      flex-direction: column;
+      gap: 0;
+    }
   }
 }

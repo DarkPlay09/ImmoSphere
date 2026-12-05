@@ -1,10 +1,10 @@
 @use '../../styles/agency-form' as form;
 
-// Note globale (336:4963) et répartition (336:4912). Le bloc « Engagement client » (taux de réponse, UC23)
-// n'existe pas encore : la répartition occupe sa place (8 colonnes sur 12 au lieu de 5).
+// Note globale (336:4963), répartition (336:4912) et engagement client (336:4989).
 $card-radius: 12px;
 $card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 $bar-background: #f0edf4;
+$gauge-size: 64px;
 $fill-opacities: (
   5: 1,
   4: 0.7,
@@ -52,8 +52,19 @@ $empty-row-opacity: 0.6;
   }
 
   &__distribution {
-    grid-column: 5 / span 8;
+    display: flex;
+    grid-column: 5 / span 5;
+    flex-direction: column;
+    justify-content: center;
     padding: 50px 24px;
+  }
+
+  &__engagement {
+    display: flex;
+    grid-column: 10 / span 3;
+    flex-direction: column;
+    gap: 17.5px;
+    padding: 26.5px 24px 24px;
   }
 
   &__title {
@@ -99,7 +110,7 @@ $empty-row-opacity: 0.6;
     display: flex;
     gap: 8px;
     align-items: center;
-    margin: 24px 0 0;
+    margin: auto 0 0;
     padding: 16px 16px 8px;
     border-radius: form.$radius;
     background: form.$field-background;
@@ -187,8 +198,91 @@ $empty-row-opacity: 0.6;
     font-weight: 400;
   }
 
+  &__engagement-body {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  &__gauge {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: $gauge-size;
+    height: $gauge-size;
+  }
+
+  &__gauge-svg {
+    display: block;
+    transform: rotate(-90deg);
+  }
+
+  &__gauge-track,
+  &__gauge-progress {
+    fill: none;
+    stroke-width: 6.2;
+  }
+
+  &__gauge-track {
+    stroke: $bar-background;
+  }
+
+  &__gauge-progress {
+    stroke: form.$primary-container;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 220ms ease-out;
+  }
+
+  &__gauge-value {
+    position: absolute;
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__engagement-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__engagement-label {
+    margin: 0;
+    color: form.$text;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 25px;
+  }
+
+  &__engagement-count {
+    margin: 0;
+    @include form.caption;
+  }
+
   &__sr-only {
     @include form.visually-hidden;
+  }
+}
+
+// Largeur intermédiaire : les 2 premières cartes restent côte à côte et l'engagement passe dessous.
+@media (max-width: 1120px) {
+  .reviews-summary {
+    &__score {
+      grid-column: 1 / span 5;
+    }
+
+    &__distribution {
+      grid-column: 6 / span 7;
+    }
+
+    &__engagement {
+      grid-column: 1 / span 12;
+    }
   }
 }
 

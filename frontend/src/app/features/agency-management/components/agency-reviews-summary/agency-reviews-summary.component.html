@@ -43,4 +43,39 @@
       }
     </ul>
   </section>
+
+  <section class="reviews-summary__card reviews-summary__engagement" aria-labelledby="agency-reviews-engagement-title">
+    <h2 id="agency-reviews-engagement-title" class="reviews-summary__title">
+      {{ 'agencyManagement.reviews.summary.engagementTitle' | translate }}
+    </h2>
+    <div class="reviews-summary__engagement-body">
+      <div class="reviews-summary__gauge" aria-hidden="true">
+        <svg class="reviews-summary__gauge-svg" viewBox="0 0 64 64" width="64" height="64">
+          <circle class="reviews-summary__gauge-track" cx="32" cy="32" [attr.r]="gaugeRadius" />
+          @if (summary().responseRate > 0) {
+            <circle
+              class="reviews-summary__gauge-progress"
+              cx="32"
+              cy="32"
+              [attr.r]="gaugeRadius"
+              [attr.stroke-dasharray]="gaugeCircumference"
+              [attr.stroke-dashoffset]="dashOffset()"
+            />
+          }
+        </svg>
+        <span class="reviews-summary__gauge-value">{{ summary().responseRate }}%</span>
+      </div>
+      <div class="reviews-summary__engagement-meta">
+        <p class="reviews-summary__engagement-label">
+          {{ 'agencyManagement.reviews.summary.responseRateLabel' | translate }}
+        </p>
+        <p class="reviews-summary__engagement-count">
+          {{ answeredKey() | translate: { answered: summary().answeredCount, total: summary().reviewCount } }}
+        </p>
+      </div>
+    </div>
+    <span class="reviews-summary__sr-only">
+      {{ 'agencyManagement.reviews.summary.responseRateAria' | translate: { rate: summary().responseRate } }}
+    </span>
+  </section>
 </div>

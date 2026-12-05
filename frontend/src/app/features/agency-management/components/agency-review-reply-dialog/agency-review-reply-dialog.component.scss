@@ -1,0 +1,484 @@
+@use '../../styles/agency-form' as form;
+
+// Fenêtre « Répondre à un avis » (maquette 336:5363, mobile 392:10014).
+$cream: #e9e3ca;
+$cream-text: #1e1c0d;
+$pink-badge: #ffd6f7;
+$pink-badge-text: #37003a;
+$control-background: #f0edf4;
+$muted-olive: #635f4b;
+$muted-caption: #81737d;
+$danger: #ba1a1a;
+
+:host {
+  --modal-custom-width: 640px;
+  --modal-top-border: 6px solid #{form.$primary};
+  --modal-radius: 16px;
+  --modal-shadow: 0 20px 40px -12px rgba(42, 19, 42, 0.22), 0 4px 16px 0 rgba(42, 19, 42, 0.06);
+  --modal-backdrop: rgba(42, 19, 42, 0.5);
+  --modal-backdrop-blur: 2px;
+  --modal-header-padding: 24px 32px 12px;
+  --modal-header-border: 0;
+  --modal-identity-gap: 4px;
+  --modal-title-size: 24px;
+  --modal-title-line-height: 32px;
+  --modal-title-letter-spacing: -0.6px;
+  --modal-close-size: 36px;
+  --modal-close-radius: 9999px;
+  --modal-close-background: #{$control-background};
+  --modal-content-padding: 4px 32px 12px;
+  --modal-footer-margin: 0;
+  --modal-footer-border: 0;
+  --modal-footer-background: transparent;
+  --modal-footer-gap: 12px;
+  --modal-mobile-margin: 13.5px;
+  --modal-mobile-header-padding: 24px 24px 12px;
+  --modal-mobile-content-padding: 4px 24px 12px;
+  --modal-mobile-footer-padding: 12px 24px 24px;
+  --modal-mobile-title-size: 24px;
+  --modal-mobile-title-line-height: 32px;
+
+  display: contents;
+}
+
+.reply-dialog {
+  &__eyebrow {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__eyebrow-label {
+    color: form.$primary;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: form.$primary-container;
+  }
+
+  &__agency {
+    color: $muted-olive;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+  }
+
+  &__description {
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__review {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 12px;
+    background: form.$field-background;
+  }
+
+  &__review-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__review-identity {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__review-avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $cream;
+    color: $cream-text;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+  }
+
+  &__review-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__review-author-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__review-author {
+    color: form.$text;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+  }
+
+  &__certified {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: form.$text-muted;
+    font-size: 11px;
+    line-height: 14px;
+  }
+
+  &__review-rating {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  &__review-score {
+    color: form.$text;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+  }
+
+  &__separator {
+    color: #d3c2cd;
+    font-size: 16px;
+    line-height: 16px;
+  }
+
+  &__review-date {
+    @include form.caption;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  &__context-badge {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    align-self: flex-start;
+    margin: 0;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: $cream;
+    color: $cream-text;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+  }
+
+  &__quote {
+    margin: 0;
+    padding: 12px;
+    border-radius: form.$radius;
+    background: rgba(255, 255, 255, 0.8);
+    color: form.$text;
+    font-size: 14px;
+    line-height: 22.75px;
+    overflow-wrap: anywhere;
+  }
+
+  &__editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__editor-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__label-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__label {
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__official-pill {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: $pink-badge;
+    color: $pink-badge-text;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__written-by {
+    color: $muted-caption;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+  }
+
+  &__textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 116px;
+    padding: 12.75px 14px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: form.$field-background;
+    color: form.$text;
+    font: inherit;
+    font-size: 14px;
+    line-height: 22.75px;
+    resize: vertical;
+
+    &::placeholder {
+      color: rgba(form.$text-muted, 0.6);
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: $danger;
+    }
+  }
+
+  &__counter-row {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 4px;
+  }
+
+  &__counter {
+    color: form.$text-muted;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+
+    &--error {
+      color: $danger;
+      font-weight: 700;
+    }
+  }
+
+  &__callout {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(233, 227, 202, 0.6);
+    box-shadow: 0 1px 2px rgba(42, 19, 42, 0.03);
+  }
+
+  &__callout-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  &__callout-text {
+    margin: 0;
+    color: $cream-text;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 17.88px;
+    letter-spacing: 0.13px;
+  }
+
+  &__preview {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 12px;
+    background: form.$field-background;
+  }
+
+  &__preview-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__preview-title {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    color: form.$text-muted;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+  }
+
+  &__preview-view {
+    color: $muted-olive;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+  }
+
+  &__preview-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    border-radius: form.$radius;
+    background: #ffffff;
+  }
+
+  &__preview-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__preview-author {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    color: form.$primary;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__preview-time {
+    @include form.caption;
+  }
+
+  &__preview-text {
+    margin: 0;
+    padding-left: 20px;
+    color: form.$text;
+    font-size: 14px;
+    line-height: 21px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+
+    &--empty {
+      color: $muted-caption;
+      font-style: italic;
+    }
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__button {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    border: 0;
+    border-radius: form.$radius;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &--secondary {
+      background: $control-background;
+      color: form.$text;
+    }
+
+    &--primary {
+      background: form.$primary-container;
+      color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+// Mobile (maquette 392:10014) : l'en-tête masque le nom d'agence et l'aperçu en direct est masqué.
+@media (max-width: 600px) {
+  .reply-dialog {
+    &__dot,
+    &__agency,
+    &__preview {
+      display: none;
+    }
+
+    &__editor-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+}

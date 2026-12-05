@@ -1,0 +1,212 @@
+<app-modal
+  [open]="true"
+  [titleKey]="titleKey()"
+  [closeDisabled]="submitting()"
+  (closeRequested)="close()"
+>
+  <span modal-eyebrow class="reply-dialog__eyebrow">
+    <span class="reply-dialog__eyebrow-label">{{ 'agencyManagement.reviews.replyDialog.eyebrow' | translate }}</span>
+    @if (agencyName()) {
+      <span class="reply-dialog__dot" aria-hidden="true"></span>
+      <span class="reply-dialog__agency">{{ agencyName() }}</span>
+    }
+  </span>
+
+  <p modal-description class="reply-dialog__description">
+    {{ 'agencyManagement.reviews.replyDialog.description' | translate }}
+  </p>
+
+  <div class="reply-dialog__body">
+    @if (reviewUnavailable()) {
+      <div class="reply-dialog__unavailable" role="alert">
+        <app-alert titleKey="agencyManagement.reviews.replyDialog.errors.AVIS_NOT_FOUND" tone="danger" />
+      </div>
+    } @else {
+      <section
+        class="reply-dialog__review"
+        [attr.aria-label]="'agencyManagement.reviews.replyDialog.originalReviewAria' | translate"
+      >
+        <div class="reply-dialog__review-head">
+          <div class="reply-dialog__review-identity">
+            <span class="reply-dialog__review-avatar" aria-hidden="true">{{ initials() }}</span>
+            <div class="reply-dialog__review-meta">
+              <div class="reply-dialog__review-author-row">
+                <span class="reply-dialog__review-author">{{ review().authorName }}</span>
+                @if (sale()) {
+                  <span class="reply-dialog__certified">
+                    <img src="icons/agency-reviews/certified-buyer.svg" alt="" width="11.9167" height="11.375" />
+                    {{ 'agencyManagement.reviews.replyDialog.certifiedBuyer' | translate }}
+                  </span>
+                }
+              </div>
+              <div class="reply-dialog__review-rating">
+                <app-agency-review-stars [rating]="review().rating" />
+                <span class="reply-dialog__review-score">
+                  {{ 'agencyManagement.reviews.replyDialog.rating' | translate: { rating: review().rating } }}
+                </span>
+                <span class="reply-dialog__separator" aria-hidden="true">·</span>
+                <time class="reply-dialog__review-date" [attr.datetime]="review().publishedAt">{{ reviewDate() }}</time>
+              </div>
+            </div>
+          </div>
+
+          @if (sale(); as sale) {
+            <p class="reply-dialog__context-badge">
+              <img src="icons/agency-reviews/modal-sale.svg" alt="" width="11.25" height="11.25" />
+              <span>
+                {{ sale.labelKey | translate }}
+                @if (sale.locality) {
+                  · {{ sale.locality }}
+                }
+              </span>
+            </p>
+          }
+        </div>
+
+        <blockquote class="reply-dialog__quote">
+          {{ 'avis.card.comment' | translate: { comment: review().comment } }}
+        </blockquote>
+      </section>
+
+      <div class="reply-dialog__editor">
+        <div class="reply-dialog__editor-header">
+          <div class="reply-dialog__label-group">
+            <label class="reply-dialog__label" for="agency-reply-textarea">
+              {{ 'agencyManagement.reviews.replyDialog.fieldLabel' | translate }}
+            </label>
+            <span class="reply-dialog__official-pill">
+              <img src="icons/agency-reviews/official-shield.svg" alt="" width="8.6667" height="10.8333" />
+              {{ 'agencyManagement.reviews.replyDialog.officialBadge' | translate }}
+            </span>
+          </div>
+          @if (managerName()) {
+            <span class="reply-dialog__written-by">
+              {{ 'agencyManagement.reviews.replyDialog.writtenBy' | translate: { name: managerName() } }}
+            </span>
+          }
+        </div>
+
+        <textarea
+          id="agency-reply-textarea"
+          class="reply-dialog__textarea"
+          data-modal-initial-focus
+          rows="4"
+          [value]="text()"
+          [disabled]="submitting() || alreadyAnswered()"
+          [placeholder]="'agencyManagement.reviews.replyDialog.placeholder' | translate"
+          [attr.aria-invalid]="tooLong() || errorKey() !== null"
+          aria-describedby="agency-reply-counter"
+          (input)="onTextInput($event)"
+        ></textarea>
+
+        <div class="reply-dialog__counter-row">
+          <span
+            id="agency-reply-counter"
+            class="reply-dialog__counter"
+            [class.reply-dialog__counter--error]="tooLong()"
+          >
+            {{ 'agencyManagement.reviews.replyDialog.counter' | translate: { count: charCount(), max: maxLength } }}
+          </span>
+        </div>
+      </div>
+
+      <div class="reply-dialog__callout">
+        <img
+          class="reply-dialog__callout-icon"
+          src="icons/agency-reviews/callout-shield.svg"
+          alt=""
+          width="13.3333"
+          height="18.6667"
+        />
+        <p class="reply-dialog__callout-text">
+          {{ 'agencyManagement.reviews.replyDialog.callout.before' | translate }}<strong>{{ agencyName() }}</strong>{{
+            'agencyManagement.reviews.replyDialog.callout.after' | translate
+          }}
+        </p>
+      </div>
+
+      <section
+        class="reply-dialog__preview"
+        [attr.aria-label]="'agencyManagement.reviews.replyDialog.previewTitle' | translate"
+      >
+        <div class="reply-dialog__preview-head">
+          <span class="reply-dialog__preview-title">
+            <img src="icons/agency-reviews/preview-eye.svg" alt="" width="14.6667" height="10" />
+            {{ 'agencyManagement.reviews.replyDialog.previewTitle' | translate }}
+          </span>
+          <span class="reply-dialog__preview-view">
+            {{ 'agencyManagement.reviews.replyDialog.previewPublicView' | translate }}
+          </span>
+        </div>
+        <div class="reply-dialog__preview-card">
+          <div class="reply-dialog__preview-card-head">
+            <span class="reply-dialog__preview-author">
+              <img src="icons/agency-reviews/preview-check.svg" alt="" width="13.3333" height="13.3333" />
+              {{ 'agencyManagement.reviews.replyDialog.previewAgencyReplied' | translate: { agency: agencyName() } }}
+            </span>
+            <span class="reply-dialog__preview-time">
+              {{ 'agencyManagement.reviews.replyDialog.previewJustNow' | translate }}
+            </span>
+          </div>
+          <p
+            class="reply-dialog__preview-text"
+            [class.reply-dialog__preview-text--empty]="trimmedText().length === 0"
+          >
+            {{
+              trimmedText().length > 0
+                ? trimmedText()
+                : ('agencyManagement.reviews.replyDialog.previewEmpty' | translate)
+            }}
+          </p>
+        </div>
+      </section>
+
+      <div class="reply-dialog__error" role="alert">
+        @if (errorKey(); as key) {
+          <app-alert [titleKey]="key" tone="danger" />
+          @if (canRetry()) {
+            <button
+              type="button"
+              class="reply-dialog__button reply-dialog__button--secondary"
+              [disabled]="!canSubmit()"
+              (click)="submit()"
+            >
+              {{ 'agencyManagement.reviews.retry' | translate }}
+            </button>
+          }
+        }
+      </div>
+    }
+  </div>
+
+  <ng-container modal-footer>
+    @if (reviewUnavailable()) {
+      <button
+        type="button"
+        class="reply-dialog__button reply-dialog__button--primary"
+        (click)="close()"
+      >
+        {{ 'agencyManagement.reviews.replyDialog.close' | translate }}
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="reply-dialog__button reply-dialog__button--secondary"
+        [disabled]="submitting()"
+        (click)="close()"
+      >
+        {{ 'agencyManagement.reviews.replyDialog.cancel' | translate }}
+      </button>
+      <button
+        type="button"
+        class="reply-dialog__button reply-dialog__button--primary"
+        [disabled]="!canSubmit()"
+        [attr.aria-busy]="submitting()"
+        (click)="submit()"
+      >
+        <img src="icons/agency-reviews/send.svg" alt="" width="14.25" height="12" />
+        {{ submitLabelKey() | translate }}
+      </button>
+    }
+  </ng-container>
+</app-modal>
