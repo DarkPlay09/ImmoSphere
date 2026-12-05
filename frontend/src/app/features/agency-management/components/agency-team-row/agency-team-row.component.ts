@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { AGENCY_MANAGEMENT_ROOT } from '../../../../layout/agency-management-layout/agency-management-navigation';
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 import { AvatarComponent } from '../../../../shared/ui/avatar/avatar.component';
 import { AgencyTeamMember } from '../../models/agency-team.model';
@@ -15,7 +17,7 @@ import { memberFullName, memberInitials, propertiesCountKey } from '../../pages/
 @Component({
   selector: 'tr[app-agency-team-row]',
   standalone: true,
-  imports: [TranslatePipe, AvatarComponent, AgencyTeamRowMenuComponent],
+  imports: [RouterLink, TranslatePipe, AvatarComponent, AgencyTeamRowMenuComponent],
   templateUrl: './agency-team-row.component.html',
   styleUrl: './agency-team-row.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,6 +27,9 @@ export class AgencyTeamRowComponent {
   /** Faux pour la ligne de l'utilisateur connecté : il ne peut pas se retirer lui-même. */
   readonly removable = input(true);
   readonly removeRequested = output<AgencyTeamMember>();
+
+  /** La pastille « N biens » ouvre les annonces de l'agence filtrées sur cet agent (US 26.3). */
+  readonly listingsRoute = `${AGENCY_MANAGEMENT_ROOT}/properties`;
 
   readonly fullName = computed(() => memberFullName(this.member()));
   readonly initials = computed(() => memberInitials(this.member()));

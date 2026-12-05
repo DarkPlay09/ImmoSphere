@@ -38,10 +38,21 @@
 </td>
 
 <td class="team-row__cell team-row__cell--center">
-  <span class="team-row__properties">
-    <span>{{ propertiesKey() | translate: { count: member().assignedPropertiesCount } }}</span>
-    <img src="icons/agency-team/open.svg" alt="" width="11.25" height="11.25" />
-  </span>
+  @if (member().assignedPropertiesCount > 0) {
+    <a
+      class="team-row__properties team-row__properties--link"
+      [routerLink]="listingsRoute"
+      [queryParams]="{ agent: member().id }"
+      [attr.aria-label]="'agencyManagement.team.properties.link' | translate: { count: member().assignedPropertiesCount, name: fullName() }"
+    >
+      <span>{{ propertiesKey() | translate: { count: member().assignedPropertiesCount } }}</span>
+      <img src="icons/agency-team/open.svg" alt="" width="11.25" height="11.25" />
+    </a>
+  } @else {
+    <span class="team-row__properties">
+      <span>{{ propertiesKey() | translate: { count: member().assignedPropertiesCount } }}</span>
+    </span>
+  }
 </td>
 
 <td class="team-row__cell">
