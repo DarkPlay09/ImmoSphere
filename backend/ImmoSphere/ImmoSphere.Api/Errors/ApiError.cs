@@ -26,6 +26,9 @@ public static class ApiErrorCodes
     public const string VenteNotFound = "VENTE_NOT_FOUND";
     public const string AvisAlreadyExists = "AVIS_ALREADY_EXISTS";
     public const string AvisNotFound = "AVIS_NOT_FOUND";
+    public const string AvisReplyRequired = "AVIS_REPLY_REQUIRED";
+    public const string AvisAlreadyAnswered = "AVIS_ALREADY_ANSWERED";
+    public const string AvisReplyNotFound = "AVIS_REPLY_NOT_FOUND";
     public const string AgenceManagerRequired = "AGENCE_MANAGER_REQUIRED";
     public const string AgenceNameRequired = "AGENCE_NAME_REQUIRED";
     public const string AgenceNameTooLong = "AGENCE_NAME_TOO_LONG";

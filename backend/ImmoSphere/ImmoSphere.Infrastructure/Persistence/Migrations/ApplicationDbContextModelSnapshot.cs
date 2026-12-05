@@ -1226,6 +1226,49 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.ReponseAvisEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_reponse_avis");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AuteurId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_utilisateur_auteur");
+
+                    b.Property<int>("AvisId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_avis");
+
+                    b.Property<DateTime?>("DateModification")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_modification");
+
+                    b.Property<DateTime>("DatePublication")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_publication")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("Texte")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("texte");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuteurId");
+
+                    b.HasIndex("AvisId")
+                        .IsUnique();
+
+                    b.ToTable("reponse_avis", (string)null);
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.RoleEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -2041,6 +2084,24 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("ProposePar");
 
                     b.Navigation("StatutRendezVous");
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.ReponseAvisEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Auteur")
+                        .WithMany()
+                        .HasForeignKey("AuteurId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.AvisEntity", "Avis")
+                        .WithOne()
+                        .HasForeignKey("ImmoSphere.Infrastructure.Persistence.Entities.ReponseAvisEntity", "AvisId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Auteur");
+
+                    b.Navigation("Avis");
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.SouscriptionEntity", b =>
