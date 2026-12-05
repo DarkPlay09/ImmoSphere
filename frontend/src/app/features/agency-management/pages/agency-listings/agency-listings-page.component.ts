@@ -20,7 +20,13 @@ import {
   AgencyListingsPage,
   DEFAULT_AGENCY_LISTINGS_FILTERS,
 } from '../../models/agency-listings.model';
-import { emptyStateKeys, loadErrorKey, parsePositiveId } from './agency-listings-view';
+import {
+  LISTING_TAB_QUERY_PARAM,
+  emptyStateKeys,
+  loadErrorKey,
+  parseListingTab,
+  parsePositiveId,
+} from './agency-listings-view';
 
 /** Délai après la dernière frappe avant d'interroger l'API. */
 export const LISTINGS_SEARCH_DEBOUNCE_MS = 300;
@@ -65,6 +71,7 @@ export class AgencyListingsPageComponent {
   readonly filters = signal<AgencyListingsFilters>({
     ...DEFAULT_AGENCY_LISTINGS_FILTERS,
     agentId: parsePositiveId(this.route.snapshot.queryParamMap.get('agent')),
+    tab: parseListingTab(this.route.snapshot.queryParamMap.get(LISTING_TAB_QUERY_PARAM)),
   });
   readonly loading = signal(true);
   readonly result = signal<AgencyListingsPage | null>(null);
