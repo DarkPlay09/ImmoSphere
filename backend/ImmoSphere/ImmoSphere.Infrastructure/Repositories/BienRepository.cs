@@ -802,6 +802,13 @@ public class BienRepository : IBienRepository
         if (c.SurfaceMax is decimal surfaceMax)
             query = query.Where(b => b.SurfaceHab <= surfaceMax);
 
+        if (c.DebitInternetMinMbps is decimal debitMinimum)
+        {
+            query = query.Where(b => b.CouverturesInternet.Any(couverture =>
+                couverture.Statut == BienCouvertureInternetEntity.StatutCouvertureDetectee
+                && couverture.DescendantMinMbps >= debitMinimum));
+        }
+
         // Pièces
         if (c.NbChambresMin is int chambres)
             query = query.Where(b => b.NbChambres >= chambres);

@@ -539,6 +539,64 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
+    public async Task RechercheParDebitInternetFiltreAvantLeComptageEtLaPagination()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        var date = new DateTimeOffset(2026, 12, 6, 10, 0, 0, TimeSpan.Zero);
+        context.Biens.AddRange(
+            DraftEntity(11, 7, StatutAnnonce.Publiee),
+            DraftEntity(12, 7, StatutAnnonce.Publiee),
+            DraftEntity(13, 7, StatutAnnonce.Publiee),
+            DraftEntity(14, 7, StatutAnnonce.Publiee),
+            DraftEntity(15, 7, StatutAnnonce.Publiee),
+            DraftEntity(16, 7, StatutAnnonce.Brouillon),
+            DraftEntity(17, 7, StatutAnnonce.Publiee));
+        context.CouverturesInternetBiens.AddRange(
+            ReseauDetecte(11, "proximus", 100, 150),
+            ReseauDetecte(12, "proximus", 99, 200),
+            ReseauDetecte(12, "wyre", 120, 200),
+            ReseauDetecte(13, "voo", 80, 200),
+            new BienCouvertureInternetEntity
+            {
+                BienId = 15, Operateur = "voo", Statut = "aucun_resultat", VerifieLeUtc = date
+            },
+            ReseauDetecte(16, "proximus", 500, 1000),
+            ReseauDetecte(17, "voo", null, 200));
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        var normal = await repository.SearchAsync(new CriteresRechercheBiens(), CancellationToken.None);
+        Assert.AreEqual(6, normal.Total);
+        Assert.IsTrue(normal.Biens.Any(b => b.Id == 14));
+
+        var page1 = await repository.SearchAsync(
+            new CriteresRechercheBiens { DebitInternetMinMbps = 100, TaillePage = 1 }, CancellationToken.None);
+        var page2 = await repository.SearchAsync(
+            new CriteresRechercheBiens { DebitInternetMinMbps = 100, TaillePage = 1, Page = 2 }, CancellationToken.None);
+        Assert.AreEqual(2, page1.Total);
+        Assert.AreEqual(2, page2.Total);
+        Assert.AreEqual(12, page1.Biens.Single().Id);
+        Assert.AreEqual(11, page2.Biens.Single().Id);
+
+        var resultat120 = await repository.SearchAsync(
+            new CriteresRechercheBiens { DebitInternetMinMbps = 120 }, CancellationToken.None);
+        Assert.AreEqual(1, resultat120.Total);
+        Assert.AreEqual(12, resultat120.Biens.Single().Id);
+
+        BienCouvertureInternetEntity ReseauDetecte(int id, string operateur, decimal? min, decimal max) =>
+            new()
+            {
+                BienId = id,
+                Operateur = operateur,
+                Statut = "couverture_detectee",
+                DescendantMinMbps = min,
+                DescendantMaxMbps = max,
+                VerifieLeUtc = date
+            };
+    }
+
+    [TestMethod]
     public async Task MissingBienShouldBeRejected()
     {
         await using var context = CreateContext();

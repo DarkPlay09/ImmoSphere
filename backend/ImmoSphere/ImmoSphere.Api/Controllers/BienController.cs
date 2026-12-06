@@ -409,6 +409,8 @@ public class BienController : ControllerBase
             SurfaceMin = request.SurfaceMin,
             SurfaceMax = request.SurfaceMax,
 
+            DebitInternetMinMbps = request.DebitInternetMinMbps,
+
             NbChambresMin = request.NbChambresMin,
             NbSdbMin = request.NbSdbMin,
 

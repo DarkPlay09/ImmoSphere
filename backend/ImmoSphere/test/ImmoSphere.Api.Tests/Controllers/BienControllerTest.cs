@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Security.Claims;
@@ -327,6 +328,31 @@ public sealed class BienControllerTest
     }
 
     [TestMethod]
+    public async Task TransmetLeDebitInternetMinimalALaRecherche()
+    {
+        var service = new StubBienService(new Bien());
+        var controller = new BienController(service);
+
+        var resultat = await controller.SearchAsync(
+            new RechercheBiensQueryDto { DebitInternetMinMbps = 120.5m }, CancellationToken.None);
+
+        Assert.IsInstanceOfType<OkObjectResult>(resultat.Result);
+        Assert.AreEqual(120.5m, service.ReceivedSearchCriteria?.DebitInternetMinMbps);
+    }
+
+    [TestMethod]
+    [DataRow(null, true)]
+    [DataRow(0, true)]
+    [DataRow(100, true)]
+    [DataRow(-1, false)]
+    public void ValideLeDebitInternetMinimal(int? debit, bool estValide)
+    {
+        var requete = new RechercheBiensQueryDto { DebitInternetMinMbps = debit };
+        Assert.AreEqual(estValide, Validator.TryValidateObject(
+            requete, new ValidationContext(requete), null, validateAllProperties: true));
+    }
+
+    [TestMethod]
     public async Task UpdateDraftShouldReturnNoContent()
     {
         var service = new StubBienService(new Bien());
@@ -512,6 +538,7 @@ public sealed class BienControllerTest
         public int ReceivedId { get; private set; }
 
         public CancellationToken ReceivedToken { get; private set; }
+        public CriteresRechercheBiens? ReceivedSearchCriteria { get; private set; }
         public Func<int, BrouillonBienDetail?> DraftResult { get; init; } = id => new BrouillonBienDetail
         {
             Id = id,
@@ -655,7 +682,8 @@ public sealed class BienControllerTest
 
         public Task<ResultatRechercheBiens> SearchAsync(CriteresRechercheBiens criteres, CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            ReceivedSearchCriteria = criteres;
+            return Task.FromResult(new ResultatRechercheBiens());
         }
     }
 }

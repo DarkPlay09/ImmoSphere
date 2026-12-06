@@ -2,6 +2,8 @@ namespace ImmoSphere.Infrastructure.Persistence.Entities;
 
 public sealed class BienCouvertureInternetEntity
 {
+    internal const string StatutCouvertureDetectee = "couverture_detectee";
+
     public int BienId { get; set; }
     public BienEntity Bien { get; set; } = null!;
     public required string Operateur { get; set; }

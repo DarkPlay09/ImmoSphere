@@ -54,7 +54,7 @@ public sealed partial class BienCouvertureInternetRepository(ApplicationDbContex
         foreach (var operateur in IbptFixedInternetClient.Operators)
         {
             reseaux.TryGetValue(operateur.Code, out FixedInternetCoverage? reseau);
-            string statut = reseau is null ? "aucun_resultat" : "couverture_detectee";
+            string statut = reseau is null ? "aucun_resultat" : BienCouvertureInternetEntity.StatutCouvertureDetectee;
             if (!existants.TryGetValue(operateur.Code, out BienCouvertureInternetEntity? resultat))
             {
                 resultat = new BienCouvertureInternetEntity
