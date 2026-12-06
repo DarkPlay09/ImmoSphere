@@ -1774,54 +1774,42 @@
       "luxembourg": "Luxembourg",
       "namur": "Namur"
     },
-    "detail": {
-      "title": "Notary profile",
-      "breadcrumbs": "Breadcrumb navigation",
-      "home": "Home",
-      "back": "Back to notaries",
-      "loading": "Loading profile...",
-      "errorTitle": "Unable to load the profile",
-      "notFound": "Notary not found",
-      "notFoundDescription": "This profile is no longer available.",
-      "choose": "Choose this notary",
-      "contact": "Contact the notary",
-      "favorite": "Add to favourites",
-      "address": "Address",
-      "phone": "Direct phone",
-      "email": "Email address",
-      "openingHours": "Opening hours",
-      "about": "About {{name}}",
-      "noDescription": "No description available.",
-      "legalTitle": "Legal diligence",
-      "legalDescription": "Verification of the legal aspects of the property transaction.",
-      "neutralityTitle": "Notarial impartiality",
-      "neutralityDescription": "Impartial assistance to the parties involved in the transaction.",
-      "feesTitle": "Transparent fees",
-      "feesDescription": "Information about the costs and fees associated with your project.",
-      "officeLocation": "Notary office location",
-      "directions": "Google Maps directions",
-      "mapUnavailable": "The exact map location is unavailable.",
-      "parking": "Parking",
-      "transport": "Public transport",
-      "accessibility": "Accessibility",
-      "associationEyebrow": "Support for your file",
-      "associationTitle": "Associate {{name}} with your property project",
-      "associationDescription": "Choose the property file for which you would like this notary’s assistance.",
-      "associationNotice": "The association will only become effective once the notary accepts your request.",
-      "chooseForFile": "Choose this notary for a file",
-      "learnMore": "Learn more about choosing your notary",
-      "didYouKnow": "Did you know?",
-      "freeChoiceTitle": "Freedom to choose your notary in Belgium",
-      "freeChoiceDescription": "You remain free to choose the notary who will assist you with your property project.",
-      "simulatorTitle": "Need to estimate your deed costs?",
-      "simulatorDescription": "Estimate registration duties and the costs of your purchase.",
-      "simulator": "ImmoSphere notary fee calculator",
-      "reviewsEyebrow": "Client feedback",
-      "reviewsTitle": "Notary reviews",
-      "reviewsDescription": "Read reviews published about this notary.",
-      "writeReview": "Write a review",
-      "noReviews": "No reviews yet",
-      "reviewsUnavailable": "Reviews are not available yet."
+    "association": {
+      "title": "Choose a property file",
+      "subtitle": "Select the file you wish to associate with {{name}}.",
+      "steps": "Request steps",
+      "stepSelection": "Step 1 of 2: File selection",
+      "stepVerification": "2. Review",
+      "filesTitle": "Your ongoing property purchases",
+      "eligibleCount": "{{count}} eligible",
+      "newFile": "New file",
+      "active": "Active",
+      "reference": "Ref.",
+      "transaction": {
+        "purchase": "Purchase",
+        "sale": "Sale",
+        "rental": "Rental",
+        "other": "Property project"
+      },
+      "privacyNotice": "The notary will only gain access to your file after accepting your association request.",
+      "cancel": "Cancel",
+      "continue": "Continue to review",
+      "back": "Back",
+      "loading": "Loading your files...",
+      "errorTitle": "Unable to load your files",
+      "errorDescription": "Please try again.",
+      "retry": "Try again",
+      "emptyTitle": "No eligible files",
+      "emptyDescription": "You currently have no files that can be associated with this notary.",
+      "unavailableTitle": "Property files",
+      "unavailableDescription": "Your files are not available yet.",
+      "loginRequired": "Sign-in required",
+      "loginDescription": "Sign in to access your property files.",
+      "login": "Sign in",
+      "sessionLoading": "Checking your session...",
+      "sessionError": "Unable to verify your session.",
+      "verificationTitle": "Review your request",
+      "verificationUnavailable": "Request review is not available yet."
     }
   },
   "agencyManagement": {
@@ -2565,62 +2553,6 @@
         "notFound": "This appointment could not be found.",
         "action": "Unable to save your decision. Please try again."
       }
-    }
-  },
-  "notaries": {
-    "directory": {
-      "eyebrow": "Notarial assistance",
-      "title": "Find a notary",
-      "subtitle": "Find a notary based on location, services and the information available on ImmoSphere.",
-      "resultsTitle": "Notaries",
-      "resultsCount": "{{count}} professional(s) found",
-      "loading": "Loading notaries...",
-      "errorTitle": "Unable to load notaries",
-      "errorDescription": "Please try again later.",
-      "emptyTitle": "No notaries found",
-      "emptyDescription": "No professionals match your search.",
-      "idleTitle": "Notary directory",
-      "idleDescription": "Notary information is not available yet."
-    },
-    "card": {
-      "postalCode": "Postal code",
-      "expertise": "Expertise",
-      "languages": "Languages spoken",
-      "reviews": "{{count}} reviews",
-      "viewProfile": "View profile",
-      "contact": "Contact",
-      "indicativePrice": "Indicative fee"
-    },
-    "information": {
-      "title": "The role of the notary in your property project",
-      "description": "The notary assists you throughout your property transaction. You remain free to choose your own notary.",
-      "learnMore": "Learn more about the notarial process"
-    },
-    "search": {
-      "label": "Search for a notary",
-      "name": "Notary name",
-      "namePlaceholder": "Search for a notary...",
-      "location": "Location",
-      "locationPlaceholder": "City or postal code",
-      "province": "Province",
-      "allProvinces": "All provinces",
-      "maximumPrice": "Maximum price",
-      "pricePlaceholder": "Amount in €",
-      "submit": "Search",
-      "reset": "Reset search"
-    },
-    "sort": {
-      "label": "Sort by:",
-      "name": "Name (A-Z)",
-      "rating": "Highest rated"
-    },
-    "provinces": {
-      "walloonBrabant": "Walloon Brabant",
-      "eastFlanders": "East Flanders",
-      "hainaut": "Hainaut",
-      "liege": "Liège",
-      "luxembourg": "Luxembourg",
-      "namur": "Namur"
     }
   }
 }

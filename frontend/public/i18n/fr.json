@@ -1778,54 +1778,42 @@
       "luxembourg": "Luxembourg",
       "namur": "Namur"
     },
-    "detail": {
-      "title": "Profil du notaire",
-      "breadcrumbs": "Fil d’Ariane",
-      "home": "Accueil",
-      "back": "Retour aux notaires",
-      "loading": "Chargement du profil...",
-      "errorTitle": "Impossible de charger le profil",
-      "notFound": "Notaire introuvable",
-      "notFoundDescription": "Ce profil n’est plus disponible.",
-      "choose": "Choisir ce notaire",
-      "contact": "Contacter le notaire",
-      "favorite": "Ajouter aux favoris",
-      "address": "Adresse",
-      "phone": "Ligne directe",
-      "email": "Adresse e-mail",
-      "openingHours": "Horaires d’ouverture",
-      "about": "À propos de {{name}}",
-      "noDescription": "Aucune présentation disponible.",
-      "legalTitle": "Rigueur juridique",
-      "legalDescription": "Vérification des aspects juridiques de la transaction immobilière.",
-      "neutralityTitle": "Neutralité notariale",
-      "neutralityDescription": "Accompagnement impartial des parties à la transaction.",
-      "feesTitle": "Clarté des frais",
-      "feesDescription": "Information sur les frais et honoraires liés à votre projet.",
-      "officeLocation": "Localisation de l’étude",
-      "directions": "Itinéraire Google Maps",
-      "mapUnavailable": "La localisation précise sur la carte n’est pas disponible.",
-      "parking": "Stationnement",
-      "transport": "Transports en commun",
-      "accessibility": "Accessibilité PMR",
-      "associationEyebrow": "Accompagnement de votre dossier",
-      "associationTitle": "Associer {{name}} à votre projet immobilier",
-      "associationDescription": "Choisissez le dossier immobilier pour lequel vous souhaitez être accompagné par ce notaire.",
-      "associationNotice": "L’association ne sera effective qu’après acceptation de votre demande par le notaire.",
-      "chooseForFile": "Choisir ce notaire pour un dossier",
-      "learnMore": "En savoir plus sur le libre choix du notaire",
-      "didYouKnow": "Le saviez-vous ?",
-      "freeChoiceTitle": "Libre choix du notaire en Belgique",
-      "freeChoiceDescription": "Vous restez libre de choisir le notaire qui vous accompagnera dans votre projet immobilier.",
-      "simulatorTitle": "Besoin d’estimer vos frais d’acte ?",
-      "simulatorDescription": "Estimez les droits d’enregistrement et les frais liés à votre acquisition.",
-      "simulator": "Simulateur de frais de notaire ImmoSphere",
-      "reviewsEyebrow": "Retours d’expérience",
-      "reviewsTitle": "Avis sur le notaire",
-      "reviewsDescription": "Consultez les avis publiés sur ce notaire.",
-      "writeReview": "Donner mon avis",
-      "noReviews": "Aucun avis pour le moment",
-      "reviewsUnavailable": "Les avis ne sont pas encore disponibles."
+    "association": {
+      "title": "Choisir un dossier immobilier",
+      "subtitle": "Sélectionnez le dossier auquel vous souhaitez associer {{name}}.",
+      "steps": "Étapes de la demande",
+      "stepSelection": "Étape 1 sur 2 : Sélection du dossier",
+      "stepVerification": "2. Vérification",
+      "filesTitle": "Vos dossiers en cours d’acquisition",
+      "eligibleCount": "{{count}} éligible(s)",
+      "newFile": "Nouveau dossier",
+      "active": "Actif",
+      "reference": "Réf.",
+      "transaction": {
+        "purchase": "Achat",
+        "sale": "Vente",
+        "rental": "Location",
+        "other": "Projet immobilier"
+      },
+      "privacyNotice": "Le notaire n’aura accès à votre dossier qu’après acceptation de votre demande d’association.",
+      "cancel": "Annuler",
+      "continue": "Continuer vers la vérification",
+      "back": "Retour",
+      "loading": "Chargement de vos dossiers...",
+      "errorTitle": "Impossible de charger vos dossiers",
+      "errorDescription": "Veuillez réessayer.",
+      "retry": "Réessayer",
+      "emptyTitle": "Aucun dossier éligible",
+      "emptyDescription": "Vous ne disposez actuellement d’aucun dossier pouvant être associé à ce notaire.",
+      "unavailableTitle": "Dossiers immobiliers",
+      "unavailableDescription": "Vos dossiers ne sont pas encore disponibles.",
+      "loginRequired": "Connexion nécessaire",
+      "loginDescription": "Connectez-vous pour accéder à vos dossiers immobiliers.",
+      "login": "Se connecter",
+      "sessionLoading": "Vérification de votre session...",
+      "sessionError": "Impossible de vérifier votre session.",
+      "verificationTitle": "Vérifier votre demande",
+      "verificationUnavailable": "La vérification de la demande n’est pas encore disponible."
     }
   },
   "agencyManagement": {
@@ -2569,62 +2557,6 @@
         "notFound": "Ce rendez-vous est introuvable.",
         "action": "Impossible d’enregistrer votre décision. Réessayez."
       }
-    }
-  },
-  "notaries": {
-    "directory": {
-      "eyebrow": "Accompagnement notarial",
-      "title": "Trouvez un notaire",
-      "subtitle": "Recherchez un notaire selon sa localisation, ses services et les informations disponibles sur ImmoSphere.",
-      "resultsTitle": "Notaires",
-      "resultsCount": "{{count}} professionnel(s) trouvé(s)",
-      "loading": "Chargement des notaires...",
-      "errorTitle": "Impossible de charger les notaires",
-      "errorDescription": "Veuillez réessayer ultérieurement.",
-      "emptyTitle": "Aucun notaire trouvé",
-      "emptyDescription": "Aucun professionnel ne correspond à votre recherche.",
-      "idleTitle": "Annuaire des notaires",
-      "idleDescription": "Les informations des notaires ne sont pas encore disponibles."
-    },
-    "card": {
-      "postalCode": "Code postal",
-      "expertise": "Expertises",
-      "languages": "Langues parlées",
-      "reviews": "{{count}} avis",
-      "viewProfile": "Voir le profil",
-      "contact": "Contacter",
-      "indicativePrice": "Tarif indicatif"
-    },
-    "information": {
-      "title": "Le rôle du notaire dans votre projet immobilier",
-      "description": "Le notaire vous accompagne dans les différentes étapes de votre transaction immobilière. Vous restez libre de choisir votre propre notaire pour votre projet.",
-      "learnMore": "En savoir plus sur les étapes notariales"
-    },
-    "search": {
-      "label": "Rechercher un notaire",
-      "name": "Nom du notaire",
-      "namePlaceholder": "Rechercher un notaire...",
-      "location": "Localisation",
-      "locationPlaceholder": "Ville ou code postal",
-      "province": "Province",
-      "allProvinces": "Toutes les provinces",
-      "maximumPrice": "Prix maximal",
-      "pricePlaceholder": "Montant en €",
-      "submit": "Rechercher",
-      "reset": "Réinitialiser la recherche"
-    },
-    "sort": {
-      "label": "Trier par :",
-      "name": "Nom (A-Z)",
-      "rating": "Mieux notés"
-    },
-    "provinces": {
-      "walloonBrabant": "Brabant wallon",
-      "eastFlanders": "Flandre-Orientale",
-      "hainaut": "Hainaut",
-      "liege": "Liège",
-      "luxembourg": "Luxembourg",
-      "namur": "Namur"
     }
   }
 }

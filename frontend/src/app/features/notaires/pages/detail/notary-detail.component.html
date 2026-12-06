@@ -102,7 +102,7 @@
           <app-action-button
             labelKey="notaries.detail.choose"
             [fullWidth]="true"
-            [disabled]="true"
+            (actionRequested)="openAssociation()"
           />
           <div class="notary-detail__secondary-actions">
             @if (contactHref(); as href) {
@@ -288,7 +288,7 @@
           <div class="notary-detail__association-actions">
             <app-action-button
               labelKey="notaries.detail.chooseForFile"
-              [disabled]="true"
+              (actionRequested)="openAssociation()"
             />
             <a routerLink="/faq">
               {{ 'notaries.detail.learnMore' | translate }}
@@ -381,3 +381,15 @@
     {{ 'notaries.detail.back' | translate }}
   </a>
 </main>
+@if (associationOpen()) {
+  @if (notary(); as n) {
+    <app-notary-association-modal
+      [notary]="n"
+      [filesState]="eligibleFilesState()"
+      [sessionStatus]="authSession.status()"
+      (closeRequested)="closeAssociation()"
+      (retryRequested)="retryEligibleFiles()"
+      (selectionConfirmed)="onAssociationSelection($event)"
+    />
+  }
+}

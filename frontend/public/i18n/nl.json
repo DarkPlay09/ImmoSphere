@@ -1774,54 +1774,42 @@
       "luxembourg": "Luxemburg",
       "namur": "Namen"
     },
-    "detail": {
-      "title": "Notarisprofiel",
-      "breadcrumbs": "Broodkruimelnavigatie",
-      "home": "Home",
-      "back": "Terug naar notarissen",
-      "loading": "Profiel laden...",
-      "errorTitle": "Het profiel kon niet worden geladen",
-      "notFound": "Notaris niet gevonden",
-      "notFoundDescription": "Dit profiel is niet meer beschikbaar.",
-      "choose": "Deze notaris kiezen",
-      "contact": "Contact opnemen met de notaris",
-      "favorite": "Toevoegen aan favorieten",
-      "address": "Adres",
-      "phone": "Direct telefoonnummer",
-      "email": "E-mailadres",
-      "openingHours": "Openingstijden",
-      "about": "Over {{name}}",
-      "noDescription": "Geen beschrijving beschikbaar.",
-      "legalTitle": "Juridische zorgvuldigheid",
-      "legalDescription": "Controle van de juridische aspecten van de vastgoedtransactie.",
-      "neutralityTitle": "Notariële onpartijdigheid",
-      "neutralityDescription": "Onpartijdige begeleiding van de betrokken partijen.",
-      "feesTitle": "Transparante kosten",
-      "feesDescription": "Informatie over de kosten en erelonen van uw project.",
-      "officeLocation": "Locatie van het notariskantoor",
-      "directions": "Route via Google Maps",
-      "mapUnavailable": "De exacte locatie op de kaart is niet beschikbaar.",
-      "parking": "Parkeren",
-      "transport": "Openbaar vervoer",
-      "accessibility": "Toegankelijkheid",
-      "associationEyebrow": "Begeleiding van uw dossier",
-      "associationTitle": "Koppel {{name}} aan uw vastgoedproject",
-      "associationDescription": "Kies het vastgoeddossier waarvoor u begeleiding van deze notaris wenst.",
-      "associationNotice": "De koppeling wordt pas actief nadat de notaris uw aanvraag heeft aanvaard.",
-      "chooseForFile": "Deze notaris kiezen voor een dossier",
-      "learnMore": "Meer over de vrije keuze van een notaris",
-      "didYouKnow": "Wist u dat?",
-      "freeChoiceTitle": "Vrije keuze van notaris in België",
-      "freeChoiceDescription": "U blijft vrij om de notaris te kiezen die u bij uw vastgoedproject begeleidt.",
-      "simulatorTitle": "Wilt u uw aktekosten schatten?",
-      "simulatorDescription": "Schat de registratierechten en de kosten van uw aankoop.",
-      "simulator": "ImmoSphere notariskostencalculator",
-      "reviewsEyebrow": "Ervaringen",
-      "reviewsTitle": "Beoordelingen van de notaris",
-      "reviewsDescription": "Lees de gepubliceerde beoordelingen over deze notaris.",
-      "writeReview": "Een beoordeling schrijven",
-      "noReviews": "Nog geen beoordelingen",
-      "reviewsUnavailable": "De beoordelingen zijn nog niet beschikbaar."
+    "association": {
+      "title": "Kies een vastgoeddossier",
+      "subtitle": "Selecteer het dossier waaraan u {{name}} wilt koppelen.",
+      "steps": "Stappen van de aanvraag",
+      "stepSelection": "Stap 1 van 2: Dossierselectie",
+      "stepVerification": "2. Controle",
+      "filesTitle": "Uw lopende aankoopdossiers",
+      "eligibleCount": "{{count}} geschikt",
+      "newFile": "Nieuw dossier",
+      "active": "Actief",
+      "reference": "Ref.",
+      "transaction": {
+        "purchase": "Aankoop",
+        "sale": "Verkoop",
+        "rental": "Huur",
+        "other": "Vastgoedproject"
+      },
+      "privacyNotice": "De notaris krijgt pas toegang tot uw dossier nadat uw aanvraag is aanvaard.",
+      "cancel": "Annuleren",
+      "continue": "Doorgaan naar controle",
+      "back": "Terug",
+      "loading": "Uw dossiers worden geladen...",
+      "errorTitle": "Uw dossiers konden niet worden geladen",
+      "errorDescription": "Probeer het opnieuw.",
+      "retry": "Opnieuw proberen",
+      "emptyTitle": "Geen geschikte dossiers",
+      "emptyDescription": "U beschikt momenteel niet over dossiers die aan deze notaris kunnen worden gekoppeld.",
+      "unavailableTitle": "Vastgoeddossiers",
+      "unavailableDescription": "Uw dossiers zijn nog niet beschikbaar.",
+      "loginRequired": "Inloggen vereist",
+      "loginDescription": "Log in om toegang te krijgen tot uw vastgoeddossiers.",
+      "login": "Inloggen",
+      "sessionLoading": "Uw sessie wordt gecontroleerd...",
+      "sessionError": "Uw sessie kon niet worden gecontroleerd.",
+      "verificationTitle": "Controleer uw aanvraag",
+      "verificationUnavailable": "De controle van de aanvraag is nog niet beschikbaar."
     }
   },
   "agencyManagement": {
@@ -2565,62 +2553,6 @@
         "notFound": "Deze afspraak werd niet gevonden.",
         "action": "Uw beslissing kon niet worden opgeslagen. Probeer opnieuw."
       }
-    }
-  },
-  "notaries": {
-    "directory": {
-      "eyebrow": "Notariële begeleiding",
-      "title": "Vind een notaris",
-      "subtitle": "Zoek een notaris op basis van locatie, diensten en beschikbare informatie op ImmoSphere.",
-      "resultsTitle": "Notarissen",
-      "resultsCount": "{{count}} professional(s) gevonden",
-      "loading": "Notarissen laden...",
-      "errorTitle": "Notarissen konden niet worden geladen",
-      "errorDescription": "Probeer het later opnieuw.",
-      "emptyTitle": "Geen notarissen gevonden",
-      "emptyDescription": "Geen professionals komen overeen met uw zoekopdracht.",
-      "idleTitle": "Notarissengids",
-      "idleDescription": "De gegevens van notarissen zijn nog niet beschikbaar."
-    },
-    "card": {
-      "postalCode": "Postcode",
-      "expertise": "Expertise",
-      "languages": "Gesproken talen",
-      "reviews": "{{count}} beoordelingen",
-      "viewProfile": "Profiel bekijken",
-      "contact": "Contact opnemen",
-      "indicativePrice": "Indicatief tarief"
-    },
-    "information": {
-      "title": "De rol van de notaris in uw vastgoedproject",
-      "description": "De notaris begeleidt u tijdens uw vastgoedtransactie. U blijft vrij om uw eigen notaris te kiezen.",
-      "learnMore": "Meer over de notariële stappen"
-    },
-    "search": {
-      "label": "Een notaris zoeken",
-      "name": "Naam van de notaris",
-      "namePlaceholder": "Zoek een notaris...",
-      "location": "Locatie",
-      "locationPlaceholder": "Stad of postcode",
-      "province": "Provincie",
-      "allProvinces": "Alle provincies",
-      "maximumPrice": "Maximumprijs",
-      "pricePlaceholder": "Bedrag in €",
-      "submit": "Zoeken",
-      "reset": "Zoekopdracht resetten"
-    },
-    "sort": {
-      "label": "Sorteren op:",
-      "name": "Naam (A-Z)",
-      "rating": "Best beoordeeld"
-    },
-    "provinces": {
-      "walloonBrabant": "Waals-Brabant",
-      "eastFlanders": "Oost-Vlaanderen",
-      "hainaut": "Henegouwen",
-      "liege": "Luik",
-      "luxembourg": "Luxemburg",
-      "namur": "Namen"
     }
   }
 }

@@ -1,0 +1,253 @@
+﻿<app-modal
+  [open]="true"
+  [titleKey]="isVerification()
+    ? 'notaries.association.verificationTitle'
+    : 'notaries.association.title'"
+  descriptionKey="notaries.association.subtitle"
+  [descriptionParams]="{ name: notary().fullName }"
+  size="md"
+  [closeOnBackdrop]="false"
+  (closeRequested)="closeRequested.emit()"
+>
+  <span
+    modal-icon
+    class="association-modal__header-icon material-symbols-outlined"
+    aria-hidden="true"
+  >
+    folder_shared
+  </span>
+  <div class="association-modal">
+    <div
+      class="association-modal__steps"
+      [attr.aria-label]="'notaries.association.steps' | translate"
+    >
+      <span
+        class="association-modal__step"
+        [class.association-modal__step--active]="!isVerification()"
+        [attr.aria-current]="!isVerification() ? 'step' : null"
+      >
+        {{ 'notaries.association.stepSelection' | translate }}
+      </span>
+      <span
+        class="association-modal__step"
+        [class.association-modal__step--active]="isVerification()"
+        [attr.aria-current]="isVerification() ? 'step' : null"
+      >
+        {{ 'notaries.association.stepVerification' | translate }}
+      </span>
+    </div>
+    <section class="association-modal__notary">
+      <app-avatar
+        class="association-modal__avatar"
+        [name]="notary().fullName"
+        [imageSrc]="notary().imageUrl ?? null"
+      />
+      <div class="association-modal__notary-info">
+        <strong>{{ notary().fullName }}</strong>
+        @if (notarySubtitle()) {
+          <small>{{ notarySubtitle() }}</small>
+        }
+      </div>
+      @if (rating() !== null) {
+        <div class="association-modal__rating">
+          <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          <strong>{{ rating() | number: '1.1-1' }}</strong>
+          <small>/ 5</small>
+        </div>
+      }
+    </section>
+    @if (sessionStatus() === 'anonymous') {
+      <div class="association-modal__empty">
+        <app-empty-state
+          titleKey="notaries.association.loginRequired"
+          descriptionKey="notaries.association.loginDescription"
+          [compact]="true"
+        />
+        <a
+          class="association-modal__login"
+          routerLink="/login"
+        >
+          {{ 'notaries.association.login' | translate }}
+        </a>
+      </div>
+    } @else if (sessionStatus() === 'error') {
+      <app-alert
+        titleKey="notaries.association.sessionError"
+        tone="danger"
+      />
+      <app-action-button
+        labelKey="notaries.association.retry"
+        variant="secondary"
+        (actionRequested)="retry()"
+      />
+    } @else if (!authenticated()) {
+      <app-loading-state
+        labelKey="notaries.association.sessionLoading"
+      />
+    } @else if (filesState().status === 'loading') {
+      <app-loading-state
+        labelKey="notaries.association.loading"
+      />
+    } @else if (filesState().status === 'error') {
+      <app-alert
+        titleKey="notaries.association.errorTitle"
+        messageKey="notaries.association.errorDescription"
+        tone="danger"
+      />
+      <app-action-button
+        labelKey="notaries.association.retry"
+        variant="secondary"
+        (actionRequested)="retry()"
+      />
+    } @else if (filesState().status === 'idle') {
+      <div class="association-modal__empty">
+        <app-empty-state
+          titleKey="notaries.association.unavailableTitle"
+          descriptionKey="notaries.association.unavailableDescription"
+          [compact]="true"
+          [showIcon]="false"
+        />
+      </div>
+    } @else if (isVerification()) {
+      @if (selectedFile(); as file) {
+        <section class="association-modal__empty">
+          <strong>{{ file.title }}</strong>
+          <p>
+            {{ 'notaries.association.verificationUnavailable' | translate }}
+          </p>
+        </section>
+      }
+    } @else {
+      <fieldset class="association-modal__files">
+        <legend class="association-modal__sr-only">
+          {{ 'notaries.association.filesTitle' | translate }}
+        </legend>
+        <div class="association-modal__files-header">
+          <div>
+            <strong>
+              {{ 'notaries.association.filesTitle' | translate }}
+            </strong>
+            <small>
+              ({{ 'notaries.association.eligibleCount' | translate: {
+              count: files().length
+            } }})
+            </small>
+          </div>
+          <button
+            type="button"
+            class="association-modal__new-file"
+            [disabled]="!createFileEnabled()"
+            (click)="createFile()"
+          >
+            + {{ 'notaries.association.newFile' | translate }}
+          </button>
+        </div>
+        <div class="association-modal__file-list">
+          @for (file of files(); track file.id) {
+            <label
+              class="association-modal__file"
+              [class.association-modal__file--selected]="selectedFileId() === file.id"
+            >
+              <span class="association-modal__image">
+                @if (imageAvailable(file)) {
+                  <img
+                    [src]="file.imageUrl"
+                    alt=""
+                    (error)="markImageFailed(file.imageUrl)"
+                  />
+                } @else {
+                  <span class="material-symbols-outlined" aria-hidden="true">
+                    home
+                  </span>
+                }
+                @if (file.isActive) {
+                  <span class="association-modal__active">
+                    {{ 'notaries.association.active' | translate }}
+                  </span>
+                }
+              </span>
+              <span class="association-modal__file-info">
+                <span class="association-modal__file-meta">
+                  <span class="association-modal__file-status">
+                    {{ ('notaries.association.transaction.' + file.transactionType) | translate }}
+                    @if (file.statusLabel) {
+                      · {{ file.statusLabel }}
+                    }
+                  </span>
+                  @if (file.reference) {
+                    <small class="association-modal__reference">
+                      {{ 'notaries.association.reference' | translate }}
+                      #{{ file.reference }}
+                    </small>
+                  }
+                </span>
+                <strong class="association-modal__file-title">
+                  {{ file.title }}
+                </strong>
+                <span class="association-modal__file-location">
+                  @if (file.location) {
+                    <span>{{ file.location }}</span>
+                  }
+                  @if (file.price !== null) {
+                    <strong>
+                      {{ file.price | currency: 'EUR' : 'symbol' : '1.0-0' }}
+                    </strong>
+                  }
+                </span>
+              </span>
+              <input
+                class="association-modal__radio"
+                type="radio"
+                name="notary-association-file"
+                [value]="file.id"
+                [checked]="selectedFileId() === file.id"
+                (change)="selectFile(file.id)"
+              />
+            </label>
+          } @empty {
+            <div class="association-modal__empty">
+              <app-empty-state
+                titleKey="notaries.association.emptyTitle"
+                descriptionKey="notaries.association.emptyDescription"
+                [compact]="true"
+              />
+            </div>
+          }
+        </div>
+      </fieldset>
+    }
+    <div class="association-modal__notice">
+      <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+      <p>{{ 'notaries.association.privacyNotice' | translate }}</p>
+    </div>
+  </div>
+  <div modal-footer class="association-modal__footer">
+    @if (isVerification()) {
+      <button
+        type="button"
+        class="association-modal__button association-modal__button--cancel"
+        (click)="back()"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        {{ 'notaries.association.back' | translate }}
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="association-modal__button association-modal__button--cancel"
+        (click)="closeRequested.emit()"
+      >
+        {{ 'notaries.association.cancel' | translate }}
+      </button>
+      <button
+        type="button"
+        class="association-modal__button association-modal__button--continue"
+        [disabled]="!canContinue()"
+        (click)="continue()"
+      >
+        {{ 'notaries.association.continue' | translate }}
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </button>
+    }
+  </div>
+</app-modal>

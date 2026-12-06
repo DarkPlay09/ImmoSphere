@@ -2,13 +2,15 @@
   display: contents;
 }
 
-// Les variables --modal-* facultatives permettent à une fenêtre de suivre sa maquette sans changer les autres.
 .ui-modal {
   --modal-width: 560px;
   --modal-max-height: min(85dvh, 800px);
 
   box-sizing: border-box;
-  width: min(var(--modal-custom-width, var(--modal-width)), calc(100% - 32px));
+  width: min(
+    var(--modal-width-override, var(--modal-width)),
+    calc(100% - 32px)
+  );
   max-width: none;
   max-height: var(--modal-max-height);
   margin: auto;
@@ -56,10 +58,13 @@
     display: flex;
     min-width: 0;
     padding: var(--modal-header-padding, 24px);
+    gap: var(--modal-header-gap, 16px);
+    border-bottom: var(
+      --modal-header-border,
+      1px solid var(--management-border, #e5dce6)
+    );
     flex-shrink: 0;
     align-items: flex-start;
-    gap: 16px;
-    border-bottom: var(--modal-header-border, 1px solid var(--management-border, #e5dce6));
   }
 
   &__identity {
@@ -195,11 +200,11 @@
   .ui-modal {
     --modal-max-height: calc(100dvh - 24px);
 
-    width: calc(100% - var(--modal-mobile-margin, 12px) * 2);
+    width: calc(100% - var(--modal-mobile-gutter, 24px));
 
     &__header {
-      padding: var(--modal-mobile-header-padding, 16px);
-      gap: 12px;
+      padding: var(--modal-header-padding, 16px);
+      gap: var(--modal-header-gap, 12px);
     }
 
     &__title {
@@ -208,7 +213,7 @@
     }
 
     &__content {
-      padding: var(--modal-mobile-content-padding, 16px);
+      padding: var(--modal-content-padding, 16px);
     }
 
     &__footer {

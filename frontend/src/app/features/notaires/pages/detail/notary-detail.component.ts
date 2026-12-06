@@ -1,5 +1,20 @@
 ﻿import { CurrencyPipe, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  linkedSignal,
+  signal,
+} from '@angular/core';
+import { AuthSessionService } from '../../../auth/data-access/auth-session.service';
+
+import { NotaryAssociationModalComponent } from '../../components/notary-association-modal/notary-association-modal.component';
+
+import type {
+  NotaryEligibleFilesState,
+  NotaryAssociationSelection,
+} from '../../models/notary-association.model';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -37,6 +52,7 @@ import type { NotaryDetailState } from '../../models/notary-detail.model';
     AvisSummaryComponent,
     AvisCardComponent,
     NotaryLocationMapComponent,
+    NotaryAssociationModalComponent,
   ],
   templateUrl: './notary-detail.component.html',
   styleUrl: './notary-detail.component.scss',
@@ -45,11 +61,52 @@ import type { NotaryDetailState } from '../../models/notary-detail.model';
 export class NotaryDetailComponent {
   private readonly route = inject(ActivatedRoute);
 
+  readonly authSession = inject(AuthSessionService);
+
   private readonly routeParams = toSignal(this.route.paramMap, {
     initialValue: this.route.snapshot.paramMap,
   });
 
   readonly notaryId = computed(() => this.routeParams().get('id')?.trim() ?? '');
+
+  private readonly associationScope = computed(() => ({
+    notaryId: this.notaryId(),
+    userId: this.authSession.user()?.id ?? null,
+  }));
+
+  readonly associationOpen = linkedSignal({
+    source: this.associationScope,
+    computation: () => false,
+  });
+
+  readonly eligibleFilesState = linkedSignal({
+    source: this.associationScope,
+    computation: (): NotaryEligibleFilesState => ({
+      status: 'idle',
+    }),
+  });
+
+  readonly associationSelection = linkedSignal({
+    source: this.associationScope,
+    computation: (): NotaryAssociationSelection | null => null,
+  });
+
+  private readonly filesLoadRevision = signal(0);
+
+  readonly eligibleFilesRequest = computed(() => {
+    const user = this.authSession.user();
+    const notary = this.notary();
+
+    if (!this.associationOpen() || !this.authSession.isAuthenticated() || !user || !notary) {
+      return null;
+    }
+
+    return {
+      userId: user.id,
+      notaryId: notary.id,
+      revision: this.filesLoadRevision(),
+    };
+  });
 
   readonly state = linkedSignal({
     source: this.notaryId,
@@ -186,4 +243,61 @@ export class NotaryDetailComponent {
       descriptionKey: 'notaries.detail.feesDescription',
     },
   ];
+
+  openAssociation(): void {
+    if (!this.notary() || this.associationOpen()) {
+      return;
+    }
+
+    this.eligibleFilesState.set({
+      status: 'idle',
+    });
+
+    this.associationSelection.set(null);
+    this.filesLoadRevision.update((value) => value + 1);
+    this.associationOpen.set(true);
+  }
+
+  closeAssociation(): void {
+    this.associationOpen.set(false);
+    this.associationSelection.set(null);
+
+    this.eligibleFilesState.set({
+      status: 'idle',
+    });
+  }
+
+  retryEligibleFiles(): void {
+    if (this.authSession.status() === 'error') {
+      this.authSession.refresh();
+      return;
+    }
+
+    if (!this.eligibleFilesRequest()) {
+      return;
+    }
+
+    this.eligibleFilesState.set({
+      status: 'idle',
+    });
+
+    this.associationSelection.set(null);
+    this.filesLoadRevision.update((value) => value + 1);
+  }
+
+  onAssociationSelection(selection: NotaryAssociationSelection): void {
+    const state = this.eligibleFilesState();
+
+    if (
+      !this.associationOpen() ||
+      !this.authSession.isAuthenticated() ||
+      selection.notaryId !== this.notary()?.id ||
+      state.status !== 'success' ||
+      !state.items.some((file) => file.id === selection.fileId)
+    ) {
+      return;
+    }
+
+    this.associationSelection.set(selection);
+  }
 }
