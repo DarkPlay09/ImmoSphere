@@ -615,6 +615,10 @@ public class BienRepository : IBienRepository
     public async Task<Bien> GetPublishedBienByIdAsync(int id, CancellationToken cancellationToken)
     {
         var entity = await BuildBienDetailQuery()
+            .Include(b => b.CouverturesInternet.Where(couverture =>
+                couverture.Statut == BienCouvertureInternetEntity.StatutCouvertureDetectee
+                && (couverture.DescendantMinMbps != null || couverture.DescendantMaxMbps != null
+                    || couverture.MontantMinMbps != null || couverture.MontantMaxMbps != null)))
             .FirstOrDefaultAsync(
                 b => b.Id == id
                     && b.StatutPublication == StatutAnnonce.Publiee,

@@ -52,6 +52,17 @@ public static class BienResponseMapper
                     TexteAlternatif = vue.TexteAlternatif
                 })
                 .ToList(),
+            CouvertureInternet = bien.CouvertureInternet
+                .Select(couverture => new CouvertureInternetBienResponseDto(
+                    couverture.Operateur,
+                    couverture.TypeReseau,
+                    couverture.Technologie,
+                    couverture.DescendantMinMbps,
+                    couverture.DescendantMaxMbps,
+                    couverture.MontantMinMbps,
+                    couverture.MontantMaxMbps,
+                    couverture.VerifieLeUtc))
+                .ToArray(),
             NombreFavoris = bien.nbFavori,
             InformationsAnnexes = bien.InformationAnnexes
                 .Select(information => information.Information)

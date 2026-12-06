@@ -465,7 +465,8 @@ public sealed class BienRepositoryTest
     public async Task PublishedBienShouldBeReturned()
     {
         await using var context = CreateContext();
-        context.Biens.Add(BienEntityWithStatus(1, StatutAnnonce.Publiee));
+        await SeedDraftDependenciesAsync(context);
+        context.Biens.Add(DraftEntity(1, 7, StatutAnnonce.Publiee));
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
 
@@ -475,6 +476,41 @@ public sealed class BienRepositoryTest
 
         Assert.AreEqual(1, bien.Id);
         Assert.AreEqual(StatutAnnonce.Publiee, bien.StatutPublication);
+        Assert.AreEqual(0, bien.CouvertureInternet.Count);
+    }
+
+    [TestMethod]
+    public async Task PublishedBienShouldExposeOnlyDetectedNetworksWithStoredSpeeds()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        var entity = DraftEntity(1, 7, StatutAnnonce.Publiee);
+        context.Biens.Add(entity);
+        var verifiedAt = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
+        context.CouverturesInternetBiens.AddRange(
+            new BienCouvertureInternetEntity
+            {
+                BienId = entity.Id, Operateur = "proximus", Statut = "couverture_detectee",
+                TypeReseau = "FTTH/B", Technologie = "XGSPON", DescendantMinMbps = 1000m,
+                MontantMinMbps = 25.5m, MontantMaxMbps = 50m, VerifieLeUtc = verifiedAt
+            },
+            new BienCouvertureInternetEntity
+            {
+                BienId = entity.Id, Operateur = "voo", Statut = "aucun_resultat",
+                DescendantMinMbps = 100m, VerifieLeUtc = verifiedAt
+            },
+            new BienCouvertureInternetEntity
+            {
+                BienId = entity.Id, Operateur = "wyre", Statut = "couverture_detectee",
+                VerifieLeUtc = verifiedAt
+            });
+        await context.SaveChangesAsync();
+
+        Bien bien = await CreateRepository(context).GetPublishedBienByIdAsync(entity.Id, CancellationToken.None);
+
+        Assert.AreEqual(1, bien.CouvertureInternet.Count);
+        Assert.AreEqual(new CouvertureInternetBien("Proximus", "FTTH/B", "XGSPON", 1000m, null, 25.5m, 50m, verifiedAt),
+            bien.CouvertureInternet[0]);
     }
 
     [TestMethod]
@@ -485,7 +521,8 @@ public sealed class BienRepositoryTest
         StatutAnnonce statut)
     {
         await using var context = CreateContext();
-        context.Biens.Add(BienEntityWithStatus(2, statut));
+        await SeedDraftDependenciesAsync(context);
+        context.Biens.Add(DraftEntity(2, 7, statut));
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
 
@@ -612,15 +649,13 @@ public sealed class BienRepositoryTest
     public async Task RelatedDetailDataShouldBeLoadedAndMapped()
     {
         await using var context = CreateContext();
-        var typeBien = new TypeBienEntity { Id = 1, Libelle = "Maison" };
+        await SeedDraftDependenciesAsync(context);
         var information = new InformationAnnexeEntity
         {
             Id = 1,
             Libelle = "Quartier calme"
         };
-        var entity = BienEntityWithStatus(5, StatutAnnonce.Publiee);
-        entity.TypeBien = typeBien;
-        entity.TypeBienId = typeBien.Id;
+        var entity = DraftEntity(5, 7, StatutAnnonce.Publiee);
         entity.Images.Add(
             new ImageEntity
             {
