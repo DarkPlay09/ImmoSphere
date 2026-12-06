@@ -30,15 +30,6 @@ export const NOTARY_PAGE_SIZE = 4;
 
 export const NOTARY_MAX_SEARCH_LENGTH = 100;
 
-export const NOTARY_PROVINCES = [
-  { value: 'Brabant wallon', labelKey: 'notaries.provinces.walloonBrabant' },
-  { value: 'Flandre-Orientale', labelKey: 'notaries.provinces.eastFlanders' },
-  { value: 'Hainaut', labelKey: 'notaries.provinces.hainaut' },
-  { value: 'Liège', labelKey: 'notaries.provinces.liege' },
-  { value: 'Luxembourg', labelKey: 'notaries.provinces.luxembourg' },
-  { value: 'Namur', labelKey: 'notaries.provinces.namur' },
-] as const;
-
 export function isPostalCode(value: string): boolean {
   return /^\d{4}$/.test(value.trim());
 }

@@ -4,10 +4,10 @@ import { TranslatePipe } from '@ngx-translate/core';
 import {
   DEFAULT_NOTARY_SEARCH,
   NOTARY_MAX_SEARCH_LENGTH,
-  NOTARY_PROVINCES,
   normalizeSearchText,
 } from '../../models/notary-search.model';
 
+import type { PropertySearchOption } from '../../../../shared/properties/models/property-search-options.model';
 import type { NotarySearchCriteria } from '../../models/notary-search.model';
 
 @Component({
@@ -27,7 +27,7 @@ export class NotariesSearchFormComponent {
 
   readonly resetRequested = output<void>();
 
-  readonly provinces = NOTARY_PROVINCES;
+  readonly provinces = input<readonly PropertySearchOption[]>([]);
 
   readonly maxSearchLength = NOTARY_MAX_SEARCH_LENGTH;
 

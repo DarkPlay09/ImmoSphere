@@ -1,0 +1,59 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+
+import { environment } from '../../../../../environments/environments';
+import { NotariesApiService } from './notaries-api.service';
+
+describe('NotariesApiService', () => {
+  let service: NotariesApiService;
+  let http: HttpTestingController;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    service = TestBed.inject(NotariesApiService);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => http.verify());
+
+  it('transmet les trois critères à la route de recherche', () => {
+    service.search({ name: 'Jean Dubois', city: 'Liège', province: 'Liège' }).subscribe();
+
+    const request = http.expectOne((req) => req.url === `${environment.apiUrl}/api/notaries/search`);
+    expect(request.request.method).toBe('GET');
+    expect(request.request.params.get('name')).toBe('Jean Dubois');
+    expect(request.request.params.get('city')).toBe('Liège');
+    expect(request.request.params.get('province')).toBe('Liège');
+    request.flush([]);
+  });
+
+  it('omet les critères vides', () => {
+    service.search({ name: null, city: null, province: 'Anvers' }).subscribe();
+
+    const request = http.expectOne((req) => req.url === `${environment.apiUrl}/api/notaries/search`);
+    expect(request.request.params.keys()).toEqual(['province']);
+    expect(request.request.params.get('province')).toBe('Anvers');
+    request.flush([]);
+  });
+
+  it('recherche tous les notaires sans filtre', () => {
+    service.search({ name: null, city: null, province: null }).subscribe();
+    http.expectOne(`${environment.apiUrl}/api/notaries/search`).flush([]);
+  });
+
+  it('récupère les provinces du référentiel sans les filtrer', () => {
+    const provinces = [
+      { id: 1, libelle: 'Liège' },
+      { id: 2, libelle: 'Anvers' },
+      { id: 3, libelle: 'Bruxelles-Capitale' },
+    ];
+    service.getProvinces().subscribe((result) => expect(result).toEqual(provinces));
+
+    const request = http.expectOne(`${environment.apiUrl}/api/biens/filtres`);
+    expect(request.request.method).toBe('GET');
+    request.flush({ provinces });
+  });
+});

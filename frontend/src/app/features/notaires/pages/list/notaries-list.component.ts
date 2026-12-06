@@ -1,7 +1,8 @@
 ﻿import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
+import { catchError, map, of, startWith, switchMap } from 'rxjs';
 
 import { NotaryDirectoryCardComponent } from '../../components/notary-directory-card/notary-directory-card.component';
 import { NotariesSearchFormComponent } from '../../components/notaries-search-form/notaries-search-form.component';
@@ -22,7 +23,6 @@ import { NotariesApiService } from '../../data-acces/notaries-api.service';
 import {
   DEFAULT_NOTARY_SEARCH,
   NOTARY_PAGE_SIZE,
-  NOTARY_PROVINCES,
   isPostalCode,
   normalizeSearchText,
 } from '../../models/notary-search.model';
@@ -62,37 +62,6 @@ export class NotariesListComponent {
     initialValue: this.route.snapshot.queryParamMap,
   });
 
-  ngOnInit(): void {
-    this.loadNotaries();
-  }
-
-  private loadNotaries(): void {
-    this.state.update((state) => ({
-      ...state,
-      status: 'loading',
-    }));
-
-    this.notariesApiService.getAllNotaries().subscribe({
-      next: (notaries) => {
-        this.state.update((state) => ({
-          ...state,
-          items: notaries,
-          status: 'success',
-        }));
-      },
-      error: (error) => {
-        console.error('Erreur lors de la récupération des notaires', error);
-
-        this.state.update((state) => ({
-          ...state,
-          status: 'error',
-        }));
-      },
-    });
-  }
-
-  readonly state = signal<NotaryDirectoryState>(INITIAL_NOTARY_DIRECTORY_STATE);
-
   readonly priceFilterEnabled = signal(false);
 
   readonly pageSize = NOTARY_PAGE_SIZE;
@@ -100,7 +69,7 @@ export class NotariesListComponent {
   readonly query = computed<NotarySearchQuery>(() => {
     const params = this.queryParams();
 
-    const province = params.get('province') ?? '';
+    const province = normalizeSearchText(params.get('province') ?? '');
     const priceParam = params.get('maximumPrice');
     const price = priceParam?.trim() ? Number(priceParam) : null;
 
@@ -110,7 +79,7 @@ export class NotariesListComponent {
       criteria: {
         name: normalizeSearchText(params.get('name') ?? ''),
         city: normalizeSearchText(params.get('city') ?? ''),
-        province: NOTARY_PROVINCES.some((item) => item.value === province) ? province : '',
+        province,
         maximumPrice:
           this.priceFilterEnabled() && price !== null && Number.isFinite(price) && price >= 0
             ? price
@@ -141,6 +110,36 @@ export class NotariesListComponent {
         previous.city === current.city &&
         previous.province === current.province,
     },
+  );
+
+  // Les critères de l'URL déclenchent la recherche, sans nouvel appel lors du tri ou de la pagination.
+  readonly state = toSignal(
+    toObservable(this.apiCriteria).pipe(
+      switchMap((criteria) =>
+        this.notariesApiService.search(criteria).pipe(
+          map((items): NotaryDirectoryState => ({ status: 'success', items })),
+          catchError((error) => {
+            console.error('Erreur lors de la recherche des notaires', error);
+            return of<NotaryDirectoryState>({ status: 'error', items: [] });
+          }),
+          startWith<NotaryDirectoryState>({ status: 'loading', items: [] }),
+        ),
+      ),
+    ),
+    { initialValue: INITIAL_NOTARY_DIRECTORY_STATE },
+  );
+
+  readonly provincesError = signal(false);
+
+  readonly provinces = toSignal(
+    this.notariesApiService.getProvinces().pipe(
+      catchError((error) => {
+        console.error('Erreur lors de la récupération des provinces', error);
+        this.provincesError.set(true);
+        return of([]);
+      }),
+    ),
+    { initialValue: [] },
   );
 
   readonly filteredNotaries = computed(() => {

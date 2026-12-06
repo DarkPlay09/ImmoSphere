@@ -1810,6 +1810,7 @@
       "learnMore": "En savoir plus sur les étapes notariales"
     },
     "search": {
+      "provincesError": "Impossible de charger les provinces",
       "label": "Rechercher un notaire",
       "name": "Nom du notaire",
       "namePlaceholder": "Rechercher un notaire...",

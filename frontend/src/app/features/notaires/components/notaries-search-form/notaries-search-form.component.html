@@ -54,12 +54,12 @@
         <option value="" [selected]="draft().province === ''">
           {{ 'notaries.search.allProvinces' | translate }}
         </option>
-        @for (province of provinces; track province.value) {
+        @for (province of provinces(); track province.id) {
           <option
-            [value]="province.value"
-            [selected]="draft().province === province.value"
+            [value]="province.libelle"
+            [selected]="draft().province === province.libelle"
           >
-            {{ province.labelKey | translate }}
+            {{ province.libelle }}
           </option>
         }
       </select>

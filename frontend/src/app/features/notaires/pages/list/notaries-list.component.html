@@ -13,10 +13,18 @@
   <app-notaries-search-form
     class="notaries-list__search"
     [criteria]="criteria()"
+    [provinces]="provinces()"
     [priceFilterEnabled]="priceFilterEnabled()"
     (searched)="onSearch($event)"
     (resetRequested)="onReset()"
   />
+  @if (provincesError()) {
+    <app-alert
+      titleKey="notaries.search.provincesError"
+      messageKey="notaries.directory.errorDescription"
+      tone="danger"
+    />
+  }
   <section
     class="notaries-list__results"
     aria-labelledby="notaries-results-title"

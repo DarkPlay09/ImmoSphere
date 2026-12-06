@@ -1806,6 +1806,7 @@
       "learnMore": "Mehr über den notariellen Ablauf"
     },
     "search": {
+      "provincesError": "Die Provinzen konnten nicht geladen werden",
       "label": "Einen Notar suchen",
       "name": "Name des Notars",
       "namePlaceholder": "Notar suchen...",

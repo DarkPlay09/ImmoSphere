@@ -1806,6 +1806,7 @@
       "learnMore": "Meer over de notariële stappen"
     },
     "search": {
+      "provincesError": "Kan de provincies niet laden",
       "label": "Een notaris zoeken",
       "name": "Naam van de notaris",
       "namePlaceholder": "Zoek een notaris...",
