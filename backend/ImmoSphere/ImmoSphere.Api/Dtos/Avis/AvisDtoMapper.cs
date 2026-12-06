@@ -17,7 +17,7 @@ public static class AvisDtoMapper
         Reviews = page.Avis.Select(ToDto).ToList(),
     };
 
-    private static AvisDto ToDto(AvisAgence avis) => new()
+    public static AvisDto ToDto(AvisAgence avis) => new()
     {
         Id = avis.Id,
         AuthorName = avis.NomAuteur,

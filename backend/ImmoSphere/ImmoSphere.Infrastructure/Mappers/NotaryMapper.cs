@@ -1,5 +1,6 @@
 using ImmoSphere.Domain.Core.Notaries;
 using ImmoSphere.Infrastructure.Persistence.Entities;
+using ImmoSphere.Infrastructure.Repositories;
 
 namespace ImmoSphere.Infrastructure.Mappers;
 
@@ -20,6 +21,20 @@ internal static class NotaryMapper
         IsVerified = entity.IsVerified,
         IsIdentityVerified = entity.IsVerified && entity.User.NotaryBceNumber == null,
         IsBceValidated = entity.User.NotaryBceNumber != null,
-        Description = entity.Description
+        Description = entity.Description,
+        Reviews = entity.User.AvisRecus
+            .Where(a => a.NbEtoiles >= 1 && a.NbEtoiles <= 5)
+            .OrderByDescending(a => a.DatePublication)
+            .ThenByDescending(a => a.Id)
+            .Select(a => AvisMapper.AvisToDomain(new AvisLigne
+            {
+                Id = a.Id,
+                Note = a.NbEtoiles!.Value,
+                Libelle = a.Libelle,
+                DatePublication = a.DatePublication,
+                PrenomAuteur = a.Auteur?.Prenom,
+                NomAuteur = a.Auteur?.Nom
+            }))
+            .ToList()
     };
 }

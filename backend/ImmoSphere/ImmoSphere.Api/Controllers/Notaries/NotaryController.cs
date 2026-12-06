@@ -1,3 +1,4 @@
+using ImmoSphere.Api.Dtos.Avis;
 using ImmoSphere.Api.Dtos.Notaries;
 using ImmoSphere.Domain.Core.Notaries;
 using ImmoSphere.Domain.Exceptions;
@@ -104,7 +105,21 @@ public class NotaryController : ControllerBase
                 return NotFound();
             }
 
-            return Ok(ToResponse(notary));
+            var summary = notary.GetReviewSummary();
+            var response = ToResponse(notary) with
+            {
+                ReviewSummary = new NotaryReviewSummaryDto(
+                    summary.NoteMoyenne,
+                    summary.NombreAvis,
+                    summary.Repartition.Select(niveau => new RatingCountDto
+                    {
+                        Rating = niveau.Note,
+                        Count = niveau.Nombre
+                    }).ToList()),
+                Reviews = notary.Reviews.Select(AvisDtoMapper.ToDto).ToList()
+            };
+
+            return Ok(response);
         }
         catch (Exception e)
         {

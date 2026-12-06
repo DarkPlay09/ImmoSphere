@@ -1,3 +1,5 @@
+using ImmoSphere.Domain.Core.Avis;
+
 namespace ImmoSphere.Domain.Core.Notaries;
 
 public class Notary
@@ -16,4 +18,19 @@ public class Notary
     public bool IsIdentityVerified { get; init; }
     public bool IsBceValidated { get; init; }
     public string? Description { get; init; }
+    public IReadOnlyList<AvisAgence> Reviews { get; init; } = [];
+
+    /// <summary>Résumé des avis reçus par le notaire, calculé sur la liste complète.</summary>
+    public ResumeAvis GetReviewSummary()
+    {
+        return new ResumeAvis
+        {
+            NoteMoyenne = NoteMoyenne.Arrondir(Reviews.Count == 0 ? null : Reviews.Average(a => a.Note)),
+            NombreAvis = Reviews.Count,
+            Repartition = Enumerable.Range(RepartitionNote.NoteMin, RepartitionNote.NoteMax - RepartitionNote.NoteMin + 1)
+                .Reverse()
+                .Select(note => new RepartitionNote(note, Reviews.Count(a => a.Note == note)))
+                .ToList()
+        };
+    }
 }

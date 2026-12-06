@@ -1,3 +1,4 @@
+using ImmoSphere.Domain.Core.Avis;
 using ImmoSphere.Api.Controllers.Notaries;
 using ImmoSphere.Api.Dtos.Notaries;
 using ImmoSphere.Domain.Core.Notaries;
@@ -247,6 +248,53 @@ public sealed class NotaryControllerTest
         Assert.IsFalse(notary.IsIdentityVerified);
         Assert.AreEqual("notary-1", service.ReceivedId);
         Assert.AreEqual(1, service.CallCount);
+    }
+
+    [TestMethod]
+    public async Task GetByIdReturnsReviewsAndTheirSummary()
+    {
+        var date = new DateTime(2026, 12, 1, 10, 0, 0, DateTimeKind.Utc);
+        var service = new StubService([new Notary
+        {
+            Id = "notary-1",
+            Reviews = [
+                new AvisAgence { Id = 3, NomAuteur = "Marie D.", Note = 5, Commentaire = "Très bien", DatePublication = date },
+                new AvisAgence { Id = 2, NomAuteur = "Alex R.", Note = 5, DatePublication = date.AddDays(-1) },
+                new AvisAgence { Id = 1, NomAuteur = "Alice B.", Note = 4, DatePublication = date.AddDays(-2) }
+            ]
+        }]);
+
+        var result = await CreateController(service).GetNotaryByIdAsync("notary-1");
+        var dto = (result as OkObjectResult)?.Value as NotaryResponseDto;
+
+        Assert.IsNotNull(dto);
+        Assert.IsNotNull(dto.ReviewSummary);
+        Assert.AreEqual(4.7, dto.ReviewSummary.AverageRating);
+        Assert.AreEqual(3, dto.ReviewSummary.ReviewCount);
+        CollectionAssert.AreEqual(new[] { 5, 4, 3, 2, 1 }, dto.ReviewSummary.RatingDistribution.Select(n => n.Rating).ToArray());
+        CollectionAssert.AreEqual(new[] { 2, 1, 0, 0, 0 }, dto.ReviewSummary.RatingDistribution.Select(n => n.Count).ToArray());
+        Assert.IsNotNull(dto.Reviews);
+        CollectionAssert.AreEqual(new[] { 3, 2, 1 }, dto.Reviews.Select(a => a.Id).ToArray());
+        Assert.AreEqual("Marie D.", dto.Reviews[0].AuthorName);
+        Assert.AreEqual("Très bien", dto.Reviews[0].Comment);
+        Assert.AreEqual(5, dto.Reviews[0].Rating);
+        Assert.AreEqual(date, dto.Reviews[0].PublishedAt);
+    }
+
+    [TestMethod]
+    public async Task GetByIdReturnsEmptyReviewListAndSummaryWhenThereAreNoReviews()
+    {
+        var service = new StubService([new Notary { Id = "notary-1" }]);
+        var result = await CreateController(service).GetNotaryByIdAsync("notary-1");
+        var dto = (result as OkObjectResult)?.Value as NotaryResponseDto;
+
+        Assert.IsNotNull(dto);
+        Assert.IsNotNull(dto.Reviews);
+        Assert.AreEqual(0, dto.Reviews.Count);
+        Assert.IsNotNull(dto.ReviewSummary);
+        Assert.IsNull(dto.ReviewSummary.AverageRating);
+        Assert.AreEqual(0, dto.ReviewSummary.ReviewCount);
+        CollectionAssert.AreEqual(new[] { 0, 0, 0, 0, 0 }, dto.ReviewSummary.RatingDistribution.Select(n => n.Count).ToArray());
     }
 
     [TestMethod]

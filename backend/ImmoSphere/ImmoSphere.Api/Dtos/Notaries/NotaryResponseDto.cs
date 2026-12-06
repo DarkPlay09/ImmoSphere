@@ -1,3 +1,6 @@
+using System.Text.Json.Serialization;
+using ImmoSphere.Api.Dtos.Avis;
+
 namespace ImmoSphere.Api.Dtos.Notaries;
 
 public sealed record NotaryResponseDto(
@@ -14,4 +17,17 @@ public sealed record NotaryResponseDto(
     string? Description,
     bool IsIdentityVerified = false,
     bool IsBceValidated = false,
-    bool IsVerified = false);
+    bool IsVerified = false)
+{
+    // Ces propriétés ne sont renseignées que pour le détail du notaire.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NotaryReviewSummaryDto? ReviewSummary { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<AvisDto>? Reviews { get; init; }
+}
+
+public sealed record NotaryReviewSummaryDto(
+    double? AverageRating,
+    int ReviewCount,
+    IReadOnlyList<RatingCountDto> RatingDistribution);

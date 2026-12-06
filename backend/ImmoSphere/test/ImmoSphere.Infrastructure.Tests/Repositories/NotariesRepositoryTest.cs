@@ -306,6 +306,37 @@ public sealed class NotariesRepositoryTest
     }
 
     [TestMethod]
+    public async Task GetByIdReturnsOnlyRatedReviewsReceivedByTheNotaryInPublicationOrder()
+    {
+        await using var context = CreateContext();
+        await AddSearchData(context);
+        var date = new DateTime(2026, 12, 1, 10, 0, 0, DateTimeKind.Utc);
+        context.Avis.AddRange(
+            new AvisEntity { Id = 1, AuteurId = 4, UtilisateurEvalueId = 1, NbEtoiles = 4, Libelle = "Bon suivi", DatePublication = date },
+            new AvisEntity { Id = 2, AuteurId = 3, UtilisateurEvalueId = 1, NbEtoiles = 5, Libelle = "Très bien", DatePublication = date.AddDays(1) },
+            new AvisEntity { Id = 3, AuteurId = 4, UtilisateurEvalueId = 2, NbEtoiles = 5, DatePublication = date },
+            new AvisEntity { Id = 4, AuteurId = 1, UtilisateurEvalueId = 2, NbEtoiles = 2, DatePublication = date },
+            new AvisEntity { Id = 5, AuteurId = 3, UtilisateurEvalueId = 1, NbEtoiles = null, DatePublication = date },
+            new AvisEntity { Id = 6, AuteurId = 3, UtilisateurEvalueId = 1, NbEtoiles = 6, DatePublication = date },
+            new AvisEntity { Id = 7, AuteurId = null, UtilisateurEvalueId = 1, NbEtoiles = 3, DatePublication = date.AddDays(1) });
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+
+        var repository = new NotariesRepository(context);
+        var notary = await repository.GetNotaryByIdAsync("user-1");
+
+        Assert.IsNotNull(notary);
+        CollectionAssert.AreEqual(new[] { 7, 2, 1 }, notary.Reviews.Select(a => a.Id).ToArray());
+        Assert.AreEqual(string.Empty, notary.Reviews[0].NomAuteur);
+        Assert.AreEqual("Élodie M.", notary.Reviews[1].NomAuteur);
+        Assert.AreEqual("Très bien", notary.Reviews[1].Commentaire);
+        Assert.AreEqual(5, notary.Reviews[1].Note);
+        Assert.AreEqual(date.AddDays(1), notary.Reviews[1].DatePublication);
+        Assert.AreEqual(0, (await repository.GetAllNotariesAsync()).Single(n => n.Id == "user-1").Reviews.Count);
+        Assert.AreEqual(0, (await repository.SearchNotariesAsync("Claire", null, null)).Single(n => n.Id == "user-1").Reviews.Count);
+    }
+
+    [TestMethod]
     [DataRow("unknown")]
     [DataRow("1")]
     [DataRow("user-5")]

@@ -25,8 +25,13 @@ public class NotariesRepository : INotariesRepository
 
     public async Task<Notary?> GetNotaryByIdAsync(string id)
     {
+        // Les avis reçus sont déjà liés à l'utilisateur évalué dans le modèle existant.
         var notaries = await ReadNotariesAsync(EligibleNotaries()
-            .Where(n => n.User.IdentityUserId == id));
+            .Where(n => n.User.IdentityUserId == id)
+            .Include(n => n.User)
+                .ThenInclude(u => u.AvisRecus.Where(a => a.NbEtoiles >= 1 && a.NbEtoiles <= 5))
+                .ThenInclude(a => a.Auteur)
+            .AsSplitQuery());
 
         return notaries.SingleOrDefault();
     }
