@@ -1,6 +1,7 @@
 using ImmoSphere.Infrastructure.Cloudinary;
 using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Persistence;
+using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -60,6 +61,8 @@ public static class DependencyInjection
                 client.Timeout = TimeSpan.FromSeconds(10);
             })
             .RemoveAllLoggers();
+
+        services.AddScoped<IBienCouvertureInternetRepository, BienCouvertureInternetRepository>();
 
         // ASP.NET Core Identity
         services.AddIdentityCore<ApplicationUser>()

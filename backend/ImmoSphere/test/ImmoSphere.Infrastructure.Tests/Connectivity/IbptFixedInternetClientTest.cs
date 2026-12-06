@@ -39,7 +39,7 @@ public sealed class IbptFixedInternetClientTest
             .GetCoverageAsync(Latitude, Longitude, TestContext.CancellationTokenSource.Token);
 
         Assert.AreEqual(new FixedInternetCoverage(
-            "Proximus", "FTTH/B", "XGSPON", "8500 - 10000 Mbps", "5000 - 8500 Mbps"), coverage.Single());
+            "proximus", "Proximus", "FTTH/B", "XGSPON", "8500 - 10000 Mbps", "5000 - 8500 Mbps"), coverage.Single());
         CollectionAssert.AreEquivalent(new[] { Proximus, Voo, Wyre }, handler.Requests.Keys.ToArray());
 
         Uri uri = handler.Requests[Proximus];

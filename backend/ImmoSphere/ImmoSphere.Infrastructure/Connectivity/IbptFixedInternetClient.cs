@@ -6,11 +6,11 @@ namespace ImmoSphere.Infrastructure.Connectivity;
 
 public sealed class IbptFixedInternetClient(HttpClient httpClient)
 {
-    private static readonly (string Name, string Layer)[] Operators =
+    internal static readonly IReadOnlyList<(string Code, string Name, string Layer)> Operators =
     [
-        ("Proximus", "dp_landline_details:Proximus"),
-        ("VOO / Orange", "dp_landline_details:VOO"),
-        ("Telenet / Wyre", "dp_landline_details:Wyre")
+        ("proximus", "Proximus", "dp_landline_details:Proximus"),
+        ("voo", "VOO / Orange", "dp_landline_details:VOO"),
+        ("wyre", "Telenet / Wyre", "dp_landline_details:Wyre")
     ];
 
     private const double BoundingBoxHalfSizeDegrees = 0.001;
@@ -27,13 +27,13 @@ public sealed class IbptFixedInternetClient(HttpClient httpClient)
             $"{longitude - BoundingBoxHalfSizeDegrees},{latitude - BoundingBoxHalfSizeDegrees},{longitude + BoundingBoxHalfSizeDegrees},{latitude + BoundingBoxHalfSizeDegrees}");
 
         FixedInternetCoverage?[] coverage = await Task.WhenAll(Operators.Select(network =>
-            GetLayerCoverageAsync(network.Name, network.Layer, bbox, latitude, longitude, cancellationToken)));
+            GetLayerCoverageAsync(network, bbox, latitude, longitude, cancellationToken)));
 
         return coverage.OfType<FixedInternetCoverage>().ToArray();
     }
 
     private async Task<FixedInternetCoverage?> GetLayerCoverageAsync(
-        string networkOperator, string layer, string bbox, double latitude, double longitude,
+        (string Code, string Name, string Layer) network, string bbox, double latitude, double longitude,
         CancellationToken cancellationToken)
     {
         string request = QueryHelpers.AddQueryString("geoserver/wms", new Dictionary<string, string?>
@@ -41,8 +41,8 @@ public sealed class IbptFixedInternetClient(HttpClient httpClient)
             ["SERVICE"] = "WMS",
             ["VERSION"] = "1.1.1",
             ["REQUEST"] = "GetFeatureInfo",
-            ["LAYERS"] = layer,
-            ["QUERY_LAYERS"] = layer,
+            ["LAYERS"] = network.Layer,
+            ["QUERY_LAYERS"] = network.Layer,
             ["SRS"] = "EPSG:4326",
             ["BBOX"] = bbox,
             ["WIDTH"] = "101",
@@ -87,7 +87,7 @@ public sealed class IbptFixedInternetClient(HttpClient httpClient)
         CoverageProperties properties = closest.Properties
             ?? throw new JsonException("Le point de couverture de l’IBPT est dépourvu de propriétés.");
         return new FixedInternetCoverage(
-            networkOperator, properties.Network, properties.Technology, properties.Download, properties.Upload);
+            network.Code, network.Name, properties.Network, properties.Technology, properties.Download, properties.Upload);
     }
 
     private static double DistanceMeters(
@@ -107,6 +107,7 @@ public sealed class IbptFixedInternetClient(HttpClient httpClient)
 }
 
 public sealed record FixedInternetCoverage(
+    string OperatorCode,
     string NetworkOperator,
     string? Network,
     string? Technology,

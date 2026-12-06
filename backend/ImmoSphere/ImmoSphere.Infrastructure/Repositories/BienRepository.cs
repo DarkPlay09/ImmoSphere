@@ -304,6 +304,9 @@ public class BienRepository : IBienRepository
             return StatutModificationBrouillonBien.TypeChauffageIntrouvable;
         }
 
+        bool adresseModifiee = (entity.Rue, entity.Numero, entity.Boite, entity.CodePostal, entity.Localite)
+            != (modification.Rue, modification.Numero, modification.Boite, modification.CodePostal, modification.Localite);
+
         entity.Titre = modification.Titre;
         entity.Description = modification.Description;
         entity.Rue = modification.Rue;
@@ -344,7 +347,26 @@ public class BienRepository : IBienRepository
         entity.ProvinceId = modification.ProvinceId;
         entity.TypeChauffageId = modification.TypeChauffageId;
 
-        await _context.SaveChangesAsync(cancellationToken);
+        if (adresseModifiee && _context.Database.IsRelational())
+        {
+            // L’UPDATE verrouille le bien avant de retirer les résultats de l’adresse précédente.
+            await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
+            await _context.SaveChangesAsync(cancellationToken);
+            await _context.CouverturesInternetBiens.Where(c => c.BienId == bienId).ExecuteDeleteAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+        }
+        else
+        {
+            if (adresseModifiee)
+            {
+                var couverture = await _context.CouverturesInternetBiens
+                    .Where(c => c.BienId == bienId).ToListAsync(cancellationToken);
+                _context.CouverturesInternetBiens.RemoveRange(couverture);
+            }
+
+            await _context.SaveChangesAsync(cancellationToken);
+        }
+
         return StatutModificationBrouillonBien.Modifie;
     }
 

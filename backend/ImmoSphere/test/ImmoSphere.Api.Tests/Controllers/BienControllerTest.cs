@@ -7,6 +7,7 @@ using ImmoSphere.Api.Dtos.Biens;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Services.Interfaces;
 using ImmoSphere.Infrastructure.Connectivity;
+using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
@@ -160,9 +161,10 @@ public sealed class BienControllerTest
     }
 
     [TestMethod]
-    [DataRow(true)]
-    [DataRow(false)]
-    public async Task VerifieLaCouvertureAvecLAdresseEnregistree(bool couvertureDetectee)
+    [DataRow(true, true)]
+    [DataRow(false, true)]
+    [DataRow(true, false)]
+    public async Task VerifieLaCouvertureAvecLAdresseEnregistree(bool couvertureDetectee, bool enregistrementValide)
     {
         var service = new StubBienService(new Bien()) { DraftResult = id => BrouillonPourLaCouverture(id) };
         var controller = ControllerWithIdentity(service, "identity-user-42");
@@ -195,12 +197,21 @@ public sealed class BienControllerTest
                 : JsonResponse("""{"type":"FeatureCollection","features":[]}""");
         })) { BaseAddress = new Uri("https://ibpt.example/") };
 
+        var sauvegarde = new StubCouvertureInternetRepository(enregistrementValide);
         IActionResult resultat = await controller.VerifierCouvertureInternetAsync(
-            12, new BestAddressGeocoder(geocodage), new IbptFixedInternetClient(ibpt), CancellationToken.None);
+            12, new BestAddressGeocoder(geocodage), new IbptFixedInternetClient(ibpt),
+            sauvegarde, CancellationToken.None);
 
         Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
         Assert.AreEqual(12, service.ReceivedId);
         Assert.AreEqual(1, appelsGeocodeur);
+        Assert.HasCount(couvertureDetectee ? 1 : 0, sauvegarde.Couverture!);
+        if (!enregistrementValide)
+        {
+            Assert.IsInstanceOfType<ConflictObjectResult>(resultat);
+            return;
+        }
+
         var ok = (OkObjectResult)resultat;
         var reponse = (CouvertureInternetBrouillonResponseDto)ok.Value!;
         if (couvertureDetectee)
@@ -238,32 +249,45 @@ public sealed class BienControllerTest
             BaseAddress = new Uri("https://inutilise.example/")
         };
 
+        var sauvegarde = new StubCouvertureInternetRepository(true);
         IActionResult resultat = await controller.VerifierCouvertureInternetAsync(
-            12, new BestAddressGeocoder(http), new IbptFixedInternetClient(http), CancellationToken.None);
+            12, new BestAddressGeocoder(http), new IbptFixedInternetClient(http), sauvegarde, CancellationToken.None);
 
         Assert.AreEqual(statutAttendu, ((ObjectResult)resultat).StatusCode);
         Assert.AreEqual(identity, service.ReceivedIdentityUserId);
+        Assert.IsNull(sauvegarde.Couverture);
     }
 
     [TestMethod]
-    [DataRow(false, StatusCodes.Status422UnprocessableEntity)]
-    [DataRow(true, StatusCodes.Status502BadGateway)]
-    public async Task DistingueUneAdresseIntrouvableDunePanneDuGeocodeur(bool panne, int statutAttendu)
+    [DataRow(false, false, StatusCodes.Status422UnprocessableEntity)]
+    [DataRow(true, false, StatusCodes.Status502BadGateway)]
+    [DataRow(false, true, StatusCodes.Status502BadGateway)]
+    public async Task NEnregistrePasLaCouvertureSiLaVerificationEchoue(
+        bool panneGeocodeur, bool panneIbpt, int statutAttendu)
     {
         var service = new StubBienService(new Bien()) { DraftResult = id => BrouillonPourLaCouverture(id) };
         var controller = ControllerWithIdentity(service, "identity-user-42");
-        using var geocodage = new HttpClient(new CoverageHttpHandler(_ => panne
+        using var geocodage = new HttpClient(new CoverageHttpHandler(_ => panneGeocodeur
             ? JsonResponse("{}", HttpStatusCode.ServiceUnavailable)
-            : JsonResponse("""{"items":[]}"""))) { BaseAddress = new Uri("https://geocodeur.example/") };
-        using var ibpt = new HttpClient(new CoverageHttpHandler(_ => throw new AssertFailedException()))
+            : JsonResponse(panneIbpt ? """
+                {"items":[{"status":"current","houseNumber":"10","boxNumber":"2A",
+                    "hasPostalInfo":{"postCode":"5380"},
+                    "addressPosition":{"wgs84":{"lat":50.5367437,"long":4.9691449}}}]}
+                """ : """{"items":[]}"""))) { BaseAddress = new Uri("https://geocodeur.example/") };
+        using var ibpt = new HttpClient(new CoverageHttpHandler(_ => panneIbpt
+            ? JsonResponse("{}", HttpStatusCode.ServiceUnavailable)
+            : throw new AssertFailedException()))
         {
             BaseAddress = new Uri("https://ibpt.example/")
         };
 
+        var sauvegarde = new StubCouvertureInternetRepository(true);
         IActionResult resultat = await controller.VerifierCouvertureInternetAsync(
-            12, new BestAddressGeocoder(geocodage), new IbptFixedInternetClient(ibpt), CancellationToken.None);
+            12, new BestAddressGeocoder(geocodage), new IbptFixedInternetClient(ibpt),
+            sauvegarde, CancellationToken.None);
 
         Assert.AreEqual(statutAttendu, ((ObjectResult)resultat).StatusCode);
+        Assert.IsNull(sauvegarde.Couverture);
     }
 
     private static BrouillonBienDetail BrouillonPourLaCouverture(int id) => new()
@@ -285,6 +309,21 @@ public sealed class BienControllerTest
         protected override Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request, CancellationToken cancellationToken) =>
             Task.FromResult(respond(request.RequestUri!));
+    }
+
+    private sealed class StubCouvertureInternetRepository(bool valide) : IBienCouvertureInternetRepository
+    {
+        public IReadOnlyList<FixedInternetCoverage>? Couverture { get; private set; }
+
+        public Task<bool> EnregistrerAsync(
+            string identityUserId, BrouillonBienDetail brouillon, IReadOnlyList<FixedInternetCoverage> couverture,
+            DateTimeOffset verifieLeUtc, CancellationToken cancellationToken)
+        {
+            Assert.AreEqual("identity-user-42", identityUserId);
+            Assert.AreEqual(12, brouillon.Id);
+            Couverture = couverture;
+            return Task.FromResult(valide);
+        }
     }
 
     [TestMethod]

@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using ImmoSphere.Api.Dtos.Biens;
 using ImmoSphere.Api.Mappers;
 using ImmoSphere.Infrastructure.Connectivity;
+using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 
@@ -165,6 +166,7 @@ public class BienController : ControllerBase
         int id,
         [FromServices] BestAddressGeocoder geocodeur,
         [FromServices] IbptFixedInternetClient clientIbpt,
+        [FromServices] IBienCouvertureInternetRepository couverturesInternet,
         CancellationToken cancellationToken)
     {
         string? identityUserId = GetIdentityUserId();
@@ -181,6 +183,7 @@ public class BienController : ControllerBase
 
         try
         {
+            DateTimeOffset verifieLeUtc = DateTimeOffset.UtcNow;
             BuildingCoordinates? coordonnees = await geocodeur.GeocodeAsync(
                 brouillon.Rue, brouillon.Numero, brouillon.CodePostal, brouillon.Boite, cancellationToken);
             if (coordonnees is null)
@@ -194,6 +197,16 @@ public class BienController : ControllerBase
 
             IReadOnlyList<FixedInternetCoverage> couverture = await clientIbpt.GetCoverageAsync(
                 coordonnees.Latitude, coordonnees.Longitude, cancellationToken);
+            if (!await couverturesInternet.EnregistrerAsync(
+                    identityUserId, brouillon, couverture, verifieLeUtc, cancellationToken))
+            {
+                return Conflict(new
+                {
+                    code = "internet_coverage_outdated",
+                    message = "Le brouillon a changé ou un contrôle plus récent a été enregistré."
+                });
+            }
+
             return Ok(new CouvertureInternetBrouillonResponseDto(couverture.Select(reseau =>
                 new ReseauInternetResponseDto(reseau.NetworkOperator, reseau.Network,
                     reseau.Technology, reseau.DownloadRange, reseau.UploadRange)).ToArray()));

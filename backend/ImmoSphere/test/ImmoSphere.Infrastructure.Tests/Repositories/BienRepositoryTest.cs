@@ -1,4 +1,5 @@
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using ImmoSphere.Infrastructure.Repositories;
@@ -248,6 +249,96 @@ public sealed class BienRepositoryTest
         Assert.AreEqual(
             StatutModificationBrouillonBien.TypeBienIntrouvable,
             result);
+    }
+
+    [TestMethod]
+    public async Task CouvertureInternetEnregistreTroisReseauxEtActualiseLesLignes()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.Biens.Add(DraftEntity(11, 7, StatutAnnonce.Brouillon));
+        await context.SaveChangesAsync();
+        var repository = new BienCouvertureInternetRepository(context);
+        var brouillon = new BrouillonBienDetail { Id = 11 };
+        var date = new DateTimeOffset(2026, 12, 6, 10, 0, 0, TimeSpan.Zero);
+        FixedInternetCoverage proximus = new(
+            "proximus", "Proximus", "FTTH/B", "XGSPON", "8500 - 10000 Mbps", "5000 - 8500 Mbps");
+
+        Assert.IsTrue(await repository.EnregistrerAsync(
+            "identity-owner", brouillon, [proximus], date, CancellationToken.None));
+
+        var lignes = await context.CouverturesInternetBiens.ToDictionaryAsync(c => c.Operateur);
+        Assert.HasCount(3, lignes);
+        Assert.AreEqual("couverture_detectee", lignes["proximus"].Statut);
+        Assert.AreEqual(8500m, lignes["proximus"].DescendantMinMbps);
+        Assert.AreEqual(10000m, lignes["proximus"].DescendantMaxMbps);
+        Assert.AreEqual(5000m, lignes["proximus"].MontantMinMbps);
+        Assert.AreEqual(8500m, lignes["proximus"].MontantMaxMbps);
+        Assert.AreEqual("aucun_resultat", lignes["voo"].Statut);
+        Assert.AreEqual("aucun_resultat", lignes["wyre"].Statut);
+
+        var secondeDate = date.AddMinutes(1);
+        FixedInternetCoverage voo = new("voo", "VOO / Orange", "HFC", "DOCSIS", "1000+ Mbps", "25,5 Mbps");
+        Assert.IsTrue(await repository.EnregistrerAsync(
+            "identity-owner", brouillon, [voo], secondeDate, CancellationToken.None));
+        Assert.IsFalse(await repository.EnregistrerAsync(
+            "identity-owner", brouillon, [proximus], date, CancellationToken.None));
+
+        lignes = await context.CouverturesInternetBiens.ToDictionaryAsync(c => c.Operateur);
+        Assert.HasCount(3, lignes);
+        Assert.AreEqual("aucun_resultat", lignes["proximus"].Statut);
+        Assert.IsNull(lignes["proximus"].DescendantMinMbps);
+        Assert.IsNull(lignes["proximus"].Technologie);
+        Assert.AreEqual(1000m, lignes["voo"].DescendantMinMbps);
+        Assert.IsNull(lignes["voo"].DescendantMaxMbps);
+        Assert.AreEqual(25.5m, lignes["voo"].MontantMinMbps);
+        Assert.AreEqual(25.5m, lignes["voo"].MontantMaxMbps);
+        Assert.IsTrue(lignes.Values.All(c => c.VerifieLeUtc == secondeDate));
+    }
+
+    [TestMethod]
+    [DataRow("10", 3)]
+    [DataRow("12", 0)]
+    public async Task CouvertureInternetResteValideUniquementPourLaMemeAdresse(
+        string numeroApresModification, int nombreResultats)
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        BienEntity bien = DraftEntity(11, 7, StatutAnnonce.Brouillon);
+        bien.Rue = "Rue du Trou du Sart";
+        bien.Numero = "10";
+        bien.CodePostal = "5380";
+        bien.Localite = "Fernelmont";
+        context.Biens.Add(bien);
+        await context.SaveChangesAsync();
+        var biens = CreateRepository(context);
+        var couvertures = new BienCouvertureInternetRepository(context);
+        BrouillonBienDetail? brouillon = await biens.GetDraftAsync("identity-owner", 11, CancellationToken.None);
+        Assert.IsNotNull(brouillon);
+        Assert.IsFalse(await couvertures.EnregistrerAsync(
+            "identity-other", brouillon, [], DateTimeOffset.UtcNow, CancellationToken.None));
+        Assert.IsTrue(await couvertures.EnregistrerAsync(
+            "identity-owner", brouillon, [], DateTimeOffset.UtcNow, CancellationToken.None));
+
+        var modification = new ModificationBrouillonBien
+        {
+            TypeBienId = 1,
+            TypeTransactionId = 1,
+            Titre = "Titre modifié",
+            Rue = bien.Rue,
+            Numero = numeroApresModification,
+            CodePostal = bien.CodePostal,
+            Localite = bien.Localite
+        };
+        Assert.AreEqual(StatutModificationBrouillonBien.Modifie, await biens.UpdateDraftAsync(
+            "identity-owner", 11, modification, CancellationToken.None));
+        Assert.AreEqual(nombreResultats, await context.CouverturesInternetBiens.CountAsync());
+
+        if (nombreResultats == 0)
+        {
+            Assert.IsFalse(await couvertures.EnregistrerAsync(
+                "identity-owner", brouillon, [], DateTimeOffset.UtcNow, CancellationToken.None));
+        }
     }
 
     [TestMethod]
