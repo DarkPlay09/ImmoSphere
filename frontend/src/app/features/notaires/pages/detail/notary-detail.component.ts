@@ -15,7 +15,7 @@ import type {
   NotaryEligibleFilesState,
   NotaryAssociationSelection,
 } from '../../models/notary-association.model';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -33,6 +33,8 @@ import { AvisCardComponent } from '../../../../shared/avis/components/avis-card/
 import { NotaryLocationMapComponent } from '../../components/notary-location-map/notary-location-map.component';
 
 import type { NotaryDetailState } from '../../models/notary-detail.model';
+import { NotariesApiService } from '../../data-acces/notaries-api.service';
+import { catchError, map, of, startWith, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-notary-detail',
@@ -60,6 +62,8 @@ import type { NotaryDetailState } from '../../models/notary-detail.model';
 })
 export class NotaryDetailComponent {
   private readonly route = inject(ActivatedRoute);
+
+  private readonly notariesApiService = inject(NotariesApiService);
 
   readonly authSession = inject(AuthSessionService);
 
@@ -108,12 +112,37 @@ export class NotaryDetailComponent {
     };
   });
 
-  readonly state = linkedSignal({
-    source: this.notaryId,
-    computation: (): NotaryDetailState => ({
-      status: 'idle',
-    }),
-  });
+  readonly state = toSignal(
+    toObservable(this.notaryId).pipe(
+      switchMap((id) => {
+        if (!id) {
+          return of<NotaryDetailState>({
+            status: 'not-found',
+          });
+        }
+
+        return this.notariesApiService.getNotaryById(id).pipe(
+          map((notary): NotaryDetailState => ({
+            status: 'success',
+            notary,
+          })),
+          catchError((error) => {
+            console.error('Erreur lors de la récupération du notaire', error);
+
+            return of<NotaryDetailState>({
+              status: error.status === 404 ? 'not-found' : 'error',
+            });
+          }),
+          startWith<NotaryDetailState>({
+            status: 'loading',
+          }),
+        );
+      }),
+    ),
+    {
+      initialValue: { status: 'loading' } as NotaryDetailState,
+    },
+  );
 
   readonly notary = computed(() => {
     const state = this.state();

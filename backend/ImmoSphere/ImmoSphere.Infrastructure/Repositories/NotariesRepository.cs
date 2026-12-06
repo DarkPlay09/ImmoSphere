@@ -23,6 +23,14 @@ public class NotariesRepository : INotariesRepository
         return await ReadNotariesAsync(EligibleNotaries());
     }
 
+    public async Task<Notary?> GetNotaryByIdAsync(string id)
+    {
+        var notaries = await ReadNotariesAsync(EligibleNotaries()
+            .Where(n => n.User.IdentityUserId == id));
+
+        return notaries.SingleOrDefault();
+    }
+
     public async Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,
         string? province)
     {

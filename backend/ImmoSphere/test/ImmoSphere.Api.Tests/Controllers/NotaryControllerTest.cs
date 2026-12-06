@@ -209,6 +209,86 @@ public sealed class NotaryControllerTest
         Assert.AreEqual(1, service.CallCount);
     }
 
+    [TestMethod]
+    public async Task GetByIdReturnsOkWithMappedNotary()
+    {
+        var service = new StubService([
+            new Notary { Id = "notary-2" },
+            new Notary
+            {
+                Id = "notary-1", FullName = "Claire Dubois", Province = "Liège",
+                Languages = ["FR", "NL"], Email = "claire@example.test",
+                Street = "Rue de la Station", Number = "12A", Box = "3",
+                PostalCode = "4000", City = "Liège", Description = "Étude notariale.",
+                IsVerified = true, IsBceValidated = true
+            }
+        ]);
+
+        var result = await CreateController(service).GetNotaryByIdAsync("notary-1");
+
+        var ok = result as OkObjectResult;
+        Assert.IsNotNull(ok);
+        Assert.AreEqual(StatusCodes.Status200OK, ok.StatusCode);
+        var notary = ok.Value as NotaryResponseDto;
+        Assert.IsNotNull(notary);
+        Assert.AreEqual("notary-1", notary.Id);
+        Assert.AreEqual("Claire Dubois", notary.FullName);
+        Assert.AreEqual("Liège", notary.Province);
+        Assert.AreEqual("claire@example.test", notary.Email);
+        Assert.AreEqual("Rue de la Station", notary.Street);
+        Assert.AreEqual("12A", notary.Number);
+        Assert.AreEqual("3", notary.Box);
+        Assert.AreEqual("4000", notary.PostalCode);
+        Assert.AreEqual("Liège", notary.City);
+        Assert.AreEqual("Étude notariale.", notary.Description);
+        CollectionAssert.AreEqual(new[] { "FR", "NL" }, notary.Languages.ToArray());
+        Assert.IsTrue(notary.IsVerified);
+        Assert.IsTrue(notary.IsBceValidated);
+        Assert.IsFalse(notary.IsIdentityVerified);
+        Assert.AreEqual("notary-1", service.ReceivedId);
+        Assert.AreEqual(1, service.CallCount);
+    }
+
+    [TestMethod]
+    public async Task GetByIdReturnsNotFoundWhenNotaryDoesNotExist()
+    {
+        var service = new StubService([new Notary { Id = "notary-1" }]);
+
+        var result = await CreateController(service).GetNotaryByIdAsync("unknown");
+
+        var notFound = result as NotFoundResult;
+        Assert.IsNotNull(notFound);
+        Assert.AreEqual(StatusCodes.Status404NotFound, notFound.StatusCode);
+        Assert.AreEqual("unknown", service.ReceivedId);
+        Assert.AreEqual(1, service.CallCount);
+    }
+
+    [TestMethod]
+    [DataRow("database")]
+    [DataRow("timeout")]
+    [DataRow("unexpected")]
+    public async Task GetByIdReturnsGenericProblemWhenServiceFails(string failure)
+    {
+        const string internalMessage = "Internal database details";
+        Exception exception = failure switch
+        {
+            "database" => new System.Data.DataException(internalMessage),
+            "timeout" => new TimeoutException(internalMessage),
+            _ => new InvalidOperationException(internalMessage)
+        };
+        var service = new StubService([], exception);
+
+        var result = await CreateController(service).GetNotaryByIdAsync("notary-1");
+
+        var error = result as ObjectResult;
+        Assert.IsNotNull(error);
+        Assert.AreEqual(StatusCodes.Status500InternalServerError, error.StatusCode);
+        var problem = error.Value as ProblemDetails;
+        Assert.IsNotNull(problem);
+        Assert.AreEqual("Une erreur interne est survenue.", problem.Detail);
+        Assert.AreEqual(1, service.CallCount);
+    }
+
     private static NotaryController CreateController(INotariesService service) =>
         new(service, NullLogger<NotaryController>.Instance);
 
@@ -217,9 +297,19 @@ public sealed class NotaryControllerTest
     {
         public int CallCount { get; private set; }
 
+        public string? ReceivedId { get; private set; }
         public string? ReceivedName { get; private set; }
         public string? ReceivedCity { get; private set; }
         public string? ReceivedProvince { get; private set; }
+
+        public Task<Notary?> GetNotaryByIdAsync(string id)
+        {
+            ReceivedId = id;
+            CallCount++;
+            return exception is null
+                ? Task.FromResult(notaries.SingleOrDefault(n => n.Id == id))
+                : Task.FromException<Notary?>(exception);
+        }
 
         public Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,
             string? province)

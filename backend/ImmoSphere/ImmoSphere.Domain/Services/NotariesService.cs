@@ -19,6 +19,9 @@ public class NotariesService : INotariesService
     public Task<IReadOnlyList<Notary>> GetAllNotariesAsync()
         => _repository.GetAllNotariesAsync();
 
+    public Task<Notary?> GetNotaryByIdAsync(string id)
+        => _repository.GetNotaryByIdAsync(id);
+
     public async Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,
         string? province)
     {

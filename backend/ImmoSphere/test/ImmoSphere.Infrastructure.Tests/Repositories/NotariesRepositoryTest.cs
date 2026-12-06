@@ -282,6 +282,75 @@ public sealed class NotariesRepositoryTest
             repository.SearchNotariesAsync(null, "Liège", null));
     }
 
+    [TestMethod]
+    public async Task GetByIdReturnsTheRequestedNotaryWithItsProfile()
+    {
+        await using var context = CreateContext();
+        await AddSearchData(context);
+
+        var notary = await new NotariesRepository(context).GetNotaryByIdAsync("user-1");
+
+        Assert.IsNotNull(notary);
+        Assert.AreEqual("user-1", notary.Id);
+        Assert.AreEqual("Claire Dubois", notary.FullName);
+        Assert.AreEqual("Liège", notary.Province);
+        Assert.AreEqual("claire@example.test", notary.Email);
+        Assert.AreEqual("Rue de la Station", notary.Street);
+        Assert.AreEqual("12A", notary.Number);
+        Assert.AreEqual("3", notary.Box);
+        Assert.AreEqual("4000", notary.PostalCode);
+        Assert.AreEqual("Liège", notary.City);
+        Assert.AreEqual("Étude notariale de démonstration.", notary.Description);
+        Assert.IsTrue(notary.IsVerified);
+        CollectionAssert.AreEqual(new[] { "FR", "NL" }, notary.Languages.ToArray());
+    }
+
+    [TestMethod]
+    [DataRow("unknown")]
+    [DataRow("1")]
+    [DataRow("user-5")]
+    [DataRow("user-6")]
+    [DataRow("user-7")]
+    [DataRow("user-8")]
+    [DataRow("user-9")]
+    [DataRow("user-10")]
+    [DataRow("user-11")]
+    public async Task GetByIdReturnsNullForUnknownOrIneligibleNotary(string id)
+    {
+        await using var context = CreateContext();
+        await AddSearchData(context);
+
+        var notary = await new NotariesRepository(context).GetNotaryByIdAsync(id);
+
+        Assert.IsNull(notary);
+    }
+
+    [TestMethod]
+    public async Task GetByIdReturnsNullForNotaryWithoutProvince()
+    {
+        await using var context = CreateContext();
+        AddReferenceData(context);
+        AddProfile(context, 1, "Dubois", true, "notary-role", "claire@example.test");
+        context.Notaries.Local.Single().ProvinceId = null;
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+
+        var notary = await new NotariesRepository(context).GetNotaryByIdAsync("user-1");
+
+        Assert.IsNull(notary);
+    }
+
+    [TestMethod]
+    public async Task GetByIdPropagatesContextFailure()
+    {
+        var context = CreateContext();
+        var repository = new NotariesRepository(context);
+        await context.DisposeAsync();
+
+        await Assert.ThrowsExactlyAsync<ObjectDisposedException>(() =>
+            repository.GetNotaryByIdAsync("user-1"));
+    }
+
     private static async Task AddSearchData(ApplicationDbContext context)
     {
         AddReferenceData(context);

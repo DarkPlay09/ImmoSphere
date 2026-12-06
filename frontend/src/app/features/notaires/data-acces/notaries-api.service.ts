@@ -6,6 +6,7 @@ import { PropertySearchOptionsService } from '../../../shared/properties/data-ac
 import type { PropertySearchOption } from '../../../shared/properties/models/property-search-options.model';
 import type { NotaryDirectoryState } from '../models/notary-directory.model';
 import type { NotaryApiSearchCriteria } from '../models/notary-search.model';
+import type { NotaryDetail } from '../models/notary-detail.model';
 
 @Injectable({
   providedIn: 'root',
@@ -38,5 +39,12 @@ export class NotariesApiService {
   /** Récupère toutes les provinces du référentiel partagé. */
   getProvinces(): Observable<PropertySearchOption[]> {
     return this.optionsService.getOptions().pipe(map((options) => options.provinces));
+  }
+
+  // Récupération d'un notaire par son identifiant
+  getNotaryById(id: string): Observable<NotaryDetail> {
+    return this.http.get<NotaryDetail>(
+      `${environment.apiUrl}/api/notaries/${id}`
+    );
   }
 }

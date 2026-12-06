@@ -85,16 +85,43 @@ public class NotaryController : ControllerBase
         }
     }
 
-    private static List<NotaryResponseDto> ToResponse(IReadOnlyList<Notary> notaries)
+    /**
+     * Route : /api/notaries/{id}
+     * Retourne le profil d'un notaire vérifié à partir de son identifiant Identity.
+     * Retourne 404 si le notaire n'existe pas ou n'est pas visible dans l'annuaire.
+     */
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetNotaryByIdAsync(string id)
     {
-        return notaries.Select(n => new NotaryResponseDto(
-            n.Id, n.FullName, n.Province, n.Languages, n.Email,
-            n.Street, n.Number, n.Box, n.PostalCode, n.City, n.Description, n.IsIdentityVerified, n.IsBceValidated, n.IsVerified)).ToList();
+        try
+        {
+            _logger.LogInformation("Nouvelle requête : récupération du notaire {Id}", id);
+            var notary = await _service.GetNotaryByIdAsync(id);
+
+            if (notary is null)
+            {
+                _logger.LogInformation("Notaire introuvable : {Id}", id);
+                return NotFound();
+            }
+
+            return Ok(ToResponse(notary));
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "Erreur serveur lors de la récupération du notaire {Id}", id);
+            return Problem("Une erreur interne est survenue.");
+        }
     }
 
-    [HttpGet("{id}")]
-    public Task<IActionResult> GetNotaryByIdAsync(string id)
+    private static List<NotaryResponseDto> ToResponse(IReadOnlyList<Notary> notaries)
     {
-        return new Task<IActionResult>(BadRequest);
+        return notaries.Select(ToResponse).ToList();
+    }
+
+    private static NotaryResponseDto ToResponse(Notary n)
+    {
+        return new NotaryResponseDto(
+            n.Id, n.FullName, n.Province, n.Languages, n.Email,
+            n.Street, n.Number, n.Box, n.PostalCode, n.City, n.Description, n.IsIdentityVerified, n.IsBceValidated, n.IsVerified);
     }
 }

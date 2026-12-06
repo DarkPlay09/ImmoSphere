@@ -150,14 +150,61 @@ public sealed class NotariesServiceTest
         Assert.AreSame(failure, error);
     }
 
+    [TestMethod]
+    public async Task GetByIdReturnsRepositoryResultAndForwardsId()
+    {
+        var expected = new Notary { Id = "notary-1" };
+        var repository = new StubRepository([expected]);
+
+        var result = await new NotariesService(repository).GetNotaryByIdAsync("notary-1");
+
+        Assert.AreSame(expected, result);
+        Assert.AreEqual("notary-1", repository.ReceivedId);
+        Assert.AreEqual(1, repository.CallCount);
+    }
+
+    [TestMethod]
+    public async Task GetByIdReturnsNullWhenNotaryDoesNotExist()
+    {
+        var repository = new StubRepository([]);
+
+        var result = await new NotariesService(repository).GetNotaryByIdAsync("unknown");
+
+        Assert.IsNull(result);
+        Assert.AreEqual(1, repository.CallCount);
+    }
+
+    [TestMethod]
+    public async Task GetByIdPropagatesRepositoryFailure()
+    {
+        var failure = new InvalidOperationException("Database unavailable");
+        var repository = new StubRepository([], failure);
+
+        var error = await Assert.ThrowsExactlyAsync<InvalidOperationException>(() =>
+            new NotariesService(repository).GetNotaryByIdAsync("notary-1"));
+
+        Assert.AreSame(failure, error);
+        Assert.AreEqual(1, repository.CallCount);
+    }
+
     private sealed class StubRepository(IReadOnlyList<Notary> notaries, Exception? exception = null)
         : INotariesRepository
     {
         public int CallCount { get; private set; }
 
+        public string? ReceivedId { get; private set; }
         public string? ReceivedName { get; private set; }
         public string? ReceivedCity { get; private set; }
         public string? ReceivedProvince { get; private set; }
+
+        public Task<Notary?> GetNotaryByIdAsync(string id)
+        {
+            ReceivedId = id;
+            CallCount++;
+            return exception is null
+                ? Task.FromResult(notaries.SingleOrDefault(n => n.Id == id))
+                : Task.FromException<Notary?>(exception);
+        }
 
         public Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,
             string? province)
