@@ -1,4 +1,5 @@
 using ImmoSphere.Infrastructure.Cloudinary;
+using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -45,6 +46,13 @@ public static class DependencyInjection
                 AllowAutoRedirect = false
             });
         services.AddScoped<RetouchePhotoIaService>();
+
+        services.AddHttpClient<IbptFixedInternetClient>(client =>
+            {
+                client.BaseAddress = new Uri("https://geo.bipt-data.be/");
+                client.Timeout = TimeSpan.FromSeconds(10);
+            })
+            .RemoveAllLoggers();
 
         // ASP.NET Core Identity
         services.AddIdentityCore<ApplicationUser>()
