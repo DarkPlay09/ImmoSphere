@@ -10,6 +10,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
     public DbSet<BienEntity> Biens => Set<BienEntity>();
+    public DbSet<BienCouvertureInternetEntity> CouverturesInternetBiens => Set<BienCouvertureInternetEntity>();
     public DbSet<TypeBienEntity> TypesBien => Set<TypeBienEntity>();
     public DbSet<TypeTransactionEntity> TypesTransaction => Set<TypeTransactionEntity>();
     public DbSet<PebBienEntity> PebBiens => Set<PebBienEntity>();
