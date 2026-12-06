@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../../../environments/environments';
+import type { PhotoEditRequest, PhotoEditStatus } from './property-photo-edit.model';
 
 export interface CreatePropertyDraftRequest {
   typeBienId: number;
@@ -71,6 +72,7 @@ export interface PropertyDraftPhoto {
   chemin: string;
   ordre: number;
   texteAlternatif: string;
+  estRetoucheeParIa?: boolean;
 }
 
 export interface PropertyDraftTour {
@@ -144,6 +146,33 @@ export class PublishPropertyApiService {
     });
   }
 
+  startPhotoEdit(id: number, photoId: number, request: PhotoEditRequest): Observable<PhotoEditStatus> {
+    return this.http.post<PhotoEditStatus>(this.photoEditsUrl(id, photoId), request, {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  getPhotoEdit(id: number, photoId: number, editId: string): Observable<PhotoEditStatus> {
+    return this.http.get<PhotoEditStatus>(this.photoEditUrl(id, photoId, editId), {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  getPhotoEditPreview(id: number, photoId: number, editId: string): Observable<Blob> {
+    return this.http.get(`${this.photoEditUrl(id, photoId, editId)}/apercu`, {
+      responseType: 'blob',
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  acceptPhotoEdit(id: number, photoId: number, editId: string): Observable<PropertyDraftPhoto> {
+    return this.http.post<PropertyDraftPhoto>(
+      `${this.photoEditUrl(id, photoId, editId)}/accepter`,
+      {},
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
+
   setMainPhoto(id: number, photoId: number): Observable<void> {
     return this.http.put<void>(
       `${this.apiUrl}/${id}/brouillon/photos/${photoId}/principale`,
@@ -200,5 +229,13 @@ export class PublishPropertyApiService {
       {},
       { withCredentials: environment.authSessionCookiesEnabled },
     );
+  }
+
+  private photoEditsUrl(id: number, photoId: number): string {
+    return `${this.apiUrl}/${id}/brouillon/photos/${photoId}/retouches-ia`;
+  }
+
+  private photoEditUrl(id: number, photoId: number, editId: string): string {
+    return `${this.photoEditsUrl(id, photoId)}/${encodeURIComponent(editId)}`;
   }
 }

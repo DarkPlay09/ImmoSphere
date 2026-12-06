@@ -52,6 +52,8 @@ public sealed class BienMapperTest
         Assert.AreEqual(0, bien.Images[0].Ordre);
         Assert.AreEqual("Façade principale", bien.Images[0].TexteAlternatif);
         Assert.AreEqual("/images/properties/demo/interieur.png", bien.Images[1].Chemin);
+        Assert.IsFalse(bien.Images[0].EstRetoucheeParIa);
+        Assert.IsTrue(bien.Images[1].EstRetoucheeParIa);
         Assert.AreEqual(2, bien.Vues360.Count);
         Assert.AreEqual("Séjour", bien.Vues360[0].Libelle);
         Assert.AreEqual("/images/properties/demo/360/sejour.jpg", bien.Vues360[0].Chemin);
@@ -151,7 +153,8 @@ public sealed class BienMapperTest
                 {
                     Chemin = "/images/properties/demo/interieur.png",
                     Ordre = 1,
-                    TexteAlternatif = "Pièce de vie"
+                    TexteAlternatif = "Pièce de vie",
+                    EstRetoucheeParIa = true
                 },
                 new ImageEntity
                 {

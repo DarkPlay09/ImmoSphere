@@ -99,7 +99,8 @@ public static class BienMapper
             .Select(image => new ImageBien(
                 image.Chemin,
                 image.Ordre,
-                image.TexteAlternatif))
+                image.TexteAlternatif,
+                image.EstRetoucheeParIa))
             .ToList();
 
         result.Vues360 = entity.Vues360

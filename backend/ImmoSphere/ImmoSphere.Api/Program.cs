@@ -163,6 +163,17 @@ builder.Services.AddRateLimiter(options =>
     options.RejectionStatusCode =
         StatusCodes.Status429TooManyRequests;
 
+    options.AddPolicy("retouches-ia", context => RateLimitPartition.GetFixedWindowLimiter(
+        partitionKey: context.User.FindFirst(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)?.Value
+            ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        factory: _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 5,
+            Window = TimeSpan.FromMinutes(5),
+            QueueLimit = 0,
+            AutoReplenishment = true
+        }));
+
     options.AddPolicy("resend-confirmation", context =>
         RateLimitPartition.GetFixedWindowLimiter(
             partitionKey:
@@ -396,10 +407,9 @@ app.UseCors("AngularDev");
 // Images et autres fichiers publics servis depuis wwwroot
 app.UseStaticFiles();
 
-app.UseRateLimiter();
-
 // Authentification
 app.UseAuthentication();
+app.UseRateLimiter();
 
 // Autorisation
 app.UseAuthorization();

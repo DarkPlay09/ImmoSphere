@@ -32,6 +32,7 @@ export class ModalComponent {
   readonly descriptionParams = input<Record<string, string | number>>({});
 
   readonly size = input<ModalSize>('md');
+  readonly fullscreenOnMobile = input(false);
   readonly showClose = input(true);
 
   readonly closeOnBackdrop = input(true);

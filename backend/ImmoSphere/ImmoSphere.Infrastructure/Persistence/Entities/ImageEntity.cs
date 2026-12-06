@@ -7,6 +7,7 @@ public class ImageEntity
     public string Chemin { get; set; } = string.Empty;
     public int Ordre { get; set; }
     public string TexteAlternatif { get; set; } = string.Empty;
+    public bool EstRetoucheeParIa { get; set; }
 
     // Relations EF Core (choix à vérifier contre le MLD Looping)
     public int? BienId { get; set; }

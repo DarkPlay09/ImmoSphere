@@ -30,6 +30,61 @@
     "closeMenu": "Fermer le menu de navigation"
   },
   "publishProperty": {
+    "photoEditor": {
+      "title": "ImmoSphere Studio",
+      "comparison": "Comparaison avant validation",
+      "open": "Retoucher cette photo avec l’IA",
+      "reference": "Photo de référence",
+      "mode": "Mode de retouche",
+      "guided": "Guidé",
+      "advanced": "Avancé",
+      "action": "Action de retouche",
+      "room": "Type de pièce",
+      "style": "Style souhaité",
+      "instructions": "Instructions supplémentaires (facultatif)",
+      "prompt": "Décrivez la retouche souhaitée",
+      "target": "Objet ou surface à modifier",
+      "replacement": "Nouvel objet",
+      "color": "Nouvelle couleur",
+      "architecture": "La consigne demande de conserver les murs, portes, fenêtres et volumes de la pièce.",
+      "reviewHint": "Vérifiez que l’architecture est fidèle à l’original. Si vous ajoutez la variante, la photo originale reste dans la galerie.",
+      "close": "Annuler",
+      "generate": "Générer un aperçu",
+      "generating": "Génération en cours…",
+      "resume": "Reprendre le suivi",
+      "original": "Original",
+      "preview": "Aperçu",
+      "adjust": "Ajuster la retouche",
+      "accept": "Ajouter à l’annonce",
+      "saving": "Ajout en cours…",
+      "generationError": "L’aperçu n’a pas pu être chargé. Vous pouvez réessayer.",
+      "saveError": "La variante n’a pas pu être ajoutée. Vous pouvez réessayer.",
+      "expired": "L’aperçu a expiré. Générez-en un nouveau pour l’ajouter.",
+      "rateLimit": "Trop de demandes de retouche. Réessayez dans quelques instants.",
+      "actions": {
+        "amenager": "Aménager",
+        "supprimer": "Supprimer",
+        "remplacer": "Remplacer",
+        "recolorer": "Recolorer",
+        "renover": "Rénover",
+        "ameliorer": "Améliorer"
+      },
+      "rooms": {
+        "salon": "Salon",
+        "cuisine": "Cuisine",
+        "chambre": "Chambre",
+        "salle-de-bain": "Salle de bain",
+        "bureau": "Bureau"
+      },
+      "styles": {
+        "moderne": "Moderne",
+        "scandinave": "Scandinave",
+        "industriel": "Industriel",
+        "minimaliste": "Minimaliste",
+        "classique": "Classique",
+        "contemporain": "Contemporain"
+      }
+    },
     "progress": {
       "label": "Étapes de publication",
       "property": "Bien",
@@ -262,6 +317,7 @@
       },
       "photos": {
         "title": "Photos du bien",
+        "quota": "{{count}} / {{max}} photos hors IA",
         "subtitle": "Ajoutez des photos représentatives de votre logement (minimum 1 photo requise pour publier).",
         "add": "+ Ajouter des photos",
         "uploading": "Ajout en cours...",
@@ -293,7 +349,7 @@
       "errors": {
         "required": "Ce champ est obligatoire.",
         "description": "La description doit contenir au moins 20 caractères.",
-        "photoLimit": "Vous pouvez ajouter au maximum 20 photos.",
+        "photoLimit": "Vous pouvez ajouter au maximum 20 photos hors IA.",
         "photoFormat": "Les photos doivent être au format JPG, PNG ou WebP.",
         "photoSize": "Chaque photo doit peser au maximum 10 Mo.",
         "tourFormat": "La vue 360° doit être une image JPG, PNG ou WebP.",
@@ -875,6 +931,7 @@
       "title": "Avis récents des acquéreurs"
     },
     "gallery": {
+      "virtualStaging": "Mise en scène virtuelle",
       "label": "Photos du bien",
       "photoCountOne": "{{count}} photo",
       "photoCount": "{{count}} photos",

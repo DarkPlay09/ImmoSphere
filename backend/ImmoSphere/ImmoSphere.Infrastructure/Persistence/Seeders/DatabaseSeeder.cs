@@ -415,6 +415,30 @@ public static class DatabaseSeeder
             },
             new BienEntity
             {
+                TypeBien = typesBien["Maison"],
+                TypeTransaction = typesTransactions["Vente"],
+                PebBien = pebs["F"],
+                Etat = etats["À rénover"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Disponible],
+                Province = provinces["Namur"],
+                TypeConfiguration = configurations["4 façades"],
+                TypeChauffage = chauffages["Mazout"],
+
+                Titre = "Maison 4 façades avec jardin à Brûly (démo)",
+                Description = "Maison quatre façades située rue Try Pochaux à Brûly (Couvin), dans un environnement isolé et verdoyant. Elle offre environ 93 m² habitables sur un terrain de 915 m², avec un jardin de 818 m² et une terrasse. Le séjour mesure 34 m² et la cuisine semi-équipée 8 m². L'étage comprend deux chambres de 24 m² et 7 m², une salle de bains avec douche, un WC séparé et un grenier de 5 m². Le bâtiment, construit en 1969, est à rénover. Chauffage central au mazout avec thermostat d'ambiance et radiateurs à vannes thermostatiques, insert à bois, châssis PVC double vitrage, câble TV et accès adapté aux personnes à mobilité réduite. PEB F (459 kWh/m².an), émission de CO₂ de 114 kg/m², consommation théorique totale de 51 580 kWh/an. Installation électrique non conforme. Bien situé hors zone inondable, disponible à partir du 2 janvier 2027. Revenu cadastral : 337 €.",
+                Rue = "Rue Try Pochaux", Numero = "17",
+                CodePostal = "5660", Localite = "Brûly",
+                Prix = 127000m, SurfaceHab = 93m, SurfaceTerrain = 915m,
+                SurfaceJard = 818m, SurfaceTerrasse = 1m, NbChambres = 2,
+                NbSdb = 1, NbToilettes = 1, NbEtage = 1, AnneeConstr = 1969,
+                ConsEnergie = 459m, NumPeb = "20261020028601",
+                AJardin = true, ATerrasse = true, AGrenier = true,
+                AAscenseur = false, APiscine = false, ACheminee = true,
+                StatutPublication = StatutAnnonce.Publiee,
+                EstAdresseConfidentielle = false
+            },
+            new BienEntity
+            {
                 TypeBien = typesBien["Appartement"],
                 TypeTransaction = typesTransactions["Vente"],
                 PebBien = pebs["D"],
@@ -554,6 +578,37 @@ public static class DatabaseSeeder
             [
                 ("/images/properties/demo/maison.png", 0, "Façade de la maison de campagne à Huy")
             ],
+            ["Maison 4 façades avec jardin à Brûly (démo)"] =
+            [
+                ("/images/properties/demo/maison-bruly-01.jpg", 0, "Vue extérieure de la maison quatre façades à Brûly"),
+                ("/images/properties/demo/maison-bruly-02.jpg", 1, "Façade de la maison à Brûly"),
+                ("/images/properties/demo/maison-bruly-03.jpg", 2, "Vue complémentaire de la propriété à Brûly 1"),
+                ("/images/properties/demo/maison-bruly-04.jpg", 3, "Vue complémentaire de la propriété à Brûly 2"),
+                ("/images/properties/demo/maison-bruly-05.jpg", 4, "Vue complémentaire de la propriété à Brûly 3"),
+                ("/images/properties/demo/maison-bruly-06.jpg", 5, "Vue complémentaire de la propriété à Brûly 4"),
+                ("/images/properties/demo/maison-bruly-07.jpg", 6, "Vue complémentaire de la propriété à Brûly 5"),
+                ("/images/properties/demo/maison-bruly-08.jpg", 7, "Vue complémentaire de la propriété à Brûly 6"),
+                ("/images/properties/demo/maison-bruly-09.jpg", 8, "Vue complémentaire de la propriété à Brûly 7"),
+                ("/images/properties/demo/maison-bruly-10.jpg", 9, "Vue complémentaire de la propriété à Brûly 8"),
+                ("/images/properties/demo/maison-bruly-11.jpg", 10, "Vue complémentaire de la propriété à Brûly 9"),
+                ("/images/properties/demo/maison-bruly-12.jpg", 11, "Vue complémentaire de la propriété à Brûly 10"),
+                ("/images/properties/demo/maison-bruly-13.jpg", 12, "Vue complémentaire de la propriété à Brûly 11"),
+                ("/images/properties/demo/maison-bruly-14.jpg", 13, "Vue complémentaire de la propriété à Brûly 12"),
+                ("/images/properties/demo/maison-bruly-15.jpg", 14, "Vue complémentaire de la propriété à Brûly 13"),
+                ("/images/properties/demo/maison-bruly-16.jpg", 15, "Vue complémentaire de la propriété à Brûly 14"),
+                ("/images/properties/demo/maison-bruly-17.jpg", 16, "Vue complémentaire de la propriété à Brûly 15"),
+                ("/images/properties/demo/maison-bruly-18.jpg", 17, "Vue complémentaire de la propriété à Brûly 16"),
+                ("/images/properties/demo/maison-bruly-19.jpg", 18, "Vue complémentaire de la propriété à Brûly 17"),
+                ("/images/properties/demo/maison-bruly-20.jpg", 19, "Vue complémentaire de la propriété à Brûly 18"),
+                ("/images/properties/demo/maison-bruly-21.jpg", 20, "Vue complémentaire de la propriété à Brûly 19"),
+                ("/images/properties/demo/maison-bruly-22.jpg", 21, "Vue complémentaire de la propriété à Brûly 20"),
+                ("/images/properties/demo/maison-bruly-23.jpg", 22, "Vue complémentaire de la propriété à Brûly 21"),
+                ("/images/properties/demo/maison-bruly-24.jpg", 23, "Vue complémentaire de la propriété à Brûly 22"),
+                ("/images/properties/demo/maison-bruly-25.jpg", 24, "Vue complémentaire de la propriété à Brûly 23"),
+                ("/images/properties/demo/maison-bruly-26.jpg", 25, "Vue complémentaire de la propriété à Brûly 24"),
+                ("/images/properties/demo/maison-bruly-27.jpg", 26, "Vue complémentaire de la propriété à Brûly 25"),
+                ("/images/properties/demo/maison-bruly-28.jpg", 27, "Vue complémentaire de la propriété à Brûly 26")
+            ],
             ["Appartement en brouillon à Verviers (démo)"] =
             [
                 ("/images/properties/demo/penthouse.png", 0, "Vue de l'appartement en brouillon à Verviers")
@@ -602,9 +657,12 @@ public static class DatabaseSeeder
         var infoCharges = await db.InformationsAnnexes.SingleAsync(x => x.Libelle == "Charges mensuelles");
         var maisonGeraardsbergen = await db.Biens.SingleAsync(
             x => x.Titre == "Maison de standing avec piscine à Geraardsbergen (démo)");
+        var maisonBruly = await db.Biens.SingleAsync(
+            x => x.Titre == "Maison 4 façades avec jardin à Brûly (démo)");
         await AddBienInfoIfMissing(db, maisonLiege.Id, infoNegociable.Id);
         await AddBienInfoIfMissing(db, maisonGeraardsbergen.Id, infoFrais.Id);
         await AddBienInfoIfMissing(db, maisonGeraardsbergen.Id, infoRevenuCadastral.Id);
+        await AddBienInfoIfMissing(db, maisonBruly.Id, infoRevenuCadastral.Id);
         await AddBienInfoIfMissing(db, studioLiege.Id, infoCharges.Id);
 
         // 5) Quelques créneaux de visite. Insérés uniquement si aucun

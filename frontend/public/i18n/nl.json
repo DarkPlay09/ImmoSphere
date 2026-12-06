@@ -30,6 +30,61 @@
     "closeMenu": "Navigatiemenu sluiten"
   },
   "publishProperty": {
+    "photoEditor": {
+      "title": "ImmoSphere Studio",
+      "comparison": "Vergelijken voor het opslaan",
+      "open": "Deze foto bewerken met AI",
+      "reference": "Referentiefoto",
+      "mode": "Bewerkingsmodus",
+      "guided": "Begeleid",
+      "advanced": "Geavanceerd",
+      "action": "Bewerking",
+      "room": "Type ruimte",
+      "style": "Gewenste stijl",
+      "instructions": "Aanvullende instructies (optioneel)",
+      "prompt": "Beschrijf de gewenste bewerking",
+      "target": "Te bewerken voorwerp of oppervlak",
+      "replacement": "Nieuw voorwerp",
+      "color": "Nieuwe kleur",
+      "architecture": "De instructie vraagt om muren, deuren, ramen en de verhoudingen van de ruimte te behouden.",
+      "reviewHint": "Controleer of de architectuur overeenkomt met het origineel. Als je de variant toevoegt, blijft de originele foto in de galerij.",
+      "close": "Annuleren",
+      "generate": "Voorbeeld genereren",
+      "generating": "Voorbeeld wordt gegenereerd…",
+      "resume": "Status opnieuw ophalen",
+      "original": "Origineel",
+      "preview": "Voorbeeld",
+      "adjust": "Bewerking aanpassen",
+      "accept": "Toevoegen aan advertentie",
+      "saving": "Wordt toegevoegd…",
+      "generationError": "Het voorbeeld kon niet worden geladen. Probeer het opnieuw.",
+      "saveError": "De bewerkte foto kon niet worden toegevoegd. Probeer het opnieuw.",
+      "expired": "Het voorbeeld is verlopen. Genereer een nieuw voorbeeld.",
+      "rateLimit": "Te veel bewerkingsverzoeken. Probeer het zo opnieuw.",
+      "actions": {
+        "amenager": "Inrichten",
+        "supprimer": "Verwijderen",
+        "remplacer": "Vervangen",
+        "recolorer": "Herkleuren",
+        "renover": "Renoveren",
+        "ameliorer": "Verbeteren"
+      },
+      "rooms": {
+        "salon": "Woonkamer",
+        "cuisine": "Keuken",
+        "chambre": "Slaapkamer",
+        "salle-de-bain": "Badkamer",
+        "bureau": "Werkkamer"
+      },
+      "styles": {
+        "moderne": "Modern",
+        "scandinave": "Scandinavisch",
+        "industriel": "Industrieel",
+        "minimaliste": "Minimalistisch",
+        "classique": "Klassiek",
+        "contemporain": "Hedendaags"
+      }
+    },
     "progress": {
       "label": "Publicatiestappen",
       "property": "Pand",
@@ -258,6 +313,7 @@
       },
       "photos": {
         "title": "Foto's van het pand",
+        "quota": "{{count}} / {{max}} foto's zonder AI",
         "subtitle": "Voeg representatieve foto's toe (minstens 1 foto is vereist om te publiceren).",
         "add": "+ Foto's toevoegen",
         "uploading": "Bezig met uploaden...",
@@ -289,7 +345,7 @@
       "errors": {
         "required": "Dit veld is verplicht.",
         "description": "De beschrijving moet minstens 20 tekens bevatten.",
-        "photoLimit": "U kunt maximaal 20 foto's toevoegen.",
+        "photoLimit": "U kunt maximaal 20 foto's zonder AI toevoegen.",
         "photoFormat": "Foto's moeten JPG-, PNG- of WebP-bestanden zijn.",
         "photoSize": "Elke foto mag maximaal 10 MB groot zijn.",
         "tourFormat": "Het 360°-beeld moet een JPG-, PNG- of WebP-afbeelding zijn.",
@@ -871,6 +927,7 @@
       "title": "Recente beoordelingen van kopers"
     },
     "gallery": {
+      "virtualStaging": "Virtuele inrichting",
       "label": "Foto’s van het pand",
       "photoCountOne": "{{count}} foto",
       "photoCount": "{{count}} foto’s",

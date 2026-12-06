@@ -4,6 +4,12 @@ namespace ImmoSphere.Domain.Repository;
 
 public interface IBienPhotoRepository
 {
+    Task<string?> GetDraftPhotoPathAsync(
+        string identityUserId,
+        int bienId,
+        int photoId,
+        CancellationToken cancellationToken);
+
     Task<IReadOnlyList<PhotoBrouillon>?> GetAsync(
         string identityUserId,
         int bienId,
@@ -14,7 +20,8 @@ public interface IBienPhotoRepository
         int bienId,
         string path,
         string alternativeText,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken,
+        bool estRetoucheeParIa);
 
     Task<string?> DeleteAsync(
         string identityUserId,

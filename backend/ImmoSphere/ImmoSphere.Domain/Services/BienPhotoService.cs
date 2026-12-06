@@ -35,7 +35,8 @@ public sealed class BienPhotoService : IBienPhotoService
         ReadOnlyMemory<byte> content,
         string contentType,
         string alternativeText,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        bool estRetoucheeParIa = false)
     {
         Validate(identityUserId, bienId);
 
@@ -68,7 +69,8 @@ public sealed class BienPhotoService : IBienPhotoService
                 StatutAjoutPhotoBrouillon.BrouillonIntrouvable);
         }
 
-        if (current.Count >= _configuration.NombrePhotosMaximum)
+        if (!estRetoucheeParIa
+            && current.Count(photo => !photo.EstRetoucheeParIa) >= _configuration.NombrePhotosMaximum)
         {
             return new ResultatAjoutPhotoBrouillon(
                 StatutAjoutPhotoBrouillon.LimiteAtteinte);
@@ -87,7 +89,8 @@ public sealed class BienPhotoService : IBienPhotoService
                 bienId,
                 path,
                 alternativeText.Trim(),
-                cancellationToken);
+                cancellationToken,
+                estRetoucheeParIa);
             return new ResultatAjoutPhotoBrouillon(
                 StatutAjoutPhotoBrouillon.Ajoutee,
                 photo);

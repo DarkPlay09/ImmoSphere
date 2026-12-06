@@ -38,7 +38,8 @@ public static class BienResponseMapper
                 {
                     Url = image.Chemin,
                     Ordre = image.Ordre,
-                    TexteAlternatif = image.TexteAlternatif
+                    TexteAlternatif = image.TexteAlternatif,
+                    EstRetoucheeParIa = image.EstRetoucheeParIa
                 })
                 .ToList(),
             Vues360 = bien.Vues360
