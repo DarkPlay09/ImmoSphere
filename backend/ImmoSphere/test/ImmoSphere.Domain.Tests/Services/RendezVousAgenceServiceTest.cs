@@ -114,6 +114,25 @@ public sealed class RendezVousAgenceServiceTest
             () => _service.ListRendezVousAsync(GestionnaireSansAgence, SansFiltre, CancellationToken.None));
     }
 
+    [TestMethod]
+    public async Task CountPendingModificationsShouldReadTheManagersAgencyAtServerTime()
+    {
+        _rendezVous.ModificationsEnAttente = 2;
+
+        int total = await _service.CompterModificationsEnAttenteAsync(Gestionnaire, CancellationToken.None);
+
+        Assert.AreEqual(2, total);
+        Assert.AreEqual((AgenceId, new DateTime(2026, 10, 14, 10, 0, 0, DateTimeKind.Utc)), _rendezVous.ModificationsDemandees);
+    }
+
+    [TestMethod]
+    public async Task CountPendingModificationsShouldRefuseNonManager()
+    {
+        await Assert.ThrowsExactlyAsync<AgenceManagerRequiredException>(
+            () => _service.CompterModificationsEnAttenteAsync(AgentSimple, CancellationToken.None));
+        Assert.IsNull(_rendezVous.ModificationsDemandees);
+    }
+
     private sealed class FixedTimeProvider(DateTimeOffset maintenant) : TimeProvider
     {
         public override DateTimeOffset GetUtcNow() => maintenant;
@@ -126,6 +145,8 @@ public sealed class RendezVousAgenceServiceTest
         public (int AgenceId, int AgentId)? AgentVerifie { get; private set; }
         public ContexteRendezVousAgence? Contexte { get; private set; }
         public RechercheRendezVousAgence? Recherche { get; private set; }
+        public int ModificationsEnAttente { get; set; }
+        public (int AgenceId, DateTime MaintenantUtc)? ModificationsDemandees { get; private set; }
 
         public Task<bool> IsAgentOfAgenceAsync(int agenceId, int agentId, CancellationToken cancellationToken)
         {
@@ -142,6 +163,12 @@ public sealed class RendezVousAgenceServiceTest
             (Contexte, Recherche) = (contexte, recherche);
             return Task.FromResult(new PageRendezVousAgence(
                 [], 0, recherche.Page, recherche.TaillePage, CompteursRendezVousAgence.Aucun, []));
+        }
+
+        public Task<int> CompterModificationsEnAttenteAsync(int agenceId, DateTime maintenantUtc, CancellationToken cancellationToken)
+        {
+            ModificationsDemandees = (agenceId, maintenantUtc);
+            return Task.FromResult(ModificationsEnAttente);
         }
     }
 

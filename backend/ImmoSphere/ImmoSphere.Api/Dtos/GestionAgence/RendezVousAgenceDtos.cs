@@ -100,7 +100,7 @@ public static class RendezVousAgenceDtoMapper
             page.Compteurs.ConfirmesCetteSemaine),
         page.Biens.Select(b => new RendezVousAgencePropertyOptionDto(b.Id, b.Titre)).ToList());
 
-    private static RendezVousAgenceItemDto ToDto(RendezVousAgence rdv) => new(
+    public static RendezVousAgenceItemDto ToDto(RendezVousAgence rdv) => new(
         rdv.Id,
         rdv.DateHeureUtc,
         rdv.DureeMinutes,

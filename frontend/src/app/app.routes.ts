@@ -115,9 +115,13 @@ export const routes: Routes = [
       ),
     children: [
       {
+        // Page d'accueil de l'espace : tableau de bord (US 26.9).
         path: '',
-        redirectTo: 'information',
         pathMatch: 'full',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-dashboard/agency-dashboard-page.component').then(
+            (m) => m.AgencyDashboardPageComponent,
+          ),
       },
       {
         path: 'information',

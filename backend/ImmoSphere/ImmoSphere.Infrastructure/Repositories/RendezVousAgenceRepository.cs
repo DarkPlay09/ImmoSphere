@@ -54,6 +54,18 @@ public sealed class RendezVousAgenceRepository : IRendezVousAgenceRepository
             await ListerBiensAsync(baseAgence, cancellationToken));
     }
 
+    public Task<int> CompterModificationsEnAttenteAsync(
+        int agenceId,
+        DateTime maintenantUtc,
+        CancellationToken cancellationToken) =>
+        RendezVousDeLAgence(agenceId)
+            .SelectMany(r => r.DemandesModification, (r, d) => new { AgentId = r.Bien!.AnnonceurId, Demande = d })
+            .CountAsync(x =>
+                x.Demande.Statut == StatutDemandeModificationRendezVous.EnAttente
+                && x.Demande.ExpireLeUtc > maintenantUtc
+                && x.Demande.DestinataireId == x.AgentId,
+                cancellationToken);
+
     private IQueryable<RendezVousEntity> RendezVousDeLAgence(int agenceId)
     {
         var agents = AgentsAgenceQuery.Agents(_db, agenceId).Select(u => u.Id);

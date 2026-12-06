@@ -4,7 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -14,6 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AuthApiService } from '../../data-access/auth-api.service';
 
 import { AuthSessionService } from '../../data-access/auth-session.service';
+import { PostLoginRedirectService, RETURN_URL_QUERY_PARAM } from '../../data-access/post-login-redirect.service';
 import { AuthShellComponent } from '../../components/auth-shell/auth-shell.component';
 
 
@@ -41,6 +42,8 @@ export class LoginComponent {
   readonly apiService = inject(AuthApiService);
   private readonly router = inject(Router);
   private readonly authSession = inject(AuthSessionService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly postLoginRedirect = inject(PostLoginRedirectService);
 
   readonly form = new FormGroup({
     email: new FormControl('', {
@@ -105,8 +108,9 @@ export class LoginComponent {
         // puis récupérer l'utilisateur avec /api/auth/me.
         this.authSession.completeLogin(response.token, data.rememberMe);
 
-        // Retourner à l'accueil.
-        void this.router.navigateByUrl('/');
+        // Adresse de retour, sinon tableau de bord du gestionnaire (US 26.9), sinon accueil.
+        const returnUrl = this.route.snapshot.queryParamMap.get(RETURN_URL_QUERY_PARAM);
+        this.postLoginRedirect.resolve(returnUrl).subscribe((url) => void this.router.navigateByUrl(url));
       },
 
       error: (error) => {

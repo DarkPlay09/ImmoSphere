@@ -85,6 +85,39 @@ public sealed class RendezVousAgenceRepositoryTest
         Assert.AreEqual(0, parRueSecrete.Total);
     }
 
+    [TestMethod]
+    public async Task CountPendingModificationsShouldOnlyCountOpenRequestsAwaitingAnAgentOfTheAgency()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var futur = MaintenantUtc.AddHours(12);
+        context.DemandesModificationRendezVous.AddRange(
+            Demande(1, 200, AgentId, StatutDemandeModificationRendezVous.EnAttente, futur),
+            Demande(2, 100, GestionnaireId, StatutDemandeModificationRendezVous.EnAttente, futur),
+            // Exclues : adressée au client, expirée, déjà traitée, autre agence.
+            Demande(3, 100, ClientId, StatutDemandeModificationRendezVous.EnAttente, futur),
+            Demande(4, 100, GestionnaireId, StatutDemandeModificationRendezVous.EnAttente, MaintenantUtc.AddMinutes(-1)),
+            Demande(5, 300, GestionnaireId, StatutDemandeModificationRendezVous.Acceptee, futur),
+            Demande(6, 600, AgentAutreAgenceId, StatutDemandeModificationRendezVous.EnAttente, futur));
+        await context.SaveChangesAsync();
+
+        int total = await new RendezVousAgenceRepository(context).CompterModificationsEnAttenteAsync(
+            AgenceId, MaintenantUtc, CancellationToken.None);
+
+        Assert.AreEqual(2, total);
+    }
+
+    private static DemandeModificationRendezVousEntity Demande(
+        int id, int rendezVousId, int destinataireId, StatutDemandeModificationRendezVous statut, DateTime expireLeUtc) => new()
+    {
+        Id = id,
+        RendezVousId = rendezVousId,
+        InitiateurId = ClientId,
+        DestinataireId = destinataireId,
+        Statut = statut,
+        CreeLeUtc = MaintenantUtc.AddHours(-1),
+        ExpireLeUtc = expireLeUtc,
+    };
+
     private static async Task<ApplicationDbContext> CreateSeededContextAsync()
     {
         var context = new ApplicationDbContext(new DbContextOptionsBuilder<ApplicationDbContext>()

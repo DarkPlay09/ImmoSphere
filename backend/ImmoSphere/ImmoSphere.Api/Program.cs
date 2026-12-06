@@ -272,6 +272,7 @@ builder.Services.AddScoped<IAvisGestionAgenceService, AvisGestionAgenceService>(
 builder.Services.AddScoped<IAbonnementAgenceService, AbonnementAgenceService>();
 builder.Services.AddScoped<IAnnoncesAgenceService, AnnoncesAgenceService>();
 builder.Services.AddScoped<IRendezVousAgenceService, RendezVousAgenceService>();
+builder.Services.AddScoped<ITableauDeBordAgenceService, TableauDeBordAgenceService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION

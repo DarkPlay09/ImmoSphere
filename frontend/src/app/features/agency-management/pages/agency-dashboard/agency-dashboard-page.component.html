@@ -1,0 +1,103 @@
+<div class="agency-dashboard">
+  <header class="agency-dashboard__header">
+    <div class="agency-dashboard__intro">
+      <h1>{{ 'agencyManagement.dashboard.title' | translate }}</h1>
+      <p>
+        @if (agencyName(); as name) {
+          {{ 'agencyManagement.dashboard.welcome' | translate: { name } }}
+        } @else {
+          {{ 'agencyManagement.dashboard.welcomeGeneric' | translate }}
+        }
+      </p>
+    </div>
+    <a class="agency-dashboard__create" routerLink="/publier-un-bien">
+      <img src="icons/agency-dashboard/create.svg" alt="" width="16.6667" height="16.6667" />
+      {{ 'agencyManagement.dashboard.create' | translate }}
+    </a>
+  </header>
+
+  <div class="agency-dashboard__live" aria-live="polite" [attr.aria-busy]="state().status === 'loading'">
+    @switch (state().status) {
+      @case ('loading') {
+        <p class="agency-dashboard__sr-only">{{ 'agencyManagement.dashboard.loading' | translate }}</p>
+        <div class="agency-dashboard__stats" aria-hidden="true">
+          @for (card of skeletonCards; track card) {
+            <span class="agency-dashboard__skeleton agency-dashboard__skeleton--card"></span>
+          }
+        </div>
+        <span class="agency-dashboard__skeleton agency-dashboard__skeleton--block" aria-hidden="true"></span>
+        <span class="agency-dashboard__skeleton agency-dashboard__skeleton--block" aria-hidden="true"></span>
+      }
+      @case ('error') {
+        <div class="agency-dashboard__error">
+          <app-alert [titleKey]="errorKey() ?? ''" tone="danger" />
+          <button type="button" class="agency-dashboard__retry" (click)="retry()">
+            {{ 'agencyManagement.dashboard.retry' | translate }}
+          </button>
+        </div>
+      }
+      @case ('loaded') {
+        <ul class="agency-dashboard__stats" role="list">
+          @for (card of statCards(); track card.id) {
+            <li><app-agency-dashboard-stat-card [card]="card" /></li>
+          }
+        </ul>
+
+        <section class="agency-dashboard__section" aria-labelledby="dashboard-requests-title">
+          <div class="agency-dashboard__section-header">
+            <div>
+              <div class="agency-dashboard__section-title">
+                <h2 id="dashboard-requests-title">{{ 'agencyManagement.dashboard.requests.title' | translate }}</h2>
+                @if (newRequestsKey(); as key) {
+                  <span class="agency-dashboard__count">{{ key | translate: { count: pendingCount() } }}</span>
+                }
+              </div>
+              <p>{{ 'agencyManagement.dashboard.requests.description' | translate }}</p>
+            </div>
+            <a class="agency-dashboard__more" routerLink="/agency/appointments">
+              {{ 'agencyManagement.dashboard.requests.viewAll' | translate }}
+              <img src="icons/agency-dashboard/chevron-right.svg" alt="" width="4.93333" height="8" />
+            </a>
+          </div>
+
+          <div class="agency-dashboard__card agency-dashboard__card--requests">
+            @for (request of pendingRequests(); track request.id) {
+              <app-agency-dashboard-request-card [request]="request" />
+            } @empty {
+              <app-empty-state
+                titleKey="agencyManagement.dashboard.requests.empty.title"
+                descriptionKey="agencyManagement.dashboard.requests.empty.description"
+                [compact]="true"
+              />
+            }
+          </div>
+        </section>
+
+        <section class="agency-dashboard__section" aria-labelledby="dashboard-listings-title">
+          <div class="agency-dashboard__section-header">
+            <div>
+              <h2 id="dashboard-listings-title">{{ 'agencyManagement.dashboard.listings.title' | translate }}</h2>
+              <p>{{ 'agencyManagement.dashboard.listings.description' | translate }}</p>
+            </div>
+            <a class="agency-dashboard__more" routerLink="/agency/properties">
+              {{ 'agencyManagement.dashboard.listings.manageAll' | translate }}
+              <img src="icons/agency-dashboard/chevron-right.svg" alt="" width="4.93333" height="8" />
+            </a>
+          </div>
+
+          <div class="agency-dashboard__card">
+            @if (listings().length > 0) {
+              <app-agency-dashboard-listings-table [listings]="listings()" />
+            } @else {
+              <app-empty-state
+                titleKey="agencyManagement.dashboard.listings.empty.title"
+                descriptionKey="agencyManagement.dashboard.listings.empty.description"
+                [compact]="true"
+              />
+            }
+          </div>
+        </section>
+      }
+    }
+  </div>
+</div>

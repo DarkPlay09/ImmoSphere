@@ -18,4 +18,9 @@ public interface IRendezVousAgenceRepository
         ContexteRendezVousAgence contexte,
         RechercheRendezVousAgence recherche,
         CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Demandes de modification en attente et non expirées, adressées à l'agent du bien (et non au client).
+    /// </summary>
+    Task<int> CompterModificationsEnAttenteAsync(int agenceId, DateTime maintenantUtc, CancellationToken cancellationToken);
 }

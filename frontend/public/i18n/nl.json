@@ -2475,6 +2475,64 @@
         "notFound": "Deze afspraak werd niet gevonden.",
         "action": "Uw beslissing kon niet worden opgeslagen. Probeer opnieuw."
       }
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welkom in de beheeromgeving van {{name}}. Vind hier uw advertenties, de bezoekaanvragen en de activiteiten van uw kantoor.",
+      "welcomeGeneric": "Welkom in de beheeromgeving van uw kantoor. Vind hier uw advertenties, de bezoekaanvragen en de activiteiten van uw kantoor.",
+      "create": "Advertentie aanmaken",
+      "loading": "Dashboard wordt geladen…",
+      "retry": "Opnieuw proberen",
+      "errors": {
+        "load": "Het dashboard kon niet worden geladen. Probeer het opnieuw.",
+        "network": "Geen verbinding met de server. Probeer het opnieuw."
+      },
+      "stats": {
+        "activeListings": "Actieve advertenties",
+        "activeListingsLink": "Advertenties bekijken",
+        "drafts": "Concepten",
+        "draftsLink": "Aan te vullen advertenties",
+        "pendingVisits": "Te bevestigen",
+        "pendingVisitsLink": "Ontvangen bezoekaanvragen",
+        "pendingModifications": "Wijzigingen",
+        "pendingModificationsLink": "Antwoord vereist"
+      },
+      "requests": {
+        "title": "Te behandelen bezoekaanvragen",
+        "newOne": "1 nieuwe",
+        "newMany": "{{count}} nieuwe",
+        "description": "Bevestig of weiger de aanvragen voor uw panden.",
+        "viewAll": "Alle afspraken bekijken",
+        "pendingBadge": "Wacht op bevestiging",
+        "client": "Klant:",
+        "agent": "Makelaar:",
+        "treat": "Aanvraag behandelen",
+        "treatLabel": "Bezoekaanvraag voor ‘{{title}}’ behandelen",
+        "viewProperty": "Pand bekijken",
+        "viewPropertyLabel": "Pand ‘{{title}}’ bekijken",
+        "empty": {
+          "title": "Geen aanvragen te behandelen",
+          "description": "Nieuwe bezoekaanvragen voor uw panden verschijnen hier."
+        }
+      },
+      "listings": {
+        "title": "Mijn advertenties",
+        "description": "Bekijk en beheer de panden van uw kantoor.",
+        "manageAll": "Alle advertenties beheren",
+        "tableLabel": "Laatste advertenties van het kantoor",
+        "columns": {
+          "property": "Pand",
+          "price": "Prijs",
+          "status": "Status advertentie",
+          "agent": "Makelaar",
+          "actions": "Acties"
+        },
+        "moreUnavailable": "Meer acties zijn beschikbaar op de pagina ‘Mijn advertenties’",
+        "empty": {
+          "title": "Nog geen advertenties",
+          "description": "Advertenties van de makelaars van uw kantoor verschijnen hier."
+        }
+      }
     }
   }
 }
