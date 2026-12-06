@@ -209,19 +209,6 @@
               </div>
             }
           }
-          <div class="notary-detail__features">
-            @for (commitment of commitments; track commitment.titleKey) {
-              <article class="notary-detail__feature">
-                <h3>
-                  <span class="material-symbols-outlined" aria-hidden="true">
-                    {{ commitment.icon }}
-                  </span>
-                  {{ commitment.titleKey | translate }}
-                </h3>
-                <p>{{ commitment.descriptionKey | translate }}</p>
-              </article>
-            }
-          </div>
         </section>
         @if (address() || coordinates()) {
           <section class="notary-detail__panel">

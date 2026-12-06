@@ -255,24 +255,6 @@ export class NotaryDetailComponent {
     ].filter((item) => Boolean(item.description?.trim()));
   });
 
-  readonly commitments = [
-    {
-      icon: 'gavel',
-      titleKey: 'notaries.detail.legalTitle',
-      descriptionKey: 'notaries.detail.legalDescription',
-    },
-    {
-      icon: 'balance',
-      titleKey: 'notaries.detail.neutralityTitle',
-      descriptionKey: 'notaries.detail.neutralityDescription',
-    },
-    {
-      icon: 'receipt_long',
-      titleKey: 'notaries.detail.feesTitle',
-      descriptionKey: 'notaries.detail.feesDescription',
-    },
-  ];
-
   openAssociation(): void {
     if (!this.notary() || this.associationOpen()) {
       return;
