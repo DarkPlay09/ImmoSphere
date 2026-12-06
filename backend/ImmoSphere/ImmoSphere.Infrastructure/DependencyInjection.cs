@@ -54,6 +54,13 @@ public static class DependencyInjection
             })
             .RemoveAllLoggers();
 
+        services.AddHttpClient<BestAddressGeocoder>(client =>
+            {
+                client.BaseAddress = new Uri("https://best.pr.fedservices.be/api/opendata/best/v1/belgianAddress/v2/");
+                client.Timeout = TimeSpan.FromSeconds(10);
+            })
+            .RemoveAllLoggers();
+
         // ASP.NET Core Identity
         services.AddIdentityCore<ApplicationUser>()
             .AddRoles<IdentityRole>()
