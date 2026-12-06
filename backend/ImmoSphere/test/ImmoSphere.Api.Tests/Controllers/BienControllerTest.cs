@@ -1,11 +1,15 @@
 using System.IdentityModel.Tokens.Jwt;
+using System.Net;
 using System.Security.Claims;
+using System.Text;
 using ImmoSphere.Api.Controllers;
 using ImmoSphere.Api.Dtos.Biens;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Services.Interfaces;
+using ImmoSphere.Infrastructure.Connectivity;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 
 namespace ImmoSphere.Api.Tests.Controllers;
 
@@ -153,6 +157,134 @@ public sealed class BienControllerTest
         Assert.AreEqual(12, draft.Id);
         Assert.IsNull(draft.Titre);
         Assert.IsNull(draft.Prix);
+    }
+
+    [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task VerifieLaCouvertureAvecLAdresseEnregistree(bool couvertureDetectee)
+    {
+        var service = new StubBienService(new Bien()) { DraftResult = id => BrouillonPourLaCouverture(id) };
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+        int appelsGeocodeur = 0;
+        using var geocodage = new HttpClient(new CoverageHttpHandler(requete =>
+        {
+            appelsGeocodeur++;
+            var adresse = QueryHelpers.ParseQuery(requete.Query);
+            Assert.AreEqual("Rue du Trou du Sart", adresse["streetName"].ToString());
+            Assert.AreEqual("10", adresse["houseNumber"].ToString());
+            Assert.AreEqual("5380", adresse["postCode"].ToString());
+            Assert.AreEqual("2A", adresse["boxNumber"].ToString());
+            return JsonResponse("""
+                {"items":[{"status":"current","houseNumber":"10","boxNumber":"2A",
+                    "hasPostalInfo":{"postCode":"5380"},
+                    "addressPosition":{"wgs84":{"lat":50.5367437,"long":4.9691449}}}]}
+                """);
+        })) { BaseAddress = new Uri("https://geocodeur.example/") };
+        using var ibpt = new HttpClient(new CoverageHttpHandler(requete =>
+        {
+            Assert.AreEqual(1, appelsGeocodeur);
+            var wms = QueryHelpers.ParseQuery(requete.Query);
+            return couvertureDetectee && wms["LAYERS"] == "dp_landline_details:Proximus"
+                ? JsonResponse("""
+                    {"type":"FeatureCollection","features":[{
+                        "geometry":{"type":"Point","coordinates":[4.96913633,50.53673833]},
+                        "properties":{"Network":"FTTH/B","Technology":"XGSPON",
+                            "Download":"8500 - 10000 Mbps","Upload":"5000 - 8500 Mbps"}}]}
+                    """)
+                : JsonResponse("""{"type":"FeatureCollection","features":[]}""");
+        })) { BaseAddress = new Uri("https://ibpt.example/") };
+
+        IActionResult resultat = await controller.VerifierCouvertureInternetAsync(
+            12, new BestAddressGeocoder(geocodage), new IbptFixedInternetClient(ibpt), CancellationToken.None);
+
+        Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
+        Assert.AreEqual(12, service.ReceivedId);
+        Assert.AreEqual(1, appelsGeocodeur);
+        var ok = (OkObjectResult)resultat;
+        var reponse = (CouvertureInternetBrouillonResponseDto)ok.Value!;
+        if (couvertureDetectee)
+        {
+            Assert.AreEqual(new ReseauInternetResponseDto(
+                "Proximus", "FTTH/B", "XGSPON", "8500 - 10000 Mbps", "5000 - 8500 Mbps"), reponse.Reseaux.Single());
+        }
+        else
+        {
+            Assert.IsEmpty(reponse.Reseaux);
+        }
+    }
+
+    [TestMethod]
+    [DataRow(null, false, StatusCodes.Status401Unauthorized)]
+    [DataRow("autre-utilisateur", false, StatusCodes.Status404NotFound)]
+    [DataRow("identity-user-42", true, StatusCodes.Status404NotFound)]
+    public async Task NInterrogePasLesServicesSansAccesAUnBrouillon(
+        string? identity, bool publie, int statutAttendu)
+    {
+        var service = new StubBienService(new Bien())
+        {
+            DraftResult = id => publie ? new BrouillonBienDetail
+            {
+                Id = id,
+                StatutPublication = StatutAnnonce.Publiee,
+                Rue = "Rue du Trou du Sart",
+                Numero = "10",
+                CodePostal = "5380"
+            } : null
+        };
+        var controller = ControllerWithIdentity(service, identity);
+        using var http = new HttpClient(new CoverageHttpHandler(_ => throw new AssertFailedException()))
+        {
+            BaseAddress = new Uri("https://inutilise.example/")
+        };
+
+        IActionResult resultat = await controller.VerifierCouvertureInternetAsync(
+            12, new BestAddressGeocoder(http), new IbptFixedInternetClient(http), CancellationToken.None);
+
+        Assert.AreEqual(statutAttendu, ((ObjectResult)resultat).StatusCode);
+        Assert.AreEqual(identity, service.ReceivedIdentityUserId);
+    }
+
+    [TestMethod]
+    [DataRow(false, StatusCodes.Status422UnprocessableEntity)]
+    [DataRow(true, StatusCodes.Status502BadGateway)]
+    public async Task DistingueUneAdresseIntrouvableDunePanneDuGeocodeur(bool panne, int statutAttendu)
+    {
+        var service = new StubBienService(new Bien()) { DraftResult = id => BrouillonPourLaCouverture(id) };
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+        using var geocodage = new HttpClient(new CoverageHttpHandler(_ => panne
+            ? JsonResponse("{}", HttpStatusCode.ServiceUnavailable)
+            : JsonResponse("""{"items":[]}"""))) { BaseAddress = new Uri("https://geocodeur.example/") };
+        using var ibpt = new HttpClient(new CoverageHttpHandler(_ => throw new AssertFailedException()))
+        {
+            BaseAddress = new Uri("https://ibpt.example/")
+        };
+
+        IActionResult resultat = await controller.VerifierCouvertureInternetAsync(
+            12, new BestAddressGeocoder(geocodage), new IbptFixedInternetClient(ibpt), CancellationToken.None);
+
+        Assert.AreEqual(statutAttendu, ((ObjectResult)resultat).StatusCode);
+    }
+
+    private static BrouillonBienDetail BrouillonPourLaCouverture(int id) => new()
+    {
+        Id = id,
+        StatutPublication = StatutAnnonce.Brouillon,
+        AdresseConfidentielle = true,
+        Rue = "Rue du Trou du Sart",
+        Numero = "10",
+        CodePostal = "5380",
+        Boite = "2A"
+    };
+
+    private static HttpResponseMessage JsonResponse(string json, HttpStatusCode status = HttpStatusCode.OK) =>
+        new(status) { Content = new StringContent(json, Encoding.UTF8, "application/json") };
+
+    private sealed class CoverageHttpHandler(Func<Uri, HttpResponseMessage> respond) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(respond(request.RequestUri!));
     }
 
     [TestMethod]
@@ -341,6 +473,12 @@ public sealed class BienControllerTest
         public int ReceivedId { get; private set; }
 
         public CancellationToken ReceivedToken { get; private set; }
+        public Func<int, BrouillonBienDetail?> DraftResult { get; init; } = id => new BrouillonBienDetail
+        {
+            Id = id,
+            TypeBienId = 1,
+            TypeTransactionId = 1
+        };
 
         public Task<ResultatCreationBrouillonBien> CreateDraftAsync(
             string identityUserId,
@@ -383,13 +521,7 @@ public sealed class BienControllerTest
             ReceivedIdentityUserId = identityUserId;
             ReceivedId = bienId;
             ReceivedToken = cancellationToken;
-            return Task.FromResult<BrouillonBienDetail?>(
-                new BrouillonBienDetail
-                {
-                    Id = bienId,
-                    TypeBienId = 1,
-                    TypeTransactionId = 1
-                });
+            return Task.FromResult(DraftResult(bienId));
         }
 
         public Task<StatutModificationBrouillonBien> UpdateDraftAsync(

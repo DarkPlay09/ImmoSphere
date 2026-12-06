@@ -1,9 +1,11 @@
 using System.IdentityModel.Tokens.Jwt;
+using System.Text.Json;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using ImmoSphere.Api.Dtos.Biens;
 using ImmoSphere.Api.Mappers;
+using ImmoSphere.Infrastructure.Connectivity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 
@@ -153,6 +155,64 @@ public class BienController : ControllerBase
         catch (ArgumentOutOfRangeException exception)
         {
             return InvalidDraftRequest(exception);
+        }
+    }
+
+    [HttpPost("{id:int:min(1)}/brouillon/couverture-internet/verifier")]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> VerifierCouvertureInternetAsync(
+        int id,
+        [FromServices] BestAddressGeocoder geocodeur,
+        [FromServices] IbptFixedInternetClient clientIbpt,
+        CancellationToken cancellationToken)
+    {
+        string? identityUserId = GetIdentityUserId();
+        if (identityUserId is null)
+        {
+            return AuthenticationRequired();
+        }
+
+        BrouillonBienDetail? brouillon = await _bienService.GetDraftAsync(identityUserId, id, cancellationToken);
+        if (brouillon is not { StatutPublication: StatutAnnonce.Brouillon })
+        {
+            return DraftNotFound();
+        }
+
+        try
+        {
+            BuildingCoordinates? coordonnees = await geocodeur.GeocodeAsync(
+                brouillon.Rue, brouillon.Numero, brouillon.CodePostal, brouillon.Boite, cancellationToken);
+            if (coordonnees is null)
+            {
+                return UnprocessableEntity(new
+                {
+                    code = "address_not_geocoded",
+                    message = "L’adresse du brouillon n’a pas pu être localisée précisément."
+                });
+            }
+
+            IReadOnlyList<FixedInternetCoverage> couverture = await clientIbpt.GetCoverageAsync(
+                coordonnees.Latitude, coordonnees.Longitude, cancellationToken);
+            return Ok(new CouvertureInternetBrouillonResponseDto(couverture.Select(reseau =>
+                new ReseauInternetResponseDto(reseau.NetworkOperator, reseau.Network,
+                    reseau.Technology, reseau.DownloadRange, reseau.UploadRange)).ToArray()));
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            return StatusCode(504, new
+            {
+                code = "internet_coverage_timeout",
+                message = "La vérification de la couverture Internet a pris trop de temps."
+            });
+        }
+        catch (Exception exception) when (exception is HttpRequestException or JsonException)
+        {
+            return StatusCode(502, new
+            {
+                code = "internet_coverage_unavailable",
+                message = "Le service de vérification de la couverture Internet est indisponible."
+            });
         }
     }
 
