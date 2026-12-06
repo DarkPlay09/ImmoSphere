@@ -9,12 +9,12 @@ namespace ImmoSphere.Api.Controllers.Notaries;
 
 [ApiController]
 [Route("api/notaries")]
-public class NotariesController : ControllerBase
+public class NotaryController : ControllerBase
 {
     private readonly INotariesService _service;
-    private readonly ILogger<NotariesController> _logger;
+    private readonly ILogger<NotaryController> _logger;
 
-    public NotariesController(INotariesService service, ILogger<NotariesController> logger)
+    public NotaryController(INotariesService service, ILogger<NotaryController> logger)
     {
         _service = service;
         _logger = logger;

@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 namespace ImmoSphere.Api.Tests.Controllers;
 
 [TestClass]
-public sealed class NotariesControllerTest
+public sealed class NotaryControllerTest
 {
     [TestMethod]
     public async Task GetAllReturnsOkWithMappedNotaries()
@@ -209,8 +209,8 @@ public sealed class NotariesControllerTest
         Assert.AreEqual(1, service.CallCount);
     }
 
-    private static NotariesController CreateController(INotariesService service) =>
-        new(service, NullLogger<NotariesController>.Instance);
+    private static NotaryController CreateController(INotariesService service) =>
+        new(service, NullLogger<NotaryController>.Instance);
 
     private sealed class StubService(IReadOnlyList<Notary> notaries, Exception? exception = null)
         : INotariesService
