@@ -98,12 +98,20 @@ public sealed class AnnoncesAgenceRepository : IAnnoncesAgenceRepository
 
     private static IQueryable<BienEntity> Trier(IQueryable<BienEntity> biens, TriAnnoncesAgence tri) => tri switch
     {
-        // Les biens sans prix (brouillons incomplets) restent en fin de liste.
-        TriAnnoncesAgence.PrixCroissant => biens.OrderBy(b => b.Prix == null).ThenBy(b => b.Prix).ThenByDescending(b => b.Id),
-        TriAnnoncesAgence.PrixDecroissant => biens.OrderBy(b => b.Prix == null).ThenByDescending(b => b.Prix).ThenByDescending(b => b.Id),
+        // Un prix de vente et un loyer mensuel ne se comparent pas (I5) : ventes d'abord, puis locations, chacune
+        // triée par prix. Les biens sans prix (brouillons incomplets) restent en fin de liste.
+        TriAnnoncesAgence.PrixCroissant => ParTypeDeTransaction(biens).ThenBy(b => b.Prix).ThenByDescending(b => b.Id),
+        TriAnnoncesAgence.PrixDecroissant => ParTypeDeTransaction(biens).ThenByDescending(b => b.Prix).ThenByDescending(b => b.Id),
         // L'identifiant suit l'ordre de création ; la date de publication est vide pour les brouillons.
         _ => biens.OrderByDescending(b => b.Id),
     };
+
+    private static IOrderedQueryable<BienEntity> ParTypeDeTransaction(IQueryable<BienEntity> biens) =>
+        biens
+            .OrderBy(b => b.Prix == null)
+            .ThenBy(b => b.TypeTransaction.Libelle == TypesTransactionBien.Vente ? 0
+                : b.TypeTransaction.Libelle == TypesTransactionBien.Location ? 1
+                : 2);
 
     private static IQueryable<LigneAnnonce> Projeter(IQueryable<BienEntity> biens, string identityUserId) =>
         biens.Select(b => new LigneAnnonce

@@ -136,9 +136,25 @@ public sealed class AnnoncesAgenceRepositoryTest
 
         var page = await new AnnoncesAgenceRepository(context).ListAnnoncesAsync(Contexte, recherche, CancellationToken.None);
 
-        // Prix croissants : 100 (100 000), 103, 104, 105, 106, 102 ; le brouillon sans prix (101) en dernier.
-        CollectionAssert.AreEqual(new[] { 105, 106, 102 }, page.Annonces.Select(a => a.Id).ToArray());
+        // Ventes par prix croissant (100, 103, 104, 102), puis locations (105, 106) ; le brouillon sans prix (101) en dernier.
+        CollectionAssert.AreEqual(new[] { 102, 105, 106 }, page.Annonces.Select(a => a.Id).ToArray());
         Assert.AreEqual((7, 2, 3), (page.Total, page.Page, page.TaillePage));
+    }
+
+    // I5 : un loyer de 1 150 €/mois ne se classe pas entre des prix de vente.
+    [TestMethod]
+    [DataRow(TriAnnoncesAgence.PrixCroissant, new[] { 100, 103, 104, 102, 109, 105, 106, 101 })]
+    [DataRow(TriAnnoncesAgence.PrixDecroissant, new[] { 102, 104, 103, 100, 106, 105, 109, 101 })]
+    public async Task PriceSortShouldListSalesThenRentalsEachByPrice(TriAnnoncesAgence tri, int[] attendus)
+    {
+        await using var context = await CreateSeededContextAsync();
+        context.Biens.Add(Bien(109, AgentId, StatutAnnonce.Publiee, 1_150m, typeTransactionId: Location));
+        await context.SaveChangesAsync();
+
+        var page = await new AnnoncesAgenceRepository(context)
+            .ListAnnoncesAsync(Contexte, SansFiltre with { Tri = tri }, CancellationToken.None);
+
+        CollectionAssert.AreEqual(attendus, page.Annonces.Select(a => a.Id).ToArray());
     }
 
     [TestMethod]

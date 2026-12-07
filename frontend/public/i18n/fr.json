@@ -2396,8 +2396,8 @@
       "sort": {
         "label": "Trier les annonces",
         "RECENTES": "Plus récentes",
-        "PRIX_CROISSANT": "Prix croissant",
-        "PRIX_DECROISSANT": "Prix décroissant"
+        "PRIX_CROISSANT": "Prix croissant (ventes, puis locations)",
+        "PRIX_DECROISSANT": "Prix décroissant (ventes, puis locations)"
       },
       "tableLabel": "Annonces de l’agence",
       "columns": {
