@@ -286,16 +286,13 @@ $empty-row-opacity: 0.6;
   }
 }
 
-// Mobile (maquette 392:9570) : cartes empilées, la répartition en premier.
+// Mobile : cartes empilées dans l'ordre du bureau, la note globale en premier (I6, écart voulu avec la
+// maquette 392:9570 qui plaçait la répartition en tête).
 @media (max-width: 700px) {
   .reviews-summary {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 20px;
-
-    &__distribution {
-      order: -1;
-    }
   }
 }
