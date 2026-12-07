@@ -289,12 +289,18 @@
         "year": "Saisissez une année de construction valide.",
         "consumption": "Saisissez une consommation énergétique valide.",
         "pebFormat": "Le certificat PEB doit être un fichier PDF.",
-        "pebSize": "Le certificat PEB ne peut pas dépasser 10 Mo."
+        "pebSize": "Le certificat PEB ne peut pas dépasser 10 Mo.",
+        "negativeSurface": "La surface ne peut pas être négative.",
+        "pebNumberLength": "Le numéro PEB ne peut pas dépasser 100 caractères."
       },
       "states": {
         "loading": "Chargement des caractéristiques...",
         "loadError": "Impossible de charger les caractéristiques de ce brouillon.",
         "saved": "Les caractéristiques du bien ont bien été enregistrées."
+      },
+      "errorSummary": {
+        "title": "Corrigez les champs suivants pour continuer :",
+        "item": "{{label}} : {{message}}"
       }
     },
     "presentationStep": {

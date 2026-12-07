@@ -285,12 +285,18 @@
         "year": "Geben Sie ein gültiges Baujahr ein.",
         "consumption": "Geben Sie einen gültigen Energieverbrauch ein.",
         "pebFormat": "Der Energieausweis muss eine PDF-Datei sein.",
-        "pebSize": "Der Energieausweis darf nicht größer als 10 MB sein."
+        "pebSize": "Der Energieausweis darf nicht größer als 10 MB sein.",
+        "negativeSurface": "Die Fläche darf nicht negativ sein.",
+        "pebNumberLength": "Die EPB-Nummer darf höchstens 100 Zeichen lang sein."
       },
       "states": {
         "loading": "Eigenschaften werden geladen...",
         "loadError": "Die Eigenschaften dieses Entwurfs konnten nicht geladen werden.",
         "saved": "Die Eigenschaften der Immobilie wurden gespeichert."
+      },
+      "errorSummary": {
+        "title": "Korrigieren Sie die folgenden Felder, um fortzufahren:",
+        "item": "{{label}}: {{message}}"
       }
     },
     "presentationStep": {

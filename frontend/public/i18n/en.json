@@ -285,12 +285,18 @@
         "year": "Enter a valid year of construction.",
         "consumption": "Enter a valid energy consumption.",
         "pebFormat": "The EPC certificate must be a PDF file.",
-        "pebSize": "The EPC certificate cannot exceed 10 MB."
+        "pebSize": "The EPC certificate cannot exceed 10 MB.",
+        "negativeSurface": "The area cannot be negative.",
+        "pebNumberLength": "The EPC number cannot exceed 100 characters."
       },
       "states": {
         "loading": "Loading property features...",
         "loadError": "Unable to load this draft's features.",
         "saved": "The property features have been saved."
+      },
+      "errorSummary": {
+        "title": "Correct the following fields to continue:",
+        "item": "{{label}}: {{message}}"
       }
     },
     "presentationStep": {

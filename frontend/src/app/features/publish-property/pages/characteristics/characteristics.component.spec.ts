@@ -68,6 +68,8 @@ describe('CharacteristicsComponent', () => {
 
   beforeEach(async () => {
     vi.clearAllMocks();
+    // jsdom n'implémente pas le défilement.
+    Element.prototype.scrollIntoView = vi.fn();
 
     await TestBed.configureTestingModule({
       imports: [CharacteristicsComponent],
@@ -172,6 +174,35 @@ describe('CharacteristicsComponent', () => {
     component.saveDraft(true);
 
     expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'presentation']);
+  });
+
+  it('sans consommation d’énergie, « Continuer » résume l’erreur en haut et donne le focus au champ (I7)', () => {
+    component.form.controls.consommationEnergie.setValue(null);
+
+    component.saveDraft(true);
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+    const summary = element.querySelector('.error-summary');
+    expect(publishApi.updateDraft).not.toHaveBeenCalled();
+    expect(summary?.getAttribute('role')).toBe('alert');
+    expect(element.querySelector('form')?.firstElementChild).toBe(summary);
+    expect(component.errorSummary().map((field) => field.controlName)).toEqual(['consommationEnergie']);
+    expect(document.activeElement?.getAttribute('formcontrolname')).toBe('consommationEnergie');
+  });
+
+  it('met à jour puis retire le résumé d’erreurs une fois le champ corrigé', () => {
+    component.form.controls.consommationEnergie.setValue(null);
+    component.saveDraft(true);
+    (document.activeElement as HTMLElement | null)?.blur();
+
+    component.focusField('consommationEnergie');
+    expect(document.activeElement?.getAttribute('formcontrolname')).toBe('consommationEnergie');
+
+    component.form.controls.consommationEnergie.setValue(120);
+    fixture.detectChanges();
+    expect(component.errorSummary()).toEqual([]);
+    expect(fixture.nativeElement.querySelector('.error-summary')).toBeNull();
   });
 
   it('explique la différence entre le nombre d’étages et l’étage du bien', () => {

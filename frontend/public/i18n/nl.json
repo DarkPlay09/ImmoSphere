@@ -285,12 +285,18 @@
         "year": "Vul een geldig bouwjaar in.",
         "consumption": "Vul een geldig energieverbruik in.",
         "pebFormat": "Het EPC-certificaat moet een PDF-bestand zijn.",
-        "pebSize": "Het EPC-certificaat mag niet groter zijn dan 10 MB."
+        "pebSize": "Het EPC-certificaat mag niet groter zijn dan 10 MB.",
+        "negativeSurface": "De oppervlakte kan niet negatief zijn.",
+        "pebNumberLength": "Het EPC-nummer mag niet langer zijn dan 100 tekens."
       },
       "states": {
         "loading": "Kenmerken laden...",
         "loadError": "De kenmerken van dit concept konden niet worden geladen.",
         "saved": "De kenmerken van het pand zijn opgeslagen."
+      },
+      "errorSummary": {
+        "title": "Corrigeer de volgende velden om verder te gaan:",
+        "item": "{{label}}: {{message}}"
       }
     },
     "presentationStep": {
