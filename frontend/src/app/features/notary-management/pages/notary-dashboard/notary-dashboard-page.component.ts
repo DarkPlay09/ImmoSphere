@@ -1,19 +1,78 @@
-﻿import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+﻿import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  TemplateRef,
+  viewChild,
+} from '@angular/core';
+
+import { NgTemplateOutlet } from '@angular/common';
+
+import { toSignal } from '@angular/core/rxjs-interop';
+
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+
+import { map } from 'rxjs';
 
 import { ManagementPageHeaderComponent } from '../../../../layout/management/management-page-header/management-page-header.component';
 
+import { StatCardComponent } from '../../../../shared/ui/stat-card/stat-card.component';
+
+import { SectionCardComponent } from '../../../../shared/ui/section-card/section-card.component';
+
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
+
+import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
+
+import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
+
+import { AvatarComponent } from '../../../../shared/ui/avatar/avatar.component';
+
+import { StatusBadgeComponent } from '../../../../shared/ui/status-badge/status-badge.component';
+
+import { DataTableComponent } from '../../../../shared/ui/data-table/data-table.component';
+
+import type {
+  DataTableColumn,
+  DataTableCellContext,
+} from '../../../../shared/ui/data-table/data-table.model';
 
 import type { NotaryDashboardState } from '../../models/notary-dashboard.model';
 
-import { notaryDashboardStatCards } from './notary-dashboard-view';
+import type { NotaryCaseSummary } from '../../models/notary-case.model';
+
+import {
+  NOTARY_DASHBOARD_KEYS,
+  notaryDashboardStatCards,
+  associationStatusTone,
+  fullPersonName,
+  formatPropertyLocation,
+  formatNotaryPrice,
+  formatNotaryRequestDate,
+  formatDocumentSize,
+  formatDocumentType,
+} from './notary-dashboard-view';
 
 @Component({
   selector: 'app-notary-dashboard-page',
 
   standalone: true,
 
-  imports: [ManagementPageHeaderComponent, EmptyStateComponent],
+  imports: [
+    NgTemplateOutlet,
+    TranslatePipe,
+    ManagementPageHeaderComponent,
+    StatCardComponent,
+    SectionCardComponent,
+    EmptyStateComponent,
+    LoadingStateComponent,
+    AlertComponent,
+    AvatarComponent,
+    StatusBadgeComponent,
+    DataTableComponent,
+  ],
 
   templateUrl: './notary-dashboard-page.component.html',
 
@@ -22,6 +81,49 @@ import { notaryDashboardStatCards } from './notary-dashboard-view';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotaryDashboardPageComponent {
+  private readonly translate = inject(TranslateService);
+
+  readonly keys = NOTARY_DASHBOARD_KEYS;
+
+  // ==========================================
+  // LANGUE ET FORMATAGE
+  // ==========================================
+
+  readonly language = toSignal(this.translate.onLangChange.pipe(map((event) => event.lang)), {
+    initialValue: this.translate.getCurrentLang() || 'fr',
+  });
+
+  readonly locale = computed(() => {
+    switch (this.language()) {
+      case 'nl':
+        return 'nl-BE';
+
+      case 'de':
+        return 'de-BE';
+
+      case 'en':
+        return 'en-GB';
+
+      default:
+        return 'fr-BE';
+    }
+  });
+
+  readonly fullName = fullPersonName;
+
+  readonly propertyLocation = formatPropertyLocation;
+
+  readonly statusTone = associationStatusTone;
+
+  readonly documentType = formatDocumentType;
+
+  readonly price = (value: number | null): string => formatNotaryPrice(value, this.locale());
+
+  readonly requestDate = (value: string): string => formatNotaryRequestDate(value, this.locale());
+
+  readonly documentSize = (value: number | null): string =>
+    formatDocumentSize(value, this.locale());
+
   // ==========================================
   // ÉTAT DU TABLEAU DE BORD
   // ==========================================
@@ -38,6 +140,16 @@ export class NotaryDashboardPageComponent {
     return state.status === 'loaded' ? state.dashboard : null;
   });
 
+  readonly isLoading = computed(() => this.state().status === 'loading');
+
+  readonly isLoaded = computed(() => this.state().status === 'loaded');
+
+  readonly errorKey = computed(() => {
+    const state = this.state();
+
+    return state.status === 'error' ? state.errorKey : null;
+  });
+
   // ==========================================
   // STATISTIQUES
   // ==========================================
@@ -49,6 +161,8 @@ export class NotaryDashboardPageComponent {
   // ==========================================
 
   readonly pendingRequests = computed(() => this.dashboard()?.pendingRequests ?? []);
+
+  readonly pendingRequestCount = computed(() => this.dashboard()?.counts.pendingRequests ?? null);
 
   // ==========================================
   // CLIENTS
@@ -70,13 +184,62 @@ export class NotaryDashboardPageComponent {
 
   readonly totalAccessibleCases = computed(() => this.dashboard()?.totalAccessibleCases ?? null);
 
+  readonly caseRowKey = (item: NotaryCaseSummary): string => item.id;
+
   // ==========================================
-  // ERREURS
+  // TEMPLATES DU TABLEAU
   // ==========================================
 
-  readonly errorKey = computed(() => {
-    const state = this.state();
+  private readonly referenceCell =
+    viewChild<TemplateRef<DataTableCellContext<NotaryCaseSummary>>>('referenceCell');
 
-    return state.status === 'error' ? state.errorKey : null;
-  });
+  private readonly propertyCell =
+    viewChild<TemplateRef<DataTableCellContext<NotaryCaseSummary>>>('propertyCell');
+
+  private readonly statusCell =
+    viewChild<TemplateRef<DataTableCellContext<NotaryCaseSummary>>>('statusCell');
+
+  private readonly documentsCell =
+    viewChild<TemplateRef<DataTableCellContext<NotaryCaseSummary>>>('documentsCell');
+
+  private readonly actionsCell =
+    viewChild<TemplateRef<DataTableCellContext<NotaryCaseSummary>>>('actionsCell');
+
+  // ==========================================
+  // COLONNES DU TABLEAU
+  // ==========================================
+
+  readonly caseColumns = computed<readonly DataTableColumn<NotaryCaseSummary>[]>(() => [
+    {
+      id: 'reference',
+      labelKey: `${this.keys}.cases.reference`,
+      template: this.referenceCell() ?? null,
+    },
+    {
+      id: 'client',
+      labelKey: `${this.keys}.cases.client`,
+
+      value: (item) => this.fullName(item.client.firstName, item.client.lastName),
+    },
+    {
+      id: 'property',
+      labelKey: `${this.keys}.cases.property`,
+      template: this.propertyCell() ?? null,
+    },
+    {
+      id: 'association',
+      labelKey: `${this.keys}.cases.association`,
+      template: this.statusCell() ?? null,
+    },
+    {
+      id: 'documents',
+      labelKey: `${this.keys}.cases.documents`,
+      template: this.documentsCell() ?? null,
+    },
+    {
+      id: 'actions',
+      labelKey: `${this.keys}.cases.actions`,
+      template: this.actionsCell() ?? null,
+    },
+  ]);
 }

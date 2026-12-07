@@ -1,11 +1,494 @@
 ﻿<div class="notary-dashboard">
   <app-management-page-header
     titleKey="notaryManagement.navigation.dashboard"
-    descriptionKey="notaryManagement.dashboard.description"
+    [descriptionKey]="keys + '.description'"
   />
 
-  <app-empty-state
-    titleKey="notaryManagement.dashboard.unavailableTitle"
-    descriptionKey="notaryManagement.dashboard.unavailableDescription"
-  />
+  @if (errorKey(); as error) {
+    <app-alert
+      [titleKey]="keys + '.errorTitle'"
+      [messageKey]="error"
+      tone="danger"
+    />
+  }
+
+  <div class="notary-dashboard__stats">
+    @for (card of statCards(); track card.id) {
+      <app-stat-card
+        [labelKey]="card.labelKey"
+        [value]="card.value ?? '—'"
+        [iconSrc]="card.iconSrc"
+        [iconTone]="card.tone"
+        [actionLabelKey]="card.actionLabelKey"
+        [actionDisabled]="true"
+      />
+    }
+  </div>
+
+  <div class="notary-dashboard__workspace">
+    <section class="dashboard-requests">
+      <header class="dashboard-section-header">
+        <div class="dashboard-section-header__identity">
+          <div class="dashboard-section-header__heading">
+            <h2>
+              {{ keys + '.requests.title' | translate }}
+            </h2>
+
+            @if (pendingRequestCount(); as count) {
+              <app-status-badge
+                [labelKey]="keys + '.requests.count'"
+                [labelParams]="{ count: count }"
+                tone="warning"
+                [showDot]="false"
+              />
+            }
+          </div>
+
+          <p>
+            {{ keys + '.requests.description' | translate }}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="dashboard-link"
+          disabled
+        >
+          {{ keys + '.requests.viewAll' | translate }}
+
+          <span aria-hidden="true">›</span>
+        </button>
+      </header>
+
+      <div class="dashboard-requests__list">
+        @for (request of pendingRequests(); track request.id) {
+          <article class="request-card">
+            <header class="request-card__header">
+              <div class="request-card__identity">
+                <app-avatar
+                  class="request-card__avatar"
+                  [name]="fullName(
+                    request.client.firstName,
+                    request.client.lastName
+                  )"
+                  [imageSrc]="request.client.avatarUrl"
+                  size="lg"
+                />
+
+                <div class="request-card__person">
+                  <div class="request-card__name">
+                    <strong>
+                      {{ fullName(
+                      request.client.firstName,
+                      request.client.lastName
+                    ) }}
+                    </strong>
+
+                    <app-status-badge
+                      [labelKey]="keys + '.status.' + request.status"
+                      [tone]="statusTone(request.status)"
+                    />
+                  </div>
+
+                  <p class="request-card__metadata">
+                    {{
+                      keys + '.transactions.' + request.transactionType
+                        | translate
+                    }}
+
+                    ·
+
+                    {{ requestDate(request.receivedAt) }}
+                  </p>
+                </div>
+              </div>
+
+              <div class="request-card__price">
+                <strong>
+                  {{ price(request.property.price) }}
+                </strong>
+
+                <span>
+                  {{ keys + '.requests.displayedPrice' | translate }}
+                </span>
+              </div>
+            </header>
+
+            <div class="request-card__property">
+              <div class="request-card__thumbnail">
+                @if (request.property.imageUrl; as image) {
+                  <img
+                    [src]="image"
+                    alt=""
+                    loading="lazy"
+                  />
+                } @else {
+                  <span
+                    class="material-symbols-outlined"
+                    aria-hidden="true"
+                  >
+                    home
+                  </span>
+                }
+              </div>
+
+              <div class="request-card__property-info">
+                <strong>{{ request.property.title }}</strong>
+
+                <span class="request-card__location">
+                  <span
+                    class="material-symbols-outlined"
+                    aria-hidden="true"
+                  >
+                    location_on
+                  </span>
+
+                  {{ propertyLocation(request.property) }}
+                </span>
+              </div>
+            </div>
+
+            <footer class="request-card__footer">
+              <div class="request-card__privacy">
+                <span
+                  class="material-symbols-outlined"
+                  aria-hidden="true"
+                >
+                  lock
+                </span>
+
+                <span>
+                  {{ keys + '.requests.privacy' | translate }}
+                </span>
+              </div>
+
+              <div class="request-card__actions">
+                <button
+                  type="button"
+                  class="dashboard-button"
+                  disabled
+                >
+                  {{ keys + '.requests.refuse' | translate }}
+                </button>
+
+                <button
+                  type="button"
+                  class="dashboard-button dashboard-button--primary"
+                  disabled
+                >
+                  {{ keys + '.requests.examine' | translate }}
+                </button>
+              </div>
+            </footer>
+          </article>
+        } @empty {
+          <div class="dashboard-empty-card">
+            <ng-container
+              *ngTemplateOutlet="
+                sectionState;
+                context: {
+                  $implicit: keys + '.requests.empty'
+                }
+              "
+            />
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="dashboard-clients">
+      <app-section-card
+        [titleKey]="keys + '.clients.title'"
+        [descriptionKey]="keys + '.clients.description'"
+        padding="compact"
+      >
+        <button
+          section-card-actions
+          type="button"
+          class="dashboard-link"
+          disabled
+        >
+          {{ keys + '.clients.viewAll' | translate }}
+
+          @if (dashboard(); as data) {
+            ({{ data.counts.clients }})
+          }
+        </button>
+
+        <div class="dashboard-clients__list">
+          @for (client of recentClients(); track client.id) {
+            <article class="client-row">
+              <app-avatar
+                class="client-row__avatar"
+                [name]="fullName(
+                  client.firstName,
+                  client.lastName
+                )"
+                [imageSrc]="client.avatarUrl"
+              />
+
+              <div class="client-row__identity">
+                <strong>
+                  {{ fullName(
+                  client.firstName,
+                  client.lastName
+                ) }}
+                </strong>
+
+                <span>
+                  {{
+                    keys + '.clients.caseCount'
+                      | translate: {
+                      count: client.associatedCaseCount
+                    }
+                  }}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                class="dashboard-button dashboard-button--small"
+                disabled
+              >
+                {{ keys + '.clients.view' | translate }}
+              </button>
+            </article>
+          } @empty {
+            <ng-container
+              *ngTemplateOutlet="
+                sectionState;
+                context: {
+                  $implicit: keys + '.clients.empty'
+                }
+              "
+            />
+          }
+        </div>
+
+        <button
+          section-card-footer
+          type="button"
+          class="dashboard-button dashboard-button--wide"
+          disabled
+        >
+          <span
+            class="material-symbols-outlined"
+            aria-hidden="true"
+          >
+            person_add
+          </span>
+
+          {{ keys + '.clients.associate' | translate }}
+        </button>
+      </app-section-card>
+    </section>
+
+    <section class="dashboard-documents">
+      <app-section-card
+        [titleKey]="keys + '.documents.title'"
+        [descriptionKey]="keys + '.documents.description'"
+        padding="compact"
+      >
+        <div class="dashboard-documents__list">
+          @for (document of recentDocuments(); track document.id) {
+            <article class="document-row">
+              <span
+                class="material-symbols-outlined document-row__icon"
+                aria-hidden="true"
+              >
+                description
+              </span>
+
+              <div class="document-row__identity">
+                <strong>{{ document.name }}</strong>
+
+                <span>
+                  {{ document.caseReference }}
+
+                  ·
+
+                  {{ documentType(document.mimeType) }}
+
+                  {{ documentSize(document.sizeInBytes) }}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                class="dashboard-icon-button"
+                [attr.aria-label]="keys + '.documents.download' | translate"
+                disabled
+              >
+                <span
+                  class="material-symbols-outlined"
+                  aria-hidden="true"
+                >
+                  download
+                </span>
+              </button>
+            </article>
+          } @empty {
+            <ng-container
+              *ngTemplateOutlet="
+                sectionState;
+                context: {
+                  $implicit: keys + '.documents.empty'
+                }
+              "
+            />
+          }
+        </div>
+
+        <div class="documents-notice">
+          <span
+            class="material-symbols-outlined"
+            aria-hidden="true"
+          >
+            info
+          </span>
+
+          <p>
+            {{ keys + '.documents.notice' | translate }}
+          </p>
+        </div>
+
+        <button
+          section-card-footer
+          type="button"
+          class="dashboard-button dashboard-button--wide"
+          disabled
+        >
+          <span
+            class="material-symbols-outlined"
+            aria-hidden="true"
+          >
+            mail
+          </span>
+
+          {{ keys + '.documents.send' | translate }}
+        </button>
+      </app-section-card>
+    </section>
+
+    <section class="dashboard-cases">
+      <header class="dashboard-section-header">
+        <div class="dashboard-section-header__identity">
+          <h2>
+            {{ keys + '.cases.title' | translate }}
+          </h2>
+
+          <p>
+            {{ keys + '.cases.description' | translate }}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="dashboard-link"
+          disabled
+        >
+          {{ keys + '.cases.viewAll' | translate }}
+
+          <span aria-hidden="true">›</span>
+        </button>
+      </header>
+
+      <div class="dashboard-cases__table">
+        <app-data-table
+          [rows]="recentCases()"
+          [columns]="caseColumns()"
+          [rowKey]="caseRowKey"
+          [labelKey]="keys + '.cases.title'"
+          [loading]="isLoading()"
+          [emptyTitleKey]="
+            isLoaded()
+              ? keys + '.cases.empty'
+              : errorKey()
+                ? keys + '.errorTitle'
+                : keys + '.unavailableTitle'
+          "
+          [emptyDescriptionKey]="null"
+        />
+
+        @if (totalAccessibleCases() !== null) {
+          <div class="dashboard-cases__summary">
+            {{
+              keys + '.cases.summary'
+                | translate: {
+                count: recentCases().length,
+                total: totalAccessibleCases()
+              }
+            }}
+          </div>
+        }
+      </div>
+    </section>
+  </div>
 </div>
+
+<ng-template #sectionState let-emptyTitle>
+  @if (isLoading()) {
+    <app-loading-state [compact]="true" />
+  } @else if (isLoaded()) {
+    <app-empty-state
+      [titleKey]="emptyTitle"
+      [descriptionKey]="null"
+      [compact]="true"
+    />
+  } @else {
+    <app-empty-state
+      [titleKey]="errorKey() ? keys + '.errorTitle' : keys + '.unavailableTitle'"
+      [descriptionKey]="null"
+      [compact]="true"
+    />
+  }
+</ng-template>
+
+<ng-template #referenceCell let-item>
+  <span class="case-reference">
+    {{ item.reference }}
+  </span>
+</ng-template>
+
+<ng-template #propertyCell let-item>
+  <div class="case-property">
+    <strong>{{ item.property.title }}</strong>
+
+    <span>
+      {{ propertyLocation(item.property) }}
+    </span>
+  </div>
+</ng-template>
+
+<ng-template #statusCell let-item>
+  <app-status-badge
+    [labelKey]="keys + '.status.' + item.associationStatus"
+    [tone]="statusTone(item.associationStatus)"
+  />
+</ng-template>
+
+<ng-template #documentsCell let-item>
+  <span class="case-documents">
+    <span
+      class="material-symbols-outlined"
+      aria-hidden="true"
+    >
+      description
+    </span>
+
+    {{
+      keys + '.cases.documentCount'
+        | translate: { count: item.documentCount }
+    }}
+  </span>
+</ng-template>
+
+<ng-template #actionsCell let-item>
+  <button
+    type="button"
+    class="dashboard-button dashboard-button--small"
+    disabled
+  >
+    {{ keys + '.cases.open' | translate }}
+  </button>
+</ng-template>

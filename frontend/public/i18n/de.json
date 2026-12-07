@@ -2686,9 +2686,73 @@
       "profile": "Mein Profil"
     },
     "dashboard": {
-      "description": "Verwalten Sie Ihre notariellen Tätigkeiten.",
+      "description": "Hier finden Sie Ihre Anfragen, Mandanten und die von Ihnen betreuten Immobilienakten.",
       "unavailableTitle": "Daten nicht verfügbar",
-      "unavailableDescription": "Ihre Daten werden angezeigt, sobald der Dienst verfügbar ist."
+      "unavailableDescription": "Die Daten werden angezeigt, sobald der Dienst verfügbar ist.",
+      "errorTitle": "Daten konnten nicht geladen werden",
+      "stats": {
+        "pendingRequests": "Offene Anfragen",
+        "pendingRequestsLink": "Anfragen ansehen",
+        "clients": "Meine Mandanten",
+        "clientsLink": "Mandanten verwalten",
+        "availableDocuments": "Verfügbare Dokumente",
+        "availableDocumentsLink": "Dokumente ansehen"
+      },
+      "requests": {
+        "title": "Zu bearbeitende Zuordnungsanfragen",
+        "description": "Mandanten möchten Sie ihren Immobilienakten zuordnen. Der vollständige Zugriff auf vertrauliche Dokumente wird nach der Annahme gewährt.",
+        "count": "{{count}} Anfrage(n)",
+        "viewAll": "Alle Anfragen ansehen",
+        "displayedPrice": "Angebotspreis",
+        "privacy": "Eingeschränkte vorläufige Akte. Die vollständige Einsicht in Urkunden und Bescheinigungen erfordert eine Zustimmung.",
+        "refuse": "Ablehnen",
+        "examine": "Anfrage prüfen",
+        "empty": "Keine offenen Anfragen"
+      },
+      "clients": {
+        "title": "Meine Mandanten",
+        "description": "Ihrer Kanzlei zugeordnete Mandanten",
+        "viewAll": "Alle ansehen",
+        "caseCount": "{{count}} zugeordnete Akte(n)",
+        "view": "Ansehen",
+        "associate": "Neuen Mandanten zuordnen",
+        "empty": "Keine zugeordneten Mandanten"
+      },
+      "documents": {
+        "title": "Aktendokumente",
+        "description": "Neueste Dokumente in Ihren bestätigten Akten.",
+        "download": "Dokument herunterladen",
+        "notice": "Die Erstellung und der E-Mail-Versand von Dokumenten erfolgen innerhalb der jeweiligen Akte, um die notarielle Nachvollziehbarkeit sicherzustellen.",
+        "send": "Dokumente per E-Mail senden",
+        "empty": "Keine verfügbaren Dokumente"
+      },
+      "cases": {
+        "title": "Meine letzten Akten",
+        "description": "Sehen Sie die Immobilienakten ein, für die Ihre Zuordnung angenommen wurde.",
+        "viewAll": "Alle meine Akten ansehen",
+        "reference": "Akte",
+        "client": "Mandant",
+        "property": "Immobilie",
+        "association": "Zuordnung",
+        "documents": "Dokumente",
+        "actions": "Aktionen",
+        "documentCount": "{{count}} Datei(en)",
+        "open": "Akte öffnen",
+        "summary": "{{count}} von {{total}} zugänglichen Akten angezeigt",
+        "empty": "Keine zugänglichen Akten"
+      },
+      "status": {
+        "pending": "Ausstehende Annahme",
+        "accepted": "Angenommen",
+        "refused": "Abgelehnt",
+        "expired": "Abgelaufen",
+        "replaced": "Ersetzt"
+      },
+      "transactions": {
+        "purchase": "Immobilienkauf",
+        "sale": "Immobilienverkauf",
+        "rental": "Immobilienvermietung"
+      }
     },
     "accessDenied": {
       "title": "Zugriff verweigert",

@@ -54,4 +54,6 @@ export class StatCardComponent {
   readonly actionRoute = input<string | null>(null);
 
   readonly actionRequested = output<void>();
+
+  readonly actionDisabled = input(false);
 }

@@ -2,6 +2,8 @@
 
 import type { NotaryAssociationStatus } from '../../models/notary-request.model';
 
+import type { NotaryPropertySummary } from '../../models/notary-property.model';
+
 import type { UiTone } from '../../../../shared/ui/ui-tone.model';
 
 // ==========================================
@@ -24,6 +26,8 @@ export interface NotaryDashboardStatCard {
   value: number | null;
 
   tone: UiTone;
+
+  iconSrc: string;
 }
 
 type StatCardDefinition = Omit<NotaryDashboardStatCard, 'value'>;
@@ -41,6 +45,8 @@ const STAT_CARDS: readonly StatCardDefinition[] = [
     actionLabelKey: `${NOTARY_DASHBOARD_KEYS}.stats.pendingRequestsLink`,
 
     tone: 'primary',
+
+    iconSrc: 'icons/notary-dashboard/stat-requests.svg',
   },
   {
     id: 'clients',
@@ -50,6 +56,8 @@ const STAT_CARDS: readonly StatCardDefinition[] = [
     actionLabelKey: `${NOTARY_DASHBOARD_KEYS}.stats.clientsLink`,
 
     tone: 'neutral',
+
+    iconSrc: 'icons/notary-dashboard/stat-clients.svg',
   },
   {
     id: 'availableDocuments',
@@ -59,6 +67,8 @@ const STAT_CARDS: readonly StatCardDefinition[] = [
     actionLabelKey: `${NOTARY_DASHBOARD_KEYS}.stats.availableDocumentsLink`,
 
     tone: 'warning',
+
+    iconSrc: 'icons/notary-dashboard/stat-documents.svg',
   },
 ];
 
@@ -98,4 +108,108 @@ export function associationStatusTone(status: NotaryAssociationStatus): UiTone {
 
 export function fullPersonName(firstName: string, lastName: string): string {
   return [firstName.trim(), lastName.trim()].filter(Boolean).join(' ');
+}
+
+// ==========================================
+// FORMATAGE DE LA LOCALISATION
+// ==========================================
+
+export function formatPropertyLocation(
+  property: NotaryPropertySummary,
+): string {
+  const city = [
+    property.city,
+    property.postalCode,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return [
+    city,
+    property.locationLabel,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+// ==========================================
+// FORMATAGE DES PRIX
+// ==========================================
+
+export function formatNotaryPrice(
+  price: number | null,
+  locale: string,
+): string {
+  if (price === null) {
+    return '—';
+  }
+
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 2,
+    minimumFractionDigits: 0,
+  }).format(price);
+}
+
+// ==========================================
+// FORMATAGE DES DATES
+// ==========================================
+
+export function formatNotaryRequestDate(
+  value: string,
+  locale: string,
+): string {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return '—';
+  }
+
+  return new Intl.DateTimeFormat(locale, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'Europe/Brussels',
+  }).format(date);
+}
+
+// ==========================================
+// FORMATAGE DES DOCUMENTS
+// ==========================================
+
+export function formatDocumentSize(
+  sizeInBytes: number | null,
+  locale: string,
+): string {
+  if (sizeInBytes === null || sizeInBytes < 0) {
+    return '—';
+  }
+
+  const formatter = new Intl.NumberFormat(locale, {
+    maximumFractionDigits: 1,
+  });
+
+  if (sizeInBytes < 1024) {
+    return `${formatter.format(sizeInBytes)} B`;
+  }
+
+  if (sizeInBytes < 1024 * 1024) {
+    return `${formatter.format(sizeInBytes / 1024)} KB`;
+  }
+
+  return `${formatter.format(sizeInBytes / (1024 * 1024))} MB`;
+}
+
+export function formatDocumentType(
+  mimeType: string | null,
+): string {
+  if (!mimeType) {
+    return '—';
+  }
+
+  if (mimeType === 'application/pdf') {
+    return 'PDF';
+  }
+
+  return mimeType;
 }
