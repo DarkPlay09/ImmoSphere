@@ -1,0 +1,10 @@
+﻿:host {
+  display: block;
+  min-width: 0;
+}
+
+.notary-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}

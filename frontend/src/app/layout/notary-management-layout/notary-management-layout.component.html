@@ -2,7 +2,6 @@
   [sidebarOpen]="sidebarOpen()"
   (sidebarCloseRequested)="closeSidebar()"
 >
-
   <app-management-header
     management-header
     spaceLabelKey="management.spaces.notary"
@@ -14,7 +13,8 @@
   <app-management-sidebar
     management-sidebar
     [profile]="notaryCard()"
-    [sections]="sections"
+    [sections]="sections()"
+    [showLogout]="!isPreview"
     [logoutPending]="logoutPending()"
     (linkSelected)="closeSidebar()"
     (logoutRequested)="logout()"

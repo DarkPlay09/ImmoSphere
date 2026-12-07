@@ -9,7 +9,7 @@
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { Router, RouterOutlet } from '@angular/router';
+import { ActivatedRoute, Router, RouterOutlet } from '@angular/router';
 
 import { finalize } from 'rxjs';
 
@@ -54,6 +54,8 @@ import { NOTARY_MANAGEMENT_SECTIONS } from './notary-management-navigation';
 export class NotaryManagementLayoutComponent {
   private readonly router = inject(Router);
 
+  private readonly route = inject(ActivatedRoute);
+
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly session = inject(AuthSessionService);
@@ -62,7 +64,21 @@ export class NotaryManagementLayoutComponent {
   // NAVIGATION
   // ==========================================
 
-  readonly sections: readonly ManagementSidebarSection[] = NOTARY_MANAGEMENT_SECTIONS;
+  readonly sections = computed<readonly ManagementSidebarSection[]>(() => {
+    if (!this.isPreview) {
+      return NOTARY_MANAGEMENT_SECTIONS;
+    }
+
+    return NOTARY_MANAGEMENT_SECTIONS.map((section) => ({
+      ...section,
+
+      links: section.links.map((link) => ({
+        ...link,
+
+        route: link.id === 'dashboard' ? '/__preview/notary' : null,
+      })),
+    }));
+  });
 
   readonly sidebarOpen = signal(false);
 
@@ -74,9 +90,13 @@ export class NotaryManagementLayoutComponent {
 
   readonly logoutFailed = signal(false);
 
-  readonly userName = computed(
-    () => this.session.displayName() ?? this.session.user()?.email ?? '',
-  );
+  readonly userName = computed(() => {
+    if (this.isPreview) {
+      return '';
+    }
+
+    return this.session.displayName() ?? this.session.user()?.email ?? '';
+  });
 
   // ==========================================
   // PROFIL DU NOTAIRE
@@ -88,6 +108,12 @@ export class NotaryManagementLayoutComponent {
     avatarShape: 'square',
     avatarInitials: '',
   }));
+
+  // ==========================================
+  // MODE APERÇU
+  // ==========================================
+
+  readonly isPreview = this.route.snapshot.data['preview'] === true;
 
   // ==========================================
   // SIDEBAR
@@ -106,7 +132,7 @@ export class NotaryManagementLayoutComponent {
   // ==========================================
 
   logout(): void {
-    if (this.logoutPending()) {
+    if (this.isPreview || this.logoutPending()) {
       return;
     }
 

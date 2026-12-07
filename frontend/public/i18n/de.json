@@ -2684,6 +2684,18 @@
       "account": "Berufliches Konto",
       "subscription": "Abonnement",
       "profile": "Mein Profil"
+    },
+    "dashboard": {
+      "description": "Verwalten Sie Ihre notariellen Tätigkeiten.",
+      "unavailableTitle": "Daten nicht verfügbar",
+      "unavailableDescription": "Ihre Daten werden angezeigt, sobald der Dienst verfügbar ist."
+    },
+    "accessDenied": {
+      "title": "Zugriff verweigert",
+      "forbidden": "Sie verfügen nicht über die erforderlichen Berechtigungen für den Notarbereich.",
+      "unavailable": "Die Zugriffsberechtigung für den Notarbereich ist derzeit nicht verfügbar.",
+      "error": "Bei der Überprüfung Ihrer Zugriffsrechte ist ein Fehler aufgetreten.",
+      "retry": "Erneut versuchen"
     }
   }
 }

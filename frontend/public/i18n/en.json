@@ -2684,6 +2684,18 @@
       "account": "Professional account",
       "subscription": "Subscription",
       "profile": "My profile"
+    },
+    "dashboard": {
+      "description": "Manage your notarial activity.",
+      "unavailableTitle": "Data unavailable",
+      "unavailableDescription": "Your workspace data will be displayed when the service becomes available."
+    },
+    "accessDenied": {
+      "title": "Access denied",
+      "forbidden": "You do not have the required permissions to access the notary area.",
+      "unavailable": "Access authorization for the notary area is currently unavailable.",
+      "error": "An error occurred while checking your permissions.",
+      "retry": "Try again"
     }
   }
 }

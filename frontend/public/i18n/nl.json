@@ -2684,6 +2684,18 @@
       "account": "Professioneel account",
       "subscription": "Abonnement",
       "profile": "Mijn profiel"
+    },
+    "dashboard": {
+      "description": "Beheer uw notariële activiteiten.",
+      "unavailableTitle": "Gegevens niet beschikbaar",
+      "unavailableDescription": "Uw gegevens worden weergegeven zodra de dienst beschikbaar is."
+    },
+    "accessDenied": {
+      "title": "Toegang geweigerd",
+      "forbidden": "U beschikt niet over de vereiste rechten om toegang te krijgen tot de notarissenomgeving.",
+      "unavailable": "De toegangsautorisatie voor de notarissenomgeving is momenteel niet beschikbaar.",
+      "error": "Er is een fout opgetreden bij het controleren van uw toegangsrechten.",
+      "retry": "Opnieuw proberen"
     }
   }
 }

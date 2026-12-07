@@ -2688,6 +2688,18 @@
       "account": "Compte professionnel",
       "subscription": "Abonnement",
       "profile": "Mon profil"
+    },
+    "dashboard": {
+      "description": "Pilotez votre activité notariale.",
+      "unavailableTitle": "Données indisponibles",
+      "unavailableDescription": "Les données de votre espace seront affichées lorsque le service sera disponible."
+    },
+    "accessDenied": {
+      "title": "Accès refusé",
+      "forbidden": "Vous ne disposez pas des autorisations nécessaires pour accéder à l'espace notaire.",
+      "unavailable": "L'autorisation d'accès à l'espace notaire n'est pas disponible actuellement.",
+      "error": "Une erreur est survenue lors de la vérification de vos accès.",
+      "retry": "Réessayer"
     }
   }
 }
