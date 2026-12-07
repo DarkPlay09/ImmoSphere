@@ -2578,6 +2578,12 @@
         "slotUnavailable": "Das zugehörige Zeitfenster ist nicht mehr verfügbar.",
         "notFound": "Dieser Termin wurde nicht gefunden.",
         "action": "Ihre Entscheidung konnte nicht gespeichert werden. Bitte erneut versuchen."
+      },
+      "refuseDialog": {
+        "title": "Diese Besichtigungsanfrage ablehnen?",
+        "description": "Die Anfrage von {{client}} für „{{property}}“ erhält den Status „Abgelehnt“ und das Zeitfenster wird wieder freigegeben. Diese Aktion kann nicht rückgängig gemacht werden.",
+        "confirm": "Anfrage ablehnen",
+        "cancel": "Anfrage behalten"
       }
     },
     "dashboard": {

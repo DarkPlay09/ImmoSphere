@@ -2578,6 +2578,12 @@
         "slotUnavailable": "The associated time slot is no longer available.",
         "notFound": "This appointment could not be found.",
         "action": "Unable to save your decision. Please try again."
+      },
+      "refuseDialog": {
+        "title": "Refuse this visit request?",
+        "description": "The request from {{client}} for \"{{property}}\" will move to \"Refused\" status and the availability slot will be released. This action cannot be undone.",
+        "confirm": "Refuse request",
+        "cancel": "Keep request"
       }
     },
     "dashboard": {

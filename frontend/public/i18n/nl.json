@@ -2578,6 +2578,12 @@
         "slotUnavailable": "Het bijbehorende tijdslot is niet meer beschikbaar.",
         "notFound": "Deze afspraak werd niet gevonden.",
         "action": "Uw beslissing kon niet worden opgeslagen. Probeer opnieuw."
+      },
+      "refuseDialog": {
+        "title": "Deze bezoekaanvraag weigeren?",
+        "description": "De aanvraag van {{client}} voor \"{{property}}\" krijgt de status \"Geweigerd\" en het tijdslot komt opnieuw vrij. Deze actie kan niet ongedaan worden gemaakt.",
+        "confirm": "Aanvraag weigeren",
+        "cancel": "Aanvraag behouden"
       }
     },
     "dashboard": {

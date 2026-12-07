@@ -2582,6 +2582,12 @@
         "slotUnavailable": "Le créneau associé n’est plus disponible.",
         "notFound": "Ce rendez-vous est introuvable.",
         "action": "Impossible d’enregistrer votre décision. Réessayez."
+      },
+      "refuseDialog": {
+        "title": "Refuser cette demande de visite ?",
+        "description": "La demande de {{client}} pour « {{property}} » passera à l’état « Refusé » et le créneau de disponibilité sera libéré. Cette action ne peut pas être annulée.",
+        "confirm": "Refuser la demande",
+        "cancel": "Garder la demande"
       }
     },
     "dashboard": {

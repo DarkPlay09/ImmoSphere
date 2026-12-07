@@ -1,10 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 
+import { AgencyRefuseAppointmentDialogComponent } from '../../components/agency-refuse-appointment-dialog/agency-refuse-appointment-dialog.component';
 import { AgencyAppointmentsService } from '../../data-access/agency-appointments.service';
 import { AgencyTeamService } from '../../data-access/agency-team.service';
 import {
@@ -236,6 +238,52 @@ describe('AgencyAppointmentsPageComponent', () => {
     ownConfirm.click();
     harness.detectChanges();
     expect(api.acceptAppointment).toHaveBeenCalledWith(84);
+  });
+
+  // I1 : le refus, définitif, passe par une fenêtre de confirmation.
+  describe('refus d’une demande', () => {
+    const refuseDialog = (): AgencyRefuseAppointmentDialogComponent =>
+      harness.fixture.debugElement.query(By.directive(AgencyRefuseAppointmentDialogComponent)).componentInstance;
+    const clickOwnRefuse = (): void => {
+      const card = element().querySelectorAll('app-agency-appointment-request-card')[0];
+      card.querySelector<HTMLButtonElement>('.request-card__btn--refuse')!.click();
+      harness.detectChanges();
+    };
+
+    it('demande une confirmation avant d’appeler l’API', async () => {
+      await open();
+      clickOwnRefuse();
+
+      expect(api.refuseAppointment).not.toHaveBeenCalled();
+      expect(refuseDialog().appointment()?.id).toBe(84);
+      expect(refuseDialog().descriptionParams()).toEqual({ client: 'Loick Carlier', property: expect.any(String) });
+
+      refuseDialog().confirm();
+      harness.detectChanges();
+
+      expect(api.refuseAppointment).toHaveBeenCalledWith(84);
+      expect(refuseDialog().appointment()).toBeNull();
+    });
+
+    it('ne refuse rien quand le gestionnaire garde la demande', async () => {
+      await open();
+      clickOwnRefuse();
+
+      refuseDialog().cancelled.emit();
+      harness.detectChanges();
+
+      expect(refuseDialog().appointment()).toBeNull();
+      expect(api.refuseAppointment).not.toHaveBeenCalled();
+    });
+
+    it('n’ouvre pas la confirmation pour la demande d’un collègue', async () => {
+      await open();
+      const card = element().querySelectorAll('app-agency-appointment-request-card')[1];
+      card.querySelector<HTMLButtonElement>('.request-card__btn--refuse')!.click();
+      harness.detectChanges();
+
+      expect(refuseDialog().appointment()).toBeNull();
+    });
   });
 
   it('filtre par agent et bascule vers les autres onglets', async () => {
