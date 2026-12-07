@@ -23,6 +23,7 @@ export interface NotaryAssociationSelection {
 
 export interface NotaryAssociationRequest extends NotaryAssociationSelection {
   message: string | null;
+  previousNotaryId?: string;
 }
 
 export type NotaryAssociationSubmissionState =
@@ -41,3 +42,26 @@ export interface NotaryAssociationReceipt {
   submittedAtUtc: string;
   status: 'pending';
 }
+
+export interface NotaryChangeContext {
+  file: NotaryEligibleFile;
+  currentNotary: {
+    id: string;
+    fullName: string;
+    officeName: string | null;
+    imageUrl: string | null;
+  };
+}
+
+export interface NotaryChangeContextRequest {
+  fileId: string;
+  userId: string;
+  revision: number;
+}
+
+export type NotaryChangeContextState =
+  | { status: 'idle' }
+  | { status: 'loading' }
+  | { status: 'success'; context: NotaryChangeContext }
+  | { status: 'blocked'; reason: 'closed' | 'pending' | 'forbidden' }
+  | { status: 'error' };

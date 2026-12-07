@@ -694,6 +694,11 @@
       font-size: 18px;
     }
   }
+
+  &__change-banner {
+    display: block;
+    margin-bottom: 24px;
+  }
 }
 
 @media (max-width: 1000px) {

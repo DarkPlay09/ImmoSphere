@@ -1946,6 +1946,26 @@
         "viewFile": "Bekijk mijn dossier in de klantenzone",
         "fileUnavailable": "Het dossier kan nog niet worden bekeken."
       }
+    },
+    "change": {
+      "title": "Notaris wijzigen",
+      "currentNotary": "Huidige notaris",
+      "newNotary": "Nieuwe notaris",
+      "choose": "Kiezen als nieuwe notaris",
+      "accessNotice": "Uw huidige notaris blijft gekoppeld aan het dossier totdat de nieuwe notaris aanvaardt.",
+      "verificationNotice": "{{current}} behoudt toegang tot uw dossier totdat {{name}} uw aanvraag aanvaardt. Bij weigering of verval blijft uw dossier ongewijzigd.",
+      "confirmation": "Ik bevestig dat ik een wijziging naar {{name}} wil aanvragen.",
+      "loading": "Vastgoeddossier controleren...",
+      "unavailable": "Het wijzigen van de notaris is momenteel niet beschikbaar voor dit dossier.",
+      "invalidFile": "Het vastgoeddossier werd niet gevonden.",
+      "error": "Er kon niet worden gecontroleerd of de wijziging is toegestaan.",
+      "blocked": {
+        "closed": "Een notaris wijzigen is niet mogelijk voor een afgesloten dossier.",
+        "pending": "Een aanvraag wacht al op bevestiging.",
+        "forbidden": "Een notaris wijzigen is niet toegestaan voor dit dossier."
+      },
+      "successDescription": "Uw aanvraag om van notaris te veranderen is verzonden naar {{name}}.",
+      "successNextStep": "Uw huidige notaris wordt pas vervangen nadat de nieuwe notaris aanvaardt."
     }
   },
   "agencyManagement": {

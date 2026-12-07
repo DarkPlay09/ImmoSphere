@@ -2,7 +2,9 @@
   class="notary-success-modal"
   [open]="true"
   titleKey="notaries.association.success.title"
-  descriptionKey="notaries.association.success.description"
+  [descriptionKey]="changeMode()
+  ? 'notaries.change.successDescription'
+  : 'notaries.association.success.description'"
   [descriptionParams]="{ name: receipt().notaryName }"
   size="md"
   [closeOnBackdrop]="false"
@@ -58,7 +60,9 @@
         <li>
           <span class="association-success__step-number" aria-hidden="true">2</span>
           <span>
-            {{ 'notaries.association.success.step2' | translate }}
+            {{ (changeMode()
+            ? 'notaries.change.successNextStep'
+            : 'notaries.association.success.step2') | translate }}
           </span>
         </li>
         <li>

@@ -19,6 +19,8 @@ export class NotaryAssociationSuccessModalComponent {
 
   readonly receipt = input.required<NotaryAssociationReceipt>();
 
+  readonly changeMode = input(false);
+
   readonly fileRoute = input<string[] | null>(null);
 
   readonly emailNotificationsEnabled = input(false);

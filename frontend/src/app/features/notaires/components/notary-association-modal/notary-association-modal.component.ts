@@ -25,7 +25,10 @@ import type {
 
 import type { NotaryDetail } from '../../models/notary-detail.model';
 
-import { NOTARY_ASSOCIATION_MAX_MESSAGE_LENGTH } from '../../models/notary-association.model';
+import {
+  NOTARY_ASSOCIATION_MAX_MESSAGE_LENGTH,
+  NotaryChangeContext,
+} from '../../models/notary-association.model';
 
 import type {
   NotaryEligibleFile,
@@ -62,6 +65,8 @@ export class NotaryAssociationModalComponent {
   readonly sessionStatus = input.required<AuthSessionStatus>();
 
   readonly contact = input<AuthenticatedUser | null>(null);
+
+  readonly changeContext = input<NotaryChangeContext | null>(null);
 
   readonly createFileEnabled = input(false);
 
@@ -116,6 +121,7 @@ export class NotaryAssociationModalComponent {
     this.contact();
     this.message();
     this.step();
+    this.changeContext();
 
     return false;
   });

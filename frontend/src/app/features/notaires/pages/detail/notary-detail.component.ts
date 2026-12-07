@@ -13,6 +13,9 @@ import { NotaryAssociationModalComponent } from '../../components/notary-associa
 
 import { NotaryAssociationSuccessModalComponent } from '../../components/notary-association-success-modal/notary-association-success-modal.component';
 
+import { NotaryChangeContextService } from '../../data-access/notary-change-context.service';
+import { NotaryChangeBannerComponent } from '../../components/notary-change-banner/notary-change-banner.component';
+
 import type {
   NotaryEligibleFilesState,
   NotaryAssociationSelection,
@@ -40,7 +43,7 @@ import { AvisCardComponent } from '../../../../shared/avis/components/avis-card/
 import { NotaryLocationMapComponent } from '../../components/notary-location-map/notary-location-map.component';
 
 import type { NotaryDetailState } from '../../models/notary-detail.model';
-import { NotariesApiService } from '../../data-acces/notaries-api.service';
+import { NotariesApiService } from '../../data-access/notaries-api.service';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
 
 @Component({
@@ -63,7 +66,9 @@ import { catchError, map, of, startWith, switchMap } from 'rxjs';
     NotaryLocationMapComponent,
     NotaryAssociationModalComponent,
     NotaryAssociationSuccessModalComponent,
+    NotaryChangeBannerComponent,
   ],
+  providers: [NotaryChangeContextService],
   templateUrl: './notary-detail.component.html',
   styleUrl: './notary-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -75,6 +80,8 @@ export class NotaryDetailComponent {
 
   readonly authSession = inject(AuthSessionService);
 
+  readonly change = inject(NotaryChangeContextService);
+
   private readonly routeParams = toSignal(this.route.paramMap, {
     initialValue: this.route.snapshot.paramMap,
   });
@@ -84,6 +91,8 @@ export class NotaryDetailComponent {
   private readonly associationScope = computed(() => ({
     notaryId: this.notaryId(),
     userId: this.authSession.user()?.id ?? null,
+    changeMode: this.change.active(),
+    changeFileId: this.change.fileId(),
   }));
 
   readonly associationOpen = linkedSignal({
@@ -96,6 +105,23 @@ export class NotaryDetailComponent {
     computation: (): NotaryEligibleFilesState => ({
       status: 'idle',
     }),
+  });
+
+  readonly associationFiles = computed<NotaryEligibleFilesState>(() => {
+    if (!this.change.active()) {
+      return this.eligibleFilesState();
+    }
+
+    const context = this.change.context();
+
+    if (!context) {
+      return { status: 'idle' };
+    }
+
+    return {
+      status: 'success',
+      items: [context.file],
+    };
   });
 
   readonly associationSelection = linkedSignal({
@@ -133,7 +159,13 @@ export class NotaryDetailComponent {
     const user = this.authSession.user();
     const notary = this.notary();
 
-    if (!this.associationOpen() || !this.authSession.isAuthenticated() || !user || !notary) {
+    if (
+      !this.associationOpen() ||
+      !this.authSession.isAuthenticated() ||
+      !user ||
+      !notary ||
+      this.change.active()
+    ) {
       return null;
     }
 
@@ -288,7 +320,7 @@ export class NotaryDetailComponent {
   });
 
   openAssociation(): void {
-    if (!this.notary() || this.associationOpen()) {
+    if (!this.notary() || this.associationOpen() || !this.change.canChoose(this.notaryId())) {
       return;
     }
 
@@ -311,6 +343,10 @@ export class NotaryDetailComponent {
       return;
     }
 
+    if (this.change.active() && this.associationSubmissionState() === 'uncertain') {
+      this.change.retry();
+    }
+
     this.associationOpen.set(false);
     this.associationSelection.set(null);
     this.associationSubmissionRequest.set(null);
@@ -324,6 +360,12 @@ export class NotaryDetailComponent {
   }
 
   retryEligibleFiles(): void {
+    if (this.change.active()) {
+      this.closeAssociation();
+      this.change.retry();
+      return;
+    }
+
     if (this.authSession.status() === 'error') {
       this.authSession.refresh();
       return;
@@ -342,12 +384,13 @@ export class NotaryDetailComponent {
   }
 
   onAssociationSelection(selection: NotaryAssociationSelection): void {
-    const state = this.eligibleFilesState();
+    const state = this.associationFiles();
 
     if (
       !this.associationOpen() ||
       !this.authSession.isAuthenticated() ||
       selection.notaryId !== this.notary()?.id ||
+      !this.change.canChoose(selection.notaryId) ||
       state.status !== 'success' ||
       !state.items.some((file) => file.id === selection.fileId)
     ) {
@@ -358,9 +401,10 @@ export class NotaryDetailComponent {
   }
 
   onAssociationSubmit(request: NotaryAssociationRequest): void {
-    const filesState = this.eligibleFilesState();
+    const filesState = this.associationFiles();
     const selection = this.associationSelection();
     const submissionState = this.associationSubmissionState();
+    const changeContext = this.change.context();
 
     if (
       !this.associationSubmissionEnabled() ||
@@ -371,6 +415,7 @@ export class NotaryDetailComponent {
       submissionState === 'uncertain' ||
       submissionState === 'success' ||
       request.notaryId !== this.notary()?.id ||
+      !this.change.canChoose(request.notaryId) ||
       selection?.notaryId !== request.notaryId ||
       selection?.fileId !== request.fileId ||
       filesState.status !== 'success' ||
@@ -380,12 +425,21 @@ export class NotaryDetailComponent {
       return;
     }
 
+    if (this.change.active() && (!changeContext || changeContext.file.id !== request.fileId)) {
+      return;
+    }
+
     this.associationSubmissionState.set('submitting');
 
     this.associationSubmissionRequest.set({
       notaryId: request.notaryId,
       fileId: request.fileId,
       message: request.message?.trim() || null,
+      ...(changeContext
+        ? {
+            previousNotaryId: changeContext.currentNotary.id,
+          }
+        : {}),
     });
   }
 
@@ -418,6 +472,10 @@ export class NotaryDetailComponent {
     this.associationReceipt.set(receipt);
     this.associationSubmissionState.set('success');
     this.associationSubmissionRequest.set(null);
+
+    if (request.previousNotaryId) {
+      this.change.markPending();
+    }
   }
 
   failAssociationSubmission(

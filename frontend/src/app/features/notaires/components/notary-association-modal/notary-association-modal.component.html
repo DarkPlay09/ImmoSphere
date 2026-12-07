@@ -134,6 +134,24 @@
     } @else if (isVerification()) {
       @if (selectedFile(); as file) {
         <div class="association-modal__review">
+          @if (changeContext(); as context) {
+            <section class="association-modal__review-card">
+              <app-avatar
+                class="association-modal__avatar"
+                [name]="context.currentNotary.fullName"
+                [imageSrc]="context.currentNotary.imageUrl"
+              />
+              <div class="association-modal__review-info">
+      <span class="association-modal__review-label">
+        {{ 'notaries.change.currentNotary' | translate }}
+      </span>
+                <strong>{{ context.currentNotary.fullName }}</strong>
+                @if (context.currentNotary.officeName) {
+                  <small>{{ context.currentNotary.officeName }}</small>
+                }
+              </div>
+            </section>
+          }
           <section class="association-modal__review-card">
             <app-avatar
               class="association-modal__avatar"
@@ -142,7 +160,9 @@
             />
             <div class="association-modal__review-info">
           <span class="association-modal__review-label">
-            {{ 'notaries.association.selectedNotary' | translate }}
+            {{ (changeContext()
+            ? 'notaries.change.newNotary'
+            : 'notaries.association.selectedNotary') | translate }}
           </span>
               <strong>{{ notary().fullName }}</strong>
               <small>
@@ -231,7 +251,6 @@
             #messageInput
             id="notary-association-message"
             rows="3"
-            [maxlength]="maxMessageLength"
             [disabled]="locked()"
             [value]="message()"
             [placeholder]="'notaries.association.messagePlaceholder' | translate"
@@ -239,14 +258,21 @@
           ></textarea>
         </div>
         <div class="association-modal__notice association-modal__notice--verification">
-      <span class="material-symbols-outlined" aria-hidden="true">
-        info
-      </span>
+  <span class="material-symbols-outlined" aria-hidden="true">
+    info
+  </span>
           <p>
             <strong>{{ 'notaries.association.important' | translate }}</strong>
-            {{ 'notaries.association.verificationNotice' | translate: {
-            name: notary().fullName
-          } }}
+            @if (changeContext(); as context) {
+              {{ 'notaries.change.verificationNotice' | translate: {
+              current: context.currentNotary.fullName,
+              name: notary().fullName
+            } }}
+            } @else {
+              {{ 'notaries.association.verificationNotice' | translate: {
+              name: notary().fullName
+            } }}
+            }
           </p>
         </div>
         <label class="association-modal__confirmation">
@@ -258,7 +284,9 @@
             (change)="updateConfirmation(confirmationInput.checked)"
           />
           <span>
-        {{ 'notaries.association.confirmation' | translate: {
+        {{ (changeContext()
+            ? 'notaries.change.confirmation'
+            : 'notaries.association.confirmation') | translate: {
             name: notary().fullName
           } }}
       </span>
@@ -297,14 +325,16 @@
             } }})
             </small>
           </div>
-          <button
-            type="button"
-            class="association-modal__new-file"
-            [disabled]="!createFileEnabled()"
-            (click)="createFile()"
-          >
-            + {{ 'notaries.association.newFile' | translate }}
-          </button>
+          @if (!changeContext()) {
+            <button
+              type="button"
+              class="association-modal__new-file"
+              [disabled]="!createFileEnabled()"
+              (click)="createFile()"
+            >
+              + {{ 'notaries.association.newFile' | translate }}
+            </button>
+          }
         </div>
         <div class="association-modal__file-list">
           @for (file of files(); track file.id) {

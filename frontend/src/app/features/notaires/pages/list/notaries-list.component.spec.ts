@@ -4,7 +4,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 
-import { NotariesApiService } from '../../data-acces/notaries-api.service';
+import { NotariesApiService } from '../../data-access/notaries-api.service';
 import { NotariesListComponent } from './notaries-list.component';
 
 const PROVINCES = [

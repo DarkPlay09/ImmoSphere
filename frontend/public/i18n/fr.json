@@ -1950,6 +1950,26 @@
         "viewFile": "Voir mon dossier dans l’espace client",
         "fileUnavailable": "La consultation du dossier n’est pas encore disponible."
       }
+    },
+    "change": {
+      "title": "Changement de notaire",
+      "currentNotary": "Notaire actuel",
+      "newNotary": "Nouveau notaire",
+      "choose": "Choisir comme nouveau notaire",
+      "accessNotice": "Votre notaire actuel restera associé au dossier jusqu’à l’acceptation du nouveau notaire.",
+      "verificationNotice": "{{current}} conservera l’accès à votre dossier jusqu’à l’acceptation de votre demande par {{name}}. En cas de refus ou d’expiration, votre dossier restera inchangé.",
+      "confirmation": "Je confirme vouloir demander le changement de notaire vers {{name}}.",
+      "loading": "Vérification du dossier immobilier...",
+      "unavailable": "Le changement de notaire n’est pas encore disponible pour ce dossier.",
+      "invalidFile": "Le dossier immobilier est introuvable.",
+      "error": "Impossible de vérifier si le changement est autorisé.",
+      "blocked": {
+        "closed": "Le changement de notaire est indisponible pour un dossier clôturé.",
+        "pending": "Une demande est déjà en attente de confirmation.",
+        "forbidden": "Le changement de notaire n’est pas autorisé pour ce dossier."
+      },
+      "successDescription": "Votre demande de changement de notaire a bien été transmise à {{name}}.",
+      "successNextStep": "Votre notaire actuel ne sera remplacé qu’après acceptation du nouveau notaire."
     }
   },
   "agencyManagement": {

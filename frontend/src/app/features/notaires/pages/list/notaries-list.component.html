@@ -10,6 +10,11 @@
       {{ 'notaries.directory.subtitle' | translate }}
     </p>
   </header>
+  @if (change.active()) {
+    <app-notary-change-banner
+      class="notaries-list__change-banner"
+    />
+  }
   <app-notaries-search-form
     class="notaries-list__search"
     [criteria]="criteria()"
@@ -25,118 +30,120 @@
       tone="danger"
     />
   }
-  <section
-    class="notaries-list__results"
-    aria-labelledby="notaries-results-title"
-    [attr.aria-busy]="loading()"
-  >
-    <div class="notaries-list__grid">
-      <div class="notaries-list__column">
-        <div class="notaries-list__toolbar">
-          <div class="notaries-list__count-group">
-            <h2 id="notaries-results-title">
-              {{ 'notaries.directory.resultsTitle' | translate }}
-            </h2>
-            @if (loaded()) {
-              <span class="notaries-list__count" aria-live="polite">
-        {{ 'notaries.directory.resultsCount' | translate: {
-                count: totalItems()
-              } }}
-      </span>
-            }
-          </div>
-          <div class="notaries-list__sort">
-            <label for="notaries-sort">
-              {{ 'notaries.sort.label' | translate }}
-            </label>
-            <div class="notaries-list__sort-select">
-              <select
-                #sortSelect
-                id="notaries-sort"
-                [disabled]="loading()"
-                (change)="onSortChange(sortSelect.value)"
-              >
-                <option value="name" [selected]="sort() === 'name'">
-                  {{ 'notaries.sort.name' | translate }}
-                </option>
-                @if (hasRatings() || sort() === 'rating') {
-                  <option value="rating" [selected]="sort() === 'rating'">
-                    {{ 'notaries.sort.rating' | translate }}
+  @if (!change.active() || change.context()) {
+    <section
+      class="notaries-list__results"
+      aria-labelledby="notaries-results-title"
+      [attr.aria-busy]="loading()"
+    >
+      <div class="notaries-list__grid">
+        <div class="notaries-list__column">
+          <div class="notaries-list__toolbar">
+            <div class="notaries-list__count-group">
+              <h2 id="notaries-results-title">
+                {{ 'notaries.directory.resultsTitle' | translate }}
+              </h2>
+              @if (loaded()) {
+                <span class="notaries-list__count" aria-live="polite">
+          {{ 'notaries.directory.resultsCount' | translate: {
+                  count: totalItems()
+                } }}
+        </span>
+              }
+            </div>
+            <div class="notaries-list__sort">
+              <label for="notaries-sort">
+                {{ 'notaries.sort.label' | translate }}
+              </label>
+              <div class="notaries-list__sort-select">
+                <select
+                  #sortSelect
+                  id="notaries-sort"
+                  [disabled]="loading()"
+                  (change)="onSortChange(sortSelect.value)"
+                >
+                  <option value="name" [selected]="sort() === 'name'">
+                    {{ 'notaries.sort.name' | translate }}
                   </option>
-                }
-              </select>
-              <span
-                class="material-symbols-outlined notaries-list__sort-icon"
-                aria-hidden="true"
-              >
-        expand_more
-      </span>
+                  @if (hasRatings() || sort() === 'rating') {
+                    <option value="rating" [selected]="sort() === 'rating'">
+                      {{ 'notaries.sort.rating' | translate }}
+                    </option>
+                  }
+                </select>
+                <span
+                  class="material-symbols-outlined notaries-list__sort-icon"
+                  aria-hidden="true"
+                >
+          expand_more
+        </span>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="notaries-list__cards">
-          @if (loading()) {
-            <div class="notaries-list__message">
-              <app-loading-state
-                labelKey="notaries.directory.loading"
+          <div class="notaries-list__cards">
+            @if (loading()) {
+              <div class="notaries-list__message">
+                <app-loading-state
+                  labelKey="notaries.directory.loading"
+                />
+              </div>
+            } @else if (hasError()) {
+              <app-alert
+                titleKey="notaries.directory.errorTitle"
+                messageKey="notaries.directory.errorDescription"
+                tone="danger"
               />
-            </div>
-          } @else if (hasError()) {
-            <app-alert
-              titleKey="notaries.directory.errorTitle"
-              messageKey="notaries.directory.errorDescription"
-              tone="danger"
-            />
-          } @else if (loaded()) {
-            @for (notary of notaries(); track notary.id) {
-              <app-notary-directory-card
-                [notary]="notary"
-                [profileEnabled]="true"
-                (profileRequested)="openProfile($event)"
-              />
-            } @empty {
+            } @else if (loaded()) {
+              @for (notary of notaries(); track notary.id) {
+                <app-notary-directory-card
+                  [notary]="notary"
+                  [profileEnabled]="true"
+                  (profileRequested)="openProfile($event)"
+                />
+              } @empty {
+                <div class="notaries-list__message">
+                  <app-empty-state
+                    titleKey="notaries.directory.emptyTitle"
+                    descriptionKey="notaries.directory.emptyDescription"
+                  />
+                  @if (hasActiveFilters()) {
+                    <button
+                      type="button"
+                      class="notaries-list__reset"
+                      (click)="onReset()"
+                    >
+                      {{ 'notaries.search.reset' | translate }}
+                    </button>
+                  }
+                </div>
+              }
+            } @else {
               <div class="notaries-list__message">
                 <app-empty-state
-                  titleKey="notaries.directory.emptyTitle"
-                  descriptionKey="notaries.directory.emptyDescription"
+                  titleKey="notaries.directory.idleTitle"
+                  descriptionKey="notaries.directory.idleDescription"
+                  [showIcon]="false"
                 />
-                @if (hasActiveFilters()) {
-                  <button
-                    type="button"
-                    class="notaries-list__reset"
-                    (click)="onReset()"
-                  >
-                    {{ 'notaries.search.reset' | translate }}
-                  </button>
-                }
               </div>
             }
-          } @else {
-            <div class="notaries-list__message">
-              <app-empty-state
-                titleKey="notaries.directory.idleTitle"
-                descriptionKey="notaries.directory.idleDescription"
-                [showIcon]="false"
-              />
-            </div>
+          </div>
+          @if (loaded() && totalPages() > 1) {
+            <app-pagination
+              class="notaries-list__pagination"
+              [page]="page()"
+              [pageSize]="pageSize"
+              [totalItems]="totalItems()"
+              [showPageSize]="false"
+              [showSummary]="false"
+              [showFirstLast]="false"
+              [loading]="loading()"
+              (paginationChange)="onPaginationChange($event)"
+            />
           }
         </div>
-        @if (loaded() && totalPages() > 1) {
-          <app-pagination
-            class="notaries-list__pagination"
-            [page]="page()"
-            [pageSize]="pageSize"
-            [totalItems]="totalItems()"
-            [showPageSize]="false"
-            [showSummary]="false"
-            [showFirstLast]="false"
-            [loading]="loading()"
-            (paginationChange)="onPaginationChange($event)"
-          />
-        }
       </div>
-    </div>
-  </section>
+    </section>
+  }
   <section
     class="notaries-list__information"
     aria-labelledby="notaries-information-title"

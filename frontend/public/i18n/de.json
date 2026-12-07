@@ -1946,6 +1946,26 @@
         "viewFile": "Meine Akte im Kundenbereich ansehen",
         "fileUnavailable": "Die Akte kann noch nicht angezeigt werden."
       }
+    },
+    "change": {
+      "title": "Notar wechseln",
+      "currentNotary": "Aktueller Notar",
+      "newNotary": "Neuer Notar",
+      "choose": "Als neuen Notar auswählen",
+      "accessNotice": "Ihr aktueller Notar bleibt der Akte zugeordnet, bis der neue Notar annimmt.",
+      "verificationNotice": "{{current}} behält Zugriff auf Ihre Akte, bis {{name}} Ihre Anfrage annimmt. Bei Ablehnung oder Ablauf bleibt Ihre Akte unverändert.",
+      "confirmation": "Ich bestätige, dass ich einen Notarwechsel zu {{name}} beantragen möchte.",
+      "loading": "Immobilienakte wird überprüft...",
+      "unavailable": "Ein Notarwechsel ist für diese Akte derzeit nicht verfügbar.",
+      "invalidFile": "Die Immobilienakte wurde nicht gefunden.",
+      "error": "Es konnte nicht überprüft werden, ob der Wechsel zulässig ist.",
+      "blocked": {
+        "closed": "Ein Notarwechsel ist bei einer abgeschlossenen Akte nicht verfügbar.",
+        "pending": "Eine Anfrage wartet bereits auf Bestätigung.",
+        "forbidden": "Ein Notarwechsel ist für diese Akte nicht zulässig."
+      },
+      "successDescription": "Ihre Anfrage zum Notarwechsel wurde an {{name}} gesendet.",
+      "successNextStep": "Ihr aktueller Notar wird erst nach Annahme durch den neuen Notar ersetzt."
     }
   },
   "agencyManagement": {

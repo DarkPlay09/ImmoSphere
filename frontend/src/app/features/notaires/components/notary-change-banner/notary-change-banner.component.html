@@ -1,0 +1,81 @@
+﻿@if (change.active()) {
+  <section class="notary-change">
+    <header class="notary-change__header">
+      <span class="notary-change__icon material-symbols-outlined" aria-hidden="true">
+        swap_horiz
+      </span>
+      <div>
+        <h2>{{ 'notaries.change.title' | translate }}</h2>
+        @if (change.context(); as context) {
+          <p>{{ context.file.title }}</p>
+        }
+      </div>
+    </header>
+    @if (change.sessionStatus() === 'anonymous') {
+      <p class="notary-change__message">
+        {{ 'notaries.association.loginDescription' | translate }}
+      </p>
+      <a routerLink="/login" class="notary-change__link">
+        {{ 'notaries.association.login' | translate }}
+      </a>
+    } @else if (change.sessionStatus() === 'error') {
+      <p class="notary-change__message">
+        {{ 'notaries.association.sessionError' | translate }}
+      </p>
+      <button type="button" class="notary-change__retry" (click)="change.retry()">
+        {{ 'notaries.association.retry' | translate }}
+      </button>
+    } @else if (change.sessionStatus() !== 'authenticated') {
+      <app-loading-state labelKey="notaries.association.sessionLoading" />
+    } @else if (!change.fileId()) {
+      <p class="notary-change__message">
+        {{ 'notaries.change.invalidFile' | translate }}
+      </p>
+    } @else if (change.context(); as context) {
+      <div class="notary-change__current">
+        <app-avatar
+          [name]="context.currentNotary.fullName"
+          [imageSrc]="context.currentNotary.imageUrl"
+        />
+        <div class="notary-change__identity">
+          <small>{{ 'notaries.change.currentNotary' | translate }}</small>
+          <strong>{{ context.currentNotary.fullName }}</strong>
+          @if (context.currentNotary.officeName) {
+            <p>{{ context.currentNotary.officeName }}</p>
+          }
+        </div>
+      </div>
+      <div class="notary-change__notice">
+        <span class="material-symbols-outlined" aria-hidden="true">info</span>
+        <p>{{ 'notaries.change.accessNotice' | translate }}</p>
+      </div>
+    } @else {
+      @if (change.state(); as state) {
+        @switch (state.status) {
+          @case ('loading') {
+            <app-loading-state labelKey="notaries.change.loading" />
+          }
+          @case ('blocked') {
+            <div class="notary-change__notice" role="status">
+              <span class="material-symbols-outlined" aria-hidden="true">info</span>
+              <p>{{ ('notaries.change.blocked.' + state.reason) | translate }}</p>
+            </div>
+          }
+          @case ('error') {
+            <p class="notary-change__message" role="alert">
+              {{ 'notaries.change.error' | translate }}
+            </p>
+            <button type="button" class="notary-change__retry" (click)="change.retry()">
+              {{ 'notaries.association.retry' | translate }}
+            </button>
+          }
+          @default {
+            <p class="notary-change__message">
+              {{ 'notaries.change.unavailable' | translate }}
+            </p>
+          }
+        }
+      }
+    }
+  </section>
+}

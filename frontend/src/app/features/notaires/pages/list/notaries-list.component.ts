@@ -7,6 +7,9 @@ import { catchError, map, of, startWith, switchMap } from 'rxjs';
 import { NotaryDirectoryCardComponent } from '../../components/notary-directory-card/notary-directory-card.component';
 import { NotariesSearchFormComponent } from '../../components/notaries-search-form/notaries-search-form.component';
 
+import { NotaryChangeContextService } from '../../data-access/notary-change-context.service';
+import { NotaryChangeBannerComponent } from '../../components/notary-change-banner/notary-change-banner.component';
+
 import { PaginationComponent } from '../../../../shared/ui/pagination/pagination.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
@@ -18,7 +21,7 @@ import { INITIAL_NOTARY_DIRECTORY_STATE } from '../../models/notary-directory.mo
 
 import type { NotaryDirectoryState } from '../../models/notary-directory.model';
 
-import { NotariesApiService } from '../../data-acces/notaries-api.service';
+import { NotariesApiService } from '../../data-access/notaries-api.service';
 
 import {
   DEFAULT_NOTARY_SEARCH,
@@ -46,7 +49,9 @@ import type {
     LoadingStateComponent,
     EmptyStateComponent,
     AlertComponent,
+    NotaryChangeBannerComponent,
   ],
+  providers: [NotaryChangeContextService],
   templateUrl: './notaries-list.component.html',
   styleUrl: './notaries-list.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -55,6 +60,8 @@ export class NotariesListComponent {
   private readonly route = inject(ActivatedRoute);
 
   private readonly router = inject(Router);
+
+  readonly change = inject(NotaryChangeContextService);
 
   private readonly notariesApiService = inject(NotariesApiService);
 
@@ -145,7 +152,7 @@ export class NotariesListComponent {
   readonly filteredNotaries = computed(() => {
     const criteria = this.criteria();
 
-    let items = [...this.state().items];
+    let items = this.state().items.filter((notary) => this.change.canChoose(notary.id));
 
     if (isPostalCode(criteria.city)) {
       items = items.filter((notary) => notary.postalCode?.trim() === criteria.city);
@@ -239,7 +246,7 @@ export class NotariesListComponent {
   }
 
   openProfile(notaryId: string): void {
-    if (!notaryId.trim()) {
+    if (!notaryId.trim() || !this.change.canChoose(notaryId)) {
       return;
     }
 
@@ -253,6 +260,7 @@ export class NotariesListComponent {
 
     void this.router.navigate([], {
       relativeTo: this.route,
+      queryParamsHandling: 'merge',
       queryParams: {
         name: criteria.name || null,
         city: criteria.city || null,

@@ -305,6 +305,12 @@
       outline-offset: 2px;
     }
   }
+
+  &__change-banner {
+    display: block;
+    max-width: 1104px;
+    margin-bottom: 24px;
+  }
 }
 
 @media (max-width: 1000px) {

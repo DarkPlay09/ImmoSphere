@@ -18,6 +18,11 @@
       {{ notary()?.fullName || ('notaries.detail.title' | translate) }}
     </strong>
   </nav>
+  @if (change.active()) {
+    <app-notary-change-banner
+      class="notary-detail__change-banner"
+    />
+  }
   @if (state().status === 'loading') {
     <section class="notary-detail__panel notary-detail__message">
       <app-loading-state labelKey="notaries.detail.loading" />
@@ -100,8 +105,11 @@
             </div>
           }
           <app-action-button
-            labelKey="notaries.detail.choose"
+            [labelKey]="change.active()
+    ? 'notaries.change.choose'
+    : 'notaries.detail.choose'"
             [fullWidth]="true"
+            [disabled]="!change.canChoose(n.id)"
             (actionRequested)="openAssociation()"
           />
           <div class="notary-detail__secondary-actions">
@@ -274,7 +282,10 @@
           </div>
           <div class="notary-detail__association-actions">
             <app-action-button
-              labelKey="notaries.detail.chooseForFile"
+              [labelKey]="change.active()
+    ? 'notaries.change.choose'
+    : 'notaries.detail.chooseForFile'"
+              [disabled]="!change.canChoose(n.id)"
               (actionRequested)="openAssociation()"
             />
             <a routerLink="/faq">
@@ -374,15 +385,18 @@
       [receipt]="receipt"
       [fileRoute]="associationFileRoute()"
       [emailNotificationsEnabled]="associationEmailNotificationsEnabled()"
+      [changeMode]="change.active()"
       (closeRequested)="closeAssociation()"
     />
   } @else if (notary(); as n) {
     <app-notary-association-modal
       [notary]="n"
-      [filesState]="eligibleFilesState()"
+      [filesState]="associationFiles()"
       [sessionStatus]="authSession.status()"
       [contact]="authSession.user()"
-      [submissionEnabled]="associationSubmissionEnabled()"
+      [changeContext]="change.context()"
+      [submissionEnabled]="associationSubmissionEnabled()
+        && change.canChoose(n.id)"
       [submissionState]="associationSubmissionState()"
       (closeRequested)="closeAssociation()"
       (retryRequested)="retryEligibleFiles()"

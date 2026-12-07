@@ -1946,6 +1946,26 @@
         "viewFile": "View my file in the client area",
         "fileUnavailable": "Viewing the file is not available yet."
       }
+    },
+    "change": {
+      "title": "Change notary",
+      "currentNotary": "Current notary",
+      "newNotary": "New notary",
+      "choose": "Choose as new notary",
+      "accessNotice": "Your current notary will remain associated with the file until the new notary accepts.",
+      "verificationNotice": "{{current}} will retain access to your file until {{name}} accepts your request. If the request is declined or expires, your file will remain unchanged.",
+      "confirmation": "I confirm that I wish to request a change of notary to {{name}}.",
+      "loading": "Checking the property file...",
+      "unavailable": "Changing notary is not currently available for this file.",
+      "invalidFile": "The property file could not be found.",
+      "error": "Unable to verify whether the change is permitted.",
+      "blocked": {
+        "closed": "Changing notary is unavailable for a closed file.",
+        "pending": "A request is already awaiting confirmation.",
+        "forbidden": "Changing notary is not permitted for this file."
+      },
+      "successDescription": "Your request to change notary has been sent to {{name}}.",
+      "successNextStep": "Your current notary will only be replaced after the new notary accepts."
     }
   },
   "agencyManagement": {
