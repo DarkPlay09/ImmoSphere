@@ -239,22 +239,14 @@
       font-weight: 700;
       white-space: nowrap;
     }
+  }
 
-    select {
-      min-width: 0;
+  &__sort-control {
+    color: #1f1f24;
+    font-size: 12px;
+
+    > select {
       min-height: 20px;
-      padding: 0;
-      background: transparent;
-      border: 0;
-      color: #1f1f24;
-      font: inherit;
-      font-size: 12px;
-      cursor: pointer;
-
-      &:focus-visible {
-        outline: 2px solid #6c2d6b;
-        outline-offset: 2px;
-      }
 
       &:disabled {
         opacity: 0.65;
@@ -768,10 +760,10 @@
       justify-content: space-between;
       flex: 1;
       min-width: 0;
+    }
 
-      select {
-        max-width: 70%;
-      }
+    &__sort-control {
+      max-width: 70%;
     }
 
     &__map-wrapper {

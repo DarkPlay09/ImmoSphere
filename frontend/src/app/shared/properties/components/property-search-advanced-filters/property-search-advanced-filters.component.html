@@ -21,22 +21,15 @@
         Province
       </label>
 
-      <select
-        id="search-province"
-        formControlName="provinceId"
-      >
-
-        <option value="">
-          Toutes les provinces
-        </option>
-
-        @for (province of options().provinces; track province.id) {
-          <option [value]="province.id">
-            {{ province.libelle }}
-          </option>
-        }
-
-      </select>
+      <span class="advanced-filters__select ui-select">
+        <select id="search-province" formControlName="provinceId">
+          <option value="">Toutes les provinces</option>
+          @for (province of options().provinces; track province.id) {
+            <option [value]="province.id">{{ province.libelle }}</option>
+          }
+        </select>
+        <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
+      </span>
 
     </div>
 
@@ -46,22 +39,15 @@
         État du bien
       </label>
 
-      <select
-        id="search-etat"
-        formControlName="etatId"
-      >
-
-        <option value="">
-          Tous les états
-        </option>
-
-        @for (etat of options().etats; track etat.id) {
-          <option [value]="etat.id">
-            {{ etat.libelle }}
-          </option>
-        }
-
-      </select>
+      <span class="advanced-filters__select ui-select">
+        <select id="search-etat" formControlName="etatId">
+          <option value="">Tous les états</option>
+          @for (etat of options().etats; track etat.id) {
+            <option [value]="etat.id">{{ etat.libelle }}</option>
+          }
+        </select>
+        <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
+      </span>
 
     </div>
 
