@@ -130,12 +130,17 @@
                 <p>{{ 'publishProperty.presentationStep.photos.subtitle' | translate }}</p>
               </div>
             </div>
-            <small>{{ photos().length }} / {{ maxPhotos }}</small>
+            <small>
+              {{
+                'publishProperty.presentationStep.photos.quota'
+                  | translate: { count: regularPhotoCount(), max: maxPhotos }
+              }}
+            </small>
           </div>
 
           <label
             class="drop-zone"
-            [class.drop-zone--disabled]="uploadingPhotos() || photos().length >= maxPhotos"
+            [class.drop-zone--disabled]="uploadingPhotos() || regularPhotoCount() >= maxPhotos"
             (dragover)="$event.preventDefault()"
             (drop)="onPhotoDrop($event)"
           >
@@ -144,7 +149,7 @@
               multiple
               accept="image/jpeg,image/png,image/webp"
               (change)="onPhotoInput($event)"
-              [disabled]="uploadingPhotos() || photos().length >= maxPhotos"
+              [disabled]="uploadingPhotos() || regularPhotoCount() >= maxPhotos"
             />
             <span class="drop-zone__icon material-symbols-outlined" aria-hidden="true"
               >add_a_photo</span
@@ -189,10 +194,28 @@
                     </button>
                   }
                   <span class="media-card__order">{{ index + 1 }}/{{ photos().length }}</span>
-                  <span class="media-card__label">{{
+                  @if (photo.estRetoucheeParIa) {
+                    <span class="media-card__virtual">
+                      {{ 'propertyDetail.gallery.virtualStaging' | translate }}
+                    </span>
+                  }
+                  <span class="media-card__label" [class.media-card__label--editable]="canEditPhotos()">{{
                     photo.texteAlternatif ||
                       ('publishProperty.presentationStep.photos.photo' | translate)
                   }}</span>
+                  @if (canEditPhotos()) {
+                    <button
+                      #editPhotoButton
+                      type="button"
+                      class="icon-action icon-action--edit"
+                      aria-haspopup="dialog"
+                      [attr.aria-label]="'publishProperty.photoEditor.open' | translate"
+                      [title]="'publishProperty.photoEditor.open' | translate"
+                      (click)="openPhotoEditor(photo, editPhotoButton)"
+                    >
+                      <span class="material-symbols-outlined" aria-hidden="true">auto_fix_high</span>
+                    </button>
+                  }
                   <button
                     type="button"
                     class="icon-action"
@@ -339,3 +362,13 @@
     }
   </div>
 </main>
+
+@if (photoEditor(); as editor) {
+  <app-property-photo-editor
+    [bienId]="editor.bienId"
+    [photo]="editor.photo"
+    [originalUrl]="photoUrl(editor.photo)"
+    (closed)="closePhotoEditor()"
+    (accepted)="onPhotoEditAccepted($event)"
+  />
+}

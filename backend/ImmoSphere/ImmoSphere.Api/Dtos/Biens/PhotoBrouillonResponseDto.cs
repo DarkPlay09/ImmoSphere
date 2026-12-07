@@ -4,5 +4,6 @@ public sealed record PhotoBrouillonResponseDto(
     int Id,
     string Chemin,
     int Ordre,
-    string TexteAlternatif
+    string TexteAlternatif,
+    bool EstRetoucheeParIa = false
 );

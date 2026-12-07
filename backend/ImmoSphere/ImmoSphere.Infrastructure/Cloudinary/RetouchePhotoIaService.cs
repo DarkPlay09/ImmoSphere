@@ -1,0 +1,260 @@
+using System.Net;
+using System.Text.Json;
+using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Services.Interfaces;
+using ImmoSphere.Infrastructure.Persistence;
+using ImmoSphere.Infrastructure.Persistence.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+
+namespace ImmoSphere.Infrastructure.Cloudinary;
+
+public sealed record SuiviRetouchePhotoIa(
+    Guid Id, StatutRetouchePhotoIa Statut, DateTimeOffset? ApercuExpireLeUtc, int? PhotoAccepteeId);
+
+public sealed class RetouchePhotoIaException(HttpStatusCode status, string code, string message)
+    : Exception(message)
+{
+    public HttpStatusCode Status { get; } = status;
+    public string Code { get; } = code;
+}
+
+public sealed class RetouchePhotoIaService(
+    ApplicationDbContext db,
+    CloudinaryImageEditor cloudinary,
+    IBienPhotoService photos,
+    IPhotoStorage storage,
+    TimeProvider clock,
+    ILogger<RetouchePhotoIaService> logger)
+{
+    public async Task<SuiviRetouchePhotoIa> StartAsync(
+        string identity, int bienId, int photoId, string prompt, CancellationToken cancellationToken)
+    {
+        bool sourceExiste = await db.Images.AsNoTracking().AnyAsync(photo => photo.Id == photoId
+            && photo.BienId == bienId && photo.Bien != null
+            && photo.Bien.StatutPublication == StatutAnnonce.Brouillon
+            && photo.Bien.Annonceur.IdentityUserId == identity, cancellationToken);
+        if (!sourceExiste)
+        {
+            throw Introuvable();
+        }
+
+        var retouche = new RetouchePhotoIaEntity
+        {
+            PhotoSourceId = photoId,
+            CreeLeUtc = clock.GetUtcNow()
+        };
+        db.RetouchesPhotoIa.Add(retouche);
+        await db.SaveChangesAsync(cancellationToken);
+
+        try
+        {
+            retouche.CloudinaryAssetSourceId = await cloudinary.UploadDraftPhotoAsync(
+                identity, bienId, photoId, cancellationToken) ?? throw Introuvable();
+            await db.SaveChangesAsync(CancellationToken.None);
+
+            const string preservation = """
+                Garde le cadrage et la perspective. Préserve l’architecture et les éléments fixes du bien :
+                murs, ouvertures, portes, fenêtres, volumes et cheminée. Limite les changements à la décoration.
+                """;
+            retouche.CloudinaryTacheId = await cloudinary.StartEditAsync(
+                retouche.CloudinaryAssetSourceId, $"{prompt.Trim()}\n\n{preservation}", cancellationToken);
+            await db.SaveChangesAsync(CancellationToken.None);
+            return ToSuivi(retouche);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or IOException or InvalidDataException or JsonException
+            or OperationCanceledException or RetouchePhotoIaException
+            or Microsoft.Extensions.Options.OptionsValidationException)
+        {
+            retouche.Statut = StatutRetouchePhotoIa.Echouee;
+            await db.SaveChangesAsync(CancellationToken.None);
+            // Une réponse 4xx de la génération confirme que Cloudinary n’a pas lancé cette tâche.
+            if (ex is HttpRequestException { StatusCode: >= HttpStatusCode.BadRequest and < HttpStatusCode.InternalServerError })
+            {
+                await NettoyerSourceAsync(retouche, CancellationToken.None);
+            }
+
+            throw;
+        }
+    }
+
+    public async Task<SuiviRetouchePhotoIa> GetAsync(
+        string identity, int bienId, int photoId, Guid id, CancellationToken cancellationToken)
+    {
+        RetouchePhotoIaEntity retouche = await GetOwnedAsync(identity, bienId, photoId, id, cancellationToken);
+        if (retouche.CloudinaryTacheId is not null &&
+            retouche.Statut is StatutRetouchePhotoIa.EnAttente or StatutRetouchePhotoIa.EnCours)
+        {
+            CloudinaryImageTask task = await cloudinary.GetTaskAsync(retouche.CloudinaryTacheId, cancellationToken);
+            StatutRetouchePhotoIa statut = task.Status switch
+            {
+                "pending" => StatutRetouchePhotoIa.EnAttente,
+                "processing" => StatutRetouchePhotoIa.EnCours,
+                "completed" => StatutRetouchePhotoIa.Terminee,
+                "failed" => StatutRetouchePhotoIa.Echouee,
+                _ => throw new InvalidDataException("État de tâche Cloudinary inconnu.")
+            };
+            DateTimeOffset? expiration = task.ExpiresAt?.ToUniversalTime();
+            await db.RetouchesPhotoIa.Where(r => r.Id == id && (r.Statut == StatutRetouchePhotoIa.EnAttente
+                || (r.Statut == StatutRetouchePhotoIa.EnCours && statut != StatutRetouchePhotoIa.EnAttente)))
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(r => r.Statut, statut)
+                    .SetProperty(r => r.ApercuExpireLeUtc, expiration), cancellationToken);
+            retouche = await GetOwnedAsync(identity, bienId, photoId, id, cancellationToken);
+        }
+
+        if (retouche.CloudinaryTacheId is not null &&
+            retouche.Statut is StatutRetouchePhotoIa.Terminee or StatutRetouchePhotoIa.Echouee or StatutRetouchePhotoIa.Acceptee)
+        {
+            await NettoyerSourceAsync(retouche, cancellationToken);
+        }
+
+        return ToSuivi(retouche);
+    }
+
+    public async Task<CloudinaryPreview> GetPreviewAsync(
+        string identity, int bienId, int photoId, Guid id, CancellationToken cancellationToken)
+    {
+        var retouche = await GetOwnedAsync(identity, bienId, photoId, id, cancellationToken);
+        return await TelechargerApercuAsync(retouche, cancellationToken);
+    }
+
+    public async Task<PhotoBrouillon> AcceptAsync(
+        string identity, int bienId, int photoId, Guid id, CancellationToken cancellationToken)
+    {
+        var retouche = await GetOwnedAsync(identity, bienId, photoId, id, cancellationToken);
+        if (PhotoDejaAcceptee(retouche) is { } existing)
+        {
+            return existing;
+        }
+
+        CloudinaryPreview preview = await TelechargerApercuAsync(retouche, cancellationToken);
+
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        // Sérialise les acceptations d’un même bien avant de revérifier l’état.
+        await db.Database.SqlQuery<int>(
+            $"SELECT id_bien AS \"Value\" FROM bien WHERE id_bien = {bienId} FOR NO KEY UPDATE")
+            .ToListAsync(cancellationToken);
+        await db.Database.SqlQuery<int>(
+            $"SELECT id_image AS \"Value\" FROM image WHERE id_image = {photoId} AND id_bien = {bienId} FOR KEY SHARE")
+            .ToListAsync(cancellationToken);
+        retouche = await GetOwnedAsync(identity, bienId, photoId, id, cancellationToken, tracked: true);
+        if (PhotoDejaAcceptee(retouche) is { } accepted)
+        {
+            return accepted;
+        }
+
+        VerifierApercu(retouche);
+        string texteSource = retouche.PhotoSource!.TexteAlternatif;
+        string texteAlternatif = string.IsNullOrWhiteSpace(texteSource)
+            ? "Mise en scène virtuelle"
+            : $"Mise en scène virtuelle — {texteSource}";
+        ResultatAjoutPhotoBrouillon result = await photos.AddAsync(identity, bienId, preview.Content,
+            preview.ContentType, texteAlternatif, cancellationToken, estRetoucheeParIa: true);
+        PhotoBrouillon nouvelle = result.Statut switch
+        {
+            StatutAjoutPhotoBrouillon.Ajoutee when result.Photo is not null => result.Photo,
+            StatutAjoutPhotoBrouillon.BrouillonIntrouvable => throw Introuvable(),
+            _ => throw new InvalidDataException("Impossible d’enregistrer l’aperçu en tant que photo.")
+        };
+
+        retouche.PhotoAccepteeId = nouvelle.Id;
+        retouche.Statut = StatutRetouchePhotoIa.Acceptee;
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch
+        {
+            await storage.DeleteAsync(nouvelle.Chemin, CancellationToken.None);
+            throw;
+        }
+
+        await transaction.CommitAsync(CancellationToken.None);
+        return nouvelle;
+    }
+
+    private async Task<RetouchePhotoIaEntity> GetOwnedAsync(
+        string identity, int bienId, int photoId, Guid id, CancellationToken cancellationToken,
+        bool tracked = false)
+    {
+        var query = db.RetouchesPhotoIa.Include(r => r.PhotoSource).Include(r => r.PhotoAcceptee)
+            .Where(r => r.Id == id && r.PhotoSourceId == photoId && r.PhotoSource != null
+                && r.PhotoSource.BienId == bienId && r.PhotoSource.Bien != null
+                && r.PhotoSource.Bien.StatutPublication == StatutAnnonce.Brouillon
+                && r.PhotoSource.Bien.Annonceur.IdentityUserId == identity);
+        return await (tracked ? query : query.AsNoTracking()).SingleOrDefaultAsync(cancellationToken)
+            ?? throw Introuvable();
+    }
+
+    private async Task<CloudinaryPreview> TelechargerApercuAsync(
+        RetouchePhotoIaEntity retouche, CancellationToken cancellationToken)
+    {
+        VerifierApercu(retouche);
+        var task = await cloudinary.GetTaskAsync(retouche.CloudinaryTacheId!, cancellationToken);
+        if (task.Status != "completed" || task.ExpiresAt is null || task.ExpiresAt <= clock.GetUtcNow())
+        {
+            throw ApercuExpire();
+        }
+
+        return await cloudinary.DownloadPreviewAsync(task, cancellationToken);
+    }
+
+    private void VerifierApercu(RetouchePhotoIaEntity retouche)
+    {
+        if (retouche.Statut != StatutRetouchePhotoIa.Terminee || retouche.CloudinaryTacheId is null)
+        {
+            throw new RetouchePhotoIaException(HttpStatusCode.Conflict, "preview_unavailable",
+                "Aucun aperçu prêt à être utilisé.");
+        }
+
+        if (retouche.ApercuExpireLeUtc is null || retouche.ApercuExpireLeUtc <= clock.GetUtcNow())
+        {
+            throw ApercuExpire();
+        }
+    }
+
+    private async Task NettoyerSourceAsync(RetouchePhotoIaEntity retouche, CancellationToken cancellationToken)
+    {
+        if (retouche.CloudinaryAssetSourceId is not { } assetId)
+        {
+            return;
+        }
+
+        try
+        {
+            await cloudinary.DeleteSourceAsync(assetId, cancellationToken);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or IOException or InvalidDataException or JsonException
+            || ex is OperationCanceledException && !cancellationToken.IsCancellationRequested)
+        {
+            logger.LogWarning("Nettoyage Cloudinary à réessayer pour la retouche {RetoucheId}.", retouche.Id);
+            return;
+        }
+
+        await db.RetouchesPhotoIa.Where(r => r.Id == retouche.Id && r.CloudinaryAssetSourceId == assetId)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(r => r.CloudinaryAssetSourceId, (string?)null),
+                cancellationToken);
+    }
+
+    private static PhotoBrouillon? PhotoDejaAcceptee(RetouchePhotoIaEntity retouche)
+    {
+        if (retouche.Statut != StatutRetouchePhotoIa.Acceptee)
+        {
+            return null;
+        }
+
+        ImageEntity photo = retouche.PhotoAcceptee ?? throw new RetouchePhotoIaException(
+            HttpStatusCode.Gone, "accepted_photo_deleted", "La variante acceptée a été supprimée.");
+        return new PhotoBrouillon(photo.Id, photo.Chemin, photo.Ordre, photo.TexteAlternatif, photo.EstRetoucheeParIa);
+    }
+
+    private static SuiviRetouchePhotoIa ToSuivi(RetouchePhotoIaEntity retouche) =>
+        new(retouche.Id, retouche.Statut, retouche.ApercuExpireLeUtc, retouche.PhotoAccepteeId);
+
+    private static RetouchePhotoIaException Introuvable() => new(HttpStatusCode.NotFound,
+        "draft_photo_or_edit_not_found", "La photo ou la retouche de ce brouillon est introuvable.");
+
+    private static RetouchePhotoIaException ApercuExpire() => new(HttpStatusCode.Gone,
+        "preview_expired", "L’aperçu a expiré. Lance une nouvelle génération.");
+}

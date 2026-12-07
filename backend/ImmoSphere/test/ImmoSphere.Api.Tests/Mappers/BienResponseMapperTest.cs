@@ -34,12 +34,15 @@ public sealed class BienResponseMapperTest
         Assert.AreEqual(0, response.Images[0].Ordre);
         Assert.AreEqual("Façade principale", response.Images[0].TexteAlternatif);
         Assert.AreEqual("/images/properties/demo/interieur.png", response.Images[1].Url);
+        Assert.IsFalse(response.Images[0].EstRetoucheeParIa);
+        Assert.IsTrue(response.Images[1].EstRetoucheeParIa);
         Assert.AreEqual(2, response.Vues360.Count);
         Assert.AreEqual("Séjour", response.Vues360[0].Libelle);
         Assert.AreEqual("/images/properties/demo/360/sejour.jpg", response.Vues360[0].Url);
         Assert.AreEqual(0, response.Vues360[0].Ordre);
         Assert.AreEqual("Vue panoramique du séjour", response.Vues360[0].TexteAlternatif);
         Assert.AreEqual("Cuisine", response.Vues360[1].Libelle);
+        Assert.AreEqual(0, response.CouvertureInternet.Count);
         Assert.AreEqual(7, response.NombreFavoris);
         CollectionAssert.AreEqual(
             new[] { "Proche des transports", "Quartier calme" },
@@ -72,6 +75,20 @@ public sealed class BienResponseMapperTest
         Assert.IsTrue(response.Equipements.Ascenseur);
         Assert.IsFalse(response.Equipements.Piscine);
         Assert.IsTrue(response.Equipements.Cheminee);
+    }
+
+    [TestMethod]
+    public void DetailResponseShouldExposeNumericSpeedsAndPreserveUnknownBounds()
+    {
+        var bien = CompleteBien();
+        var verifiedAt = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
+        bien.CouvertureInternet = [new CouvertureInternetBien("VOO / Orange", "HFC", "DOCSIS", 30m, 100m, 25.5m, null, verifiedAt)];
+
+        BienDetailResponseDto response = BienResponseMapper.ToDetailResponseDto(bien);
+
+        Assert.AreEqual(1, response.CouvertureInternet.Count);
+        Assert.AreEqual(new CouvertureInternetBienResponseDto("VOO / Orange", "HFC", "DOCSIS", 30m, 100m, 25.5m, null, verifiedAt),
+            response.CouvertureInternet[0]);
     }
 
     [TestMethod]
@@ -122,7 +139,8 @@ public sealed class BienResponseMapperTest
                 new ImageBien(
                     "/images/properties/demo/interieur.png",
                     1,
-                    "Pièce de vie"),
+                    "Pièce de vie",
+                    EstRetoucheeParIa: true),
                 new ImageBien(
                     "/images/properties/demo/maison.png",
                     0,

@@ -15,7 +15,8 @@ public interface IBienPhotoService
         ReadOnlyMemory<byte> content,
         string contentType,
         string alternativeText,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken,
+        bool estRetoucheeParIa = false);
 
     Task<bool> DeleteAsync(
         string identityUserId,

@@ -30,6 +30,61 @@
     "closeMenu": "Close navigation menu"
   },
   "publishProperty": {
+    "photoEditor": {
+      "title": "ImmoSphere Studio",
+      "comparison": "Review your edit",
+      "open": "Edit this photo with AI",
+      "reference": "Reference photo",
+      "mode": "Editing mode",
+      "guided": "Guided",
+      "advanced": "Advanced",
+      "action": "Edit action",
+      "room": "Room type",
+      "style": "Preferred style",
+      "instructions": "Additional instructions (optional)",
+      "prompt": "Describe your changes",
+      "target": "Object or surface to edit",
+      "replacement": "New object",
+      "color": "New color",
+      "architecture": "The instructions ask to preserve the room’s walls, doors, windows, and proportions.",
+      "reviewHint": "Check that the architecture matches the original. Adding the edit also keeps the original photo in the gallery.",
+      "close": "Cancel",
+      "generate": "Generate preview",
+      "generating": "Generating preview…",
+      "resume": "Resume checking",
+      "original": "Original",
+      "preview": "Preview",
+      "adjust": "Adjust edit",
+      "accept": "Add to listing",
+      "saving": "Adding to listing…",
+      "generationError": "The preview could not be loaded. You can try again.",
+      "saveError": "The edited photo could not be added. You can try again.",
+      "expired": "The preview has expired. Generate a new one to add it.",
+      "rateLimit": "Too many edit requests. Try again shortly.",
+      "actions": {
+        "amenager": "Furnish",
+        "supprimer": "Remove",
+        "remplacer": "Replace",
+        "recolorer": "Recolor",
+        "renover": "Renovate",
+        "ameliorer": "Enhance"
+      },
+      "rooms": {
+        "salon": "Living room",
+        "cuisine": "Kitchen",
+        "chambre": "Bedroom",
+        "salle-de-bain": "Bathroom",
+        "bureau": "Office"
+      },
+      "styles": {
+        "moderne": "Modern",
+        "scandinave": "Scandinavian",
+        "industriel": "Industrial",
+        "minimaliste": "Minimalist",
+        "classique": "Classic",
+        "contemporain": "Contemporary"
+      }
+    },
     "progress": {
       "label": "Publication steps",
       "property": "Property",
@@ -258,6 +313,7 @@
       },
       "photos": {
         "title": "Property photos",
+        "quota": "{{count}} / {{max}} non-AI photos",
         "subtitle": "Add representative photos of your property (at least 1 photo is required to publish).",
         "add": "+ Add photos",
         "uploading": "Uploading...",
@@ -289,7 +345,7 @@
       "errors": {
         "required": "This field is required.",
         "description": "The description must contain at least 20 characters.",
-        "photoLimit": "You can add up to 20 photos.",
+        "photoLimit": "You can add up to 20 non-AI photos.",
         "photoFormat": "Photos must be JPG, PNG or WebP files.",
         "photoSize": "Each photo must be no larger than 10 MB.",
         "tourFormat": "The 360° view must be a JPG, PNG or WebP image.",
@@ -848,8 +904,19 @@
       "mapPlaceholder": "Neighbourhood map area"
     },
     "connectivity": {
-      "title": "Connectivity & High-speed Internet",
-      "description": "Fibre and internet coverage information for the property will be displayed here."
+      "title": "Internet connectivity and speeds",
+      "operator": "Provider",
+      "download": "Download speed",
+      "upload": "Upload speed",
+      "technology": "Technology",
+      "fiber": "Fibre",
+      "range": "{{min}} to {{max}} Mbit/s",
+      "speed": "{{value}} Mbit/s",
+      "atLeast": "From {{value}} Mbit/s",
+      "upTo": "Up to {{value}} Mbit/s",
+      "unknown": "Unavailable",
+      "note": "Estimated speeds at this address. Actual speeds may vary by plan.",
+      "empty": "No estimated internet speed is available for this property."
     },
     "energyCertificate": {
       "title": "Energy certificate (Walloon PEB)",
@@ -868,6 +935,7 @@
       "title": "Recent buyer reviews"
     },
     "gallery": {
+      "virtualStaging": "Virtual staging",
       "label": "Property photos",
       "photoCountOne": "{{count}} photo",
       "photoCount": "{{count}} photos",

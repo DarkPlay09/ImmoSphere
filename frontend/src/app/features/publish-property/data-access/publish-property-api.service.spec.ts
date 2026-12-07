@@ -130,6 +130,32 @@ describe('PublishPropertyApiService', () => {
     });
   });
 
+  it('lance, consulte et accepte la retouche d’une photo du brouillon', () => {
+    const url = `${environment.apiUrl}/api/biens/42/brouillon/photos/3/retouches-ia`;
+    const body = { mode: 'avance', prompt: 'Remplace le tapis par un tapis beige.' } as const;
+    const status = { id: 'retouche-1', statut: 'EnAttente' };
+
+    service.startPhotoEdit(42, 3, body).subscribe();
+    const start = httpMock.expectOne({ method: 'POST', url });
+    expect(start.request.body).toEqual(body);
+    expect(start.request.withCredentials).toBe(environment.authSessionCookiesEnabled);
+    start.flush(status);
+
+    service.getPhotoEdit(42, 3, status.id).subscribe();
+    httpMock.expectOne({ method: 'GET', url: `${url}/${status.id}` }).flush(status);
+
+    service.getPhotoEditPreview(42, 3, status.id).subscribe();
+    const preview = httpMock.expectOne({ method: 'GET', url: `${url}/${status.id}/apercu` });
+    expect(preview.request.responseType).toBe('blob');
+    expect(preview.request.withCredentials).toBe(environment.authSessionCookiesEnabled);
+    preview.flush(new Blob([], { type: 'image/webp' }));
+
+    service.acceptPhotoEdit(42, 3, status.id).subscribe();
+    const accept = httpMock.expectOne({ method: 'POST', url: `${url}/${status.id}/accepter` });
+    expect(accept.request.withCredentials).toBe(environment.authSessionCookiesEnabled);
+    accept.flush({ id: 4, chemin: '/photos/variante.webp', ordre: 1, estRetoucheeParIa: true });
+  });
+
   it('gère la photo principale, l’ordre et la suppression', () => {
     service.setMainPhoto(42, 3).subscribe();
     const mainRequest = httpMock.expectOne(

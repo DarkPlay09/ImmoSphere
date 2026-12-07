@@ -64,6 +64,10 @@ public class RechercheBiensQueryDto
 
     public decimal? SurfaceMax { get; init; }
 
+    [Range(typeof(decimal), "0", "79228162514264337593543950335",
+        ErrorMessage = "Le débit Internet minimal doit être positif ou nul.")]
+    public decimal? DebitInternetMinMbps { get; init; }
+
 
     // ========================================
     // PIÈCES
