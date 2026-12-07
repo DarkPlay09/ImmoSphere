@@ -1,42 +1,99 @@
+// Même famille, mêmes jetons et même bouton principal que les composants partagés (`app-empty-state`,
+// `app-action-button`) : la page reste cohérente avec le reste du site.
 .access-denied {
-  display: grid;
-  gap: 12px;
+  display: flex;
+  box-sizing: border-box;
   max-width: 560px;
   margin: 64px auto;
-  padding: 32px;
-  border-radius: 12px;
-  background: #ffffff;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
-  color: #1b1b20;
+  padding: 40px 32px;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid var(--management-border, #eae7ee);
+  border-radius: var(--management-radius-lg, 12px);
+  background: var(--management-surface, #ffffff);
+  box-shadow: var(--management-shadow, 0 1px 8px rgba(42, 19, 42, 0.04));
+  color: var(--management-text, #1b1b20);
+  font-family: Manrope, Inter, sans-serif;
   text-align: center;
 
-  h1 {
-    margin: 0;
-    color: #521453;
-    font-size: 20px;
-    line-height: 28px;
+  &__icon {
+    display: block;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--management-radius-lg, 12px);
+    background-color: var(--management-surface-alt, #f1e8f4);
+    background-image: url('/icons/agency-management/lock.svg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 20px 26px;
   }
 
-  p {
+  &__title {
     margin: 0;
-    color: #4f434c;
-    font-size: 16px;
-    line-height: 26px;
+    color: var(--management-primary, #521453);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 30px;
+  }
+
+  &__message {
+    max-width: 440px;
+    margin: 0;
+    color: var(--management-muted, #4f434c);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 24px;
   }
 
   &__home {
-    justify-self: center;
-    padding: 10px 20px;
-    border-radius: 8px;
-    background: #521453;
+    display: inline-flex;
+    box-sizing: border-box;
+    min-height: 40px;
+    margin-top: 8px;
+    padding: 10px 16px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--management-primary, #521453);
+    border-radius: var(--management-radius-md, 8px);
+    background: var(--management-primary, #521453);
     color: #ffffff;
     font-size: 13px;
     font-weight: 600;
+    line-height: 18px;
     text-decoration: none;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+
+    &:hover {
+      border-color: #6c2d6b;
+      background: #6c2d6b;
+    }
+
+    &:active {
+      border-color: #421043;
+      background: #421043;
+    }
 
     &:focus-visible {
-      outline: 2px solid #521453;
+      outline: 2px solid var(--management-primary, #521453);
       outline-offset: 2px;
     }
+  }
+
+  &__home-icon {
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    mask: url('/icons/management/back-to-site.svg') center / contain no-repeat;
+  }
+}
+
+@media (max-width: 600px) {
+  .access-denied {
+    margin: 32px 16px;
+    padding: 32px 20px;
   }
 }
