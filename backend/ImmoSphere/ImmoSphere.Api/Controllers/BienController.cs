@@ -277,6 +277,12 @@ public class BienController : ControllerBase
                     code = "invalid_advertisement_state",
                     message = "L’annonce ne peut pas être publiée dans cet état."
                 }),
+                // Même code que le quota de création : le front affiche la limite de la formule.
+                StatutPublicationAnnonce.QuotaAtteint => Conflict(new
+                {
+                    code = "advertisement_quota_reached",
+                    limite = result.Limite
+                }),
                 _ => throw new InvalidOperationException(
                     "Résultat de publication inattendu.")
             };
