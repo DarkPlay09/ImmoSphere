@@ -49,6 +49,7 @@ internal static class AgenceMapper
             Mail = Vide(ligne.Mail),
             SiteWeb = Vide(ligne.LienPlateforme),
             Bce = Vide(ligne.Bce),
+            AnneeFondation = ligne.AnneeFondation,
 
             Tags = specifications
                 .Where(s => !Cles.Contains(s.Titre.Trim()))

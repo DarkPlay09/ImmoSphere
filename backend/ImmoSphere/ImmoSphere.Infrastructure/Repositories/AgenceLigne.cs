@@ -18,6 +18,7 @@ internal sealed class AgenceLigne
     public string? Mail { get; init; }
     public string? LienPlateforme { get; init; }
     public string? Bce { get; init; }
+    public int? AnneeFondation { get; init; }
 
     public List<SpecificationLigne> Specifications { get; init; } = new();
 

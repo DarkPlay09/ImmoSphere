@@ -25,8 +25,8 @@ export class AgenceHeaderComponent {
   readonly initial = computed(() => this.agence().name.charAt(0).toUpperCase());
 
   readonly hasBadges = computed(() => {
-    const { ipiNumber, federiaMember, bce } = this.agence();
-    return Boolean(ipiNumber || federiaMember || bce);
+    const { ipiNumber, federiaMember, bce, foundedYear } = this.agence();
+    return Boolean(ipiNumber || federiaMember || bce || foundedYear);
   });
 
   /** Favori local, comme sur la carte d'un bien : non persisté tant que les favoris ne sont pas branchés. */

@@ -681,6 +681,7 @@
       "ipiNumber": "IPI licence No. {{number}}",
       "federia": "Federia member",
       "bce": "CBE: {{bce}}",
+      "foundedIn": "Founded in {{year}}",
       "country": "Belgium",
       "contactAgency": "Contact the agency",
       "address": "Head office & reception",

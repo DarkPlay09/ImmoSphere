@@ -35,6 +35,11 @@
                 {{ 'agences.detail.bce' | translate: { bce } }}
               </li>
             }
+            @if (agence().foundedYear; as year) {
+              <li class="agence-header__badge agence-header__badge--founded">
+                {{ 'agences.detail.foundedIn' | translate: { year } }}
+              </li>
+            }
           </ul>
         }
 

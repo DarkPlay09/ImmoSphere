@@ -163,6 +163,7 @@ public class AgenceRepository : IAgenceRepository
             Mail = a.Mail,
             LienPlateforme = a.LienPlateforme,
             Bce = a.Bce,
+            AnneeFondation = a.AnneeFondation,
 
             Specifications = a.Specifications
                 .OrderBy(s => s.SpecificationId)

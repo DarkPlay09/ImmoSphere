@@ -97,6 +97,25 @@ describe('AgencyInformationPageComponent', () => {
     expect(TestBed.inject(AgencyProfileStore).profile()?.name).toBe('Immo Meuse Liège');
   });
 
+  // B5 : l'année de fondation est facultative.
+  it('enregistre sans année de fondation et l’envoie à null', () => {
+    type('agency-founded-year', '');
+    click('.agency-information__button--save');
+
+    expect(element().querySelector('#agency-founded-year-error')).toBeNull();
+    const request = api.updateProfile.mock.calls[0][0] as AgencyProfileRequest;
+    expect(request.foundedYear).toBeNull();
+  });
+
+  it('refuse une année de fondation antérieure à 1800 sans rien envoyer', () => {
+    type('agency-founded-year', '1799');
+    click('.agency-information__button--save');
+
+    expect(element().querySelector('#agency-founded-year-error')).not.toBeNull();
+    expect(input('agency-founded-year').getAttribute('aria-invalid')).toBe('true');
+    expect(api.updateProfile).not.toHaveBeenCalled();
+  });
+
   it('affiche l’erreur de l’API sous le champ concerné et conserve la saisie', () => {
     api.updateProfile.mockReturnValue(
       throwError(() => new HttpErrorResponse({ status: 400, error: { code: 'AGENCE_PHONE_INVALID' } })),

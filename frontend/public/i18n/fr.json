@@ -685,6 +685,7 @@
       "ipiNumber": "Agréée IPI N° {{number}}",
       "federia": "Membre Federia",
       "bce": "BCE : {{bce}}",
+      "foundedIn": "Fondée en {{year}}",
       "country": "Belgique",
       "contactAgency": "Contacter l’agence",
       "address": "Siège & accueil",

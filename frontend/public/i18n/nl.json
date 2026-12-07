@@ -680,6 +680,7 @@
       "ipiNumber": "BIV-erkend nr. {{number}}",
       "federia": "Lid van Federia",
       "bce": "KBO: {{bce}}",
+      "foundedIn": "Opgericht in {{year}}",
       "country": "België",
       "contactAgency": "Kantoor contacteren",
       "address": "Hoofdkantoor & onthaal",

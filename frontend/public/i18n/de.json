@@ -681,6 +681,7 @@
       "ipiNumber": "IPI-Zulassung Nr. {{number}}",
       "federia": "Federia-Mitglied",
       "bce": "ZDU: {{bce}}",
+      "foundedIn": "Gegründet {{year}}",
       "country": "Belgien",
       "contactAgency": "Agentur kontaktieren",
       "address": "Hauptsitz & Empfang",

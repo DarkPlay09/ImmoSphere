@@ -47,7 +47,8 @@ public static partial class ProfilAgenceValidator
         Exiger(profil.Nom.Length > 0, RegleProfilAgence.NomRequis, "Le nom de l'agence est obligatoire.");
         Exiger(profil.Nom.Length <= LongueurMaxNom, RegleProfilAgence.NomTropLong, "Le nom de l'agence est trop long.");
         ExigerCode(profil.FormeJuridique, FormesJuridiques);
-        Exiger(profil.AnneeFondation is null or >= AnneeFondationMin && profil.AnneeFondation <= anneeCourante,
+        // Champ facultatif : la plausibilité n'est vérifiée que si une année est renseignée.
+        Exiger(profil.AnneeFondation is not { } annee || (annee >= AnneeFondationMin && annee <= anneeCourante),
             RegleProfilAgence.AnneeFondationInvalide, "L'année de fondation n'est pas plausible.");
     }
 

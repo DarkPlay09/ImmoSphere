@@ -24,6 +24,7 @@ public static class AgenceDtoMapper
             Email = agence.Mail,
             Website = agence.SiteWeb,
             Bce = agence.Bce,
+            FoundedYear = agence.AnneeFondation,
             Tags = agence.Tags.ToList(),
             Specifications = new AgenceSpecificationsDto
             {
