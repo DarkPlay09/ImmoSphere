@@ -18,9 +18,33 @@ public interface IBienCouvertureInternetRepository
 public sealed partial class BienCouvertureInternetRepository(ApplicationDbContext context)
     : IBienCouvertureInternetRepository
 {
-    public async Task<bool> EnregistrerAsync(
+    public Task<bool> EnregistrerAsync(
         string identityUserId, BrouillonBienDetail brouillon, IReadOnlyList<FixedInternetCoverage> couverture,
         DateTimeOffset verifieLeUtc, CancellationToken cancellationToken)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(identityUserId);
+        return EnregistrerAsync(
+            new AdresseCouvertureBien(brouillon.Id, brouillon.Rue, brouillon.Numero, brouillon.Boite,
+                brouillon.CodePostal, brouillon.Localite),
+            identityUserId, couverture, verifieLeUtc, cancellationToken);
+    }
+
+    internal IQueryable<AdresseCouvertureBien> AnnoncesACompleter(int apresId) => context.Biens
+        .AsNoTracking()
+        .Where(b => b.Id > apresId && b.StatutPublication == StatutAnnonce.Publiee
+            && !b.CouverturesInternet.Any())
+        .OrderBy(b => b.Id)
+        .Select(b => new AdresseCouvertureBien(b.Id, b.Rue, b.Numero, b.Boite, b.CodePostal, b.Localite));
+
+    internal Task<bool> CompleterAnnoncePublieeAsync(
+        AdresseCouvertureBien adresse, IReadOnlyList<FixedInternetCoverage> couverture,
+        DateTimeOffset verifieLeUtc, CancellationToken cancellationToken) => EnregistrerAsync(
+            adresse, null, couverture, verifieLeUtc, cancellationToken);
+
+    private async Task<bool> EnregistrerAsync(
+        AdresseCouvertureBien adresse, string? identityUserId,
+        IReadOnlyList<FixedInternetCoverage> couverture, DateTimeOffset verifieLeUtc,
+        CancellationToken cancellationToken)
     {
         bool relationnel = context.Database.IsRelational();
         await using var transaction = relationnel
@@ -30,22 +54,24 @@ public sealed partial class BienCouvertureInternetRepository(ApplicationDbContex
         // L’enregistrement et la modification de l’adresse sont sérialisés sur la même ligne du bien.
         IQueryable<BienEntity> requete = relationnel
             ? context.Biens.FromSqlInterpolated($"""
-                SELECT * FROM bien WHERE id_bien = {brouillon.Id} FOR UPDATE
+                SELECT * FROM bien WHERE id_bien = {adresse.Id} FOR UPDATE
                 """)
-            : context.Biens.Where(b => b.Id == brouillon.Id);
+            : context.Biens.Where(b => b.Id == adresse.Id);
         BienEntity? bien = (await requete.AsNoTracking().ToListAsync(cancellationToken)).SingleOrDefault();
-        if (bien is not { StatutPublication: StatutAnnonce.Brouillon }
+        StatutAnnonce statutAttendu = identityUserId is null ? StatutAnnonce.Publiee : StatutAnnonce.Brouillon;
+        if (bien is null || bien.StatutPublication != statutAttendu
             || (bien.Rue, bien.Numero, bien.Boite, bien.CodePostal, bien.Localite)
-                != (brouillon.Rue, brouillon.Numero, brouillon.Boite, brouillon.CodePostal, brouillon.Localite)
-            || !await context.Utilisateurs.AnyAsync(
-                u => u.Id == bien.AnnonceurId && u.IdentityUserId == identityUserId, cancellationToken))
+                != (adresse.Rue, adresse.Numero, adresse.Boite, adresse.CodePostal, adresse.Localite)
+            || (identityUserId is not null && !await context.Utilisateurs.AnyAsync(
+                u => u.Id == bien.AnnonceurId && u.IdentityUserId == identityUserId, cancellationToken)))
         {
             return false;
         }
 
         Dictionary<string, BienCouvertureInternetEntity> existants = await context.CouverturesInternetBiens
             .Where(c => c.BienId == bien.Id).ToDictionaryAsync(c => c.Operateur, cancellationToken);
-        if (existants.Values.Any(c => c.VerifieLeUtc > verifieLeUtc))
+        if (bien.StatutPublication == StatutAnnonce.Publiee ? existants.Count > 0
+            : existants.Values.Any(c => c.VerifieLeUtc > verifieLeUtc))
         {
             return false;
         }
@@ -97,3 +123,6 @@ public sealed partial class BienCouvertureInternetRepository(ApplicationDbContex
     [GeneratedRegex(@"^\s*(?<min>[0-9]{1,9}(?:[.,][0-9]{1,3})?)(?:\s*[-–]\s*(?<max>[0-9]{1,9}(?:[.,][0-9]{1,3})?)|\s*(?<ouverte>\+))?\s*(?:Mbps|Mbit/s)\s*$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex PlageMbps();
 }
+
+internal sealed record AdresseCouvertureBien(
+    int Id, string? Rue, string? Numero, string? Boite, string? CodePostal, string? Localite);

@@ -5,6 +5,7 @@ using System.Security.Claims;
 using System.Text;
 using ImmoSphere.Api.Controllers;
 using ImmoSphere.Api.Dtos.Biens;
+using ImmoSphere.Api.Services;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Services.Interfaces;
 using ImmoSphere.Infrastructure.Connectivity;
@@ -12,6 +13,8 @@ using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace ImmoSphere.Api.Tests.Controllers;
 
@@ -100,9 +103,13 @@ public sealed class BienControllerTest
     {
         var service = new StubBienService(new Bien());
         var controller = ControllerWithIdentity(service, "identity-user-42");
+        using var provider = new ServiceCollection().BuildServiceProvider();
+        using var verification = new VerificationCouvertureApresPublication(
+            provider.GetRequiredService<IServiceScopeFactory>(), NullLogger<VerificationCouvertureApresPublication>.Instance);
 
         IActionResult action = await controller.PublishAsync(
             12,
+            verification,
             CancellationToken.None);
 
         var ok = action as OkObjectResult;
@@ -200,7 +207,7 @@ public sealed class BienControllerTest
 
         var sauvegarde = new StubCouvertureInternetRepository(enregistrementValide);
         IActionResult resultat = await controller.VerifierCouvertureInternetAsync(
-            12, new BestAddressGeocoder(geocodage), new IbptFixedInternetClient(ibpt),
+            12, new VerificationCouvertureInternet(new BestAddressGeocoder(geocodage), new IbptFixedInternetClient(ibpt)),
             sauvegarde, CancellationToken.None);
 
         Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
@@ -252,7 +259,8 @@ public sealed class BienControllerTest
 
         var sauvegarde = new StubCouvertureInternetRepository(true);
         IActionResult resultat = await controller.VerifierCouvertureInternetAsync(
-            12, new BestAddressGeocoder(http), new IbptFixedInternetClient(http), sauvegarde, CancellationToken.None);
+            12, new VerificationCouvertureInternet(new BestAddressGeocoder(http), new IbptFixedInternetClient(http)),
+            sauvegarde, CancellationToken.None);
 
         Assert.AreEqual(statutAttendu, ((ObjectResult)resultat).StatusCode);
         Assert.AreEqual(identity, service.ReceivedIdentityUserId);
@@ -284,7 +292,7 @@ public sealed class BienControllerTest
 
         var sauvegarde = new StubCouvertureInternetRepository(true);
         IActionResult resultat = await controller.VerifierCouvertureInternetAsync(
-            12, new BestAddressGeocoder(geocodage), new IbptFixedInternetClient(ibpt),
+            12, new VerificationCouvertureInternet(new BestAddressGeocoder(geocodage), new IbptFixedInternetClient(ibpt)),
             sauvegarde, CancellationToken.None);
 
         Assert.AreEqual(statutAttendu, ((ObjectResult)resultat).StatusCode);

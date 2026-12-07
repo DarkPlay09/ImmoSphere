@@ -1,3 +1,5 @@
+using System.Net;
+using System.Text;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Persistence;
@@ -11,6 +13,74 @@ namespace ImmoSphere.Infrastructure.Tests.Repositories;
 [TestClass]
 public sealed class BienRepositoryTest
 {
+    [TestMethod]
+    public async Task RattrapageCouvertureInternetEstRelancableEtAlimenteLaFicheEtLaRecherche()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        var introuvable = DraftEntity(10, 7, StatutAnnonce.Publiee);
+        var publie = DraftEntity(11, 7, StatutAnnonce.Publiee);
+        publie.Rue = "Rue des Prés";
+        publie.Numero = "10";
+        publie.CodePostal = "5380";
+        var brouillon = DraftEntity(12, 7, StatutAnnonce.Brouillon);
+        context.Biens.AddRange(introuvable, publie, brouillon);
+        await context.SaveChangesAsync();
+
+        using var handler = new RattrapageHttpHandler();
+        using var http = new HttpClient(handler) { BaseAddress = new Uri("https://couverture.example/") };
+        var verification = new VerificationCouvertureInternet(new BestAddressGeocoder(http), new IbptFixedInternetClient(http));
+        var rattrapage = new RattrapageCouvertureInternet(new BienCouvertureInternetRepository(context), verification);
+        using var sortie = new StringWriter();
+        CancellationToken token = CancellationToken.None;
+
+        Assert.AreEqual(0, await rattrapage.ExecuterAsync(false, 2, 0, sortie, token));
+        StringAssert.Contains(sortie.ToString(), "10, 11");
+        Assert.AreEqual(0, handler.NombreAppels);
+        Assert.AreEqual(0, await context.CouverturesInternetBiens.CountAsync(token));
+
+        Assert.AreEqual(1, await rattrapage.ExecuterAsync(true, 1, 0, sortie, token));
+        StringAssert.Contains(sortie.ToString(), "Bien 10 : adresse introuvable");
+        Assert.AreEqual(0, await rattrapage.ExecuterAsync(true, 2, 10, sortie, token));
+        Assert.AreEqual(4, handler.NombreAppels);
+        Assert.AreEqual(3, await context.CouverturesInternetBiens.CountAsync(token));
+        Assert.AreEqual(2, await context.CouverturesInternetBiens.CountAsync(c => c.Statut == "aucun_resultat", token));
+        Assert.AreEqual(0, await rattrapage.ExecuterAsync(true, 2, 10, sortie, token));
+        Assert.AreEqual(4, handler.NombreAppels);
+
+        var repository = CreateRepository(context);
+        Bien fiche = await repository.GetPublishedBienByIdAsync(11, token);
+        Assert.AreEqual(30m, fiche.CouvertureInternet.Single().DescendantMinMbps);
+        var recherche = await repository.SearchAsync(new CriteresRechercheBiens { DebitInternetMinMbps = 30m }, token);
+        Assert.AreEqual(11, recherche.Biens.Single().Id);
+    }
+
+    private sealed class RattrapageHttpHandler : HttpMessageHandler
+    {
+        public int NombreAppels { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            NombreAppels++;
+            string body = request.RequestUri!.AbsolutePath.EndsWith("/addresses", StringComparison.Ordinal)
+                ? """
+                    {"items":[{"status":"current","houseNumber":"10","hasPostalInfo":{"postCode":"5380"},
+                    "addressPosition":{"wgs84":{"lat":50.53674,"long":4.96914}}}]}
+                    """
+                : request.RequestUri.Query.Contains("Proximus", StringComparison.Ordinal)
+                    ? """
+                        {"type":"FeatureCollection","features":[{
+                        "geometry":{"type":"Point","coordinates":[4.96914,50.53674]},
+                        "properties":{"Network":"FTTH/B","Technology":"XGSPON","Download":"30 - 100 Mbps"}}]}
+                        """
+                    : """{"type":"FeatureCollection","features":[]}""";
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(body, Encoding.UTF8, "application/json")
+            });
+        }
+    }
+
     [TestMethod]
     public async Task CreateDraftShouldPersistServerControlledValues()
     {

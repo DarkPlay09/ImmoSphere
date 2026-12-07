@@ -5,6 +5,7 @@ using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using ImmoSphere.Api.Dtos.Biens;
 using ImmoSphere.Api.Mappers;
+using ImmoSphere.Api.Services;
 using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -164,8 +165,7 @@ public class BienController : ControllerBase
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> VerifierCouvertureInternetAsync(
         int id,
-        [FromServices] BestAddressGeocoder geocodeur,
-        [FromServices] IbptFixedInternetClient clientIbpt,
+        [FromServices] VerificationCouvertureInternet verification,
         [FromServices] IBienCouvertureInternetRepository couverturesInternet,
         CancellationToken cancellationToken)
     {
@@ -184,9 +184,9 @@ public class BienController : ControllerBase
         try
         {
             DateTimeOffset verifieLeUtc = DateTimeOffset.UtcNow;
-            BuildingCoordinates? coordonnees = await geocodeur.GeocodeAsync(
+            IReadOnlyList<FixedInternetCoverage>? couverture = await verification.VerifierAsync(
                 brouillon.Rue, brouillon.Numero, brouillon.CodePostal, brouillon.Boite, cancellationToken);
-            if (coordonnees is null)
+            if (couverture is null)
             {
                 return UnprocessableEntity(new
                 {
@@ -195,8 +195,6 @@ public class BienController : ControllerBase
                 });
             }
 
-            IReadOnlyList<FixedInternetCoverage> couverture = await clientIbpt.GetCoverageAsync(
-                coordonnees.Latitude, coordonnees.Longitude, cancellationToken);
             if (!await couverturesInternet.EnregistrerAsync(
                     identityUserId, brouillon, couverture, verifieLeUtc, cancellationToken))
             {
@@ -234,6 +232,7 @@ public class BienController : ControllerBase
         AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public async Task<IActionResult> PublishAsync(
         int id,
+        [FromServices] VerificationCouvertureApresPublication verificationCouverture,
         CancellationToken cancellationToken)
     {
         string? identityUserId = GetIdentityUserId();
@@ -248,6 +247,11 @@ public class BienController : ControllerBase
                 identityUserId,
                 id,
                 cancellationToken);
+
+            if (result.Statut == StatutPublicationAnnonce.Publiee)
+            {
+                verificationCouverture.Planifier(id);
+            }
 
             return result.Statut switch
             {
