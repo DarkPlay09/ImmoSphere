@@ -13,7 +13,7 @@ describe('agencyManagerGuard', () => {
       providers: [provideRouter([]), { provide: AgencyManagementService, useValue: { getProfile: () => response } }],
     });
     const result = TestBed.runInInjectionContext(() =>
-      agencyManagerGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot),
+      agencyManagerGuard({} as ActivatedRouteSnapshot, { url: '/agency/properties' } as RouterStateSnapshot),
     );
     return isObservable(result) ? firstValueFrom(result) : (result as GuardResult);
   };
@@ -26,10 +26,10 @@ describe('agencyManagerGuard', () => {
     expect(url(result)).toBe('/agency-access-denied?reason=forbidden');
   });
 
-  it('envoie un utilisateur non connecté vers la connexion', async () => {
+  it('envoie un utilisateur non connecté vers la connexion, avec retour sur la page demandée', async () => {
     const result = await run(throwError(() => new HttpErrorResponse({ status: 401 })));
 
-    expect(url(result)).toBe('/login');
+    expect(url(result)).toBe('/login?returnUrl=%2Fagency%2Fproperties');
   });
 
   it('laisse entrer l’agent gestionnaire de son agence', async () => {
