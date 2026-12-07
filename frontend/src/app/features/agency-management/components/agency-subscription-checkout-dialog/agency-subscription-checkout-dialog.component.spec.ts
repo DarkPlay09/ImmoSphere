@@ -67,13 +67,15 @@ describe('agency-subscription-checkout (fonctions pures)', () => {
     expect(isPlanSubscribable({ ...PREMIUM, price: 0 })).toBe(true);
   });
 
-  it('prolonge le renouvellement à partir de l’échéance actuelle', () => {
+  it('prolonge le renouvellement à partir de l’échéance actuelle, pour la durée de la formule', () => {
     expect(renewOffer(CURRENT, PREMIUM)?.period).toEqual({
-      startDate: '2026-11-05',
+      startDate: '2027-11-05',
       endDate: '2027-12-05',
       previousEndDate: '2027-11-05',
     });
+    expect(renewOffer({ ...CURRENT, startDate: null }, PREMIUM)?.period.startDate).toBe('2027-11-05');
     expect(renewOffer({ ...CURRENT, endDate: null }, PREMIUM)).toBeNull();
+    expect(renewOffer(CURRENT, { ...PREMIUM, durationDays: null })).toBeNull();
   });
 
   it('formate le prix en euros selon la langue', () => {
