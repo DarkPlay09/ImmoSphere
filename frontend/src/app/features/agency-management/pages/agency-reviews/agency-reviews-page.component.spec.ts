@@ -71,6 +71,7 @@ describe('AgencyReviewsPageComponent', () => {
     getReviews: ReturnType<typeof vi.fn>;
     publishReply: ReturnType<typeof vi.fn>;
     updateReply: ReturnType<typeof vi.fn>;
+    reportReview: ReturnType<typeof vi.fn>;
   };
 
   const element = (): HTMLElement => fixture.nativeElement as HTMLElement;
@@ -100,6 +101,16 @@ describe('AgencyReviewsPageComponent', () => {
           authorName: 'Immo Meuse',
           publishedAt: '2026-10-03T10:00:00Z',
           updatedAt: '2026-12-05T10:00:00Z',
+        }),
+      ),
+      reportReview: vi.fn(() =>
+        of({
+          id: 99,
+          avisId: PENDING_REVIEW.id,
+          motif: 'FALSE_INFORMATION',
+          commentaire: 'Détail',
+          reportedAt: '2026-12-05T20:00:00Z',
+          status: 'EN_ATTENTE',
         }),
       ),
     };
@@ -140,7 +151,7 @@ describe('AgencyReviewsPageComponent', () => {
     expect(cards()[1].querySelector('.review-card--pending')).not.toBeNull();
     expect(cards()[1].querySelector('.review-card__pending-badge')).not.toBeNull();
     expect(cards()[1].querySelector('.review-card__action--reply')).not.toBeNull();
-    expect(cards()[1].querySelector('.review-card__report')?.getAttribute('aria-disabled')).toBe('true');
+    expect(cards()[1].querySelector<HTMLButtonElement>('.review-card__report')?.disabled).toBe(false);
   });
 
   it('filtre la liste par onglet d’état avec les compteurs', async () => {
@@ -248,6 +259,48 @@ describe('AgencyReviewsPageComponent', () => {
 
     expect(api.getReviews).toHaveBeenCalledTimes(2);
     expect(cards().length).toBe(2);
+  });
+
+  it('signale un avis, le laisse visible, passe le bouton à « Signalé » et confirme', async () => {
+    await render();
+
+    cards()[1].querySelector<HTMLButtonElement>('.review-card__report')!.click();
+    await render();
+
+    expect(element().querySelector('app-avis-report-dialog')).not.toBeNull();
+    element().querySelectorAll<HTMLInputElement>('input[type="radio"]')[1].click();
+    const comment = element().querySelector<HTMLTextAreaElement>('#review-report-comment')!;
+    comment.value = 'Détail';
+    comment.dispatchEvent(new Event('input', { bubbles: true }));
+    await render();
+
+    element().querySelector<HTMLButtonElement>('.report-dialog__button--primary')!.click();
+    await render();
+
+    expect(api.reportReview).toHaveBeenCalledWith(PENDING_REVIEW.id, {
+      motif: 'FALSE_INFORMATION',
+      commentaire: 'Détail',
+    });
+    expect(element().querySelector('app-avis-report-dialog')).toBeNull();
+    expect(cards().length).toBe(2);
+    const updatedReportBtn = cards()[1].querySelector<HTMLButtonElement>('.review-card__report')!;
+    expect(updatedReportBtn.disabled).toBe(true);
+    expect(updatedReportBtn.textContent).toContain('avis.card.reported');
+    expect(element().querySelector('.agency-reviews__feedback')?.textContent).toContain(
+      'agencyManagement.reviews.reportDialog.reportedSuccess',
+    );
+  });
+
+  it('n’ouvre pas le formulaire et informe si l’avis est déjà signalé', async () => {
+    await render();
+
+    fixture.componentInstance.openReportDialog({ ...PENDING_REVIEW, reportedByCurrentUser: true });
+    await render();
+
+    expect(element().querySelector('app-avis-report-dialog')).toBeNull();
+    expect(element().querySelector('.agency-reviews__feedback')?.textContent).toContain(
+      'reviewReport.errors.AVIS_ALREADY_REPORTED',
+    );
   });
 });
 

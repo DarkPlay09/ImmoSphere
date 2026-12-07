@@ -1,0 +1,184 @@
+<app-modal
+  [open]="true"
+  [titleKey]="titleKey()"
+  [closeDisabled]="submitting()"
+  (closeRequested)="close()"
+>
+  <span modal-eyebrow class="report-dialog__eyebrow">
+    <span class="report-dialog__eyebrow-label">{{ eyebrowKey() | translate }}</span>
+    @if (contextLabel(); as label) {
+      <span class="report-dialog__dot" aria-hidden="true"></span>
+      <span class="report-dialog__context">{{ label }}</span>
+    }
+  </span>
+
+  <p modal-description class="report-dialog__description">
+    {{ descriptionKey() | translate }}
+  </p>
+
+  <div class="report-dialog__body">
+    @if (isTerminalError()) {
+      <div class="report-dialog__terminal" role="alert">
+        @if (errorKey(); as key) {
+          <app-alert [titleKey]="key" tone="danger" />
+        }
+      </div>
+    } @else {
+      <section
+        class="report-dialog__review"
+        [attr.aria-label]="'reviewReport.targetReviewAria' | translate"
+      >
+        <div class="report-dialog__review-head">
+          <span class="report-dialog__review-avatar" aria-hidden="true">{{ initials() }}</span>
+          <div class="report-dialog__review-meta">
+            <span class="report-dialog__review-author">{{ review().authorName }}</span>
+            <div class="report-dialog__review-rating">
+              <app-avis-stars [rating]="review().rating" />
+              <span class="report-dialog__separator" aria-hidden="true">·</span>
+              <time class="report-dialog__review-date" [attr.datetime]="review().publishedAt">{{ reviewDate() }}</time>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="report-dialog__quote">
+          {{ 'avis.card.comment' | translate: { comment: review().comment } }}
+        </blockquote>
+      </section>
+
+      <fieldset
+        class="report-dialog__reasons"
+        [attr.aria-invalid]="reasonMissing()"
+        [attr.aria-describedby]="reasonMissing() ? 'report-dialog-reason-error' : null"
+      >
+        <legend class="report-dialog__legend">
+          {{ 'reviewReport.reasonLabel' | translate }}
+          <span class="report-dialog__required" aria-hidden="true">*</span>
+        </legend>
+
+        <div class="report-dialog__options">
+          @for (reason of reasons; track reason; let first = $first) {
+            <label
+              class="report-dialog__option"
+              [class.report-dialog__option--selected]="selectedReason() === reason"
+              [class.report-dialog__option--error]="reasonMissing()"
+            >
+              <input
+                type="radio"
+                class="report-dialog__radio"
+                name="review-report-reason"
+                [value]="reason"
+                [checked]="selectedReason() === reason"
+                [disabled]="submitting()"
+                [attr.data-modal-initial-focus]="first ? '' : null"
+                (change)="selectReason(reason)"
+              />
+              <span class="report-dialog__option-label">
+                {{ 'reviewReport.reasons.' + reason | translate }}
+              </span>
+            </label>
+          }
+        </div>
+
+        @if (reasonMissing()) {
+          <p id="report-dialog-reason-error" class="report-dialog__field-error" role="alert">
+            {{ 'reviewReport.errors.REPORT_REASON_REQUIRED' | translate }}
+          </p>
+        }
+      </fieldset>
+
+      <div class="report-dialog__editor">
+        <div class="report-dialog__editor-header">
+          <label class="report-dialog__label" for="review-report-comment">
+            {{ 'reviewReport.commentLabel' | translate }}
+          </label>
+          <span class="report-dialog__optional">
+            {{ 'reviewReport.commentOptional' | translate }}
+          </span>
+        </div>
+
+        <textarea
+          id="review-report-comment"
+          class="report-dialog__textarea"
+          rows="3"
+          [value]="comment()"
+          [disabled]="submitting()"
+          [placeholder]="'reviewReport.commentPlaceholder' | translate"
+          [attr.aria-invalid]="commentTooLong()"
+          [attr.aria-describedby]="
+            commentTooLong() ? 'review-report-counter review-report-comment-error' : 'review-report-counter'
+          "
+          (input)="onCommentInput($event)"
+        ></textarea>
+
+        <div class="report-dialog__counter-row">
+          @if (commentTooLong()) {
+            <p id="review-report-comment-error" class="report-dialog__field-error" role="alert">
+              {{ 'reviewReport.errors.REPORT_COMMENT_TOO_LONG' | translate }}
+            </p>
+          }
+          <span
+            id="review-report-counter"
+            class="report-dialog__counter"
+            [class.report-dialog__counter--error]="commentTooLong()"
+          >
+            {{ 'reviewReport.counter' | translate: { count: charCount(), max: maxLength } }}
+          </span>
+        </div>
+      </div>
+
+      <div class="report-dialog__callout">
+        <span class="material-symbols-outlined report-dialog__callout-icon" aria-hidden="true">info</span>
+        <p class="report-dialog__callout-text">
+          {{ 'reviewReport.callout' | translate }}
+        </p>
+      </div>
+
+      <div class="report-dialog__error" role="alert">
+        @if (errorKey(); as key) {
+          <app-alert [titleKey]="key" tone="danger" />
+          @if (canRetry()) {
+            <button
+              type="button"
+              class="report-dialog__button report-dialog__button--secondary"
+              [disabled]="submitting()"
+              (click)="submit()"
+            >
+              {{ 'reviewReport.retry' | translate }}
+            </button>
+          }
+        }
+      </div>
+    }
+  </div>
+
+  <ng-container modal-footer>
+    @if (isTerminalError()) {
+      <button
+        type="button"
+        class="report-dialog__button report-dialog__button--primary"
+        (click)="close()"
+      >
+        {{ 'reviewReport.close' | translate }}
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="report-dialog__button report-dialog__button--secondary"
+        [disabled]="submitting()"
+        (click)="close()"
+      >
+        {{ 'reviewReport.cancel' | translate }}
+      </button>
+      <button
+        type="button"
+        class="report-dialog__button report-dialog__button--primary"
+        [disabled]="submitting()"
+        [attr.aria-busy]="submitting()"
+        (click)="submit()"
+      >
+        <span class="material-symbols-outlined report-dialog__button-icon" aria-hidden="true">flag</span>
+        {{ (submitting() ? 'reviewReport.submitting' : 'reviewReport.submit') | translate }}
+      </button>
+    }
+  </ng-container>
+</app-modal>

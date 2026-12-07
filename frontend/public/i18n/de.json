@@ -1418,7 +1418,8 @@
     "card": {
       "comment": "„{{comment}}“",
       "report": "Melden",
-      "reportSoon": "Bald verfügbar"
+      "reported": "Gemeldet",
+      "reportedExplanation": "Sie haben diese Bewertung bereits gemeldet; sie wird derzeit geprüft."
     },
     "list": {
       "empty": "Diese Agentur hat noch keine Bewertungen erhalten.",
@@ -2083,6 +2084,12 @@
           "save": "Das Speichern Ihrer Antwort ist fehlgeschlagen. Ihre Eingabe bleibt erhalten: Bitte versuchen Sie es erneut."
         }
       },
+      "reportDialog": {
+        "eyebrow": "Bewertungsmoderation",
+        "title": "Diese Bewertung melden",
+        "description": "Geben Sie den Grund Ihrer Meldung an. Unser Moderationsteam wird sie schnellstmöglich prüfen.",
+        "reportedSuccess": "Ihre Meldung wurde erfasst und an die Moderation weitergeleitet. Die Bewertung bleibt während der Prüfung sichtbar."
+      },
       "errors": {
         "load": "Die Bewertungen konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
         "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
@@ -2629,6 +2636,42 @@
           "description": "Von den Maklern Ihrer Agentur erstellte Anzeigen erscheinen hier."
         }
       }
+    }
+  },
+  "reviewReport": {
+    "eyebrow": "Meldung",
+    "title": "Diese Bewertung melden",
+    "description": "Geben Sie an, warum diese Bewertung unangemessen erscheint, damit unser Team sie prüfen kann.",
+    "targetReviewAria": "Zu meldende Bewertung",
+    "reasonLabel": "Grund der Meldung",
+    "reasons": {
+      "INAPPROPRIATE_LANGUAGE": "Unangemessene oder beleidigende Sprache",
+      "FALSE_INFORMATION": "Falsche oder irreführende Angaben",
+      "SPAM": "Spam oder Werbeinhalte",
+      "PERSONAL_DATA": "Offenlegung personenbezogener Daten",
+      "OFF_TOPIC": "Themenfremder Inhalt",
+      "OTHER": "Anderer Grund"
+    },
+    "commentLabel": "Zusätzliche Angaben",
+    "commentOptional": "Optional",
+    "commentPlaceholder": "Fügen Sie hilfreiche Hinweise für die Moderation hinzu...",
+    "counter": "{{count}} / {{max}} Zeichen",
+    "callout": "Diese Bewertung bleibt während der Prüfung durch unser Moderationsteam sichtbar. Ihre Identität wird dem Verfasser der Bewertung niemals mitgeteilt.",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "submit": "Melden",
+    "submitting": "Wird gesendet...",
+    "retry": "Erneut versuchen",
+    "success": "Vielen Dank, Ihre Meldung wurde erfasst und an die Moderation übermittelt.",
+    "errors": {
+      "REPORT_REASON_REQUIRED": "Bitte wählen Sie einen Grund für die Meldung.",
+      "REPORT_REASON_INVALID": "Der ausgewählte Grund wird nicht erkannt.",
+      "REPORT_COMMENT_TOO_LONG": "Der Kommentar darf höchstens 500 Zeichen enthalten.",
+      "AVIS_ALREADY_REPORTED": "Diese Bewertung wurde bereits gemeldet und wird derzeit geprüft.",
+      "AVIS_NOT_FOUND": "Diese Bewertung ist nicht mehr verfügbar.",
+      "CANNOT_REPORT_OWN_REVIEW": "Sie können Ihre eigene Bewertung nicht melden.",
+      "network": "Keine Verbindung zum Server möglich. Ihre Eingabe bleibt erhalten: bitte versuchen Sie es erneut.",
+      "save": "Die Meldung konnte nicht gespeichert werden. Ihre Eingabe bleibt erhalten: bitte versuchen Sie es erneut."
     }
   }
 }

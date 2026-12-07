@@ -52,7 +52,7 @@ public sealed class BienAvisControllerTest
             new[] { "averageRating", "reviewCount", "ratingDistribution", "page", "pageSize", "reviews" },
             root.EnumerateObject().Select(p => p.Name).ToArray());
         CollectionAssert.AreEqual(
-            new[] { "id", "authorName", "rating", "comment", "publishedAt" },
+            new[] { "id", "authorName", "rating", "comment", "publishedAt", "reportedByCurrentUser" },
             root.GetProperty("reviews")[0].EnumerateObject().Select(p => p.Name).ToArray());
         Assert.AreEqual("John D.", root.GetProperty("reviews")[0].GetProperty("authorName").GetString());
     }

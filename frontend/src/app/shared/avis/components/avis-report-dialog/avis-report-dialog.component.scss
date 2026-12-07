@@ -1,0 +1,425 @@
+// Style aligné sur la fenêtre de réponse de l'UC23 (maquette 336:5363, mobile 392:10014).
+$primary: #521453;
+$primary-container: #6c2d6b;
+$surface-low: #f5f2f9;
+$control-background: #f0edf4;
+$text: #1b1b20;
+$text-muted: #4f434c;
+$muted-olive: #635f4b;
+$cream: #e9e3ca;
+$cream-text: #1e1c0d;
+$danger: #ba1a1a;
+$radius: 8px;
+
+:host {
+  --modal-custom-width: 640px;
+  --modal-top-border: 6px solid #{$primary};
+  --modal-radius: 16px;
+  --modal-shadow: 0 20px 40px -12px rgba(42, 19, 42, 0.22), 0 4px 16px 0 rgba(42, 19, 42, 0.06);
+  --modal-backdrop: rgba(42, 19, 42, 0.5);
+  --modal-backdrop-blur: 2px;
+  --modal-header-padding: 24px 32px 12px;
+  --modal-header-border: 0;
+  --modal-identity-gap: 4px;
+  --modal-title-size: 24px;
+  --modal-title-line-height: 32px;
+  --modal-title-letter-spacing: -0.6px;
+  --modal-close-size: 36px;
+  --modal-close-radius: 9999px;
+  --modal-close-background: #{$control-background};
+  --modal-content-padding: 4px 32px 12px;
+  --modal-footer-margin: 0;
+  --modal-footer-border: 0;
+  --modal-footer-background: transparent;
+  --modal-footer-gap: 12px;
+  --modal-mobile-margin: 13.5px;
+  --modal-mobile-header-padding: 24px 24px 12px;
+  --modal-mobile-content-padding: 4px 24px 12px;
+  --modal-mobile-footer-padding: 12px 24px 24px;
+  --modal-mobile-title-size: 24px;
+  --modal-mobile-title-line-height: 32px;
+
+  display: contents;
+}
+
+.report-dialog {
+  &__eyebrow {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__eyebrow-label {
+    color: $primary;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: $primary-container;
+  }
+
+  &__context {
+    color: $muted-olive;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+  }
+
+  &__description {
+    margin: 0;
+    color: $text-muted;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__review {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 12px;
+    background: $surface-low;
+  }
+
+  &__review-head {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__review-avatar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $cream;
+    color: $cream-text;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+  }
+
+  &__review-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__review-author {
+    color: $text;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+  }
+
+  &__review-rating {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  &__separator {
+    color: #d3c2cd;
+    font-size: 16px;
+    line-height: 16px;
+  }
+
+  &__review-date {
+    color: $text-muted;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+
+    &::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  &__quote {
+    margin: 0;
+    padding: 12px;
+    border-radius: $radius;
+    background: rgba(255, 255, 255, 0.8);
+    color: $text;
+    font-size: 14px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+  }
+
+  &__reasons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__legend {
+    margin-bottom: 4px;
+    padding: 0;
+    color: $text;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__required {
+    color: $danger;
+  }
+
+  &__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  &__option {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    background: $surface-low;
+    color: $text;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+
+    &:hover {
+      background: $control-background;
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+
+    &--selected {
+      border-color: $primary;
+      background: #ffffff;
+      font-weight: 600;
+    }
+
+    &--error {
+      border-color: rgba($danger, 0.5);
+    }
+  }
+
+  &__radio {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: $primary;
+    cursor: pointer;
+  }
+
+  &__option-label {
+    min-width: 0;
+  }
+
+  &__editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__editor-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  &__label {
+    color: $text;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+  }
+
+  &__optional {
+    color: $text-muted;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  &__textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 88px;
+    padding: 12px 14px;
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    background: $surface-low;
+    color: $text;
+    font: inherit;
+    font-size: 14px;
+    line-height: 22px;
+    resize: vertical;
+
+    &::placeholder {
+      color: rgba($text-muted, 0.65);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+
+    &[aria-invalid='true'] {
+      border-color: $danger;
+    }
+  }
+
+  &__counter-row {
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    justify-content: flex-end;
+    padding: 0 4px;
+  }
+
+  &__counter {
+    margin-left: auto;
+    color: $text-muted;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+
+    &--error {
+      color: $danger;
+      font-weight: 700;
+    }
+  }
+
+  &__field-error {
+    margin: 0;
+    color: $danger;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+  }
+
+  &__callout {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(233, 227, 202, 0.6);
+  }
+
+  &__callout-icon {
+    flex-shrink: 0;
+    color: $cream-text;
+    font-size: 18px;
+    line-height: 20px;
+  }
+
+  &__callout-text {
+    margin: 0;
+    color: $cream-text;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__button {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    border: 0;
+    border-radius: $radius;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &--secondary {
+      background: $control-background;
+      color: $text;
+    }
+
+    &--primary {
+      background: $primary-container;
+      color: #ffffff;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  &__button-icon {
+    font-size: 16px;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .report-dialog {
+    &__dot,
+    &__context {
+      display: none;
+    }
+
+    &__options {
+      grid-template-columns: 1fr;
+    }
+  }
+}

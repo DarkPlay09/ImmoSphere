@@ -1418,7 +1418,8 @@
     "card": {
       "comment": "“{{comment}}”",
       "report": "Melden",
-      "reportSoon": "Binnenkort beschikbaar"
+      "reported": "Gemeld",
+      "reportedExplanation": "U heeft deze beoordeling al gemeld; deze wordt momenteel onderzocht."
     },
     "list": {
       "empty": "Dit kantoor heeft nog geen beoordelingen ontvangen.",
@@ -2083,6 +2084,12 @@
           "save": "Het opslaan van uw antwoord is mislukt. Uw invoer blijft bewaard: probeer het opnieuw."
         }
       },
+      "reportDialog": {
+        "eyebrow": "Moderatie van beoordelingen",
+        "title": "Deze beoordeling melden",
+        "description": "Geef de reden van uw melding aan. Ons moderatieteam zal deze zo snel mogelijk onderzoeken.",
+        "reportedSuccess": "Uw melding is geregistreerd en doorgestuurd naar de moderatie. De beoordeling blijft zichtbaar tijdens het onderzoek."
+      },
       "errors": {
         "load": "De beoordelingen konden niet worden geladen. Probeer het opnieuw.",
         "network": "Geen verbinding met de server. Probeer het opnieuw."
@@ -2629,6 +2636,42 @@
           "description": "Advertenties van de makelaars van uw kantoor verschijnen hier."
         }
       }
+    }
+  },
+  "reviewReport": {
+    "eyebrow": "Melding",
+    "title": "Deze beoordeling melden",
+    "description": "Geef aan waarom deze beoordeling ongepast lijkt zodat ons moderatieteam deze kan onderzoeken.",
+    "targetReviewAria": "Beoordeling waarop de melding betrekking heeft",
+    "reasonLabel": "Reden van de melding",
+    "reasons": {
+      "INAPPROPRIATE_LANGUAGE": "Ongepaste of beledigende taal",
+      "FALSE_INFORMATION": "Onjuiste of misleidende informatie",
+      "SPAM": "Spam of commerciële inhoud",
+      "PERSONAL_DATA": "Openbaarmaking van persoonsgegevens",
+      "OFF_TOPIC": "Niet-relevante inhoud",
+      "OTHER": "Andere reden"
+    },
+    "commentLabel": "Aanvullende toelichting",
+    "commentOptional": "Optioneel",
+    "commentPlaceholder": "Voeg nuttige context toe voor de moderatie...",
+    "counter": "{{count}} / {{max}} tekens",
+    "callout": "Deze beoordeling blijft zichtbaar tijdens het onderzoek door ons moderatieteam. Uw identiteit wordt nooit gedeeld met de auteur van de beoordeling.",
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "submit": "Melden",
+    "submitting": "Verzenden...",
+    "retry": "Opnieuw proberen",
+    "success": "Bedankt, uw melding is geregistreerd en doorgestuurd naar de moderatie.",
+    "errors": {
+      "REPORT_REASON_REQUIRED": "Kies een reden voor de melding.",
+      "REPORT_REASON_INVALID": "De gekozen reden wordt niet herkend.",
+      "REPORT_COMMENT_TOO_LONG": "De opmerking mag maximaal 500 tekens bevatten.",
+      "AVIS_ALREADY_REPORTED": "Deze beoordeling is al gemeld en wordt momenteel onderzocht.",
+      "AVIS_NOT_FOUND": "Deze beoordeling is niet meer beschikbaar.",
+      "CANNOT_REPORT_OWN_REVIEW": "U kunt uw eigen beoordeling niet melden.",
+      "network": "Kan geen verbinding maken met de server. Uw invoer blijft bewaard: probeer het opnieuw.",
+      "save": "Het opslaan van de melding is mislukt. Uw invoer blijft bewaard: probeer het opnieuw."
     }
   }
 }

@@ -9,8 +9,8 @@
   }
 
   <div class="agency-reviews__feedback" aria-live="polite">
-    @if (feedbackKey(); as key) {
-      <app-alert [titleKey]="key" tone="success" />
+    @if (feedback(); as message) {
+      <app-alert [titleKey]="message.key" [tone]="message.tone" />
     }
   </div>
 
@@ -96,7 +96,11 @@
       <ul class="agency-reviews__list">
         @for (review of reviews(); track review.id) {
           <li>
-            <app-agency-review-card [review]="review" (replyRequested)="openReplyDialog($event)" />
+            <app-agency-review-card
+              [review]="review"
+              (replyRequested)="openReplyDialog($event)"
+              (reportRequested)="openReportDialog($event)"
+            />
           </li>
         }
       </ul>
@@ -134,6 +138,21 @@
       (saved)="onReplySaved($event)"
       (unavailable)="onReviewListStale()"
       (conflict)="onReviewListStale()"
+    />
+  }
+
+  @if (reportTarget(); as review) {
+    <app-avis-report-dialog
+      [review]="review"
+      [submitReport]="submitAgencyReport"
+      eyebrowKey="agencyManagement.reviews.reportDialog.eyebrow"
+      titleKey="agencyManagement.reviews.reportDialog.title"
+      descriptionKey="agencyManagement.reviews.reportDialog.description"
+      [contextLabel]="agencyName() || null"
+      (closed)="closeReportDialog()"
+      (reported)="onReviewReported(review.id)"
+      (alreadyReported)="onReviewAlreadyReported(review.id)"
+      (unavailable)="onReviewListStale()"
     />
   }
 </div>

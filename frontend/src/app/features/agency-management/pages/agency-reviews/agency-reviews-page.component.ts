@@ -3,6 +3,8 @@ import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, Subject, catchError, debounceTime, distinctUntilChanged, map, of, switchMap, tap } from 'rxjs';
 
+import { AvisReportDialogComponent } from '../../../../shared/avis/components/avis-report-dialog/avis-report-dialog.component';
+import { AvisReportRequest } from '../../../../shared/avis/models/avis-report.model';
 import { pluralKey } from '../../../../shared/avis/utils/avis-format';
 import { appendReviews, hasMoreReviews } from '../../../../shared/avis/utils/avis-pagination';
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
@@ -47,6 +49,7 @@ type ReviewsResult = { page: AgencyReviewsPage } | { errorKey: string };
     AgencyReviewCardComponent,
     AgencyReviewReplyDialogComponent,
     AgencyReviewsSummaryComponent,
+    AvisReportDialogComponent,
   ],
   templateUrl: './agency-reviews-page.component.html',
   styleUrl: './agency-reviews-page.component.scss',
@@ -66,10 +69,12 @@ export class AgencyReviewsPageComponent {
   readonly status = signal<AgencyReviewStatusFilter>('tous');
   readonly loading = signal(true);
   readonly errorKey = signal<string | null>(null);
-  /** Message de confirmation annoncé aux lecteurs d'écran après publication ou modification. */
-  readonly feedbackKey = signal<string | null>(null);
+  /** Message de confirmation annoncé aux lecteurs d'écran après publication, modification ou signalement. */
+  readonly feedback = signal<{ key: string; tone: 'success' | 'neutral' } | null>(null);
   /** Avis sélectionné pour la fenêtre de réponse / modification ; `null` si fermée. */
   readonly activeReview = signal<AgencyReview | null>(null);
+  /** Avis sélectionné pour la fenêtre de signalement (US 23.2) ; `null` si fermée. */
+  readonly reportTarget = signal<AgencyReview | null>(null);
   /** Dernière page reçue : résumé, engagement, numéro de page et nombre de résultats. */
   readonly lastPage = signal<AgencyReviewsPage | null>(null);
   readonly reviews = signal<AgencyReview[]>([]);
@@ -87,6 +92,12 @@ export class AgencyReviewsPageComponent {
 
   private readonly typedQueries = new Subject<string>();
   private readonly attempt = signal(0);
+  private reportTriggerElement: HTMLElement | null = null;
+
+  readonly submitAgencyReport = (request: AvisReportRequest) => {
+    const target = this.reportTarget();
+    return this.api.reportReview(target!.id, request);
+  };
   private readonly request = computed(() => ({
     query: this.query(),
     status: this.status(),
@@ -136,7 +147,7 @@ export class AgencyReviewsPageComponent {
   }
 
   openReplyDialog(review: AgencyReview): void {
-    this.feedbackKey.set(null);
+    this.feedback.set(null);
     this.activeReview.set(review);
   }
 
@@ -146,16 +157,59 @@ export class AgencyReviewsPageComponent {
 
   onReplySaved(event: { reply: AgencyReviewReply; mode: 'create' | 'edit' }): void {
     this.activeReview.set(null);
-    this.feedbackKey.set(
-      event.mode === 'edit'
-        ? `${REVIEWS_KEYS}.replyDialog.updatedSuccess`
-        : `${REVIEWS_KEYS}.replyDialog.publishedSuccess`,
-    );
+    this.feedback.set({
+      key:
+        event.mode === 'edit'
+          ? `${REVIEWS_KEYS}.replyDialog.updatedSuccess`
+          : `${REVIEWS_KEYS}.replyDialog.publishedSuccess`,
+      tone: 'success',
+    });
     this.retry();
+  }
+
+  openReportDialog(review: AgencyReview): void {
+    if (review.reportedByCurrentUser) {
+      this.feedback.set({ key: 'reviewReport.errors.AVIS_ALREADY_REPORTED', tone: 'neutral' });
+      return;
+    }
+
+    this.reportTriggerElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    this.feedback.set(null);
+    this.reportTarget.set(review);
+  }
+
+  closeReportDialog(): void {
+    this.reportTarget.set(null);
+    this.restoreReportFocus();
+  }
+
+  onReviewReported(reviewId: number): void {
+    this.reportTarget.set(null);
+    this.markReviewReported(reviewId);
+    this.feedback.set({ key: `${REVIEWS_KEYS}.reportDialog.reportedSuccess`, tone: 'success' });
+    this.restoreReportFocus();
+  }
+
+  onReviewAlreadyReported(reviewId: number): void {
+    this.markReviewReported(reviewId);
   }
 
   onReviewListStale(): void {
     this.retry();
+  }
+
+  private markReviewReported(reviewId: number): void {
+    this.reviews.update((list) =>
+      list.map((item) => (item.id === reviewId ? { ...item, reportedByCurrentUser: true } : item)),
+    );
+  }
+
+  private restoreReportFocus(): void {
+    const element = this.reportTriggerElement;
+    this.reportTriggerElement = null;
+    if (element && element.isConnected && !element.hasAttribute('disabled')) {
+      queueMicrotask(() => element.focus({ preventScroll: true }));
+    }
   }
 
   retry(): void {

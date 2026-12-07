@@ -285,7 +285,7 @@ $reply-avatar-size: 24px;
     }
   }
 
-  // « Signaler » : visible mais inactif, comme sur la page publique des avis.
+  // « Signaler » (US 23.2, maquette 336:5091) ; passe à « Signalé » une fois envoyé.
   &__report {
     display: inline-flex;
     gap: 4px;
@@ -300,10 +300,23 @@ $reply-avatar-size: 24px;
     font-weight: 600;
     line-height: 16px;
     letter-spacing: 0.33px;
-    cursor: not-allowed;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease;
+
+    &:hover:not(:disabled) {
+      background: $control-background;
+      color: form.$primary;
+    }
 
     &:focus-visible {
       @include form.focus-ring;
+    }
+
+    &--reported,
+    &:disabled {
+      color: #635f4b;
+      cursor: default;
+      opacity: 0.85;
     }
   }
 
