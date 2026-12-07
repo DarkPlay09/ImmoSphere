@@ -1,0 +1,69 @@
+@use 'agency-form' as form;
+
+// Habillage des modales de l'espace de gestion (UC27, UC23, UC24) : liseré violet 6 px, rayon 16 px,
+// pied lavande. À inclure dans le `:host` d'un composant qui contient un `<app-modal>`.
+@mixin skin($width: 580px) {
+  --modal-custom-width: #{$width};
+  --modal-top-border: 6px solid #{form.$primary};
+  --modal-radius: 16px;
+  --modal-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --modal-backdrop: rgba(15, 23, 42, 0.45);
+  --modal-backdrop-blur: 4px;
+  --modal-header-padding: 24px 24px 16px;
+  --modal-header-border: 0;
+  --modal-identity-gap: 4px;
+  --modal-title-size: 24px;
+  --modal-title-line-height: 32px;
+  --modal-title-letter-spacing: -0.6px;
+  --modal-close-size: 36px;
+  --modal-close-radius: 9999px;
+  --modal-close-background: #{form.$field-background};
+  --modal-content-padding: 8px 24px;
+  --modal-footer-margin: 16px;
+  --modal-footer-border: 0;
+  --modal-footer-background: #{form.$field-background};
+  --modal-footer-gap: 8px;
+  --modal-mobile-margin: 24px;
+  --modal-mobile-header-padding: 24px 24px 16px;
+  --modal-mobile-content-padding: 8px 24px;
+  --modal-mobile-footer-padding: 16px 24px;
+  --modal-mobile-title-size: 22px;
+  --modal-mobile-title-line-height: 28px;
+
+  display: contents;
+}
+
+// Sur-titre de la modale (« ABONNEMENT PROFESSIONNEL ») précédé d'une pastille.
+@mixin eyebrow {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: form.$primary;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+}
+
+// Bouton des modales (padding 10 / 24 : jamais écrasé sur mobile).
+@mixin button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: form.$radius;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.13px;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include form.focus-ring;
+  }
+}

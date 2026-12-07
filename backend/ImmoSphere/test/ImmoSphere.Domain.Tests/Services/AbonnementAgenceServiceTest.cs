@@ -109,14 +109,14 @@ public sealed class AbonnementAgenceServiceTest
         _abonnements.Formules =
         [
             new FormuleAbonnement(1, FormuleDecouverte, 30),
-            new FormuleAbonnement(2, FormulePremium, 30),
+            new FormuleAbonnement(2, FormulePremium, 30, 19.99m),
         ];
 
         var formules = await _service.GetFormulesAsync(Gestionnaire, CancellationToken.None);
 
         Assert.AreEqual(2, formules.Count);
         Assert.AreEqual(new FormuleAbonnementDisponible(1, FormuleDecouverte, 30, 5, false), formules[0]);
-        Assert.AreEqual(new FormuleAbonnementDisponible(2, FormulePremium, 30, 50, true), formules[1]);
+        Assert.AreEqual(new FormuleAbonnementDisponible(2, FormulePremium, 30, 50, true, 19.99m), formules[1]);
     }
 
     [TestMethod]
@@ -203,6 +203,18 @@ public sealed class AbonnementAgenceServiceTest
             (AgenceIdResiliation, DateResiliation) = (agenceId, date);
             return Task.FromResult(ResultatResiliation);
         }
+
+        public Task<FormuleAbonnement?> FindFormuleAsync(int formuleId, CancellationToken cancellationToken) =>
+            throw new NotSupportedException();
+
+        public Task<bool> CreerSouscriptionSiAucuneActiveAsync(NouvelleSouscription souscription, CancellationToken cancellationToken) =>
+            throw new NotSupportedException();
+
+        public Task<SouscriptionARenouveler?> FindSouscriptionARenouvelerAsync(int agenceId, DateOnly date, CancellationToken cancellationToken) =>
+            throw new NotSupportedException();
+
+        public Task<bool> ProlongerSouscriptionAsync(int souscriptionId, DateOnly dateFinLue, DateOnly nouvelleDateFin, CancellationToken cancellationToken) =>
+            throw new NotSupportedException();
     }
 
     private sealed class FakeGestionAgenceRepository : IGestionAgenceRepository

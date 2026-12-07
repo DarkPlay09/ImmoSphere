@@ -13,6 +13,7 @@
         [subscriptionStatus]="subscriptionStatus()"
         [disabled]="loading() || data() === null"
         (cancelRequested)="askCancellation()"
+        (renewRequested)="startRenewal()"
       />
     </div>
     <span id="agency-subscription-options-unavailable" class="agency-subscription__sr-only">
@@ -23,7 +24,7 @@
   @if (cancelSucceeded()) {
     <app-alert
       titleKey="agencyManagement.subscription.cancelSuccess.title"
-      descriptionKey="agencyManagement.subscription.cancelSuccess.description"
+      messageKey="agencyManagement.subscription.cancelSuccess.description"
       tone="success"
     />
   }
@@ -58,6 +59,7 @@
               <p class="agency-subscription__plan-description">
                 {{ 'agencyManagement.subscription.plan.cancelledDescription' | translate }}
               </p>
+              <ng-container *ngTemplateOutlet="subscribeAction" />
             }
             <dl class="agency-subscription__facts">
               <div class="agency-subscription__fact">
@@ -80,6 +82,7 @@
               {{ 'agencyManagement.subscription.noPlan.title' | translate }}
             </h2>
             <p class="agency-subscription__plan-description">{{ 'agencyManagement.subscription.noPlan.description' | translate }}</p>
+            <ng-container *ngTemplateOutlet="subscribeAction" />
           }
         </div>
         <!-- Aucune option de formule ou de facturation n'existe dans le modèle : action visible mais inactive. -->
@@ -107,8 +110,34 @@
   }
 </p>
 
+<!-- Sans abonnement actif : appel à l'action « Souscrire », qui ouvre le catalogue des formules. -->
+<ng-template #subscribeAction>
+  <button
+    type="button"
+    class="agency-subscription__button agency-subscription__button--primary agency-subscription__subscribe"
+    (click)="openPlansDialog()"
+  >
+    {{ 'agencyManagement.subscription.actions.subscribe' | translate }}
+  </button>
+</ng-template>
+
 @if (plansDialogOpen()) {
-  <app-agency-subscription-plans-dialog (closed)="closePlansDialog()" />
+  <app-agency-subscription-plans-dialog
+    [subscriptionAllowed]="subscriptionStatus() !== 'ACTIVE'"
+    (closed)="closePlansDialog()"
+    (subscribeRequested)="startSubscription($event)"
+  />
+}
+
+@if (checkout(); as request) {
+  <app-agency-subscription-checkout-dialog
+    [mode]="request.mode"
+    [plan]="request.mode === 'subscribe' ? request.plan : null"
+    [paymentSimulationEnabled]="request.mode === 'subscribe' && request.paymentSimulationEnabled"
+    [currentPlan]="data()?.subscription ?? null"
+    (completed)="onCheckoutCompleted($event)"
+    (closed)="closeCheckout($event)"
+  />
 }
 
 <app-confirm-dialog

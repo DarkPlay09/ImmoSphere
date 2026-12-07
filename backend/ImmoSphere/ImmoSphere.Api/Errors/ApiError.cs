@@ -53,4 +53,9 @@ public static class ApiErrorCodes
     public const string AgentAlreadyManager = "AGENT_ALREADY_MANAGER";
     public const string SubscriptionAlreadyCancelled = "SUBSCRIPTION_ALREADY_CANCELLED";
     public const string NoActiveSubscription = "NO_ACTIVE_SUBSCRIPTION";
+    public const string PlanNotFound = "PLAN_NOT_FOUND";
+    public const string PlanNotSubscribable = "PLAN_NOT_SUBSCRIBABLE";
+    public const string SubscriptionAlreadyActive = "SUBSCRIPTION_ALREADY_ACTIVE";
+    public const string SubscriptionChanged = "SUBSCRIPTION_CHANGED";
+    public const string PaymentDeclined = "PAYMENT_DECLINED";
 }

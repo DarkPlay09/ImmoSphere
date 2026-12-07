@@ -2100,14 +2100,16 @@
         "manage": "Gérer mon abonnement",
         "planOptions": "Modifier les options de formule",
         "unavailable": "Bientôt disponible",
-        "optionsUnavailable": "Aucune option de formule ni de facturation n’est configurable pour le moment."
+        "optionsUnavailable": "Aucune option de formule ni de facturation n’est configurable pour le moment.",
+        "subscribe": "Souscrire une formule"
       },
       "manageMenu": {
         "cancel": "Résilier l’abonnement",
         "alreadyCancelled": "L’abonnement de votre agence est déjà résilié.",
-        "noActivePlan": "Aucun abonnement actif à résilier.",
+        "noActivePlan": "Aucun abonnement actif à renouveler ni à résilier.",
         "changePlan": "Changer de formule",
-        "changePlanUnavailable": "Indisponible en ligne : la souscription et le changement de formule nécessitent un paiement."
+        "changePlanUnavailable": "Le changement de formule n’est pas disponible en ligne pour le moment.",
+        "renew": "Renouveler l’abonnement"
       },
       "loading": "Chargement de l’abonnement...",
       "retry": "Réessayer",
@@ -2142,7 +2144,6 @@
         "limitLabel": "Capacité d’annonces",
         "listingLimit": "Jusqu’à {{count}} annonces simultanées",
         "listingLimitOne": "Jusqu’à {{count}} annonce simultanée",
-        "note": "La souscription, le changement de formule et le renouvellement ne sont pas disponibles en ligne.",
         "close": "Fermer",
         "empty": {
           "title": "Aucune formule disponible",
@@ -2151,7 +2152,13 @@
         "errors": {
           "load": "Impossible de charger les formules. Réessayez.",
           "network": "Connexion au serveur impossible. Réessayez."
-        }
+        },
+        "priceLabel": "Prix",
+        "noPrice": "Non communiqué",
+        "subscribe": "Souscrire",
+        "subscribeLabel": "Souscrire à la formule « {{plan}} »",
+        "noteSubscribe": "Prix par période, en euros. Le paiement est simulé : aucune donnée bancaire n’est demandée.",
+        "noteActive": "Votre agence a déjà un abonnement actif : renouvelez-le depuis « Gérer mon abonnement ». Le changement de formule n’est pas disponible en ligne."
       },
       "cancelDialog": {
         "title": "Résilier l’abonnement ?",
@@ -2194,6 +2201,68 @@
         "value": "{{count}} agents enregistrés",
         "valueOne": "{{count}} agent enregistré",
         "caption": "Collaborateurs rattachés"
+      },
+      "checkout": {
+        "loading": "Chargement de votre formule...",
+        "subscribe": {
+          "title": "Souscrire à une formule",
+          "description": "Vérifiez le récapitulatif avant de passer au paiement.",
+          "success": {
+            "title": "Abonnement activé",
+            "message": "La formule « {{plan}} » est active du {{start}} au {{end}}."
+          },
+          "declined": {
+            "title": "La souscription n’a pas été confirmée"
+          }
+        },
+        "renew": {
+          "title": "Renouveler l’abonnement",
+          "description": "Le renouvellement prolonge votre abonnement à partir de son échéance actuelle : vous ne perdez aucun jour.",
+          "success": {
+            "title": "Abonnement renouvelé",
+            "message": "La formule « {{plan}} » est désormais valable jusqu’au {{end}}."
+          },
+          "declined": {
+            "title": "Le renouvellement n’a pas été confirmé"
+          }
+        },
+        "declined": {
+          "description": "Le paiement a été refusé : votre abonnement n’a pas été modifié. Vous pouvez réessayer."
+        },
+        "summary": {
+          "plan": "Formule",
+          "duration": "Durée",
+          "currentEnd": "Échéance actuelle",
+          "validity": "Validité",
+          "validityValue": "Du {{start}} au {{end}}",
+          "price": "Montant à payer"
+        },
+        "payment": {
+          "title": "Paiement simulé (démonstration)",
+          "description": "Aucun paiement réel n’est effectué et aucune donnée bancaire n’est demandée.",
+          "resultLegend": "Résultat du paiement",
+          "accepted": "Accepté",
+          "declined": "Refusé"
+        },
+        "actions": {
+          "cancel": "Annuler",
+          "continue": "Continuer vers le paiement",
+          "back": "Retour",
+          "pay": "Confirmer le paiement",
+          "paying": "Paiement en cours...",
+          "close": "Fermer",
+          "retry": "Réessayer le paiement",
+          "viewStatus": "Voir l’état de l’abonnement"
+        },
+        "errors": {
+          "PLAN_NOT_FOUND": "Cette formule n’existe plus.",
+          "PLAN_NOT_SUBSCRIBABLE": "Cette formule ne peut pas être souscrite ni renouvelée en ligne.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "Votre agence a déjà un abonnement actif.",
+          "SUBSCRIPTION_CHANGED": "Votre abonnement a été modifié entre-temps : vérifiez son état avant de réessayer.",
+          "NO_ACTIVE_SUBSCRIPTION": "Votre agence n’a plus d’abonnement actif à renouveler.",
+          "network": "Connexion au serveur impossible : vérifiez l’état de votre abonnement avant de réessayer.",
+          "failed": "L’opération n’a pas pu aboutir : vérifiez l’état de votre abonnement avant de réessayer."
+        }
       }
     },
     "addAgent": {

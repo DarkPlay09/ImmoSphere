@@ -92,16 +92,19 @@ public sealed class GestionAbonnementAgenceControllerTest
         _service.Formules =
         [
             new FormuleAbonnementDisponible(1, "Découverte (démo)", 30, 5, false),
-            new FormuleAbonnementDisponible(2, "Premium (démo)", 30, 50, true),
+            new FormuleAbonnementDisponible(2, "Premium (démo)", 30, 50, true, 19.99m),
         ];
 
         var result = await CreateController(UserId).GetFormules(CancellationToken.None);
 
         var json = JsonSerializer.SerializeToElement(((OkObjectResult)result).Value, WebJson);
-        Assert.AreEqual(2, json.GetArrayLength());
-        Assert.AreEqual("Premium (démo)", json[1].GetProperty("name").GetString());
-        Assert.AreEqual(50, json[1].GetProperty("listingLimit").GetInt32());
-        Assert.IsTrue(json[1].GetProperty("isCurrent").GetBoolean());
+        var plans = json.GetProperty("plans");
+        Assert.AreEqual(2, plans.GetArrayLength());
+        Assert.AreEqual("Premium (démo)", plans[1].GetProperty("name").GetString());
+        Assert.AreEqual(50, plans[1].GetProperty("listingLimit").GetInt32());
+        Assert.IsTrue(plans[1].GetProperty("isCurrent").GetBoolean());
+        Assert.AreEqual(19.99m, plans[1].GetProperty("price").GetDecimal());
+        Assert.IsFalse(json.GetProperty("paymentSimulationEnabled").GetBoolean());
     }
 
     [TestMethod]
@@ -168,7 +171,7 @@ public sealed class GestionAbonnementAgenceControllerTest
             ? new ClaimsIdentity()
             : new ClaimsIdentity([new Claim(JwtRegisteredClaimNames.Sub, userId)], "Bearer");
 
-        return new GestionAbonnementAgenceController(_service, NullLogger<GestionAbonnementAgenceController>.Instance)
+        return new GestionAbonnementAgenceController(_service, new StubSouscriptionAgenceService(), NullLogger<GestionAbonnementAgenceController>.Instance)
         {
             ControllerContext = new ControllerContext
             {

@@ -1,0 +1,29 @@
+<dl class="subscription-summary">
+  <div class="subscription-summary__row">
+    <dt>{{ 'agencyManagement.subscription.checkout.summary.plan' | translate }}</dt>
+    <dd class="subscription-summary__plan">{{ view().planName }}</dd>
+  </div>
+  <div class="subscription-summary__row">
+    <dt>{{ 'agencyManagement.subscription.checkout.summary.duration' | translate }}</dt>
+    <dd>{{ view().duration.key | translate: view().duration.params }}</dd>
+  </div>
+  @if (view().previousEndDate; as previousEndDate) {
+    <div class="subscription-summary__row">
+      <dt>{{ 'agencyManagement.subscription.checkout.summary.currentEnd' | translate }}</dt>
+      <dd>{{ previousEndDate }}</dd>
+    </div>
+  }
+  <div class="subscription-summary__row">
+    <dt>{{ 'agencyManagement.subscription.checkout.summary.validity' | translate }}</dt>
+    <dd>
+      {{
+        'agencyManagement.subscription.checkout.summary.validityValue'
+          | translate: { start: view().startDate, end: view().endDate }
+      }}
+    </dd>
+  </div>
+  <div class="subscription-summary__row subscription-summary__row--total">
+    <dt>{{ 'agencyManagement.subscription.checkout.summary.price' | translate }}</dt>
+    <dd>{{ view().price }}</dd>
+  </div>
+</dl>

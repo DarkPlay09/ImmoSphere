@@ -6,6 +6,7 @@ using ImmoSphere.Infrastructure.Persistence.Entities;
 using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace ImmoSphere.Infrastructure.Tests.Repositories;
 
@@ -100,7 +101,95 @@ public sealed class AbonnementAgenceRepositoryTest
 
         Assert.AreEqual(2, formules.Count);
         Assert.AreEqual(new FormuleAbonnement(1, "Découverte (démo)", 30), formules[0]);
-        Assert.AreEqual(new FormuleAbonnement(2, "Premium (démo)", 30), formules[1]);
+        Assert.AreEqual(new FormuleAbonnement(2, "Premium (démo)", 30, 19.99m), formules[1]);
+    }
+
+    [TestMethod]
+    public async Task FindFormuleShouldReturnPriceAndNullForUnknownPlan()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var repo = new AbonnementAgenceRepository(context);
+
+        Assert.AreEqual(new FormuleAbonnement(2, "Premium (démo)", 30, 19.99m), await repo.FindFormuleAsync(2, CancellationToken.None));
+        Assert.IsNull(await repo.FindFormuleAsync(99, CancellationToken.None));
+    }
+
+    [TestMethod]
+    public async Task SubscribeWithoutActiveSubscriptionShouldCreateActiveSubscriptionOfTheManagerAndGiveThePlanQuota()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var repo = new AbonnementAgenceRepository(context);
+        var debut = new DateOnly(2028, 1, 1);
+
+        bool creee = await repo.CreerSouscriptionSiAucuneActiveAsync(
+            new NouvelleSouscription(AgenceId, $"user-{GestionnaireId}", 2, debut, debut.AddDays(30)),
+            CancellationToken.None);
+
+        Assert.IsTrue(creee);
+        var active = await repo.FindSouscriptionActiveAsync(AgenceId, debut, CancellationToken.None);
+        Assert.AreEqual(new SouscriptionAgence("Premium (démo)", 30, debut, new DateOnly(2028, 1, 31), StatutSouscriptionAgence.Actif, 2), active);
+
+        // Le quota de création d'annonces suit sans modification de BienRepository.
+        var quota = await new BienRepository(context, NullLogger<BienRepository>.Instance)
+            .GetCreationQuotaDataAsync($"user-{GestionnaireId}", debut, CancellationToken.None);
+        Assert.AreEqual("Premium (démo)", quota?.NomAbonnementActif);
+    }
+
+    [TestMethod]
+    public async Task SecondSubscriptionForTheSameAgencyShouldBeRefused()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var repo = new AbonnementAgenceRepository(context);
+        var debut = new DateOnly(2028, 1, 1);
+        var souscription = new NouvelleSouscription(AgenceId, $"user-{GestionnaireId}", 1, debut, debut.AddDays(30));
+
+        Assert.IsTrue(await repo.CreerSouscriptionSiAucuneActiveAsync(souscription, CancellationToken.None));
+        Assert.IsFalse(await repo.CreerSouscriptionSiAucuneActiveAsync(souscription, CancellationToken.None));
+        // Une souscription active couvre déjà aujourd'hui dans les données de départ.
+        Assert.IsFalse(await repo.CreerSouscriptionSiAucuneActiveAsync(
+            souscription with { DateDebut = Aujourdhui },
+            CancellationToken.None));
+        Assert.AreEqual(1, await context.Souscriptions.CountAsync(s => s.DateDebut == debut));
+    }
+
+    [TestMethod]
+    public async Task SubscriptionToRenewShouldBeTheActiveOneEndingLastWithItsPlan()
+    {
+        await using var context = await CreateSeededContextAsync();
+
+        var souscription = await new AbonnementAgenceRepository(context)
+            .FindSouscriptionARenouvelerAsync(AgenceId, Aujourdhui, CancellationToken.None);
+
+        Assert.AreEqual(1, souscription?.Id);
+        Assert.AreEqual(new FormuleAbonnement(2, "Premium (démo)", 30, 19.99m), souscription?.Formule);
+        Assert.AreEqual(new DateOnly(2027, 11, 4), souscription?.DateFin);
+    }
+
+    [TestMethod]
+    public async Task ExtendShouldMoveEndDateOnlyOnceWhenTheReadEndDateIsStillCurrent()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var repo = new AbonnementAgenceRepository(context);
+        var finLue = new DateOnly(2027, 11, 4);
+
+        Assert.IsTrue(await repo.ProlongerSouscriptionAsync(1, finLue, finLue.AddDays(30), CancellationToken.None));
+        // Un second renouvellement fondé sur la même lecture (appel concurrent) ne prolonge pas deux fois.
+        Assert.IsFalse(await repo.ProlongerSouscriptionAsync(1, finLue, finLue.AddDays(30), CancellationToken.None));
+
+        Assert.AreEqual(new DateOnly(2027, 12, 4), (await context.Souscriptions.FindAsync(1))!.DateFin);
+    }
+
+    [TestMethod]
+    public async Task ExtendOfCancelledSubscriptionShouldChangeNothing()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var repo = new AbonnementAgenceRepository(context);
+        await repo.ResilierSouscriptionActiveAsync(AgenceId, Aujourdhui, CancellationToken.None);
+
+        bool prolongee = await repo.ProlongerSouscriptionAsync(1, new DateOnly(2027, 11, 4), new DateOnly(2027, 12, 4), CancellationToken.None);
+
+        Assert.IsFalse(prolongee);
+        Assert.AreEqual(new DateOnly(2027, 11, 4), (await context.Souscriptions.FindAsync(1))!.DateFin);
     }
 
     private static async Task<ApplicationDbContext> CreateSeededContextAsync()
@@ -124,7 +213,7 @@ public sealed class AbonnementAgenceRepositoryTest
             new StatutSouscriptionEntity { Id = StatutAnnuleId, Libelle = "Annulé" });
         context.Abonnements.AddRange(
             new AbonnementEntity { Id = 1, Nom = "Découverte (démo)", Duree = 30 },
-            new AbonnementEntity { Id = 2, Nom = "Premium (démo)", Duree = 30 });
+            new AbonnementEntity { Id = 2, Nom = "Premium (démo)", Duree = 30, Prix = 19.99m });
         context.Souscriptions.AddRange(
             Souscription(1, GestionnaireId, 2, StatutActifId, new DateOnly(2026, 11, 4), new DateOnly(2027, 11, 4)),
             Souscription(2, AgentId, 1, StatutActifId, new DateOnly(2026, 11, 1), new DateOnly(2026, 12, 31)),

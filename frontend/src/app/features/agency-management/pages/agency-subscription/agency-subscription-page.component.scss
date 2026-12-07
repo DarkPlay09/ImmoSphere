@@ -120,6 +120,10 @@ $button-height: 44px;
     box-shadow: $plan-shadow;
   }
 
+  &__subscribe {
+    align-self: flex-start;
+  }
+
   &__plan-body {
     display: flex;
     flex: 1;

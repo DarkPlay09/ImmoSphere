@@ -2096,14 +2096,16 @@
         "manage": "Manage my subscription",
         "planOptions": "Change plan options",
         "unavailable": "Coming soon",
-        "optionsUnavailable": "No plan or billing options are currently configurable."
+        "optionsUnavailable": "No plan or billing options are currently configurable.",
+        "subscribe": "Subscribe to a plan"
       },
       "manageMenu": {
         "cancel": "Cancel subscription",
         "alreadyCancelled": "Your agency’s subscription is already cancelled.",
-        "noActivePlan": "No active subscription to cancel.",
+        "noActivePlan": "No active subscription to renew or cancel.",
         "changePlan": "Change plan",
-        "changePlanUnavailable": "Unavailable online: subscribing and switching plans require payment."
+        "changePlanUnavailable": "Changing plans is not available online yet.",
+        "renew": "Renew subscription"
       },
       "loading": "Loading the subscription...",
       "retry": "Try again",
@@ -2138,7 +2140,6 @@
         "limitLabel": "Listing capacity",
         "listingLimit": "Up to {{count}} simultaneous listings",
         "listingLimitOne": "Up to {{count}} simultaneous listing",
-        "note": "Subscribing, changing plans, and renewing are not available online.",
         "close": "Close",
         "empty": {
           "title": "No plans available",
@@ -2147,7 +2148,13 @@
         "errors": {
           "load": "The plans could not be loaded. Please try again.",
           "network": "Unable to reach the server. Please try again."
-        }
+        },
+        "priceLabel": "Price",
+        "noPrice": "Not provided",
+        "subscribe": "Subscribe",
+        "subscribeLabel": "Subscribe to the \"{{plan}}\" plan",
+        "noteSubscribe": "Price per period, in euros. Payment is simulated: no bank details are requested.",
+        "noteActive": "Your agency already has an active subscription: renew it from \"Manage my subscription\". Changing plans is not available online."
       },
       "cancelDialog": {
         "title": "Cancel subscription?",
@@ -2190,6 +2197,68 @@
         "value": "{{count}} registered agents",
         "valueOne": "{{count}} registered agent",
         "caption": "Linked colleagues"
+      },
+      "checkout": {
+        "loading": "Loading your plan...",
+        "subscribe": {
+          "title": "Subscribe to a plan",
+          "description": "Check the summary before proceeding to payment.",
+          "success": {
+            "title": "Subscription activated",
+            "message": "The \"{{plan}}\" plan is active from {{start}} to {{end}}."
+          },
+          "declined": {
+            "title": "The subscription was not confirmed"
+          }
+        },
+        "renew": {
+          "title": "Renew subscription",
+          "description": "Renewal extends your subscription from its current end date: you do not lose any days.",
+          "success": {
+            "title": "Subscription renewed",
+            "message": "The \"{{plan}}\" plan is now valid until {{end}}."
+          },
+          "declined": {
+            "title": "The renewal was not confirmed"
+          }
+        },
+        "declined": {
+          "description": "The payment was declined: your subscription has not changed. You can try again."
+        },
+        "summary": {
+          "plan": "Plan",
+          "duration": "Duration",
+          "currentEnd": "Current end date",
+          "validity": "Validity",
+          "validityValue": "From {{start}} to {{end}}",
+          "price": "Amount due"
+        },
+        "payment": {
+          "title": "Simulated payment (demo)",
+          "description": "No real payment is made and no bank details are requested.",
+          "resultLegend": "Payment result",
+          "accepted": "Accepted",
+          "declined": "Declined"
+        },
+        "actions": {
+          "cancel": "Cancel",
+          "continue": "Continue to payment",
+          "back": "Back",
+          "pay": "Confirm payment",
+          "paying": "Processing payment...",
+          "close": "Close",
+          "retry": "Retry payment",
+          "viewStatus": "View subscription status"
+        },
+        "errors": {
+          "PLAN_NOT_FOUND": "This plan no longer exists.",
+          "PLAN_NOT_SUBSCRIBABLE": "This plan cannot be subscribed to or renewed online.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "Your agency already has an active subscription.",
+          "SUBSCRIPTION_CHANGED": "Your subscription changed in the meantime: check its status before trying again.",
+          "NO_ACTIVE_SUBSCRIPTION": "Your agency no longer has an active subscription to renew.",
+          "network": "Unable to reach the server: check your subscription status before trying again.",
+          "failed": "The operation could not be completed: check your subscription status before trying again."
+        }
       }
     },
     "addAgent": {
