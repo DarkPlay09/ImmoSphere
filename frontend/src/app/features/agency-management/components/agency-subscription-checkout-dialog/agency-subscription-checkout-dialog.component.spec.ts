@@ -179,6 +179,32 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
     expect(component().step()).toBe('payment');
   });
 
+  it('confirme une formule gratuite depuis le récapitulatif, sans étape de paiement (I3)', async () => {
+    await create({ mode: 'subscribe', plan: { ...PREMIUM, price: 0 }, paymentSimulationEnabled: true });
+
+    expect(element().textContent).toContain('agencyManagement.subscription.checkout.freeDescription');
+    expect(element().querySelector('.checkout-dialog__button--primary')?.textContent).toContain(
+      'agencyManagement.subscription.checkout.actions.confirmFree',
+    );
+
+    component().continueFromSummary();
+    await render();
+
+    expect(api.subscribe).toHaveBeenCalledWith(2, false);
+    expect(element().querySelector('.checkout-dialog__simulation')).toBeNull();
+    expect(component().step()).toBe('success');
+  });
+
+  it('garde l’étape de paiement simulé pour une formule payante', async () => {
+    await create({ mode: 'subscribe', plan: PREMIUM, paymentSimulationEnabled: true });
+
+    component().continueFromSummary();
+    await render();
+
+    expect(api.subscribe).not.toHaveBeenCalled();
+    expect(component().step()).toBe('payment');
+  });
+
   it('n’avertit pas quand la formule choisie suffit', async () => {
     await create({ mode: 'subscribe', plan: PREMIUM, publishedListingsCount: 50 });
 

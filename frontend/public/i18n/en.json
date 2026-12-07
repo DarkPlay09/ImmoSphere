@@ -2259,7 +2259,9 @@
           "paying": "Processing payment...",
           "close": "Close",
           "retry": "Retry payment",
-          "viewStatus": "View subscription status"
+          "viewStatus": "View subscription status",
+          "confirmFree": "Confirm subscription",
+          "confirming": "Confirming..."
         },
         "errors": {
           "PLAN_NOT_FOUND": "This plan no longer exists.",
@@ -2273,7 +2275,8 @@
         "overLimit": {
           "title": "This plan allows fewer listings than you have online",
           "message": "You have {{count}} published listings and \"{{plan}}\" allows {{limit}}. They will stay online, but you will not be able to publish new listings while you exceed this limit."
-        }
+        },
+        "freeDescription": "This plan is free: no payment is required. Check the summary, then confirm."
       }
     },
     "addAgent": {

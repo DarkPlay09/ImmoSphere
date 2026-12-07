@@ -95,6 +95,21 @@ public sealed class SouscriptionAgenceServiceTest
             () => _service.SouscrireAsync(Gestionnaire, 4, SimulationPaiement.Acceptation, CancellationToken.None));
     }
 
+    // I3 : une formule à 0 € ne passe pas par la passerelle, même si un refus simulé est demandé.
+    [TestMethod]
+    public async Task SubscribeToAFreePlanShouldCreateTheSubscriptionWithoutAskingForPayment()
+    {
+        _abonnements.Formules[1] = new FormuleAbonnement(1, "Découverte (démo)", 30, 0m);
+        _passerelle.Resultat = ResultatPaiement.Refuse;
+
+        await _service.SouscrireAsync(Gestionnaire, 1, SimulationPaiement.Refus, CancellationToken.None);
+
+        Assert.IsNull(_passerelle.Demande);
+        Assert.AreEqual(
+            new NouvelleSouscription(AgenceId, Gestionnaire, 1, Aujourdhui, new DateOnly(2027, 1, 3)),
+            _abonnements.SouscriptionCreee);
+    }
+
     [TestMethod]
     public async Task DeclinedPaymentShouldCreateNothing()
     {

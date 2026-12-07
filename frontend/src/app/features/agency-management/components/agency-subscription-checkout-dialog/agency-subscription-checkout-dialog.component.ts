@@ -103,6 +103,13 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
     return current && plan ? renewOffer(current, plan) : null;
   });
 
+  /** Formule à 0 € (I3) : aucune étape de paiement, la souscription se confirme depuis le récapitulatif. */
+  readonly isFree = computed(() => this.offer()?.price === 0);
+
+  readonly descriptionKey = computed(() =>
+    this.isFree() ? `${CHECKOUT_KEYS}.freeDescription` : `${this.keys()}.description`,
+  );
+
   /**
    * Avertissement sans blocage : la formule choisie compte moins d'annonces que l'agence n'en a en ligne. Les
    * annonces restent publiées, mais aucune nouvelle ne pourra l'être. `null` si la formule suffit.
@@ -134,6 +141,18 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
     }
   }
 
+  /** Action principale du récapitulatif : paiement simulé, ou confirmation directe d'une formule gratuite. */
+  continueFromSummary(): void {
+    if (this.processing() || this.step() !== 'summary') {
+      return;
+    }
+    if (this.isFree()) {
+      this.submit(false);
+    } else {
+      this.goToPayment();
+    }
+  }
+
   goToPayment(): void {
     this.goTo('payment');
   }
@@ -154,13 +173,26 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
 
   /** Demande le paiement (simulé) puis l'activation ou la prolongation au serveur. */
   confirmPayment(): void {
-    const offer = this.offer();
-    if (this.processing() || this.step() !== 'payment' || !offer) {
+    if (this.processing() || this.step() !== 'payment') {
+      return;
+    }
+    this.submit(this.simulationAvailable() && this.simulateDecline());
+  }
+
+  close(): void {
+    if (this.processing()) {
+      return;
+    }
+    const step = this.step();
+    this.closed.emit(step === 'conflict' || step === 'error' ? 'refresh' : 'unchanged');
+  }
+
+  private submit(simulateDecline: boolean): void {
+    if (!this.offer()) {
       return;
     }
 
     this.processing.set(true);
-    const simulateDecline = this.simulationAvailable() && this.simulateDecline();
     const plan = this.plan();
     const request$ =
       this.mode() === 'subscribe' && plan
@@ -175,14 +207,6 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
         this.fail(failure.kind, failure.key);
       },
     });
-  }
-
-  close(): void {
-    if (this.processing()) {
-      return;
-    }
-    const step = this.step();
-    this.closed.emit(step === 'conflict' || step === 'error' ? 'refresh' : 'unchanged');
   }
 
   private loadCurrentPlan(): void {

@@ -2263,7 +2263,9 @@
           "paying": "Paiement en cours...",
           "close": "Fermer",
           "retry": "Réessayer le paiement",
-          "viewStatus": "Voir l’état de l’abonnement"
+          "viewStatus": "Voir l’état de l’abonnement",
+          "confirmFree": "Confirmer la souscription",
+          "confirming": "Confirmation en cours..."
         },
         "errors": {
           "PLAN_NOT_FOUND": "Cette formule n’existe plus.",
@@ -2277,7 +2279,8 @@
         "overLimit": {
           "title": "Cette formule compte moins d’annonces que vous n’en avez en ligne",
           "message": "Vous avez {{count}} annonces publiées et « {{plan}} » en autorise {{limit}}. Elles resteront en ligne, mais vous ne pourrez plus publier de nouvelle annonce tant que vous dépasserez cette limite."
-        }
+        },
+        "freeDescription": "Cette formule est gratuite : aucun paiement n’est demandé. Vérifiez le récapitulatif puis confirmez."
       }
     },
     "addAgent": {

@@ -2259,7 +2259,9 @@
           "paying": "Betaling bezig...",
           "close": "Sluiten",
           "retry": "Betaling opnieuw proberen",
-          "viewStatus": "Status van het abonnement bekijken"
+          "viewStatus": "Status van het abonnement bekijken",
+          "confirmFree": "Abonnement bevestigen",
+          "confirming": "Bezig met bevestigen..."
         },
         "errors": {
           "PLAN_NOT_FOUND": "Deze formule bestaat niet meer.",
@@ -2273,7 +2275,8 @@
         "overLimit": {
           "title": "Deze formule staat minder advertenties toe dan u online hebt",
           "message": "U hebt {{count}} gepubliceerde advertenties en \"{{plan}}\" staat er {{limit}} toe. Ze blijven online, maar zolang u deze limiet overschrijdt, kunt u geen nieuwe advertentie publiceren."
-        }
+        },
+        "freeDescription": "Deze formule is gratis: er is geen betaling nodig. Controleer het overzicht en bevestig."
       }
     },
     "addAgent": {

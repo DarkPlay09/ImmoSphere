@@ -2259,7 +2259,9 @@
           "paying": "Zahlung läuft...",
           "close": "Schließen",
           "retry": "Zahlung erneut versuchen",
-          "viewStatus": "Status des Abonnements anzeigen"
+          "viewStatus": "Status des Abonnements anzeigen",
+          "confirmFree": "Abonnement bestätigen",
+          "confirming": "Wird bestätigt..."
         },
         "errors": {
           "PLAN_NOT_FOUND": "Dieser Tarif existiert nicht mehr.",
@@ -2273,7 +2275,8 @@
         "overLimit": {
           "title": "Dieser Tarif erlaubt weniger Anzeigen, als Sie online haben",
           "message": "Sie haben {{count}} veröffentlichte Anzeigen und „{{plan}}“ erlaubt {{limit}}. Sie bleiben online, aber solange Sie dieses Limit überschreiten, können Sie keine neue Anzeige veröffentlichen."
-        }
+        },
+        "freeDescription": "Dieser Tarif ist kostenlos: Es ist keine Zahlung erforderlich. Prüfen Sie die Zusammenfassung und bestätigen Sie."
       }
     },
     "addAgent": {
