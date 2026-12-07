@@ -38,7 +38,7 @@ describe('AgencyTeamPageComponent – retrait d’un agent', () => {
   const openMenuItem = (index: number): HTMLButtonElement => {
     rowMenu(index).click();
     fixture.detectChanges();
-    return element().querySelector<HTMLButtonElement>('[role="menuitem"]')!;
+    return element().querySelector<HTMLButtonElement>('[role="menuitem"].row-menu__item--danger')!;
   };
   const confirmButton = (): HTMLButtonElement =>
     Array.from(element().querySelectorAll<HTMLButtonElement>('dialog button')).at(-1)!;

@@ -2251,6 +2251,22 @@
         "AGENT_NOT_FOUND": "Dieser Makler gehört nicht mehr zum Team."
       }
     },
+    "promoteManager": {
+      "menuItem": "Als Verwalter festlegen",
+      "alreadyManagerHint": "Dieser Makler ist bereits Verwalter der Agentur.",
+      "title": "Als Verwalter festlegen?",
+      "description": "{{name}} wird verwaltender Makler von {{agency}}. Die Person kann dann das Profil, das Team, die Anzeigen, die Termine, die Bewertungen und das Abonnement der Agentur verwalten. Sie wird per E-Mail benachrichtigt.",
+      "confirm": "Als Verwalter festlegen",
+      "retry": "Erneut versuchen",
+      "promoting": "Wird gespeichert...",
+      "success": "{{name}} ist jetzt verwaltender Makler der Agentur.",
+      "errors": {
+        "AGENT_NOT_FOUND": "Dieser Makler gehört nicht mehr zu Ihrem Team.",
+        "AGENT_ALREADY_MANAGER": "Dieser Makler ist bereits Verwalter der Agentur.",
+        "network": "Keine Verbindung zum Server. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+        "server": "Der Vorgang ist fehlgeschlagen. Bitte erneut versuchen."
+      }
+    },
     "listings": {
       "title": "Meine Inserate",
       "description": "Sehen, veröffentlichen und verwalten Sie die Immobilieninserate Ihrer Agentur.",

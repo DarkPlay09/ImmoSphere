@@ -3,7 +3,9 @@ using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Infrastructure.Identity;
 using ImmoSphere.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 
 namespace ImmoSphere.Infrastructure.Repositories;
 
@@ -94,14 +96,51 @@ public sealed class RattachementAgentRepository : IRattachementAgentRepository
 
         // Le rôle de gestionnaire vaut pour une agence : il ne doit pas suivre l'agent dans une autre.
         var compteAgent = _db.Utilisateurs.Where(u => u.Id == agentId).Select(u => u.IdentityUserId);
-        var roleGestionnaire = _db.Roles.Where(r => r.Name == RoleNames.AgentGestionnaire).Select(r => r.Id);
         await _db.UserRoles
-            .Where(ur => compteAgent.Contains(ur.UserId) && roleGestionnaire.Contains(ur.RoleId))
+            .Where(ur => compteAgent.Contains(ur.UserId) && RoleGestionnaire().Contains(ur.RoleId))
             .ExecuteDeleteAsync(cancellationToken);
 
         await transaction.CommitAsync(cancellationToken);
         return true;
     }
+
+    public async Task<bool> PromouvoirGestionnaireAsync(int agentId, int agenceId, CancellationToken cancellationToken)
+    {
+        await using var transaction = await _db.Database.BeginTransactionAsync(cancellationToken);
+
+        // Mise à jour neutre et conditionnelle : elle verrouille la ligne de l'agent jusqu'à la fin de la transaction,
+        // si bien qu'un retrait simultané attend (ou a déjà vidé l'agence, et rien n'est modifié).
+        int verrouilles = await AgentsAgenceQuery.Agents(_db, agenceId)
+            .Where(u => u.Id == agentId)
+            .ExecuteUpdateAsync(set => set.SetProperty(u => u.AgenceId, agenceId), cancellationToken);
+        if (verrouilles != 1)
+        {
+            return false;
+        }
+
+        string compteAgent = await _db.Utilisateurs
+            .Where(u => u.Id == agentId)
+            .Select(u => u.IdentityUserId)
+            .SingleAsync(cancellationToken);
+        string roleGestionnaire = await RoleGestionnaire().SingleAsync(cancellationToken);
+        _db.UserRoles.Add(new IdentityUserRole<string> { UserId = compteAgent, RoleId = roleGestionnaire });
+
+        try
+        {
+            await _db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+        {
+            // Déjà gestionnaire : une promotion concurrente a été enregistrée avant celle-ci (clé primaire du rôle).
+            return false;
+        }
+
+        await transaction.CommitAsync(cancellationToken);
+        return true;
+    }
+
+    private IQueryable<string> RoleGestionnaire() =>
+        _db.Roles.Where(r => r.Name == RoleNames.AgentGestionnaire).Select(r => r.Id);
 
     /// <summary>Comptes Identity qui ont ce rôle (sous-requête, évaluée par la base).</summary>
     private IQueryable<string> ComptesAvecRole(string role) =>

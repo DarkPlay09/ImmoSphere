@@ -1,4 +1,15 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 let nextMenuId = 0;
@@ -7,8 +18,9 @@ let nextMenuId = 0;
 const MENU_OFFSET_PX = 4;
 
 /**
- * Menu « ⋮ » d'une ligne de l'équipe (UC27). Seule l'entrée « Retirer de l'équipe » existe : elle est inactive
- * pour la ligne de l'utilisateur connecté. Clavier : Entrée ou Espace ouvre, Échap ou Tab ferme.
+ * Menu « ⋮ » d'une ligne de l'équipe (UC27). « Définir comme gestionnaire » (US 27.3) est inactive pour un agent
+ * déjà gestionnaire ; « Retirer de l'équipe » l'est pour la ligne de l'utilisateur connecté.
+ * Clavier : Entrée ou Espace ouvre, flèches haut et bas passent d'une entrée à l'autre, Échap ou Tab ferme.
  */
 @Component({
   selector: 'app-agency-team-row-menu',
@@ -25,10 +37,14 @@ const MENU_OFFSET_PX = 4;
 })
 export class AgencyTeamRowMenuComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly injector = inject(Injector);
 
   readonly memberName = input.required<string>();
   readonly removable = input(true);
+  /** Faux pour un agent déjà gestionnaire. */
+  readonly promotable = input(true);
   readonly removeRequested = output<void>();
+  readonly promoteRequested = output<void>();
 
   readonly open = signal(false);
   /** Position fixe sous le bouton : le tableau défile horizontalement et rognerait un menu absolu. */
@@ -37,6 +53,7 @@ export class AgencyTeamRowMenuComponent {
 
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
   private readonly firstItem = viewChild<ElementRef<HTMLButtonElement>>('firstItem');
+  private readonly list = viewChild<ElementRef<HTMLElement>>('list');
 
   toggle(): void {
     if (this.open()) {
@@ -46,8 +63,8 @@ export class AgencyTeamRowMenuComponent {
     const bounds = this.trigger().nativeElement.getBoundingClientRect();
     this.position.set({ top: bounds.bottom + MENU_OFFSET_PX, right: document.documentElement.clientWidth - bounds.right });
     this.open.set(true);
-    // Le menu vient d'être rendu : le focus va sur sa première entrée.
-    queueMicrotask(() => this.firstItem()?.nativeElement.focus());
+    // Le focus va sur la première entrée une fois le menu rendu (une micro-tâche passerait avant le rendu).
+    afterNextRender(() => this.firstItem()?.nativeElement.focus(), { injector: this.injector });
   }
 
   remove(): void {
@@ -59,12 +76,23 @@ export class AgencyTeamRowMenuComponent {
     this.removeRequested.emit();
   }
 
+  promote(): void {
+    if (!this.promotable()) {
+      return;
+    }
+    this.close(true);
+    this.promoteRequested.emit();
+  }
+
   onMenuKeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
       event.preventDefault();
       this.close(true);
     } else if (event.key === 'Tab') {
       this.close(false);
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      this.moveFocus(event.key === 'ArrowDown' ? 1 : -1);
     }
   }
 
@@ -78,6 +106,13 @@ export class AgencyTeamRowMenuComponent {
     if (this.open()) {
       this.close(false);
     }
+  }
+
+  /** Passe à l'entrée suivante ou précédente, en revenant au début après la dernière. */
+  private moveFocus(step: number): void {
+    const items = Array.from(this.list()?.nativeElement.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []);
+    const current = items.indexOf(document.activeElement as HTMLElement);
+    items[(current + step + items.length) % items.length]?.focus();
   }
 
   private close(returnFocus: boolean): void {

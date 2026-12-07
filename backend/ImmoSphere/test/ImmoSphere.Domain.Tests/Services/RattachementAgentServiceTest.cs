@@ -238,6 +238,9 @@ public sealed class RattachementAgentServiceTest
             Detache = agentId;
             return Task.FromResult(true);
         }
+
+        public Task<bool> PromouvoirGestionnaireAsync(int agentId, int agenceId, CancellationToken cancellationToken) =>
+            throw new NotSupportedException();
     }
 
     private sealed class FakeEquipeAgenceRepository : IEquipeAgenceRepository
@@ -267,6 +270,9 @@ public sealed class RattachementAgentServiceTest
             Envois.Add($"retrait:{email}:{nomAgence}");
             return Task.CompletedTask;
         }
+
+        public Task NotifierPromotionGestionnaireAsync(string email, string prenom, string nomAgence) =>
+            throw new NotSupportedException();
     }
 
     private sealed class FakeGestionAgenceRepository : IGestionAgenceRepository

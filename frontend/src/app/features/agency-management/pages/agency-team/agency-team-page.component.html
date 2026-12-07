@@ -59,6 +59,7 @@
                   [member]="member"
                   [removable]="isRemovable(member)"
                   (removeRequested)="askRemoval($event)"
+                  (promoteRequested)="askPromotion($event)"
                 ></tr>
               }
             </tbody>
@@ -78,6 +79,14 @@
 @if (addDialogOpen()) {
   <app-agency-add-agent-dialog [agencyName]="agencyName()" (closed)="closeAddDialog()" (added)="onAgentAdded($event)" />
 }
+
+<app-agency-promote-manager-dialog
+  [member]="memberToPromote()"
+  [agencyName]="agencyName()"
+  (promoted)="onManagerPromoted($event)"
+  (outdated)="retry()"
+  (cancelled)="cancelPromotion()"
+/>
 
 <app-confirm-dialog
   variant="danger"
