@@ -69,13 +69,82 @@ describe('PropertiesSearchComponent', () => {
       select.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
+    const speed = element.querySelector<HTMLInputElement>('#search-internet-speed')!;
+    speed.value = '30.5';
+    speed.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    expect(element.querySelector('.search-results__coverage-note')).toBeNull();
+
     element.querySelector<HTMLButtonElement>('.search-results__submit-button')!.click();
     expect(navigate).toHaveBeenLastCalledWith(
       [],
       expect.objectContaining({
-        queryParams: expect.objectContaining({ ...values, provinceId: 1, etatId: 2, page: null }),
+        queryParams: expect.objectContaining({
+          ...values,
+          provinceId: 1,
+          etatId: 2,
+          debitInternetMinMbps: 30.5,
+          page: null,
+        }),
       }),
     );
+  });
+
+  it('restaure le débit depuis l’URL et le retire seul lors de la suppression de sa pastille', async () => {
+    const router = TestBed.inject(Router);
+    const search = vi.spyOn(TestBed.inject(PropertySearchService), 'search');
+    const element: HTMLElement = fixture.nativeElement;
+
+    await router.navigateByUrl('/?debitInternetMinMbps=30.5&garage=true&page=2');
+    fixture.detectChanges();
+
+    expect(search).toHaveBeenLastCalledWith(
+      expect.objectContaining({ debitInternetMinMbps: 30.5, garage: true, page: 2 }),
+    );
+    expect(element.querySelector<HTMLInputElement>('#search-internet-speed')?.value).toBe('30.5');
+    expect(element.querySelector('.search-results__coverage-note')?.textContent).toContain(
+      'Certains biens peuvent être absents des résultats',
+    );
+    const chip = element.querySelector<HTMLButtonElement>(
+      '[aria-label="Supprimer le filtre Internet ≥ 30,5 Mbit/s"]',
+    )!;
+    chip.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(router.url).toBe('/?garage=true');
+    expect(search.mock.lastCall?.[0]).not.toHaveProperty('debitInternetMinMbps');
+    expect(element.querySelector<HTMLInputElement>('#search-internet-speed')?.value).toBe('');
+    expect(element.querySelector('.search-results__coverage-note')).toBeNull();
+
+    await router.navigateByUrl('/?debitInternetMinMbps=0&garage=true&tri=prix-asc');
+    fixture.detectChanges();
+    expect(search.mock.lastCall?.[0]?.debitInternetMinMbps).toBe(0);
+
+    element.querySelector<HTMLButtonElement>('.search-results__clear-link')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(router.url).toBe('/?tri=prix-asc');
+    expect(element.querySelector<HTMLInputElement>('#search-internet-speed')?.value).toBe('');
+  });
+
+  it('affiche une erreur et conserve la recherche actuelle si le seuil est négatif', () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const element: HTMLElement = fixture.nativeElement;
+    element.querySelector<HTMLButtonElement>('.search-results__filter-button')!.click();
+    fixture.detectChanges();
+
+    const speed = element.querySelector<HTMLInputElement>('#search-internet-speed')!;
+    speed.value = '-5';
+    speed.dispatchEvent(new Event('input', { bubbles: true }));
+    element.querySelector<HTMLButtonElement>('.search-results__submit-button')!.click();
+    fixture.detectChanges();
+
+    expect(element.querySelector('#search-internet-error')?.textContent).toContain(
+      'positif ou nul',
+    );
+    expect(navigate).not.toHaveBeenCalled();
   });
 
   it('transmet le tri sélectionné dans les paramètres de recherche', () => {

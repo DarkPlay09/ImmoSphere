@@ -45,6 +45,7 @@
           [options]="options"
           [initialProvinceId]="selectedProvinceId()"
           [initialEtatId]="selectedEtatId()"
+          [initialDebitInternetMinMbps]="selectedDebitInternetMinMbps()"
           [initialGarage]="selectedGarage()"
           [initialParking]="selectedParking()"
           [initialJardin]="selectedJardin()"
@@ -139,6 +140,13 @@
       </div>
     </div>
   </header>
+
+  @if (selectedDebitInternetMinMbps() !== null) {
+    <p class="search-results__coverage-note">
+      <span class="material-symbols-outlined" aria-hidden="true">info</span>
+      Certains biens peuvent être absents des résultats si leurs données de débit Internet sont indisponibles.
+    </p>
+  }
 
   @if (viewMode() === 'list') {
     <a

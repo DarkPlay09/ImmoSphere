@@ -51,6 +51,31 @@
 
     </div>
 
+    <div class="advanced-filters__field">
+      <label for="search-internet-speed">Débit Internet minimal</label>
+      @let hasInternetError = form.controls.debitInternetMinMbps.invalid && form.controls.debitInternetMinMbps.touched;
+      <span class="advanced-filters__number">
+        <input
+          id="search-internet-speed"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          step="any"
+          placeholder="Ex. 30"
+          formControlName="debitInternetMinMbps"
+          [attr.aria-invalid]="hasInternetError ? 'true' : null"
+          [attr.aria-describedby]="hasInternetError
+            ? 'search-internet-unit search-internet-hint search-internet-error'
+            : 'search-internet-unit search-internet-hint'"
+        />
+        <span id="search-internet-unit">Mbit/s</span>
+      </span>
+      <p class="advanced-filters__hint" id="search-internet-hint">Débit descendant estimé à l’adresse du bien.</p>
+      @if (hasInternetError) {
+        <p class="advanced-filters__error" id="search-internet-error" role="alert">Saisissez un débit positif ou nul.</p>
+      }
+    </div>
+
     <fieldset class="advanced-filters__features">
 
       <legend>Équipements et extérieurs</legend>
