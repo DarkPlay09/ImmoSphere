@@ -49,6 +49,8 @@ public sealed class CriteresRechercheBiens
 
     public decimal? SurfaceMax { get; init; }
 
+    public decimal? DebitInternetMinMbps { get; init; }
+
     
     // ========================================
     // PIECES

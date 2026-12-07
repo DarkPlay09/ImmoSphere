@@ -908,8 +908,19 @@
       "mapPlaceholder": "Emplacement de la carte du quartier"
     },
     "connectivity": {
-      "title": "Connectivité & Très Haut Débit",
-      "description": "Les informations sur la fibre et la couverture internet du bien seront affichées ici."
+      "title": "Connectivité et débits",
+      "operator": "Opérateur",
+      "download": "Débit descendant",
+      "upload": "Débit montant",
+      "technology": "Technologie",
+      "fiber": "Fibre",
+      "range": "{{min}} à {{max}} Mbit/s",
+      "speed": "{{value}} Mbit/s",
+      "atLeast": "À partir de {{value}} Mbit/s",
+      "upTo": "Jusqu’à {{value}} Mbit/s",
+      "unknown": "Non disponible",
+      "note": "Débits estimés à cette adresse. Le débit réel peut varier selon l’offre.",
+      "empty": "Débit estimé non disponible pour ce bien."
     },
     "energyCertificate": {
       "title": "Certificat Énergétique (PEB Wallonie)",

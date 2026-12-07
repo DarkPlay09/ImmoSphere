@@ -1,4 +1,7 @@
+using System.Net;
+using System.Text;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using ImmoSphere.Infrastructure.Repositories;
@@ -10,6 +13,74 @@ namespace ImmoSphere.Infrastructure.Tests.Repositories;
 [TestClass]
 public sealed class BienRepositoryTest
 {
+    [TestMethod]
+    public async Task RattrapageCouvertureInternetEstRelancableEtAlimenteLaFicheEtLaRecherche()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        var introuvable = DraftEntity(10, 7, StatutAnnonce.Publiee);
+        var publie = DraftEntity(11, 7, StatutAnnonce.Publiee);
+        publie.Rue = "Rue des Prés";
+        publie.Numero = "10";
+        publie.CodePostal = "5380";
+        var brouillon = DraftEntity(12, 7, StatutAnnonce.Brouillon);
+        context.Biens.AddRange(introuvable, publie, brouillon);
+        await context.SaveChangesAsync();
+
+        using var handler = new RattrapageHttpHandler();
+        using var http = new HttpClient(handler) { BaseAddress = new Uri("https://couverture.example/") };
+        var verification = new VerificationCouvertureInternet(new BestAddressGeocoder(http), new IbptFixedInternetClient(http));
+        var rattrapage = new RattrapageCouvertureInternet(new BienCouvertureInternetRepository(context), verification);
+        using var sortie = new StringWriter();
+        CancellationToken token = CancellationToken.None;
+
+        Assert.AreEqual(0, await rattrapage.ExecuterAsync(false, 2, 0, sortie, token));
+        StringAssert.Contains(sortie.ToString(), "10, 11");
+        Assert.AreEqual(0, handler.NombreAppels);
+        Assert.AreEqual(0, await context.CouverturesInternetBiens.CountAsync(token));
+
+        Assert.AreEqual(1, await rattrapage.ExecuterAsync(true, 1, 0, sortie, token));
+        StringAssert.Contains(sortie.ToString(), "Bien 10 : adresse introuvable");
+        Assert.AreEqual(0, await rattrapage.ExecuterAsync(true, 2, 10, sortie, token));
+        Assert.AreEqual(4, handler.NombreAppels);
+        Assert.AreEqual(3, await context.CouverturesInternetBiens.CountAsync(token));
+        Assert.AreEqual(2, await context.CouverturesInternetBiens.CountAsync(c => c.Statut == "aucun_resultat", token));
+        Assert.AreEqual(0, await rattrapage.ExecuterAsync(true, 2, 10, sortie, token));
+        Assert.AreEqual(4, handler.NombreAppels);
+
+        var repository = CreateRepository(context);
+        Bien fiche = await repository.GetPublishedBienByIdAsync(11, token);
+        Assert.AreEqual(30m, fiche.CouvertureInternet.Single().DescendantMinMbps);
+        var recherche = await repository.SearchAsync(new CriteresRechercheBiens { DebitInternetMinMbps = 30m }, token);
+        Assert.AreEqual(11, recherche.Biens.Single().Id);
+    }
+
+    private sealed class RattrapageHttpHandler : HttpMessageHandler
+    {
+        public int NombreAppels { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            NombreAppels++;
+            string body = request.RequestUri!.AbsolutePath.EndsWith("/addresses", StringComparison.Ordinal)
+                ? """
+                    {"items":[{"status":"current","houseNumber":"10","hasPostalInfo":{"postCode":"5380"},
+                    "addressPosition":{"wgs84":{"lat":50.53674,"long":4.96914}}}]}
+                    """
+                : request.RequestUri.Query.Contains("Proximus", StringComparison.Ordinal)
+                    ? """
+                        {"type":"FeatureCollection","features":[{
+                        "geometry":{"type":"Point","coordinates":[4.96914,50.53674]},
+                        "properties":{"Network":"FTTH/B","Technology":"XGSPON","Download":"30 - 100 Mbps"}}]}
+                        """
+                    : """{"type":"FeatureCollection","features":[]}""";
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(body, Encoding.UTF8, "application/json")
+            });
+        }
+    }
+
     [TestMethod]
     public async Task CreateDraftShouldPersistServerControlledValues()
     {
@@ -251,6 +322,96 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
+    public async Task CouvertureInternetEnregistreTroisReseauxEtActualiseLesLignes()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.Biens.Add(DraftEntity(11, 7, StatutAnnonce.Brouillon));
+        await context.SaveChangesAsync();
+        var repository = new BienCouvertureInternetRepository(context);
+        var brouillon = new BrouillonBienDetail { Id = 11 };
+        var date = new DateTimeOffset(2026, 12, 6, 10, 0, 0, TimeSpan.Zero);
+        FixedInternetCoverage proximus = new(
+            "proximus", "Proximus", "FTTH/B", "XGSPON", "8500 - 10000 Mbps", "5000 - 8500 Mbps");
+
+        Assert.IsTrue(await repository.EnregistrerAsync(
+            "identity-owner", brouillon, [proximus], date, CancellationToken.None));
+
+        var lignes = await context.CouverturesInternetBiens.ToDictionaryAsync(c => c.Operateur);
+        Assert.HasCount(3, lignes);
+        Assert.AreEqual("couverture_detectee", lignes["proximus"].Statut);
+        Assert.AreEqual(8500m, lignes["proximus"].DescendantMinMbps);
+        Assert.AreEqual(10000m, lignes["proximus"].DescendantMaxMbps);
+        Assert.AreEqual(5000m, lignes["proximus"].MontantMinMbps);
+        Assert.AreEqual(8500m, lignes["proximus"].MontantMaxMbps);
+        Assert.AreEqual("aucun_resultat", lignes["voo"].Statut);
+        Assert.AreEqual("aucun_resultat", lignes["wyre"].Statut);
+
+        var secondeDate = date.AddMinutes(1);
+        FixedInternetCoverage voo = new("voo", "VOO / Orange", "HFC", "DOCSIS", "1000+ Mbps", "25,5 Mbps");
+        Assert.IsTrue(await repository.EnregistrerAsync(
+            "identity-owner", brouillon, [voo], secondeDate, CancellationToken.None));
+        Assert.IsFalse(await repository.EnregistrerAsync(
+            "identity-owner", brouillon, [proximus], date, CancellationToken.None));
+
+        lignes = await context.CouverturesInternetBiens.ToDictionaryAsync(c => c.Operateur);
+        Assert.HasCount(3, lignes);
+        Assert.AreEqual("aucun_resultat", lignes["proximus"].Statut);
+        Assert.IsNull(lignes["proximus"].DescendantMinMbps);
+        Assert.IsNull(lignes["proximus"].Technologie);
+        Assert.AreEqual(1000m, lignes["voo"].DescendantMinMbps);
+        Assert.IsNull(lignes["voo"].DescendantMaxMbps);
+        Assert.AreEqual(25.5m, lignes["voo"].MontantMinMbps);
+        Assert.AreEqual(25.5m, lignes["voo"].MontantMaxMbps);
+        Assert.IsTrue(lignes.Values.All(c => c.VerifieLeUtc == secondeDate));
+    }
+
+    [TestMethod]
+    [DataRow("10", 3)]
+    [DataRow("12", 0)]
+    public async Task CouvertureInternetResteValideUniquementPourLaMemeAdresse(
+        string numeroApresModification, int nombreResultats)
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        BienEntity bien = DraftEntity(11, 7, StatutAnnonce.Brouillon);
+        bien.Rue = "Rue du Trou du Sart";
+        bien.Numero = "10";
+        bien.CodePostal = "5380";
+        bien.Localite = "Fernelmont";
+        context.Biens.Add(bien);
+        await context.SaveChangesAsync();
+        var biens = CreateRepository(context);
+        var couvertures = new BienCouvertureInternetRepository(context);
+        BrouillonBienDetail? brouillon = await biens.GetDraftAsync("identity-owner", 11, CancellationToken.None);
+        Assert.IsNotNull(brouillon);
+        Assert.IsFalse(await couvertures.EnregistrerAsync(
+            "identity-other", brouillon, [], DateTimeOffset.UtcNow, CancellationToken.None));
+        Assert.IsTrue(await couvertures.EnregistrerAsync(
+            "identity-owner", brouillon, [], DateTimeOffset.UtcNow, CancellationToken.None));
+
+        var modification = new ModificationBrouillonBien
+        {
+            TypeBienId = 1,
+            TypeTransactionId = 1,
+            Titre = "Titre modifié",
+            Rue = bien.Rue,
+            Numero = numeroApresModification,
+            CodePostal = bien.CodePostal,
+            Localite = bien.Localite
+        };
+        Assert.AreEqual(StatutModificationBrouillonBien.Modifie, await biens.UpdateDraftAsync(
+            "identity-owner", 11, modification, CancellationToken.None));
+        Assert.AreEqual(nombreResultats, await context.CouverturesInternetBiens.CountAsync());
+
+        if (nombreResultats == 0)
+        {
+            Assert.IsFalse(await couvertures.EnregistrerAsync(
+                "identity-owner", brouillon, [], DateTimeOffset.UtcNow, CancellationToken.None));
+        }
+    }
+
+    [TestMethod]
     public async Task UpdatePublishedListingShouldPreservePublicationStateAndDate()
     {
         await using var context = CreateContext();
@@ -374,7 +535,8 @@ public sealed class BienRepositoryTest
     public async Task PublishedBienShouldBeReturned()
     {
         await using var context = CreateContext();
-        context.Biens.Add(BienEntityWithStatus(1, StatutAnnonce.Publiee));
+        await SeedDraftDependenciesAsync(context);
+        context.Biens.Add(DraftEntity(1, 7, StatutAnnonce.Publiee));
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
 
@@ -384,6 +546,41 @@ public sealed class BienRepositoryTest
 
         Assert.AreEqual(1, bien.Id);
         Assert.AreEqual(StatutAnnonce.Publiee, bien.StatutPublication);
+        Assert.AreEqual(0, bien.CouvertureInternet.Count);
+    }
+
+    [TestMethod]
+    public async Task PublishedBienShouldExposeOnlyDetectedNetworksWithStoredSpeeds()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        var entity = DraftEntity(1, 7, StatutAnnonce.Publiee);
+        context.Biens.Add(entity);
+        var verifiedAt = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
+        context.CouverturesInternetBiens.AddRange(
+            new BienCouvertureInternetEntity
+            {
+                BienId = entity.Id, Operateur = "proximus", Statut = "couverture_detectee",
+                TypeReseau = "FTTH/B", Technologie = "XGSPON", DescendantMinMbps = 1000m,
+                MontantMinMbps = 25.5m, MontantMaxMbps = 50m, VerifieLeUtc = verifiedAt
+            },
+            new BienCouvertureInternetEntity
+            {
+                BienId = entity.Id, Operateur = "voo", Statut = "aucun_resultat",
+                DescendantMinMbps = 100m, VerifieLeUtc = verifiedAt
+            },
+            new BienCouvertureInternetEntity
+            {
+                BienId = entity.Id, Operateur = "wyre", Statut = "couverture_detectee",
+                VerifieLeUtc = verifiedAt
+            });
+        await context.SaveChangesAsync();
+
+        Bien bien = await CreateRepository(context).GetPublishedBienByIdAsync(entity.Id, CancellationToken.None);
+
+        Assert.AreEqual(1, bien.CouvertureInternet.Count);
+        Assert.AreEqual(new CouvertureInternetBien("Proximus", "FTTH/B", "XGSPON", 1000m, null, 25.5m, 50m, verifiedAt),
+            bien.CouvertureInternet[0]);
     }
 
     [TestMethod]
@@ -394,7 +591,8 @@ public sealed class BienRepositoryTest
         StatutAnnonce statut)
     {
         await using var context = CreateContext();
-        context.Biens.Add(BienEntityWithStatus(2, statut));
+        await SeedDraftDependenciesAsync(context);
+        context.Biens.Add(DraftEntity(2, 7, statut));
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
 
@@ -448,6 +646,64 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
+    public async Task RechercheParDebitInternetFiltreAvantLeComptageEtLaPagination()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        var date = new DateTimeOffset(2026, 12, 6, 10, 0, 0, TimeSpan.Zero);
+        context.Biens.AddRange(
+            DraftEntity(11, 7, StatutAnnonce.Publiee),
+            DraftEntity(12, 7, StatutAnnonce.Publiee),
+            DraftEntity(13, 7, StatutAnnonce.Publiee),
+            DraftEntity(14, 7, StatutAnnonce.Publiee),
+            DraftEntity(15, 7, StatutAnnonce.Publiee),
+            DraftEntity(16, 7, StatutAnnonce.Brouillon),
+            DraftEntity(17, 7, StatutAnnonce.Publiee));
+        context.CouverturesInternetBiens.AddRange(
+            ReseauDetecte(11, "proximus", 100, 150),
+            ReseauDetecte(12, "proximus", 99, 200),
+            ReseauDetecte(12, "wyre", 120, 200),
+            ReseauDetecte(13, "voo", 80, 200),
+            new BienCouvertureInternetEntity
+            {
+                BienId = 15, Operateur = "voo", Statut = "aucun_resultat", VerifieLeUtc = date
+            },
+            ReseauDetecte(16, "proximus", 500, 1000),
+            ReseauDetecte(17, "voo", null, 200));
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        var normal = await repository.SearchAsync(new CriteresRechercheBiens(), CancellationToken.None);
+        Assert.AreEqual(6, normal.Total);
+        Assert.IsTrue(normal.Biens.Any(b => b.Id == 14));
+
+        var page1 = await repository.SearchAsync(
+            new CriteresRechercheBiens { DebitInternetMinMbps = 100, TaillePage = 1 }, CancellationToken.None);
+        var page2 = await repository.SearchAsync(
+            new CriteresRechercheBiens { DebitInternetMinMbps = 100, TaillePage = 1, Page = 2 }, CancellationToken.None);
+        Assert.AreEqual(2, page1.Total);
+        Assert.AreEqual(2, page2.Total);
+        Assert.AreEqual(12, page1.Biens.Single().Id);
+        Assert.AreEqual(11, page2.Biens.Single().Id);
+
+        var resultat120 = await repository.SearchAsync(
+            new CriteresRechercheBiens { DebitInternetMinMbps = 120 }, CancellationToken.None);
+        Assert.AreEqual(1, resultat120.Total);
+        Assert.AreEqual(12, resultat120.Biens.Single().Id);
+
+        BienCouvertureInternetEntity ReseauDetecte(int id, string operateur, decimal? min, decimal max) =>
+            new()
+            {
+                BienId = id,
+                Operateur = operateur,
+                Statut = "couverture_detectee",
+                DescendantMinMbps = min,
+                DescendantMaxMbps = max,
+                VerifieLeUtc = date
+            };
+    }
+
+    [TestMethod]
     public async Task MissingBienShouldBeRejected()
     {
         await using var context = CreateContext();
@@ -463,15 +719,13 @@ public sealed class BienRepositoryTest
     public async Task RelatedDetailDataShouldBeLoadedAndMapped()
     {
         await using var context = CreateContext();
-        var typeBien = new TypeBienEntity { Id = 1, Libelle = "Maison" };
+        await SeedDraftDependenciesAsync(context);
         var information = new InformationAnnexeEntity
         {
             Id = 1,
             Libelle = "Quartier calme"
         };
-        var entity = BienEntityWithStatus(5, StatutAnnonce.Publiee);
-        entity.TypeBien = typeBien;
-        entity.TypeBienId = typeBien.Id;
+        var entity = DraftEntity(5, 7, StatutAnnonce.Publiee);
         entity.Images.Add(
             new ImageEntity
             {

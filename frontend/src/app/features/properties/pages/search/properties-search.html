@@ -45,6 +45,7 @@
           [options]="options"
           [initialProvinceId]="selectedProvinceId()"
           [initialEtatId]="selectedEtatId()"
+          [initialDebitInternetMinMbps]="selectedDebitInternetMinMbps()"
           [initialGarage]="selectedGarage()"
           [initialParking]="selectedParking()"
           [initialJardin]="selectedJardin()"
@@ -89,18 +90,21 @@
       <div class="search-results__sort">
         <label for="properties-sort">Trier :</label>
 
-        <select
-          #sortSelect
-          id="properties-sort"
-          [value]="selectedSort()"
-          [disabled]="loading()"
-          (change)="onSortChange(sortSelect.value)"
-        >
-          <option value="id-desc">Plus récentes</option>
-          <option value="prix-asc">Prix croissant</option>
-          <option value="prix-desc">Prix décroissant</option>
-          <option value="surface-desc">Plus grande surface</option>
-        </select>
+        <span class="search-results__sort-control ui-select">
+          <select
+            #sortSelect
+            id="properties-sort"
+            [value]="selectedSort()"
+            [disabled]="loading()"
+            (change)="onSortChange(sortSelect.value)"
+          >
+            <option value="id-desc">Plus récentes</option>
+            <option value="prix-asc">Prix croissant</option>
+            <option value="prix-desc">Prix décroissant</option>
+            <option value="surface-desc">Plus grande surface</option>
+          </select>
+          <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
+        </span>
       </div>
 
       <div
@@ -136,6 +140,13 @@
       </div>
     </div>
   </header>
+
+  @if (selectedDebitInternetMinMbps() !== null) {
+    <p class="search-results__coverage-note">
+      <span class="material-symbols-outlined" aria-hidden="true">info</span>
+      Certains biens peuvent être absents des résultats si leurs données de débit Internet sont indisponibles.
+    </p>
+  }
 
   @if (viewMode() === 'list') {
     <a

@@ -1,9 +1,13 @@
 using System.IdentityModel.Tokens.Jwt;
+using System.Text.Json;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using ImmoSphere.Api.Dtos.Biens;
 using ImmoSphere.Api.Mappers;
+using ImmoSphere.Api.Services;
+using ImmoSphere.Infrastructure.Connectivity;
+using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 
@@ -156,11 +160,79 @@ public class BienController : ControllerBase
         }
     }
 
+    [HttpPost("{id:int:min(1)}/brouillon/couverture-internet/verifier")]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> VerifierCouvertureInternetAsync(
+        int id,
+        [FromServices] VerificationCouvertureInternet verification,
+        [FromServices] IBienCouvertureInternetRepository couverturesInternet,
+        CancellationToken cancellationToken)
+    {
+        string? identityUserId = GetIdentityUserId();
+        if (identityUserId is null)
+        {
+            return AuthenticationRequired();
+        }
+
+        BrouillonBienDetail? brouillon = await _bienService.GetDraftAsync(identityUserId, id, cancellationToken);
+        if (brouillon is not { StatutPublication: StatutAnnonce.Brouillon })
+        {
+            return DraftNotFound();
+        }
+
+        try
+        {
+            DateTimeOffset verifieLeUtc = DateTimeOffset.UtcNow;
+            IReadOnlyList<FixedInternetCoverage>? couverture = await verification.VerifierAsync(
+                brouillon.Rue, brouillon.Numero, brouillon.CodePostal, brouillon.Boite, cancellationToken);
+            if (couverture is null)
+            {
+                return UnprocessableEntity(new
+                {
+                    code = "address_not_geocoded",
+                    message = "L’adresse du brouillon n’a pas pu être localisée précisément."
+                });
+            }
+
+            if (!await couverturesInternet.EnregistrerAsync(
+                    identityUserId, brouillon, couverture, verifieLeUtc, cancellationToken))
+            {
+                return Conflict(new
+                {
+                    code = "internet_coverage_outdated",
+                    message = "Le brouillon a changé ou un contrôle plus récent a été enregistré."
+                });
+            }
+
+            return Ok(new CouvertureInternetBrouillonResponseDto(couverture.Select(reseau =>
+                new ReseauInternetResponseDto(reseau.NetworkOperator, reseau.Network,
+                    reseau.Technology, reseau.DownloadRange, reseau.UploadRange)).ToArray()));
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            return StatusCode(504, new
+            {
+                code = "internet_coverage_timeout",
+                message = "La vérification de la couverture Internet a pris trop de temps."
+            });
+        }
+        catch (Exception exception) when (exception is HttpRequestException or JsonException)
+        {
+            return StatusCode(502, new
+            {
+                code = "internet_coverage_unavailable",
+                message = "Le service de vérification de la couverture Internet est indisponible."
+            });
+        }
+    }
+
     [HttpPost("{id:int}/publier")]
     [Authorize(
         AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public async Task<IActionResult> PublishAsync(
         int id,
+        [FromServices] VerificationCouvertureApresPublication verificationCouverture,
         CancellationToken cancellationToken)
     {
         string? identityUserId = GetIdentityUserId();
@@ -175,6 +247,11 @@ public class BienController : ControllerBase
                 identityUserId,
                 id,
                 cancellationToken);
+
+            if (result.Statut == StatutPublicationAnnonce.Publiee)
+            {
+                verificationCouverture.Planifier(id);
+            }
 
             return result.Statut switch
             {
@@ -335,6 +412,8 @@ public class BienController : ControllerBase
 
             SurfaceMin = request.SurfaceMin,
             SurfaceMax = request.SurfaceMax,
+
+            DebitInternetMinMbps = request.DebitInternetMinMbps,
 
             NbChambresMin = request.NbChambresMin,
             NbSdbMin = request.NbSdbMin,

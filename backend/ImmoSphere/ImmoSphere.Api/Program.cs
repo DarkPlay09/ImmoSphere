@@ -21,7 +21,14 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
 using System.Threading.RateLimiting;
 
-var builder = WebApplication.CreateBuilder(args);
+bool estRattrapageCouverture = args is [CommandeRattrapageCouverture.Nom, ..];
+var builder = WebApplication.CreateBuilder(estRattrapageCouverture ? [] : args);
+
+if (estRattrapageCouverture)
+{
+    Environment.ExitCode = await CommandeRattrapageCouverture.ExecuterAsync(builder, args[1..]);
+    return;
+}
 
 // ==========================================
 // SERILOG
@@ -244,6 +251,8 @@ builder.Services.AddScoped<IEtatCommercialBienRepository, EtatCommercialBienRepo
 
 builder.Services.AddHostedService<ExpirationModificationsRendezVousService>();
 builder.Services.AddHostedService<NotificationRendezVousBackgroundService>();
+builder.Services.AddSingleton<VerificationCouvertureApresPublication>();
+builder.Services.AddHostedService(provider => provider.GetRequiredService<VerificationCouvertureApresPublication>());
 builder.Services.AddScoped<IGestionDisponibilitesRepository, GestionDisponibilitesRepository>();
 
 // ==========================================

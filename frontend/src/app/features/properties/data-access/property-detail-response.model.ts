@@ -31,11 +31,23 @@ export interface BienDetailResponseDto {
 
   images: readonly ImageBienResponseDto[];
   vues360: readonly Vue360ResponseDto[];
+  couvertureInternet?: readonly CouvertureInternetBienResponseDto[];
   caracteristiques: CaracteristiquesBienResponseDto;
   equipements: EquipementsBienResponseDto;
 
   nombreFavoris: number;
   informationsAnnexes: readonly string[];
+}
+
+export interface CouvertureInternetBienResponseDto {
+  operateur: string;
+  typeReseau: string | null;
+  technologie: string | null;
+  descendantMinMbps: number | null;
+  descendantMaxMbps: number | null;
+  montantMinMbps: number | null;
+  montantMaxMbps: number | null;
+  verifieLeUtc: string;
 }
 
 export type Vue360ResponseDto = Property360View;
