@@ -22,6 +22,8 @@ export interface PropertySearchQuery {
   surfaceMin?: number | null;
   surfaceMax?: number | null;
 
+  debitInternetMinMbps?: number | null;
+
   nbChambresMin?: number | null;
   nbSdbMin?: number | null;
 

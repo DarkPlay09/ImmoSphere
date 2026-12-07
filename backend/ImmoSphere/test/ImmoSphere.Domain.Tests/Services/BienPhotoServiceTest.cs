@@ -9,7 +9,9 @@ namespace ImmoSphere.Domain.Tests.Services;
 public sealed class BienPhotoServiceTest
 {
     [TestMethod]
-    public async Task AddShouldStoreValidPngAndCreatePhoto()
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task AddShouldStoreValidPngAndCreatePhoto(bool estRetoucheeParIa)
     {
         var repository = new StubRepository();
         var storage = new StubStorage();
@@ -22,9 +24,12 @@ public sealed class BienPhotoServiceTest
             png,
             "image/png",
             " Façade ",
-            CancellationToken.None);
+            CancellationToken.None,
+            estRetoucheeParIa);
 
         Assert.AreEqual(StatutAjoutPhotoBrouillon.Ajoutee, result.Statut);
+        Assert.IsNotNull(result.Photo);
+        Assert.AreEqual(estRetoucheeParIa, result.Photo.EstRetoucheeParIa);
         Assert.AreEqual(".png", storage.ReceivedExtension);
         Assert.AreEqual("Façade", repository.ReceivedAlternativeText);
         Assert.AreEqual(1, storage.SaveCallCount);
@@ -54,11 +59,15 @@ public sealed class BienPhotoServiceTest
     }
 
     [TestMethod]
-    public async Task AddShouldRejectWhenPhotoLimitIsReached()
+    [DataRow(false, false, StatutAjoutPhotoBrouillon.LimiteAtteinte)]
+    [DataRow(true, false, StatutAjoutPhotoBrouillon.Ajoutee)]
+    [DataRow(false, true, StatutAjoutPhotoBrouillon.Ajoutee)]
+    public async Task AddShouldOnlyCountRegularPhotosTowardTheLimit(
+        bool photoExistanteRetouchee, bool nouvellePhotoRetouchee, StatutAjoutPhotoBrouillon statutAttendu)
     {
         var repository = new StubRepository
         {
-            Photos = [new PhotoBrouillon(1, "/photo.jpg", 0, "Photo")]
+            Photos = [new PhotoBrouillon(1, "/photo.jpg", 0, "Photo", photoExistanteRetouchee)]
         };
         var storage = new StubStorage();
         var service = CreateService(repository, storage, maximumPhotos: 1);
@@ -70,10 +79,11 @@ public sealed class BienPhotoServiceTest
             jpeg,
             "image/jpeg",
             "Photo",
-            CancellationToken.None);
+            CancellationToken.None,
+            estRetoucheeParIa: nouvellePhotoRetouchee);
 
-        Assert.AreEqual(StatutAjoutPhotoBrouillon.LimiteAtteinte, result.Statut);
-        Assert.AreEqual(0, storage.SaveCallCount);
+        Assert.AreEqual(statutAttendu, result.Statut);
+        Assert.AreEqual(statutAttendu == StatutAjoutPhotoBrouillon.Ajoutee ? 1 : 0, storage.SaveCallCount);
     }
 
     [TestMethod]
@@ -108,6 +118,10 @@ public sealed class BienPhotoServiceTest
 
     private sealed class StubRepository : IBienPhotoRepository
     {
+        public Task<string?> GetDraftPhotoPathAsync(
+            string identityUserId, int bienId, int photoId, CancellationToken cancellationToken) =>
+            throw new NotSupportedException();
+
         public IReadOnlyList<PhotoBrouillon>? Photos { get; set; } = [];
         public string? DeletedPath { get; set; }
         public int AddCallCount { get; private set; }
@@ -123,12 +137,13 @@ public sealed class BienPhotoServiceTest
             int bienId,
             string path,
             string alternativeText,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken,
+            bool estRetoucheeParIa)
         {
             AddCallCount++;
             ReceivedAlternativeText = alternativeText;
             return Task.FromResult(
-                new PhotoBrouillon(7, path, Photos?.Count ?? 0, alternativeText));
+                new PhotoBrouillon(7, path, Photos?.Count ?? 0, alternativeText, estRetoucheeParIa));
         }
 
         public Task<string?> DeleteAsync(
@@ -152,6 +167,8 @@ public sealed class BienPhotoServiceTest
 
     private sealed class StubStorage : IPhotoStorage
     {
+        public Stream OpenRead(string path) => throw new NotSupportedException();
+
         public int SaveCallCount { get; private set; }
         public string? ReceivedExtension { get; private set; }
         public string? DeletedPath { get; private set; }

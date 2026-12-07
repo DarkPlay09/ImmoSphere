@@ -135,6 +135,7 @@ export class PropertiesSearchComponent implements OnInit {
 
   readonly selectedProvinceId = signal<number | null>(null);
   readonly selectedEtatId = signal<number | null>(null);
+  readonly selectedDebitInternetMinMbps = signal<number | null>(null);
 
   readonly selectedGarage = signal(false);
   readonly selectedJardin = signal(false);
@@ -147,6 +148,7 @@ export class PropertiesSearchComponent implements OnInit {
   readonly advancedFilterCount = computed(() => [
     this.selectedProvinceId() !== null,
     this.selectedEtatId() !== null,
+    this.selectedDebitInternetMinMbps() !== null,
     this.selectedGarage(),
     this.selectedParking(),
     this.selectedJardin(),
@@ -233,6 +235,7 @@ export class PropertiesSearchComponent implements OnInit {
       this.selectedProvinceId.set(this.readId(params.get('provinceId')));
 
       this.selectedEtatId.set(this.readId(params.get('etatId')));
+      this.selectedDebitInternetMinMbps.set(this.readNumber(params.get('debitInternetMinMbps')) ?? null);
 
       this.selectedGarage.set(params.get('garage') === 'true');
 
@@ -315,6 +318,11 @@ export class PropertiesSearchComponent implements OnInit {
       taillePage: this.pageSize,
       tri: this.selectedSort(),
     };
+
+    const debitInternetMinMbps = this.selectedDebitInternetMinMbps();
+    if (debitInternetMinMbps !== null) {
+      query.debitInternetMinMbps = debitInternetMinMbps;
+    }
 
     const location = params.get('location')?.trim() ?? '';
 
@@ -466,10 +474,18 @@ export class PropertiesSearchComponent implements OnInit {
   }
 
   onSearchRequested(params: Params): void {
+    const debitInternet = this.advancedFilters?.form.controls.debitInternetMinMbps;
+    if (debitInternet?.invalid) {
+      debitInternet.markAsTouched();
+      this.filtersOpen.set(true);
+      return;
+    }
+
     const filters = this.advancedFilters?.getFilters();
     const advancedParams: Params = filters ? {
       provinceId: filters.provinceId,
       etatId: filters.etatId,
+      debitInternetMinMbps: filters.debitInternetMinMbps,
       garage: filters.garage ? 'true' : null,
       parking: filters.parking ? 'true' : null,
       jardin: filters.jardin ? 'true' : null,

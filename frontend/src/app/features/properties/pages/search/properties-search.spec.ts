@@ -1,4 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { of } from 'rxjs';
+
+import { PropertySearchOptionsService } from '../../../../shared/properties/data-access/property-search-options.service';
+import { PropertySearchService } from '../../../../shared/properties/data-access/property-search.service';
 import { PropertiesSearchComponent } from './properties-search';
 
 describe('PropertiesSearchComponent', () => {
@@ -8,16 +13,152 @@ describe('PropertiesSearchComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PropertiesSearchComponent],
+      providers: [
+        provideRouter([]),
+        {
+          provide: PropertySearchOptionsService,
+          useValue: {
+            getOptions: () =>
+              of({
+                typesBiens: [],
+                typesTransactions: [],
+                pebs: [],
+                provinces: [{ id: 1, libelle: 'Liège' }],
+                etats: [{ id: 2, libelle: 'Bon état' }],
+              }),
+          },
+        },
+        {
+          provide: PropertySearchService,
+          useValue: { search: () => of({ biens: [], total: 0, page: 1, nombrePages: 0 }) },
+        },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PropertiesSearchComponent);
     component = fixture.componentInstance;
+    component.setViewMode('grid');
 
     fixture.detectChanges();
     await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('applique le style partagé à tous les sélecteurs et conserve les filtres à la recherche', () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const element: HTMLElement = fixture.nativeElement;
+    element.querySelector<HTMLButtonElement>('.search-results__filter-button')!.click();
+    fixture.detectChanges();
+
+    const selects = [...element.querySelectorAll('select')];
+    expect(selects).toHaveLength(6);
+    for (const select of selects) {
+      expect(select.parentElement?.matches('.ui-select')).toBe(true);
+      expect(select.parentElement?.querySelector('.ui-select__chevron')).not.toBeNull();
+    }
+
+    const values = {
+      propertyType: 'house',
+      budgetMax: '250000',
+      bedrooms: '3',
+      provinceId: '1',
+      etatId: '2',
+    };
+    for (const [name, value] of Object.entries(values)) {
+      const select = element.querySelector<HTMLSelectElement>(`select[formControlName="${name}"]`)!;
+      select.value = value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    const speed = element.querySelector<HTMLInputElement>('#search-internet-speed')!;
+    speed.value = '30.5';
+    speed.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+    expect(element.querySelector('.search-results__coverage-note')).toBeNull();
+
+    element.querySelector<HTMLButtonElement>('.search-results__submit-button')!.click();
+    expect(navigate).toHaveBeenLastCalledWith(
+      [],
+      expect.objectContaining({
+        queryParams: expect.objectContaining({
+          ...values,
+          provinceId: 1,
+          etatId: 2,
+          debitInternetMinMbps: 30.5,
+          page: null,
+        }),
+      }),
+    );
+  });
+
+  it('restaure le débit depuis l’URL et le retire seul lors de la suppression de sa pastille', async () => {
+    const router = TestBed.inject(Router);
+    const search = vi.spyOn(TestBed.inject(PropertySearchService), 'search');
+    const element: HTMLElement = fixture.nativeElement;
+
+    await router.navigateByUrl('/?debitInternetMinMbps=30.5&garage=true&page=2');
+    fixture.detectChanges();
+
+    expect(search).toHaveBeenLastCalledWith(
+      expect.objectContaining({ debitInternetMinMbps: 30.5, garage: true, page: 2 }),
+    );
+    expect(element.querySelector<HTMLInputElement>('#search-internet-speed')?.value).toBe('30.5');
+    expect(element.querySelector('.search-results__coverage-note')?.textContent).toContain(
+      'Certains biens peuvent être absents des résultats',
+    );
+    const chip = element.querySelector<HTMLButtonElement>(
+      '[aria-label="Supprimer le filtre Internet ≥ 30,5 Mbit/s"]',
+    )!;
+    chip.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(router.url).toBe('/?garage=true');
+    expect(search.mock.lastCall?.[0]).not.toHaveProperty('debitInternetMinMbps');
+    expect(element.querySelector<HTMLInputElement>('#search-internet-speed')?.value).toBe('');
+    expect(element.querySelector('.search-results__coverage-note')).toBeNull();
+
+    await router.navigateByUrl('/?debitInternetMinMbps=0&garage=true&tri=prix-asc');
+    fixture.detectChanges();
+    expect(search.mock.lastCall?.[0]?.debitInternetMinMbps).toBe(0);
+
+    element.querySelector<HTMLButtonElement>('.search-results__clear-link')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(router.url).toBe('/?tri=prix-asc');
+    expect(element.querySelector<HTMLInputElement>('#search-internet-speed')?.value).toBe('');
+  });
+
+  it('affiche une erreur et conserve la recherche actuelle si le seuil est négatif', () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const element: HTMLElement = fixture.nativeElement;
+    element.querySelector<HTMLButtonElement>('.search-results__filter-button')!.click();
+    fixture.detectChanges();
+
+    const speed = element.querySelector<HTMLInputElement>('#search-internet-speed')!;
+    speed.value = '-5';
+    speed.dispatchEvent(new Event('input', { bubbles: true }));
+    element.querySelector<HTMLButtonElement>('.search-results__submit-button')!.click();
+    fixture.detectChanges();
+
+    expect(element.querySelector('#search-internet-error')?.textContent).toContain(
+      'positif ou nul',
+    );
+    expect(navigate).not.toHaveBeenCalled();
+  });
+
+  it('transmet le tri sélectionné dans les paramètres de recherche', () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const element: HTMLElement = fixture.nativeElement;
+    const select = element.querySelector<HTMLSelectElement>('#properties-sort')!;
+    select.value = 'prix-asc';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+
+    expect(navigate).toHaveBeenLastCalledWith(
+      [],
+      expect.objectContaining({
+        queryParams: { tri: 'prix-asc', page: null },
+      }),
+    );
   });
 });

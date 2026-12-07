@@ -21,22 +21,15 @@
         Province
       </label>
 
-      <select
-        id="search-province"
-        formControlName="provinceId"
-      >
-
-        <option value="">
-          Toutes les provinces
-        </option>
-
-        @for (province of options().provinces; track province.id) {
-          <option [value]="province.id">
-            {{ province.libelle }}
-          </option>
-        }
-
-      </select>
+      <span class="advanced-filters__select ui-select">
+        <select id="search-province" formControlName="provinceId">
+          <option value="">Toutes les provinces</option>
+          @for (province of options().provinces; track province.id) {
+            <option [value]="province.id">{{ province.libelle }}</option>
+          }
+        </select>
+        <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
+      </span>
 
     </div>
 
@@ -46,23 +39,41 @@
         État du bien
       </label>
 
-      <select
-        id="search-etat"
-        formControlName="etatId"
-      >
+      <span class="advanced-filters__select ui-select">
+        <select id="search-etat" formControlName="etatId">
+          <option value="">Tous les états</option>
+          @for (etat of options().etats; track etat.id) {
+            <option [value]="etat.id">{{ etat.libelle }}</option>
+          }
+        </select>
+        <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
+      </span>
 
-        <option value="">
-          Tous les états
-        </option>
+    </div>
 
-        @for (etat of options().etats; track etat.id) {
-          <option [value]="etat.id">
-            {{ etat.libelle }}
-          </option>
-        }
-
-      </select>
-
+    <div class="advanced-filters__field">
+      <label for="search-internet-speed">Débit Internet minimal</label>
+      @let hasInternetError = form.controls.debitInternetMinMbps.invalid && form.controls.debitInternetMinMbps.touched;
+      <span class="advanced-filters__number">
+        <input
+          id="search-internet-speed"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          step="any"
+          placeholder="Ex. 30"
+          formControlName="debitInternetMinMbps"
+          [attr.aria-invalid]="hasInternetError ? 'true' : null"
+          [attr.aria-describedby]="hasInternetError
+            ? 'search-internet-unit search-internet-hint search-internet-error'
+            : 'search-internet-unit search-internet-hint'"
+        />
+        <span id="search-internet-unit">Mbit/s</span>
+      </span>
+      <p class="advanced-filters__hint" id="search-internet-hint">Débit descendant estimé à l’adresse du bien.</p>
+      @if (hasInternetError) {
+        <p class="advanced-filters__error" id="search-internet-error" role="alert">Saisissez un débit positif ou nul.</p>
+      }
     </div>
 
     <fieldset class="advanced-filters__features">
