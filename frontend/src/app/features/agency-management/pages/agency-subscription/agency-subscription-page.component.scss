@@ -214,8 +214,11 @@ $button-height: 44px;
 
   &__plan-action {
     display: flex;
+    flex-direction: column;
     flex-shrink: 0;
+    gap: 6px;
     align-items: center;
+    justify-content: center;
     align-self: stretch;
     padding-left: 25px;
     border-left: 1px solid $secondary-background;
@@ -226,6 +229,11 @@ $button-height: 44px;
       padding: 10px 16px;
       color: form.$primary;
     }
+  }
+
+  &__plan-action-hint {
+    margin: 0;
+    @include form.caption;
   }
 
   &__sr-only {

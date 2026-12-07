@@ -2651,11 +2651,12 @@
           "agent": "Agent",
           "actions": "Actions"
         },
-        "moreUnavailable": "Autres actions disponibles depuis la page « Mes annonces »",
+        "moreUnavailable": "Bientôt disponible",
         "empty": {
           "title": "Aucune annonce pour le moment",
           "description": "Les annonces créées par les agents de votre agence apparaîtront ici."
-        }
+        },
+        "more": "Autres actions pour « {{title}} »"
       }
     }
   },

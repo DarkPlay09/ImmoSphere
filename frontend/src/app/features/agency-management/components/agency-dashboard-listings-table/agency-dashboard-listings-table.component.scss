@@ -239,4 +239,18 @@ $badge-colors: (
       @include form.focus-ring;
     }
   }
+
+  &__more-wrapper {
+    position: relative;
+    display: inline-flex;
+  }
+
+  &__more-hint {
+    @include form.unavailable-tooltip;
+  }
+
+  &__more:hover + &__more-hint,
+  &__more:focus-visible + &__more-hint {
+    @include form.unavailable-tooltip-visible;
+  }
 }

@@ -105,6 +105,35 @@ $sticky-column-shadow: -6px 0 8px -6px rgba(42, 19, 42, 0.18);
   white-space: nowrap;
 }
 
+// Info-bulle d'une action visible mais inactive (I4), placée à gauche du bouton pour rester dans la ligne d'un
+// tableau. Masquée par défaut ; le composant l'affiche au survol et au focus clavier du bouton (`unavailable-tooltip-visible`).
+@mixin unavailable-tooltip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 6px);
+  z-index: 3;
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: $text;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%);
+  transition: opacity 0.12s ease;
+}
+
+@mixin unavailable-tooltip-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
 // Champ préfixé d'une icône de 15 px placée à 14,5 px du bord (maquette).
 @mixin icon-field {
   position: relative;

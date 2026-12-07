@@ -121,12 +121,27 @@ describe('AgencySubscriptionPageComponent', () => {
     expect(element().querySelector('.subscription-capacities__quota-message')).toBeNull();
   });
 
-  it('garde « Modifier les options de formule » visible mais inactif', async () => {
+  it('garde « Modifier les options de formule » inactif avec une explication visible (I4)', async () => {
     await render();
     const optionsButton = element().querySelector<HTMLButtonElement>('.agency-subscription__plan-action button')!;
+    const hint = element().querySelector('#agency-subscription-options-unavailable');
 
     expect(optionsButton.getAttribute('aria-disabled')).toBe('true');
     expect(optionsButton.getAttribute('aria-describedby')).toBe('agency-subscription-options-unavailable');
+    expect(hint?.classList).toContain('agency-subscription__plan-action-hint');
+    expect(hint?.textContent).toContain('agencyManagement.subscription.actions.unavailable');
+  });
+
+  it('masque « Modifier les options de formule » sans formule active ou après une résiliation (I4)', async () => {
+    api.getSubscription.mockReturnValue(of(CANCELLED_SUBSCRIPTION));
+    await render();
+    expect(element().querySelector('.agency-subscription__plan-action')).toBeNull();
+
+    fixture.destroy();
+    api.getSubscription.mockReturnValue(of({ ...SUBSCRIPTION, subscription: null }));
+    fixture = TestBed.createComponent(AgencySubscriptionPageComponent);
+    await render();
+    expect(element().querySelector('.agency-subscription__plan-action')).toBeNull();
   });
 
   it('ouvre le catalogue des formules et repère la formule actuelle', async () => {

@@ -16,9 +16,6 @@
         (renewRequested)="startRenewal()"
       />
     </div>
-    <span id="agency-subscription-options-unavailable" class="agency-subscription__sr-only">
-      {{ 'agencyManagement.subscription.actions.optionsUnavailable' | translate }}
-    </span>
   </header>
 
   @if (cancelSucceeded()) {
@@ -85,18 +82,26 @@
             <ng-container *ngTemplateOutlet="subscribeAction" />
           }
         </div>
-        <!-- Aucune option de formule ou de facturation n'existe dans le modèle : action visible mais inactive. -->
-        <div class="agency-subscription__plan-action">
-          <button
-            type="button"
-            class="agency-subscription__button"
-            aria-disabled="true"
-            aria-describedby="agency-subscription-options-unavailable"
-          >
-            <img src="icons/agency-subscription/plan-options.svg" alt="" width="13.5" height="12" />
-            {{ 'agencyManagement.subscription.actions.planOptions' | translate }}
-          </button>
-        </div>
+        <!-- Aucune option de formule n'existe encore : action inactive, expliquée, et seulement pour une formule active. -->
+        @if (hasActivePlan()) {
+          <div class="agency-subscription__plan-action">
+            <button
+              type="button"
+              class="agency-subscription__button"
+              aria-disabled="true"
+              aria-describedby="agency-subscription-options-unavailable"
+            >
+              <img src="icons/agency-subscription/plan-options.svg" alt="" width="13.5" height="12" />
+              {{ 'agencyManagement.subscription.actions.planOptions' | translate }}
+            </button>
+            <p id="agency-subscription-options-unavailable" class="agency-subscription__plan-action-hint">
+              {{ 'agencyManagement.subscription.actions.unavailable' | translate }}
+              <span class="agency-subscription__sr-only">
+                {{ 'agencyManagement.subscription.actions.optionsUnavailable' | translate }}
+              </span>
+            </p>
+          </div>
+        }
       </section>
 
       <app-agency-subscription-capacities [subscription]="subscription" />

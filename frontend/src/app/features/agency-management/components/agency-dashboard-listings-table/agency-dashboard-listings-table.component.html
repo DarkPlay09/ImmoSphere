@@ -113,17 +113,24 @@
                   {{ 'agencyManagement.listings.actions.manageShort' | translate }}
                 </button>
               }
-              <button
-                type="button"
-                class="dashboard-listings__more"
-                aria-disabled="true"
-                [attr.aria-label]="
-                  'agencyManagement.dashboard.listings.moreUnavailable' | translate
-                "
-                [title]="'agencyManagement.dashboard.listings.moreUnavailable' | translate"
-              >
-                <img src="icons/agency-dashboard/more.svg" alt="" width="3" height="12" />
-              </button>
+              <span class="dashboard-listings__more-wrapper">
+                <button
+                  type="button"
+                  class="dashboard-listings__more"
+                  aria-disabled="true"
+                  [attr.aria-label]="'agencyManagement.dashboard.listings.more' | translate: { title: row.listing.title }"
+                  [attr.aria-describedby]="'dashboard-listings-more-hint-' + row.listing.id"
+                >
+                  <img src="icons/agency-dashboard/more.svg" alt="" width="3" height="12" />
+                </button>
+                <span
+                  class="dashboard-listings__more-hint"
+                  role="tooltip"
+                  [id]="'dashboard-listings-more-hint-' + row.listing.id"
+                >
+                  {{ 'agencyManagement.dashboard.listings.moreUnavailable' | translate }}
+                </span>
+              </span>
             </div>
           </td>
         </tr>
