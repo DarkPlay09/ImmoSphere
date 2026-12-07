@@ -21,7 +21,14 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
 using System.Threading.RateLimiting;
 
-var builder = WebApplication.CreateBuilder(args);
+bool estRattrapageCouverture = args is [CommandeRattrapageCouverture.Nom, ..];
+var builder = WebApplication.CreateBuilder(estRattrapageCouverture ? [] : args);
+
+if (estRattrapageCouverture)
+{
+    Environment.ExitCode = await CommandeRattrapageCouverture.ExecuterAsync(builder, args[1..]);
+    return;
+}
 
 // ==========================================
 // SERILOG
@@ -163,6 +170,17 @@ builder.Services.AddRateLimiter(options =>
     options.RejectionStatusCode =
         StatusCodes.Status429TooManyRequests;
 
+    options.AddPolicy("retouches-ia", context => RateLimitPartition.GetFixedWindowLimiter(
+        partitionKey: context.User.FindFirst(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)?.Value
+            ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        factory: _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 5,
+            Window = TimeSpan.FromMinutes(5),
+            QueueLimit = 0,
+            AutoReplenishment = true
+        }));
+
     options.AddPolicy("resend-confirmation", context =>
         RateLimitPartition.GetFixedWindowLimiter(
             partitionKey:
@@ -233,6 +251,8 @@ builder.Services.AddScoped<IEtatCommercialBienRepository, EtatCommercialBienRepo
 
 builder.Services.AddHostedService<ExpirationModificationsRendezVousService>();
 builder.Services.AddHostedService<NotificationRendezVousBackgroundService>();
+builder.Services.AddSingleton<VerificationCouvertureApresPublication>();
+builder.Services.AddHostedService(provider => provider.GetRequiredService<VerificationCouvertureApresPublication>());
 builder.Services.AddScoped<IGestionDisponibilitesRepository, GestionDisponibilitesRepository>();
 
 // ==========================================
@@ -386,10 +406,9 @@ app.UseCors("AngularDev");
 // Images et autres fichiers publics servis depuis wwwroot
 app.UseStaticFiles();
 
-app.UseRateLimiter();
-
 // Authentification
 app.UseAuthentication();
+app.UseRateLimiter();
 
 // Autorisation
 app.UseAuthorization();

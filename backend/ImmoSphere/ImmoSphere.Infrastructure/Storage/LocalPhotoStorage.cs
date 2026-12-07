@@ -41,25 +41,38 @@ public sealed class LocalPhotoStorage : IPhotoStorage
         return $"/{relativeDirectory}/{fileName}";
     }
 
+    public Stream OpenRead(string path) =>
+        new FileStream(ResolvePhotoPath(path), FileMode.Open, FileAccess.Read, FileShare.Read,
+            bufferSize: 4096, useAsync: true);
+
     public Task DeleteAsync(string path, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        string relative = path.TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
-        string fullPath = Path.GetFullPath(Path.Combine(_webRoot, relative));
-        string root = Path.GetFullPath(_webRoot)
-            .TrimEnd(Path.DirectorySeparatorChar)
-            + Path.DirectorySeparatorChar;
-
-        if (!fullPath.StartsWith(root, StringComparison.OrdinalIgnoreCase))
-        {
-            throw new InvalidOperationException("Chemin de photo invalide.");
-        }
-
+        string fullPath = ResolvePhotoPath(path);
         if (File.Exists(fullPath))
         {
             File.Delete(fullPath);
         }
 
         return Task.CompletedTask;
+    }
+
+    private string ResolvePhotoPath(string path)
+    {
+        string relative = path.TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
+        string fullPath = Path.GetFullPath(Path.Combine(_webRoot, relative));
+        string root = Path.GetFullPath(_webRoot)
+            .TrimEnd(Path.DirectorySeparatorChar)
+            + Path.DirectorySeparatorChar;
+
+        var comparison = OperatingSystem.IsWindows()
+            ? StringComparison.OrdinalIgnoreCase
+            : StringComparison.Ordinal;
+        if (!fullPath.StartsWith(root, comparison) || fullPath.Length == root.Length)
+        {
+            throw new InvalidOperationException("Chemin de photo invalide.");
+        }
+
+        return fullPath;
     }
 }

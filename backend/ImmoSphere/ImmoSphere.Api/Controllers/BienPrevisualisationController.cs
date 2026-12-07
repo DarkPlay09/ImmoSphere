@@ -75,7 +75,8 @@ public sealed class BienPrevisualisationController : ControllerBase
                 p.Id,
                 p.Chemin,
                 p.Ordre,
-                p.TexteAlternatif)).ToList(),
+                p.TexteAlternatif,
+                p.EstRetoucheeParIa)).ToList(),
             vues360.Select(v => new Vue360BrouillonResponseDto(
                 v.Id,
                 v.Libelle,

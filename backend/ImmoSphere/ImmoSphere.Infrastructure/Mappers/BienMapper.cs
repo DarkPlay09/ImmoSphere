@@ -1,4 +1,5 @@
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 
 namespace ImmoSphere.Infrastructure.Mappers;
@@ -99,7 +100,8 @@ public static class BienMapper
             .Select(image => new ImageBien(
                 image.Chemin,
                 image.Ordre,
-                image.TexteAlternatif))
+                image.TexteAlternatif,
+                image.EstRetoucheeParIa))
             .ToList();
 
         result.Vues360 = entity.Vues360
@@ -110,6 +112,20 @@ public static class BienMapper
                 vue.Ordre,
                 vue.TexteAlternatif))
             .ToList();
+
+        result.CouvertureInternet = entity.CouverturesInternet
+            .OrderBy(couverture => couverture.Operateur, StringComparer.Ordinal)
+            .Select(couverture => new CouvertureInternetBien(
+                IbptFixedInternetClient.Operators.FirstOrDefault(o => o.Code == couverture.Operateur).Name
+                    ?? couverture.Operateur,
+                couverture.TypeReseau,
+                couverture.Technologie,
+                couverture.DescendantMinMbps,
+                couverture.DescendantMaxMbps,
+                couverture.MontantMinMbps,
+                couverture.MontantMaxMbps,
+                couverture.VerifieLeUtc))
+            .ToArray();
 
         // TODO : mapper RendezVousEntity vers RendezVous
         var allrdv = new List<RendezVous>();

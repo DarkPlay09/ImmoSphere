@@ -372,6 +372,28 @@ textarea:focus {
 .media-card--main {
   border-color: #74206d;
 }
+
+.media-card__virtual {
+  position: absolute;
+  z-index: 1;
+  top: 42px;
+  left: 10px;
+  border-radius: 999px;
+  padding: 3px 8px;
+  background: #f5eaf4;
+  color: #702865;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.media-card__label.media-card__label--editable {
+  right: 88px;
+}
+
+.icon-action.icon-action--edit {
+  right: 48px;
+  color: #702865;
+}
 .media-card img {
   position: absolute;
   inset: 0;

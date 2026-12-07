@@ -18,7 +18,12 @@
   @if (currentImage(); as image) {
     <figure class="lightbox__figure">
       <img class="lightbox__image" [src]="image.url" [alt]="image.texteAlternatif" />
-      <figcaption class="lightbox__caption">{{ image.texteAlternatif }}</figcaption>
+      <figcaption class="lightbox__caption">
+        @if (image.estRetoucheeParIa) {
+          <strong>{{ 'propertyDetail.gallery.virtualStaging' | translate }}</strong>
+        }
+        {{ image.texteAlternatif }}
+      </figcaption>
     </figure>
 
     @if (images().length > 1) {

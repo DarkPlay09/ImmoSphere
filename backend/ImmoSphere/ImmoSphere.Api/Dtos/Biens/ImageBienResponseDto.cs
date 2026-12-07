@@ -8,4 +8,6 @@ public sealed class ImageBienResponseDto
     public int Ordre { get; init; }
 
     public string TexteAlternatif { get; init; } = string.Empty;
+
+    public bool EstRetoucheeParIa { get; init; }
 }

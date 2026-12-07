@@ -4,5 +4,6 @@ namespace ImmoSphere.Domain.Core.Bien;
 public sealed record ImageBien(
     string Chemin,
     int Ordre,
-    string TexteAlternatif
+    string TexteAlternatif,
+    bool EstRetoucheeParIa = false
 );

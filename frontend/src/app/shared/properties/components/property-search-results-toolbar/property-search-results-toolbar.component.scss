@@ -39,20 +39,19 @@
     border-radius: 12px;
     background: #f7f5fa;
 
-    input, select {
+    input {
       box-sizing: border-box;
       width: 100%;
       min-width: 0;
       padding: 0;
       border: 0;
       background: transparent;
-      color: #1f1f24;
-      font: 700 13px Manrope, sans-serif;
     }
   }
 
+  &__select, input { color: #1f1f24; font: 700 13px Manrope, sans-serif; }
   &__label { color: #81737d; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
-  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #6c2d6b; outline-offset: 2px; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #6c2d6b; outline-offset: 2px; }
 }
 
 @media (max-width: 1050px) {

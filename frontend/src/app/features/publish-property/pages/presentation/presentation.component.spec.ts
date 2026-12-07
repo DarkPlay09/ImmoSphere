@@ -1,8 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 
+import { PhotoEditorComponent } from '../../components/photo-editor/photo-editor.component';
+import type { PhotoEditStatus } from '../../data-access/property-photo-edit.model';
 import { PublishPropertyApiService } from '../../data-access/publish-property-api.service';
 import { PresentationComponent } from './presentation.component';
 
@@ -30,6 +33,10 @@ describe('PresentationComponent', () => {
     getDraft: vi.fn(() => of(draft)),
     getPhotos: vi.fn(() => of(photos)),
     getTours: vi.fn(() => of(tours)),
+    startPhotoEdit: vi.fn(),
+    getPhotoEdit: vi.fn(),
+    getPhotoEditPreview: vi.fn(),
+    acceptPhotoEdit: vi.fn(),
     updateDraft: vi.fn(() => of(void 0)),
     uploadPhoto: vi.fn((_id: number, _file: File, alternativeText: string) =>
       of({ id: 3, chemin: '/photos/jardin.webp', ordre: 2, texteAlternatif: alternativeText }),
@@ -79,6 +86,78 @@ describe('PresentationComponent', () => {
     expect(component.tours()).toEqual(tours);
   });
 
+  it('ouvre le studio sur la photo choisie puis ajoute seulement la variante validée', async () => {
+    const creation = new Subject<PhotoEditStatus>();
+    const task = {
+      id: 'retouche-1',
+      statut: 'EnAttente',
+      apercuExpireLeUtc: null,
+      apercuUrl: null,
+      photoAccepteeId: null,
+    } as const;
+    const variant = {
+      id: 3,
+      chemin: '/photos/variante.webp',
+      ordre: 2,
+      texteAlternatif: 'Salon',
+      estRetoucheeParIa: true,
+    };
+    const revokeObjectURL = vi.fn();
+    vi.stubGlobal(
+      'URL',
+      class extends URL {
+        static override createObjectURL = () => 'blob:retouche';
+        static override revokeObjectURL = revokeObjectURL;
+      },
+    );
+    publishApi.startPhotoEdit.mockReturnValueOnce(creation);
+    publishApi.getPhotoEdit.mockReturnValueOnce(
+      of({ ...task, statut: 'Terminee', apercuUrl: '/apercu' }),
+    );
+    publishApi.getPhotoEditPreview.mockReturnValueOnce(of(new Blob()));
+    publishApi.acceptPhotoEdit.mockReturnValueOnce(of(variant));
+
+    try {
+      const buttons = fixture.debugElement.queryAll(By.css('.icon-action--edit'));
+      expect(buttons).toHaveLength(2);
+      buttons[1].nativeElement.click();
+      fixture.detectChanges();
+
+      const editor: PhotoEditorComponent = fixture.debugElement.query(
+        By.directive(PhotoEditorComponent),
+      ).componentInstance;
+      editor.action.set('remplacer');
+      expect(editor.request()).toBeNull();
+      editor.target.set(' canapé ');
+      editor.replacement.set(' fauteuil ');
+      editor.generate();
+      expect(publishApi.startPhotoEdit).toHaveBeenCalledWith(42, 2, {
+        mode: 'guide',
+        action: 'remplacer',
+        cible: 'canapé',
+        remplacement: 'fauteuil',
+      });
+      expect(component.photos()).toEqual(photos);
+
+      creation.next(task);
+      creation.complete();
+      await vi.waitFor(() => expect(editor.previewUrl()).toBe('blob:retouche'), { timeout: 3500 });
+      expect(publishApi.getPhotoEdit).toHaveBeenCalledWith(42, 2, task.id);
+      expect(publishApi.getPhotoEditPreview).toHaveBeenCalledWith(42, 2, task.id);
+      expect(component.photos()).toEqual(photos);
+
+      editor.accept();
+      fixture.detectChanges();
+      expect(publishApi.acceptPhotoEdit).toHaveBeenCalledWith(42, 2, task.id);
+      expect(component.photos()).toEqual([...photos, variant]);
+      expect(component.regularPhotoCount()).toBe(2);
+      expect(component.photoEditor()).toBeNull();
+      expect(revokeObjectURL).toHaveBeenCalledWith('blob:retouche');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('enregistre la présentation en conservant les données des étapes précédentes', () => {
     component.form.setValue({
       titre: '  Maison familiale avec jardin  ',
@@ -109,6 +188,25 @@ describe('PresentationComponent', () => {
     expect(publishApi.uploadPhoto).toHaveBeenNthCalledWith(1, 42, first, 'jardin arriere');
     expect(publishApi.uploadPhoto).toHaveBeenNthCalledWith(2, 42, second, 'cuisine');
     expect(component.photos()).toHaveLength(4);
+  });
+
+  it('compte seulement les photos hors IA pour les places restantes', () => {
+    component.photos.set([
+      ...Array.from({ length: 19 }, (_, i) => ({ ...photos[0], id: i + 10, ordre: i })),
+      { ...photos[1], ordre: 19, estRetoucheeParIa: true },
+    ]);
+
+    const file = new File(['photo'], 'jardin.webp', { type: 'image/webp' });
+    component.uploadPhotos([file]);
+
+    expect(publishApi.uploadPhoto).toHaveBeenCalledTimes(1);
+    expect(component.photos()).toHaveLength(21);
+    expect(component.regularPhotoCount()).toBe(20);
+
+    component.uploadPhotos([file]);
+
+    expect(publishApi.uploadPhoto).toHaveBeenCalledTimes(1);
+    expect(component.mediaErrorKey()).toBe('publishProperty.presentationStep.errors.photoLimit');
   });
 
   it('refuse un format de photo non pris en charge', () => {

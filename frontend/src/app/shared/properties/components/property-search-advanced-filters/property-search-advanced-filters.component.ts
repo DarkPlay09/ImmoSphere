@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, effect, input } from '@angular/core';
 
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { PropertySearchOptionsResponse } from '../../models/property-search-options.model';
 
 export interface PropertySearchAdvancedFilters {
   provinceId: number | null;
   etatId: number | null;
+  debitInternetMinMbps: number | null;
 
   garage: boolean;
   jardin: boolean;
@@ -34,6 +35,7 @@ export class PropertySearchAdvancedFiltersComponent {
 
   readonly initialProvinceId = input<number | null>(null);
   readonly initialEtatId = input<number | null>(null);
+  readonly initialDebitInternetMinMbps = input<number | null>(null);
 
   readonly initialGarage = input(false);
   readonly initialJardin = input(false);
@@ -52,6 +54,8 @@ export class PropertySearchAdvancedFiltersComponent {
     etatId: new FormControl('', {
       nonNullable: true,
     }),
+
+    debitInternetMinMbps: new FormControl<number | null>(null, Validators.min(0)),
 
     garage: new FormControl(false, {
       nonNullable: true,
@@ -75,6 +79,7 @@ export class PropertySearchAdvancedFiltersComponent {
         {
           provinceId: this.initialProvinceId()?.toString() ?? '',
           etatId: this.initialEtatId()?.toString() ?? '',
+          debitInternetMinMbps: this.initialDebitInternetMinMbps(),
 
           garage: this.initialGarage(),
           jardin: this.initialJardin(),
