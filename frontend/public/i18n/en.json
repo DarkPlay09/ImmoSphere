@@ -1927,7 +1927,25 @@
       "submitting": "Sending request...",
       "submitError": "The request was rejected. Please try again.",
       "submitUncertain": "Unable to confirm submission. Check your file status before trying again.",
-      "submissionUnavailable": "Request submission is not available yet."
+      "submissionUnavailable": "Request submission is not available yet.",
+      "success": {
+        "title": "Request sent successfully",
+        "description": "Your association request has been sent to {{name}}.",
+        "pendingStatus": "Status: Awaiting notary confirmation",
+        "notary": "Requested notary:",
+        "file": "Related file:",
+        "date": "Submission date:",
+        "today": "Today",
+        "dateUnavailable": "Date unavailable",
+        "nextSteps": "Next steps:",
+        "step1": "{{name}} reviews your request and message.",
+        "step2": "The notary office accepts or declines your file.",
+        "step3": "You can follow the status in your client area.",
+        "step3Email": "You will receive an email when the status is updated in your client area.",
+        "backToProfile": "Back to the notary profile",
+        "viewFile": "View my file in the client area",
+        "fileUnavailable": "Viewing the file is not available yet."
+      }
     }
   },
   "agencyManagement": {

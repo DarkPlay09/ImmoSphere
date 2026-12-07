@@ -369,7 +369,14 @@
   </a>
 </main>
 @if (associationOpen()) {
-  @if (notary(); as n) {
+  @if (associationReceipt(); as receipt) {
+    <app-notary-association-success-modal
+      [receipt]="receipt"
+      [fileRoute]="associationFileRoute()"
+      [emailNotificationsEnabled]="associationEmailNotificationsEnabled()"
+      (closeRequested)="closeAssociation()"
+    />
+  } @else if (notary(); as n) {
     <app-notary-association-modal
       [notary]="n"
       [filesState]="eligibleFilesState()"

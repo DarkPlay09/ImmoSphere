@@ -1927,7 +1927,25 @@
       "submitting": "Aanvraag wordt verzonden...",
       "submitError": "De aanvraag werd geweigerd. Probeer het opnieuw.",
       "submitUncertain": "De verzending kon niet worden bevestigd. Controleer uw dossier voordat u het opnieuw probeert.",
-      "submissionUnavailable": "Het verzenden van de aanvraag is nog niet beschikbaar."
+      "submissionUnavailable": "Het verzenden van de aanvraag is nog niet beschikbaar.",
+      "success": {
+        "title": "Aanvraag succesvol verzonden",
+        "description": "Uw koppelingsaanvraag is verzonden naar {{name}}.",
+        "pendingStatus": "Status: In afwachting van bevestiging door de notaris",
+        "notary": "Gevraagde notaris:",
+        "file": "Betrokken dossier:",
+        "date": "Verzenddatum:",
+        "today": "Vandaag",
+        "dateUnavailable": "Datum niet beschikbaar",
+        "nextSteps": "Volgende stappen:",
+        "step1": "{{name}} bekijkt uw aanvraag en bericht.",
+        "step2": "Het notariskantoor aanvaardt of weigert uw dossier.",
+        "step3": "U kunt de status volgen in uw klantenzone.",
+        "step3Email": "U ontvangt een e-mail zodra de status in uw klantenzone wordt bijgewerkt.",
+        "backToProfile": "Terug naar het notarisprofiel",
+        "viewFile": "Bekijk mijn dossier in de klantenzone",
+        "fileUnavailable": "Het dossier kan nog niet worden bekeken."
+      }
     }
   },
   "agencyManagement": {

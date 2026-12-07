@@ -1931,7 +1931,25 @@
       "submitting": "Envoi en cours...",
       "submitError": "La demande a été refusée. Veuillez réessayer.",
       "submitUncertain": "Impossible de confirmer l’envoi. Vérifiez l’état de votre dossier avant de réessayer.",
-      "submissionUnavailable": "L’envoi de la demande n’est pas encore disponible."
+      "submissionUnavailable": "L’envoi de la demande n’est pas encore disponible.",
+      "success": {
+        "title": "Demande envoyée avec succès",
+        "description": "Votre demande d’association a bien été transmise à {{name}}.",
+        "pendingStatus": "Statut : En attente de confirmation du notaire",
+        "notary": "Notaire sollicité :",
+        "file": "Dossier concerné :",
+        "date": "Date d’envoi :",
+        "today": "Aujourd’hui",
+        "dateUnavailable": "Date indisponible",
+        "nextSteps": "Prochaines étapes :",
+        "step1": "{{name}} consulte votre demande et votre message.",
+        "step2": "L’étude accepte ou décline la prise en charge du dossier.",
+        "step3": "Vous pourrez consulter l’évolution du statut dans votre espace client.",
+        "step3Email": "Vous recevez un e-mail dès la mise à jour du statut dans votre espace client.",
+        "backToProfile": "Retour au profil du notaire",
+        "viewFile": "Voir mon dossier dans l’espace client",
+        "fileUnavailable": "La consultation du dossier n’est pas encore disponible."
+      }
     }
   },
   "agencyManagement": {

@@ -1927,7 +1927,25 @@
       "submitting": "Anfrage wird gesendet...",
       "submitError": "Die Anfrage wurde abgelehnt. Bitte versuchen Sie es erneut.",
       "submitUncertain": "Das Senden konnte nicht bestätigt werden. Prüfen Sie Ihre Akte vor einem erneuten Versuch.",
-      "submissionUnavailable": "Das Senden der Anfrage ist noch nicht verfügbar."
+      "submissionUnavailable": "Das Senden der Anfrage ist noch nicht verfügbar.",
+      "success": {
+        "title": "Anfrage erfolgreich gesendet",
+        "description": "Ihre Zuordnungsanfrage wurde an {{name}} gesendet.",
+        "pendingStatus": "Status: Warten auf Bestätigung des Notars",
+        "notary": "Angefragter Notar:",
+        "file": "Betroffene Akte:",
+        "date": "Versanddatum:",
+        "today": "Heute",
+        "dateUnavailable": "Datum nicht verfügbar",
+        "nextSteps": "Nächste Schritte:",
+        "step1": "{{name}} prüft Ihre Anfrage und Nachricht.",
+        "step2": "Das Notariat nimmt Ihre Akte an oder lehnt sie ab.",
+        "step3": "Sie können den Status in Ihrem Kundenbereich verfolgen.",
+        "step3Email": "Sie erhalten eine E-Mail, sobald der Status in Ihrem Kundenbereich aktualisiert wird.",
+        "backToProfile": "Zurück zum Notarprofil",
+        "viewFile": "Meine Akte im Kundenbereich ansehen",
+        "fileUnavailable": "Die Akte kann noch nicht angezeigt werden."
+      }
     }
   },
   "agencyManagement": {

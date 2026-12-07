@@ -11,11 +11,14 @@ import { AuthSessionService } from '../../../auth/data-access/auth-session.servi
 
 import { NotaryAssociationModalComponent } from '../../components/notary-association-modal/notary-association-modal.component';
 
+import { NotaryAssociationSuccessModalComponent } from '../../components/notary-association-success-modal/notary-association-success-modal.component';
+
 import type {
   NotaryEligibleFilesState,
   NotaryAssociationSelection,
   NotaryAssociationRequest,
   NotaryAssociationSubmissionState,
+  NotaryAssociationReceipt,
 } from '../../models/notary-association.model';
 
 import { NOTARY_ASSOCIATION_MAX_MESSAGE_LENGTH } from '../../models/notary-association.model';
@@ -59,6 +62,7 @@ import { catchError, map, of, startWith, switchMap } from 'rxjs';
     AvisCardComponent,
     NotaryLocationMapComponent,
     NotaryAssociationModalComponent,
+    NotaryAssociationSuccessModalComponent,
   ],
   templateUrl: './notary-detail.component.html',
   styleUrl: './notary-detail.component.scss',
@@ -110,6 +114,18 @@ export class NotaryDetailComponent {
     source: this.associationScope,
     computation: (): NotaryAssociationSubmissionState => 'idle',
   });
+
+  readonly associationReceipt = linkedSignal({
+    source: this.associationScope,
+    computation: (): NotaryAssociationReceipt | null => null,
+  });
+
+  readonly associationFileRoute = linkedSignal({
+    source: this.associationScope,
+    computation: (): string[] | null => null,
+  });
+
+  readonly associationEmailNotificationsEnabled = signal(false);
 
   private readonly filesLoadRevision = signal(0);
 
@@ -283,6 +299,8 @@ export class NotaryDetailComponent {
     this.associationSelection.set(null);
     this.associationSubmissionRequest.set(null);
     this.associationSubmissionState.set('idle');
+    this.associationReceipt.set(null);
+    this.associationFileRoute.set(null);
 
     this.filesLoadRevision.update((value) => value + 1);
     this.associationOpen.set(true);
@@ -297,6 +315,8 @@ export class NotaryDetailComponent {
     this.associationSelection.set(null);
     this.associationSubmissionRequest.set(null);
     this.associationSubmissionState.set('idle');
+    this.associationReceipt.set(null);
+    this.associationFileRoute.set(null);
 
     this.eligibleFilesState.set({
       status: 'idle',
@@ -349,6 +369,7 @@ export class NotaryDetailComponent {
       !this.authSession.user()?.email?.trim() ||
       submissionState === 'submitting' ||
       submissionState === 'uncertain' ||
+      submissionState === 'success' ||
       request.notaryId !== this.notary()?.id ||
       selection?.notaryId !== request.notaryId ||
       selection?.fileId !== request.fileId ||
@@ -366,5 +387,53 @@ export class NotaryDetailComponent {
       fileId: request.fileId,
       message: request.message?.trim() || null,
     });
+  }
+
+  completeAssociationSubmission(
+    request: NotaryAssociationRequest,
+    receipt: NotaryAssociationReceipt,
+  ): void {
+    if (
+      !this.associationOpen() ||
+      !this.authSession.isAuthenticated() ||
+      this.associationSubmissionState() !== 'submitting' ||
+      this.associationSubmissionRequest() !== request
+    ) {
+      return;
+    }
+
+    if (
+      receipt.status !== 'pending' ||
+      !receipt.requestId.trim() ||
+      receipt.notaryId !== request.notaryId ||
+      receipt.fileId !== request.fileId ||
+      !receipt.notaryName.trim() ||
+      !receipt.fileTitle.trim() ||
+      Number.isNaN(Date.parse(receipt.submittedAtUtc))
+    ) {
+      this.failAssociationSubmission(request, 'uncertain');
+      return;
+    }
+
+    this.associationReceipt.set(receipt);
+    this.associationSubmissionState.set('success');
+    this.associationSubmissionRequest.set(null);
+  }
+
+  failAssociationSubmission(
+    request: NotaryAssociationRequest,
+    outcome: 'error' | 'uncertain',
+  ): void {
+    if (
+      !this.associationOpen() ||
+      this.associationSubmissionState() !== 'submitting' ||
+      this.associationSubmissionRequest() !== request
+    ) {
+      return;
+    }
+
+    this.associationReceipt.set(null);
+    this.associationSubmissionState.set(outcome);
+    this.associationSubmissionRequest.set(null);
   }
 }
