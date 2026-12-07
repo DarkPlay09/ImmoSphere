@@ -28,6 +28,8 @@ export interface NotaryRequestStatCard {
   value: number | null;
 
   tone: UiTone;
+
+  iconSrc: string;
 }
 
 type StatCardDefinition = Omit<NotaryRequestStatCard, 'value'>;
@@ -41,6 +43,8 @@ const STAT_CARDS: readonly StatCardDefinition[] = [
     detailKey: `${NOTARY_REQUESTS_KEYS}.stats.pendingDescription`,
 
     tone: 'warning',
+
+    iconSrc: 'icons/notary-requests/stat-pending.svg',
   },
   {
     id: 'accepted',
@@ -50,6 +54,8 @@ const STAT_CARDS: readonly StatCardDefinition[] = [
     detailKey: `${NOTARY_REQUESTS_KEYS}.stats.acceptedDescription`,
 
     tone: 'primary',
+
+    iconSrc: 'icons/notary-requests/stat-accepted.svg',
   },
   {
     id: 'refused',
@@ -59,6 +65,8 @@ const STAT_CARDS: readonly StatCardDefinition[] = [
     detailKey: `${NOTARY_REQUESTS_KEYS}.stats.refusedDescription`,
 
     tone: 'neutral',
+
+    iconSrc: 'icons/notary-requests/stat-refused.svg',
   },
 ];
 

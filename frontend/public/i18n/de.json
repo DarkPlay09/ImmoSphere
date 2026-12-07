@@ -2754,6 +2754,48 @@
         "rental": "Immobilienvermietung"
       }
     },
+    "requests": {
+      "description": "Sehen und bearbeiten Sie die Anfragen Ihrer Mandanten zur Zuordnung zu Immobilienakten.",
+      "listLabel": "Liste der Zuordnungsanfragen",
+      "unavailableTitle": "Daten nicht verfügbar",
+      "unavailableDescription": "Anfragen werden angezeigt, sobald der Dienst verfügbar ist.",
+      "errorTitle": "Anfragen konnten nicht geladen werden",
+      "retry": "Erneut versuchen",
+      "stats": {
+        "pending": "Ausstehend",
+        "pendingDescription": "Zu prüfende Anfragen",
+        "accepted": "Angenommen",
+        "acceptedDescription": "Bestätigte Zuordnungen",
+        "refused": "Abgelehnt",
+        "refusedDescription": "Nicht angenommene Anfragen"
+      },
+      "search": {
+        "placeholder": "Mandant, Immobilie oder Referenz suchen...",
+        "label": "Eine Anfrage suchen"
+      },
+      "filters": {
+        "label": "Anfragen nach Status filtern",
+        "all": "Alle",
+        "pending": "Ausstehend",
+        "accepted": "Angenommen",
+        "refused": "Abgelehnt",
+        "reset": "Filter zurücksetzen"
+      },
+      "card": {
+        "receivedAt": "Erhalten am {{date}}",
+        "reference": "Ref.: {{reference}}",
+        "price": "Vorgeschlagener Preis",
+        "refuse": "Ablehnen",
+        "examine": "Anfrage prüfen"
+      },
+      "empty": {
+        "title": "Keine Anfragen",
+        "description": "Sie haben keine Zuordnungsanfragen erhalten.",
+        "noResults": "Keine passenden Anfragen",
+        "noResultsDescription": "Ändern Sie Ihre Suchkriterien oder Filter."
+      },
+      "notice": "Ihre Kanzlei muss Anfragen vor ihrem Ablauf beantworten. Abgelaufene Anfragen können nicht mehr bearbeitet werden."
+    },
     "accessDenied": {
       "title": "Zugriff verweigert",
       "forbidden": "Sie verfügen nicht über die erforderlichen Berechtigungen für den Notarbereich.",

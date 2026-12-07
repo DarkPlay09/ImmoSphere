@@ -296,6 +296,14 @@ export const routes: Routes = [
             (m) => m.NotaryDashboardPageComponent,
           ),
       },
+      {
+        path: 'requests',
+
+        loadComponent: () =>
+          import('./features/notary-management/pages/notary-requests/notary-requests-page.component').then(
+            (m) => m.NotaryRequestsPageComponent,
+          ),
+      },
     ],
   },
 
@@ -325,6 +333,14 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/notary-management/pages/notary-dashboard/notary-dashboard-page.component').then(
             (m) => m.NotaryDashboardPageComponent,
+          ),
+      },
+      {
+        path: 'requests',
+
+        loadComponent: () =>
+          import('./features/notary-management/pages/notary-requests/notary-requests-page.component').then(
+            (m) => m.NotaryRequestsPageComponent,
           ),
       },
     ],

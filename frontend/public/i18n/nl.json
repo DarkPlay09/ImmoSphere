@@ -2754,6 +2754,48 @@
         "rental": "Verhuur van vastgoed"
       }
     },
+    "requests": {
+      "description": "Bekijk en behandel de aanvragen van uw cliënten om u aan een vastgoeddossier te koppelen.",
+      "listLabel": "Lijst met koppelingsaanvragen",
+      "unavailableTitle": "Gegevens niet beschikbaar",
+      "unavailableDescription": "Aanvragen worden weergegeven zodra de dienst beschikbaar is.",
+      "errorTitle": "Aanvragen kunnen niet worden geladen",
+      "retry": "Opnieuw proberen",
+      "stats": {
+        "pending": "In afwachting",
+        "pendingDescription": "Te beoordelen aanvragen",
+        "accepted": "Aanvaard",
+        "acceptedDescription": "Bevestigde koppelingen",
+        "refused": "Geweigerd",
+        "refusedDescription": "Niet-aanvaarde aanvragen"
+      },
+      "search": {
+        "placeholder": "Zoek een cliënt, vastgoed of referentie...",
+        "label": "Een aanvraag zoeken"
+      },
+      "filters": {
+        "label": "Aanvragen filteren op status",
+        "all": "Alle",
+        "pending": "In afwachting",
+        "accepted": "Aanvaard",
+        "refused": "Geweigerd",
+        "reset": "Filters wissen"
+      },
+      "card": {
+        "receivedAt": "Ontvangen op {{date}}",
+        "reference": "Ref.: {{reference}}",
+        "price": "Voorgestelde prijs",
+        "refuse": "Weigeren",
+        "examine": "Aanvraag beoordelen"
+      },
+      "empty": {
+        "title": "Geen aanvragen",
+        "description": "U hebt geen koppelingsaanvragen ontvangen.",
+        "noResults": "Geen overeenkomende aanvragen",
+        "noResultsDescription": "Wijzig uw zoekcriteria of filters."
+      },
+      "notice": "Uw kantoor moet aanvragen beantwoorden voordat ze verlopen. Verlopen aanvragen kunnen niet meer worden behandeld."
+    },
     "accessDenied": {
       "title": "Toegang geweigerd",
       "forbidden": "U beschikt niet over de vereiste rechten om toegang te krijgen tot de notarissenomgeving.",

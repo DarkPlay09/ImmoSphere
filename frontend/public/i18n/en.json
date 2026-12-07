@@ -2754,6 +2754,48 @@
         "rental": "Location immobilière"
       }
     },
+    "requests": {
+      "description": "View and process property case association requests submitted by your clients.",
+      "listLabel": "Association requests list",
+      "unavailableTitle": "Data unavailable",
+      "unavailableDescription": "Requests will be displayed when the service becomes available.",
+      "errorTitle": "Unable to load requests",
+      "retry": "Try again",
+      "stats": {
+        "pending": "Pending",
+        "pendingDescription": "Requests to review",
+        "accepted": "Accepted",
+        "acceptedDescription": "Confirmed associations",
+        "refused": "Declined",
+        "refusedDescription": "Requests not accepted"
+      },
+      "search": {
+        "placeholder": "Search for a client, property or reference...",
+        "label": "Search for a request"
+      },
+      "filters": {
+        "label": "Filter requests by status",
+        "all": "All",
+        "pending": "Pending",
+        "accepted": "Accepted",
+        "refused": "Declined",
+        "reset": "Reset filters"
+      },
+      "card": {
+        "receivedAt": "Received on {{date}}",
+        "reference": "Ref.: {{reference}}",
+        "price": "Proposed price",
+        "refuse": "Decline",
+        "examine": "Review request"
+      },
+      "empty": {
+        "title": "No requests",
+        "description": "You have not received any association requests.",
+        "noResults": "No matching requests",
+        "noResultsDescription": "Change your search criteria or filters."
+      },
+      "notice": "Your office must respond to requests before they expire. Expired requests can no longer be processed."
+    },
     "accessDenied": {
       "title": "Access denied",
       "forbidden": "You do not have the required permissions to access the notary area.",

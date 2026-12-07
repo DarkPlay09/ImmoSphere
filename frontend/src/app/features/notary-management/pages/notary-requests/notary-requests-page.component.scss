@@ -1,0 +1,499 @@
+﻿:host {
+  display: block;
+
+  min-width: 0;
+
+  font-family: Manrope, Inter, sans-serif;
+}
+
+.notary-requests {
+  display: flex;
+
+  min-width: 0;
+
+  flex-direction: column;
+
+  gap: 24px;
+
+  &__stats {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+  }
+
+  &__toolbar {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 16px;
+
+    border-radius: 12px;
+
+    background: var(--management-surface, #ffffff);
+
+    box-shadow: var(--management-shadow);
+
+    --search-input-background: var(
+      --management-background,
+      #f5f2f9
+    );
+  }
+
+  &__list {
+    display: flex;
+
+    min-width: 0;
+
+    flex-direction: column;
+
+    gap: 16px;
+  }
+
+  &__empty {
+    padding: 24px;
+
+    border-radius: 12px;
+
+    background: var(--management-surface, #ffffff);
+
+    box-shadow: var(--management-shadow);
+  }
+
+  &__error {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 12px;
+  }
+
+  &__notice {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 16px;
+
+    border-radius: 12px;
+
+    background: var(--management-background, #f5f2f9);
+
+    color: var(--management-muted, #4f434c);
+
+    p {
+      margin: 0;
+
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+  }
+
+  &__notice-icon {
+    display: grid;
+
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    place-items: center;
+
+    border-radius: 8px;
+
+    background: #eae7ee;
+
+    img {
+      display: block;
+    }
+  }
+}
+
+.notary-request-card {
+  display: grid;
+
+  min-width: 0;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.3fr)
+    minmax(180px, auto);
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 16px;
+
+  border-radius: 12px;
+
+  background: var(--management-surface, #ffffff);
+
+  box-shadow: var(--management-shadow);
+
+  color: var(--management-text, #1b1b20);
+
+  &__client {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: flex-start;
+
+    gap: 14px;
+  }
+
+  &__avatar {
+    flex-shrink: 0;
+
+    --avatar-background: #521453;
+    --avatar-color: #ffffff;
+    --avatar-size: 48px;
+    --avatar-font-size: 18px;
+  }
+
+  &__identity {
+    display: flex;
+
+    min-width: 0;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 6px;
+  }
+
+  &__name {
+    color: var(--management-text, #1b1b20);
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 22px;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__date {
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: var(--management-muted, #4f434c);
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+
+    img {
+      flex-shrink: 0;
+    }
+  }
+
+  &__transaction {
+    display: inline-flex;
+
+    padding: 3px 8px;
+
+    border-radius: 999px;
+
+    background: var(--management-background, #f5f2f9);
+
+    color: var(--management-muted, #4f434c);
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 15px;
+  }
+
+  &__property {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 8px;
+
+    border-radius: 8px;
+
+    background: var(--management-background, #f5f2f9);
+  }
+
+  &__image {
+    width: 80px;
+    height: 80px;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    border-radius: 8px;
+
+    background: #c4c4c4;
+
+    img {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+    }
+  }
+
+  &__property-info {
+    display: flex;
+
+    min-width: 0;
+
+    flex: 1;
+    flex-direction: column;
+
+    gap: 5px;
+  }
+
+  &__property-meta {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--management-muted, #4f434c);
+
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  &__property-title {
+    display: -webkit-box;
+
+    overflow: hidden;
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 22px;
+
+    overflow-wrap: anywhere;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  &__location {
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    color: var(--management-muted, #4f434c);
+
+    font-size: 12px;
+    line-height: 18px;
+
+    overflow-wrap: anywhere;
+
+    img {
+      flex-shrink: 0;
+    }
+  }
+
+  &__right {
+    display: flex;
+
+    min-width: 0;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 10px;
+  }
+
+  &__price {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-end;
+
+    gap: 2px;
+
+    span {
+      color: var(--management-muted, #4f434c);
+
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 15px;
+
+      text-transform: uppercase;
+    }
+
+    strong {
+      color: var(--management-primary, #521453);
+
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 30px;
+
+      white-space: nowrap;
+
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 12px;
+  }
+
+  &__refuse {
+    padding: 8px;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: var(--management-danger, #ba1a1a);
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: #fbd9d7;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+
+      cursor: not-allowed;
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .notary-requests {
+    &__toolbar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  .notary-request-card {
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: stretch;
+
+    gap: 16px;
+
+    &__property-title {
+      -webkit-line-clamp: 3;
+    }
+
+    &__right {
+      width: 100%;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .notary-requests {
+    &__stats {
+      grid-template-columns: minmax(0, 1fr);
+
+      gap: 12px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .notary-requests {
+    gap: 20px;
+
+    &__toolbar {
+      padding: 12px;
+
+      gap: 12px;
+    }
+
+    &__empty {
+      padding: 16px;
+    }
+
+    &__notice {
+      align-items: flex-start;
+
+      padding: 12px;
+
+      p {
+        font-size: 12px;
+        line-height: 18px;
+      }
+    }
+  }
+
+  .notary-request-card {
+    padding: 12px;
+
+    &__image {
+      width: 72px;
+      height: 72px;
+    }
+
+    &__property {
+      gap: 12px;
+    }
+
+    &__name,
+    &__property-title {
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    &__price strong {
+      font-size: 22px;
+      line-height: 28px;
+    }
+
+    &__actions {
+      gap: 8px;
+    }
+  }
+}
