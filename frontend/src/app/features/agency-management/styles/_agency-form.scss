@@ -13,6 +13,8 @@ $checkbox-border: #767676;
 $radius: 8px;
 $card-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
 $focus-shadow: 0 0 0 2px rgba(82, 20, 83, 0.15);
+// Ombre d'une colonne collée à droite d'un tableau qui défile horizontalement.
+$sticky-column-shadow: -6px 0 8px -6px rgba(42, 19, 42, 0.18);
 
 @mixin label {
   color: $text;

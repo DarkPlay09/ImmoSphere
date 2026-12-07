@@ -36,7 +36,13 @@ $state-colors: (
     text-align: start;
     vertical-align: middle;
 
+    // Colonne d'actions collée à droite quand le tableau défile (B6).
     &--end {
+      position: sticky;
+      right: 0;
+      z-index: 1;
+      background: #ffffff;
+      box-shadow: form.$sticky-column-shadow;
       text-align: end;
     }
 
