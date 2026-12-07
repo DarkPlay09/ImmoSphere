@@ -2677,5 +2677,17 @@
       "network": "Connexion au serveur impossible. Votre saisie est conservée : réessayez.",
       "save": "L’enregistrement du signalement a échoué. Votre saisie est conservée : réessayez."
     }
+  },
+  "notaryManagement": {
+    "navigation": {
+      "main": "Principal",
+      "dashboard": "Tableau de bord",
+      "requests": "Mes demandes",
+      "clients": "Mes clients",
+      "cases": "Mes dossiers",
+      "account": "Compte professionnel",
+      "subscription": "Abonnement",
+      "profile": "Mon profil"
+    }
   }
 }

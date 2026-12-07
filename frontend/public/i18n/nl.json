@@ -2673,5 +2673,17 @@
       "network": "Kan geen verbinding maken met de server. Uw invoer blijft bewaard: probeer het opnieuw.",
       "save": "Het opslaan van de melding is mislukt. Uw invoer blijft bewaard: probeer het opnieuw."
     }
+  },
+  "notaryManagement": {
+    "navigation": {
+      "main": "Hoofdmenu",
+      "dashboard": "Dashboard",
+      "requests": "Mijn aanvragen",
+      "clients": "Mijn cliënten",
+      "cases": "Mijn dossiers",
+      "account": "Professioneel account",
+      "subscription": "Abonnement",
+      "profile": "Mijn profiel"
+    }
   }
 }

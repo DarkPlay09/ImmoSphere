@@ -2673,5 +2673,17 @@
       "network": "Keine Verbindung zum Server möglich. Ihre Eingabe bleibt erhalten: bitte versuchen Sie es erneut.",
       "save": "Die Meldung konnte nicht gespeichert werden. Ihre Eingabe bleibt erhalten: bitte versuchen Sie es erneut."
     }
+  },
+  "notaryManagement": {
+    "navigation": {
+      "main": "Hauptmenü",
+      "dashboard": "Übersicht",
+      "requests": "Meine Anfragen",
+      "clients": "Meine Mandanten",
+      "cases": "Meine Akten",
+      "account": "Berufliches Konto",
+      "subscription": "Abonnement",
+      "profile": "Mein Profil"
+    }
   }
 }

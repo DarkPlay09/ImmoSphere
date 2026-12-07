@@ -2673,5 +2673,17 @@
       "network": "Unable to reach the server. Your input has been kept: please try again.",
       "save": "Submitting the report failed. Your input has been kept: please try again."
     }
+  },
+  "notaryManagement": {
+    "navigation": {
+      "main": "Main",
+      "dashboard": "Dashboard",
+      "requests": "My requests",
+      "clients": "My clients",
+      "cases": "My cases",
+      "account": "Professional account",
+      "subscription": "Subscription",
+      "profile": "My profile"
+    }
   }
 }

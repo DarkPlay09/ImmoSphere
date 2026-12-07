@@ -1,0 +1,36 @@
+﻿<app-management-layout
+  [sidebarOpen]="sidebarOpen()"
+  (sidebarCloseRequested)="closeSidebar()"
+>
+
+  <app-management-header
+    management-header
+    spaceLabelKey="management.spaces.notary"
+    [profileName]="userName()"
+    [menuExpanded]="sidebarOpen()"
+    (menuToggleRequested)="toggleSidebar()"
+  />
+
+  <app-management-sidebar
+    management-sidebar
+    [profile]="notaryCard()"
+    [sections]="sections"
+    [logoutPending]="logoutPending()"
+    (linkSelected)="closeSidebar()"
+    (logoutRequested)="logout()"
+  />
+
+  @if (logoutFailed()) {
+    <app-alert
+      class="notary-management-layout__alert"
+      titleKey="navbar.logoutError"
+      tone="danger"
+      [dismissible]="true"
+      (dismissed)="logoutFailed.set(false)"
+    />
+  }
+
+  <router-outlet />
+
+  <app-management-footer management-footer />
+</app-management-layout>
