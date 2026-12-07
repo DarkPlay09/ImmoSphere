@@ -1,5 +1,13 @@
 ﻿import { CurrencyPipe, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  linkedSignal,
+  output,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -10,14 +18,21 @@ import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loadi
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 
-import type { AuthSessionStatus } from '../../../auth/data-access/auth-session.service';
+import type {
+  AuthenticatedUser,
+  AuthSessionStatus,
+} from '../../../auth/data-access/auth-session.service';
 
 import type { NotaryDetail } from '../../models/notary-detail.model';
+
+import { NOTARY_ASSOCIATION_MAX_MESSAGE_LENGTH } from '../../models/notary-association.model';
 
 import type {
   NotaryEligibleFile,
   NotaryEligibleFilesState,
   NotaryAssociationSelection,
+  NotaryAssociationRequest,
+  NotaryAssociationSubmissionState,
 } from '../../models/notary-association.model';
 
 @Component({
@@ -46,7 +61,13 @@ export class NotaryAssociationModalComponent {
 
   readonly sessionStatus = input.required<AuthSessionStatus>();
 
+  readonly contact = input<AuthenticatedUser | null>(null);
+
   readonly createFileEnabled = input(false);
+
+  readonly submissionEnabled = input(false);
+
+  readonly submissionState = input<NotaryAssociationSubmissionState>('idle');
 
   readonly closeRequested = output<void>();
 
@@ -56,9 +77,15 @@ export class NotaryAssociationModalComponent {
 
   readonly selectionConfirmed = output<NotaryAssociationSelection>();
 
+  readonly submissionRequested = output<NotaryAssociationRequest>();
+
   readonly selectedFileId = signal<string | null>(null);
 
   readonly step = signal<'selection' | 'verification'>('selection');
+
+  readonly message = signal('');
+
+  readonly maxMessageLength = NOTARY_ASSOCIATION_MAX_MESSAGE_LENGTH;
 
   readonly failedImages = signal<ReadonlySet<string>>(new Set<string>());
 
@@ -78,11 +105,45 @@ export class NotaryAssociationModalComponent {
     () => this.step() === 'verification' && this.selectedFile() !== null,
   );
 
+  readonly submitting = computed(() => this.submissionState() === 'submitting');
+
+  readonly uncertain = computed(() => this.submissionState() === 'uncertain');
+
+  readonly locked = computed(() => this.submitting() || this.uncertain());
+
+  readonly confirmed = linkedSignal(() => {
+    this.selectedFile();
+    this.contact();
+    this.message();
+    this.step();
+
+    return false;
+  });
+
   readonly canContinue = computed(
     () =>
       this.authenticated() &&
       this.filesState().status === 'success' &&
-      this.selectedFile() !== null,
+      this.selectedFile() !== null &&
+      !this.locked(),
+  );
+
+  readonly contactName = computed(() => {
+    const contact = this.contact();
+
+    return [contact?.givenName, contact?.name].filter(Boolean).join(' ');
+  });
+
+  readonly canSubmit = computed(
+    () =>
+      this.isVerification() &&
+      this.authenticated() &&
+      this.contact() !== null &&
+      Boolean(this.contact()?.email?.trim()) &&
+      this.confirmed() &&
+      this.message().length <= this.maxMessageLength &&
+      this.submissionEnabled() &&
+      !this.locked(),
   );
 
   readonly notarySubtitle = computed(() => {
@@ -93,6 +154,7 @@ export class NotaryAssociationModalComponent {
 
   readonly rating = computed(() => {
     const notary = this.notary();
+
     const rating = notary.reviewSummary?.averageRating ?? notary.rating;
 
     return typeof rating === 'number' && Number.isFinite(rating) && rating >= 0 && rating <= 5
@@ -101,11 +163,16 @@ export class NotaryAssociationModalComponent {
   });
 
   selectFile(fileId: string): void {
-    if (!this.authenticated() || !this.files().some((file) => file.id === fileId)) {
+    if (
+      this.locked() ||
+      !this.authenticated() ||
+      !this.files().some((file) => file.id === fileId)
+    ) {
       return;
     }
 
     this.selectedFileId.set(fileId);
+    this.confirmed.set(false);
   }
 
   continue(): void {
@@ -115,6 +182,7 @@ export class NotaryAssociationModalComponent {
       return;
     }
 
+    this.confirmed.set(false);
     this.step.set('verification');
 
     this.selectionConfirmed.emit({
@@ -124,17 +192,63 @@ export class NotaryAssociationModalComponent {
   }
 
   back(): void {
+    if (this.locked()) {
+      return;
+    }
+
+    this.confirmed.set(false);
     this.step.set('selection');
   }
 
+  updateMessage(value: string): void {
+    if (this.locked()) {
+      return;
+    }
+
+    this.message.set(value);
+    this.confirmed.set(false);
+  }
+
+  updateConfirmation(value: boolean): void {
+    if (!this.locked()) {
+      this.confirmed.set(value);
+    }
+  }
+
+  submit(): void {
+    const file = this.selectedFile();
+
+    if (!this.canSubmit() || !file) {
+      return;
+    }
+
+    this.submissionRequested.emit({
+      notaryId: this.notary().id,
+      fileId: file.id,
+      message: this.message().trim() || null,
+    });
+  }
+
+  close(): void {
+    if (!this.submitting()) {
+      this.closeRequested.emit();
+    }
+  }
+
   retry(): void {
+    if (this.locked()) {
+      return;
+    }
+
     this.selectedFileId.set(null);
+    this.confirmed.set(false);
     this.step.set('selection');
+
     this.retryRequested.emit();
   }
 
   createFile(): void {
-    if (this.authenticated() && this.createFileEnabled()) {
+    if (this.authenticated() && this.createFileEnabled() && !this.locked()) {
       this.createFileRequested.emit();
     }
   }

@@ -1909,8 +1909,25 @@
       "login": "Inloggen",
       "sessionLoading": "Uw sessie wordt gecontroleerd...",
       "sessionError": "Uw sessie kon niet worden gecontroleerd.",
-      "verificationTitle": "Controleer uw aanvraag",
-      "verificationUnavailable": "De controle van de aanvraag is nog niet beschikbaar."
+      "verificationTitle": "Controleer uw koppelingsaanvraag",
+      "verificationSubtitle": "Controleer de informatie voordat u uw aanvraag naar de notaris verzendt.",
+      "stepFileCompleted": "1. Dossier",
+      "stepVerificationActive": "Stap 2 van 2: Controle",
+      "selectedNotary": "Gekozen notaris",
+      "selectedFile": "Geselecteerd vastgoeddossier",
+      "contactDetails": "Uw contactgegevens",
+      "contactUnavailable": "Contactgegevens niet beschikbaar.",
+      "edit": "Wijzigen",
+      "messageLabel": "Bericht aan de notaris (optioneel)",
+      "messagePlaceholder": "U kunt een bericht toevoegen of uw aanvraag nader toelichten...",
+      "important": "Belangrijk:",
+      "verificationNotice": "Het verzenden van deze aanvraag koppelt de notaris nog niet aan uw dossier. {{name}} moet de aanvraag aanvaarden voordat toegang tot de documenten wordt verleend.",
+      "confirmation": "Ik bevestig dat ik deze aanvraag naar {{name}} wil verzenden.",
+      "submit": "Aanvraag naar de notaris verzenden",
+      "submitting": "Aanvraag wordt verzonden...",
+      "submitError": "De aanvraag werd geweigerd. Probeer het opnieuw.",
+      "submitUncertain": "De verzending kon niet worden bevestigd. Controleer uw dossier voordat u het opnieuw probeert.",
+      "submissionUnavailable": "Het verzenden van de aanvraag is nog niet beschikbaar."
     }
   },
   "agencyManagement": {

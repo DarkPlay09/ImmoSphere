@@ -14,7 +14,11 @@ import { NotaryAssociationModalComponent } from '../../components/notary-associa
 import type {
   NotaryEligibleFilesState,
   NotaryAssociationSelection,
+  NotaryAssociationRequest,
+  NotaryAssociationSubmissionState,
 } from '../../models/notary-association.model';
+
+import { NOTARY_ASSOCIATION_MAX_MESSAGE_LENGTH } from '../../models/notary-association.model';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -93,6 +97,18 @@ export class NotaryDetailComponent {
   readonly associationSelection = linkedSignal({
     source: this.associationScope,
     computation: (): NotaryAssociationSelection | null => null,
+  });
+
+  readonly associationSubmissionEnabled = signal(false);
+
+  readonly associationSubmissionRequest = linkedSignal({
+    source: this.associationScope,
+    computation: (): NotaryAssociationRequest | null => null,
+  });
+
+  readonly associationSubmissionState = linkedSignal({
+    source: this.associationScope,
+    computation: (): NotaryAssociationSubmissionState => 'idle',
   });
 
   private readonly filesLoadRevision = signal(0);
@@ -265,13 +281,22 @@ export class NotaryDetailComponent {
     });
 
     this.associationSelection.set(null);
+    this.associationSubmissionRequest.set(null);
+    this.associationSubmissionState.set('idle');
+
     this.filesLoadRevision.update((value) => value + 1);
     this.associationOpen.set(true);
   }
 
   closeAssociation(): void {
+    if (this.associationSubmissionState() === 'submitting') {
+      return;
+    }
+
     this.associationOpen.set(false);
     this.associationSelection.set(null);
+    this.associationSubmissionRequest.set(null);
+    this.associationSubmissionState.set('idle');
 
     this.eligibleFilesState.set({
       status: 'idle',
@@ -310,5 +335,36 @@ export class NotaryDetailComponent {
     }
 
     this.associationSelection.set(selection);
+  }
+
+  onAssociationSubmit(request: NotaryAssociationRequest): void {
+    const filesState = this.eligibleFilesState();
+    const selection = this.associationSelection();
+    const submissionState = this.associationSubmissionState();
+
+    if (
+      !this.associationSubmissionEnabled() ||
+      !this.associationOpen() ||
+      !this.authSession.isAuthenticated() ||
+      !this.authSession.user()?.email?.trim() ||
+      submissionState === 'submitting' ||
+      submissionState === 'uncertain' ||
+      request.notaryId !== this.notary()?.id ||
+      selection?.notaryId !== request.notaryId ||
+      selection?.fileId !== request.fileId ||
+      filesState.status !== 'success' ||
+      !filesState.items.some((file) => file.id === request.fileId) ||
+      (request.message?.length ?? 0) > NOTARY_ASSOCIATION_MAX_MESSAGE_LENGTH
+    ) {
+      return;
+    }
+
+    this.associationSubmissionState.set('submitting');
+
+    this.associationSubmissionRequest.set({
+      notaryId: request.notaryId,
+      fileId: request.fileId,
+      message: request.message?.trim() || null,
+    });
   }
 }

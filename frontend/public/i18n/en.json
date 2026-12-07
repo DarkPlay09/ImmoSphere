@@ -1909,8 +1909,25 @@
       "login": "Sign in",
       "sessionLoading": "Checking your session...",
       "sessionError": "Unable to verify your session.",
-      "verificationTitle": "Review your request",
-      "verificationUnavailable": "Request review is not available yet."
+      "verificationTitle": "Review your association request",
+      "verificationSubtitle": "Review the information before sending your request to the notary.",
+      "stepFileCompleted": "1. File",
+      "stepVerificationActive": "Step 2 of 2: Review",
+      "selectedNotary": "Selected notary",
+      "selectedFile": "Selected property file",
+      "contactDetails": "Your contact details",
+      "contactUnavailable": "Contact details unavailable.",
+      "edit": "Edit",
+      "messageLabel": "Message to the notary (optional)",
+      "messagePlaceholder": "You can add a message or provide further details about your request...",
+      "important": "Important:",
+      "verificationNotice": "Sending this request does not yet associate the notary with your file. {{name}} must accept the request before gaining access to the documents and being officially associated with the project.",
+      "confirmation": "I confirm that I wish to send this request to {{name}}.",
+      "submit": "Send request to the notary",
+      "submitting": "Sending request...",
+      "submitError": "The request was rejected. Please try again.",
+      "submitUncertain": "Unable to confirm submission. Check your file status before trying again.",
+      "submissionUnavailable": "Request submission is not available yet."
     }
   },
   "agencyManagement": {

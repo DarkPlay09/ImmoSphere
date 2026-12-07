@@ -1913,8 +1913,25 @@
       "login": "Se connecter",
       "sessionLoading": "Vérification de votre session...",
       "sessionError": "Impossible de vérifier votre session.",
-      "verificationTitle": "Vérifier votre demande",
-      "verificationUnavailable": "La vérification de la demande n’est pas encore disponible."
+      "verificationTitle": "Vérifiez votre demande d’association",
+      "verificationSubtitle": "Vérifiez les informations avant d’envoyer votre demande au notaire.",
+      "stepFileCompleted": "1. Dossier",
+      "stepVerificationActive": "Étape 2 sur 2 : Vérification",
+      "selectedNotary": "Notaire choisi",
+      "selectedFile": "Dossier immobilier sélectionné",
+      "contactDetails": "Vos coordonnées de contact",
+      "contactUnavailable": "Coordonnées indisponibles.",
+      "edit": "Modifier",
+      "messageLabel": "Message au notaire (facultatif)",
+      "messagePlaceholder": "Vous pouvez ajouter un message ou préciser votre demande (ex. compromis déjà signé, offre d’achat acceptée, questions particulières)...",
+      "important": "Important :",
+      "verificationNotice": "L’envoi de cette demande n’associe pas encore le notaire à votre dossier. {{name}} devra accepter la demande avant d’avoir accès aux pièces et d’être officiellement associé au projet.",
+      "confirmation": "Je confirme vouloir envoyer cette demande d’accompagnement à {{name}}.",
+      "submit": "Envoyer la demande au notaire",
+      "submitting": "Envoi en cours...",
+      "submitError": "La demande a été refusée. Veuillez réessayer.",
+      "submitUncertain": "Impossible de confirmer l’envoi. Vérifiez l’état de votre dossier avant de réessayer.",
+      "submissionUnavailable": "L’envoi de la demande n’est pas encore disponible."
     }
   },
   "agencyManagement": {

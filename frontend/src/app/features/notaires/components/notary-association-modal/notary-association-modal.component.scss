@@ -14,6 +14,11 @@ app-modal {
   --modal-title-size: 20px;
 }
 
+app-modal.association-modal--verification {
+  --modal-header-border: 1px solid #f0edf4;
+  --modal-content-padding: 16px 24px 20px;
+}
+
 .association-modal {
   display: flex;
   min-width: 0;
@@ -466,6 +471,210 @@ app-modal {
     clip-path: inset(50%);
     white-space: nowrap;
   }
+
+  &__step--completed {
+    color: #4f434c;
+    font-weight: 400;
+
+    &::before {
+      display: none;
+    }
+
+    .material-symbols-outlined {
+      color: #521453;
+      font-size: 15px;
+    }
+  }
+
+  &__step-separator {
+    color: #d3c2cd;
+    font-size: 12px;
+  }
+
+  &__review {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__review-card {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #d3c2cd;
+    border-radius: 12px;
+    background: rgb(245 242 249 / 60%);
+  }
+
+  &__review-icon {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #f0edf4;
+    color: #521453;
+    font-size: 20px;
+
+    &--muted {
+      color: #4f434c;
+    }
+  }
+
+  &__review-info {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+
+    strong {
+      color: #1b1b20;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    small {
+      color: #4f434c;
+      font-size: 12px;
+      line-height: 20px;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__review-label {
+    color: #81737d;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+  }
+
+  &__review-edit {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    border: 0;
+    background: transparent;
+    color: #521453;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 20px;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      color: #81737d;
+      font-weight: 400;
+      cursor: not-allowed;
+    }
+  }
+
+  &__message {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    label {
+      color: #1b1b20;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 18px;
+    }
+
+    textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 82px;
+      padding: 10px;
+      border: 1px solid #d3c2cd;
+      border-radius: 12px;
+      background: #f5f2f9;
+      color: #1b1b20;
+      font: inherit;
+      font-size: 13px;
+      line-height: 20px;
+      resize: vertical;
+
+      &::placeholder {
+        color: #81737d;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #521453;
+        outline-offset: 2px;
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  &__notice--verification {
+    gap: 12px;
+    padding: 14px;
+    background: rgb(233 227 202 / 50%);
+
+    p {
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 19.5px;
+    }
+  }
+
+  &__confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #1b1b20;
+    font-size: 12px;
+    line-height: 20px;
+    cursor: pointer;
+
+    input {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      margin: 3px 0 0;
+      accent-color: #521453;
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 2px solid #521453;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  &__submission-unavailable {
+    margin: 0;
+    color: #655a64;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  &__button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 }
 
 @media (max-width: 600px) {
@@ -523,6 +732,42 @@ app-modal {
 
     &__footer {
       gap: 8px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  app-modal.association-modal--verification {
+    --modal-content-padding: 16px 20px 20px;
+  }
+
+  .association-modal {
+    &__review-card {
+      gap: 10px;
+    }
+
+    &__review-edit {
+      padding: 4px 0;
+    }
+
+    &__message textarea {
+      min-height: 100px;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .association-modal {
+    &__review-card {
+      flex-wrap: wrap;
+    }
+
+    &__review-info {
+      flex-basis: calc(100% - 60px);
+    }
+
+    &__review-edit {
+      margin-left: auto;
     }
   }
 }

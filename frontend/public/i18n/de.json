@@ -1909,8 +1909,25 @@
       "login": "Anmelden",
       "sessionLoading": "Ihre Sitzung wird überprüft...",
       "sessionError": "Ihre Sitzung konnte nicht überprüft werden.",
-      "verificationTitle": "Anfrage überprüfen",
-      "verificationUnavailable": "Die Überprüfung der Anfrage ist noch nicht verfügbar."
+      "verificationTitle": "Überprüfen Sie Ihre Zuordnungsanfrage",
+      "verificationSubtitle": "Überprüfen Sie die Informationen, bevor Sie Ihre Anfrage an den Notar senden.",
+      "stepFileCompleted": "1. Akte",
+      "stepVerificationActive": "Schritt 2 von 2: Überprüfung",
+      "selectedNotary": "Ausgewählter Notar",
+      "selectedFile": "Ausgewählte Immobilienakte",
+      "contactDetails": "Ihre Kontaktdaten",
+      "contactUnavailable": "Kontaktdaten nicht verfügbar.",
+      "edit": "Bearbeiten",
+      "messageLabel": "Nachricht an den Notar (optional)",
+      "messagePlaceholder": "Sie können eine Nachricht hinzufügen oder Ihre Anfrage näher erläutern...",
+      "important": "Wichtig:",
+      "verificationNotice": "Durch das Senden dieser Anfrage wird der Notar Ihrer Akte noch nicht zugeordnet. {{name}} muss die Anfrage annehmen, bevor Zugriff auf die Dokumente gewährt wird.",
+      "confirmation": "Ich bestätige, dass ich diese Anfrage an {{name}} senden möchte.",
+      "submit": "Anfrage an den Notar senden",
+      "submitting": "Anfrage wird gesendet...",
+      "submitError": "Die Anfrage wurde abgelehnt. Bitte versuchen Sie es erneut.",
+      "submitUncertain": "Das Senden konnte nicht bestätigt werden. Prüfen Sie Ihre Akte vor einem erneuten Versuch.",
+      "submissionUnavailable": "Das Senden der Anfrage ist noch nicht verfügbar."
     }
   },
   "agencyManagement": {

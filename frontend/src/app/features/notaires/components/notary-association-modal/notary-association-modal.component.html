@@ -1,61 +1,84 @@
 ﻿<app-modal
   [open]="true"
+  [class.association-modal--verification]="isVerification()"
   [titleKey]="isVerification()
     ? 'notaries.association.verificationTitle'
     : 'notaries.association.title'"
-  descriptionKey="notaries.association.subtitle"
+  [descriptionKey]="isVerification()
+    ? 'notaries.association.verificationSubtitle'
+    : 'notaries.association.subtitle'"
   [descriptionParams]="{ name: notary().fullName }"
   size="md"
   [closeOnBackdrop]="false"
-  (closeRequested)="closeRequested.emit()"
+  [closeDisabled]="submitting()"
+  (closeRequested)="close()"
 >
-  <span
-    modal-icon
-    class="association-modal__header-icon material-symbols-outlined"
-    aria-hidden="true"
-  >
+  @if (!isVerification()) {
+    <span
+      modal-icon
+      class="association-modal__header-icon material-symbols-outlined"
+      aria-hidden="true"
+    >
     folder_shared
   </span>
+  }
   <div class="association-modal">
     <div
       class="association-modal__steps"
       [attr.aria-label]="'notaries.association.steps' | translate"
     >
-      <span
-        class="association-modal__step"
-        [class.association-modal__step--active]="!isVerification()"
-        [attr.aria-current]="!isVerification() ? 'step' : null"
-      >
-        {{ 'notaries.association.stepSelection' | translate }}
+      @if (isVerification()) {
+        <span
+          class="association-modal__step association-modal__step--completed"
+        >
+      <span class="material-symbols-outlined" aria-hidden="true">
+        check_circle
       </span>
-      <span
-        class="association-modal__step"
-        [class.association-modal__step--active]="isVerification()"
-        [attr.aria-current]="isVerification() ? 'step' : null"
-      >
-        {{ 'notaries.association.stepVerification' | translate }}
-      </span>
-    </div>
-    <section class="association-modal__notary">
-      <app-avatar
-        class="association-modal__avatar"
-        [name]="notary().fullName"
-        [imageSrc]="notary().imageUrl ?? null"
-      />
-      <div class="association-modal__notary-info">
-        <strong>{{ notary().fullName }}</strong>
-        @if (notarySubtitle()) {
-          <small>{{ notarySubtitle() }}</small>
-        }
-      </div>
-      @if (rating() !== null) {
-        <div class="association-modal__rating">
-          <span class="material-symbols-outlined" aria-hidden="true">star</span>
-          <strong>{{ rating() | number: '1.1-1' }}</strong>
-          <small>/ 5</small>
-        </div>
+          {{ 'notaries.association.stepFileCompleted' | translate }}
+    </span>
+        <span class="association-modal__step-separator" aria-hidden="true">
+      —
+    </span>
+        <span
+          class="association-modal__step association-modal__step--active"
+          aria-current="step"
+        >
+      {{ 'notaries.association.stepVerificationActive' | translate }}
+    </span>
+      } @else {
+        <span
+          class="association-modal__step association-modal__step--active"
+          aria-current="step"
+        >
+      {{ 'notaries.association.stepSelection' | translate }}
+    </span>
+        <span class="association-modal__step">
+      {{ 'notaries.association.stepVerification' | translate }}
+    </span>
       }
-    </section>
+    </div>
+    @if (!isVerification()) {
+      <section class="association-modal__notary">
+        <app-avatar
+          class="association-modal__avatar"
+          [name]="notary().fullName"
+          [imageSrc]="notary().imageUrl ?? null"
+        />
+        <div class="association-modal__notary-info">
+          <strong>{{ notary().fullName }}</strong>
+          @if (notarySubtitle()) {
+            <small>{{ notarySubtitle() }}</small>
+          }
+        </div>
+        @if (rating() !== null) {
+          <div class="association-modal__rating">
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            <strong>{{ rating() | number: '1.1-1' }}</strong>
+            <small>/ 5</small>
+          </div>
+        }
+      </section>
+    }
     @if (sessionStatus() === 'anonymous') {
       <div class="association-modal__empty">
         <app-empty-state
@@ -110,12 +133,153 @@
       </div>
     } @else if (isVerification()) {
       @if (selectedFile(); as file) {
-        <section class="association-modal__empty">
-          <strong>{{ file.title }}</strong>
+        <div class="association-modal__review">
+          <section class="association-modal__review-card">
+            <app-avatar
+              class="association-modal__avatar"
+              [name]="notary().fullName"
+              [imageSrc]="notary().imageUrl ?? null"
+            />
+            <div class="association-modal__review-info">
+          <span class="association-modal__review-label">
+            {{ 'notaries.association.selectedNotary' | translate }}
+          </span>
+              <strong>{{ notary().fullName }}</strong>
+              <small>
+                {{ notarySubtitle() }}
+                @if (rating() !== null) {
+                  · ★ {{ rating() | number: '1.1-1' }} / 5
+                }
+              </small>
+            </div>
+            @if (!locked()) {
+              <a
+                class="association-modal__review-edit"
+                routerLink="/notaires"
+                queryParamsHandling="preserve"
+              >
+                {{ 'notaries.association.edit' | translate }}
+              </a>
+            }
+          </section>
+          <section class="association-modal__review-card">
+        <span class="association-modal__review-icon material-symbols-outlined" aria-hidden="true">
+          apartment
+        </span>
+            <div class="association-modal__review-info">
+          <span class="association-modal__review-label">
+            {{ 'notaries.association.selectedFile' | translate }}
+          </span>
+              <strong>{{ file.title }}</strong>
+              <small>
+                @if (file.location) {
+                  {{ file.location }} ·
+                }
+                @if (file.price != null) {
+                  {{ file.price | currency: 'EUR' : 'symbol' : '1.0-0' }} ·
+                }
+                {{ ('notaries.association.transaction.' + file.transactionType) | translate }}
+              </small>
+            </div>
+            <button
+              type="button"
+              class="association-modal__review-edit"
+              [disabled]="locked()"
+              (click)="back()"
+            >
+              {{ 'notaries.association.edit' | translate }}
+            </button>
+          </section>
+          <section class="association-modal__review-card">
+        <span class="association-modal__review-icon association-modal__review-icon--muted material-symbols-outlined" aria-hidden="true">
+          person
+        </span>
+            <div class="association-modal__review-info">
+          <span class="association-modal__review-label">
+            {{ 'notaries.association.contactDetails' | translate }}
+          </span>
+              @if (contact(); as user) {
+                <strong>
+                  @if (contactName()) {
+                    {{ contactName() }} ·
+                  }
+                  {{ user.email }}
+                </strong>
+                @if (user.phoneNumber) {
+                  <small>{{ user.phoneNumber }}</small>
+                }
+              } @else {
+                <small>
+                  {{ 'notaries.association.contactUnavailable' | translate }}
+                </small>
+              }
+            </div>
+            <button
+              type="button"
+              class="association-modal__review-edit"
+              disabled
+            >
+              {{ 'notaries.association.edit' | translate }}
+            </button>
+          </section>
+        </div>
+        <div class="association-modal__message">
+          <label for="notary-association-message">
+            {{ 'notaries.association.messageLabel' | translate }}
+          </label>
+          <textarea
+            #messageInput
+            id="notary-association-message"
+            rows="3"
+            [maxlength]="maxMessageLength"
+            [disabled]="locked()"
+            [value]="message()"
+            [placeholder]="'notaries.association.messagePlaceholder' | translate"
+            (input)="updateMessage(messageInput.value)"
+          ></textarea>
+        </div>
+        <div class="association-modal__notice association-modal__notice--verification">
+      <span class="material-symbols-outlined" aria-hidden="true">
+        info
+      </span>
           <p>
-            {{ 'notaries.association.verificationUnavailable' | translate }}
+            <strong>{{ 'notaries.association.important' | translate }}</strong>
+            {{ 'notaries.association.verificationNotice' | translate: {
+            name: notary().fullName
+          } }}
           </p>
-        </section>
+        </div>
+        <label class="association-modal__confirmation">
+          <input
+            #confirmationInput
+            type="checkbox"
+            [checked]="confirmed()"
+            [disabled]="locked()"
+            (change)="updateConfirmation(confirmationInput.checked)"
+          />
+          <span>
+        {{ 'notaries.association.confirmation' | translate: {
+            name: notary().fullName
+          } }}
+      </span>
+        </label>
+        @if (submissionState() === 'error') {
+          <app-alert
+            titleKey="notaries.association.submitError"
+            tone="danger"
+          />
+        }
+        @if (uncertain()) {
+          <app-alert
+            titleKey="notaries.association.submitUncertain"
+            tone="danger"
+          />
+        }
+        @if (!submissionEnabled()) {
+          <p class="association-modal__submission-unavailable">
+            {{ 'notaries.association.submissionUnavailable' | translate }}
+          </p>
+        }
       }
     } @else {
       <fieldset class="association-modal__files">
@@ -216,29 +380,39 @@
         </div>
       </fieldset>
     }
-    <div class="association-modal__notice">
-      <span class="material-symbols-outlined" aria-hidden="true">lock</span>
-      <p>{{ 'notaries.association.privacyNotice' | translate }}</p>
-    </div>
+    @if (!isVerification()) {
+      <div class="association-modal__notice">
+        <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+        <p>{{ 'notaries.association.privacyNotice' | translate }}</p>
+      </div>
+    }
   </div>
   <div modal-footer class="association-modal__footer">
+    <button
+      type="button"
+      class="association-modal__button association-modal__button--cancel"
+      [disabled]="submitting()"
+      (click)="close()"
+    >
+      {{ 'notaries.association.cancel' | translate }}
+    </button>
     @if (isVerification()) {
       <button
         type="button"
-        class="association-modal__button association-modal__button--cancel"
-        (click)="back()"
+        class="association-modal__button association-modal__button--continue"
+        [disabled]="!canSubmit()"
+        (click)="submit()"
       >
-        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
-        {{ 'notaries.association.back' | translate }}
+        {{ (submitting()
+        ? 'notaries.association.submitting'
+        : 'notaries.association.submit') | translate }}
+        @if (!submitting()) {
+          <span class="material-symbols-outlined" aria-hidden="true">
+          arrow_forward
+        </span>
+        }
       </button>
     } @else {
-      <button
-        type="button"
-        class="association-modal__button association-modal__button--cancel"
-        (click)="closeRequested.emit()"
-      >
-        {{ 'notaries.association.cancel' | translate }}
-      </button>
       <button
         type="button"
         class="association-modal__button association-modal__button--continue"
@@ -246,7 +420,9 @@
         (click)="continue()"
       >
         {{ 'notaries.association.continue' | translate }}
-        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        <span class="material-symbols-outlined" aria-hidden="true">
+        arrow_forward
+      </span>
       </button>
     }
   </div>
