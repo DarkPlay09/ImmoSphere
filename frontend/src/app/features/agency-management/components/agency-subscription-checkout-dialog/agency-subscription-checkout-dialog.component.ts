@@ -35,7 +35,7 @@ import {
   subscribeOffer,
   todayIso,
 } from '../../pages/agency-subscription/agency-subscription-checkout';
-import { formatPlanDate } from '../../pages/agency-subscription/agency-subscription-view';
+import { formatPlanDate, listingQuotaState } from '../../pages/agency-subscription/agency-subscription-view';
 import { AgencySubscriptionSummaryComponent } from '../agency-subscription-summary/agency-subscription-summary.component';
 
 /** Étapes du parcours : récapitulatif, paiement simulé, puis succès, refus (6a), conflit ou erreur technique (6b). */
@@ -71,6 +71,8 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
   /** Souscription active à prolonger (renouvellement). */
   readonly currentPlan = input<AgencySubscriptionPlan | null>(null);
   readonly paymentSimulationEnabled = input(false);
+  /** Annonces actuellement publiées par l'agence, comparées à la limite de la formule choisie (I2). */
+  readonly publishedListingsCount = input(0);
 
   readonly completed = output<AgencySubscription>();
   readonly closed = output<CheckoutCloseResult>();
@@ -99,6 +101,18 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
     const current = this.currentPlan();
     const plan = this.catalogue()?.plans.find((candidate) => candidate.isCurrent);
     return current && plan ? renewOffer(current, plan) : null;
+  });
+
+  /**
+   * Avertissement sans blocage : la formule choisie compte moins d'annonces que l'agence n'en a en ligne. Les
+   * annonces restent publiées, mais aucune nouvelle ne pourra l'être. `null` si la formule suffit.
+   */
+  readonly overLimitParams = computed(() => {
+    const plan = this.mode() === 'subscribe' ? this.plan() : null;
+    const count = this.publishedListingsCount();
+    return plan && listingQuotaState(count, plan.listingLimit) === 'over'
+      ? { count, limit: plan.listingLimit, plan: plan.name }
+      : null;
   });
 
   /** Dates confirmées par le serveur pour le message de succès. */

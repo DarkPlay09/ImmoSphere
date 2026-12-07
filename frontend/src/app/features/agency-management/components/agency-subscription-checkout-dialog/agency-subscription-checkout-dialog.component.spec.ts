@@ -167,6 +167,24 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
     expect(element().querySelector('.checkout-dialog__choices')).toBeNull();
   });
 
+  it('avertit sans bloquer quand la formule choisie compte moins d’annonces que celles en ligne (I2)', async () => {
+    await create({ mode: 'subscribe', plan: { ...PREMIUM, listingLimit: 5 }, publishedListingsCount: 7 });
+
+    const warning = element().querySelector('.checkout-dialog__over-limit');
+    expect(warning?.textContent).toContain('agencyManagement.subscription.checkout.overLimit.title');
+    expect(component().overLimitParams()).toEqual({ count: 7, limit: 5, plan: PREMIUM.name });
+
+    component().goToPayment();
+    await render();
+    expect(component().step()).toBe('payment');
+  });
+
+  it('n’avertit pas quand la formule choisie suffit', async () => {
+    await create({ mode: 'subscribe', plan: PREMIUM, publishedListingsCount: 50 });
+
+    expect(element().querySelector('.checkout-dialog__over-limit')).toBeNull();
+  });
+
   it('souscrit, affiche le succès avec les dates et transmet l’abonnement à la page', async () => {
     await create({ mode: 'subscribe', plan: PREMIUM, paymentSimulationEnabled: true });
 

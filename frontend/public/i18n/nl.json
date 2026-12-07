@@ -417,7 +417,8 @@
         "loading": "Publicatiegegevens laden...",
         "loadError": "De publicatiegegevens konden niet worden geladen.",
         "saved": "De prijs van het pand is opgeslagen.",
-        "publishError": "De advertentie kan nog niet worden gepubliceerd. Controleer de ontbrekende gegevens."
+        "publishError": "De advertentie kan nog niet worden gepubliceerd. Controleer de ontbrekende gegevens.",
+        "quotaReached": "De limiet van {{limit}} gepubliceerde advertenties van uw formule is bereikt. Trek een advertentie in of kies een grotere formule om deze te publiceren; ze blijft bewaard als concept."
       }
     }
   },
@@ -2198,7 +2199,9 @@
         "valueOne": "{{count}} actief",
         "caption": "Gelijktijdig gepubliceerde zoekertjes",
         "progressLabel": "Gepubliceerde zoekertjes ten opzichte van de limiet van de formule",
-        "usage": "{{count}} van de {{limit}} zoekertjes van uw formule"
+        "usage": "{{count}} van de {{limit}} zoekertjes van uw formule",
+        "full": "Limiet bereikt: met deze formule kunt u geen nieuwe advertentie meer publiceren.",
+        "over": "Limiet overschreden: uw {{count}} gepubliceerde advertenties blijven online, maar uw formule staat er slechts {{limit}} toe. Er kan geen nieuwe advertentie worden gepubliceerd zolang u niet onder de limiet zit of geen grotere formule kiest."
       },
       "team": {
         "label": "Team",
@@ -2266,6 +2269,10 @@
           "NO_ACTIVE_SUBSCRIPTION": "Uw kantoor heeft geen actief abonnement meer om te verlengen.",
           "network": "Geen verbinding met de server: controleer de status van uw abonnement voordat u het opnieuw probeert.",
           "failed": "De bewerking kon niet worden voltooid: controleer de status van uw abonnement voordat u het opnieuw probeert."
+        },
+        "overLimit": {
+          "title": "Deze formule staat minder advertenties toe dan u online hebt",
+          "message": "U hebt {{count}} gepubliceerde advertenties en \"{{plan}}\" staat er {{limit}} toe. Ze blijven online, maar zolang u deze limiet overschrijdt, kunt u geen nieuwe advertentie publiceren."
         }
       }
     },

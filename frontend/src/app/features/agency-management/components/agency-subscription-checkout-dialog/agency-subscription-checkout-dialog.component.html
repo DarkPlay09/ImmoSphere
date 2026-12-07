@@ -42,6 +42,15 @@
         @if (offer(); as offer) {
           <app-agency-subscription-summary [offer]="offer" />
         }
+        @if (overLimitParams(); as params) {
+          <app-alert
+            class="checkout-dialog__over-limit"
+            titleKey="agencyManagement.subscription.checkout.overLimit.title"
+            messageKey="agencyManagement.subscription.checkout.overLimit.message"
+            [messageParams]="params"
+            tone="warning"
+          />
+        }
         @if (step() === 'payment') {
           <section class="checkout-dialog__simulation" aria-labelledby="checkout-simulation-title">
             <h3 id="checkout-simulation-title" class="checkout-dialog__simulation-title">

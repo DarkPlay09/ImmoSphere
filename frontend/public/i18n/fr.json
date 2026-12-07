@@ -421,7 +421,8 @@
         "loading": "Chargement de la publication...",
         "loadError": "Impossible de charger les informations de publication.",
         "saved": "Le prix du bien a bien été enregistré.",
-        "publishError": "L'annonce ne peut pas encore être publiée. Vérifiez les informations manquantes."
+        "publishError": "L'annonce ne peut pas encore être publiée. Vérifiez les informations manquantes.",
+        "quotaReached": "La limite de {{limit}} annonces publiées de votre formule est atteinte. Retirez une annonce ou choisissez une formule plus grande pour publier celle-ci ; elle reste enregistrée en brouillon."
       }
     }
   },
@@ -2202,7 +2203,9 @@
         "valueOne": "{{count}} active",
         "caption": "Annonces publiées simultanées",
         "progressLabel": "Annonces publiées par rapport à la limite de la formule",
-        "usage": "{{count}} sur {{limit}} annonces de votre formule"
+        "usage": "{{count}} sur {{limit}} annonces de votre formule",
+        "full": "Limite atteinte : vous ne pouvez plus publier de nouvelle annonce avec cette formule.",
+        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais votre formule n’en autorise que {{limit}}. Aucune nouvelle annonce ne peut être publiée tant que vous n’êtes pas repassé sous la limite ou n’avez pas choisi une formule plus grande."
       },
       "team": {
         "label": "Équipe",
@@ -2270,6 +2273,10 @@
           "NO_ACTIVE_SUBSCRIPTION": "Votre agence n’a plus d’abonnement actif à renouveler.",
           "network": "Connexion au serveur impossible : vérifiez l’état de votre abonnement avant de réessayer.",
           "failed": "L’opération n’a pas pu aboutir : vérifiez l’état de votre abonnement avant de réessayer."
+        },
+        "overLimit": {
+          "title": "Cette formule compte moins d’annonces que vous n’en avez en ligne",
+          "message": "Vous avez {{count}} annonces publiées et « {{plan}} » en autorise {{limit}}. Elles resteront en ligne, mais vous ne pourrez plus publier de nouvelle annonce tant que vous dépasserez cette limite."
         }
       }
     },

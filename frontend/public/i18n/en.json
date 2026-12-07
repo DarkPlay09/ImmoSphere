@@ -417,7 +417,8 @@
         "loading": "Loading publication details...",
         "loadError": "Unable to load publication details.",
         "saved": "The property price has been saved.",
-        "publishError": "The listing cannot be published yet. Check the missing information."
+        "publishError": "The listing cannot be published yet. Check the missing information.",
+        "quotaReached": "Your plan's limit of {{limit}} published listings has been reached. Withdraw a listing or choose a larger plan to publish this one; it remains saved as a draft."
       }
     }
   },
@@ -2198,7 +2199,9 @@
         "valueOne": "{{count}} active",
         "caption": "Listings published at the same time",
         "progressLabel": "Published listings compared with the plan limit",
-        "usage": "{{count}} of the {{limit}} listings in your plan"
+        "usage": "{{count}} of the {{limit}} listings in your plan",
+        "full": "Limit reached: you cannot publish any new listing with this plan.",
+        "over": "Limit exceeded: your {{count}} published listings stay online, but your plan only allows {{limit}}. No new listing can be published until you are back under the limit or choose a larger plan."
       },
       "team": {
         "label": "Team",
@@ -2266,6 +2269,10 @@
           "NO_ACTIVE_SUBSCRIPTION": "Your agency no longer has an active subscription to renew.",
           "network": "Unable to reach the server: check your subscription status before trying again.",
           "failed": "The operation could not be completed: check your subscription status before trying again."
+        },
+        "overLimit": {
+          "title": "This plan allows fewer listings than you have online",
+          "message": "You have {{count}} published listings and \"{{plan}}\" allows {{limit}}. They will stay online, but you will not be able to publish new listings while you exceed this limit."
         }
       }
     },

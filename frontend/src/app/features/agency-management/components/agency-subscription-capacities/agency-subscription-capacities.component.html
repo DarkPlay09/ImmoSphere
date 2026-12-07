@@ -21,15 +21,29 @@
         role="progressbar"
         aria-valuemin="0"
         [attr.aria-valuemax]="subscription().listingLimit"
-        [attr.aria-valuenow]="subscription().publishedListingsCount"
+        [attr.aria-valuenow]="progressValue()"
+        [attr.aria-valuetext]="'agencyManagement.subscription.listings.usage' | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit }"
         [attr.aria-label]="'agencyManagement.subscription.listings.progressLabel' | translate"
       >
-        <span class="subscription-capacities__progress-fill" [style.width.%]="usagePercent()"></span>
+        <span
+          class="subscription-capacities__progress-fill"
+          [class.subscription-capacities__progress-fill--over]="quotaState() === 'over'"
+          [style.width.%]="usagePercent()"
+        ></span>
       </div>
       <p class="subscription-capacities__usage">
         <img src="icons/agency-subscription/info.svg" alt="" width="11.6667" height="11.6667" />
         {{ 'agencyManagement.subscription.listings.usage' | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit } }}
       </p>
+      @if (quotaMessageKey(); as messageKey) {
+        <p
+          class="subscription-capacities__quota-message"
+          [class.subscription-capacities__quota-message--over]="quotaState() === 'over'"
+          role="status"
+        >
+          {{ messageKey | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit } }}
+        </p>
+      }
     </article>
 
     <article class="subscription-capacities__card">

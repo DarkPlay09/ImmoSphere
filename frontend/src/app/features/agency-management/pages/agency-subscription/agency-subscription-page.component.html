@@ -135,6 +135,7 @@
     [plan]="request.mode === 'subscribe' ? request.plan : null"
     [paymentSimulationEnabled]="request.mode === 'subscribe' && request.paymentSimulationEnabled"
     [currentPlan]="data()?.subscription ?? null"
+    [publishedListingsCount]="data()?.publishedListingsCount ?? 0"
     (completed)="onCheckoutCompleted($event)"
     (closed)="closeCheckout($event)"
   />
