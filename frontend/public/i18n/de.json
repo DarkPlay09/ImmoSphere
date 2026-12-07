@@ -904,8 +904,19 @@
       "mapPlaceholder": "Bereich für die Umgebungskarte"
     },
     "connectivity": {
-      "title": "Konnektivität & Highspeed-Internet",
-      "description": "Informationen zu Glasfaser und Internetabdeckung der Immobilie werden hier angezeigt."
+      "title": "Internetanschluss und Geschwindigkeit",
+      "operator": "Anbieter",
+      "download": "Downloadgeschwindigkeit",
+      "upload": "Uploadgeschwindigkeit",
+      "technology": "Technologie",
+      "fiber": "Glasfaser",
+      "range": "{{min}} bis {{max}} Mbit/s",
+      "speed": "{{value}} Mbit/s",
+      "atLeast": "Ab {{value}} Mbit/s",
+      "upTo": "Bis zu {{value}} Mbit/s",
+      "unknown": "Nicht verfügbar",
+      "note": "Geschätzte Geschwindigkeiten an dieser Adresse. Die tatsächliche Geschwindigkeit kann je nach Tarif variieren.",
+      "empty": "Für diese Immobilie liegt keine Geschwindigkeitsschätzung vor."
     },
     "energyCertificate": {
       "title": "Energiezertifikat (wallonischer PEB)",

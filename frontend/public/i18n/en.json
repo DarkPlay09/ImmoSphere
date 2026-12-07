@@ -904,8 +904,19 @@
       "mapPlaceholder": "Neighbourhood map area"
     },
     "connectivity": {
-      "title": "Connectivity & High-speed Internet",
-      "description": "Fibre and internet coverage information for the property will be displayed here."
+      "title": "Internet connectivity and speeds",
+      "operator": "Provider",
+      "download": "Download speed",
+      "upload": "Upload speed",
+      "technology": "Technology",
+      "fiber": "Fibre",
+      "range": "{{min}} to {{max}} Mbit/s",
+      "speed": "{{value}} Mbit/s",
+      "atLeast": "From {{value}} Mbit/s",
+      "upTo": "Up to {{value}} Mbit/s",
+      "unknown": "Unavailable",
+      "note": "Estimated speeds at this address. Actual speeds may vary by plan.",
+      "empty": "No estimated internet speed is available for this property."
     },
     "energyCertificate": {
       "title": "Energy certificate (Walloon PEB)",

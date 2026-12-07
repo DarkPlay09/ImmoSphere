@@ -39,7 +39,7 @@
                 />
               }
               <app-property-location />
-              <app-property-connectivity />
+              <app-property-connectivity [coverage]="currentState.property.couvertureInternet" />
               <app-property-energy-certificate
                 [property]="currentState.property"
               />
