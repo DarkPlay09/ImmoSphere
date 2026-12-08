@@ -36,7 +36,17 @@ import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 
 import { PebBadgeComponent } from '../../../../shared/properties/components/peb-badge/peb-badge.component';
 
-import type { NotaryRequestFilter, NotaryRequestsState } from '../../models/notary-requests.model';
+import type {
+  NotaryRequestFilter,
+  NotaryRequestsState,
+  NotaryRequestListItem,
+} from '../../models/notary-requests.model';
+
+import { ActivatedRoute, Router } from '@angular/router';
+
+import { NotaryRequestDrawerComponent } from '../../components/notary-request-drawer/notary-request-drawer.component';
+
+import type { NotaryRequestDetailState } from '../../models/notary-request-detail.model';
 
 import {
   NOTARY_DASHBOARD_KEYS,
@@ -73,6 +83,7 @@ import {
     LoadingStateComponent,
     AlertComponent,
     PebBadgeComponent,
+    NotaryRequestDrawerComponent,
   ],
 
   templateUrl: './notary-requests-page.component.html',
@@ -123,6 +134,14 @@ export class NotaryRequestsPageComponent {
   readonly price = (value: number | null): string => formatNotaryPrice(value, this.locale());
 
   readonly requestDate = (value: string): string => formatNotaryRequestDate(value, this.locale());
+
+  // ==========================================
+  // SERVICES DE NAVIGATION
+  // ==========================================
+
+  private readonly router = inject(Router);
+
+  private readonly route = inject(ActivatedRoute);
 
   // ==========================================
   // ÉTAT DE LA PAGE
@@ -206,5 +225,119 @@ export class NotaryRequestsPageComponent {
     if (this.retryAvailable() && !this.isLoading()) {
       this.retryRequested.emit();
     }
+  }
+
+  // ==========================================
+  // MODE APERÇU
+  // ==========================================
+
+  readonly isPreview = this.route.parent?.snapshot.data['preview'] === true;
+
+  // ==========================================
+  // PARAMÈTRES DE NAVIGATION
+  // ==========================================
+
+  private readonly queryParams = toSignal(this.route.queryParamMap, {
+    initialValue: this.route.snapshot.queryParamMap,
+  });
+
+  readonly selectedRequestId = computed(() => {
+    if (this.isPreview) {
+      return null;
+    }
+
+    return this.queryParams().get('request')?.trim() || null;
+  });
+
+  readonly drawerOpen = computed(() => {
+    if (this.isPreview) {
+      return this.queryParams().get('previewDrawer') === '1';
+    }
+
+    return this.selectedRequestId() !== null;
+  });
+
+  // ==========================================
+  // DEMANDE SÉLECTIONNÉE
+  // ==========================================
+
+  readonly selectedRequest = computed(() => {
+    const id = this.selectedRequestId();
+
+    if (!id) {
+      return null;
+    }
+
+    return this.requests().find((request) => request.id === id) ?? null;
+  });
+
+  // ==========================================
+  // ÉTAT DU DÉTAIL
+  // ==========================================
+
+  readonly requestDetailState = input<NotaryRequestDetailState>({
+    status: 'unavailable',
+  });
+
+  readonly selectedDetailState = computed<NotaryRequestDetailState>(() => {
+    const id = this.selectedRequestId();
+
+    const state = this.requestDetailState();
+
+    if (!id) {
+      return { status: 'unavailable' };
+    }
+
+    if (state.status === 'loaded' && state.detail.id === id) {
+      return state;
+    }
+
+    if ((state.status === 'loading' || state.status === 'error') && state.requestId === id) {
+      return state;
+    }
+
+    return { status: 'unavailable' };
+  });
+
+  // ==========================================
+  // OUVERTURE DU DRAWER
+  // ==========================================
+
+  openRequest(request: NotaryRequestListItem): void {
+    if (this.isPreview) {
+      return;
+    }
+
+    void this.router.navigate([], {
+      relativeTo: this.route,
+
+      queryParams: {
+        request: request.id,
+
+        previewDrawer: null,
+      },
+
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  // ==========================================
+  // FERMETURE DU DRAWER
+  // ==========================================
+
+  closeDrawer(): void {
+    void this.router.navigate([], {
+      relativeTo: this.route,
+
+      queryParams: {
+        request: null,
+
+        previewDrawer: null,
+      },
+
+      queryParamsHandling: 'merge',
+
+      replaceUrl: true,
+    });
   }
 }

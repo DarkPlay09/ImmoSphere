@@ -186,7 +186,8 @@
                 iconSrc="icons/notary-requests/arrow.svg"
                 iconPosition="end"
                 size="sm"
-                [disabled]="true"
+                [disabled]="isPreview"
+                (actionRequested)="openRequest(request)"
               />
             </div>
           </div>
@@ -243,3 +244,10 @@
     </p>
   </div>
 </div>
+<app-notary-request-drawer
+  [open]="drawerOpen()"
+  [preview]="isPreview"
+  [summary]="selectedRequest()"
+  [detailState]="selectedDetailState()"
+  (closed)="closeDrawer()"
+/>

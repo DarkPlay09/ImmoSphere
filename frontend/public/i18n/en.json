@@ -2794,7 +2794,39 @@
         "noResults": "No matching requests",
         "noResultsDescription": "Change your search criteria or filters."
       },
-      "notice": "Your office must respond to requests before they expire. Expired requests can no longer be processed."
+      "notice": "Your office must respond to requests before they expire. Expired requests can no longer be processed.",
+      "drawer": {
+        "title": "Review the association request",
+        "reference": "Ref. {{reference}} · Received on {{date}}",
+        "review": "Request under review",
+        "preview": "Preview mode",
+        "unavailable": "Additional information is not yet available.",
+        "errorTitle": "Unable to load the request",
+        "client": {
+          "title": "Section 01 · Applicant",
+          "email": "Email",
+          "phone": "Phone"
+        },
+        "property": {
+          "title": "Section 02 · Related property",
+          "bedrooms": "Bedrooms: {{count}}",
+          "agency": "Real estate agency",
+          "agent": "Agent {{name}}",
+          "contacted": "Contacted"
+        },
+        "association": {
+          "title": "Section 03 · Association details and message",
+          "status": "Current status",
+          "deedType": "Required deed type",
+          "message": "Applicant's message",
+          "noMessage": "No message provided."
+        },
+        "actions": {
+          "accept": "Accept",
+          "refuse": "Decline",
+          "close": "Close"
+        }
+      }
     },
     "accessDenied": {
       "title": "Access denied",

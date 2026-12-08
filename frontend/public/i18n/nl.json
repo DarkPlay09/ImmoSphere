@@ -2794,7 +2794,39 @@
         "noResults": "Geen overeenkomende aanvragen",
         "noResultsDescription": "Wijzig uw zoekcriteria of filters."
       },
-      "notice": "Uw kantoor moet aanvragen beantwoorden voordat ze verlopen. Verlopen aanvragen kunnen niet meer worden behandeld."
+      "notice": "Uw kantoor moet aanvragen beantwoorden voordat ze verlopen. Verlopen aanvragen kunnen niet meer worden behandeld.",
+      "drawer": {
+        "title": "De koppelingsaanvraag beoordelen",
+        "reference": "Ref. {{reference}} · Ontvangen op {{date}}",
+        "review": "Aanvraag in beoordeling",
+        "preview": "Voorbeeldmodus",
+        "unavailable": "Aanvullende informatie is nog niet beschikbaar.",
+        "errorTitle": "De aanvraag kan niet worden geladen",
+        "client": {
+          "title": "Sectie 01 · Aanvrager",
+          "email": "E-mail",
+          "phone": "Telefoon"
+        },
+        "property": {
+          "title": "Sectie 02 · Betrokken vastgoed",
+          "bedrooms": "Slaapkamers: {{count}}",
+          "agency": "Vastgoedkantoor",
+          "agent": "Makelaar {{name}}",
+          "contacted": "Gecontacteerd"
+        },
+        "association": {
+          "title": "Sectie 03 · Koppelingsdetails en bericht",
+          "status": "Huidige status",
+          "deedType": "Vereist type akte",
+          "message": "Bericht van de aanvrager",
+          "noMessage": "Geen bericht meegedeeld."
+        },
+        "actions": {
+          "accept": "Aanvaarden",
+          "refuse": "Weigeren",
+          "close": "Sluiten"
+        }
+      }
     },
     "accessDenied": {
       "title": "Toegang geweigerd",

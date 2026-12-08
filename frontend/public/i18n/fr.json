@@ -2798,7 +2798,39 @@
         "noResults": "Aucune demande correspondante",
         "noResultsDescription": "Modifiez vos critères de recherche ou vos filtres."
       },
-      "notice": "Votre étude doit répondre aux demandes avant leur expiration. Les demandes expirées ne peuvent plus être traitées."
+      "notice": "Votre étude doit répondre aux demandes avant leur expiration. Les demandes expirées ne peuvent plus être traitées.",
+      "drawer": {
+        "title": "Examiner la demande d'association",
+        "reference": "Réf. {{reference}} · Reçu le {{date}}",
+        "review": "Demande en révision",
+        "preview": "Mode aperçu",
+        "unavailable": "Les informations complémentaires ne sont pas encore disponibles.",
+        "errorTitle": "Impossible de charger la demande",
+        "client": {
+          "title": "Section 01 · Demandeur",
+          "email": "E-mail",
+          "phone": "Téléphone"
+        },
+        "property": {
+          "title": "Section 02 · Bien immobilier concerné",
+          "bedrooms": "Chambres : {{count}}",
+          "agency": "Agence immobilière",
+          "agent": "Agent {{name}}",
+          "contacted": "Contacté"
+        },
+        "association": {
+          "title": "Section 03 · Détails de l'association et message",
+          "status": "Statut actuel",
+          "deedType": "Type d'acte requis",
+          "message": "Message du demandeur",
+          "noMessage": "Aucun message communiqué."
+        },
+        "actions": {
+          "accept": "Accepter",
+          "refuse": "Refuser",
+          "close": "Fermer"
+        }
+      }
     },
     "accessDenied": {
       "title": "Accès refusé",

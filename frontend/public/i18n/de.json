@@ -2794,7 +2794,39 @@
         "noResults": "Keine passenden Anfragen",
         "noResultsDescription": "Ändern Sie Ihre Suchkriterien oder Filter."
       },
-      "notice": "Ihre Kanzlei muss Anfragen vor ihrem Ablauf beantworten. Abgelaufene Anfragen können nicht mehr bearbeitet werden."
+      "notice": "Ihre Kanzlei muss Anfragen vor ihrem Ablauf beantworten. Abgelaufene Anfragen können nicht mehr bearbeitet werden.",
+      "drawer": {
+        "title": "Die Zuordnungsanfrage prüfen",
+        "reference": "Ref. {{reference}} · Erhalten am {{date}}",
+        "review": "Anfrage in Prüfung",
+        "preview": "Vorschaumodus",
+        "unavailable": "Weitere Informationen sind noch nicht verfügbar.",
+        "errorTitle": "Die Anfrage konnte nicht geladen werden",
+        "client": {
+          "title": "Abschnitt 01 · Antragsteller",
+          "email": "E-Mail",
+          "phone": "Telefon"
+        },
+        "property": {
+          "title": "Abschnitt 02 · Betroffene Immobilie",
+          "bedrooms": "Schlafzimmer: {{count}}",
+          "agency": "Immobilienagentur",
+          "agent": "Makler {{name}}",
+          "contacted": "Kontaktiert"
+        },
+        "association": {
+          "title": "Abschnitt 03 · Zuordnungsdetails und Nachricht",
+          "status": "Aktueller Status",
+          "deedType": "Erforderliche Urkundenart",
+          "message": "Nachricht des Antragstellers",
+          "noMessage": "Keine Nachricht vorhanden."
+        },
+        "actions": {
+          "accept": "Annehmen",
+          "refuse": "Ablehnen",
+          "close": "Schließen"
+        }
+      }
     },
     "accessDenied": {
       "title": "Zugriff verweigert",
