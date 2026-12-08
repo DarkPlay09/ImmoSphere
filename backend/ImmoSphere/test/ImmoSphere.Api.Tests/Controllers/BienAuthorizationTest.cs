@@ -36,6 +36,13 @@ public sealed class BienAuthorizationTest
     }
 
     [TestMethod]
+    public void FavoritesEndpointShouldRequireAuthenticationWithoutRequiringARole()
+    {
+        AssertAuthenticatedWithoutRole(
+            Method<BienController>(nameof(BienController.GetMyFavoritesAsync)));
+    }
+
+    [TestMethod]
     public void CommercialStatusEndpointsShouldRequireAuthenticationWithoutRequiringARole()
     {
         AssertAuthenticatedWithoutRole(typeof(EtatCommercialBienController));

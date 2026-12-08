@@ -130,7 +130,7 @@ public static class BienResponseMapper
         };
     }
 
-    private static BienRechercheItemResponseDto ToSearchItemResponseDto(
+    public static BienRechercheItemResponseDto ToSearchItemResponseDto(
         BienRechercheResume bien)
     {
         return new BienRechercheItemResponseDto
