@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -44,17 +45,51 @@ public sealed class BestAddressGeocoder(HttpClient httpClient)
                 return new(StatutConfirmationAdresse.Ambigue, candidats);
 
             if (correspondances.Length == 0) return new(StatutConfirmationAdresse.Introuvable, []);
-            if (candidats.Length == 0) return new(StatutConfirmationAdresse.ServiceIndisponible, []);
-
-            return new(candidats[0].Coordonnees is null ? StatutConfirmationAdresse.CoordonneesIndisponibles
-                : StatutConfirmationAdresse.Confirmee, candidats);
+            return Confirmer(candidats.SingleOrDefault());
         }
-        catch (Exception exception) when (exception is HttpRequestException or JsonException
-            || exception is OperationCanceledException && !cancellationToken.IsCancellationRequested)
+        catch (Exception exception) when (ServiceIndisponible(exception, cancellationToken))
         {
             return new(StatutConfirmationAdresse.ServiceIndisponible, []);
         }
     }
+
+    public async Task<ResultatConfirmationAdresse> ConfirmerParIdentifiantAsync(
+        string identifiantBest, string langue = "fr", CancellationToken cancellationToken = default)
+    {
+        string id = identifiantBest.Trim();
+        if (id is "" or "." or "..") return new(StatutConfirmationAdresse.Introuvable, []);
+
+        try
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"addresses/{Uri.EscapeDataString(id)}");
+            request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            using var response = await httpClient.SendAsync(request, cancellationToken);
+            if (response.StatusCode == HttpStatusCode.NotFound)
+                return new(StatutConfirmationAdresse.Introuvable, []);
+
+            response.EnsureSuccessStatusCode();
+            Adresse? adresse = await response.Content.ReadFromJsonAsync<Adresse>(cancellationToken: cancellationToken);
+            if (adresse is null || !string.Equals(adresse.Id, id, StringComparison.Ordinal)
+                || string.IsNullOrWhiteSpace(adresse.Status))
+                return new(StatutConfirmationAdresse.ServiceIndisponible, []);
+
+            return adresse.Status == "current" ? Confirmer(adresse.LireAdresse(langue))
+                : new(StatutConfirmationAdresse.Introuvable, []);
+        }
+        catch (Exception exception) when (ServiceIndisponible(exception, cancellationToken))
+        {
+            return new(StatutConfirmationAdresse.ServiceIndisponible, []);
+        }
+    }
+
+    private static ResultatConfirmationAdresse Confirmer(AdresseBelgeBest? adresse) => adresse is null
+        ? new(StatutConfirmationAdresse.ServiceIndisponible, [])
+        : new(adresse.Coordonnees is null ? StatutConfirmationAdresse.CoordonneesIndisponibles
+            : StatutConfirmationAdresse.Confirmee, [adresse]);
+
+    private static bool ServiceIndisponible(Exception exception, CancellationToken cancellationToken) =>
+        exception is HttpRequestException or JsonException
+        || exception is OperationCanceledException && !cancellationToken.IsCancellationRequested;
 
     private async Task<AddressSearchResponse> RechercherAsync(
         AdresseRecherche recherche, bool premierPointDuBatiment, CancellationToken cancellationToken)

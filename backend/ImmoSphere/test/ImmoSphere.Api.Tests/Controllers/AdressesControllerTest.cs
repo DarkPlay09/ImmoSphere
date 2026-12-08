@@ -13,6 +13,7 @@ namespace ImmoSphere.Api.Tests.Controllers;
 [TestClass]
 public sealed class AdressesControllerTest
 {
+    private const string IdentifiantBest = "geodata.wallonie.be/id/Address/123/1";
     private const string AdresseBest = """
         {"id":"geodata.wallonie.be/id/Address/123/1","status":"current","houseNumber":"10",
          "hasStreetName":{"name":{"fr":"Rue du Trou du Sart"}},
@@ -87,6 +88,72 @@ public sealed class AdressesControllerTest
 
         Assert.AreEqual(StatusCodes.Status503ServiceUnavailable, resultat.StatusCode);
         Assert.AreEqual("service_adresses_indisponible", LireCorps(resultat).GetProperty("code").GetString());
+    }
+
+    [TestMethod]
+    public async Task ConfirmeLAdresseChoisieEtEncodeSonIdentifiantDansUnSeulSegment()
+    {
+        const string id = "https://data.vlaanderen.be/id/adres/123/2023-11-01T17:10:43+01:00";
+        using var handler = new BestAddressHandler(AdresseBest.Replace(IdentifiantBest, id, StringComparison.Ordinal));
+
+        var resultat = await ConfirmerParIdentifiantAsync(handler, id);
+
+        Assert.AreEqual(StatusCodes.Status200OK, resultat.StatusCode);
+        Assert.AreEqual(id, LireCorps(resultat).GetProperty("identifiantBest").GetString());
+        Assert.AreEqual(50.53674, LireCorps(resultat).GetProperty("coordonnees").GetProperty("latitude").GetDouble());
+        Assert.AreEqual("https://best.example/addresses/https%3A%2F%2Fdata.vlaanderen.be%2Fid%2Fadres%2F123%2F2023-11-01T17%3A10%3A43%2B01%3A00",
+            handler.Requete?.AbsoluteUri);
+    }
+
+    [TestMethod]
+    [DataRow(HttpStatusCode.NotFound, "current", StatusCodes.Status422UnprocessableEntity, "adresse_introuvable")]
+    [DataRow(HttpStatusCode.OK, "retired", StatusCodes.Status422UnprocessableEntity, "adresse_introuvable")]
+    [DataRow(HttpStatusCode.ServiceUnavailable, "current", StatusCodes.Status503ServiceUnavailable, "service_adresses_indisponible")]
+    public async Task ConfirmationParIdentifiantDistingueUneAdresseIntrouvableDUnePanne(
+        HttpStatusCode statutBest, string statutAdresse, int statutAttendu, string codeAttendu)
+    {
+        string body = AdresseBest.Replace("\"current\"", $"\"{statutAdresse}\"", StringComparison.Ordinal);
+        using var handler = new BestAddressHandler(body, statutBest);
+
+        var resultat = await ConfirmerParIdentifiantAsync(handler, IdentifiantBest);
+
+        Assert.AreEqual(statutAttendu, resultat.StatusCode);
+        Assert.AreEqual(codeAttendu, LireCorps(resultat).GetProperty("code").GetString());
+    }
+
+    [TestMethod]
+    public async Task ConfirmationParIdentifiantRefuseUneReponsePourUneAutreAdresse()
+    {
+        using var handler = new BestAddressHandler(AdresseBest);
+
+        var resultat = await ConfirmerParIdentifiantAsync(handler, "geodata.wallonie.be/id/Address/456/1");
+
+        Assert.AreEqual(StatusCodes.Status503ServiceUnavailable, resultat.StatusCode);
+        Assert.AreEqual("service_adresses_indisponible", LireCorps(resultat).GetProperty("code").GetString());
+    }
+
+    [TestMethod]
+    public async Task ConfirmationParIdentifiantRenvoieLAdresseSansCoordonneesDansLesCorrespondances()
+    {
+        using var handler = new BestAddressHandler(AdresseBest.Replace("50.53674", "null", StringComparison.Ordinal));
+
+        var resultat = await ConfirmerParIdentifiantAsync(handler, IdentifiantBest);
+
+        Assert.AreEqual(StatusCodes.Status422UnprocessableEntity, resultat.StatusCode);
+        var body = LireCorps(resultat);
+        Assert.AreEqual("coordonnees_indisponibles", body.GetProperty("code").GetString());
+        var adresse = body.GetProperty("correspondances").EnumerateArray().Single();
+        Assert.AreEqual(IdentifiantBest, adresse.GetProperty("identifiantBest").GetString());
+    }
+
+    private static async Task<ObjectResult> ConfirmerParIdentifiantAsync(BestAddressHandler handler, string identifiant)
+    {
+        using var client = new HttpClient(handler, disposeHandler: false) { BaseAddress = new Uri("https://best.example/") };
+        var controller = new AdressesController(new BestAddressGeocoder(client));
+        return (ObjectResult)await controller.ConfirmerParIdentifiantAsync(new ConfirmerAdresseParIdentifiantRequestDto
+        {
+            IdentifiantBest = identifiant
+        }, CancellationToken.None);
     }
 
     private static async Task<ObjectResult> ConfirmerAsync(BestAddressHandler handler)
