@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Domain.Services.Interfaces;
 using ImmoSphere.Infrastructure.Mappers;
@@ -234,12 +235,17 @@ public partial class BienRepository : IBienRepository
         ModificationBrouillonBien modification,
         CancellationToken cancellationToken)
     {
-        BienEntity? entity = await OwnedEditableListings(identityUserId)
+        BienEntity? entity = await _context.Biens
             .SingleOrDefaultAsync(b => b.Id == bienId, cancellationToken);
 
         if (entity is null)
         {
             return StatutModificationBrouillonBien.Introuvable;
+        }
+
+        if (!await DroitsBienQuery.PeutGererBienAsync(_context, identityUserId, entity.AnnonceurId, cancellationToken))
+        {
+            return StatutModificationBrouillonBien.Interdit;
         }
 
         if (!await _context.TypesBien.AnyAsync(
@@ -375,7 +381,7 @@ public partial class BienRepository : IBienRepository
         int bienId,
         CancellationToken cancellationToken)
     {
-        BienEntity? entity = await OwnedDrafts(identityUserId)
+        BienEntity? entity = await _context.Biens
             .Include(b => b.Images)
             .Include(b => b.Vues360)
             .Include(b => b.RendezVous)
@@ -385,6 +391,16 @@ public partial class BienRepository : IBienRepository
             .SingleOrDefaultAsync(b => b.Id == bienId, cancellationToken);
 
         if (entity is null)
+        {
+            return false;
+        }
+
+        if (!await DroitsBienQuery.PeutGererBienAsync(_context, identityUserId, entity.AnnonceurId, cancellationToken))
+        {
+            throw new BienNonPossedeException();
+        }
+
+        if (entity.StatutPublication != StatutAnnonce.Brouillon)
         {
             return false;
         }
@@ -483,10 +499,9 @@ public partial class BienRepository : IBienRepository
             int bienId,
             CancellationToken cancellationToken)
     {
-        return _context.Biens
+        return OwnedEditableListings(identityUserId)
             .AsNoTracking()
             .Where(b => b.Id == bienId
-                && b.Annonceur.IdentityUserId == identityUserId
                 && (b.StatutPublication == StatutAnnonce.Brouillon
                     || b.StatutPublication == StatutAnnonce.Retiree))
             .Select(b => new DonneesCompletudeBrouillon
@@ -516,13 +531,17 @@ public partial class BienRepository : IBienRepository
         CancellationToken cancellationToken)
     {
         BienEntity? entity = await _context.Biens
-            .Where(b => b.Id == bienId
-                && b.Annonceur.IdentityUserId == identityUserId)
+            .Where(b => b.Id == bienId)
             .SingleOrDefaultAsync(cancellationToken);
 
         if (entity is null)
         {
             return StatutPublicationAnnonce.Introuvable;
+        }
+
+        if (!await DroitsBienQuery.PeutGererBienAsync(_context, identityUserId, entity.AnnonceurId, cancellationToken))
+        {
+            return StatutPublicationAnnonce.Interdit;
         }
 
         if (entity.StatutPublication == StatutAnnonce.RetireeParModeration)
@@ -548,13 +567,17 @@ public partial class BienRepository : IBienRepository
         CancellationToken cancellationToken)
     {
         BienEntity? entity = await _context.Biens
-            .Where(b => b.Id == bienId
-                && b.Annonceur.IdentityUserId == identityUserId)
+            .Where(b => b.Id == bienId)
             .SingleOrDefaultAsync(cancellationToken);
 
         if (entity is null)
         {
             return StatutRetraitAnnonce.Introuvable;
+        }
+
+        if (!await DroitsBienQuery.PeutGererBienAsync(_context, identityUserId, entity.AnnonceurId, cancellationToken))
+        {
+            return StatutRetraitAnnonce.Interdit;
         }
 
         if (entity.StatutPublication != StatutAnnonce.Publiee)
@@ -574,11 +597,8 @@ public partial class BienRepository : IBienRepository
             && b.Annonceur.IdentityUserId == identityUserId);
     }
 
-    private IQueryable<BienEntity> OwnedEditableListings(string identityUserId)
-    {
-        return _context.Biens.Where(b =>
-            b.Annonceur.IdentityUserId == identityUserId);
-    }
+    private IQueryable<BienEntity> OwnedEditableListings(string identityUserId) =>
+        DroitsBienQuery.BiensGerables(_context, identityUserId);
 
     private static Task<bool> OptionalReferenceExistsAsync<TEntity>(
         DbSet<TEntity> set,

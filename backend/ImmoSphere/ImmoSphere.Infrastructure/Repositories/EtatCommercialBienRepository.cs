@@ -34,7 +34,8 @@ public sealed class EtatCommercialBienRepository(
             return new ResultatChangementEtatBien(StatutChangementEtatBien.Introuvable);
         }
 
-        if (bien.AnnonceurId != utilisateurId)
+        if (bien.AnnonceurId != utilisateurId
+            && !await DroitsBienQuery.PeutGererBienAsync(context, identityUserId, bien.AnnonceurId, cancellationToken))
         {
             return new ResultatChangementEtatBien(StatutChangementEtatBien.Interdit);
         }
@@ -82,7 +83,8 @@ public sealed class EtatCommercialBienRepository(
             return new ResultatChangementEtatBien(StatutChangementEtatBien.Introuvable);
         }
 
-        if (bien.AnnonceurId != utilisateurId)
+        if (bien.AnnonceurId != utilisateurId
+            && !await DroitsBienQuery.PeutGererBienAsync(context, identityUserId, bien.AnnonceurId, cancellationToken))
         {
             return new ResultatChangementEtatBien(StatutChangementEtatBien.Interdit);
         }
