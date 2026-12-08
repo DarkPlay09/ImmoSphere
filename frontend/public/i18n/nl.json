@@ -2364,6 +2364,7 @@
     "listings": {
       "title": "Mijn advertenties",
       "description": "Bekijk, publiceer en beheer de vastgoedadvertenties van uw agentschap.",
+      "descriptionAgent": "Bekijk, publiceer en beheer uw vastgoedadvertenties.",
       "create": "Advertentie aanmaken",
       "stats": {
         "active": "Actieve advertenties",
@@ -2441,6 +2442,10 @@
         "title": "Geen advertenties in het agentschap",
         "description": "De advertenties van de makelaars van uw agentschap verschijnen hier."
       },
+      "emptyAgent": {
+        "title": "Nog geen advertenties",
+        "description": "Uw vastgoedadvertenties verschijnen hier."
+      },
       "noResult": {
         "title": "Geen resultaten",
         "description": "Geen enkele advertentie komt overeen met uw zoekopdracht of de gekozen filters."
@@ -2453,6 +2458,7 @@
     "appointments": {
       "title": "Afspraken",
       "description": "Bekijk bezoekaanvragen en organiseer de afspraken van uw kantoor.",
+      "descriptionAgent": "Bekijk bezoekaanvragen en organiseer uw afspraken.",
       "untitledProperty": "Pand zonder titel",
       "pebPrefix": "EPC",
       "assignedAgent": "Toegewezen makelaar",
@@ -2575,9 +2581,17 @@
         "title": "Geen afspraken in het kantoor",
         "description": "Bezoekaanvragen en afspraken van de makelaars van uw kantoor verschijnen hier."
       },
+      "emptyAgent": {
+        "title": "Nog geen afspraken",
+        "description": "Bezoekaanvragen en afspraken voor uw panden verschijnen hier."
+      },
       "emptyPending": {
         "title": "Geen openstaande aanvragen",
         "description": "Alle aankomende bezoekaanvragen van uw kantoor zijn behandeld."
+      },
+      "emptyPendingAgent": {
+        "title": "Geen openstaande aanvragen",
+        "description": "Alle aankomende bezoekaanvragen voor uw panden zijn behandeld."
       },
       "emptyTable": {
         "title": "Geen afspraken in dit tabblad",
@@ -2607,6 +2621,8 @@
       "title": "Dashboard",
       "welcome": "Welkom in de beheeromgeving van {{name}}. Vind hier uw advertenties, de bezoekaanvragen en de activiteiten van uw kantoor.",
       "welcomeGeneric": "Welkom in de beheeromgeving van uw kantoor. Vind hier uw advertenties, de bezoekaanvragen en de activiteiten van uw kantoor.",
+      "welcomeAgent": "Welkom in de ruimte van {{name}}. Vind hier uw advertenties en bezoekaanvragen.",
+      "welcomeAgentGeneric": "Welkom in uw kantoorruimte. Vind hier uw advertenties en bezoekaanvragen.",
       "create": "Advertentie aanmaken",
       "loading": "Dashboard wordt geladen…",
       "retry": "Opnieuw proberen",
@@ -2645,6 +2661,7 @@
       "listings": {
         "title": "Mijn advertenties",
         "description": "Bekijk en beheer de panden van uw kantoor.",
+        "descriptionAgent": "Bekijk en beheer uw advertenties.",
         "manageAll": "Alle advertenties beheren",
         "tableLabel": "Laatste advertenties van het kantoor",
         "columns": {
@@ -2657,7 +2674,8 @@
         "moreUnavailable": "Binnenkort beschikbaar",
         "empty": {
           "title": "Nog geen advertenties",
-          "description": "Advertenties van de makelaars van uw kantoor verschijnen hier."
+          "description": "Advertenties van de makelaars van uw kantoor verschijnen hier.",
+          "descriptionAgent": "Advertenties die u aanmaakt verschijnen hier."
         },
         "more": "Meer acties voor \"{{title}}\""
       }

@@ -25,9 +25,13 @@ export class AgencyListingsOptionsService {
   private readonly team = inject(AgencyTeamService);
   private readonly references = inject(PropertySearchOptionsService);
 
-  getOptions(): Observable<AgencyListingsOptions> {
+  getOptions(includeAgents = true): Observable<AgencyListingsOptions> {
+    const members$ = includeAgents
+      ? this.team.getTeam({ query: '', role: null }).pipe(catchError(() => of([])))
+      : of([]);
+
     return forkJoin({
-      members: this.team.getTeam({ query: '', role: null }),
+      members: members$,
       references: this.references.getOptions(),
     }).pipe(
       map(({ members, references }) => ({

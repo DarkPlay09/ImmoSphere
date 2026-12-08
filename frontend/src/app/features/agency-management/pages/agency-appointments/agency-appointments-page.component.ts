@@ -17,6 +17,7 @@ import {
   AGENCY_APPOINTMENTS_PENDING_LIMIT,
   AgencyAppointmentsService,
 } from '../../data-access/agency-appointments.service';
+import { AgencyMemberStore } from '../../data-access/agency-member.store';
 import { AgencyTeamService } from '../../data-access/agency-team.service';
 import {
   AgencyAppointmentItem,
@@ -83,6 +84,7 @@ const NO_COUNTS: AgencyAppointmentsCounts = {
 })
 export class AgencyAppointmentsPageComponent {
   private readonly api = inject(AgencyAppointmentsService);
+  private readonly memberStore = inject(AgencyMemberStore);
   private readonly team = inject(AgencyTeamService);
   private readonly destroyRef = inject(DestroyRef);
   /** Demande à ouvrir au premier chargement (« Traiter la demande » du tableau de bord), lue une seule fois. */
@@ -91,13 +93,37 @@ export class AgencyAppointmentsPageComponent {
   );
 
   readonly pageSize = AGENCY_APPOINTMENTS_PAGE_SIZE;
+  readonly isSimpleAgent = computed(() => this.memberStore.member() !== null && !this.memberStore.isManager());
+  readonly showAgentFilter = computed(() => !this.isSimpleAgent());
+  readonly descriptionKey = computed(() =>
+    this.isSimpleAgent()
+      ? 'agencyManagement.appointments.descriptionAgent'
+      : 'agencyManagement.appointments.description',
+  );
+  readonly emptyTitleKey = computed(() =>
+    this.isSimpleAgent()
+      ? 'agencyManagement.appointments.emptyAgent.title'
+      : 'agencyManagement.appointments.empty.title',
+  );
+  readonly emptyDescriptionKey = computed(() =>
+    this.isSimpleAgent()
+      ? 'agencyManagement.appointments.emptyAgent.description'
+      : 'agencyManagement.appointments.empty.description',
+  );
+  readonly emptyPendingDescriptionKey = computed(() =>
+    this.isSimpleAgent()
+      ? 'agencyManagement.appointments.emptyPendingAgent.description'
+      : 'agencyManagement.appointments.emptyPending.description',
+  );
   readonly agents = toSignal(
-    this.team.getTeam({ query: '', role: null }).pipe(
-      map((members): AgencyAppointmentsOption[] =>
-        members.map((member) => ({ id: member.id, label: memberFullName(member) })),
-      ),
-      catchError(() => of<AgencyAppointmentsOption[]>([])),
-    ),
+    this.showAgentFilter()
+      ? this.team.getTeam({ query: '', role: null }).pipe(
+          map((members): AgencyAppointmentsOption[] =>
+            members.map((member) => ({ id: member.id, label: memberFullName(member) })),
+          ),
+          catchError(() => of<AgencyAppointmentsOption[]>([])),
+        )
+      : of<AgencyAppointmentsOption[]>([]),
     { initialValue: [] },
   );
 
