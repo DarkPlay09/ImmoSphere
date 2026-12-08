@@ -171,6 +171,17 @@
       "saveError": "Impossible d'enregistrer le brouillon. Vérifiez votre connexion et votre session."
     },
     "locationStep": {
+      "addressConfirmation": {
+        "verify": "Vérifier l’adresse",
+        "verification": "Vérification en cours…",
+        "confirmee": "Adresse vérifiée",
+        "ambigue": "Plusieurs adresses correspondent. Choisissez la bonne.",
+        "choices": "Adresses correspondantes",
+        "introuvable": "Adresse introuvable. Vérifiez la rue, le numéro et le code postal.",
+        "coordonneesIndisponibles": "Les coordonnées de cette adresse sont indisponibles. Vérifiez la saisie ou réessayez plus tard.",
+        "indisponible": "Le service d’adresses est temporairement indisponible. Réessayez plus tard.",
+        "saisieIncomplete": "Renseignez une rue, un numéro et un code postal valides."
+      },
       "streetSuggestions": {
         "label": "Suggestions de rues",
         "chargement": "Recherche de rues en cours…",

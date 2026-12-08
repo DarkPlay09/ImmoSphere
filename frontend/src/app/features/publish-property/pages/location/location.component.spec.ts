@@ -16,6 +16,17 @@ describe('LocationComponent', () => {
   let http: HttpTestingController;
 
   const suggestionsUrl = `${environment.apiUrl}/api/adresses/suggestions`;
+  const confirmationUrl = `${environment.apiUrl}/api/adresses/confirmer`;
+  const adresseBest = {
+    identifiantBest: 'best/adresse/1',
+    rue: 'Quai de la Meuse',
+    numero: '48',
+    boite: null,
+    codePostal: '4000',
+    localite: 'Liège',
+    commune: 'Liège',
+    coordonnees: { latitude: 50.63, longitude: 5.57 },
+  };
 
   const draft = {
     id: 42,
@@ -162,6 +173,117 @@ describe('LocationComponent', () => {
     expect(component.suggestionsRues()).toEqual({ statut: 'resultats', rues: [] });
   });
 
+  it('vérifie la rue choisie, affiche l’adresse officielle et invalide le résultat si le numéro change', () => {
+    component.selectionnerRue({
+      identifiantRueBest: 'best/rue/1',
+      rue: adresseBest.rue,
+      codePostal: adresseBest.codePostal,
+      commune: adresseBest.commune,
+    });
+    component.form.controls.localite.setValue('');
+    const bouton = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
+      '.address-confirmation__verify',
+    );
+    expect(bouton).not.toBeNull();
+    bouton?.click();
+
+    const requete = http.expectOne(confirmationUrl);
+    expect(requete.request.method).toBe('POST');
+    expect(requete.request.body).toEqual({
+      rue: null,
+      identifiantRueBest: 'best/rue/1',
+      numero: '48',
+      boite: null,
+      codePostal: '4000',
+      langue: 'fr',
+    });
+    requete.flush(adresseBest);
+    fixture.detectChanges();
+
+    expect(component.confirmationAdresse()).toEqual({ statut: 'confirmee', adresse: adresseBest });
+    expect(component.form.controls.localite.value).toBe('Liège');
+    expect(fixture.nativeElement.querySelector('.address-confirmation__status').textContent).toContain(
+      'Quai de la Meuse 48',
+    );
+    expect(publishApi.updateDraft).not.toHaveBeenCalled();
+
+    component.form.controls.numero.setValue('50');
+    expect(component.confirmationAdresse()).toEqual({ statut: 'repos' });
+  });
+
+  it('permet de choisir et vérifier une correspondance quand la saisie manuelle est ambiguë', () => {
+    const autreAdresse = { ...adresseBest, identifiantBest: 'best/adresse/2', boite: '2' };
+    component.verifierAdresse();
+
+    const requete = http.expectOne(confirmationUrl);
+    expect(requete.request.body).toMatchObject({ rue: 'Quai de la Meuse', identifiantRueBest: null });
+    requete.flush(
+      { code: 'adresse_ambigue', correspondances: [adresseBest, autreAdresse] },
+      { status: 409, statusText: 'Conflict' },
+    );
+
+    fixture.detectChanges();
+    const choix = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>(
+      '.address-confirmation__choices button',
+    );
+    expect(choix.length).toBe(2);
+    choix[1].click();
+    const requeteChoix = http.expectOne(`${confirmationUrl}-par-identifiant`);
+    expect(requeteChoix.request.body).toEqual({ identifiantBest: 'best/adresse/2', langue: 'fr' });
+    requeteChoix.flush(autreAdresse);
+    expect(component.confirmationAdresse()).toEqual({ statut: 'confirmee', adresse: autreAdresse });
+  });
+
+  it.each([
+    [422, 'adresse_introuvable', 'introuvable'],
+    [422, 'coordonnees_indisponibles', 'coordonneesIndisponibles'],
+    [503, 'service_adresses_indisponible', 'indisponible'],
+  ])('affiche le résultat approprié pour une erreur %s %s', (status, code, statut) => {
+    component.verifierAdresse();
+    http.expectOne(confirmationUrl).flush({ code }, { status, statusText: 'Erreur' });
+    expect(component.confirmationAdresse()).toEqual({ statut });
+    expect(component.form.controls.rue.value).toBe(draft.rue);
+  });
+
+  it('annule une vérification en cours si la boîte est modifiée', () => {
+    component.verifierAdresse();
+    const requete = http.expectOne(confirmationUrl);
+
+    component.form.controls.boite.setValue('2');
+    expect(requete.cancelled).toBe(true);
+    expect(component.confirmationAdresse()).toEqual({ statut: 'repos' });
+  });
+
+  it.each([
+    ['boite 12', '12'],
+    [' Boîte 012 ', '012'],
+    ['bte. 5', '5'],
+    ['B12', '12'],
+    ['Bus 12', '12'],
+    ['aanvulling: 12', '12'],
+    ['Box 12', '12'],
+    ['UNIT 12', '12'],
+    ['Apt. 12', '12'],
+    ['Apartment 12', '12'],
+    ['Zusatz 12', '12'],
+    ['Briefkasten 12', '12'],
+    ['Wohnung 12', '12'],
+    [' 2A ', '2A'],
+    ['   ', null],
+  ])('normalise la boîte %j pour la vérifier et la sauvegarder', (saisie, attendue) => {
+    component.form.controls.boite.setValue(saisie);
+    component.verifierAdresse();
+    const requete = http.expectOne(confirmationUrl);
+    expect(requete.request.body.boite).toBe(attendue);
+    requete.flush({ ...adresseBest, boite: attendue });
+
+    component.saveDraft();
+    expect(publishApi.updateDraft).toHaveBeenCalledWith(
+      42,
+      expect.objectContaining({ boite: attendue }),
+    );
+  });
+
   it('enregistre l’adresse en conservant les données des étapes précédentes', () => {
     component.form.patchValue({
       rue: ' Rue des Guillemins ',
@@ -180,7 +302,7 @@ describe('LocationComponent', () => {
         typeConfigurationId: 22,
         rue: 'Rue des Guillemins',
         numero: '12',
-        boite: 'B2',
+        boite: '2',
         codePostal: '4000',
         localite: 'Liège',
         provinceId: 6,

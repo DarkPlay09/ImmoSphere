@@ -167,6 +167,17 @@
       "saveError": "Unable to save the draft. Check your connection and session."
     },
     "locationStep": {
+      "addressConfirmation": {
+        "verify": "Verify address",
+        "verification": "Verifying address…",
+        "confirmee": "Address verified",
+        "ambigue": "Several addresses match. Choose the correct one.",
+        "choices": "Matching addresses",
+        "introuvable": "Address not found. Check the street, house number and postal code.",
+        "coordonneesIndisponibles": "Coordinates are unavailable for this address. Check the details or try again later.",
+        "indisponible": "The address service is temporarily unavailable. Try again later.",
+        "saisieIncomplete": "Enter a valid street, house number and postal code."
+      },
       "streetSuggestions": {
         "label": "Street suggestions",
         "chargement": "Searching for streets…",

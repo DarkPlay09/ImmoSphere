@@ -167,6 +167,17 @@
       "saveError": "Der Entwurf konnte nicht gespeichert werden. Prüfen Sie Verbindung und Sitzung."
     },
     "locationStep": {
+      "addressConfirmation": {
+        "verify": "Adresse prüfen",
+        "verification": "Adresse wird geprüft…",
+        "confirmee": "Adresse bestätigt",
+        "ambigue": "Mehrere Adressen stimmen überein. Wählen Sie die richtige aus.",
+        "choices": "Passende Adressen",
+        "introuvable": "Adresse nicht gefunden. Prüfen Sie Straße, Hausnummer und Postleitzahl.",
+        "coordonneesIndisponibles": "Für diese Adresse sind keine Koordinaten verfügbar. Prüfen Sie die Eingabe oder versuchen Sie es später erneut.",
+        "indisponible": "Der Adressdienst ist vorübergehend nicht verfügbar. Versuchen Sie es später erneut.",
+        "saisieIncomplete": "Geben Sie eine gültige Straße, Hausnummer und Postleitzahl ein."
+      },
       "streetSuggestions": {
         "label": "Straßenvorschläge",
         "chargement": "Straßen werden gesucht…",

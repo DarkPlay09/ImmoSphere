@@ -162,6 +162,54 @@
               }
             </label>
           </div>
+
+          <div class="address-confirmation">
+            @let confirmation = confirmationAdresse();
+            <button
+              type="button"
+              class="button button--secondary address-confirmation__verify"
+              [disabled]="confirmation.statut === 'verification'"
+              (click)="verifierAdresse()"
+            >
+              {{ 'publishProperty.locationStep.addressConfirmation.verify' | translate }}
+            </button>
+            @if (confirmation.statut !== 'repos') {
+              <p
+                class="address-confirmation__status"
+                [class.address-confirmation__status--confirmed]="confirmation.statut === 'confirmee'"
+                role="status"
+              >
+                {{ ('publishProperty.locationStep.addressConfirmation.' + confirmation.statut) | translate }}
+                @if (confirmation.statut === 'confirmee') {
+                  <strong>
+                    {{ confirmation.adresse.rue }} {{ confirmation.adresse.numero }}
+                    @if (confirmation.adresse.boite; as boite) {
+                      ({{ 'publishProperty.locationStep.address.box' | translate }} {{ boite }})
+                    }
+                    · {{ confirmation.adresse.codePostal }} {{ confirmation.adresse.localite }}
+                  </strong>
+                }
+              </p>
+            }
+            @if (confirmation.statut === 'ambigue') {
+              <ul
+                class="street-suggestions address-confirmation__choices"
+                [attr.aria-label]="'publishProperty.locationStep.addressConfirmation.choices' | translate"
+              >
+                @for (adresse of confirmation.correspondances; track adresse.identifiantBest) {
+                  <li>
+                    <button type="button" (click)="choisirAdresse(adresse)">
+                      {{ adresse.rue }} {{ adresse.numero }}
+                      @if (adresse.boite; as boite) {
+                        ({{ 'publishProperty.locationStep.address.box' | translate }} {{ boite }})
+                      }
+                      <span>{{ adresse.codePostal }} {{ adresse.localite }}</span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
         </section>
 
         <section class="form-card" aria-labelledby="privacy-heading">

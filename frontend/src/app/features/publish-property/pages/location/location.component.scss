@@ -230,6 +230,32 @@
   font-weight: 400;
 }
 
+.address-confirmation {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.address-confirmation__status {
+  margin: 0;
+  color: #756872;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.address-confirmation__status strong {
+  display: block;
+}
+
+.address-confirmation__status--confirmed {
+  color: #168d65;
+}
+
+.address-confirmation__choices {
+  width: min(100%, 28rem);
+}
+
 .field input,
 .field__control {
   width: 100%;

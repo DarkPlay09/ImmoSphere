@@ -167,6 +167,17 @@
       "saveError": "Het concept kon niet worden opgeslagen. Controleer uw verbinding en sessie."
     },
     "locationStep": {
+      "addressConfirmation": {
+        "verify": "Adres verifiëren",
+        "verification": "Adres wordt geverifieerd…",
+        "confirmee": "Adres geverifieerd",
+        "ambigue": "Meerdere adressen komen overeen. Kies het juiste adres.",
+        "choices": "Overeenkomende adressen",
+        "introuvable": "Adres niet gevonden. Controleer de straat, het huisnummer en de postcode.",
+        "coordonneesIndisponibles": "De coördinaten van dit adres zijn niet beschikbaar. Controleer de gegevens of probeer het later opnieuw.",
+        "indisponible": "De adresdienst is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
+        "saisieIncomplete": "Vul een geldige straat, huisnummer en postcode in."
+      },
       "streetSuggestions": {
         "label": "Straatsuggesties",
         "chargement": "Straten zoeken…",
