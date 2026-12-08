@@ -10,6 +10,10 @@ public interface IBienService
         int typeTransactionId,
         CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
+        string identityUserId,
+        CancellationToken cancellationToken);
+
     Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
         string identityUserId,
         CancellationToken cancellationToken);

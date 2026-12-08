@@ -91,6 +91,14 @@ public class BienService : IBienService
         return Math.Max(1, _configuration.LimiteAgenceParDefaut);
     }
 
+    public Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
+        string identityUserId,
+        CancellationToken cancellationToken)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(identityUserId);
+        return _repository.GetMyFavoritesAsync(identityUserId, cancellationToken);
+    }
+
     public Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
         string identityUserId,
         CancellationToken cancellationToken)

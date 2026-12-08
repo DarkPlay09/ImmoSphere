@@ -68,6 +68,35 @@ public class BienController : ControllerBase
         }
     }
 
+    [HttpGet("favoris")]
+    [Authorize(
+        AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    public async Task<IActionResult> GetMyFavoritesAsync(
+        CancellationToken cancellationToken)
+    {
+        string? identityUserId = GetIdentityUserId();
+        if (identityUserId is null)
+        {
+            return AuthenticationRequired();
+        }
+
+        try
+        {
+            IReadOnlyList<BienRechercheResume> favoris =
+                await _bienService.GetMyFavoritesAsync(
+                    identityUserId,
+                    cancellationToken);
+
+            return Ok(favoris
+                .Select(BienResponseMapper.ToSearchItemResponseDto)
+                .ToArray());
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            return StatusCode(403, new { message = exception.Message });
+        }
+    }
+
     [HttpGet("mes-brouillons")]
     [Authorize(
         AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]

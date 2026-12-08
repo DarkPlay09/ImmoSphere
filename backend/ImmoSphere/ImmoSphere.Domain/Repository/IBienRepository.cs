@@ -18,6 +18,10 @@ public interface IBienRepository
         DateOnly currentDate,
         CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
+        string identityUserId,
+        CancellationToken cancellationToken);
+
     Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
         string identityUserId,
         CancellationToken cancellationToken);
