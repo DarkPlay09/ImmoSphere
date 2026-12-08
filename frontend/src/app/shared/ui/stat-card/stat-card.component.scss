@@ -59,8 +59,8 @@
     color:
       var(--management-text, #1b1b20);
 
-    font-size: 13px;
-    font-weight: 600;
+    font-size: var(--stat-card-label-size, 13px);
+    font-weight: var(--stat-card-label-weight, 600);
 
     line-height: 20px;
 
@@ -77,10 +77,10 @@
     color:
       var(--management-text, #1b1b20);
 
-    font-size: 32px;
+    font-size: var(--stat-card-value-size, 32px);
     font-weight: 700;
 
-    line-height: 40px;
+    line-height: var(--stat-card-value-line-height, 40px);
 
     letter-spacing: -0.8px;
 
@@ -262,6 +262,18 @@
       outline-offset: 4px;
     }
   }
+
+  &:disabled {
+    opacity: 0.55;
+
+    cursor: not-allowed;
+
+    text-decoration: none;
+
+    svg {
+      transform: none;
+    }
+  }
 }
 
 // ==========================================
@@ -273,8 +285,8 @@
     padding: 16px;
 
     &__value {
-      font-size: 28px;
-      line-height: 36px;
+      font-size: var(--stat-card-value-size, 28px);
+      line-height: var(--stat-card-value-line-height, 36px);
     }
   }
 }

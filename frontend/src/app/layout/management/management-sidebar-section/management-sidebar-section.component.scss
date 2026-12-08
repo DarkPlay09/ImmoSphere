@@ -13,34 +13,23 @@
 
   gap: 6px;
 
-  // ==========================================
-  // TITRE DE LA SECTION
-  // ==========================================
-
   &__title {
     margin: 0;
 
     padding: 0 12px;
 
-    // Titre de groupe (maquette 336:6355) : 16/24 semi-gras, majuscules, #81737d.
-    color:
-      var(--management-faint, #81737d);
+    color: var(--management-faint, #81737d);
 
     font-family: Manrope, Inter, sans-serif;
-    font-size: 16px;
+    font-size: 12px;
     font-weight: 600;
-    line-height: 24px;
+    line-height: 18px;
 
-    letter-spacing: 0.8px;
-
+    letter-spacing: 0.6px;
     text-transform: uppercase;
 
     overflow-wrap: anywhere;
   }
-
-  // ==========================================
-  // GROUPE DE LIENS
-  // ==========================================
 
   &__links {
     display: flex;

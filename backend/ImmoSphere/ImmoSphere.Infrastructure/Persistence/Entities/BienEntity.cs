@@ -87,6 +87,8 @@ public class BienEntity
 
     public ICollection<FavoriEntity> Favoris { get; set; } = new List<FavoriEntity>();
 
+    public ICollection<DemarcheAchatEntity> DemarchesAchat { get; set; } = new List<DemarcheAchatEntity>();
+
     public ICollection<BienInformationAnnexeEntity> InformationsAnnexes { get; set; } = new List<BienInformationAnnexeEntity>();
     
 }
