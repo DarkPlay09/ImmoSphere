@@ -230,6 +230,16 @@ export function loadErrorKey(error: unknown): string {
   return managementLoadErrorKey(error, APPOINTMENTS_KEYS);
 }
 
+/** Clés de texte adaptées au rôle (agence complète pour le gestionnaire, biens de l'agent sinon). */
+export function appointmentRoleCopy(isSimpleAgent: boolean) {
+  return {
+    description: `${APPOINTMENTS_KEYS}.${isSimpleAgent ? 'descriptionAgent' : 'description'}`,
+    emptyTitle: `${APPOINTMENTS_KEYS}.${isSimpleAgent ? 'emptyAgent' : 'empty'}.title`,
+    emptyDescription: `${APPOINTMENTS_KEYS}.${isSimpleAgent ? 'emptyAgent' : 'empty'}.description`,
+    emptyPendingDescription: `${APPOINTMENTS_KEYS}.${isSimpleAgent ? 'emptyPendingAgent' : 'emptyPending'}.description`,
+  };
+}
+
 export function treatmentErrorKey(error: unknown): string {
   if (error instanceof HttpErrorResponse && error.status === 0) {
     return `${APPOINTMENTS_KEYS}.errors.network`;

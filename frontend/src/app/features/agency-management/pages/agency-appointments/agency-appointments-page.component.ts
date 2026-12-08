@@ -33,6 +33,7 @@ import { pageCount, parsePositiveId } from '../agency-listings/agency-listings-v
 import { memberFullName } from '../agency-team/agency-team-view';
 import {
   APPOINTMENT_REQUEST_QUERY_PARAM,
+  appointmentRoleCopy,
   canTreatAppointment,
   hasActiveAppointmentFilters,
   loadErrorKey,
@@ -95,26 +96,7 @@ export class AgencyAppointmentsPageComponent {
   readonly pageSize = AGENCY_APPOINTMENTS_PAGE_SIZE;
   readonly isSimpleAgent = computed(() => this.memberStore.member() !== null && !this.memberStore.isManager());
   readonly showAgentFilter = computed(() => !this.isSimpleAgent());
-  readonly descriptionKey = computed(() =>
-    this.isSimpleAgent()
-      ? 'agencyManagement.appointments.descriptionAgent'
-      : 'agencyManagement.appointments.description',
-  );
-  readonly emptyTitleKey = computed(() =>
-    this.isSimpleAgent()
-      ? 'agencyManagement.appointments.emptyAgent.title'
-      : 'agencyManagement.appointments.empty.title',
-  );
-  readonly emptyDescriptionKey = computed(() =>
-    this.isSimpleAgent()
-      ? 'agencyManagement.appointments.emptyAgent.description'
-      : 'agencyManagement.appointments.empty.description',
-  );
-  readonly emptyPendingDescriptionKey = computed(() =>
-    this.isSimpleAgent()
-      ? 'agencyManagement.appointments.emptyPendingAgent.description'
-      : 'agencyManagement.appointments.emptyPending.description',
-  );
+  readonly copy = computed(() => appointmentRoleCopy(this.isSimpleAgent()));
   readonly agents = toSignal(
     this.showAgentFilter()
       ? this.team.getTeam({ query: '', role: null }).pipe(

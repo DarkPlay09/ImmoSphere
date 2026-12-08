@@ -2,7 +2,7 @@
   <header class="agency-appointments__header">
     <div class="agency-appointments__intro">
       <h1>{{ 'agencyManagement.appointments.title' | translate }}</h1>
-      <p>{{ descriptionKey() | translate }}</p>
+      <p>{{ copy().description | translate }}</p>
     </div>
 
     <div class="agency-appointments__header-actions">
@@ -82,8 +82,8 @@
     } @else if (isCompletelyEmpty()) {
       <div class="agency-appointments__state-card">
         <app-empty-state
-          [titleKey]="(filtered() ? 'agencyManagement.appointments.noResult.title' : emptyTitleKey())"
-          [descriptionKey]="(filtered() ? 'agencyManagement.appointments.noResult.description' : emptyDescriptionKey())"
+          [titleKey]="(filtered() ? 'agencyManagement.appointments.noResult.title' : copy().emptyTitle)"
+          [descriptionKey]="(filtered() ? 'agencyManagement.appointments.noResult.description' : copy().emptyDescription)"
           [compact]="true"
         />
       </div>
@@ -100,7 +100,7 @@
             <div class="agency-appointments__state-card">
               <app-empty-state
                 titleKey="agencyManagement.appointments.emptyPending.title"
-                [descriptionKey]="emptyPendingDescriptionKey()"
+                [descriptionKey]="copy().emptyPendingDescription"
                 [compact]="true"
               />
             </div>
