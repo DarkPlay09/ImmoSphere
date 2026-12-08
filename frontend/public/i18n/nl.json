@@ -168,6 +168,8 @@
     },
     "locationStep": {
       "addressConfirmation": {
+        "enregistree": "Geverifieerd adres opgeslagen",
+        "saveError": "Het concept is opgeslagen. Het geverifieerde adres kon niet worden opgeslagen. Probeer het opnieuw.",
         "verify": "Adres verifiëren",
         "verification": "Adres wordt geverifieerd…",
         "confirmee": "Adres geverifieerd",

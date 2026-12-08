@@ -168,6 +168,8 @@
     },
     "locationStep": {
       "addressConfirmation": {
+        "enregistree": "Verified address saved",
+        "saveError": "The draft was saved. The verified address could not be saved. Try again.",
         "verify": "Verify address",
         "verification": "Verifying address…",
         "confirmee": "Address verified",

@@ -172,6 +172,8 @@
     },
     "locationStep": {
       "addressConfirmation": {
+        "enregistree": "Adresse confirmée et enregistrée",
+        "saveError": "Le brouillon est enregistré. L’adresse confirmée n’a pas pu être enregistrée. Réessayez.",
         "verify": "Vérifier l’adresse",
         "verification": "Vérification en cours…",
         "confirmee": "Adresse vérifiée",

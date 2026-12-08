@@ -41,7 +41,7 @@
       </section>
     } @else {
       <form [formGroup]="form" (submit)="$event.preventDefault(); saveDraft(true)">
-        <section class="form-card" aria-labelledby="address-heading">
+        <section class="form-card" aria-labelledby="address-heading" [attr.inert]="saving() ? '' : null">
           <div class="form-card__heading">
             <div>
               <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
@@ -165,22 +165,24 @@
 
           <div class="address-confirmation">
             @let confirmation = confirmationAdresse();
-            <button
-              type="button"
-              class="button button--secondary address-confirmation__verify"
-              [disabled]="confirmation.statut === 'verification'"
-              (click)="verifierAdresse()"
-            >
-              {{ 'publishProperty.locationStep.addressConfirmation.verify' | translate }}
-            </button>
+            @if (confirmation.statut !== 'enregistree') {
+              <button
+                type="button"
+                class="button button--secondary address-confirmation__verify"
+                [disabled]="confirmation.statut === 'verification'"
+                (click)="verifierAdresse()"
+              >
+                {{ 'publishProperty.locationStep.addressConfirmation.verify' | translate }}
+              </button>
+            }
             @if (confirmation.statut !== 'repos') {
               <p
                 class="address-confirmation__status"
-                [class.address-confirmation__status--confirmed]="confirmation.statut === 'confirmee'"
+                [class.address-confirmation__status--confirmed]="confirmation.statut === 'confirmee' || confirmation.statut === 'enregistree'"
                 role="status"
               >
                 {{ ('publishProperty.locationStep.addressConfirmation.' + confirmation.statut) | translate }}
-                @if (confirmation.statut === 'confirmee') {
+                @if (confirmation.statut === 'confirmee' || confirmation.statut === 'enregistree') {
                   <strong>
                     {{ confirmation.adresse.rue }} {{ confirmation.adresse.numero }}
                     @if (confirmation.adresse.boite; as boite) {
@@ -212,7 +214,7 @@
           </div>
         </section>
 
-        <section class="form-card" aria-labelledby="privacy-heading">
+        <section class="form-card" aria-labelledby="privacy-heading" [attr.inert]="saving() ? '' : null">
           <div class="form-card__heading form-card__heading--privacy">
             <div>
               <span class="material-symbols-outlined" aria-hidden="true">visibility_lock</span>
@@ -281,16 +283,21 @@
         } @else if (submitError()) {
           <p class="form-message form-message--error" role="alert">
             <span class="material-symbols-outlined" aria-hidden="true">error</span>
-            {{ 'publishProperty.states.saveError' | translate }}
+            {{
+              (submitError() === 'adresse'
+                ? 'publishProperty.locationStep.addressConfirmation.saveError'
+                : 'publishProperty.states.saveError'
+              ) | translate
+            }}
           </p>
         }
 
         <footer class="form-actions">
           <div class="form-actions__left">
-            <button type="button" class="button button--ghost" (click)="cancel()">
+            <button type="button" class="button button--ghost" [disabled]="saving()" (click)="cancel()">
               {{ 'publishProperty.actions.cancel' | translate }}
             </button>
-            <button type="button" class="button button--back" (click)="backToPropertyType()">
+            <button type="button" class="button button--back" [disabled]="saving()" (click)="backToPropertyType()">
               <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
               {{ 'publishProperty.locationStep.actions.back' | translate }}
             </button>
@@ -299,7 +306,7 @@
             <button
               type="button"
               class="button button--secondary"
-              [disabled]="saving()"
+              [disabled]="saving() || confirmationAdresse().statut === 'verification'"
               (click)="saveDraft(false)"
             >
               {{
@@ -309,7 +316,11 @@
                 ) | translate
               }}
             </button>
-            <button type="submit" class="button button--primary" [disabled]="saving()">
+            <button
+              type="submit"
+              class="button button--primary"
+              [disabled]="saving() || confirmationAdresse().statut === 'verification'"
+            >
               {{
                 (saving() && continuing()
                   ? 'publishProperty.actions.saving'

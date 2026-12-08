@@ -3,9 +3,10 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
-import { of } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 
 import { environment } from '../../../../../../environments/environments';
+import type { AdresseBest } from '../../../../shared/adresses/data-access/adresse-api.service';
 import { PropertySearchOptionsService } from '../../../../shared/properties/data-access/property-search-options.service';
 import { PublishPropertyApiService } from '../../data-access/publish-property-api.service';
 import { LocationComponent } from './location.component';
@@ -17,7 +18,7 @@ describe('LocationComponent', () => {
 
   const suggestionsUrl = `${environment.apiUrl}/api/adresses/suggestions`;
   const confirmationUrl = `${environment.apiUrl}/api/adresses/confirmer`;
-  const adresseBest = {
+  const adresseBest: AdresseBest = {
     identifiantBest: 'best/adresse/1',
     rue: 'Quai de la Meuse',
     numero: '48',
@@ -44,8 +45,9 @@ describe('LocationComponent', () => {
   };
 
   const publishApi = {
-    getDraft: vi.fn(() => of(draft)),
-    updateDraft: vi.fn(() => of(void 0)),
+    getDraft: vi.fn<PublishPropertyApiService['getDraft']>(() => of(draft)),
+    updateDraft: vi.fn<PublishPropertyApiService['updateDraft']>(() => of(void 0)),
+    enregistrerAdresse: vi.fn<PublishPropertyApiService['enregistrerAdresse']>(() => of(adresseBest)),
   };
 
   const optionsService = {
@@ -332,6 +334,71 @@ describe('LocationComponent', () => {
   it('ouvre les caractéristiques après avoir enregistré la localisation', () => {
     component.saveDraft(true);
 
+    expect(publishApi.enregistrerAdresse).not.toHaveBeenCalled();
     expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'caracteristiques']);
+  });
+
+  it('enregistre l’adresse officielle après le brouillon et attend le résultat avant de continuer', () => {
+    const sauvegardeBrouillon = new Subject<void>();
+    const sauvegardeAdresse = new Subject<AdresseBest>();
+    publishApi.updateDraft.mockReturnValueOnce(sauvegardeBrouillon);
+    publishApi.enregistrerAdresse.mockReturnValueOnce(sauvegardeAdresse);
+    const adresse = { ...adresseBest, boite: '2' };
+    component.verifierAdresse();
+    http.expectOne(confirmationUrl).flush(adresse);
+
+    component.saveDraft(true);
+    expect(publishApi.updateDraft).toHaveBeenCalledWith(42, expect.objectContaining({ boite: '2' }));
+    expect(publishApi.enregistrerAdresse).not.toHaveBeenCalled();
+    sauvegardeBrouillon.next();
+    sauvegardeBrouillon.complete();
+
+    expect(publishApi.enregistrerAdresse).toHaveBeenCalledWith(42, adresse.identifiantBest, 'fr');
+    expect(router.navigate).not.toHaveBeenCalled();
+    sauvegardeAdresse.next(adresse);
+    sauvegardeAdresse.complete();
+
+    expect(component.form.controls.boite.value).toBe('2');
+    expect(component.confirmationAdresse()).toEqual({ statut: 'enregistree', adresse });
+    expect(component.saveSucceeded()).toBe(true);
+    expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'caracteristiques']);
+  });
+
+  it('conserve le choix BeSt et permet de réessayer après une sauvegarde partielle', () => {
+    publishApi.enregistrerAdresse.mockReturnValueOnce(throwError(() => new Error('Service indisponible')));
+    component.verifierAdresse();
+    http.expectOne(confirmationUrl).flush(adresseBest);
+
+    component.saveDraft(true);
+
+    expect(component.submitError()).toBe('adresse');
+    expect(component.confirmationAdresse()).toEqual({ statut: 'confirmee', adresse: adresseBest });
+    expect(component.saving()).toBe(false);
+    expect(router.navigate).not.toHaveBeenCalled();
+
+    component.saveDraft(true);
+
+    expect(publishApi.enregistrerAdresse).toHaveBeenCalledTimes(2);
+    expect(component.saveSucceeded()).toBe(true);
+    expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'caracteristiques']);
+  });
+
+  it('restaure l’adresse confirmée à la réouverture et conserve la boîte officielle', () => {
+    const adresseDuServeur = { ...draft, boite: 'B12', identifiantAdresseBest: adresseBest.identifiantBest };
+    publishApi.getDraft.mockReturnValueOnce(of(adresseDuServeur));
+    component.loadDraft();
+
+    expect(component.confirmationAdresse()).toMatchObject({
+      statut: 'enregistree',
+      adresse: { identifiantBest: adresseBest.identifiantBest, boite: 'B12' },
+    });
+    component.saveDraft();
+    expect(publishApi.enregistrerAdresse).not.toHaveBeenCalled();
+    const corps = publishApi.updateDraft.mock.lastCall?.[1];
+    expect(corps).toMatchObject({ boite: 'B12' });
+    expect(corps).not.toHaveProperty('identifiantAdresseBest');
+
+    component.form.controls.boite.setValue('13');
+    expect(component.confirmationAdresse()).toEqual({ statut: 'repos' });
   });
 });

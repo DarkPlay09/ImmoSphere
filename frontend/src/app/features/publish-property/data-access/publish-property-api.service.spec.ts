@@ -110,6 +110,16 @@ describe('PublishPropertyApiService', () => {
     request.flush({ url: '/uploads/peb/certificat.pdf' });
   });
 
+  it('enregistre l’adresse vérifiée avec son identifiant BeSt et la langue', () => {
+    service.enregistrerAdresse(42, 'best/adresse/1', 'nl').subscribe();
+
+    const request = httpMock.expectOne(`${environment.apiUrl}/api/biens/42/adresse`);
+    expect(request.request.method).toBe('PUT');
+    expect(request.request.body).toEqual({ identifiantBest: 'best/adresse/1', langue: 'nl' });
+    expect(request.request.withCredentials).toBe(environment.authSessionCookiesEnabled);
+    request.flush({ identifiantBest: 'best/adresse/1' });
+  });
+
   it('charge et ajoute les photos du brouillon', () => {
     service.getPhotos(42).subscribe();
     const getRequest = httpMock.expectOne(`${environment.apiUrl}/api/biens/42/brouillon/photos`);

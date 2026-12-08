@@ -168,6 +168,8 @@
     },
     "locationStep": {
       "addressConfirmation": {
+        "enregistree": "Bestätigte Adresse gespeichert",
+        "saveError": "Der Entwurf wurde gespeichert. Die bestätigte Adresse konnte nicht gespeichert werden. Versuchen Sie es erneut.",
         "verify": "Adresse prüfen",
         "verification": "Adresse wird geprüft…",
         "confirmee": "Adresse bestätigt",
