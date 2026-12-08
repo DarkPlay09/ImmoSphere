@@ -100,13 +100,6 @@ export class NotaryDetailComponent {
     computation: () => false,
   });
 
-  readonly eligibleFilesState = linkedSignal({
-    source: this.associationScope,
-    computation: (): NotaryEligibleFilesState => ({
-      status: 'idle',
-    }),
-  });
-
   readonly associationFiles = computed<NotaryEligibleFilesState>(() => {
     if (!this.change.active()) {
       return this.eligibleFilesState();
@@ -213,6 +206,26 @@ export class NotaryDetailComponent {
 
     return state.status === 'success' && state.notary.id === this.notaryId() ? state.notary : null;
   });
+
+  readonly eligibleFilesState = toSignal(
+    toObservable(this.eligibleFilesRequest).pipe(
+      switchMap((request) => {
+        if (!request) {
+          return of<NotaryEligibleFilesState>({ status: 'idle' });
+        }
+
+        return this.notariesApiService.getFavoriteProperty().pipe(
+          map((items): NotaryEligibleFilesState => ({ status: 'success', items })),
+          catchError((error) => {
+            console.error('Erreur lors de la récupération des biens favoris', error);
+            return of<NotaryEligibleFilesState>({ status: 'error' });
+          }),
+          startWith<NotaryEligibleFilesState>({ status: 'loading' }),
+        );
+      }),
+    ),
+    { initialValue: { status: 'idle' } as NotaryEligibleFilesState },
+  );
 
   readonly location = computed(() => {
     const notary = this.notary();
@@ -324,15 +337,6 @@ export class NotaryDetailComponent {
       return;
     }
 
-    this.eligibleFilesState.set({
-      status: 'idle',
-    });
-
-    // Prendre tout les biens en favoris
-    this.notariesApiService.getFavoriteProperty().subscribe(
-
-    )
-
     this.associationSelection.set(null);
     this.associationSubmissionRequest.set(null);
     this.associationSubmissionState.set('idle');
@@ -358,10 +362,6 @@ export class NotaryDetailComponent {
     this.associationSubmissionState.set('idle');
     this.associationReceipt.set(null);
     this.associationFileRoute.set(null);
-
-    this.eligibleFilesState.set({
-      status: 'idle',
-    });
   }
 
   retryEligibleFiles(): void {
@@ -379,10 +379,6 @@ export class NotaryDetailComponent {
     if (!this.eligibleFilesRequest()) {
       return;
     }
-
-    this.eligibleFilesState.set({
-      status: 'idle',
-    });
 
     this.associationSelection.set(null);
     this.filesLoadRevision.update((value) => value + 1);

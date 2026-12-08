@@ -44,6 +44,42 @@ describe('NotariesApiService', () => {
     http.expectOne(`${environment.apiUrl}/api/notaries/search`).flush([]);
   });
 
+  it('récupère les favoris et les adapte à la sélection du bien', () => {
+    service.getFavoriteProperty().subscribe((result) => {
+      expect(result).toEqual([
+        {
+          id: '18',
+          title: 'Maison à Liège',
+          location: '4000 Liège',
+          imageUrl: `${environment.apiUrl}/images/maison.jpg`,
+          price: 250000,
+          transactionType: 'purchase',
+          statusLabel: null,
+        },
+      ]);
+    });
+
+    const request = http.expectOne(`${environment.apiUrl}/api/biens/favoris`);
+    expect(request.request.method).toBe('GET');
+    expect(request.request.withCredentials).toBe(true);
+    request.flush([
+      {
+        id: 18,
+        titre: 'Maison à Liège',
+        codePostal: '4000',
+        localite: 'Liège',
+        imagePrincipale: '/images/maison.jpg',
+        prix: 250000,
+        typeTransaction: 'Vente',
+      },
+    ]);
+  });
+
+  it('retourne une liste vide si aucun bien ne figure dans les favoris', () => {
+    service.getFavoriteProperty().subscribe((result) => expect(result).toEqual([]));
+    http.expectOne(`${environment.apiUrl}/api/biens/favoris`).flush([]);
+  });
+
   it('récupère les provinces du référentiel sans les filtrer', () => {
     const provinces = [
       { id: 1, libelle: 'Liège' },

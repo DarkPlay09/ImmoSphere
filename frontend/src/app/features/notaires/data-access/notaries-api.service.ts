@@ -7,6 +7,9 @@ import type { PropertySearchOption } from '../../../shared/properties/models/pro
 import type { NotaryDirectoryState } from '../models/notary-directory.model';
 import type { NotaryApiSearchCriteria } from '../models/notary-search.model';
 import type { NotaryDetail } from '../models/notary-detail.model';
+import type { NotaryEligibleFile } from '../models/notary-association.model';
+import type { PropertySearchApiItem } from '../../../shared/properties/models/property-search-api.model';
+import { resolveApiImageUrl } from '../../../shared/properties/mappers/property-search.mapper';
 
 @Injectable({
   providedIn: 'root',
@@ -48,7 +51,25 @@ export class NotariesApiService {
     );
   }
 
-  getFavoriteProperty() {
-    return this.http.get(`${environment.apiUrl}/api/biens/favoris`);
+  // Récupération des biens favoris de l'utilisateur connecté.
+  getFavoriteProperty(): Observable<NotaryEligibleFile[]> {
+    return this.http.get<PropertySearchApiItem[]>(`${environment.apiUrl}/api/biens/favoris`, {
+      withCredentials: true,
+    }).pipe(
+      map((properties) => properties.map((property): NotaryEligibleFile => {
+        const transaction = property.typeTransaction.trim().toLowerCase();
+
+        return {
+          id: String(property.id),
+          title: property.titre,
+          location: [property.codePostal, property.localite].filter(Boolean).join(' ') || null,
+          imageUrl: resolveApiImageUrl(property.imagePrincipale),
+          price: property.prix,
+          transactionType: transaction.includes('location') ? 'rental'
+            : transaction.includes('vente') ? 'purchase' : 'other',
+          statusLabel: null,
+        };
+      })),
+    );
   }
 }
