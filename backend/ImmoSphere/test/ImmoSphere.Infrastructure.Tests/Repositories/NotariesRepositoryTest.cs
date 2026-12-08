@@ -1,3 +1,5 @@
+using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Exceptions.Notaries;
 using ImmoSphere.Infrastructure.Identity;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
@@ -409,6 +411,104 @@ public sealed class NotariesRepositoryTest
         // Adam n'a pas de localité, mais doit ressortir lors d'une recherche par province.
         await context.SaveChangesAsync();
         context.ChangeTracker.Clear();
+    }
+
+    [TestMethod]
+    public async Task AssociationRequestIsStoredAndIdenticalRetryReturnsSameReceipt()
+    {
+        await using var context = await CreateAssociationContext();
+        var repository = new NotaryAssociationRepository(context);
+
+        var receipt = await repository.CreateAsync("user-1", "user-2", 18, "Bonjour");
+        var retry = await repository.CreateAsync("user-1", "user-2", 18, "Bonjour");
+
+        Assert.AreEqual(receipt, retry);
+        Assert.AreEqual("pending", receipt.Status);
+        Assert.AreEqual("18", receipt.FileId);
+        Assert.AreEqual("user-2", receipt.NotaryId);
+        Assert.AreEqual("Claire Dubois", receipt.NotaryName);
+        Assert.AreEqual("Maison", receipt.FileTitle);
+        Assert.AreEqual("4000 Liège", receipt.FileLocation);
+        var saved = await context.NotaryAssociationRequests.SingleAsync();
+        Assert.AreEqual(1, saved.UtilisateurId);
+        Assert.AreEqual(2, saved.NotaryId);
+        Assert.AreEqual(18, saved.BienId);
+        Assert.AreEqual("Bonjour", saved.Message);
+        Assert.AreEqual(0, await context.Ventes.CountAsync());
+    }
+
+    [TestMethod]
+    public async Task AssociationRequestRejectsAnotherPendingRequestForSameProperty()
+    {
+        await using var context = await CreateAssociationContext();
+        var repository = new NotaryAssociationRepository(context);
+        await repository.CreateAsync("user-1", "user-2", 18, null);
+
+        await Assert.ThrowsExactlyAsync<NotaryAssociationConflictException>(() =>
+            repository.CreateAsync("user-1", "user-3", 18, null));
+        await Assert.ThrowsExactlyAsync<NotaryAssociationConflictException>(() =>
+            repository.CreateAsync("user-1", "user-2", 18, "Message différent"));
+        Assert.AreEqual(1, await context.NotaryAssociationRequests.CountAsync());
+    }
+
+    [TestMethod]
+    public async Task AssociationRequestRejectsPropertyOnlyFavoritedByAnotherUser()
+    {
+        await using var context = await CreateAssociationContext();
+        var repository = new NotaryAssociationRepository(context);
+
+        await Assert.ThrowsExactlyAsync<UnauthorizedAccessException>(() =>
+            repository.CreateAsync("user-3", "user-2", 18, null));
+        Assert.AreEqual(0, await context.NotaryAssociationRequests.CountAsync());
+    }
+
+    [TestMethod]
+    public async Task AssociationRequestRejectsUnverifiedNotaryAndUnpublishedProperty()
+    {
+        await using var context = await CreateAssociationContext();
+        var repository = new NotaryAssociationRepository(context);
+        var notary = await context.Notaries.SingleAsync(n => n.UserId == 2);
+        notary.IsVerified = false;
+        await context.SaveChangesAsync();
+        await Assert.ThrowsExactlyAsync<KeyNotFoundException>(() =>
+            repository.CreateAsync("user-1", "user-2", 18, null));
+
+        var bien = await context.Biens.SingleAsync();
+        bien.StatutPublication = StatutAnnonce.Brouillon;
+        await context.SaveChangesAsync();
+        await Assert.ThrowsExactlyAsync<KeyNotFoundException>(() =>
+            repository.CreateAsync("user-1", "user-3", 18, null));
+        Assert.AreEqual(0, await context.NotaryAssociationRequests.CountAsync());
+    }
+
+    [TestMethod]
+    public async Task AssociationRequestRejectsUnknownUserOrMissingProperty()
+    {
+        await using var context = await CreateAssociationContext();
+        var repository = new NotaryAssociationRepository(context);
+        await Assert.ThrowsExactlyAsync<UnauthorizedAccessException>(() =>
+            repository.CreateAsync("unknown", "user-2", 18, null));
+        await Assert.ThrowsExactlyAsync<KeyNotFoundException>(() =>
+            repository.CreateAsync("user-1", "user-2", 999, null));
+        Assert.AreEqual(0, await context.NotaryAssociationRequests.CountAsync());
+    }
+
+    private static async Task<ApplicationDbContext> CreateAssociationContext()
+    {
+        var context = CreateContext();
+        AddReferenceData(context);
+        AddProfile(context, 1, "Martin", false, "client-role", "client@example.test", hasNotaryProfile: false);
+        AddProfile(context, 2, "Dubois", true, "notary-role", "notary@example.test");
+        AddProfile(context, 3, "Adam", true, "notary-role", "other@example.test");
+        context.Biens.Add(new BienEntity
+        {
+            Id = 18, Titre = "Maison", CodePostal = "4000", Localite = "Liège",
+            AnnonceurId = 3, StatutPublication = StatutAnnonce.Publiee
+        });
+        context.Favoris.Add(new FavoriEntity { UtilisateurId = 1, BienId = 18 });
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+        return context;
     }
 
     private static ApplicationDbContext CreateContext() => new(
