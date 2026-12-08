@@ -47,4 +47,8 @@ export class NotariesApiService {
       `${environment.apiUrl}/api/notaries/${id}`
     );
   }
+
+  getFavoriteProperty() {
+    return this.http.get(`${environment.apiUrl}/api/biens/favoris`);
+  }
 }

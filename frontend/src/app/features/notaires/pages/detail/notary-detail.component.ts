@@ -328,6 +328,11 @@ export class NotaryDetailComponent {
       status: 'idle',
     });
 
+    // Prendre tout les biens en favoris
+    this.notariesApiService.getFavoriteProperty().subscribe(
+
+    )
+
     this.associationSelection.set(null);
     this.associationSubmissionRequest.set(null);
     this.associationSubmissionState.set('idle');
