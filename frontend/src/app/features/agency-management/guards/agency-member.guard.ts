@@ -19,12 +19,3 @@ export const agencyMemberGuard: CanActivateFn = (_route, state) => {
     );
 };
 
-/** Page « Mon profil » de l'espace, seule page ouverte à l'agent simple. */
-export const AGENCY_MY_PROFILE_ROUTE = '/agency/profile';
-
-/**
- * Accueil de l'espace (`/agency`) : l'agent simple, qui n'a pas accès au tableau de bord, est envoyé sur
- * « Mon profil » au lieu de la page de refus. À placer avant `agencyManagerGuard`.
- */
-export const agencyHomeGuard: CanActivateFn = () =>
-  inject(AgencyMemberStore).isManager() || inject(Router).parseUrl(AGENCY_MY_PROFILE_ROUTE);

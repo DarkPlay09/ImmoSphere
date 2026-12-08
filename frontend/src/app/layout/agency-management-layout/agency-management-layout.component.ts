@@ -51,6 +51,9 @@ export class AgencyManagementLayoutComponent {
   readonly logoutFailed = signal(false);
 
   readonly userName = computed(() => this.session.displayName() ?? this.session.user()?.email ?? '');
+  readonly roleKey = computed(() =>
+    this.memberStore.isManager() ? 'management.roles.agencyManager' : 'management.roles.agencyAgent',
+  );
 
   /**
    * Carte de l'agence en tête du menu : logo (sinon carré gris sans texte), nom, « Espace de gestion », rôle.
@@ -64,7 +67,7 @@ export class AgencyManagementLayoutComponent {
     return {
       name: agency?.name ?? '',
       subtitleKey: 'management.sidebar.managementArea',
-      roleKey: this.memberStore.isManager() ? 'management.roles.agencyManager' : 'management.roles.agencyAgent',
+      roleKey: this.roleKey(),
       imageSrc: resolveApiImageUrl(agency?.logoUrl ?? null) ?? undefined,
       avatarShape: 'square',
       avatarInitials: '',

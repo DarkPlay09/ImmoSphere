@@ -66,10 +66,19 @@
         [name]="profileName()"
       />
 
-      @if (profileName()) {
-        <span class="management-header__profile-name">
-      {{ profileName() }}
-    </span>
+      @if (profileName() || roleKey()) {
+        <div class="management-header__profile-meta">
+          @if (profileName()) {
+            <span class="management-header__profile-name">
+              {{ profileName() }}
+            </span>
+          }
+          @if (roleKey(); as key) {
+            <span class="management-header__profile-role">
+              {{ key | translate }}
+            </span>
+          }
+        </div>
       }
     </div>
   </div>

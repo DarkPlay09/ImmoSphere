@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { agencyManagerGuard } from './features/agency-management/guards/agency-manager.guard';
-import { agencyHomeGuard, agencyMemberGuard } from './features/agency-management/guards/agency-member.guard';
+import { agencyMemberGuard } from './features/agency-management/guards/agency-member.guard';
 import { authenticatedGuard } from './features/auth/guards/authenticated.guard';
 
 import { isDevMode } from '@angular/core';
@@ -112,7 +112,7 @@ export const routes: Routes = [
     ],
   },
   {
-    // Espace agence (UC26) : tout agent d'une agence y entre ; seule « Mon profil » lui est ouverte.
+    // Espace agence (UC26) : tout agent d'une agence accède au tableau de bord, ses annonces, ses rendez-vous et son profil.
     path: 'agency',
     canActivate: [agencyMemberGuard],
     loadComponent: () =>
@@ -120,6 +120,29 @@ export const routes: Routes = [
         (m) => m.AgencyManagementLayoutComponent,
       ),
     children: [
+      {
+        // Page d'accueil de l'espace : tableau de bord (US 26.9 et 26.11).
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-dashboard/agency-dashboard-page.component').then(
+            (m) => m.AgencyDashboardPageComponent,
+          ),
+      },
+      {
+        path: 'properties',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-listings/agency-listings-page.component').then(
+            (m) => m.AgencyListingsPageComponent,
+          ),
+      },
+      {
+        path: 'appointments',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-appointments/agency-appointments-page.component').then(
+            (m) => m.AgencyAppointmentsPageComponent,
+          ),
+      },
       {
         // Page « Mon profil » (US 26.10), ouverte à l'agent simple comme au gestionnaire.
         path: 'profile',
@@ -129,17 +152,7 @@ export const routes: Routes = [
           ),
       },
       {
-        // Page d'accueil de l'espace : tableau de bord (US 26.9), réservé au gestionnaire.
-        path: '',
-        pathMatch: 'full',
-        canActivate: [agencyHomeGuard, agencyManagerGuard],
-        loadComponent: () =>
-          import('./features/agency-management/pages/agency-dashboard/agency-dashboard-page.component').then(
-            (m) => m.AgencyDashboardPageComponent,
-          ),
-      },
-      {
-        // Autres pages de l'espace : réservées à l'agent gestionnaire.
+        // Pages d'administration de l'agence : réservées à l'agent gestionnaire.
         path: '',
         canActivate: [agencyManagerGuard],
         children: [
@@ -148,20 +161,6 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./features/agency-management/pages/agency-information/agency-information-page.component').then(
                 (m) => m.AgencyInformationPageComponent,
-              ),
-          },
-          {
-            path: 'properties',
-            loadComponent: () =>
-              import('./features/agency-management/pages/agency-listings/agency-listings-page.component').then(
-                (m) => m.AgencyListingsPageComponent,
-              ),
-          },
-          {
-            path: 'appointments',
-            loadComponent: () =>
-              import('./features/agency-management/pages/agency-appointments/agency-appointments-page.component').then(
-                (m) => m.AgencyAppointmentsPageComponent,
               ),
           },
           {
