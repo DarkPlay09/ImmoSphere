@@ -35,5 +35,7 @@ public class UtilisateurEntity
 
     public ICollection<FavoriEntity> Favoris { get; set; } = new List<FavoriEntity>();
 
+    public ICollection<DemarcheAchatEntity> DemarchesAchat { get; set; } = new List<DemarcheAchatEntity>();
+
     public ICollection<AgenceAdministrateurEntity> AgencesAdministrees { get; set; } = new List<AgenceAdministrateurEntity>();
 }

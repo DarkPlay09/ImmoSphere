@@ -676,6 +676,23 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.DemarcheAchatEntity", b =>
+                {
+                    b.Property<int>("UtilisateurId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_utilisateur");
+
+                    b.Property<int>("BienId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_bien");
+
+                    b.HasKey("UtilisateurId", "BienId");
+
+                    b.HasIndex("BienId");
+
+                    b.ToTable("demarche_achat", (string)null);
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.DemandeCreationAgenceEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -2165,6 +2182,25 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("InformationAnnexe");
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.DemarcheAchatEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", "Bien")
+                        .WithMany("DemarchesAchat")
+                        .HasForeignKey("BienId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Utilisateur")
+                        .WithMany("DemarchesAchat")
+                        .HasForeignKey("UtilisateurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Bien");
+
+                    b.Navigation("Utilisateur");
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.DemandeCreationAgenceEntity", b =>
                 {
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Utilisateur")
@@ -2591,6 +2627,8 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                 {
                     b.Navigation("CouverturesInternet");
 
+                    b.Navigation("DemarchesAchat");
+
                     b.Navigation("Disponibilites");
 
                     b.Navigation("Favoris");
@@ -2710,6 +2748,8 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("AvisRecus");
 
                     b.Navigation("AvisRediges");
+
+                    b.Navigation("DemarchesAchat");
 
                     b.Navigation("DemandesCreationAgence");
 

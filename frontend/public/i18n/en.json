@@ -2907,5 +2907,93 @@
       "network": "Unable to reach the server. Your input has been kept: please try again.",
       "save": "Submitting the report failed. Your input has been kept: please try again."
     }
+  },
+  "notaryManagement": {
+    "navigation": {
+      "main": "Main",
+      "dashboard": "Dashboard",
+      "requests": "My requests",
+      "clients": "My clients",
+      "cases": "My cases",
+      "account": "Professional account",
+      "subscription": "Subscription",
+      "profile": "My profile"
+    },
+    "dashboard": {
+      "description": "Retrouvez vos demandes d'association, vos clients et les dossiers immobiliers que vous accompagnez.",
+      "unavailableTitle": "Données indisponibles",
+      "unavailableDescription": "Les données seront affichées lorsque le service sera disponible.",
+      "errorTitle": "Impossible de charger les données",
+      "stats": {
+        "pendingRequests": "Demandes en attente",
+        "pendingRequestsLink": "Consulter les demandes",
+        "clients": "Mes clients",
+        "clientsLink": "Gérer mes clients",
+        "availableDocuments": "Documents disponibles",
+        "availableDocumentsLink": "Accéder aux documents"
+      },
+      "requests": {
+        "title": "Demandes d'association à traiter",
+        "description": "Des clients souhaitent vous associer à leur dossier immobilier. L'accès complet aux pièces confidentielles sera débloqué après acceptation.",
+        "count": "{{count}} demande(s)",
+        "viewAll": "Voir toutes les demandes",
+        "displayedPrice": "Prix affiché",
+        "privacy": "Dossier préliminaire restreint (accord requis pour consultation intégrale des titres et attestations).",
+        "refuse": "Refuser",
+        "examine": "Examiner la demande",
+        "empty": "Aucune demande en attente"
+      },
+      "clients": {
+        "title": "Mes clients",
+        "description": "Clients rattachés à votre étude",
+        "viewAll": "Voir tous",
+        "caseCount": "{{count}} dossier(s) associé(s)",
+        "view": "Voir",
+        "associate": "Associer un nouveau client",
+        "empty": "Aucun client associé"
+      },
+      "documents": {
+        "title": "Documents des dossiers",
+        "description": "Dernières pièces consultables dans vos dossiers validés.",
+        "download": "Télécharger le document",
+        "notice": "Les actions de génération et d'envoi par e-mail s'effectuent au sein de chaque dossier respectif pour garantir la traçabilité notariale.",
+        "send": "Envoyer des documents par e-mail",
+        "empty": "Aucun document disponible"
+      },
+      "cases": {
+        "title": "Mes dossiers récents",
+        "description": "Consultez les dossiers immobiliers pour lesquels votre association a été acceptée.",
+        "viewAll": "Voir tous mes dossiers",
+        "reference": "Dossier",
+        "client": "Client",
+        "property": "Bien immobilier",
+        "association": "Association",
+        "documents": "Documents",
+        "actions": "Actions",
+        "documentCount": "{{count}} fichier(s)",
+        "open": "Ouvrir le dossier",
+        "summary": "Affichage de {{count}} sur {{total}} dossiers accessibles",
+        "empty": "Aucun dossier accessible"
+      },
+      "status": {
+        "pending": "En attente d'acceptation",
+        "accepted": "Acceptée",
+        "refused": "Refusée",
+        "expired": "Expirée",
+        "replaced": "Remplacée"
+      },
+      "transactions": {
+        "purchase": "Achat immobilier",
+        "sale": "Vente immobilière",
+        "rental": "Location immobilière"
+      }
+    },
+    "accessDenied": {
+      "title": "Access denied",
+      "forbidden": "You do not have the required permissions to access the notary area.",
+      "unavailable": "Access authorization for the notary area is currently unavailable.",
+      "error": "An error occurred while checking your permissions.",
+      "retry": "Try again"
+    }
   }
 }

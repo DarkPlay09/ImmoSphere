@@ -101,16 +101,14 @@
     border-radius: 9999px;
 
     background: var(--management-active, #e9e3ca);
-
     color: var(--management-primary, #521453);
 
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
-    line-height: 24px;
+    line-height: 22px;
 
     letter-spacing: 0.4px;
     text-transform: uppercase;
-
     white-space: nowrap;
   }
 
@@ -175,12 +173,6 @@
     gap: 8px;
 
     border-radius: 9999px;
-
-    img {
-      display: block;
-
-      flex-shrink: 0;
-    }
   }
 
   // Rond de 32 px gris, initiales 13 px semi-grasses.
@@ -195,13 +187,11 @@
   &__profile-name {
     min-width: 0;
 
-    padding-right: 4px;
-
     overflow: hidden;
 
     color: var(--management-text, #1b1b20);
 
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 20px;
 

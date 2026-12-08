@@ -2,6 +2,10 @@ import { Routes } from '@angular/router';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { agencyManagerGuard } from './features/agency-management/guards/agency-manager.guard';
 
+import { isDevMode } from '@angular/core';
+
+import { notaryManagementGuard } from './features/notary-management/guards/notary-management.guard';
+
 export const routes: Routes = [
   {
     path: 'inscription',
@@ -271,6 +275,71 @@ export const routes: Routes = [
         path: 'faq',
         loadComponent: () =>
           import('./features/faq/pages/faq/faq.component').then((m) => m.FaqComponent),
+      },
+      {
+        path: 'notary-access-denied',
+
+        loadComponent: () =>
+          import('./features/notary-management/pages/notary-access-denied/notary-access-denied-page.component').then(
+            (m) => m.NotaryAccessDeniedPageComponent,
+          ),
+      },
+    ],
+  },
+  // ==========================================
+  // ESPACE DE GESTION DU NOTAIRE
+  // ==========================================
+
+  {
+    path: 'notary',
+
+    canActivateChild: [notaryManagementGuard],
+
+    loadComponent: () =>
+      import('./layout/notary-management-layout/notary-management-layout.component').then(
+        (m) => m.NotaryManagementLayoutComponent,
+      ),
+
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+
+        loadComponent: () =>
+          import('./features/notary-management/pages/notary-dashboard/notary-dashboard-page.component').then(
+            (m) => m.NotaryDashboardPageComponent,
+          ),
+      },
+    ],
+  },
+
+  // ==========================================
+  // APERÇU FRONTEND EN DÉVELOPPEMENT
+  // ==========================================
+
+  {
+    path: '__preview/notary',
+
+    canMatch: [() => isDevMode()],
+
+    data: {
+      preview: true,
+    },
+
+    loadComponent: () =>
+      import('./layout/notary-management-layout/notary-management-layout.component').then(
+        (m) => m.NotaryManagementLayoutComponent,
+      ),
+
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+
+        loadComponent: () =>
+          import('./features/notary-management/pages/notary-dashboard/notary-dashboard-page.component').then(
+            (m) => m.NotaryDashboardPageComponent,
+          ),
       },
     ],
   },
