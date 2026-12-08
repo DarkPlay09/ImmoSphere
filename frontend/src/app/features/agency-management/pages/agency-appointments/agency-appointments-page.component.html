@@ -2,7 +2,7 @@
   <header class="agency-appointments__header">
     <div class="agency-appointments__intro">
       <h1>{{ 'agencyManagement.appointments.title' | translate }}</h1>
-      <p>{{ 'agencyManagement.appointments.description' | translate }}</p>
+      <p>{{ copy().description | translate }}</p>
     </div>
 
     <div class="agency-appointments__header-actions">
@@ -46,6 +46,7 @@
     [query]="queryText()"
     [counts]="counts()"
     [agents]="agents()"
+    [showAgentFilter]="showAgentFilter()"
     [properties]="properties()"
     (tabChange)="onTabChange($event)"
     (propertyChange)="onPropertyChange($event)"
@@ -81,8 +82,8 @@
     } @else if (isCompletelyEmpty()) {
       <div class="agency-appointments__state-card">
         <app-empty-state
-          [titleKey]="(filtered() ? 'agencyManagement.appointments.noResult.title' : 'agencyManagement.appointments.empty.title')"
-          [descriptionKey]="(filtered() ? 'agencyManagement.appointments.noResult.description' : 'agencyManagement.appointments.empty.description')"
+          [titleKey]="(filtered() ? 'agencyManagement.appointments.noResult.title' : copy().emptyTitle)"
+          [descriptionKey]="(filtered() ? 'agencyManagement.appointments.noResult.description' : copy().emptyDescription)"
           [compact]="true"
         />
       </div>
@@ -99,7 +100,7 @@
             <div class="agency-appointments__state-card">
               <app-empty-state
                 titleKey="agencyManagement.appointments.emptyPending.title"
-                descriptionKey="agencyManagement.appointments.emptyPending.description"
+                [descriptionKey]="copy().emptyPendingDescription"
                 [compact]="true"
               />
             </div>

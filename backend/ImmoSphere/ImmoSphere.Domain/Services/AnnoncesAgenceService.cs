@@ -32,17 +32,22 @@ public sealed class AnnoncesAgenceService : IAnnoncesAgenceService
         FiltresAnnoncesAgence filtres,
         CancellationToken cancellationToken)
     {
-        int agenceId = await AccesGestionnaireAgence.GetAgenceIdAsync(_gestionRepository, identityUserId, cancellationToken);
+        var acces = await AccesGestionnaireAgence.GetAgentAsync(_gestionRepository, identityUserId, cancellationToken);
         var recherche = Valider(filtres);
 
-        // Un agent d'une autre agence (ou inexistant) est refusé : on ne liste jamais une autre agence.
-        if (recherche.AgentId is int agentId
-            && !await _annoncesRepository.IsAgentOfAgenceAsync(agenceId, agentId, cancellationToken))
+        if (!acces.EstGestionnaire)
         {
+            // L'agent simple ne peut voir que ses propres annonces : tout filtre par autre agent est ignoré.
+            recherche = recherche with { AgentId = null };
+        }
+        else if (recherche.AgentId is int agentId
+            && !await _annoncesRepository.IsAgentOfAgenceAsync(acces.AgenceId, agentId, cancellationToken))
+        {
+            // Un agent d'une autre agence (ou inexistant) est refusé : on ne liste jamais une autre agence.
             throw new ProfilAgenceInvalideException(RegleProfilAgence.ValeurInconnue, "Agent inconnu.");
         }
 
-        var contexte = new ContexteAnnoncesAgence(agenceId, identityUserId, DebutTrimestreUtc());
+        var contexte = new ContexteAnnoncesAgence(acces.AgenceId, identityUserId, DebutTrimestreUtc(), acces.AgentLimiteId);
         return await _annoncesRepository.ListAnnoncesAsync(contexte, recherche, cancellationToken);
     }
 

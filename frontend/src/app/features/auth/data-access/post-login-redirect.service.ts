@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, of } from 'rxjs';
 
-import { AgencyManagementService } from '../../agency-management/data-access/agency-management.service';
+import { AgencyMemberService } from '../../agency-management/data-access/agency-member.service';
 import { AGENCY_MANAGEMENT_ROOT } from '../../../layout/agency-management-layout/agency-management-navigation';
 
 /** Page ouverte après la connexion quand aucune autre règle ne s'applique (comportement d'origine). */
@@ -22,14 +22,13 @@ export function safeReturnUrl(value: string | null): string | null {
 }
 
 /**
- * Destination après une connexion réussie (US 26.9) : l'adresse de retour explicite d'abord,
- * sinon le tableau de bord pour un agent gestionnaire, sinon l'accueil comme avant.
- * Le rôle de gestionnaire n'est pas dans la session : l'API du profil de l'agence le décide
- * (200 pour le gestionnaire, 403 ou 404 pour les autres), comme la garde de l'espace de gestion.
+ * Destination après une connexion réussie (US 26.9 et 26.11) : l'adresse de retour explicite d'abord,
+ * sinon le tableau de bord de l'espace agence pour tout agent rattaché à une agence (gestionnaire ou simple),
+ * sinon l'accueil comme avant.
  */
 @Injectable({ providedIn: 'root' })
 export class PostLoginRedirectService {
-  private readonly agencyApi = inject(AgencyManagementService);
+  private readonly agencyMemberApi = inject(AgencyMemberService);
 
   resolve(returnUrl: string | null): Observable<string> {
     const explicitUrl = safeReturnUrl(returnUrl);
@@ -37,7 +36,7 @@ export class PostLoginRedirectService {
       return of(explicitUrl);
     }
 
-    return this.agencyApi.getProfile().pipe(
+    return this.agencyMemberApi.getProfile().pipe(
       map(() => AGENCY_MANAGEMENT_ROOT),
       catchError(() => of(DEFAULT_POST_LOGIN_URL)),
     );

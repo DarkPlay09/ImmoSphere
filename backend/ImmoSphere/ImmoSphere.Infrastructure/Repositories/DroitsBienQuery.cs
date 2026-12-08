@@ -1,0 +1,60 @@
+using ImmoSphere.Infrastructure.Identity;
+using ImmoSphere.Infrastructure.Persistence;
+using ImmoSphere.Infrastructure.Persistence.Entities;
+using Microsoft.EntityFrameworkCore;
+
+namespace ImmoSphere.Infrastructure.Repositories;
+
+/// <summary>
+/// Règle commune de droits d'écriture sur les annonces : l'annonceur lui-même, ou un agent gestionnaire
+/// de l'agence à laquelle appartient l'annonceur (jamais un simple collègue ni une autre agence).
+/// </summary>
+internal static class DroitsBienQuery
+{
+    internal static IQueryable<BienEntity> BiensGerables(ApplicationDbContext db, string identityUserId)
+    {
+        var agencesGerees = AgencesDuGestionnaire(db, identityUserId);
+        return db.Biens.Where(b =>
+            b.Annonceur.IdentityUserId == identityUserId
+            || (b.Annonceur.AgenceId != null && agencesGerees.Contains(b.Annonceur.AgenceId.Value)));
+    }
+
+    internal static async Task<bool> PeutGererBienAsync(
+        ApplicationDbContext db,
+        string identityUserId,
+        int annonceurId,
+        CancellationToken cancellationToken)
+    {
+        var annonceur = await db.Utilisateurs
+            .AsNoTracking()
+            .Where(u => u.Id == annonceurId)
+            .Select(u => new { u.IdentityUserId, u.AgenceId })
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (annonceur is null)
+        {
+            return false;
+        }
+
+        if (annonceur.IdentityUserId == identityUserId)
+        {
+            return true;
+        }
+
+        if (annonceur.AgenceId is not int agenceId)
+        {
+            return false;
+        }
+
+        return await AgencesDuGestionnaire(db, identityUserId)
+            .AnyAsync(id => id == agenceId, cancellationToken);
+    }
+
+    private static IQueryable<int> AgencesDuGestionnaire(ApplicationDbContext db, string identityUserId) =>
+        db.Utilisateurs
+            .Where(u => u.IdentityUserId == identityUserId
+                && u.AgenceId != null
+                && db.UserRoles.Any(ur => ur.UserId == identityUserId
+                    && db.Roles.Any(r => r.Id == ur.RoleId && r.Name == RoleNames.AgentGestionnaire)))
+            .Select(u => u.AgenceId!.Value);
+}

@@ -4,6 +4,7 @@ public enum StatutModificationBrouillonBien
 {
     Modifie,
     Introuvable,
+    Interdit,
     TypeBienIntrouvable,
     TypeTransactionIntrouvable,
     PebIntrouvable,

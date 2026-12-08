@@ -13,6 +13,7 @@ import { AgencyListingsPaginationComponent } from '../../components/agency-listi
 import { AgencyListingsStatsComponent } from '../../components/agency-listings-stats/agency-listings-stats.component';
 import { AgencyListingsOptionsService } from '../../data-access/agency-listings-options.service';
 import { AGENCY_LISTINGS_PAGE_SIZE, AgencyListingsService } from '../../data-access/agency-listings.service';
+import { AgencyMemberStore } from '../../data-access/agency-member.store';
 import {
   AgencyListingSort,
   AgencyListingTab,
@@ -61,10 +62,16 @@ const NO_INDICATORS = { active: 0, underOption: 0, drafts: 0, soldThisQuarter: 0
 })
 export class AgencyListingsPageComponent {
   private readonly api = inject(AgencyListingsService);
+  private readonly memberStore = inject(AgencyMemberStore);
   private readonly route = inject(ActivatedRoute);
 
   readonly pageSize = AGENCY_LISTINGS_PAGE_SIZE;
-  readonly options = toSignal(inject(AgencyListingsOptionsService).getOptions());
+  readonly isSimpleAgent = computed(() => this.memberStore.member() !== null && !this.memberStore.isManager());
+  readonly showAgentFilter = computed(() => !this.isSimpleAgent());
+  readonly descriptionKey = computed(() =>
+    this.isSimpleAgent() ? 'agencyManagement.listings.descriptionAgent' : 'agencyManagement.listings.description',
+  );
+  readonly options = toSignal(inject(AgencyListingsOptionsService).getOptions(this.showAgentFilter()));
 
   /** Texte saisi, affiché tout de suite ; le filtre envoyé à l'API suit après le délai. */
   readonly queryText = signal('');
@@ -81,7 +88,16 @@ export class AgencyListingsPageComponent {
   readonly counts = computed(() => this.result()?.counts ?? NO_COUNTS);
   readonly indicators = computed(() => this.result()?.indicators ?? NO_INDICATORS);
   readonly total = computed(() => this.result()?.total ?? 0);
-  readonly emptyKeys = computed(() => emptyStateKeys(this.filters()));
+  readonly emptyKeys = computed(() => {
+    const keys = emptyStateKeys(this.filters());
+    if (this.isSimpleAgent() && keys.title === 'agencyManagement.listings.empty.title') {
+      return {
+        title: 'agencyManagement.listings.emptyAgent.title',
+        description: 'agencyManagement.listings.emptyAgent.description',
+      };
+    }
+    return keys;
+  });
 
   private readonly typedQueries = new Subject<string>();
   private readonly attempt = signal(0);

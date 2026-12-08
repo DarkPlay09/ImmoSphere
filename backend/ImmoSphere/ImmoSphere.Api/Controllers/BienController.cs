@@ -1,9 +1,11 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Text.Json;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using ImmoSphere.Api.Dtos.Biens;
+using ImmoSphere.Api.Errors;
 using ImmoSphere.Api.Mappers;
 using ImmoSphere.Api.Services;
 using ImmoSphere.Infrastructure.Connectivity;
@@ -289,6 +291,7 @@ public class BienController : ControllerBase
                     statutPublication = nameof(StatutAnnonce.Publiee)
                 }),
                 StatutPublicationAnnonce.Introuvable => DraftNotFound(),
+                StatutPublicationAnnonce.Interdit => PropertyNotOwned(),
                 StatutPublicationAnnonce.Incomplete => Conflict(new
                 {
                     code = "incomplete_advertisement",
@@ -346,6 +349,7 @@ public class BienController : ControllerBase
             {
                 StatutRetraitAnnonce.Retiree => NoContent(),
                 StatutRetraitAnnonce.Introuvable => DraftNotFound(),
+                StatutRetraitAnnonce.Interdit => PropertyNotOwned(),
                 StatutRetraitAnnonce.EtatInvalide => Conflict(new
                 {
                     code = "invalid_advertisement_state",
@@ -413,6 +417,10 @@ public class BienController : ControllerBase
                 cancellationToken);
 
             return deleted ? NoContent() : DraftNotFound();
+        }
+        catch (BienNonPossedeException)
+        {
+            return PropertyNotOwned();
         }
         catch (ArgumentOutOfRangeException exception)
         {
@@ -578,6 +586,15 @@ public class BienController : ControllerBase
         });
     }
 
+    private IActionResult PropertyNotOwned()
+    {
+        return StatusCode(StatusCodes.Status403Forbidden, new
+        {
+            code = ApiErrorCodes.PropertyNotOwned,
+            message = "Vous n'êtes pas autorisé à agir sur cette annonce."
+        });
+    }
+
     private IActionResult InvalidDraftRequest(Exception exception)
     {
         return BadRequest(new
@@ -594,6 +611,7 @@ public class BienController : ControllerBase
         {
             StatutModificationBrouillonBien.Modifie => NoContent(),
             StatutModificationBrouillonBien.Introuvable => DraftNotFound(),
+            StatutModificationBrouillonBien.Interdit => PropertyNotOwned(),
             StatutModificationBrouillonBien.TypeBienIntrouvable =>
                 ReferenceNotFound("property_type_not_found", "type de bien"),
             StatutModificationBrouillonBien.TypeTransactionIntrouvable =>

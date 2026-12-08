@@ -17,6 +17,7 @@ import {
   AGENCY_APPOINTMENTS_PENDING_LIMIT,
   AgencyAppointmentsService,
 } from '../../data-access/agency-appointments.service';
+import { AgencyMemberStore } from '../../data-access/agency-member.store';
 import { AgencyTeamService } from '../../data-access/agency-team.service';
 import {
   AgencyAppointmentItem,
@@ -32,6 +33,7 @@ import { pageCount, parsePositiveId } from '../agency-listings/agency-listings-v
 import { memberFullName } from '../agency-team/agency-team-view';
 import {
   APPOINTMENT_REQUEST_QUERY_PARAM,
+  appointmentRoleCopy,
   canTreatAppointment,
   hasActiveAppointmentFilters,
   loadErrorKey,
@@ -83,6 +85,7 @@ const NO_COUNTS: AgencyAppointmentsCounts = {
 })
 export class AgencyAppointmentsPageComponent {
   private readonly api = inject(AgencyAppointmentsService);
+  private readonly memberStore = inject(AgencyMemberStore);
   private readonly team = inject(AgencyTeamService);
   private readonly destroyRef = inject(DestroyRef);
   /** Demande à ouvrir au premier chargement (« Traiter la demande » du tableau de bord), lue une seule fois. */
@@ -91,13 +94,18 @@ export class AgencyAppointmentsPageComponent {
   );
 
   readonly pageSize = AGENCY_APPOINTMENTS_PAGE_SIZE;
+  readonly isSimpleAgent = computed(() => this.memberStore.member() !== null && !this.memberStore.isManager());
+  readonly showAgentFilter = computed(() => !this.isSimpleAgent());
+  readonly copy = computed(() => appointmentRoleCopy(this.isSimpleAgent()));
   readonly agents = toSignal(
-    this.team.getTeam({ query: '', role: null }).pipe(
-      map((members): AgencyAppointmentsOption[] =>
-        members.map((member) => ({ id: member.id, label: memberFullName(member) })),
-      ),
-      catchError(() => of<AgencyAppointmentsOption[]>([])),
-    ),
+    this.showAgentFilter()
+      ? this.team.getTeam({ query: '', role: null }).pipe(
+          map((members): AgencyAppointmentsOption[] =>
+            members.map((member) => ({ id: member.id, label: memberFullName(member) })),
+          ),
+          catchError(() => of<AgencyAppointmentsOption[]>([])),
+        )
+      : of<AgencyAppointmentsOption[]>([]),
     { initialValue: [] },
   );
 

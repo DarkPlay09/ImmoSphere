@@ -168,6 +168,21 @@ public sealed class AnnoncesAgenceRepositoryTest
         Assert.IsFalse(await repository.IsAgentOfAgenceAsync(AgenceId, AgentAutreAgenceId, CancellationToken.None));
     }
 
+    [TestMethod]
+    public async Task SimpleAgentContextShouldScopeListingsCountsAndIndicatorsToThatAgent()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var contexteAgent = new ContexteAnnoncesAgence(AgenceId, $"user-{AgentId}", DebutTrimestre, AgentId);
+
+        var page = await new AnnoncesAgenceRepository(context).ListAnnoncesAsync(contexteAgent, SansFiltre, CancellationToken.None);
+
+        CollectionAssert.AreEqual(new[] { 104, 103 }, page.Annonces.Select(a => a.Id).ToArray());
+        Assert.AreEqual(2, page.Total);
+        Assert.AreEqual(new CompteursAnnoncesAgence(2, 2, 0, 0, 0), page.Compteurs);
+        Assert.AreEqual(new IndicateursAnnoncesAgence(2, 1, 0, 1), page.Indicateurs);
+        Assert.IsTrue(page.Annonces.All(a => a.EstAnnonceDuGestionnaire));
+    }
+
     private static async Task<ApplicationDbContext> CreateSeededContextAsync()
     {
         var context = new ApplicationDbContext(new DbContextOptionsBuilder<ApplicationDbContext>()

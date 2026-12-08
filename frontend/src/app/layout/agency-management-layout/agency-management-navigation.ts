@@ -38,10 +38,10 @@ export const AGENCY_MANAGEMENT_SECTIONS: readonly ManagementSidebarSection[] = [
   },
 ];
 
-/** Seules entrées ouvertes à l'agent simple : les autres pages de l'espace sont réservées au gestionnaire. */
-const AGENT_LINK_IDS: ReadonlySet<string> = new Set(['profile']);
+/** Entrées ouvertes à l'agent simple : les pages d'administration de l'agence restent réservées au gestionnaire. */
+const AGENT_LINK_IDS: ReadonlySet<string> = new Set(['dashboard', 'listings', 'appointments', 'profile']);
 
-/** Menu selon le rôle : complet pour le gestionnaire, réduit à « Mon profil » pour l'agent simple. */
+/** Menu selon le rôle : complet pour le gestionnaire, sans les 4 pages d'agence pour l'agent simple. */
 export function agencyNavigationFor(isManager: boolean): readonly ManagementSidebarSection[] {
   if (isManager) {
     return AGENCY_MANAGEMENT_SECTIONS;

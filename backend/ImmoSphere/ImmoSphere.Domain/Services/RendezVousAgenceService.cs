@@ -32,31 +32,44 @@ public sealed class RendezVousAgenceService : IRendezVousAgenceService
         FiltresRendezVousAgence filtres,
         CancellationToken cancellationToken)
     {
-        int agenceId = await AccesGestionnaireAgence.GetAgenceIdAsync(_gestionRepository, identityUserId, cancellationToken);
+        var acces = await AccesGestionnaireAgence.GetAgentAsync(_gestionRepository, identityUserId, cancellationToken);
         var recherche = Valider(filtres);
 
-        // Un agent ou un bien d'une autre agence (ou inexistant) est refusé : on ne liste jamais une autre agence.
-        if (recherche.AgentId is int agentId
-            && !await _rendezVousRepository.IsAgentOfAgenceAsync(agenceId, agentId, cancellationToken))
+        if (!acces.EstGestionnaire)
         {
+            // L'agent simple ne voit que les visites de ses propres biens : tout filtre par autre agent est ignoré.
+            recherche = recherche with { AgentId = null };
+        }
+        else if (recherche.AgentId is int agentId
+            && !await _rendezVousRepository.IsAgentOfAgenceAsync(acces.AgenceId, agentId, cancellationToken))
+        {
+            // Un agent d'une autre agence (ou inexistant) est refusé : on ne liste jamais une autre agence.
             throw new ProfilAgenceInvalideException(RegleProfilAgence.ValeurInconnue, "Agent inconnu.");
         }
 
         if (recherche.BienId is int bienId
-            && !await _rendezVousRepository.IsBienOfAgenceAsync(agenceId, bienId, cancellationToken))
+            && !await _rendezVousRepository.IsBienOfAgenceAsync(acces.AgenceId, bienId, cancellationToken))
         {
             throw new ProfilAgenceInvalideException(RegleProfilAgence.ValeurInconnue, "Bien inconnu.");
         }
 
-        var contexte = new ContexteRendezVousAgence(agenceId, identityUserId, CalculerBornes(recherche.Periode));
+        var contexte = new ContexteRendezVousAgence(
+            acces.AgenceId,
+            identityUserId,
+            CalculerBornes(recherche.Periode),
+            acces.AgentLimiteId);
         return await _rendezVousRepository.ListRendezVousAsync(contexte, recherche, cancellationToken);
     }
 
     public async Task<int> CompterModificationsEnAttenteAsync(string identityUserId, CancellationToken cancellationToken)
     {
-        int agenceId = await AccesGestionnaireAgence.GetAgenceIdAsync(_gestionRepository, identityUserId, cancellationToken);
+        var acces = await AccesGestionnaireAgence.GetAgentAsync(_gestionRepository, identityUserId, cancellationToken);
         var maintenantUtc = _timeProvider.GetUtcNow().UtcDateTime;
-        return await _rendezVousRepository.CompterModificationsEnAttenteAsync(agenceId, maintenantUtc, cancellationToken);
+        return await _rendezVousRepository.CompterModificationsEnAttenteAsync(
+            acces.AgenceId,
+            maintenantUtc,
+            cancellationToken,
+            acces.AgentLimiteId);
     }
 
     private static RechercheRendezVousAgence Valider(FiltresRendezVousAgence filtres) => new(

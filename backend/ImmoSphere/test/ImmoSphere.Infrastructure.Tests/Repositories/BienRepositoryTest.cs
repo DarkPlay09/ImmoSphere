@@ -1,10 +1,13 @@
 using System.Net;
 using System.Text;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Infrastructure.Connectivity;
+using ImmoSphere.Infrastructure.Identity;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using ImmoSphere.Infrastructure.Repositories;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -459,21 +462,77 @@ public sealed class BienRepositoryTest
             "identity-owner",
             12,
             CancellationToken.None);
-        bool otherDeleted = await repository.DeleteDraftAsync(
+        await Assert.ThrowsExactlyAsync<BienNonPossedeException>(() => repository.DeleteDraftAsync(
             "identity-owner",
             13,
-            CancellationToken.None);
+            CancellationToken.None));
         bool ownDeleted = await repository.DeleteDraftAsync(
             "identity-owner",
             11,
             CancellationToken.None);
 
         Assert.IsFalse(publishedDeleted);
-        Assert.IsFalse(otherDeleted);
         Assert.IsTrue(ownDeleted);
         CollectionAssert.AreEquivalent(
             new[] { 12, 13 },
             await context.Biens.Select(b => b.Id).ToArrayAsync());
+    }
+
+    [TestMethod]
+    public async Task SimpleAgentShouldBeForbiddenFromActingOnColleagueListing()
+    {
+        await using var context = CreateContext();
+        await SeedAgencyAgentsAsync(context);
+        context.Biens.AddRange(
+            DraftEntity(21, 102, StatutAnnonce.Brouillon),
+            DraftEntity(22, 102, StatutAnnonce.Publiee));
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+        var modification = new ModificationBrouillonBien { TypeBienId = 1, TypeTransactionId = 1, Titre = "Modifié" };
+
+        Assert.AreEqual(
+            StatutModificationBrouillonBien.Interdit,
+            await repository.UpdateDraftAsync("identity-agent-1", 21, modification, CancellationToken.None));
+        await Assert.ThrowsExactlyAsync<BienNonPossedeException>(
+            () => repository.DeleteDraftAsync("identity-agent-1", 21, CancellationToken.None));
+        Assert.AreEqual(
+            StatutPublicationAnnonce.Interdit,
+            await repository.PublishAsync("identity-agent-1", 21, DateTime.UtcNow, CancellationToken.None));
+        Assert.AreEqual(
+            StatutRetraitAnnonce.Interdit,
+            await repository.WithdrawAsync("identity-agent-1", 22, CancellationToken.None));
+    }
+
+    [TestMethod]
+    public async Task AgencyManagerShouldManageColleagueListingsInSameAgencyOnly()
+    {
+        await using var context = CreateContext();
+        await SeedAgencyAgentsAsync(context);
+        context.Biens.AddRange(
+            DraftEntity(31, 102, StatutAnnonce.Brouillon),
+            DraftEntity(32, 102, StatutAnnonce.Brouillon),
+            DraftEntity(33, 201, StatutAnnonce.Brouillon));
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+        var modification = new ModificationBrouillonBien { TypeBienId = 1, TypeTransactionId = 1, Titre = "Par gestionnaire" };
+
+        Assert.AreEqual(
+            StatutModificationBrouillonBien.Modifie,
+            await repository.UpdateDraftAsync("identity-manager-1", 31, modification, CancellationToken.None));
+        Assert.AreEqual(
+            StatutPublicationAnnonce.Publiee,
+            await repository.PublishAsync("identity-manager-1", 31, DateTime.UtcNow, CancellationToken.None));
+        Assert.AreEqual(
+            StatutRetraitAnnonce.Retiree,
+            await repository.WithdrawAsync("identity-manager-1", 31, CancellationToken.None));
+        Assert.IsTrue(await repository.DeleteDraftAsync("identity-manager-1", 32, CancellationToken.None));
+
+        // Un gestionnaire ne peut jamais agir sur l'annonce d'une autre agence.
+        Assert.AreEqual(
+            StatutModificationBrouillonBien.Interdit,
+            await repository.UpdateDraftAsync("identity-manager-1", 33, modification, CancellationToken.None));
+        await Assert.ThrowsExactlyAsync<BienNonPossedeException>(
+            () => repository.DeleteDraftAsync("identity-manager-1", 33, CancellationToken.None));
     }
 
     [TestMethod]
@@ -914,6 +973,31 @@ public sealed class BienRepositoryTest
             Id = 1,
             Libelle = "Vente"
         });
+        await context.SaveChangesAsync();
+    }
+
+    private static async Task SeedAgencyAgentsAsync(ApplicationDbContext context)
+    {
+        context.Roles.AddRange(
+            new IdentityRole(RoleNames.AgentGestionnaire) { Id = "role-manager" },
+            new IdentityRole(RoleNames.AgentImmobilier) { Id = "role-agent" });
+        context.Users.AddRange(
+            new ApplicationUser { Id = "identity-manager-1", Email = "manager1@example.test" },
+            new ApplicationUser { Id = "identity-agent-1", Email = "agent1@example.test" },
+            new ApplicationUser { Id = "identity-agent-2", Email = "agent2@example.test" },
+            new ApplicationUser { Id = "identity-other-agency", Email = "other@example.test" });
+        context.Utilisateurs.AddRange(
+            new UtilisateurEntity { Id = 100, IdentityUserId = "identity-manager-1", AgenceId = 1, Prenom = "Noah", Nom = "Lambert" },
+            new UtilisateurEntity { Id = 101, IdentityUserId = "identity-agent-1", AgenceId = 1, Prenom = "Julien", Nom = "Masset" },
+            new UtilisateurEntity { Id = 102, IdentityUserId = "identity-agent-2", AgenceId = 1, Prenom = "Claire", Nom = "Renard" },
+            new UtilisateurEntity { Id = 201, IdentityUserId = "identity-other-agency", AgenceId = 2, Prenom = "Paul", Nom = "Martin" });
+        context.UserRoles.AddRange(
+            new IdentityUserRole<string> { UserId = "identity-manager-1", RoleId = "role-manager" },
+            new IdentityUserRole<string> { UserId = "identity-agent-1", RoleId = "role-agent" },
+            new IdentityUserRole<string> { UserId = "identity-agent-2", RoleId = "role-agent" },
+            new IdentityUserRole<string> { UserId = "identity-other-agency", RoleId = "role-agent" });
+        context.TypesBien.Add(new TypeBienEntity { Id = 1, Libelle = "Maison" });
+        context.TypesTransaction.Add(new TypeTransactionEntity { Id = 1, Libelle = "Vente" });
         await context.SaveChangesAsync();
     }
 

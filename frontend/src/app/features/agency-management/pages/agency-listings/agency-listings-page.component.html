@@ -2,7 +2,7 @@
   <header class="agency-listings__header">
     <div class="agency-listings__intro">
       <h1>{{ 'agencyManagement.listings.title' | translate }}</h1>
-      <p>{{ 'agencyManagement.listings.description' | translate }}</p>
+      <p>{{ descriptionKey() | translate }}</p>
     </div>
     <a class="agency-listings__create" routerLink="/publier-un-bien">
       <img src="icons/agency-listings/create.svg" alt="" width="16.6667" height="16.6667" />
@@ -17,6 +17,7 @@
     [query]="queryText()"
     [counts]="counts()"
     [agents]="options()?.agents ?? []"
+    [showAgentFilter]="showAgentFilter()"
     [transactionTypes]="options()?.transactionTypes ?? []"
     [propertyTypes]="options()?.propertyTypes ?? []"
     (queryChange)="onQueryChange($event)"

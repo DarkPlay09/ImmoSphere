@@ -2603,6 +2603,7 @@
     "listings": {
       "title": "Mes annonces",
       "description": "Consultez, publiez et gérez les annonces immobilières de votre agence.",
+      "descriptionAgent": "Consultez, publiez et gérez vos annonces immobilières.",
       "create": "Créer une annonce",
       "stats": {
         "active": "Annonces actives",
@@ -2680,6 +2681,10 @@
         "title": "Aucune annonce dans l’agence",
         "description": "Les annonces des agents de votre agence apparaîtront ici."
       },
+      "emptyAgent": {
+        "title": "Aucune annonce pour le moment",
+        "description": "Vos annonces immobilières apparaîtront ici."
+      },
       "noResult": {
         "title": "Aucun résultat",
         "description": "Aucune annonce ne correspond à votre recherche ou aux filtres choisis."
@@ -2692,6 +2697,7 @@
     "appointments": {
       "title": "Rendez-vous",
       "description": "Consultez les demandes de visite et organisez les rendez-vous de votre agence.",
+      "descriptionAgent": "Consultez les demandes de visite et organisez vos rendez-vous.",
       "untitledProperty": "Bien sans titre",
       "pebPrefix": "PEB",
       "assignedAgent": "Agent assigné",
@@ -2814,9 +2820,17 @@
         "title": "Aucun rendez-vous dans l’agence",
         "description": "Les demandes de visite et rendez-vous des agents de votre agence apparaîtront ici."
       },
+      "emptyAgent": {
+        "title": "Aucun rendez-vous pour le moment",
+        "description": "Les demandes de visite et rendez-vous de vos biens apparaîtront ici."
+      },
       "emptyPending": {
         "title": "Aucune demande en attente",
         "description": "Toutes les demandes de visite à venir de votre agence ont été traitées."
+      },
+      "emptyPendingAgent": {
+        "title": "Aucune demande en attente",
+        "description": "Toutes les demandes de visite à venir pour vos biens ont été traitées."
       },
       "emptyTable": {
         "title": "Aucun rendez-vous dans cet onglet",
@@ -2846,6 +2860,8 @@
       "title": "Tableau de bord",
       "welcome": "Bienvenue dans l’espace de gestion de {{name}}. Retrouvez vos annonces, les demandes de visite et les activités de votre agence.",
       "welcomeGeneric": "Bienvenue dans l’espace de gestion de votre agence. Retrouvez vos annonces, les demandes de visite et les activités de votre agence.",
+      "welcomeAgent": "Bienvenue dans l’espace de {{name}}. Retrouvez vos annonces et vos demandes de visite.",
+      "welcomeAgentGeneric": "Bienvenue dans votre espace agence. Retrouvez vos annonces et vos demandes de visite.",
       "create": "Créer une annonce",
       "loading": "Chargement du tableau de bord…",
       "retry": "Réessayer",
@@ -2884,6 +2900,7 @@
       "listings": {
         "title": "Mes annonces",
         "description": "Consultez et gérez les biens gérés par votre agence.",
+        "descriptionAgent": "Consultez et gérez vos annonces.",
         "manageAll": "Gérer toutes les annonces",
         "tableLabel": "Dernières annonces de l’agence",
         "columns": {
@@ -2896,7 +2913,8 @@
         "moreUnavailable": "Bientôt disponible",
         "empty": {
           "title": "Aucune annonce pour le moment",
-          "description": "Les annonces créées par les agents de votre agence apparaîtront ici."
+          "description": "Les annonces créées par les agents de votre agence apparaîtront ici.",
+          "descriptionAgent": "Les annonces que vous créez apparaîtront ici."
         },
         "more": "Autres actions pour « {{title}} »"
       }

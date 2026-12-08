@@ -102,8 +102,26 @@ public sealed class RendezVousAgenceRepositoryTest
 
         int total = await new RendezVousAgenceRepository(context).CompterModificationsEnAttenteAsync(
             AgenceId, MaintenantUtc, CancellationToken.None);
+        int totalAgent = await new RendezVousAgenceRepository(context).CompterModificationsEnAttenteAsync(
+            AgenceId, MaintenantUtc, CancellationToken.None, AgentId);
 
         Assert.AreEqual(2, total);
+        Assert.AreEqual(1, totalAgent);
+    }
+
+    [TestMethod]
+    public async Task SimpleAgentContextShouldScopeAppointmentsCountsAndPropertiesToThatAgent()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var contexteAgent = Contexte with { IdentityUserId = $"user-{AgentId}", AgentId = AgentId };
+
+        var page = await new RendezVousAgenceRepository(context).ListRendezVousAsync(contexteAgent, SansFiltre, CancellationToken.None);
+
+        CollectionAssert.AreEqual(new[] { 200 }, page.RendezVous.Select(r => r.Id).ToArray());
+        Assert.AreEqual(1, page.Total);
+        Assert.AreEqual(new CompteursRendezVousAgence(0, 1, 0, 0, 0, 1), page.Compteurs);
+        CollectionAssert.AreEqual(new[] { 2 }, page.Biens.Select(b => b.Id).ToArray());
+        Assert.IsTrue(page.RendezVous.Single().EstAnnonceDuGestionnaire);
     }
 
     private static DemandeModificationRendezVousEntity Demande(

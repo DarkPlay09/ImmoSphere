@@ -2599,6 +2599,7 @@
     "listings": {
       "title": "Meine Inserate",
       "description": "Sehen, veröffentlichen und verwalten Sie die Immobilieninserate Ihrer Agentur.",
+      "descriptionAgent": "Sehen, veröffentlichen und verwalten Sie Ihre Immobilieninserate.",
       "create": "Inserat erstellen",
       "stats": {
         "active": "Aktive Inserate",
@@ -2676,6 +2677,10 @@
         "title": "Keine Inserate in der Agentur",
         "description": "Die Inserate der Makler Ihrer Agentur erscheinen hier."
       },
+      "emptyAgent": {
+        "title": "Noch keine Inserate",
+        "description": "Ihre Immobilieninserate erscheinen hier."
+      },
       "noResult": {
         "title": "Keine Ergebnisse",
         "description": "Kein Inserat entspricht Ihrer Suche oder den gewählten Filtern."
@@ -2688,6 +2693,7 @@
     "appointments": {
       "title": "Termine",
       "description": "Prüfen Sie Besichtigungsanfragen und organisieren Sie die Termine Ihrer Agentur.",
+      "descriptionAgent": "Prüfen Sie Besichtigungsanfragen und organisieren Sie Ihre Termine.",
       "untitledProperty": "Immobilie ohne Titel",
       "pebPrefix": "EPB",
       "assignedAgent": "Zuständiger Makler",
@@ -2810,9 +2816,17 @@
         "title": "Keine Termine in der Agentur",
         "description": "Besichtigungsanfragen und Termine der Makler Ihrer Agentur erscheinen hier."
       },
+      "emptyAgent": {
+        "title": "Noch keine Termine",
+        "description": "Besichtigungsanfragen und Termine für Ihre Immobilien erscheinen hier."
+      },
       "emptyPending": {
         "title": "Keine offenen Anfragen",
         "description": "Alle anstehenden Besichtigungsanfragen Ihrer Agentur wurden bearbeitet."
+      },
+      "emptyPendingAgent": {
+        "title": "Keine offenen Anfragen",
+        "description": "Alle anstehenden Besichtigungsanfragen für Ihre Immobilien wurden bearbeitet."
       },
       "emptyTable": {
         "title": "Keine Termine in diesem Reiter",
@@ -2842,6 +2856,8 @@
       "title": "Dashboard",
       "welcome": "Willkommen im Verwaltungsbereich von {{name}}. Hier finden Sie Ihre Anzeigen, die Besichtigungsanfragen und die Aktivitäten Ihrer Agentur.",
       "welcomeGeneric": "Willkommen im Verwaltungsbereich Ihrer Agentur. Hier finden Sie Ihre Anzeigen, die Besichtigungsanfragen und die Aktivitäten Ihrer Agentur.",
+      "welcomeAgent": "Willkommen im Bereich von {{name}}. Hier finden Sie Ihre Anzeigen und Besichtigungsanfragen.",
+      "welcomeAgentGeneric": "Willkommen in Ihrem Agenturbereich. Hier finden Sie Ihre Anzeigen und Besichtigungsanfragen.",
       "create": "Anzeige erstellen",
       "loading": "Dashboard wird geladen…",
       "retry": "Erneut versuchen",
@@ -2880,6 +2896,7 @@
       "listings": {
         "title": "Meine Anzeigen",
         "description": "Sehen und verwalten Sie die Immobilien Ihrer Agentur.",
+        "descriptionAgent": "Sehen und verwalten Sie Ihre Anzeigen.",
         "manageAll": "Alle Anzeigen verwalten",
         "tableLabel": "Neueste Anzeigen der Agentur",
         "columns": {
@@ -2892,7 +2909,8 @@
         "moreUnavailable": "Demnächst verfügbar",
         "empty": {
           "title": "Noch keine Anzeigen",
-          "description": "Von den Maklern Ihrer Agentur erstellte Anzeigen erscheinen hier."
+          "description": "Von den Maklern Ihrer Agentur erstellte Anzeigen erscheinen hier.",
+          "descriptionAgent": "Anzeigen, die Sie erstellen, erscheinen hier."
         },
         "more": "Weitere Aktionen für „{{title}}“"
       }

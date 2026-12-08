@@ -2599,6 +2599,7 @@
     "listings": {
       "title": "My listings",
       "description": "View, publish and manage your agency's property listings.",
+      "descriptionAgent": "View, publish and manage your property listings.",
       "create": "Create a listing",
       "stats": {
         "active": "Active listings",
@@ -2676,6 +2677,10 @@
         "title": "No listings in the agency",
         "description": "Listings from your agency's agents will appear here."
       },
+      "emptyAgent": {
+        "title": "No listings yet",
+        "description": "Your property listings will appear here."
+      },
       "noResult": {
         "title": "No results",
         "description": "No listing matches your search or the selected filters."
@@ -2688,6 +2693,7 @@
     "appointments": {
       "title": "Appointments",
       "description": "Review visit requests and organize your agency's appointments.",
+      "descriptionAgent": "Review visit requests and organize your appointments.",
       "untitledProperty": "Untitled property",
       "pebPrefix": "EPC",
       "assignedAgent": "Assigned agent",
@@ -2810,9 +2816,17 @@
         "title": "No appointments in the agency",
         "description": "Visit requests and appointments for your agency's agents will appear here."
       },
+      "emptyAgent": {
+        "title": "No appointments yet",
+        "description": "Visit requests and appointments for your properties will appear here."
+      },
       "emptyPending": {
         "title": "No pending requests",
         "description": "All upcoming visit requests for your agency have been processed."
+      },
+      "emptyPendingAgent": {
+        "title": "No pending requests",
+        "description": "All upcoming visit requests for your properties have been processed."
       },
       "emptyTable": {
         "title": "No appointments in this tab",
@@ -2842,6 +2856,8 @@
       "title": "Dashboard",
       "welcome": "Welcome to the management area of {{name}}. Find your listings, visit requests and your agency’s activity.",
       "welcomeGeneric": "Welcome to your agency’s management area. Find your listings, visit requests and your agency’s activity.",
+      "welcomeAgent": "Welcome to the workspace of {{name}}. Find your listings and visit requests.",
+      "welcomeAgentGeneric": "Welcome to your agency workspace. Find your listings and visit requests.",
       "create": "Create a listing",
       "loading": "Loading the dashboard…",
       "retry": "Try again",
@@ -2880,6 +2896,7 @@
       "listings": {
         "title": "My listings",
         "description": "View and manage the properties handled by your agency.",
+        "descriptionAgent": "View and manage your listings.",
         "manageAll": "Manage all listings",
         "tableLabel": "Latest listings of the agency",
         "columns": {
@@ -2892,7 +2909,8 @@
         "moreUnavailable": "Coming soon",
         "empty": {
           "title": "No listings yet",
-          "description": "Listings created by your agency’s agents will appear here."
+          "description": "Listings created by your agency’s agents will appear here.",
+          "descriptionAgent": "Listings you create will appear here."
         },
         "more": "More actions for \"{{title}}\""
       }

@@ -5,8 +5,10 @@ using System.Security.Claims;
 using System.Text;
 using ImmoSphere.Api.Controllers;
 using ImmoSphere.Api.Dtos.Biens;
+using ImmoSphere.Api.Errors;
 using ImmoSphere.Api.Services;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Domain.Services.Interfaces;
 using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Repositories;
@@ -492,6 +494,36 @@ public sealed class BienControllerTest
     }
 
     [TestMethod]
+    public async Task ActionsOnColleagueListingShouldReturnForbiddenWithStableCode()
+    {
+        var service = new StubBienService(new Bien())
+        {
+            UpdateResult = StatutModificationBrouillonBien.Interdit,
+            DeleteThrowsForbidden = true,
+            PublishResult = new ResultatPublicationAnnonce(StatutPublicationAnnonce.Interdit),
+            WithdrawResult = StatutRetraitAnnonce.Interdit,
+        };
+        var controller = ControllerWithIdentity(service, "identity-simple-agent");
+        using var provider = new ServiceCollection().BuildServiceProvider();
+        using var verification = new VerificationCouvertureApresPublication(
+            provider.GetRequiredService<IServiceScopeFactory>(), NullLogger<VerificationCouvertureApresPublication>.Instance);
+
+        var update = await controller.UpdateDraftAsync(12, new ModificationBrouillonBienRequestDto { TypeBienId = 1, TypeTransactionId = 1 }, CancellationToken.None);
+        var delete = await controller.DeleteDraftAsync(12, CancellationToken.None);
+        var publish = await controller.PublishAsync(12, verification, CancellationToken.None);
+        var withdraw = await controller.WithdrawAsync(12, CancellationToken.None);
+
+        foreach (var action in new[] { update, delete, publish, withdraw })
+        {
+            var forbidden = action as ObjectResult;
+            Assert.IsNotNull(forbidden);
+            Assert.AreEqual(StatusCodes.Status403Forbidden, forbidden.StatusCode);
+            string json = System.Text.Json.JsonSerializer.Serialize(forbidden.Value);
+            StringAssert.Contains(json, $"\"code\":\"{ApiErrorCodes.PropertyNotOwned}\"");
+        }
+    }
+
+    [TestMethod]
     public async Task DraftCompletenessShouldReturnComputedResult()
     {
         var service = new StubBienService(new Bien());
@@ -695,6 +727,11 @@ public sealed class BienControllerTest
             return Task.FromResult(DraftResult(bienId));
         }
 
+        public StatutModificationBrouillonBien UpdateResult { get; set; } =
+            StatutModificationBrouillonBien.Modifie;
+
+        public bool DeleteThrowsForbidden { get; set; }
+
         public Task<StatutModificationBrouillonBien> UpdateDraftAsync(
             string identityUserId,
             int bienId,
@@ -704,8 +741,7 @@ public sealed class BienControllerTest
             ReceivedIdentityUserId = identityUserId;
             ReceivedId = bienId;
             ReceivedToken = cancellationToken;
-            return Task.FromResult(
-                StatutModificationBrouillonBien.Modifie);
+            return Task.FromResult(UpdateResult);
         }
 
         public Task<bool> DeleteDraftAsync(
@@ -716,6 +752,11 @@ public sealed class BienControllerTest
             ReceivedIdentityUserId = identityUserId;
             ReceivedId = bienId;
             ReceivedToken = cancellationToken;
+            if (DeleteThrowsForbidden)
+            {
+                return Task.FromException<bool>(new BienNonPossedeException());
+            }
+
             return Task.FromResult(true);
         }
 
@@ -749,6 +790,9 @@ public sealed class BienControllerTest
         public ResultatPublicationAnnonce PublishResult { get; set; } =
             new(StatutPublicationAnnonce.Publiee);
 
+        public StatutRetraitAnnonce WithdrawResult { get; set; } =
+            StatutRetraitAnnonce.Retiree;
+
         public Task<StatutRetraitAnnonce> WithdrawAsync(
             string identityUserId,
             int bienId,
@@ -757,7 +801,7 @@ public sealed class BienControllerTest
             ReceivedIdentityUserId = identityUserId;
             ReceivedId = bienId;
             ReceivedToken = cancellationToken;
-            return Task.FromResult(StatutRetraitAnnonce.Retiree);
+            return Task.FromResult(WithdrawResult);
         }
 
         public Task<Bien> GetBienByIdAsync(

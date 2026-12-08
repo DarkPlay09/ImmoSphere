@@ -1,4 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -7,7 +8,9 @@ import { of, throwError } from 'rxjs';
 
 import { AgencyListingsOptionsService } from '../../data-access/agency-listings-options.service';
 import { AgencyListingsService } from '../../data-access/agency-listings.service';
+import { AgencyMemberStore } from '../../data-access/agency-member.store';
 import { AgencyListing, AgencyListingsFilters, AgencyListingsPage } from '../../models/agency-listings.model';
+import { AgencyMemberProfile } from '../../models/agency-member-profile.model';
 import { AgencyListingsPageComponent } from './agency-listings-page.component';
 import { listingLocation, pageRange, pricePerSquareMeter } from './agency-listings-view';
 
@@ -216,6 +219,40 @@ describe('AgencyListingsPageComponent', () => {
     expect(colleagueManage?.getAttribute('aria-disabled')).toBe('true');
     expect(rows()[0].querySelector('a.listing-row__view')?.getAttribute('href')).toBe('/properties/25');
     expect(rows()[1].querySelector('a.listing-row__view')).toBeNull();
+  });
+
+  it('adapte le texte d’introduction et masque le filtre par agent pour un agent simple', async () => {
+    const getOptions = vi.fn(() =>
+      of({
+        agents: [],
+        transactionTypes: [{ id: 1, label: 'Vente' }],
+        propertyTypes: [{ id: 2, label: 'Maison' }],
+      }),
+    );
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideTranslateService(),
+        provideRouter([{ path: 'agency/properties', component: AgencyListingsPageComponent }]),
+        { provide: AgencyListingsService, useValue: api },
+        { provide: AgencyListingsOptionsService, useValue: { getOptions } },
+        {
+          provide: AgencyMemberStore,
+          useValue: {
+            member: signal({ isManager: false, agency: { id: 1, name: 'Immo Meuse' } } as AgencyMemberProfile),
+            isManager: signal(false),
+          },
+        },
+      ],
+    });
+
+    await open();
+
+    expect(getOptions).toHaveBeenCalledWith(false);
+    expect(element().querySelector('.agency-listings__intro p')?.textContent).toContain(
+      'agencyManagement.listings.descriptionAgent',
+    );
+    expect(element().querySelector('#agency-listings-agent')).toBeNull();
   });
 });
 

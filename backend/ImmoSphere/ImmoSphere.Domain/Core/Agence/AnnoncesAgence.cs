@@ -46,8 +46,8 @@ public sealed record RechercheAnnoncesAgence(
     int Page,
     int TaillePage);
 
-/// <summary>Contexte de lecture : l'agence et le gestionnaire viennent de la session, la date du serveur.</summary>
-public sealed record ContexteAnnoncesAgence(int AgenceId, string IdentityUserId, DateTime DebutTrimestreUtc);
+/// <summary>Contexte de lecture : l'agence et le périmètre viennent de la session, la date du serveur.</summary>
+public sealed record ContexteAnnoncesAgence(int AgenceId, string IdentityUserId, DateTime DebutTrimestreUtc, int? AgentId = null);
 
 /// <summary>Agent annonceur d'une annonce : nom et photo seulement.</summary>
 public sealed record AgentResponsableAnnonce(int Id, string Prenom, string Nom, string? Photo);
