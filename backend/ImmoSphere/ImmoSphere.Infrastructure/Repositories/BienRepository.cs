@@ -312,6 +312,21 @@ public partial class BienRepository : IBienRepository
 
         bool adresseModifiee = (entity.Rue, entity.Numero, entity.Boite, entity.CodePostal, entity.Localite)
             != (modification.Rue, modification.Numero, modification.Boite, modification.CodePostal, modification.Localite);
+        if (adresseModifiee)
+        {
+            entity.IdentifiantAdresseBest = null;
+            entity.AdresseLatitude = null;
+            entity.AdresseLongitude = null;
+            var entree = _context.Entry(entity);
+            entree.Property(b => b.Rue).IsModified = true;
+            entree.Property(b => b.Numero).IsModified = true;
+            entree.Property(b => b.Boite).IsModified = true;
+            entree.Property(b => b.CodePostal).IsModified = true;
+            entree.Property(b => b.Localite).IsModified = true;
+            entree.Property(b => b.IdentifiantAdresseBest).IsModified = true;
+            entree.Property(b => b.AdresseLatitude).IsModified = true;
+            entree.Property(b => b.AdresseLongitude).IsModified = true;
+        }
 
         entity.Titre = modification.Titre;
         entity.Description = modification.Description;

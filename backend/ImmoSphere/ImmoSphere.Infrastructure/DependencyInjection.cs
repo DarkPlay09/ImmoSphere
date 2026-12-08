@@ -17,6 +17,7 @@ public static class DependencyInjection
     {
         services.AddPersistence(configuration);
         services.AddCouvertureInternet();
+        services.AddScoped<AdresseBienRepository>();
 
         // Data Protection
         services.AddDataProtection();
