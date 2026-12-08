@@ -11,6 +11,7 @@ public class UtilisateurEntity
     // Compte Identity associé (AspNetUsers.Id : string).
     public string IdentityUserId { get; set; } = string.Empty;
     public ApplicationUser IdentityUser { get; set; } = null!;
+    public string? NotaryBceNumber { get; set; }
     public string? Telephone { get; set; }
     public string? PhotoProfil { get; set; }
 
@@ -34,7 +35,6 @@ public class UtilisateurEntity
 
     public ICollection<FavoriEntity> Favoris { get; set; } = new List<FavoriEntity>();
 
-    public ICollection<DemarcheAchatEntity> DemarchesAchat { get; set; } = new List<DemarcheAchatEntity>();
 
     public ICollection<AgenceAdministrateurEntity> AgencesAdministrees { get; set; } = new List<AgenceAdministrateurEntity>();
 }

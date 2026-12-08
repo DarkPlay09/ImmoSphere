@@ -495,6 +495,7 @@
       }
     },
     "register": {
+      "bceNumber": "CBE number",
       "title": "Create your account",
       "subtitle": "Join ImmoSphere and manage your property journey in just a few clicks.",
       "accountType": "You are…",
@@ -540,6 +541,8 @@
         "submitting": "Sending...",
         "backToLogin": "Back to login",
         "errors": {
+          "invalidBce": "Invalid CBE number or no active notarial practice found.",
+          "bceUnavailable": "CBE verification is temporarily unavailable. Please try again later.",
           "required": "Email address is required.",
           "email": "Please enter a valid email address.",
           "server": "Unable to send the code at the moment. Please try again.",
@@ -1096,6 +1099,45 @@
     "pagePending": "My favorites: {{count}}. The favorites page will be available soon."
   },
   "profile": {
+    "notaryAdmin": {
+      "title": "Notary verification requests",
+      "instructions": "Check the notary is active in the official directory. Contact the office using the directory details and confirm that the notary controls this account (for example via a code sent through the office). Do not approve fictitious profiles in production.",
+      "refresh": "Refresh",
+      "empty": "No pending requests.",
+      "directory": "Professional identity and address verified in the official directory.",
+      "identity": "Account ownership independently confirmed with the notary office.",
+      "reject": "Reject",
+      "approve": "Approve"
+    },
+    "notary": {
+      "title": "Professional information",
+      "accountVerified": "Your notary account is verified.",
+      "loading": "Loading…",
+      "street": "Street",
+      "number": "Number",
+      "box": "Box (optional)",
+      "postalCode": "Postal code",
+      "city": "City",
+      "province": "Province / region",
+      "chooseProvince": "Choose a province",
+      "languages": "Spoken languages",
+      "description": "Description (optional)",
+      "verification": "Professional verification",
+      "verified": "Verified notary",
+      "pending": "Verification request pending.",
+      "unverified": "Your professional identity has not been verified yet.",
+      "instructions": "Save your address and languages, then request verification. An administrator will check your identity with your office and the official directory.",
+      "request": "Request verification",
+      "saved": "Professional profile saved.",
+      "invalid": "Check required fields, postal code and languages.",
+      "error": "An error occurred. Reload the page and try again.",
+      "language": {
+        "fr": "French",
+        "nl": "Dutch",
+        "de": "German",
+        "en": "English"
+      }
+    },
     "title": "My profile & alerts",
     "description": "Manage your personal information and email notification preferences.",
     "edit": "Edit my profile",
@@ -1753,6 +1795,199 @@
         "uncertain": "Unable to confirm deletion. Refresh the calendar before trying again.",
         "generic": "Unable to delete this time slot."
       }
+    }
+  },
+  "notaries": {
+    "directory": {
+      "eyebrow": "Notarial assistance",
+      "title": "Find a notary",
+      "subtitle": "Find a notary based on location, services and the information available on ImmoSphere.",
+      "resultsTitle": "Notaries",
+      "resultsCount": "{{count}} professional(s) found",
+      "loading": "Loading notaries...",
+      "errorTitle": "Unable to load notaries",
+      "errorDescription": "Please try again later.",
+      "emptyTitle": "No notaries found",
+      "emptyDescription": "No professionals match your search.",
+      "idleTitle": "Notary directory",
+      "idleDescription": "Notary information is not available yet."
+    },
+    "card": {
+      "postalCode": "Postal code",
+      "expertise": "Expertise",
+      "languages": "Languages spoken",
+      "reviews": "{{count}} reviews",
+      "viewProfile": "View profile",
+      "contact": "Contact",
+      "indicativePrice": "Indicative fee"
+    },
+    "information": {
+      "title": "The role of the notary in your property project",
+      "description": "The notary assists you throughout your property transaction. You remain free to choose your own notary.",
+      "learnMore": "Learn more about the notarial process"
+    },
+    "search": {
+      "provincesError": "Unable to load provinces",
+      "label": "Search for a notary",
+      "name": "Notary name",
+      "namePlaceholder": "Search for a notary...",
+      "location": "Location",
+      "locationPlaceholder": "City or postal code",
+      "province": "Province",
+      "allProvinces": "All provinces",
+      "maximumPrice": "Maximum price",
+      "pricePlaceholder": "Amount in €",
+      "submit": "Search",
+      "reset": "Reset search"
+    },
+    "sort": {
+      "label": "Sort by:",
+      "name": "Name (A-Z)",
+      "rating": "Highest rated"
+    },
+    "provinces": {
+      "walloonBrabant": "Walloon Brabant",
+      "eastFlanders": "East Flanders",
+      "hainaut": "Hainaut",
+      "liege": "Liège",
+      "luxembourg": "Luxembourg",
+      "namur": "Namur"
+    },
+    "detail": {
+      "title": "Notary profile",
+      "breadcrumbs": "Breadcrumbs",
+      "home": "Home",
+      "loading": "Loading the notary profile...",
+      "errorTitle": "Unable to load the notary profile",
+      "notFound": "Notary not found",
+      "notFoundDescription": "This notary does not exist or their profile is unavailable.",
+      "choose": "Choose this notary",
+      "contact": "Contact the notary",
+      "favorite": "Add to favourites",
+      "address": "Address",
+      "phone": "Direct line",
+      "openingHours": "Opening hours",
+      "email": "Email address",
+      "about": "About {{name}}",
+      "noDescription": "This notary has not provided a description yet.",
+      "officeLocation": "Office location",
+      "directions": "Google Maps directions",
+      "mapUnavailable": "The map is unavailable for this address.",
+      "parking": "Parking",
+      "transport": "Public transport",
+      "accessibility": "Accessibility for people with reduced mobility",
+      "associationEyebrow": "Support for your property file",
+      "associationTitle": "Associate {{name}} with your property project",
+      "associationDescription": "In Belgium, you are free to choose your notary. You can send this notary a request to join one of your purchase or sale files registered on ImmoSphere.",
+      "associationNotice": "The notary receives your request and must accept it before accessing your file.",
+      "chooseForFile": "Choose this notary for a file",
+      "learnMore": "Learn more about the free choice of notary in Belgium",
+      "reviewsEyebrow": "Client experiences",
+      "reviewsTitle": "Notary reviews",
+      "reviewsDescription": "Read reviews of this notary submitted by ImmoSphere users.",
+      "writeReview": "Write a review",
+      "noReviews": "This notary has not received any reviews yet.",
+      "reviewsUnavailable": "Reviews are unavailable for this notary.",
+      "didYouKnow": "Did you know?",
+      "freeChoiceTitle": "Free choice of notary in Belgium",
+      "freeChoiceDescription": "Choosing your own notary does not incur additional notarial fees for the same deed. The statutory fees are shared between the notarial offices involved.",
+      "simulatorTitle": "Need to estimate your deed costs?",
+      "simulatorDescription": "Calculate registration duties and statutory notarial fees in the Walloon Region.",
+      "simulator": "ImmoSphere notary fee calculator",
+      "back": "Back to the notary list"
+    },
+    "association": {
+      "title": "Choose a property file",
+      "subtitle": "Select the file you wish to associate with {{name}}.",
+      "steps": "Request steps",
+      "stepSelection": "Step 1 of 2: File selection",
+      "stepVerification": "2. Review",
+      "filesTitle": "Your ongoing property purchases",
+      "eligibleCount": "{{count}} eligible",
+      "newFile": "New file",
+      "active": "Active",
+      "reference": "Ref.",
+      "transaction": {
+        "purchase": "Purchase",
+        "sale": "Sale",
+        "rental": "Rental",
+        "other": "Property project"
+      },
+      "privacyNotice": "The notary will only gain access to your file after accepting your association request.",
+      "cancel": "Cancel",
+      "continue": "Continue to review",
+      "back": "Back",
+      "loading": "Loading your files...",
+      "errorTitle": "Unable to load your files",
+      "errorDescription": "Please try again.",
+      "retry": "Try again",
+      "emptyTitle": "No eligible files",
+      "emptyDescription": "You currently have no files that can be associated with this notary.",
+      "unavailableTitle": "Property files",
+      "unavailableDescription": "Your files are not available yet.",
+      "loginRequired": "Sign-in required",
+      "loginDescription": "Sign in to access your property files.",
+      "login": "Sign in",
+      "sessionLoading": "Checking your session...",
+      "sessionError": "Unable to verify your session.",
+      "verificationTitle": "Review your association request",
+      "verificationSubtitle": "Review the information before sending your request to the notary.",
+      "stepFileCompleted": "1. File",
+      "stepVerificationActive": "Step 2 of 2: Review",
+      "selectedNotary": "Selected notary",
+      "selectedFile": "Selected property file",
+      "contactDetails": "Your contact details",
+      "contactUnavailable": "Contact details unavailable.",
+      "edit": "Edit",
+      "messageLabel": "Message to the notary (optional)",
+      "messagePlaceholder": "You can add a message or provide further details about your request...",
+      "important": "Important:",
+      "verificationNotice": "Sending this request does not yet associate the notary with your file. {{name}} must accept the request before gaining access to the documents and being officially associated with the project.",
+      "confirmation": "I confirm that I wish to send this request to {{name}}.",
+      "submit": "Send request to the notary",
+      "submitting": "Sending request...",
+      "submitError": "The request was rejected. Please try again.",
+      "submitConflict": "A request is already pending for this property.",
+      "submitUncertain": "Unable to confirm submission. Check your file status before trying again.",
+      "submissionUnavailable": "Request submission is not available yet.",
+      "success": {
+        "title": "Request sent successfully",
+        "description": "Your association request has been sent to {{name}}.",
+        "pendingStatus": "Status: Awaiting notary confirmation",
+        "notary": "Requested notary:",
+        "file": "Related file:",
+        "date": "Submission date:",
+        "today": "Today",
+        "dateUnavailable": "Date unavailable",
+        "nextSteps": "Next steps:",
+        "step1": "{{name}} reviews your request and message.",
+        "step2": "The notary office accepts or declines your file.",
+        "step3": "You can follow the status in your client area.",
+        "step3Email": "You will receive an email when the status is updated in your client area.",
+        "backToProfile": "Back to the notary profile",
+        "viewFile": "View my file in the client area",
+        "fileUnavailable": "Viewing the file is not available yet."
+      }
+    },
+    "change": {
+      "title": "Change notary",
+      "currentNotary": "Current notary",
+      "newNotary": "New notary",
+      "choose": "Choose as new notary",
+      "accessNotice": "Your current notary will remain associated with the file until the new notary accepts.",
+      "verificationNotice": "{{current}} will retain access to your file until {{name}} accepts your request. If the request is declined or expires, your file will remain unchanged.",
+      "confirmation": "I confirm that I wish to request a change of notary to {{name}}.",
+      "loading": "Checking the property file...",
+      "unavailable": "Changing notary is not currently available for this file.",
+      "invalidFile": "The property file could not be found.",
+      "error": "Unable to verify whether the change is permitted.",
+      "blocked": {
+        "closed": "Changing notary is unavailable for a closed file.",
+        "pending": "A request is already awaiting confirmation.",
+        "forbidden": "Changing notary is not permitted for this file."
+      },
+      "successDescription": "Your request to change notary has been sent to {{name}}.",
+      "successNextStep": "Your current notary will only be replaced after the new notary accepts."
     }
   },
   "agencyManagement": {
@@ -2862,6 +3097,97 @@
         "purchase": "Achat immobilier",
         "sale": "Vente immobilière",
         "rental": "Location immobilière"
+      }
+    },
+    "requests": {
+      "description": "View and process property case association requests submitted by your clients.",
+      "listLabel": "Association requests list",
+      "unavailableTitle": "Data unavailable",
+      "unavailableDescription": "Requests will be displayed when the service becomes available.",
+      "errorTitle": "Unable to load requests",
+      "retry": "Try again",
+      "stats": {
+        "pending": "Pending",
+        "pendingDescription": "Requests to review",
+        "accepted": "Accepted",
+        "acceptedDescription": "Confirmed associations",
+        "refused": "Declined",
+        "refusedDescription": "Requests not accepted"
+      },
+      "search": {
+        "placeholder": "Search for a client, property or reference...",
+        "label": "Search for a request"
+      },
+      "filters": {
+        "label": "Filter requests by status",
+        "all": "All",
+        "pending": "Pending",
+        "accepted": "Accepted",
+        "refused": "Declined",
+        "reset": "Reset filters"
+      },
+      "card": {
+        "receivedAt": "Received on {{date}}",
+        "reference": "Ref.: {{reference}}",
+        "price": "Proposed price",
+        "refuse": "Decline",
+        "examine": "Review request"
+      },
+      "empty": {
+        "title": "No requests",
+        "description": "You have not received any association requests.",
+        "noResults": "No matching requests",
+        "noResultsDescription": "Change your search criteria or filters."
+      },
+      "notice": "Your office must respond to requests before they expire. Expired requests can no longer be processed.",
+      "drawer": {
+        "title": "Review the association request",
+        "reference": "Ref. {{reference}} · Received on {{date}}",
+        "review": "Request under review",
+        "preview": "Preview mode",
+        "unavailable": "Additional information is not yet available.",
+        "errorTitle": "Unable to load the request",
+        "client": {
+          "title": "Section 01 · Applicant",
+          "email": "Email",
+          "phone": "Phone"
+        },
+        "property": {
+          "title": "Section 02 · Related property",
+          "bedrooms": "Bedrooms: {{count}}",
+          "agency": "Real estate agency",
+          "agent": "Agent {{name}}",
+          "contacted": "Contacted"
+        },
+        "association": {
+          "title": "Section 03 · Association details and message",
+          "status": "Current status",
+          "deedType": "Required deed type",
+          "message": "Applicant's message",
+          "noMessage": "No message provided."
+        },
+        "actions": {
+          "accept": "Accept",
+          "refuse": "Decline",
+          "close": "Close"
+        }
+      },
+      "decision": {
+        "accept": {
+          "title": "Accept the association request?",
+          "description": "By accepting this request, your office will be associated with the property case and will gain access to authorized information and documents.",
+          "confirm": "Accept request"
+        },
+        "refuse": {
+          "title": "Decline the association request?",
+          "description": "This request will be declined and your office will not be associated with the property case.",
+          "confirm": "Decline request"
+        },
+        "cancel": "Cancel",
+        "processing": "Processing...",
+        "unavailableTitle": "Action unavailable",
+        "unavailableDescription": "The request processing service is not yet available.",
+        "errorTitle": "Unable to process the request"
       }
     },
     "accessDenied": {

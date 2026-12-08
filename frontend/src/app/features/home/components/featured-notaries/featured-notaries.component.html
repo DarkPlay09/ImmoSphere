@@ -37,16 +37,15 @@
         </p>
       </div>
 
-      <button
-        type="button"
+      <a
         class="featured-notaries__all-button"
-        disabled
-        [title]="'home.notaries.unavailable' | translate"
+        routerLink="/notaires"
       >
         {{ 'home.notaries.discoverAll' | translate }}
-
-        <!-- Mettre le logo -->
-      </button>
+        <span class="material-symbols-outlined" aria-hidden="true">
+    arrow_forward
+  </span>
+      </a>
     </div>
 
   </div>

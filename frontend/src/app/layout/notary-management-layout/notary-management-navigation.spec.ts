@@ -40,7 +40,7 @@ describe('Notary management navigation', () => {
   });
 
   it('should disable navigation to unfinished pages', () => {
-    const unfinishedPages = ['requests', 'clients', 'cases', 'subscription'];
+    const unfinishedPages = ['clients', 'cases', 'subscription'];
 
     for (const id of unfinishedPages) {
       expect(links.find((link) => link.id === id)?.route).toBeNull();
@@ -53,5 +53,13 @@ describe('Notary management navigation', () => {
 
       expect(link.iconSrc).toMatch(/^icons\/notary-management\/.*\.svg$/);
     }
+  });
+
+  it('should provide the requests route', () => {
+    const requests = links.find((link) => link.id === 'requests');
+
+    expect(requests?.route).toBe('/notary/requests');
+
+    expect(requests?.exact).toBe(false);
   });
 });

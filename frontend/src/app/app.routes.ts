@@ -280,6 +280,20 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'notaires',
+        loadComponent: () =>
+          import('./features/notaires/pages/list/notaries-list.component').then(
+            (m) => m.NotariesListComponent,
+          ),
+      },
+      {
+        path: 'notaires/:id',
+        loadComponent: () =>
+          import('./features/notaires/pages/detail/notary-detail.component').then(
+            (m) => m.NotaryDetailComponent,
+          ),
+      },
+      {
         path: 'faq',
         loadComponent: () =>
           import('./features/faq/pages/faq/faq.component').then((m) => m.FaqComponent),
@@ -318,6 +332,14 @@ export const routes: Routes = [
             (m) => m.NotaryDashboardPageComponent,
           ),
       },
+      {
+        path: 'requests',
+
+        loadComponent: () =>
+          import('./features/notary-management/pages/notary-requests/notary-requests-page.component').then(
+            (m) => m.NotaryRequestsPageComponent,
+          ),
+      },
     ],
   },
 
@@ -347,6 +369,14 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/notary-management/pages/notary-dashboard/notary-dashboard-page.component').then(
             (m) => m.NotaryDashboardPageComponent,
+          ),
+      },
+      {
+        path: 'requests',
+
+        loadComponent: () =>
+          import('./features/notary-management/pages/notary-requests/notary-requests-page.component').then(
+            (m) => m.NotaryRequestsPageComponent,
           ),
       },
     ],

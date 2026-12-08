@@ -354,6 +354,20 @@ public sealed class BienServiceTest
         Assert.AreEqual(cancellation.Token, repository.ReceivedToken);
     }
 
+    [TestMethod]
+    public async Task GetMyFavoritesShouldDelegateToRepository()
+    {
+        var repository = new StubBienRepository(new Bien());
+        var service = new BienService(repository);
+        using var cancellation = new CancellationTokenSource();
+
+        var result = await service.GetMyFavoritesAsync("identity-user-42", cancellation.Token);
+
+        Assert.AreEqual(18, result.Single().Id);
+        Assert.AreEqual("identity-user-42", repository.ReceivedIdentityUserId);
+        Assert.AreEqual(cancellation.Token, repository.ReceivedToken);
+    }
+
     private sealed class StubBienRepository : IBienRepository
     {
         private readonly Bien _bien;
@@ -541,6 +555,16 @@ public sealed class BienServiceTest
             ReceivedId = id;
             ReceivedToken = cancellationToken;
             return Task.FromResult(_bien);
+        }
+
+        public Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
+            string identityUserId,
+            CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedToken = cancellationToken;
+            return Task.FromResult<IReadOnlyList<BienRechercheResume>>(
+                [new BienRechercheResume { Id = 18 }]);
         }
 
         public Task<ResultatRechercheBiens> SearchAsync(CriteresRechercheBiens criteres, CancellationToken cancellationToken)

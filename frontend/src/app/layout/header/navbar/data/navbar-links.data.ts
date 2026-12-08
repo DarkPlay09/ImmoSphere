@@ -21,7 +21,7 @@ export const NAVBAR_LINKS: NavbarLink[] = [
   {
     id: 'notaries',
     label: 'Notaires',
-    route: null,
+    route: '/notaires',
   },
   {
     id: 'services',

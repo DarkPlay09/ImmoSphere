@@ -4,6 +4,7 @@ using ImmoSphere.Domain.Exceptions.Profile;
 using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace ImmoSphere.Api.Controllers;
 
@@ -62,6 +63,10 @@ public class ProfileController  : ControllerBase
         catch (UnavailableEmailException ex)
         {
             return Conflict(new { message = ex.Message });
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return Conflict(new { message = "Le profil a été modifié. Rechargez la page.", code = "profile_conflict" });
         }
         catch (KeyNotFoundException ex)
         {

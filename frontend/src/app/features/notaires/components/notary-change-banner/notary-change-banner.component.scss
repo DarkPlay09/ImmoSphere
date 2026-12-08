@@ -1,0 +1,152 @@
+﻿:host {
+  display: block;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.notary-change {
+  display: flex;
+  box-sizing: border-box;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #d3c2cd;
+  border-radius: 12px;
+  background: #fff;
+  color: #1b1b20;
+  font-family: Manrope, Inter, sans-serif;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    h2 {
+      margin: 0 0 4px;
+      color: #521453;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 24px;
+    }
+
+    p {
+      margin: 0;
+      color: #655a64;
+      font-size: 13px;
+      line-height: 20px;
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #f0edf4;
+    color: #521453;
+    font-size: 24px;
+  }
+
+  &__current {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #e7e2ea;
+  }
+
+  &__identity {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    overflow-wrap: anywhere;
+
+    small {
+      color: #81737d;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    strong {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+      color: #655a64;
+      font-size: 12px;
+      line-height: 18px;
+    }
+  }
+
+  &__notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgb(233 227 202 / 50%);
+    color: #4a4735;
+
+    .material-symbols-outlined {
+      flex-shrink: 0;
+      color: #521453;
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 20px;
+    }
+  }
+
+  &__message {
+    margin: 0;
+    color: #655a64;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  &__retry,
+  &__link {
+    align-self: flex-start;
+    padding: 8px 14px;
+    border: 1px solid #d3c2cd;
+    border-radius: 8px;
+    background: #fff;
+    color: #521453;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      background: #f5f2f9;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .notary-change {
+    gap: 12px;
+    padding: 16px;
+  }
+}

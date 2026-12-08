@@ -499,6 +499,7 @@
       }
     },
     "register": {
+      "bceNumber": "Numéro BCE",
       "title": "Créez votre compte",
       "subtitle": "Rejoignez ImmoSphere et centralisez votre parcours immobilier en quelques clics.",
       "accountType": "Vous êtes…",
@@ -536,6 +537,8 @@
         "lower": "Une minuscule"
       },
       "errors": {
+        "invalidBce": "Numéro BCE invalide ou ne correspondant pas à une étude notariale active.",
+        "bceUnavailable": "La vérification BCE est momentanément indisponible. Réessayez plus tard.",
         "required": "Ce champ est obligatoire.",
         "professionalRole": "Veuillez choisir votre profession.",
         "email": "Saisissez une adresse e-mail valide.",
@@ -1100,6 +1103,45 @@
     "pagePending": "Mes favoris : {{count}}. L’espace favoris sera bientôt disponible."
   },
   "profile": {
+    "notaryAdmin": {
+      "title": "Demandes de vérification des notaires",
+      "instructions": "Vérifiez que le notaire est en activité dans l’annuaire officiel. Contactez l’étude via les coordonnées de l’annuaire et confirmez que le titulaire contrôle ce compte (par exemple avec un code transmis par l’étude). Ne validez pas les profils fictifs en production.",
+      "refresh": "Actualiser",
+      "empty": "Aucune demande en attente.",
+      "directory": "Identité professionnelle et adresse vérifiées dans l’annuaire officiel.",
+      "identity": "Contrôle du titulaire du compte confirmé indépendamment auprès de l’étude.",
+      "reject": "Refuser",
+      "approve": "Valider"
+    },
+    "notary": {
+      "title": "Informations professionnelles",
+      "accountVerified": "Votre compte notaire est vérifié.",
+      "loading": "Chargement…",
+      "street": "Rue",
+      "number": "Numéro",
+      "box": "Boîte (facultatif)",
+      "postalCode": "Code postal",
+      "city": "Ville",
+      "province": "Province / région",
+      "chooseProvince": "Choisir une province",
+      "languages": "Langues parlées",
+      "description": "Description (facultatif)",
+      "verification": "Vérification professionnelle",
+      "verified": "Notaire vérifié",
+      "pending": "Demande en cours de vérification.",
+      "unverified": "Votre identité professionnelle n’est pas encore vérifiée.",
+      "instructions": "Enregistrez votre adresse et vos langues, puis demandez une vérification. Un administrateur contrôlera votre identité auprès de votre étude et dans l’annuaire officiel.",
+      "request": "Demander la vérification",
+      "saved": "Profil professionnel enregistré.",
+      "invalid": "Vérifiez les champs obligatoires, le code postal et les langues.",
+      "error": "Une erreur est survenue. Rechargez la page et réessayez.",
+      "language": {
+        "fr": "Français",
+        "nl": "Néerlandais",
+        "de": "Allemand",
+        "en": "Anglais"
+      }
+    },
     "title": "Mon profil & alertes",
     "description": "Gérez vos informations personnelles et vos critères de notification par e-mail.",
     "edit": "Modifier mon profil",
@@ -1757,6 +1799,199 @@
         "uncertain": "Impossible de confirmer la suppression. Actualisez le calendrier avant de réessayer.",
         "generic": "Impossible de supprimer ce créneau."
       }
+    }
+  },
+  "notaries": {
+    "directory": {
+      "eyebrow": "Accompagnement notarial",
+      "title": "Trouvez un notaire",
+      "subtitle": "Recherchez un notaire selon sa localisation, ses services et les informations disponibles sur ImmoSphere.",
+      "resultsTitle": "Notaires",
+      "resultsCount": "{{count}} professionnel(s) trouvé(s)",
+      "loading": "Chargement des notaires...",
+      "errorTitle": "Impossible de charger les notaires",
+      "errorDescription": "Veuillez réessayer ultérieurement.",
+      "emptyTitle": "Aucun notaire trouvé",
+      "emptyDescription": "Aucun professionnel ne correspond à votre recherche.",
+      "idleTitle": "Annuaire des notaires",
+      "idleDescription": "Les informations des notaires ne sont pas encore disponibles."
+    },
+    "card": {
+      "postalCode": "Code postal",
+      "expertise": "Expertises",
+      "languages": "Langues parlées",
+      "reviews": "{{count}} avis",
+      "viewProfile": "Voir le profil",
+      "contact": "Contacter",
+      "indicativePrice": "Tarif indicatif"
+    },
+    "information": {
+      "title": "Le rôle du notaire dans votre projet immobilier",
+      "description": "Le notaire vous accompagne dans les différentes étapes de votre transaction immobilière. Vous restez libre de choisir votre propre notaire pour votre projet.",
+      "learnMore": "En savoir plus sur les étapes notariales"
+    },
+    "search": {
+      "provincesError": "Impossible de charger les provinces",
+      "label": "Rechercher un notaire",
+      "name": "Nom du notaire",
+      "namePlaceholder": "Rechercher un notaire...",
+      "location": "Localisation",
+      "locationPlaceholder": "Ville ou code postal",
+      "province": "Province",
+      "allProvinces": "Toutes les provinces",
+      "maximumPrice": "Prix maximal",
+      "pricePlaceholder": "Montant en €",
+      "submit": "Rechercher",
+      "reset": "Réinitialiser la recherche"
+    },
+    "sort": {
+      "label": "Trier par :",
+      "name": "Nom (A-Z)",
+      "rating": "Mieux notés"
+    },
+    "provinces": {
+      "walloonBrabant": "Brabant wallon",
+      "eastFlanders": "Flandre-Orientale",
+      "hainaut": "Hainaut",
+      "liege": "Liège",
+      "luxembourg": "Luxembourg",
+      "namur": "Namur"
+    },
+    "detail": {
+      "title": "Profil du notaire",
+      "breadcrumbs": "Fil d’Ariane",
+      "home": "Accueil",
+      "loading": "Chargement du profil du notaire...",
+      "errorTitle": "Impossible de charger le profil du notaire",
+      "notFound": "Notaire introuvable",
+      "notFoundDescription": "Ce notaire n’existe pas ou son profil n’est pas disponible.",
+      "choose": "Choisir ce notaire",
+      "contact": "Contacter le notaire",
+      "favorite": "Ajouter aux favoris",
+      "address": "Adresse",
+      "phone": "Ligne directe",
+      "openingHours": "Horaires d’ouverture",
+      "email": "Adresse e-mail",
+      "about": "À propos de {{name}}",
+      "noDescription": "Ce notaire n’a pas encore renseigné de description.",
+      "officeLocation": "Localisation de l’étude",
+      "directions": "Itinéraire Google Maps",
+      "mapUnavailable": "La carte n’est pas disponible pour cette adresse.",
+      "parking": "Stationnement",
+      "transport": "Transports en commun",
+      "accessibility": "Accessibilité PMR",
+      "associationEyebrow": "Accompagnement de votre dossier",
+      "associationTitle": "Associer {{name}} à votre projet immobilier",
+      "associationDescription": "En Belgique, vous bénéficiez du libre choix de votre notaire. Vous pouvez adresser une demande d’association à ce notaire pour l’un de vos dossiers d’achat ou de vente enregistrés sur ImmoSphere.",
+      "associationNotice": "Le notaire reçoit votre demande et doit l’accepter avant de pouvoir accéder à votre dossier.",
+      "chooseForFile": "Choisir ce notaire pour un dossier",
+      "learnMore": "En savoir plus sur le libre choix du notaire en Belgique",
+      "reviewsEyebrow": "Retours d’expérience",
+      "reviewsTitle": "Avis sur le notaire",
+      "reviewsDescription": "Consultez les avis déposés sur ce notaire par les utilisateurs d’ImmoSphere.",
+      "writeReview": "Donner mon avis",
+      "noReviews": "Ce notaire n’a pas encore reçu d’avis.",
+      "reviewsUnavailable": "Les avis ne sont pas disponibles pour ce notaire.",
+      "didYouKnow": "Le saviez-vous ?",
+      "freeChoiceTitle": "Libre choix du notaire en Belgique",
+      "freeChoiceDescription": "Faire appel à son propre notaire n’engendre aucun honoraire supplémentaire pour un même acte. Les honoraires légaux sont partagés entre les études notariales intervenantes.",
+      "simulatorTitle": "Besoin d’estimer vos frais d’acte ?",
+      "simulatorDescription": "Calculez les droits d’enregistrement et les honoraires légaux en Région wallonne.",
+      "simulator": "Simulateur Frais de notaire ImmoSphere",
+      "back": "Retour à la liste des notaires"
+    },
+    "association": {
+      "title": "Choisir un dossier immobilier",
+      "subtitle": "Sélectionnez le dossier auquel vous souhaitez associer {{name}}.",
+      "steps": "Étapes de la demande",
+      "stepSelection": "Étape 1 sur 2 : Sélection du dossier",
+      "stepVerification": "2. Vérification",
+      "filesTitle": "Vos dossiers en cours d’acquisition",
+      "eligibleCount": "{{count}} éligible(s)",
+      "newFile": "Nouveau dossier",
+      "active": "Actif",
+      "reference": "Réf.",
+      "transaction": {
+        "purchase": "Achat",
+        "sale": "Vente",
+        "rental": "Location",
+        "other": "Projet immobilier"
+      },
+      "privacyNotice": "Le notaire n’aura accès à votre dossier qu’après acceptation de votre demande d’association.",
+      "cancel": "Annuler",
+      "continue": "Continuer vers la vérification",
+      "back": "Retour",
+      "loading": "Chargement de vos dossiers...",
+      "errorTitle": "Impossible de charger vos dossiers",
+      "errorDescription": "Veuillez réessayer.",
+      "retry": "Réessayer",
+      "emptyTitle": "Aucun dossier éligible",
+      "emptyDescription": "Vous ne disposez actuellement d’aucun dossier pouvant être associé à ce notaire.",
+      "unavailableTitle": "Dossiers immobiliers",
+      "unavailableDescription": "Vos dossiers ne sont pas encore disponibles.",
+      "loginRequired": "Connexion nécessaire",
+      "loginDescription": "Connectez-vous pour accéder à vos dossiers immobiliers.",
+      "login": "Se connecter",
+      "sessionLoading": "Vérification de votre session...",
+      "sessionError": "Impossible de vérifier votre session.",
+      "verificationTitle": "Vérifiez votre demande d’association",
+      "verificationSubtitle": "Vérifiez les informations avant d’envoyer votre demande au notaire.",
+      "stepFileCompleted": "1. Dossier",
+      "stepVerificationActive": "Étape 2 sur 2 : Vérification",
+      "selectedNotary": "Notaire choisi",
+      "selectedFile": "Dossier immobilier sélectionné",
+      "contactDetails": "Vos coordonnées de contact",
+      "contactUnavailable": "Coordonnées indisponibles.",
+      "edit": "Modifier",
+      "messageLabel": "Message au notaire (facultatif)",
+      "messagePlaceholder": "Vous pouvez ajouter un message ou préciser votre demande (ex. compromis déjà signé, offre d’achat acceptée, questions particulières)...",
+      "important": "Important :",
+      "verificationNotice": "L’envoi de cette demande n’associe pas encore le notaire à votre dossier. {{name}} devra accepter la demande avant d’avoir accès aux pièces et d’être officiellement associé au projet.",
+      "confirmation": "Je confirme vouloir envoyer cette demande d’accompagnement à {{name}}.",
+      "submit": "Envoyer la demande au notaire",
+      "submitting": "Envoi en cours...",
+      "submitError": "La demande a été refusée. Veuillez réessayer.",
+      "submitConflict": "Une demande est déjà en attente pour ce bien.",
+      "submitUncertain": "Impossible de confirmer l’envoi. Vérifiez l’état de votre dossier avant de réessayer.",
+      "submissionUnavailable": "L’envoi de la demande n’est pas encore disponible.",
+      "success": {
+        "title": "Demande envoyée avec succès",
+        "description": "Votre demande d’association a bien été transmise à {{name}}.",
+        "pendingStatus": "Statut : En attente de confirmation du notaire",
+        "notary": "Notaire sollicité :",
+        "file": "Dossier concerné :",
+        "date": "Date d’envoi :",
+        "today": "Aujourd’hui",
+        "dateUnavailable": "Date indisponible",
+        "nextSteps": "Prochaines étapes :",
+        "step1": "{{name}} consulte votre demande et votre message.",
+        "step2": "L’étude accepte ou décline la prise en charge du dossier.",
+        "step3": "Vous pourrez consulter l’évolution du statut dans votre espace client.",
+        "step3Email": "Vous recevez un e-mail dès la mise à jour du statut dans votre espace client.",
+        "backToProfile": "Retour au profil du notaire",
+        "viewFile": "Voir mon dossier dans l’espace client",
+        "fileUnavailable": "La consultation du dossier n’est pas encore disponible."
+      }
+    },
+    "change": {
+      "title": "Changement de notaire",
+      "currentNotary": "Notaire actuel",
+      "newNotary": "Nouveau notaire",
+      "choose": "Choisir comme nouveau notaire",
+      "accessNotice": "Votre notaire actuel restera associé au dossier jusqu’à l’acceptation du nouveau notaire.",
+      "verificationNotice": "{{current}} conservera l’accès à votre dossier jusqu’à l’acceptation de votre demande par {{name}}. En cas de refus ou d’expiration, votre dossier restera inchangé.",
+      "confirmation": "Je confirme vouloir demander le changement de notaire vers {{name}}.",
+      "loading": "Vérification du dossier immobilier...",
+      "unavailable": "Le changement de notaire n’est pas encore disponible pour ce dossier.",
+      "invalidFile": "Le dossier immobilier est introuvable.",
+      "error": "Impossible de vérifier si le changement est autorisé.",
+      "blocked": {
+        "closed": "Le changement de notaire est indisponible pour un dossier clôturé.",
+        "pending": "Une demande est déjà en attente de confirmation.",
+        "forbidden": "Le changement de notaire n’est pas autorisé pour ce dossier."
+      },
+      "successDescription": "Votre demande de changement de notaire a bien été transmise à {{name}}.",
+      "successNextStep": "Votre notaire actuel ne sera remplacé qu’après acceptation du nouveau notaire."
     }
   },
   "agencyManagement": {
@@ -2866,6 +3101,97 @@
         "purchase": "Achat immobilier",
         "sale": "Vente immobilière",
         "rental": "Location immobilière"
+      }
+    },
+    "requests": {
+      "description": "Consultez et traitez les demandes d'association à un dossier immobilier envoyées par vos clients.",
+      "listLabel": "Liste des demandes d'association",
+      "unavailableTitle": "Données indisponibles",
+      "unavailableDescription": "Les demandes seront affichées lorsque le service sera disponible.",
+      "errorTitle": "Impossible de charger les demandes",
+      "retry": "Réessayer",
+      "stats": {
+        "pending": "En attente",
+        "pendingDescription": "Demandes à examiner",
+        "accepted": "Acceptées",
+        "acceptedDescription": "Associations confirmées",
+        "refused": "Refusées",
+        "refusedDescription": "Demandes non acceptées"
+      },
+      "search": {
+        "placeholder": "Rechercher un client, un bien ou une référence...",
+        "label": "Rechercher une demande"
+      },
+      "filters": {
+        "label": "Filtrer les demandes par statut",
+        "all": "Toutes",
+        "pending": "En attente",
+        "accepted": "Acceptées",
+        "refused": "Refusées",
+        "reset": "Réinitialiser les filtres"
+      },
+      "card": {
+        "receivedAt": "Reçu le {{date}}",
+        "reference": "Réf. : {{reference}}",
+        "price": "Prix proposé",
+        "refuse": "Refuser",
+        "examine": "Examiner la demande"
+      },
+      "empty": {
+        "title": "Aucune demande",
+        "description": "Vous n'avez reçu aucune demande d'association.",
+        "noResults": "Aucune demande correspondante",
+        "noResultsDescription": "Modifiez vos critères de recherche ou vos filtres."
+      },
+      "notice": "Votre étude doit répondre aux demandes avant leur expiration. Les demandes expirées ne peuvent plus être traitées.",
+      "drawer": {
+        "title": "Examiner la demande d'association",
+        "reference": "Réf. {{reference}} · Reçu le {{date}}",
+        "review": "Demande en révision",
+        "preview": "Mode aperçu",
+        "unavailable": "Les informations complémentaires ne sont pas encore disponibles.",
+        "errorTitle": "Impossible de charger la demande",
+        "client": {
+          "title": "Section 01 · Demandeur",
+          "email": "E-mail",
+          "phone": "Téléphone"
+        },
+        "property": {
+          "title": "Section 02 · Bien immobilier concerné",
+          "bedrooms": "Chambres : {{count}}",
+          "agency": "Agence immobilière",
+          "agent": "Agent {{name}}",
+          "contacted": "Contacté"
+        },
+        "association": {
+          "title": "Section 03 · Détails de l'association et message",
+          "status": "Statut actuel",
+          "deedType": "Type d'acte requis",
+          "message": "Message du demandeur",
+          "noMessage": "Aucun message communiqué."
+        },
+        "actions": {
+          "accept": "Accepter",
+          "refuse": "Refuser",
+          "close": "Fermer"
+        }
+      },
+      "decision": {
+        "accept": {
+          "title": "Accepter la demande d'association ?",
+          "description": "En acceptant cette demande, votre étude sera associée au dossier immobilier et pourra accéder aux informations et documents autorisés.",
+          "confirm": "Accepter la demande"
+        },
+        "refuse": {
+          "title": "Refuser la demande d'association ?",
+          "description": "Cette demande sera refusée et votre étude ne sera pas associée au dossier immobilier.",
+          "confirm": "Refuser la demande"
+        },
+        "cancel": "Annuler",
+        "processing": "Traitement en cours...",
+        "unavailableTitle": "Action indisponible",
+        "unavailableDescription": "Le service de traitement des demandes n'est pas encore disponible.",
+        "errorTitle": "Impossible de traiter la demande"
       }
     },
     "accessDenied": {

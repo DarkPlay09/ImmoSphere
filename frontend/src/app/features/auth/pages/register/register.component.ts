@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, output, signal, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, output, signal, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
@@ -28,6 +28,7 @@ export interface RegistrationFormValue {
   password: string;
   accountType: RegistrationRole;
   conditions: boolean;
+  bceNumber?: string;
 }
 
 function samePasswordValidator(control: AbstractControl): ValidationErrors | null {
@@ -46,12 +47,15 @@ function samePasswordValidator(control: AbstractControl): ValidationErrors | nul
 })
 export class RegisterComponent {
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
   readonly registerRequested = output<RegistrationFormValue>();
 
   readonly accountType = signal<RegistrationAccountType>('particulier');
   readonly isPasswordVisible = signal(false);
   readonly attemptedSubmit = signal(false);
   readonly registrationStatus = signal<'idle' | 'loading' | 'success' | 'error'>('idle');
+
+  readonly errorKey = signal('auth.register.errors.server');
 
   readonly apiService = inject(AuthApiService);
 
@@ -85,6 +89,10 @@ export class RegisterComponent {
         { value: null, disabled: true },
         { validators: [Validators.required] },
       ),
+      bceNumber: new FormControl({ value: '', disabled: true }, {
+        nonNullable: true,
+        validators: [Validators.required, (control: AbstractControl) => /^(?:BE)?[01][0-9]{9}$/i.test((control.value as string).trim().replace(/[. ]/g, '')) ? null : { invalidBce: true }],
+      }),
       conditions: new FormControl(false, {
         nonNullable: true,
         validators: [Validators.requiredTrue],
@@ -96,7 +104,12 @@ export class RegisterComponent {
   constructor() {
     this.form.valueChanges
       .pipe(takeUntilDestroyed())
-      .subscribe(() => this.registrationStatus.set('idle'));
+      .subscribe(() => {
+        if (this.registrationStatus() !== 'loading') this.registrationStatus.set('idle');
+      });
+    this.form.controls.professionalRole.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+      this.updateBceControl();
+    });
   }
 
   get passwordRules(): { minLength: boolean; upper: boolean; lower: boolean; digit: boolean } {
@@ -117,7 +130,8 @@ export class RegisterComponent {
       | 'password'
       | 'confirmPassword'
       | 'conditions'
-      | 'professionalRole',
+      | 'professionalRole'
+      | 'bceNumber',
   ): boolean {
     const control = this.form.controls[controlName];
     return control.invalid && (control.touched || this.attemptedSubmit());
@@ -131,6 +145,7 @@ export class RegisterComponent {
   }
 
   setAccountType(accountType: RegistrationAccountType): void {
+    if (this.registrationStatus() === 'loading') return;
     this.accountType.set(accountType);
     const roleControl = this.form.controls.professionalRole;
     if (accountType === 'professionnel') {
@@ -139,7 +154,18 @@ export class RegisterComponent {
       roleControl.reset(null, { emitEvent: false });
       roleControl.disable({ emitEvent: false });
     }
+    this.updateBceControl();
     this.registrationStatus.set('idle');
+  }
+
+  private updateBceControl(): void {
+    const control = this.form.controls.bceNumber;
+    if (this.accountType() === 'professionnel' && this.form.controls.professionalRole.value === 'notaire') {
+      control.enable({ emitEvent: false });
+    } else {
+      control.reset('', { emitEvent: false });
+      control.disable({ emitEvent: false });
+    }
   }
 
   togglePasswordVisibility(): void {
@@ -151,10 +177,9 @@ export class RegisterComponent {
     if (this.registrationStatus() === 'loading') return;
 
     this.attemptedSubmit.set(true);
-    this.registrationStatus.set('loading');
-
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      this.registrationStatus.set('idle');
       return;
     }
 
@@ -169,9 +194,12 @@ export class RegisterComponent {
           ? 'utilisateur'
           : (value.professionalRole as RegistrationProfessionalRole),
       conditions: value.conditions,
+      ...(this.accountType() === 'professionnel' && value.professionalRole === 'notaire'
+        ? { bceNumber: value.bceNumber.trim() } : {}),
     };
 
-    this.apiService.postRegisterForm(data).subscribe({
+    this.registrationStatus.set('loading');
+    this.apiService.postRegisterForm(data).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => {
         this.router.navigate(['/verify-email'], {
           state: {
@@ -181,6 +209,9 @@ export class RegisterComponent {
         this.registrationStatus.set('success');
       },
       error: (error) => {
+        const code = error?.error?.code;
+        this.errorKey.set(code === 'invalidBce' || code === 'bceUnavailable'
+          ? `auth.register.errors.${code}` : 'auth.register.errors.server');
         this.registrationStatus.set('error');
       },
     });

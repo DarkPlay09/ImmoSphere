@@ -1,0 +1,111 @@
+﻿<form
+  class="notaries-search"
+  [class.notaries-search--with-price]="priceFilterEnabled()"
+  role="search"
+  [attr.aria-label]="'notaries.search.label' | translate"
+  (submit)="submit($event)"
+>
+  <div class="notaries-search__field notaries-search__field--name">
+    <label for="notaries-search-name">
+      <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+      {{ 'notaries.search.name' | translate }}
+    </label>
+    <input
+      #nameInput
+      id="notaries-search-name"
+      class="notaries-search__input"
+      type="search"
+      autocomplete="off"
+      [maxLength]="maxSearchLength"
+      [placeholder]="'notaries.search.namePlaceholder' | translate"
+      [value]="draft().name"
+      (input)="updateName(nameInput.value)"
+    />
+  </div>
+  <div class="notaries-search__field notaries-search__field--location">
+    <label for="notaries-search-location">
+      <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+      {{ 'notaries.search.location' | translate }}
+    </label>
+    <input
+      #locationInput
+      id="notaries-search-location"
+      class="notaries-search__input"
+      type="search"
+      autocomplete="off"
+      [maxLength]="maxSearchLength"
+      [placeholder]="'notaries.search.locationPlaceholder' | translate"
+      [value]="draft().city"
+      (input)="updateCity(locationInput.value)"
+    />
+  </div>
+  <div class="notaries-search__field notaries-search__field--province">
+    <label for="notaries-search-province">
+      <span class="material-symbols-outlined" aria-hidden="true">map</span>
+      {{ 'notaries.search.province' | translate }}
+    </label>
+    <div class="notaries-search__select">
+      <select
+        #provinceInput
+        id="notaries-search-province"
+        class="notaries-search__input"
+        (change)="updateProvince(provinceInput.value)"
+      >
+        <option value="" [selected]="draft().province === ''">
+          {{ 'notaries.search.allProvinces' | translate }}
+        </option>
+        @for (province of provinces(); track province.id) {
+          <option
+            [value]="province.libelle"
+            [selected]="draft().province === province.libelle"
+          >
+            {{ province.libelle }}
+          </option>
+        }
+      </select>
+      <span
+        class="material-symbols-outlined notaries-search__select-icon"
+        aria-hidden="true"
+      >
+        expand_more
+      </span>
+    </div>
+  </div>
+  @if (priceFilterEnabled()) {
+    <div class="notaries-search__field notaries-search__field--price">
+      <label for="notaries-search-price">
+        <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+        {{ 'notaries.search.maximumPrice' | translate }}
+      </label>
+      <input
+        #priceInput
+        id="notaries-search-price"
+        class="notaries-search__input"
+        type="number"
+        min="0"
+        step="0.01"
+        [placeholder]="'notaries.search.pricePlaceholder' | translate"
+        [value]="draft().maximumPrice ?? ''"
+        (input)="updateMaximumPrice(priceInput.value)"
+      />
+    </div>
+  }
+  <div class="notaries-search__actions">
+    <button
+      type="submit"
+      class="notaries-search__button notaries-search__button--submit"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">search</span>
+      {{ 'notaries.search.submit' | translate }}
+    </button>
+    <button
+      type="button"
+      class="notaries-search__button notaries-search__button--reset"
+      [attr.aria-label]="'notaries.search.reset' | translate"
+      [title]="'notaries.search.reset' | translate"
+      (click)="reset()"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
+    </button>
+  </div>
+</form>

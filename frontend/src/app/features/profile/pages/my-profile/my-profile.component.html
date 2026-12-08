@@ -116,6 +116,14 @@
     </form>
   </app-section-card>
 
+  @if (currentUser()?.role === 'Notaire') {
+    <app-notary-profile [user]="currentUser()!" />
+  }
+
+  @if (currentUser()?.role === 'Administrateur') {
+    <app-notary-verification />
+  }
+
   <app-section-card titleKey="profile.security.title" iconSrc="icons/faq/lock.svg" [divided]="true">
     <div class="my-profile__security">
       <div class="my-profile__security-info">

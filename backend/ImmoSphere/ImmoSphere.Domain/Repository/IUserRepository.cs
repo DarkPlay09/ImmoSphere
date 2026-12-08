@@ -11,7 +11,8 @@ public interface IUserRepository
         string givenName,
         string email,
         string password,
-        string accountType
+        string accountType,
+        string? bceNumber = null
     );
 
     Task<bool> CheckPassFor(string login, string password);
@@ -19,6 +20,8 @@ public interface IUserRepository
     Task<(string Prenom, string Nom)?> GetProfileNameAsync(
         string identityUserId,
         CancellationToken cancellationToken = default);
+
+    Task<(string Email, string? PhoneNumber, string? Role, bool IsVerified)?> GetAccountInfoAsync(string userId);
 
     Task<bool> IsEmailAvailableAsync(string userId, string email);
 
