@@ -2889,6 +2889,45 @@
       },
       "pagination": {
         "summary": "Anzeige von {{first}} bis {{last}} von {{total}} zugeordneten Mandanten"
+      },
+      "detail": {
+        "title": "Mandantenprofil",
+        "back": "Zurück zur Mandantenliste",
+        "unavailableTitle": "Daten nicht verfügbar",
+        "unavailableDescription": "Die Informationen werden angezeigt, sobald der Dienst verfügbar ist.",
+        "errorTitle": "Das Mandantenprofil konnte nicht geladen werden",
+        "associationConfirmed": "Zuordnung bestätigt am {{date}}",
+        "email": "E-Mail-Adresse",
+        "phone": "Mobiltelefon",
+        "address": "Offizieller Wohnsitz",
+        "openCurrentCase": "Aktuelle Akte öffnen",
+        "contactEmail": "Per E-Mail kontaktieren",
+        "cases": {
+          "title": "Zugeordnete Immobilienakten",
+          "description": "Sehen Sie die Akten ein, für die Ihre notarielle Zuordnung offiziell angenommen und bestätigt wurde.",
+          "legalReference": "Rechtliche Ref.: Akte {{reference}}",
+          "reference": "Akte Nr. {{reference}}",
+          "accepted": "Notarielle Zuordnung angenommen",
+          "received": "Erhalten am {{date}}",
+          "validated": "Bestätigt am {{date}}",
+          "empty": "Keine zugänglichen Immobilienakten"
+        },
+        "property": {
+          "floor": "Etage {{floor}} von {{total}}",
+          "area": "{{value}} m² Wohnfläche",
+          "bedrooms": "Schlafzimmer: {{value}}",
+          "terrace": "Terrasse: {{value}} m²",
+          "cadastralIncome": "Netto-Katastereinkommen: {{value}}",
+          "agency": "Immobilienagentur",
+          "contactAgency": "Agentur kontaktieren"
+        },
+        "documents": {
+          "title": "Verfügbare Nachweise in dieser Akte",
+          "downloadAll": "Alle Dokumente herunterladen",
+          "download": "{{name}} herunterladen",
+          "addNote": "Eine notarielle Notiz zur Akte hinzufügen",
+          "empty": "Keine Nachweise verfügbar"
+        }
       }
     },
     "accessDenied": {

@@ -188,13 +188,15 @@
   />
 </ng-template>
 
-<ng-template #actionsCell let-client class="client-action">
+<ng-template #actionsCell let-client>
   <app-action-button
+    class="client-action"
     [labelKey]="keys + '.table.viewClient'"
     variant="secondary"
     size="sm"
     iconSrc="icons/notary-clients/arrow.svg"
     iconPosition="end"
-    [disabled]="true"
+    [disabled]="isPreview"
+    (actionRequested)="openClient(client.id)"
   />
 </ng-template>

@@ -7,6 +7,7 @@
 export const NOTARY_MANAGEMENT_CHILD_ROUTES: Routes = [
   {
     path: '',
+
     pathMatch: 'full',
 
     loadComponent: () =>
@@ -25,9 +26,19 @@ export const NOTARY_MANAGEMENT_CHILD_ROUTES: Routes = [
   {
     path: 'clients',
 
+    pathMatch: 'full',
+
     loadComponent: () =>
       import('./pages/notary-clients/notary-clients-page.component').then(
         (m) => m.NotaryClientsPageComponent,
+      ),
+  },
+  {
+    path: 'clients/detail',
+
+    loadComponent: () =>
+      import('./pages/notary-client-detail/notary-client-detail-page.component').then(
+        (m) => m.NotaryClientDetailPageComponent,
       ),
   },
 ];

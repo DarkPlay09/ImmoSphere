@@ -2889,6 +2889,45 @@
       },
       "pagination": {
         "summary": "Weergave van {{first}} tot {{last}} van {{total}} gekoppelde cliënten"
+      },
+      "detail": {
+        "title": "Cliëntfiche",
+        "back": "Terug naar de cliëntenlijst",
+        "unavailableTitle": "Gegevens niet beschikbaar",
+        "unavailableDescription": "Informatie wordt weergegeven zodra de dienst beschikbaar is.",
+        "errorTitle": "De cliëntfiche kan niet worden geladen",
+        "associationConfirmed": "Koppeling bevestigd op {{date}}",
+        "email": "E-mailadres",
+        "phone": "Mobiele telefoon",
+        "address": "Officiële woonplaats",
+        "openCurrentCase": "Huidig dossier openen",
+        "contactEmail": "Contact opnemen via e-mail",
+        "cases": {
+          "title": "Gekoppelde vastgoeddossiers",
+          "description": "Bekijk de dossiers waarvoor uw notariële koppeling formeel werd aanvaard en gevalideerd.",
+          "legalReference": "Juridische ref.: Dossier {{reference}}",
+          "reference": "Dossier nr. {{reference}}",
+          "accepted": "Notariële koppeling aanvaard",
+          "received": "Ontvangen op {{date}}",
+          "validated": "Gevalideerd op {{date}}",
+          "empty": "Geen toegankelijke vastgoeddossiers"
+        },
+        "property": {
+          "floor": "Verdieping {{floor}} van {{total}}",
+          "area": "{{value}} m² woonoppervlakte",
+          "bedrooms": "Slaapkamers: {{value}}",
+          "terrace": "Terras: {{value}} m²",
+          "cadastralIncome": "Netto kadastraal inkomen: {{value}}",
+          "agency": "Vastgoedkantoor",
+          "contactAgency": "Contact opnemen met het kantoor"
+        },
+        "documents": {
+          "title": "Beschikbare bewijsstukken in dit dossier",
+          "downloadAll": "Alle documenten downloaden",
+          "download": "{{name}} downloaden",
+          "addNote": "Een notariële notitie toevoegen",
+          "empty": "Geen bewijsstukken beschikbaar"
+        }
       }
     },
     "accessDenied": {

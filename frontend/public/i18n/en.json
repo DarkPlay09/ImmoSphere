@@ -2889,6 +2889,45 @@
       },
       "pagination": {
         "summary": "Showing {{first}} to {{last}} of {{total}} associated clients"
+      },
+      "detail": {
+        "title": "Client profile",
+        "back": "Back to the client list",
+        "unavailableTitle": "Data unavailable",
+        "unavailableDescription": "Information will be displayed when the service becomes available.",
+        "errorTitle": "Unable to load the client profile",
+        "associationConfirmed": "Association confirmed on {{date}}",
+        "email": "Email address",
+        "phone": "Mobile phone",
+        "address": "Official address",
+        "openCurrentCase": "Open current case",
+        "contactEmail": "Contact by email",
+        "cases": {
+          "title": "Associated property cases",
+          "description": "View the cases for which your notarial association has been formally accepted and validated.",
+          "legalReference": "Legal ref.: Case {{reference}}",
+          "reference": "Case no. {{reference}}",
+          "accepted": "Notarial association accepted",
+          "received": "Received on {{date}}",
+          "validated": "Validated on {{date}}",
+          "empty": "No accessible property cases"
+        },
+        "property": {
+          "floor": "Floor {{floor}} of {{total}}",
+          "area": "{{value}} m² living area",
+          "bedrooms": "Bedrooms: {{value}}",
+          "terrace": "Terrace: {{value}} m²",
+          "cadastralIncome": "Net cadastral income: {{value}}",
+          "agency": "Real estate agency",
+          "contactAgency": "Contact the agency"
+        },
+        "documents": {
+          "title": "Supporting documents available in this case",
+          "downloadAll": "Download all documents",
+          "download": "Download {{name}}",
+          "addNote": "Add a notarial note to the case",
+          "empty": "No supporting documents available"
+        }
       }
     },
     "accessDenied": {

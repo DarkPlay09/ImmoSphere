@@ -250,13 +250,13 @@
                 </span>
               </div>
 
-              <button
-                type="button"
+              <a
                 class="dashboard-button dashboard-button--small"
-                disabled
+                [routerLink]="clientsRoute + '/detail'"
+                [queryParams]="{ client: client.id }"
               >
                 {{ keys + '.clients.view' | translate }}
-              </button>
+              </a>
             </article>
           } @empty {
             <ng-container

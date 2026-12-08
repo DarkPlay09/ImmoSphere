@@ -2893,6 +2893,45 @@
       },
       "pagination": {
         "summary": "Affichage de {{first}} à {{last}} sur {{total}} clients rattachés"
+      },
+      "detail": {
+        "title": "Fiche client",
+        "back": "Retour à la liste des clients",
+        "unavailableTitle": "Données indisponibles",
+        "unavailableDescription": "Les informations seront affichées lorsque le service sera disponible.",
+        "errorTitle": "Impossible de charger la fiche client",
+        "associationConfirmed": "Association confirmée le {{date}}",
+        "email": "Adresse e-mail",
+        "phone": "Téléphone mobile",
+        "address": "Domicile officiel",
+        "openCurrentCase": "Ouvrir le dossier en cours",
+        "contactEmail": "Contacter par e-mail",
+        "cases": {
+          "title": "Dossiers immobiliers associés",
+          "description": "Consultez les dossiers pour lesquels votre association notariée a été formellement acceptée et validée.",
+          "legalReference": "Réf. légale : Dossier {{reference}}",
+          "reference": "Dossier N° {{reference}}",
+          "accepted": "Association notariée acceptée",
+          "received": "Reçu le {{date}}",
+          "validated": "Validé le {{date}}",
+          "empty": "Aucun dossier immobilier accessible"
+        },
+        "property": {
+          "floor": "Étage {{floor}} sur {{total}}",
+          "area": "{{value}} m² habitables",
+          "bedrooms": "Chambres : {{value}}",
+          "terrace": "Terrasse : {{value}} m²",
+          "cadastralIncome": "R.C. net : {{value}}",
+          "agency": "Agence immobilière",
+          "contactAgency": "Contacter l'agence"
+        },
+        "documents": {
+          "title": "Pièces justificatives disponibles dans ce dossier",
+          "downloadAll": "Télécharger toutes les pièces",
+          "download": "Télécharger {{name}}",
+          "addNote": "Ajouter une note d'étude au dossier",
+          "empty": "Aucune pièce justificative disponible"
+        }
       }
     },
     "accessDenied": {
