@@ -13,6 +13,8 @@ $checkbox-border: #767676;
 $radius: 8px;
 $card-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
 $focus-shadow: 0 0 0 2px rgba(82, 20, 83, 0.15);
+// Ombre d'une colonne collée à droite d'un tableau qui défile horizontalement.
+$sticky-column-shadow: -6px 0 8px -6px rgba(42, 19, 42, 0.18);
 
 @mixin label {
   color: $text;
@@ -101,6 +103,35 @@ $focus-shadow: 0 0 0 2px rgba(82, 20, 83, 0.15);
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+}
+
+// Info-bulle d'une action visible mais inactive (I4), placée à gauche du bouton pour rester dans la ligne d'un
+// tableau. Masquée par défaut ; le composant l'affiche au survol et au focus clavier du bouton (`unavailable-tooltip-visible`).
+@mixin unavailable-tooltip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 6px);
+  z-index: 3;
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: $text;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%);
+  transition: opacity 0.12s ease;
+}
+
+@mixin unavailable-tooltip-visible {
+  opacity: 1;
+  visibility: visible;
 }
 
 // Champ préfixé d'une icône de 15 px placée à 14,5 px du bord (maquette).

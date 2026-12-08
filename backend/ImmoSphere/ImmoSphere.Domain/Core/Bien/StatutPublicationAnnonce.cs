@@ -6,5 +6,8 @@ public enum StatutPublicationAnnonce
     Introuvable,
     Incomplete,
     EtatInvalide,
-    RetireeParModeration
+    RetireeParModeration,
+
+    /// <summary>La limite d'annonces publiées de l'abonnement (ou du particulier) est atteinte ou dépassée.</summary>
+    QuotaAtteint
 }

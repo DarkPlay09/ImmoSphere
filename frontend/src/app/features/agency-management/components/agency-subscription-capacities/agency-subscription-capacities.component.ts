@@ -3,7 +3,11 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { pluralKey } from '../../../../shared/avis/utils/avis-format';
 import { AgencySubscription } from '../../models/agency-subscription.model';
-import { SUBSCRIPTION_KEYS, usagePercent } from '../../pages/agency-subscription/agency-subscription-view';
+import {
+  SUBSCRIPTION_KEYS,
+  listingQuotaState,
+  usagePercent,
+} from '../../pages/agency-subscription/agency-subscription-view';
 
 /** Capacités de l'agence (maquette 336:6461) : annonces publiées par rapport à la limite et agents rattachés. */
 @Component({
@@ -18,6 +22,18 @@ export class AgencySubscriptionCapacitiesComponent {
   readonly subscription = input.required<AgencySubscription>();
 
   readonly usagePercent = computed(() => usagePercent(this.subscription()));
+  readonly quotaState = computed(() =>
+    listingQuotaState(this.subscription().publishedListingsCount, this.subscription().listingLimit),
+  );
+  /** Message de limite atteinte ou dépassée ; `null` tant qu'une annonce de plus peut être publiée. */
+  readonly quotaMessageKey = computed(() => {
+    const state = this.quotaState();
+    return state === 'ok' ? null : `${SUBSCRIPTION_KEYS}.listings.${state}`;
+  });
+  /** La barre ne peut pas annoncer plus que son maximum : le dépassement est dit dans le message. */
+  readonly progressValue = computed(() =>
+    Math.min(this.subscription().publishedListingsCount, this.subscription().listingLimit),
+  );
   readonly listingsKey = computed(() =>
     pluralKey(`${SUBSCRIPTION_KEYS}.listings.value`, this.subscription().publishedListingsCount),
   );

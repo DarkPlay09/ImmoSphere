@@ -44,6 +44,10 @@ public class AgenceDto
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Bce { get; init; }
 
+    /// <summary>Année de fondation, omise si l'agence ne l'a pas renseignée.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? FoundedYear { get; init; }
+
     public IReadOnlyList<string> Tags { get; init; } = [];
 
     public AgenceSpecificationsDto Specifications { get; init; } = new();

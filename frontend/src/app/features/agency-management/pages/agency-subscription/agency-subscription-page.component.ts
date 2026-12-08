@@ -94,6 +94,9 @@ export class AgencySubscriptionPageComponent {
     () => this.data()?.subscription?.status ?? null,
   );
 
+  /** Les options de formule n'ont de sens que pour une formule active (masquées sans formule ou après résiliation). */
+  readonly hasActivePlan = computed(() => this.subscriptionStatus() === 'ACTIVE');
+
   /** Formule en cours (active ou résiliée) et ses textes ; `null` sans souscription. */
   readonly plan = computed(() => {
     const plan = this.data()?.subscription;

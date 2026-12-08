@@ -285,12 +285,18 @@
         "year": "Vul een geldig bouwjaar in.",
         "consumption": "Vul een geldig energieverbruik in.",
         "pebFormat": "Het EPC-certificaat moet een PDF-bestand zijn.",
-        "pebSize": "Het EPC-certificaat mag niet groter zijn dan 10 MB."
+        "pebSize": "Het EPC-certificaat mag niet groter zijn dan 10 MB.",
+        "negativeSurface": "De oppervlakte kan niet negatief zijn.",
+        "pebNumberLength": "Het EPC-nummer mag niet langer zijn dan 100 tekens."
       },
       "states": {
         "loading": "Kenmerken laden...",
         "loadError": "De kenmerken van dit concept konden niet worden geladen.",
         "saved": "De kenmerken van het pand zijn opgeslagen."
+      },
+      "errorSummary": {
+        "title": "Corrigeer de volgende velden om verder te gaan:",
+        "item": "{{label}}: {{message}}"
       }
     },
     "presentationStep": {
@@ -417,7 +423,8 @@
         "loading": "Publicatiegegevens laden...",
         "loadError": "De publicatiegegevens konden niet worden geladen.",
         "saved": "De prijs van het pand is opgeslagen.",
-        "publishError": "De advertentie kan nog niet worden gepubliceerd. Controleer de ontbrekende gegevens."
+        "publishError": "De advertentie kan nog niet worden gepubliceerd. Controleer de ontbrekende gegevens.",
+        "quotaReached": "De limiet van {{limit}} gepubliceerde advertenties van uw formule is bereikt. Trek een advertentie in of kies een grotere formule om deze te publiceren; ze blijft bewaard als concept."
       }
     }
   },
@@ -680,6 +687,7 @@
       "ipiNumber": "BIV-erkend nr. {{number}}",
       "federia": "Lid van Federia",
       "bce": "KBO: {{bce}}",
+      "foundedIn": "Opgericht in {{year}}",
       "country": "België",
       "contactAgency": "Kantoor contacteren",
       "address": "Hoofdkantoor & onthaal",
@@ -2197,7 +2205,9 @@
         "valueOne": "{{count}} actief",
         "caption": "Gelijktijdig gepubliceerde zoekertjes",
         "progressLabel": "Gepubliceerde zoekertjes ten opzichte van de limiet van de formule",
-        "usage": "{{count}} van de {{limit}} zoekertjes van uw formule"
+        "usage": "{{count}} van de {{limit}} zoekertjes van uw formule",
+        "full": "Limiet bereikt: met deze formule kunt u geen nieuwe advertentie meer publiceren.",
+        "over": "Limiet overschreden: uw {{count}} gepubliceerde advertenties blijven online, maar uw formule staat er slechts {{limit}} toe. Er kan geen nieuwe advertentie worden gepubliceerd zolang u niet onder de limiet zit of geen grotere formule kiest."
       },
       "team": {
         "label": "Team",
@@ -2255,7 +2265,9 @@
           "paying": "Betaling bezig...",
           "close": "Sluiten",
           "retry": "Betaling opnieuw proberen",
-          "viewStatus": "Status van het abonnement bekijken"
+          "viewStatus": "Status van het abonnement bekijken",
+          "confirmFree": "Abonnement bevestigen",
+          "confirming": "Bezig met bevestigen..."
         },
         "errors": {
           "PLAN_NOT_FOUND": "Deze formule bestaat niet meer.",
@@ -2265,7 +2277,12 @@
           "NO_ACTIVE_SUBSCRIPTION": "Uw kantoor heeft geen actief abonnement meer om te verlengen.",
           "network": "Geen verbinding met de server: controleer de status van uw abonnement voordat u het opnieuw probeert.",
           "failed": "De bewerking kon niet worden voltooid: controleer de status van uw abonnement voordat u het opnieuw probeert."
-        }
+        },
+        "overLimit": {
+          "title": "Deze formule staat minder advertenties toe dan u online hebt",
+          "message": "U hebt {{count}} gepubliceerde advertenties en \"{{plan}}\" staat er {{limit}} toe. Ze blijven online, maar zolang u deze limiet overschrijdt, kunt u geen nieuwe advertentie publiceren."
+        },
+        "freeDescription": "Deze formule is gratis: er is geen betaling nodig. Controleer het overzicht en bevestig."
       }
     },
     "addAgent": {
@@ -2381,8 +2398,8 @@
       "sort": {
         "label": "Advertenties sorteren",
         "RECENTES": "Meest recent",
-        "PRIX_CROISSANT": "Prijs oplopend",
-        "PRIX_DECROISSANT": "Prijs aflopend"
+        "PRIX_CROISSANT": "Prijs oplopend (verkoop, dan verhuur)",
+        "PRIX_DECROISSANT": "Prijs aflopend (verkoop, dan verhuur)"
       },
       "tableLabel": "Advertenties van het agentschap",
       "columns": {
@@ -2577,6 +2594,12 @@
         "slotUnavailable": "Het bijbehorende tijdslot is niet meer beschikbaar.",
         "notFound": "Deze afspraak werd niet gevonden.",
         "action": "Uw beslissing kon niet worden opgeslagen. Probeer opnieuw."
+      },
+      "refuseDialog": {
+        "title": "Deze bezoekaanvraag weigeren?",
+        "description": "De aanvraag van {{client}} voor \"{{property}}\" krijgt de status \"Geweigerd\" en het tijdslot komt opnieuw vrij. Deze actie kan niet ongedaan worden gemaakt.",
+        "confirm": "Aanvraag weigeren",
+        "cancel": "Aanvraag behouden"
       }
     },
     "dashboard": {
@@ -2630,11 +2653,12 @@
           "agent": "Makelaar",
           "actions": "Acties"
         },
-        "moreUnavailable": "Meer acties zijn beschikbaar op de pagina ‘Mijn advertenties’",
+        "moreUnavailable": "Binnenkort beschikbaar",
         "empty": {
           "title": "Nog geen advertenties",
           "description": "Advertenties van de makelaars van uw kantoor verschijnen hier."
-        }
+        },
+        "more": "Meer acties voor \"{{title}}\""
       }
     }
   },

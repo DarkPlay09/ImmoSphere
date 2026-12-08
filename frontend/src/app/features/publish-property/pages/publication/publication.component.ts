@@ -25,6 +25,7 @@ import {
   PublishPropertyApiService,
   UpdatePropertyDraftRequest,
 } from '../../data-access/publish-property-api.service';
+import { advertisementQuotaLimit } from '../../data-access/advertisement-quota';
 
 @Component({
   selector: 'app-publish-property-publication',
@@ -51,6 +52,8 @@ export class PublicationComponent implements OnInit {
   readonly saveSucceeded = signal(false);
   readonly submitError = signal(false);
   readonly publicationError = signal(false);
+  /** Limite de la formule atteinte à la publication (I2) ; `null` sinon. */
+  readonly quotaLimit = signal<number | null>(null);
   readonly published = signal(false);
   readonly completeness = signal<PropertyDraftCompleteness | null>(null);
 
@@ -189,6 +192,7 @@ export class PublicationComponent implements OnInit {
     this.saveSucceeded.set(false);
     this.submitError.set(false);
     this.publicationError.set(false);
+    this.quotaLimit.set(null);
 
     this.publishApi
       .updateDraft(id, request)
@@ -224,7 +228,10 @@ export class PublicationComponent implements OnInit {
         },
         error: (error: HttpErrorResponse) => {
           const missing = error.error?.champsManquants;
-          if (Array.isArray(missing)) {
+          const limit = advertisementQuotaLimit(error);
+          if (limit !== null) {
+            this.quotaLimit.set(limit);
+          } else if (Array.isArray(missing)) {
             this.completeness.set({ estComplet: false, champsManquants: missing });
             this.publicationError.set(true);
           } else if (publishAfterSave) {

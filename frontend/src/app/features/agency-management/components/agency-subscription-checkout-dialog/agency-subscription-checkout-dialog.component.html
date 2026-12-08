@@ -9,7 +9,7 @@
     {{ 'agencyManagement.subscription.plansDialog.eyebrow' | translate }}
   </span>
   <p modal-description class="checkout-dialog__description">
-    {{ (keys() + '.description') | translate }}
+    {{ descriptionKey() | translate }}
   </p>
 
   <div class="checkout-dialog__body" aria-live="polite" [attr.aria-busy]="step() === 'loading' || processing()">
@@ -41,6 +41,15 @@
       @default {
         @if (offer(); as offer) {
           <app-agency-subscription-summary [offer]="offer" />
+        }
+        @if (overLimitParams(); as params) {
+          <app-alert
+            class="checkout-dialog__over-limit"
+            titleKey="agencyManagement.subscription.checkout.overLimit.title"
+            messageKey="agencyManagement.subscription.checkout.overLimit.message"
+            [messageParams]="params"
+            tone="warning"
+          />
         }
         @if (step() === 'payment') {
           <section class="checkout-dialog__simulation" aria-labelledby="checkout-simulation-title">
@@ -84,16 +93,28 @@
   <div modal-footer class="checkout-dialog__actions" data-modal-initial-focus>
     @switch (step()) {
       @case ('summary') {
-        <button type="button" class="checkout-dialog__button checkout-dialog__button--secondary" (click)="close()">
+        <button
+          type="button"
+          class="checkout-dialog__button checkout-dialog__button--secondary"
+          [disabled]="processing()"
+          (click)="close()"
+        >
           {{ 'agencyManagement.subscription.checkout.actions.cancel' | translate }}
         </button>
         <button
           #primaryAction
           type="button"
           class="checkout-dialog__button checkout-dialog__button--primary"
-          (click)="goToPayment()"
+          [attr.aria-disabled]="processing()"
+          (click)="continueFromSummary()"
         >
-          {{ 'agencyManagement.subscription.checkout.actions.continue' | translate }}
+          @if (!isFree()) {
+            {{ 'agencyManagement.subscription.checkout.actions.continue' | translate }}
+          } @else if (processing()) {
+            {{ 'agencyManagement.subscription.checkout.actions.confirming' | translate }}
+          } @else {
+            {{ 'agencyManagement.subscription.checkout.actions.confirmFree' | translate }}
+          }
         </button>
       }
       @case ('payment') {

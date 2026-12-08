@@ -35,7 +35,7 @@ import {
   subscribeOffer,
   todayIso,
 } from '../../pages/agency-subscription/agency-subscription-checkout';
-import { formatPlanDate } from '../../pages/agency-subscription/agency-subscription-view';
+import { formatPlanDate, listingQuotaState } from '../../pages/agency-subscription/agency-subscription-view';
 import { AgencySubscriptionSummaryComponent } from '../agency-subscription-summary/agency-subscription-summary.component';
 
 /** Étapes du parcours : récapitulatif, paiement simulé, puis succès, refus (6a), conflit ou erreur technique (6b). */
@@ -71,6 +71,8 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
   /** Souscription active à prolonger (renouvellement). */
   readonly currentPlan = input<AgencySubscriptionPlan | null>(null);
   readonly paymentSimulationEnabled = input(false);
+  /** Annonces actuellement publiées par l'agence, comparées à la limite de la formule choisie (I2). */
+  readonly publishedListingsCount = input(0);
 
   readonly completed = output<AgencySubscription>();
   readonly closed = output<CheckoutCloseResult>();
@@ -101,6 +103,25 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
     return current && plan ? renewOffer(current, plan) : null;
   });
 
+  /** Formule à 0 € (I3) : aucune étape de paiement, la souscription se confirme depuis le récapitulatif. */
+  readonly isFree = computed(() => this.offer()?.price === 0);
+
+  readonly descriptionKey = computed(() =>
+    this.isFree() ? `${CHECKOUT_KEYS}.freeDescription` : `${this.keys()}.description`,
+  );
+
+  /**
+   * Avertissement sans blocage : la formule choisie compte moins d'annonces que l'agence n'en a en ligne. Les
+   * annonces restent publiées, mais aucune nouvelle ne pourra l'être. `null` si la formule suffit.
+   */
+  readonly overLimitParams = computed(() => {
+    const plan = this.mode() === 'subscribe' ? this.plan() : null;
+    const count = this.publishedListingsCount();
+    return plan && listingQuotaState(count, plan.listingLimit) === 'over'
+      ? { count, limit: plan.listingLimit, plan: plan.name }
+      : null;
+  });
+
   /** Dates confirmées par le serveur pour le message de succès. */
   readonly successParams = computed(() => {
     const subscription = this.result()?.subscription;
@@ -117,6 +138,18 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
       this.loadCurrentPlan();
     } else if (this.offer() === null) {
       this.fail('conflict', `${CHECKOUT_KEYS}.errors.PLAN_NOT_SUBSCRIBABLE`);
+    }
+  }
+
+  /** Action principale du récapitulatif : paiement simulé, ou confirmation directe d'une formule gratuite. */
+  continueFromSummary(): void {
+    if (this.processing() || this.step() !== 'summary') {
+      return;
+    }
+    if (this.isFree()) {
+      this.submit(false);
+    } else {
+      this.goToPayment();
     }
   }
 
@@ -140,13 +173,26 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
 
   /** Demande le paiement (simulé) puis l'activation ou la prolongation au serveur. */
   confirmPayment(): void {
-    const offer = this.offer();
-    if (this.processing() || this.step() !== 'payment' || !offer) {
+    if (this.processing() || this.step() !== 'payment') {
+      return;
+    }
+    this.submit(this.simulationAvailable() && this.simulateDecline());
+  }
+
+  close(): void {
+    if (this.processing()) {
+      return;
+    }
+    const step = this.step();
+    this.closed.emit(step === 'conflict' || step === 'error' ? 'refresh' : 'unchanged');
+  }
+
+  private submit(simulateDecline: boolean): void {
+    if (!this.offer()) {
       return;
     }
 
     this.processing.set(true);
-    const simulateDecline = this.simulationAvailable() && this.simulateDecline();
     const plan = this.plan();
     const request$ =
       this.mode() === 'subscribe' && plan
@@ -161,14 +207,6 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
         this.fail(failure.kind, failure.key);
       },
     });
-  }
-
-  close(): void {
-    if (this.processing()) {
-      return;
-    }
-    const step = this.step();
-    this.closed.emit(step === 'conflict' || step === 'error' ? 'refresh' : 'unchanged');
   }
 
   private loadCurrentPlan(): void {

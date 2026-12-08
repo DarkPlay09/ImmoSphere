@@ -11,6 +11,7 @@ import { AgencyAppointmentDrawerComponent } from '../../components/agency-appoin
 import { AgencyAppointmentRequestCardComponent } from '../../components/agency-appointment-request-card/agency-appointment-request-card.component';
 import { AgencyAppointmentRowComponent } from '../../components/agency-appointment-row/agency-appointment-row.component';
 import { AgencyAppointmentsFiltersComponent } from '../../components/agency-appointments-filters/agency-appointments-filters.component';
+import { AgencyRefuseAppointmentDialogComponent } from '../../components/agency-refuse-appointment-dialog/agency-refuse-appointment-dialog.component';
 import {
   AGENCY_APPOINTMENTS_PAGE_SIZE,
   AGENCY_APPOINTMENTS_PENDING_LIMIT,
@@ -74,6 +75,7 @@ const NO_COUNTS: AgencyAppointmentsCounts = {
     AgencyAppointmentRequestCardComponent,
     AgencyAppointmentRowComponent,
     AgencyAppointmentDrawerComponent,
+    AgencyRefuseAppointmentDialogComponent,
   ],
   templateUrl: './agency-appointments-page.component.html',
   styleUrl: './agency-appointments-page.component.scss',
@@ -109,6 +111,8 @@ export class AgencyAppointmentsPageComponent {
   readonly actionBusyId = signal<number | null>(null);
   readonly actionSuccessKey = signal<string | null>(null);
   readonly actionErrorKey = signal<string | null>(null);
+  /** Demande dont le refus attend la confirmation du gestionnaire (I1). */
+  readonly refusalCandidate = signal<AgencyAppointmentItem | null>(null);
 
   readonly pendingItems = computed(() => this.loaded()?.pendingItems ?? []);
   readonly tableItems = computed(() => this.loaded()?.tablePage.items ?? []);
@@ -198,7 +202,15 @@ export class AgencyAppointmentsPageComponent {
     this.treatAppointment(appointment, true);
   }
 
+  /** Le refus est définitif : il est d'abord confirmé dans une fenêtre (I1). */
   onRefuseAppointment(appointment: AgencyAppointmentItem): void {
+    if (this.actionBusyId() === null && canTreatAppointment(appointment)) {
+      this.refusalCandidate.set(appointment);
+    }
+  }
+
+  onRefusalConfirmed(appointment: AgencyAppointmentItem): void {
+    this.refusalCandidate.set(null);
     this.treatAppointment(appointment, false);
   }
 

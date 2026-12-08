@@ -289,12 +289,18 @@
         "year": "Saisissez une année de construction valide.",
         "consumption": "Saisissez une consommation énergétique valide.",
         "pebFormat": "Le certificat PEB doit être un fichier PDF.",
-        "pebSize": "Le certificat PEB ne peut pas dépasser 10 Mo."
+        "pebSize": "Le certificat PEB ne peut pas dépasser 10 Mo.",
+        "negativeSurface": "La surface ne peut pas être négative.",
+        "pebNumberLength": "Le numéro PEB ne peut pas dépasser 100 caractères."
       },
       "states": {
         "loading": "Chargement des caractéristiques...",
         "loadError": "Impossible de charger les caractéristiques de ce brouillon.",
         "saved": "Les caractéristiques du bien ont bien été enregistrées."
+      },
+      "errorSummary": {
+        "title": "Corrigez les champs suivants pour continuer :",
+        "item": "{{label}} : {{message}}"
       }
     },
     "presentationStep": {
@@ -421,7 +427,8 @@
         "loading": "Chargement de la publication...",
         "loadError": "Impossible de charger les informations de publication.",
         "saved": "Le prix du bien a bien été enregistré.",
-        "publishError": "L'annonce ne peut pas encore être publiée. Vérifiez les informations manquantes."
+        "publishError": "L'annonce ne peut pas encore être publiée. Vérifiez les informations manquantes.",
+        "quotaReached": "La limite de {{limit}} annonces publiées de votre formule est atteinte. Retirez une annonce ou choisissez une formule plus grande pour publier celle-ci ; elle reste enregistrée en brouillon."
       }
     }
   },
@@ -685,6 +692,7 @@
       "ipiNumber": "Agréée IPI N° {{number}}",
       "federia": "Membre Federia",
       "bce": "BCE : {{bce}}",
+      "foundedIn": "Fondée en {{year}}",
       "country": "Belgique",
       "contactAgency": "Contacter l’agence",
       "address": "Siège & accueil",
@@ -2201,7 +2209,9 @@
         "valueOne": "{{count}} active",
         "caption": "Annonces publiées simultanées",
         "progressLabel": "Annonces publiées par rapport à la limite de la formule",
-        "usage": "{{count}} sur {{limit}} annonces de votre formule"
+        "usage": "{{count}} sur {{limit}} annonces de votre formule",
+        "full": "Limite atteinte : vous ne pouvez plus publier de nouvelle annonce avec cette formule.",
+        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais votre formule n’en autorise que {{limit}}. Aucune nouvelle annonce ne peut être publiée tant que vous n’êtes pas repassé sous la limite ou n’avez pas choisi une formule plus grande."
       },
       "team": {
         "label": "Équipe",
@@ -2259,7 +2269,9 @@
           "paying": "Paiement en cours...",
           "close": "Fermer",
           "retry": "Réessayer le paiement",
-          "viewStatus": "Voir l’état de l’abonnement"
+          "viewStatus": "Voir l’état de l’abonnement",
+          "confirmFree": "Confirmer la souscription",
+          "confirming": "Confirmation en cours..."
         },
         "errors": {
           "PLAN_NOT_FOUND": "Cette formule n’existe plus.",
@@ -2269,7 +2281,12 @@
           "NO_ACTIVE_SUBSCRIPTION": "Votre agence n’a plus d’abonnement actif à renouveler.",
           "network": "Connexion au serveur impossible : vérifiez l’état de votre abonnement avant de réessayer.",
           "failed": "L’opération n’a pas pu aboutir : vérifiez l’état de votre abonnement avant de réessayer."
-        }
+        },
+        "overLimit": {
+          "title": "Cette formule compte moins d’annonces que vous n’en avez en ligne",
+          "message": "Vous avez {{count}} annonces publiées et « {{plan}} » en autorise {{limit}}. Elles resteront en ligne, mais vous ne pourrez plus publier de nouvelle annonce tant que vous dépasserez cette limite."
+        },
+        "freeDescription": "Cette formule est gratuite : aucun paiement n’est demandé. Vérifiez le récapitulatif puis confirmez."
       }
     },
     "addAgent": {
@@ -2385,8 +2402,8 @@
       "sort": {
         "label": "Trier les annonces",
         "RECENTES": "Plus récentes",
-        "PRIX_CROISSANT": "Prix croissant",
-        "PRIX_DECROISSANT": "Prix décroissant"
+        "PRIX_CROISSANT": "Prix croissant (ventes, puis locations)",
+        "PRIX_DECROISSANT": "Prix décroissant (ventes, puis locations)"
       },
       "tableLabel": "Annonces de l’agence",
       "columns": {
@@ -2581,6 +2598,12 @@
         "slotUnavailable": "Le créneau associé n’est plus disponible.",
         "notFound": "Ce rendez-vous est introuvable.",
         "action": "Impossible d’enregistrer votre décision. Réessayez."
+      },
+      "refuseDialog": {
+        "title": "Refuser cette demande de visite ?",
+        "description": "La demande de {{client}} pour « {{property}} » passera à l’état « Refusé » et le créneau de disponibilité sera libéré. Cette action ne peut pas être annulée.",
+        "confirm": "Refuser la demande",
+        "cancel": "Garder la demande"
       }
     },
     "dashboard": {
@@ -2634,11 +2657,12 @@
           "agent": "Agent",
           "actions": "Actions"
         },
-        "moreUnavailable": "Autres actions disponibles depuis la page « Mes annonces »",
+        "moreUnavailable": "Bientôt disponible",
         "empty": {
           "title": "Aucune annonce pour le moment",
           "description": "Les annonces créées par les agents de votre agence apparaîtront ici."
-        }
+        },
+        "more": "Autres actions pour « {{title}} »"
       }
     }
   },

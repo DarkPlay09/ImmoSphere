@@ -116,6 +116,20 @@ describe('AgencyListingsPageComponent', () => {
     expect(rows()[1].textContent).toContain('agencyManagement.listings.perMonth');
   });
 
+  // B6 : « Gérer » reste visible quand le tableau défile horizontalement.
+  it('colle la colonne « Actions » à droite, en-tête et lignes', async () => {
+    await open();
+
+    const header = element().querySelector<HTMLElement>('.agency-listings__th--end')!;
+    const cells = Array.from(element().querySelectorAll<HTMLElement>('.listing-row__cell--end'));
+    expect(cells).toHaveLength(2);
+    for (const cell of [header, ...cells]) {
+      expect(getComputedStyle(cell).position).toBe('sticky');
+      expect(getComputedStyle(cell).right).toBe('0px');
+    }
+    expect(element().querySelector('.agency-listings__col--property')?.getAttribute('style')).toBeNull();
+  });
+
   it('applique le filtre par agent reçu dans l’adresse (lien de la page Équipe)', async () => {
     await open('/agency/properties?agent=11');
 

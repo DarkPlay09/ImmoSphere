@@ -83,6 +83,19 @@ export function isCancelConflict(error: unknown): boolean {
   return code !== null && CANCEL_CONFLICT_CODES.has(code);
 }
 
+/**
+ * Position des annonces publiées par rapport à la limite (I2) : `full` quand plus aucune publication n'est permise,
+ * `over` quand la limite est dépassée (formule plus petite choisie alors que des annonces étaient en ligne).
+ */
+export type ListingQuotaState = 'ok' | 'full' | 'over';
+
+export function listingQuotaState(publishedListingsCount: number, listingLimit: number): ListingQuotaState {
+  if (listingLimit <= 0 || publishedListingsCount < listingLimit) {
+    return 'ok';
+  }
+  return publishedListingsCount === listingLimit ? 'full' : 'over';
+}
+
 /** Part de la limite d'annonces utilisée, de 0 à 100 (barre de progression). */
 export function usagePercent({ publishedListingsCount, listingLimit }: AgencySubscription): number {
   if (listingLimit <= 0) {

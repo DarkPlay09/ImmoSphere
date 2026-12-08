@@ -285,12 +285,18 @@
         "year": "Enter a valid year of construction.",
         "consumption": "Enter a valid energy consumption.",
         "pebFormat": "The EPC certificate must be a PDF file.",
-        "pebSize": "The EPC certificate cannot exceed 10 MB."
+        "pebSize": "The EPC certificate cannot exceed 10 MB.",
+        "negativeSurface": "The area cannot be negative.",
+        "pebNumberLength": "The EPC number cannot exceed 100 characters."
       },
       "states": {
         "loading": "Loading property features...",
         "loadError": "Unable to load this draft's features.",
         "saved": "The property features have been saved."
+      },
+      "errorSummary": {
+        "title": "Correct the following fields to continue:",
+        "item": "{{label}}: {{message}}"
       }
     },
     "presentationStep": {
@@ -417,7 +423,8 @@
         "loading": "Loading publication details...",
         "loadError": "Unable to load publication details.",
         "saved": "The property price has been saved.",
-        "publishError": "The listing cannot be published yet. Check the missing information."
+        "publishError": "The listing cannot be published yet. Check the missing information.",
+        "quotaReached": "Your plan's limit of {{limit}} published listings has been reached. Withdraw a listing or choose a larger plan to publish this one; it remains saved as a draft."
       }
     }
   },
@@ -681,6 +688,7 @@
       "ipiNumber": "IPI licence No. {{number}}",
       "federia": "Federia member",
       "bce": "CBE: {{bce}}",
+      "foundedIn": "Founded in {{year}}",
       "country": "Belgium",
       "contactAgency": "Contact the agency",
       "address": "Head office & reception",
@@ -2197,7 +2205,9 @@
         "valueOne": "{{count}} active",
         "caption": "Listings published at the same time",
         "progressLabel": "Published listings compared with the plan limit",
-        "usage": "{{count}} of the {{limit}} listings in your plan"
+        "usage": "{{count}} of the {{limit}} listings in your plan",
+        "full": "Limit reached: you cannot publish any new listing with this plan.",
+        "over": "Limit exceeded: your {{count}} published listings stay online, but your plan only allows {{limit}}. No new listing can be published until you are back under the limit or choose a larger plan."
       },
       "team": {
         "label": "Team",
@@ -2255,7 +2265,9 @@
           "paying": "Processing payment...",
           "close": "Close",
           "retry": "Retry payment",
-          "viewStatus": "View subscription status"
+          "viewStatus": "View subscription status",
+          "confirmFree": "Confirm subscription",
+          "confirming": "Confirming..."
         },
         "errors": {
           "PLAN_NOT_FOUND": "This plan no longer exists.",
@@ -2265,7 +2277,12 @@
           "NO_ACTIVE_SUBSCRIPTION": "Your agency no longer has an active subscription to renew.",
           "network": "Unable to reach the server: check your subscription status before trying again.",
           "failed": "The operation could not be completed: check your subscription status before trying again."
-        }
+        },
+        "overLimit": {
+          "title": "This plan allows fewer listings than you have online",
+          "message": "You have {{count}} published listings and \"{{plan}}\" allows {{limit}}. They will stay online, but you will not be able to publish new listings while you exceed this limit."
+        },
+        "freeDescription": "This plan is free: no payment is required. Check the summary, then confirm."
       }
     },
     "addAgent": {
@@ -2381,8 +2398,8 @@
       "sort": {
         "label": "Sort listings",
         "RECENTES": "Most recent",
-        "PRIX_CROISSANT": "Price ascending",
-        "PRIX_DECROISSANT": "Price descending"
+        "PRIX_CROISSANT": "Price: low to high (sales, then rentals)",
+        "PRIX_DECROISSANT": "Price: high to low (sales, then rentals)"
       },
       "tableLabel": "Agency listings",
       "columns": {
@@ -2577,6 +2594,12 @@
         "slotUnavailable": "The associated time slot is no longer available.",
         "notFound": "This appointment could not be found.",
         "action": "Unable to save your decision. Please try again."
+      },
+      "refuseDialog": {
+        "title": "Refuse this visit request?",
+        "description": "The request from {{client}} for \"{{property}}\" will move to \"Refused\" status and the availability slot will be released. This action cannot be undone.",
+        "confirm": "Refuse request",
+        "cancel": "Keep request"
       }
     },
     "dashboard": {
@@ -2630,11 +2653,12 @@
           "agent": "Agent",
           "actions": "Actions"
         },
-        "moreUnavailable": "More actions are available on the “My listings” page",
+        "moreUnavailable": "Coming soon",
         "empty": {
           "title": "No listings yet",
           "description": "Listings created by your agency’s agents will appear here."
-        }
+        },
+        "more": "More actions for \"{{title}}\""
       }
     }
   },

@@ -119,6 +119,43 @@ public sealed class GestionAgenceServiceTest
     }
 
     [TestMethod]
+    public async Task EmptyFoundingYearShouldBeAcceptedBecauseItIsOptional()
+    {
+        var modification = Modification();
+        modification.AnneeFondation = null;
+
+        var profil = await _service.UpdateProfilAsync(Gestionnaire, modification, CancellationToken.None);
+
+        Assert.AreEqual(AgenceId, _repository.UpdatedAgenceId);
+        Assert.IsNull(profil.AnneeFondation);
+    }
+
+    [TestMethod]
+    [DataRow(ReferentielGestionAgence.AnneeFondationMin)]
+    [DataRow(2026)]
+    public async Task FoundingYearWithinBoundsShouldBeAccepted(int annee)
+    {
+        var modification = Modification();
+        modification.AnneeFondation = annee;
+
+        var profil = await _service.UpdateProfilAsync(Gestionnaire, modification, CancellationToken.None);
+
+        Assert.AreEqual(annee, profil.AnneeFondation);
+    }
+
+    [TestMethod]
+    public async Task FoundingYearBeforeTheMinimumShouldBeRefused()
+    {
+        var modification = Modification();
+        modification.AnneeFondation = ReferentielGestionAgence.AnneeFondationMin - 1;
+
+        var exception = await Assert.ThrowsExactlyAsync<ProfilAgenceInvalideException>(
+            () => _service.UpdateProfilAsync(Gestionnaire, modification, CancellationToken.None));
+
+        Assert.AreEqual(RegleProfilAgence.AnneeFondationInvalide, exception.Regle);
+    }
+
+    [TestMethod]
     public async Task UnknownClosedListValueShouldBeRefused()
     {
         var modification = Modification();
@@ -188,6 +225,7 @@ public sealed class GestionAgenceServiceTest
                 NumeroIpi = actuel.NumeroIpi,
                 Logo = actuel.Logo,
                 Nom = modification.Nom,
+                AnneeFondation = modification.AnneeFondation,
                 Perimetres = modification.Perimetres,
             };
             return Task.FromResult(true);

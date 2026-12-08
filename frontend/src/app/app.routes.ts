@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { agencyManagerGuard } from './features/agency-management/guards/agency-manager.guard';
+import { authenticatedGuard } from './features/auth/guards/authenticated.guard';
 
 import { isDevMode } from '@angular/core';
 
@@ -189,6 +190,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien',
+        canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/property-type/property-type.component').then(
             (m) => m.PropertyTypeComponent,
@@ -196,6 +198,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien/:id/localisation',
+        canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/location/location.component').then(
             (m) => m.LocationComponent,
@@ -203,6 +206,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien/:id/caracteristiques',
+        canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/characteristics/characteristics.component').then(
             (m) => m.CharacteristicsComponent,
@@ -210,6 +214,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien/:id/presentation',
+        canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/presentation/presentation.component').then(
             (m) => m.PresentationComponent,
@@ -217,6 +222,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien/:id/publication',
+        canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/publication/publication.component').then(
             (m) => m.PublicationComponent,

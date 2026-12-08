@@ -91,7 +91,10 @@ public sealed class SouscriptionAgenceService : ISouscriptionAgenceService
             ? (prix, duree)
             : throw new FormuleNonSouscriptibleException();
 
-    /// <summary>Demande le paiement et journalise son issue (agence, formule, opération), sans aucune donnée personnelle.</summary>
+    /// <summary>
+    /// Demande le paiement et journalise son issue (agence, formule, opération), sans aucune donnée personnelle.
+    /// Une formule gratuite n'a rien à payer : la passerelle n'est pas appelée, un refus simulé est donc ignoré (I3).
+    /// </summary>
     private async Task PayerAsync(
         int agenceId,
         int formuleId,
@@ -100,6 +103,16 @@ public sealed class SouscriptionAgenceService : ISouscriptionAgenceService
         SimulationPaiement simulation,
         CancellationToken cancellationToken)
     {
+        if (prix == 0)
+        {
+            _logger.LogInformation(
+                "Abonnement gratuit {Operation} sans paiement : agence {AgenceId}, formule {FormuleId}",
+                operation,
+                agenceId,
+                formuleId);
+            return;
+        }
+
         string reference = $"{operation}-AGENCE-{agenceId}-FORMULE-{formuleId}-{AujourdHui():yyyyMMdd}";
         var resultat = await _passerelle.DemanderPaiementAsync(new DemandePaiement(prix, reference, simulation), cancellationToken);
 

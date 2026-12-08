@@ -15,6 +15,7 @@ import {
   cancelErrorKey,
   commitmentText,
   formatPlanDate,
+  listingQuotaState,
   planDurationText,
   renewalText,
   usagePercent,
@@ -102,12 +103,45 @@ describe('AgencySubscriptionPageComponent', () => {
     expect(element().textContent).toContain('agencyManagement.subscription.team.value');
   });
 
-  it('garde « Modifier les options de formule » visible mais inactif', async () => {
+  it('signale une limite dépassée : barre pleine en alerte, valeur bornée et message explicatif (I2)', async () => {
+    api.getSubscription.mockReturnValue(of({ ...SUBSCRIPTION, publishedListingsCount: 7, listingLimit: 5 }));
+    await render();
+    const progress = element().querySelector<HTMLElement>('[role="progressbar"]')!;
+
+    expect(progress.getAttribute('aria-valuenow')).toBe('5');
+    expect(progress.querySelector('.subscription-capacities__progress-fill--over')).not.toBeNull();
+    expect(element().querySelector('.subscription-capacities__quota-message--over')?.textContent).toContain(
+      'agencyManagement.subscription.listings.over',
+    );
+  });
+
+  it('n’affiche aucun message de limite tant qu’une annonce de plus peut être publiée', async () => {
+    await render();
+
+    expect(element().querySelector('.subscription-capacities__quota-message')).toBeNull();
+  });
+
+  it('garde « Modifier les options de formule » inactif avec une explication visible (I4)', async () => {
     await render();
     const optionsButton = element().querySelector<HTMLButtonElement>('.agency-subscription__plan-action button')!;
+    const hint = element().querySelector('#agency-subscription-options-unavailable');
 
     expect(optionsButton.getAttribute('aria-disabled')).toBe('true');
     expect(optionsButton.getAttribute('aria-describedby')).toBe('agency-subscription-options-unavailable');
+    expect(hint?.classList).toContain('agency-subscription__plan-action-hint');
+    expect(hint?.textContent).toContain('agencyManagement.subscription.actions.unavailable');
+  });
+
+  it('masque « Modifier les options de formule » sans formule active ou après une résiliation (I4)', async () => {
+    api.getSubscription.mockReturnValue(of(CANCELLED_SUBSCRIPTION));
+    await render();
+    expect(element().querySelector('.agency-subscription__plan-action')).toBeNull();
+
+    fixture.destroy();
+    api.getSubscription.mockReturnValue(of({ ...SUBSCRIPTION, subscription: null }));
+    fixture = TestBed.createComponent(AgencySubscriptionPageComponent);
+    await render();
+    expect(element().querySelector('.agency-subscription__plan-action')).toBeNull();
   });
 
   it('ouvre le catalogue des formules et repère la formule actuelle', async () => {
@@ -306,6 +340,13 @@ describe('agency-subscription-view', () => {
     expect(cancelErrorKey(new HttpErrorResponse({ status: 0 }))).toBe(
       'agencyManagement.subscription.cancelDialog.errors.network',
     );
+  });
+
+  it('situe les annonces publiées par rapport à la limite', () => {
+    expect(listingQuotaState(4, 5)).toBe('ok');
+    expect(listingQuotaState(5, 5)).toBe('full');
+    expect(listingQuotaState(7, 5)).toBe('over');
+    expect(listingQuotaState(3, 0)).toBe('ok');
   });
 
   it('borne la part utilisée de la limite entre 0 et 100', () => {

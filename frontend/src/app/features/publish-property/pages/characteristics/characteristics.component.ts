@@ -2,11 +2,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   OnInit,
+  computed,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -19,6 +22,8 @@ import {
   PublishPropertyApiService,
   UpdatePropertyDraftRequest,
 } from '../../data-access/publish-property-api.service';
+import { focusControl, focusFirstInvalidField, invalidFields } from '../../utils/invalid-fields';
+import { CHARACTERISTICS_VALIDATED_FIELDS } from './characteristics-fields';
 
 const MAX_PEB_FILE_SIZE = 10 * 1024 * 1024;
 
@@ -71,6 +76,9 @@ export class CharacteristicsComponent implements OnInit {
   readonly fileErrorKey = signal<string | null>(null);
 
   private readonly draft = signal<PropertyDraftDetail | null>(null);
+  private readonly formElement = viewChild<ElementRef<HTMLFormElement>>('formElement');
+  /** Résumé d'erreurs affiché après une tentative d'envoi invalide, puis tenu à jour pendant la correction. */
+  private readonly showErrorSummary = signal(false);
   private draftId: number | null = null;
 
   readonly form = this.formBuilder.group({
@@ -110,8 +118,23 @@ export class CharacteristicsComponent implements OnInit {
     numeroPeb: ['', Validators.maxLength(100)],
   });
 
+  private readonly formStatus = toSignal(this.form.statusChanges, { initialValue: this.form.status });
+
+  readonly errorSummary = computed(() => {
+    this.formStatus();
+    return this.showErrorSummary() ? invalidFields(this.form.controls, CHARACTERISTICS_VALIDATED_FIELDS) : [];
+  });
+
   ngOnInit(): void {
     this.loadDraft();
+  }
+
+  /** Lien du résumé d'erreurs : amène au champ concerné. */
+  focusField(controlName: string): void {
+    const form = this.formElement()?.nativeElement;
+    if (form) {
+      focusControl(form, controlName);
+    }
   }
 
   loadDraft(): void {
@@ -251,10 +274,15 @@ export class CharacteristicsComponent implements OnInit {
     const id = this.draftId;
 
     this.form.markAllAsTouched();
-    if (draft === null || id === null || this.form.invalid || this.saving()) {
+    if (this.form.invalid) {
+      this.revealInvalidFields();
+      return;
+    }
+    if (draft === null || id === null || this.saving()) {
       return;
     }
 
+    this.showErrorSummary.set(false);
     const updateRequest = this.toUpdateRequest(draft);
     const selectedFile = this.selectedPebFile();
     this.saving.set(true);
@@ -300,6 +328,15 @@ export class CharacteristicsComponent implements OnInit {
     return `publishProperty.featuresStep.equipments.items.${key}`;
   }
 
+  /** I7 : résumé en haut du formulaire, puis défilement et focus sur le premier champ en erreur. */
+  private revealInvalidFields(): void {
+    this.showErrorSummary.set(true);
+    const form = this.formElement()?.nativeElement;
+    if (form) {
+      focusFirstInvalidField(form, this.form.controls);
+    }
+  }
+
   private resetSaveState(): void {
     this.saveSucceeded.set(false);
     this.submitError.set(false);
@@ -314,34 +351,8 @@ export class CharacteristicsComponent implements OnInit {
       ...persistedValues
     } = draft;
 
-    return {
-      ...persistedValues,
-      surfaceHabitable: values.surfaceHabitable,
-      surfaceTerrain: values.surfaceTerrain,
-      surfaceTerrasse: values.surfaceTerrasse,
-      surfaceJardin: values.surfaceJardin,
-      nombreChambres: values.nombreChambres,
-      nombreSallesDeBain: values.nombreSallesDeBain,
-      nombreToilettes: values.nombreToilettes,
-      nombreEtages: values.nombreEtages,
-      etage: values.etage,
-      garage: values.garage,
-      parking: values.parking,
-      jardin: values.jardin,
-      terrasse: values.terrasse,
-      balcon: values.balcon,
-      cave: values.cave,
-      grenier: values.grenier,
-      ascenseur: values.ascenseur,
-      piscine: values.piscine,
-      cheminee: values.cheminee,
-      anneeConstruction: values.anneeConstruction,
-      etatId: values.etatId,
-      typeChauffageId: values.typeChauffageId,
-      pebBienId: values.pebBienId,
-      consommationEnergie: values.consommationEnergie,
-      numeroPeb: (values.numeroPeb ?? '').trim() || null,
-    };
+    // Les contrôles du formulaire portent les noms des champs de la requête.
+    return { ...persistedValues, ...values, numeroPeb: (values.numeroPeb ?? '').trim() || null };
   }
 
   private fileNameFromPath(path: string | null | undefined): string | null {
