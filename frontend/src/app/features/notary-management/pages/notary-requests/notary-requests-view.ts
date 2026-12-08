@@ -6,6 +6,8 @@ import type {
   NotaryRequestListItem,
 } from '../../models/notary-requests.model';
 
+import { normalizeNotarySearch } from '../../utils/notary-search.util';
+
 import type { UiTone } from '../../../../shared/ui/ui-tone.model';
 
 // ==========================================
@@ -129,14 +131,8 @@ export function notaryRequestTabs(counts: NotaryRequestCounts | null): NotaryReq
 // NORMALISATION DE LA RECHERCHE
 // ==========================================
 
-export function normalizeRequestSearch(value: string): string {
-  return value
-    .normalize('NFD')
-    .replace(/\p{Diacritic}/gu, '')
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, ' ');
-}
+export const normalizeRequestSearch =
+  normalizeNotarySearch;
 
 // ==========================================
 // CHAMPS DE RECHERCHE
