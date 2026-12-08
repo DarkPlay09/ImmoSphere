@@ -171,6 +171,12 @@
       "saveError": "Impossible d'enregistrer le brouillon. Vérifiez votre connexion et votre session."
     },
     "locationStep": {
+      "streetSuggestions": {
+        "label": "Suggestions de rues",
+        "chargement": "Recherche de rues en cours…",
+        "resultats": "Aucune rue trouvée.",
+        "indisponible": "Les suggestions sont temporairement indisponibles."
+      },
       "eyebrow": "ÉTAPE 02 · LOCALISATION & GÉOLOCALISATION",
       "title": "Où se situe votre bien ?",
       "subtitle": "Renseignez l'adresse du bien afin de le localiser précisément et de synchroniser les référentiels cadastraux belges.",

@@ -192,6 +192,44 @@
   grid-column: span 1;
 }
 
+.street-suggestions {
+  max-height: 15rem;
+  margin: 0;
+  padding: 4px;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid #d8ccd5;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.street-suggestions button {
+  display: grid;
+  width: 100%;
+  min-height: 44px;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.street-suggestions button:hover,
+.street-suggestions button:focus-visible {
+  background: #f0e9f1;
+}
+
+.street-suggestions button span,
+.street-suggestions__status {
+  color: #756872;
+  font-size: 12px;
+  font-weight: 400;
+}
+
 .field input,
 .field__control {
   width: 100%;

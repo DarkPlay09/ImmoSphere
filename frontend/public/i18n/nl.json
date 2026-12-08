@@ -167,6 +167,12 @@
       "saveError": "Het concept kon niet worden opgeslagen. Controleer uw verbinding en sessie."
     },
     "locationStep": {
+      "streetSuggestions": {
+        "label": "Straatsuggesties",
+        "chargement": "Straten zoeken…",
+        "resultats": "Geen straten gevonden.",
+        "indisponible": "Straatsuggesties zijn tijdelijk niet beschikbaar."
+      },
       "eyebrow": "STAP 02 · LOCATIE & GEOLOCATIE",
       "title": "Waar bevindt uw pand zich?",
       "subtitle": "Vul het adres van het pand in om het nauwkeurig te lokaliseren en de Belgische kadastrale referenties te synchroniseren.",

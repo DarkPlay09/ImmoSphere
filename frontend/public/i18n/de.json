@@ -167,6 +167,12 @@
       "saveError": "Der Entwurf konnte nicht gespeichert werden. Prüfen Sie Verbindung und Sitzung."
     },
     "locationStep": {
+      "streetSuggestions": {
+        "label": "Straßenvorschläge",
+        "chargement": "Straßen werden gesucht…",
+        "resultats": "Keine Straße gefunden.",
+        "indisponible": "Straßenvorschläge sind vorübergehend nicht verfügbar."
+      },
       "eyebrow": "SCHRITT 02 · STANDORT & GEOLOKALISIERUNG",
       "title": "Wo befindet sich Ihre Immobilie?",
       "subtitle": "Geben Sie die Adresse ein, um die Immobilie genau zu lokalisieren und belgische Katasterdaten abzugleichen.",

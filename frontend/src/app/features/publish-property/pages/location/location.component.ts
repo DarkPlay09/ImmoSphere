@@ -9,9 +9,24 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
-import { finalize, forkJoin } from 'rxjs';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import {
+  catchError,
+  finalize,
+  forkJoin,
+  map,
+  merge,
+  Observable,
+  of,
+  startWith,
+  switchMap,
+  timer,
+} from 'rxjs';
 
+import {
+  AdresseApiService,
+  SuggestionRue,
+} from '../../../../shared/adresses/data-access/adresse-api.service';
 import { PropertySearchOptionsService } from '../../../../shared/properties/data-access/property-search-options.service';
 import { PropertySearchOption } from '../../../../shared/properties/models/property-search-options.model';
 import {
@@ -19,6 +34,10 @@ import {
   PublishPropertyApiService,
   UpdatePropertyDraftRequest,
 } from '../../data-access/publish-property-api.service';
+
+type EtatSuggestionsRues =
+  | { statut: 'repos' | 'chargement' | 'indisponible' }
+  | { statut: 'resultats'; rues: SuggestionRue[] };
 
 @Component({
   selector: 'app-publish-property-location',
@@ -33,6 +52,8 @@ export class LocationComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly publishApi = inject(PublishPropertyApiService);
+  private readonly adresseApi = inject(AdresseApiService);
+  private readonly translate = inject(TranslateService);
   private readonly optionsService = inject(PropertySearchOptionsService);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -44,6 +65,8 @@ export class LocationComponent implements OnInit {
   readonly saveSucceeded = signal(false);
   readonly submitError = signal(false);
   readonly continuing = signal(false);
+  readonly suggestionsRues = signal<EtatSuggestionsRues>({ statut: 'repos' });
+  readonly identifiantRueBest = signal<string | null>(null);
 
   private readonly draft = signal<PropertyDraftDetail | null>(null);
   private draftId: number | null = null;
@@ -59,7 +82,48 @@ export class LocationComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.observerSaisieAdresse();
     this.loadDraft();
+  }
+
+  private observerSaisieAdresse(): void {
+    const { codePostal, rue } = this.form.controls;
+
+    merge(codePostal.valueChanges, rue.valueChanges)
+      .pipe(
+        switchMap((): Observable<EtatSuggestionsRues> => {
+          this.identifiantRueBest.set(null);
+          const code = codePostal.value?.trim() ?? '';
+          const saisie = rue.value?.trim() ?? '';
+          if (!/^\d{4}$/.test(code) || saisie.length < 2) {
+            return of({ statut: 'repos' });
+          }
+
+          return timer(300).pipe(
+            switchMap(() => {
+              const langue = this.translate.currentLang();
+              return this.adresseApi.suggererRues(
+                code,
+                saisie,
+                langue === 'nl' || langue === 'de' ? langue : 'fr',
+              );
+            }),
+            map((rues): EtatSuggestionsRues => ({ statut: 'resultats', rues })),
+            catchError(() => of<EtatSuggestionsRues>({ statut: 'indisponible' })),
+            startWith<EtatSuggestionsRues>({ statut: 'chargement' }),
+          );
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((etat) => this.suggestionsRues.set(etat));
+  }
+
+  selectionnerRue(suggestion: SuggestionRue): void {
+    const rue = this.form.controls.rue;
+    rue.setValue(suggestion.rue, { emitEvent: false });
+    rue.markAsDirty();
+    this.identifiantRueBest.set(suggestion.identifiantRueBest);
+    this.suggestionsRues.set({ statut: 'repos' });
   }
 
   loadDraft(): void {
@@ -86,15 +150,18 @@ export class LocationComponent implements OnInit {
         next: ({ draft, options }) => {
           this.draft.set(draft);
           this.provinces.set(options.provinces);
-          this.form.patchValue({
-            rue: draft.rue ?? '',
-            numero: draft.numero ?? '',
-            boite: draft.boite ?? '',
-            codePostal: draft.codePostal ?? '',
-            localite: draft.localite ?? '',
-            provinceId: draft.provinceId ?? null,
-            adresseConfidentielle: draft.adresseConfidentielle ?? true,
-          });
+          this.form.patchValue(
+            {
+              rue: draft.rue ?? '',
+              numero: draft.numero ?? '',
+              boite: draft.boite ?? '',
+              codePostal: draft.codePostal ?? '',
+              localite: draft.localite ?? '',
+              provinceId: draft.provinceId ?? null,
+              adresseConfidentielle: draft.adresseConfidentielle ?? true,
+            },
+            { emitEvent: false },
+          );
         },
         error: () => this.loadError.set(true),
       });

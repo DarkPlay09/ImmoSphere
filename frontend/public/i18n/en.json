@@ -167,6 +167,12 @@
       "saveError": "Unable to save the draft. Check your connection and session."
     },
     "locationStep": {
+      "streetSuggestions": {
+        "label": "Street suggestions",
+        "chargement": "Searching for streets…",
+        "resultats": "No streets found.",
+        "indisponible": "Street suggestions are temporarily unavailable."
+      },
       "eyebrow": "STEP 02 · LOCATION & GEOLOCATION",
       "title": "Where is your property located?",
       "subtitle": "Enter the property's address to locate it accurately and synchronise Belgian cadastral references.",
