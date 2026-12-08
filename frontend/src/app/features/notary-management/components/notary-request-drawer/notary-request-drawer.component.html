@@ -337,7 +337,8 @@
       <button
         type="button"
         class="request-drawer__button request-drawer__button--refuse"
-        disabled
+        [disabled]="decisionDisabled()"
+        (click)="onDecision('refuse')"
       >
         <img
           src="icons/notary-requests/drawer/refuse.svg"
@@ -350,7 +351,8 @@
       <button
         type="button"
         class="request-drawer__button request-drawer__button--accept"
-        disabled
+        [disabled]="decisionDisabled()"
+        (click)="onDecision('accept')"
       >
         <img
           src="icons/notary-requests/drawer/accept.svg"

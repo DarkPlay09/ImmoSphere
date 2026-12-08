@@ -2830,6 +2830,23 @@
           "refuse": "Refuser",
           "close": "Fermer"
         }
+      },
+      "decision": {
+        "accept": {
+          "title": "Accepter la demande d'association ?",
+          "description": "En acceptant cette demande, votre étude sera associée au dossier immobilier et pourra accéder aux informations et documents autorisés.",
+          "confirm": "Accepter la demande"
+        },
+        "refuse": {
+          "title": "Refuser la demande d'association ?",
+          "description": "Cette demande sera refusée et votre étude ne sera pas associée au dossier immobilier.",
+          "confirm": "Refuser la demande"
+        },
+        "cancel": "Annuler",
+        "processing": "Traitement en cours...",
+        "unavailableTitle": "Action indisponible",
+        "unavailableDescription": "Le service de traitement des demandes n'est pas encore disponible.",
+        "errorTitle": "Impossible de traiter la demande"
       }
     },
     "accessDenied": {

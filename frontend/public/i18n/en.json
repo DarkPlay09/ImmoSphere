@@ -2826,6 +2826,23 @@
           "refuse": "Decline",
           "close": "Close"
         }
+      },
+      "decision": {
+        "accept": {
+          "title": "Accept the association request?",
+          "description": "By accepting this request, your office will be associated with the property case and will gain access to authorized information and documents.",
+          "confirm": "Accept request"
+        },
+        "refuse": {
+          "title": "Decline the association request?",
+          "description": "This request will be declined and your office will not be associated with the property case.",
+          "confirm": "Decline request"
+        },
+        "cancel": "Cancel",
+        "processing": "Processing...",
+        "unavailableTitle": "Action unavailable",
+        "unavailableDescription": "The request processing service is not yet available.",
+        "errorTitle": "Unable to process the request"
       }
     },
     "accessDenied": {

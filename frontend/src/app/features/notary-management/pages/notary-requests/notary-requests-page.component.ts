@@ -2,6 +2,7 @@
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   input,
   output,
@@ -35,6 +36,15 @@ import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loadi
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 
 import { PebBadgeComponent } from '../../../../shared/properties/components/peb-badge/peb-badge.component';
+
+import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/confirm-dialog.component';
+
+import type {
+  NotaryRequestDecision,
+  NotaryRequestDecisionAction,
+  NotaryRequestDecisionCommand,
+  NotaryRequestDecisionState,
+} from '../../models/notary-request-decision.model';
 
 import type {
   NotaryRequestFilter,
@@ -84,6 +94,7 @@ import {
     AlertComponent,
     PebBadgeComponent,
     NotaryRequestDrawerComponent,
+    ConfirmDialogComponent,
   ],
 
   templateUrl: './notary-requests-page.component.html',
@@ -338,6 +349,209 @@ export class NotaryRequestsPageComponent {
       queryParamsHandling: 'merge',
 
       replaceUrl: true,
+    });
+  }
+
+  // ==========================================
+  // CONFIGURATION DU TRAITEMENT
+  // ==========================================
+
+  readonly decisionAvailable = input(false);
+
+  readonly decisionState = input<NotaryRequestDecisionState>({
+    status: 'idle',
+  });
+
+  readonly decisionRequested = output<NotaryRequestDecisionCommand>();
+
+  // ==========================================
+  // CONFIRMATION SÉLECTIONNÉE
+  // ==========================================
+
+  readonly decision = signal<NotaryRequestDecision | null>(null);
+
+  private readonly activeCommand = signal<NotaryRequestDecisionCommand | null>(null);
+
+  private nextOperationId = 0;
+
+  // ==========================================
+  // RÉSULTAT DU TRAITEMENT
+  // ==========================================
+
+  readonly decisionResult = computed(() => {
+    const command = this.activeCommand();
+
+    const state = this.decisionState();
+
+    if (!command || state.status === 'idle' || state.operationId !== command.operationId) {
+      return null;
+    }
+
+    return state;
+  });
+
+  readonly decisionBusy = computed(() => {
+    if (!this.activeCommand()) {
+      return false;
+    }
+
+    const result = this.decisionResult();
+
+    return result === null || result.status === 'submitting';
+  });
+
+  readonly decisionErrorKey = computed(() => {
+    const result = this.decisionResult();
+
+    return result?.status === 'error' ? result.errorKey : null;
+  });
+
+  // ==========================================
+  // VÉRIFICATION DE LA DEMANDE
+  // ==========================================
+
+  private resolveDecisionRequest(requestId: string): NotaryRequestListItem | null {
+    const detailState = this.selectedDetailState();
+
+    if (detailState.status === 'loaded' && detailState.detail.id === requestId) {
+      return detailState.detail;
+    }
+
+    return this.requests().find((request) => request.id === requestId) ?? null;
+  }
+
+  readonly canConfirmDecision = computed(() => {
+    const decision = this.decision();
+
+    if (
+      !decision ||
+      !decision.requestId ||
+      this.isPreview ||
+      !this.decisionAvailable() ||
+      this.decisionBusy() ||
+      this.decisionResult()?.status === 'succeeded'
+    ) {
+      return false;
+    }
+
+    const request = this.resolveDecisionRequest(decision.requestId);
+
+    return request !== null && canProcessNotaryRequest(request.status);
+  });
+
+  // ==========================================
+  // OUVERTURE DE LA CONFIRMATION
+  // ==========================================
+
+  openDecision(
+    action: NotaryRequestDecisionAction,
+
+    requestId: string | null,
+  ): void {
+    if (this.decision() || this.decisionBusy()) {
+      return;
+    }
+
+    if (this.isPreview) {
+      this.activeCommand.set(null);
+
+      this.decision.set({
+        requestId: null,
+
+        action,
+      });
+
+      return;
+    }
+
+    if (!requestId) {
+      return;
+    }
+
+    const request = this.resolveDecisionRequest(requestId);
+
+    if (!request || !canProcessNotaryRequest(request.status)) {
+      return;
+    }
+
+    this.activeCommand.set(null);
+
+    this.decision.set({
+      requestId,
+
+      action,
+    });
+  }
+
+  onDrawerDecision(action: NotaryRequestDecisionAction): void {
+    this.openDecision(
+      action,
+
+      this.selectedRequestId(),
+    );
+  }
+
+  // ==========================================
+  // ANNULATION
+  // ==========================================
+
+  closeDecision(): void {
+    if (this.decisionBusy()) {
+      return;
+    }
+
+    this.decision.set(null);
+
+    this.activeCommand.set(null);
+  }
+
+  // ==========================================
+  // CONFIRMATION DU TRAITEMENT
+  // ==========================================
+
+  confirmDecision(): void {
+    const decision = this.decision();
+
+    if (!this.canConfirmDecision() || !decision?.requestId) {
+      return;
+    }
+
+    const command: NotaryRequestDecisionCommand = {
+      operationId: ++this.nextOperationId,
+
+      requestId: decision.requestId,
+
+      action: decision.action,
+    };
+
+    this.activeCommand.set(command);
+
+    this.decisionRequested.emit(command);
+  }
+
+  // ==========================================
+  // FINALISATION APRÈS RÉPONSE DU SERVICE
+  // ==========================================
+
+  constructor() {
+    effect(() => {
+      const result = this.decisionResult();
+
+      const command = this.activeCommand();
+
+      if (result?.status !== 'succeeded' || !command) {
+        return;
+      }
+
+      const shouldCloseDrawer = this.selectedRequestId() === command.requestId;
+
+      this.decision.set(null);
+
+      this.activeCommand.set(null);
+
+      if (shouldCloseDrawer) {
+        this.closeDrawer();
+      }
     });
   }
 }

@@ -2826,6 +2826,23 @@
           "refuse": "Weigeren",
           "close": "Sluiten"
         }
+      },
+      "decision": {
+        "accept": {
+          "title": "De koppelingsaanvraag aanvaarden?",
+          "description": "Door deze aanvraag te aanvaarden, wordt uw kantoor aan het vastgoeddossier gekoppeld en krijgt u toegang tot de toegestane informatie en documenten.",
+          "confirm": "Aanvraag aanvaarden"
+        },
+        "refuse": {
+          "title": "De koppelingsaanvraag weigeren?",
+          "description": "Deze aanvraag wordt geweigerd en uw kantoor wordt niet aan het vastgoeddossier gekoppeld.",
+          "confirm": "Aanvraag weigeren"
+        },
+        "cancel": "Annuleren",
+        "processing": "Bezig met verwerken...",
+        "unavailableTitle": "Actie niet beschikbaar",
+        "unavailableDescription": "De dienst voor het verwerken van aanvragen is nog niet beschikbaar.",
+        "errorTitle": "De aanvraag kan niet worden verwerkt"
       }
     },
     "accessDenied": {

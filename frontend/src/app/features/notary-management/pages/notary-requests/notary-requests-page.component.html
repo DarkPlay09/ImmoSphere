@@ -175,7 +175,8 @@
                 <button
                   type="button"
                   class="notary-request-card__refuse"
-                  disabled
+                  [disabled]="isPreview"
+                  (click)="openDecision('refuse', request.id)"
                 >
                   {{ keys + '.card.refuse' | translate }}
                 </button>
@@ -250,4 +251,49 @@
   [summary]="selectedRequest()"
   [detailState]="selectedDetailState()"
   (closed)="closeDrawer()"
+  (decisionRequested)="onDrawerDecision($event)"
 />
+@if (decision(); as confirmation) {
+  <app-confirm-dialog
+    [open]="true"
+    [titleKey]="
+      keys + '.decision.' +
+      confirmation.action + '.title'
+    "
+    [descriptionKey]="
+      keys + '.decision.' +
+      confirmation.action + '.description'
+    "
+    [confirmLabelKey]="
+      keys + '.decision.' +
+      confirmation.action + '.confirm'
+    "
+    [cancelLabelKey]="keys + '.decision.cancel'"
+    [loadingLabelKey]="keys + '.decision.processing'"
+    [variant]="
+      confirmation.action === 'refuse'
+        ? 'danger'
+        : 'primary'
+    "
+    [loading]="decisionBusy()"
+    [confirmDisabled]="!canConfirmDecision()"
+    (confirmed)="confirmDecision()"
+    (cancelled)="closeDecision()"
+  >
+    @if (isPreview || !decisionAvailable()) {
+      <app-alert
+        [titleKey]="keys + '.decision.unavailableTitle'"
+        [messageKey]="keys + '.decision.unavailableDescription'"
+        tone="neutral"
+      />
+    }
+
+    @if (decisionErrorKey(); as error) {
+      <app-alert
+        [titleKey]="keys + '.decision.errorTitle'"
+        [messageKey]="error"
+        tone="danger"
+      />
+    }
+  </app-confirm-dialog>
+}

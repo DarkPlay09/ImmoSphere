@@ -2826,6 +2826,23 @@
           "refuse": "Ablehnen",
           "close": "Schließen"
         }
+      },
+      "decision": {
+        "accept": {
+          "title": "Die Zuordnungsanfrage annehmen?",
+          "description": "Durch die Annahme dieser Anfrage wird Ihre Kanzlei der Immobilienakte zugeordnet und erhält Zugriff auf die freigegebenen Informationen und Dokumente.",
+          "confirm": "Anfrage annehmen"
+        },
+        "refuse": {
+          "title": "Die Zuordnungsanfrage ablehnen?",
+          "description": "Diese Anfrage wird abgelehnt und Ihre Kanzlei wird der Immobilienakte nicht zugeordnet.",
+          "confirm": "Anfrage ablehnen"
+        },
+        "cancel": "Abbrechen",
+        "processing": "Wird verarbeitet...",
+        "unavailableTitle": "Aktion nicht verfügbar",
+        "unavailableDescription": "Der Dienst zur Bearbeitung von Anfragen ist noch nicht verfügbar.",
+        "errorTitle": "Die Anfrage konnte nicht bearbeitet werden"
       }
     },
     "accessDenied": {

@@ -22,6 +22,8 @@ import type { NotaryRequestListItem } from '../../models/notary-requests.model';
 
 import type { NotaryRequestDetailState } from '../../models/notary-request-detail.model';
 
+import type { NotaryRequestDecisionAction } from '../../models/notary-request-decision.model';
+
 import {
   NOTARY_DASHBOARD_KEYS,
   associationStatusTone,
@@ -80,6 +82,8 @@ export class NotaryRequestDrawerComponent {
   // ==========================================
 
   readonly closed = output<void>();
+
+  readonly decisionRequested = output<NotaryRequestDecisionAction>();
 
   // ==========================================
   // LANGUE ET FORMATAGE
@@ -204,5 +208,25 @@ export class NotaryRequestDrawerComponent {
 
   onClose(): void {
     this.closed.emit();
+  }
+
+  // ==========================================
+  // TRAITEMENT DE LA DEMANDE
+  // ==========================================
+
+  readonly decisionDisabled = computed(() => {
+    if (this.preview()) {
+      return false;
+    }
+
+    return !this.pending() || this.loading() || this.errorKey() !== null;
+  });
+
+  onDecision(action: NotaryRequestDecisionAction): void {
+    if (!this.showDecisionActions() || this.decisionDisabled()) {
+      return;
+    }
+
+    this.decisionRequested.emit(action);
   }
 }
