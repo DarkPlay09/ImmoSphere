@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   inject,
   linkedSignal,
   signal,
@@ -25,7 +26,7 @@ import type {
 } from '../../models/notary-association.model';
 
 import { NOTARY_ASSOCIATION_MAX_MESSAGE_LENGTH } from '../../models/notary-association.model';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -75,6 +76,7 @@ import { catchError, map, of, startWith, switchMap } from 'rxjs';
 })
 export class NotaryDetailComponent {
   private readonly route = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
 
   private readonly notariesApiService = inject(NotariesApiService);
 
@@ -122,7 +124,7 @@ export class NotaryDetailComponent {
     computation: (): NotaryAssociationSelection | null => null,
   });
 
-  readonly associationSubmissionEnabled = signal(false);
+  readonly associationSubmissionEnabled = computed(() => !this.change.active());
 
   readonly associationSubmissionRequest = linkedSignal({
     source: this.associationScope,
@@ -432,16 +434,22 @@ export class NotaryDetailComponent {
 
     this.associationSubmissionState.set('submitting');
 
-    this.associationSubmissionRequest.set({
+    const submission: NotaryAssociationRequest = {
       notaryId: request.notaryId,
       fileId: request.fileId,
       message: request.message?.trim() || null,
-      ...(changeContext
-        ? {
-            previousNotaryId: changeContext.currentNotary.id,
-          }
-        : {}),
-    });
+    };
+    this.associationSubmissionRequest.set(submission);
+
+    this.notariesApiService.createAssociationRequest(submission)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (receipt) => this.completeAssociationSubmission(submission, receipt),
+        error: (error) => {
+          console.error('Erreur lors de l’envoi de la demande au notaire', error);
+          this.failAssociationSubmission(submission, error.status === 409 ? 'conflict' : 'error');
+        },
+      });
   }
 
   completeAssociationSubmission(
@@ -481,7 +489,7 @@ export class NotaryDetailComponent {
 
   failAssociationSubmission(
     request: NotaryAssociationRequest,
-    outcome: 'error' | 'uncertain',
+    outcome: 'error' | 'uncertain' | 'conflict',
   ): void {
     if (
       !this.associationOpen() ||

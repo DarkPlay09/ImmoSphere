@@ -7,7 +7,7 @@ import type { PropertySearchOption } from '../../../shared/properties/models/pro
 import type { NotaryDirectoryState } from '../models/notary-directory.model';
 import type { NotaryApiSearchCriteria } from '../models/notary-search.model';
 import type { NotaryDetail } from '../models/notary-detail.model';
-import type { NotaryEligibleFile } from '../models/notary-association.model';
+import type { NotaryAssociationReceipt, NotaryAssociationRequest, NotaryEligibleFile } from '../models/notary-association.model';
 import type { PropertySearchApiItem } from '../../../shared/properties/models/property-search-api.model';
 import { resolveApiImageUrl } from '../../../shared/properties/mappers/property-search.mapper';
 
@@ -49,6 +49,15 @@ export class NotariesApiService {
     return this.http.get<NotaryDetail>(
       `${environment.apiUrl}/api/notaries/${id}`
     );
+  }
+
+  // Envoi d'une demande d'association au notaire.
+  createAssociationRequest(request: NotaryAssociationRequest): Observable<NotaryAssociationReceipt> {
+    return this.http.post<NotaryAssociationReceipt>(`${environment.apiUrl}/api/notaries/association-requests`, {
+      notaryId: request.notaryId,
+      bienId: Number(request.fileId),
+      message: request.message,
+    }, { withCredentials: true });
   }
 
   // Récupération des biens favoris de l'utilisateur connecté.

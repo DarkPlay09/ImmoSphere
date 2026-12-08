@@ -1938,6 +1938,7 @@
       "submit": "Send request to the notary",
       "submitting": "Sending request...",
       "submitError": "The request was rejected. Please try again.",
+      "submitConflict": "A request is already pending for this property.",
       "submitUncertain": "Unable to confirm submission. Check your file status before trying again.",
       "submissionUnavailable": "Request submission is not available yet.",
       "success": {

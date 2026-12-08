@@ -1938,6 +1938,7 @@
       "submit": "Anfrage an den Notar senden",
       "submitting": "Anfrage wird gesendet...",
       "submitError": "Die Anfrage wurde abgelehnt. Bitte versuchen Sie es erneut.",
+      "submitConflict": "Für diese Immobilie ist bereits eine Anfrage offen.",
       "submitUncertain": "Das Senden konnte nicht bestätigt werden. Prüfen Sie Ihre Akte vor einem erneuten Versuch.",
       "submissionUnavailable": "Das Senden der Anfrage ist noch nicht verfügbar.",
       "success": {

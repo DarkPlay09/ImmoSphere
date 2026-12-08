@@ -27,7 +27,7 @@ export interface NotaryAssociationRequest extends NotaryAssociationSelection {
 }
 
 export type NotaryAssociationSubmissionState =
-  'idle' | 'submitting' | 'success' | 'error' | 'uncertain';
+  'idle' | 'submitting' | 'success' | 'error' | 'uncertain' | 'conflict';
 
 export const NOTARY_ASSOCIATION_MAX_MESSAGE_LENGTH = 1000;
 

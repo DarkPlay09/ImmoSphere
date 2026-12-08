@@ -80,6 +80,22 @@ describe('NotariesApiService', () => {
     http.expectOne(`${environment.apiUrl}/api/biens/favoris`).flush([]);
   });
 
+  it('envoie une demande avec le bien sélectionné et retourne le reçu', () => {
+    const receipt = {
+      requestId: 'request-1', notaryId: 'notary-1', fileId: '18',
+      notaryName: 'Claire Dubois', officeName: null, fileTitle: 'Maison',
+      fileLocation: '4000 Liège', submittedAtUtc: '2026-12-08T10:00:00Z', status: 'pending',
+    };
+    service.createAssociationRequest({ notaryId: 'notary-1', fileId: '18', message: 'Bonjour' })
+      .subscribe((result) => expect(result).toEqual(receipt));
+
+    const request = http.expectOne(`${environment.apiUrl}/api/notaries/association-requests`);
+    expect(request.request.method).toBe('POST');
+    expect(request.request.withCredentials).toBe(true);
+    expect(request.request.body).toEqual({ notaryId: 'notary-1', bienId: 18, message: 'Bonjour' });
+    request.flush(receipt);
+  });
+
   it('récupère les provinces du référentiel sans les filtrer', () => {
     const provinces = [
       { id: 1, libelle: 'Liège' },

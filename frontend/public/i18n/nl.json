@@ -1938,6 +1938,7 @@
       "submit": "Aanvraag naar de notaris verzenden",
       "submitting": "Aanvraag wordt verzonden...",
       "submitError": "De aanvraag werd geweigerd. Probeer het opnieuw.",
+      "submitConflict": "Er is al een aanvraag in behandeling voor dit pand.",
       "submitUncertain": "De verzending kon niet worden bevestigd. Controleer uw dossier voordat u het opnieuw probeert.",
       "submissionUnavailable": "Het verzenden van de aanvraag is nog niet beschikbaar.",
       "success": {

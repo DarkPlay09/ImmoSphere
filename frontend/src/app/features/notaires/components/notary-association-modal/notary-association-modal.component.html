@@ -251,6 +251,7 @@
             #messageInput
             id="notary-association-message"
             rows="3"
+            [attr.maxlength]="maxMessageLength"
             [disabled]="locked()"
             [value]="message()"
             [placeholder]="'notaries.association.messagePlaceholder' | translate"
@@ -296,6 +297,9 @@
             titleKey="notaries.association.submitError"
             tone="danger"
           />
+        }
+        @if (submissionState() === 'conflict') {
+          <app-alert titleKey="notaries.association.submitConflict" tone="danger" />
         }
         @if (uncertain()) {
           <app-alert

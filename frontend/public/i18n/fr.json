@@ -1942,6 +1942,7 @@
       "submit": "Envoyer la demande au notaire",
       "submitting": "Envoi en cours...",
       "submitError": "La demande a été refusée. Veuillez réessayer.",
+      "submitConflict": "Une demande est déjà en attente pour ce bien.",
       "submitUncertain": "Impossible de confirmer l’envoi. Vérifiez l’état de votre dossier avant de réessayer.",
       "submissionUnavailable": "L’envoi de la demande n’est pas encore disponible.",
       "success": {
