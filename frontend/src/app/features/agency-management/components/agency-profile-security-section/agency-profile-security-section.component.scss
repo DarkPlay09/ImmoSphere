@@ -1,0 +1,102 @@
+@use '../../styles/agency-form' as form;
+@use '../../styles/agency-profile' as profile;
+
+:host {
+  display: block;
+}
+
+.profile-card {
+  @include profile.card;
+
+  &__stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__password {
+    position: relative;
+
+    > input {
+      @include form.input;
+      padding-right: 48px;
+    }
+  }
+
+  // Bouton œil de 40 px, dans le champ, à droite.
+  &__reveal {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: form.$radius;
+    background: transparent;
+    color: form.$text-muted;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+
+    .material-symbols-outlined {
+      font-size: 20px;
+    }
+  }
+
+  &__strength {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  &__strength-bar {
+    height: 4px;
+    border-radius: 9999px;
+    background: #e4dfe9;
+
+    &.is-filled {
+      background: form.$primary;
+    }
+  }
+
+  &__rules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__rule {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    color: form.$text-muted;
+    font-size: 12px;
+    line-height: 16px;
+
+    .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    &.is-met {
+      color: #146c2e;
+    }
+  }
+
+  &__sr-only {
+    @include form.visually-hidden;
+  }
+
+  @media (max-width: 420px) {
+    &__rules {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

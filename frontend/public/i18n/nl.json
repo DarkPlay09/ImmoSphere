@@ -1315,7 +1315,8 @@
       "realEstateAgent": "Vastgoedmakelaar",
       "notary": "Notaris",
       "owner": "Particuliere eigenaar",
-      "client": "Klant"
+      "client": "Klant",
+      "agencyAgent": "Makelaar"
     },
     "header": {
       "openMenu": "Navigatiemenu openen",
@@ -2659,6 +2660,73 @@
           "description": "Advertenties van de makelaars van uw kantoor verschijnen hier."
         },
         "more": "Meer acties voor \"{{title}}\""
+      }
+    },
+    "myProfile": {
+      "title": "Mijn profiel",
+      "description": "Beheer uw persoonlijke gegevens en de beveiliging van uw account.",
+      "saved": "Uw wijzigingen zijn opgeslagen.",
+      "banner": {
+        "ipi": "BIV {{number}}",
+        "activeListings": "Actieve advertenties",
+        "visitsThisMonth": "Bezoeken deze maand",
+        "rating": "Klantenscore",
+        "ratingValue": "{{rating}} op 5, {{count}} beoordelingen",
+        "noRating": "Nog geen beoordeling"
+      },
+      "personal": {
+        "title": "Persoonlijke gegevens",
+        "subtitle": "Professionele gegevens en rechtstreeks contact",
+        "verified": "Geverifieerd",
+        "emailHint": "Op dit adres ontvangt u uw afspraakmeldingen. Het kan hier niet worden gewijzigd.",
+        "languageHint": "Geldt voor de weergave van de website in deze browser."
+      },
+      "fields": {
+        "givenName": "Voornaam",
+        "name": "Achternaam",
+        "email": "Professioneel e-mailadres",
+        "phone": "Rechtstreeks telefoonnummer",
+        "language": "Voorkeurstaal van de interface"
+      },
+      "security": {
+        "title": "Accountbeveiliging",
+        "subtitle": "Bescherming van de toegang tot uw account",
+        "currentPassword": "Huidig wachtwoord",
+        "newPassword": "Nieuw wachtwoord",
+        "confirmation": "Bevestig het nieuwe wachtwoord",
+        "newPasswordPlaceholder": "Minstens 8 tekens",
+        "confirmationPlaceholder": "Typ het nieuwe wachtwoord opnieuw",
+        "showPassword": "Wachtwoord tonen: {{field}}",
+        "rules": {
+          "minLength": "Min. 8 tekens",
+          "uppercase": "1 hoofdletter",
+          "lowercase": "1 kleine letter",
+          "digit": "1 cijfer",
+          "special": "1 speciaal teken"
+        },
+        "ruleMet": "regel voldaan",
+        "ruleMissing": "regel niet voldaan"
+      },
+      "saveBar": {
+        "label": "Profiel opslaan",
+        "unsaved": "Niet-opgeslagen wijzigingen",
+        "cancel": "Annuleren",
+        "save": "Wijzigingen opslaan",
+        "saving": "Bezig met opslaan…"
+      },
+      "errors": {
+        "required": "Dit veld is verplicht.",
+        "phone": "Voer een nummer van 8 tot 15 cijfers in, bijvoorbeeld +32 4 220 58 70.",
+        "passwordRules": "Het wachtwoord voldoet niet aan alle onderstaande regels.",
+        "passwordMismatch": "De twee wachtwoorden komen niet overeen.",
+        "currentPasswordIncorrect": "Het huidige wachtwoord is onjuist.",
+        "passwordNotChanged": "Het wachtwoord is niet gewijzigd: controleer de aangeduide velden.",
+        "form": "Sommige gegevens ontbreken of zijn onjuist: corrigeer de aangeduide velden.",
+        "invalid": "De gegevens werden geweigerd. Controleer ze en probeer opnieuw.",
+        "session": "Uw sessie is verlopen. Meld u opnieuw aan om uw wijzigingen op te slaan.",
+        "tooManyAttempts": "Te veel pogingen. Probeer het over enkele minuten opnieuw.",
+        "network": "De server is onbereikbaar. Uw invoer blijft bewaard: probeer opnieuw.",
+        "server": "Opslaan is mislukt. Uw invoer blijft bewaard: probeer opnieuw."
       }
     }
   },

@@ -1,0 +1,34 @@
+@use '../../styles/agency-form' as form;
+@use '../../styles/agency-profile' as profile;
+
+:host {
+  display: block;
+}
+
+.profile-card {
+  @include profile.card;
+
+  &__verified {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: #e7f6ec;
+    color: #146c2e;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+  }
+
+  // Liste native, flèche dessinée pour garder le fond lavande des autres champs (sélecteur renforcé : il
+  // remplace le fond posé par `form.input` sur `.profile-card__field > select`).
+  &__field > &__select {
+    padding-right: 36px;
+    background: form.$field-background
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234f434c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      right 14px center / 12px 8px no-repeat;
+    appearance: none;
+    cursor: pointer;
+  }
+}
