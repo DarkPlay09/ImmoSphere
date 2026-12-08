@@ -662,6 +662,7 @@ public class BienController : ControllerBase
             Boite = draft.Boite,
             CodePostal = draft.CodePostal,
             Localite = draft.Localite,
+            IdentifiantAdresseBest = draft.IdentifiantAdresseBest,
             AnneeConstruction = draft.AnneeConstruction,
             ConsommationEnergie = draft.ConsommationEnergie,
             NumeroPeb = draft.NumeroPeb,

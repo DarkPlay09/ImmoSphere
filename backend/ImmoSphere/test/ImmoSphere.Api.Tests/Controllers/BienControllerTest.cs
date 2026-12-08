@@ -247,9 +247,14 @@ public sealed class BienControllerTest
     }
 
     [TestMethod]
-    public async Task GetDraftShouldPreserveNullableValues()
+    [DataRow(null)]
+    [DataRow("geodata.wallonie.be/id/Address/123/1")]
+    public async Task GetDraftShouldPreserveNullableValuesAndBestAddress(string? identifiantBest)
     {
-        var service = new StubBienService(new Bien());
+        var service = new StubBienService(new Bien())
+        {
+            DraftResult = id => new BrouillonBienDetail { Id = id, IdentifiantAdresseBest = identifiantBest }
+        };
         var controller = ControllerWithIdentity(service, "identity-user-42");
 
         IActionResult action = await controller.GetDraftAsync(
@@ -263,6 +268,7 @@ public sealed class BienControllerTest
         Assert.AreEqual(12, draft.Id);
         Assert.IsNull(draft.Titre);
         Assert.IsNull(draft.Prix);
+        Assert.AreEqual(identifiantBest, draft.IdentifiantAdresseBest);
     }
 
     [TestMethod]

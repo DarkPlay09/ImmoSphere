@@ -238,11 +238,15 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
-    public async Task GetDraftShouldReturnOwnedPublishedListingForEditing()
+    [DataRow(StatutAnnonce.Brouillon, "geodata.wallonie.be/id/Address/123/1")]
+    [DataRow(StatutAnnonce.Publiee, null)]
+    public async Task GetDraftShouldReturnOwnedListingAndBestAddressForEditing(StatutAnnonce statut, string? identifiantBest)
     {
         await using var context = CreateContext();
         await SeedDraftDependenciesAsync(context);
-        context.Biens.Add(DraftEntity(12, 7, StatutAnnonce.Publiee));
+        var entity = DraftEntity(12, 7, statut);
+        entity.IdentifiantAdresseBest = identifiantBest;
+        context.Biens.Add(entity);
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
 
@@ -252,7 +256,8 @@ public sealed class BienRepositoryTest
             CancellationToken.None);
 
         Assert.IsNotNull(listing);
-        Assert.AreEqual(StatutAnnonce.Publiee, listing.StatutPublication);
+        Assert.AreEqual(statut, listing.StatutPublication);
+        Assert.AreEqual(identifiantBest, listing.IdentifiantAdresseBest);
     }
 
     [TestMethod]

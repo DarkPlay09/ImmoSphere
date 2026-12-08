@@ -192,6 +192,7 @@ public partial class BienRepository : IBienRepository
                 Boite = b.Boite,
                 CodePostal = b.CodePostal,
                 Localite = b.Localite,
+                IdentifiantAdresseBest = b.IdentifiantAdresseBest,
                 AnneeConstruction = b.AnneeConstr,
                 ConsommationEnergie = b.ConsEnergie,
                 NumeroPeb = b.NumPeb,
