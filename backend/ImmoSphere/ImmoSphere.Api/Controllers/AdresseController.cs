@@ -12,6 +12,19 @@ namespace ImmoSphere.Api.Controllers;
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class AdressesController(BestAddressGeocoder geocodeur) : ControllerBase
 {
+    [HttpGet("suggestions")]
+    public async Task<IActionResult> SuggererAsync(
+        [FromQuery] SuggestionsRuesQueryDto demande, CancellationToken cancellationToken)
+    {
+        if (demande.Rue.Trim().Length < 2)
+            return BadRequest(new { code = "recherche_rue_trop_courte" });
+
+        var suggestions = await geocodeur.SuggererRuesAsync(
+            demande.CodePostal, demande.Rue, demande.Langue, cancellationToken);
+
+        return suggestions is null ? ServiceAdressesIndisponible() : Ok(suggestions);
+    }
+
     [HttpPost("confirmer")]
     public async Task<IActionResult> ConfirmerAsync(
         [FromBody] ConfirmerAdresseRequestDto demande,
@@ -58,8 +71,11 @@ public sealed class AdressesController(BestAddressGeocoder geocodeur) : Controll
             }),
 
         StatutConfirmationAdresse.ServiceIndisponible =>
-            StatusCode(503, new { code = "service_adresses_indisponible" }),
+            ServiceAdressesIndisponible(),
 
         _ => throw new InvalidOperationException("Statut de confirmation inattendu.")
     };
+
+    private ObjectResult ServiceAdressesIndisponible() =>
+        StatusCode(StatusCodes.Status503ServiceUnavailable, new { code = "service_adresses_indisponible" });
 }

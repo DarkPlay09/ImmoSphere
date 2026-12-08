@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using ImmoSphere.Infrastructure.Connectivity;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace ImmoSphere.Infrastructure.Tests.Connectivity;
 
@@ -28,6 +29,60 @@ public sealed class BestAddressGeocoderTest
         """;
 
     public TestContext TestContext { get; set; } = null!;
+
+    [TestMethod]
+    public async Task SuggestionsClassentLesPrefixesSansAccentsEtConserventLesRuesHomonymes()
+    {
+        using var handler = new BestAddressHandler(uri =>
+        {
+            Assert.AreEqual(Endpoint + "streets", uri.GetLeftPart(UriPartial.Path));
+            var query = QueryHelpers.ParseQuery(uri.Query);
+            Assert.AreEqual("5380", query["postCode"].ToString());
+            Assert.AreEqual("current", query["status"].ToString());
+            Assert.IsFalse(query.ContainsKey("streetName"));
+
+            return (query["page"].ToString() == "1" ? """
+                {"items":[{"id":"rue-1","status":"current","name":{"fr":"Rue des Écoles"},
+                "isAssignedBy":{"name":{"fr":"Fernelmont"}}}],"next":"streets?page=2"}
+                """ : """
+                {"items":[{"id":"rue-2","status":"current","name":{"fr":"Écoles"}},
+                {"id":"rue-3","status":"current","name":{"fr":"Rue des Écoles"},
+                "isAssignedBy":{"name":{"fr":"Autre commune"}}},
+                {"id":"rue-1","status":"current","name":{"fr":"Rue des Écoles"}},
+                {"id":"rue-4","status":"retired","name":{"fr":"Écoles anciennes"}}]}
+                """, HttpStatusCode.OK);
+        });
+        using var http = CreateHttpClient(handler);
+        using var cache = new MemoryCache(new MemoryCacheOptions());
+        var geocodeur = new BestAddressGeocoder(http, cache);
+
+        var suggestions = await geocodeur.SuggererRuesAsync("5380", "ecoles");
+        Assert.IsNotNull(suggestions);
+        CollectionAssert.AreEqual(new[] { "rue-2", "rue-1", "rue-3" },
+            suggestions.Select(rue => rue.IdentifiantRueBest).ToArray());
+        Assert.AreEqual("Fernelmont", suggestions[1].Commune);
+        Assert.AreEqual("Autre commune", suggestions[2].Commune);
+
+        var nouvelleSaisie = await new BestAddressGeocoder(http, cache).SuggererRuesAsync("5380", "Rue");
+        Assert.IsNotNull(nouvelleSaisie);
+        Assert.HasCount(2, nouvelleSaisie);
+        CollectionAssert.AreEqual(new[] { "1", "2" }, handler.Requetes.Select(uri =>
+            QueryHelpers.ParseQuery(uri.Query)["page"].ToString()).ToArray());
+    }
+
+    [TestMethod]
+    public async Task SuggestionsLimitentLaReponseAHuitRues()
+    {
+        string rues = string.Join(",", Enumerable.Range(1, 10).Select(numero =>
+            $$$"""{"id":"rue-{{{numero}}}","status":"current","name":{"fr":"Rue des Écoles {{{numero}}}"}}"""));
+        using var handler = new BestAddressHandler(ResponseWith(rues));
+        using var http = CreateHttpClient(handler);
+
+        var suggestions = await new BestAddressGeocoder(http).SuggererRuesAsync("5380", "ecoles");
+
+        Assert.IsNotNull(suggestions);
+        Assert.HasCount(8, suggestions);
+    }
 
     [TestMethod]
     public async Task ConfirmeLesChampsOfficielsEtLesCoordonnees()
@@ -206,9 +261,12 @@ public sealed class BestAddressGeocoderTest
     private static HttpClient CreateHttpClient(HttpMessageHandler handler) =>
         new(handler, disposeHandler: false) { BaseAddress = new Uri(Endpoint) };
 
-    private sealed class BestAddressHandler(string body, HttpStatusCode status = HttpStatusCode.OK) : HttpMessageHandler
+    private sealed class BestAddressHandler(Func<Uri, (string Body, HttpStatusCode Statut)> repondre) : HttpMessageHandler
     {
-        public Uri? RequestUri { get; private set; }
+        public BestAddressHandler(string body, HttpStatusCode status = HttpStatusCode.OK) : this(_ => (body, status)) { }
+
+        public List<Uri> Requetes { get; } = [];
+        public Uri? RequestUri => Requetes.LastOrDefault();
 
         protected override Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request, CancellationToken cancellationToken)
@@ -216,7 +274,9 @@ public sealed class BestAddressGeocoderTest
             Assert.AreEqual(HttpMethod.Get, request.Method);
             Assert.AreEqual("application/json", request.Headers.Accept.Single().MediaType);
             Assert.IsNull(request.Content);
-            RequestUri = request.RequestUri;
+            var uri = request.RequestUri!;
+            Requetes.Add(uri);
+            var (body, status) = repondre(uri);
             return Task.FromResult(new HttpResponseMessage(status)
             {
                 Content = new StringContent(body, Encoding.UTF8, "application/json")

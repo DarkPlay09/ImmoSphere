@@ -3,10 +3,11 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace ImmoSphere.Infrastructure.Connectivity;
 
-public sealed class BestAddressGeocoder(HttpClient httpClient)
+public sealed partial class BestAddressGeocoder(HttpClient httpClient, IMemoryCache? cache = null)
 {
     public async Task<BuildingCoordinates?> GeocodeAsync(
         string? rue, string? numero, string? codePostal, string? boite = null,

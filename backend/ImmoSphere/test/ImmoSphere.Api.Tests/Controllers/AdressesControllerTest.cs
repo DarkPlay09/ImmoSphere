@@ -23,6 +23,35 @@ public sealed class AdressesControllerTest
         """;
 
     [TestMethod]
+    [DataRow("Trou", HttpStatusCode.OK, StatusCodes.Status200OK, 1)]
+    [DataRow("Autre", HttpStatusCode.OK, StatusCodes.Status200OK, 0)]
+    [DataRow("Trou", HttpStatusCode.ServiceUnavailable, StatusCodes.Status503ServiceUnavailable, 0)]
+    [DataRow(" T ", HttpStatusCode.OK, StatusCodes.Status400BadRequest, 0)]
+    public async Task SuggestionsRetournentUneListeOuUnCodeErreur(
+        string texte, HttpStatusCode statutBest, int statutAttendu, int nombreAttendu)
+    {
+        using var handler = new BestAddressHandler("""
+            {"items":[{"id":"rue-1","status":"current","name":{"fr":"Rue du Trou du Sart"},
+            "isAssignedBy":{"name":{"fr":"Fernelmont"}}}]}
+            """, statutBest);
+        using var client = new HttpClient(handler, disposeHandler: false) { BaseAddress = new Uri("https://best.example/") };
+        var controller = new AdressesController(new BestAddressGeocoder(client));
+
+        var resultat = (ObjectResult)await controller.SuggererAsync(new SuggestionsRuesQueryDto
+        {
+            CodePostal = "5380", Rue = texte
+        }, CancellationToken.None);
+
+        Assert.AreEqual(statutAttendu, resultat.StatusCode);
+        if (statutAttendu == StatusCodes.Status200OK)
+            Assert.AreEqual(nombreAttendu, LireCorps(resultat).GetArrayLength());
+        else if (statutAttendu == StatusCodes.Status503ServiceUnavailable)
+            Assert.AreEqual("service_adresses_indisponible", LireCorps(resultat).GetProperty("code").GetString());
+        else
+            Assert.IsNull(handler.Requete);
+    }
+
+    [TestMethod]
     public async Task RetourneLAdresseOfficielleEtLesCoordonnees()
     {
         using var handler = new BestAddressHandler(ReponseBest(AdresseBest));
