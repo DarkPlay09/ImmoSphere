@@ -61,6 +61,34 @@ public sealed class AbonnementAgenceRepositoryTest
         Assert.AreEqual(new CapacitesAgence(AnnoncesPubliees: 2, Agents: 2), capacites);
     }
 
+    // I2 : le quota de publication lit les mêmes chiffres que la page Abonnement, quel que soit l'agent qui publie.
+    [TestMethod]
+    public async Task PublicationQuotaShouldUseThePublishedListingsAndThePlanOfTheAgencyForAnyMember()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var biens = new BienRepository(context, NullLogger<BienRepository>.Instance);
+
+        var quota = await biens.GetPublicationQuotaDataAsync($"user-{AgentId}", Aujourdhui, CancellationToken.None);
+        var capacites = await new AbonnementAgenceRepository(context).GetCapacitesAsync(AgenceId, CancellationToken.None);
+        var souscription = await new AbonnementAgenceRepository(context)
+            .FindSouscriptionActiveAsync(AgenceId, Aujourdhui, CancellationToken.None);
+
+        // L'agent a sa propre souscription « Découverte », mais la formule de l'agence est « Premium ».
+        Assert.AreEqual(new DonneesQuotaPublicationAnnonce(true, capacites.AnnoncesPubliees, souscription!.NomFormule), quota);
+        Assert.AreEqual(new DonneesQuotaPublicationAnnonce(true, 2, "Premium (démo)"), quota);
+    }
+
+    [TestMethod]
+    public async Task PublicationQuotaOfAnUnknownUserShouldBeNull()
+    {
+        await using var context = await CreateSeededContextAsync();
+
+        var quota = await new BienRepository(context, NullLogger<BienRepository>.Instance)
+            .GetPublicationQuotaDataAsync("user-inconnu", Aujourdhui, CancellationToken.None);
+
+        Assert.IsNull(quota);
+    }
+
     [TestMethod]
     public async Task CancelShouldMarkSelectedActiveSubscriptionCancelledWithoutTouchingOtherAgencyOrListings()
     {

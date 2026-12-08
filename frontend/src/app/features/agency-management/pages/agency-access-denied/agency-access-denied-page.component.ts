@@ -4,7 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { map } from 'rxjs';
 
-import type { AgencyAccessDeniedReason } from '../../guards/agency-manager.guard';
+import type { AgencyAccessDeniedReason } from '../../guards/agency-access-refusal';
 
 const REASONS: readonly AgencyAccessDeniedReason[] = ['forbidden', 'no-agency', 'error'];
 
@@ -14,10 +14,16 @@ const REASONS: readonly AgencyAccessDeniedReason[] = ['forbidden', 'no-agency', 
   standalone: true,
   imports: [RouterLink, TranslatePipe],
   template: `
-    <section class="access-denied" role="alert">
-      <h1>{{ 'agencyManagement.accessDenied.title' | translate }}</h1>
-      <p>{{ 'agencyManagement.accessDenied.' + reason() | translate }}</p>
-      <a class="access-denied__home" routerLink="/">{{ 'management.sidebar.backToPublic' | translate }}</a>
+    <section class="access-denied" role="alert" aria-labelledby="access-denied-title">
+      <span class="access-denied__icon" aria-hidden="true"></span>
+      <h1 class="access-denied__title" id="access-denied-title">
+        {{ 'agencyManagement.accessDenied.title' | translate }}
+      </h1>
+      <p class="access-denied__message">{{ 'agencyManagement.accessDenied.' + reason() | translate }}</p>
+      <a class="access-denied__home" routerLink="/">
+        <span class="access-denied__home-icon" aria-hidden="true"></span>
+        {{ 'management.sidebar.backToPublic' | translate }}
+      </a>
     </section>
   `,
   styleUrl: './agency-access-denied-page.component.scss',

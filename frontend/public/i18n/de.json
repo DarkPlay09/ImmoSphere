@@ -285,12 +285,18 @@
         "year": "Geben Sie ein gültiges Baujahr ein.",
         "consumption": "Geben Sie einen gültigen Energieverbrauch ein.",
         "pebFormat": "Der Energieausweis muss eine PDF-Datei sein.",
-        "pebSize": "Der Energieausweis darf nicht größer als 10 MB sein."
+        "pebSize": "Der Energieausweis darf nicht größer als 10 MB sein.",
+        "negativeSurface": "Die Fläche darf nicht negativ sein.",
+        "pebNumberLength": "Die EPB-Nummer darf höchstens 100 Zeichen lang sein."
       },
       "states": {
         "loading": "Eigenschaften werden geladen...",
         "loadError": "Die Eigenschaften dieses Entwurfs konnten nicht geladen werden.",
         "saved": "Die Eigenschaften der Immobilie wurden gespeichert."
+      },
+      "errorSummary": {
+        "title": "Korrigieren Sie die folgenden Felder, um fortzufahren:",
+        "item": "{{label}}: {{message}}"
       }
     },
     "presentationStep": {
@@ -417,7 +423,8 @@
         "loading": "Veröffentlichungsdaten werden geladen...",
         "loadError": "Die Veröffentlichungsdaten konnten nicht geladen werden.",
         "saved": "Der Immobilienpreis wurde gespeichert.",
-        "publishError": "Die Anzeige kann noch nicht veröffentlicht werden. Prüfen Sie die fehlenden Angaben."
+        "publishError": "Die Anzeige kann noch nicht veröffentlicht werden. Prüfen Sie die fehlenden Angaben.",
+        "quotaReached": "Das Limit Ihres Tarifs von {{limit}} veröffentlichten Anzeigen ist erreicht. Ziehen Sie eine Anzeige zurück oder wählen Sie einen größeren Tarif, um diese zu veröffentlichen; sie bleibt als Entwurf gespeichert."
       }
     }
   },
@@ -684,6 +691,7 @@
       "ipiNumber": "IPI-Zulassung Nr. {{number}}",
       "federia": "Federia-Mitglied",
       "bce": "ZDU: {{bce}}",
+      "foundedIn": "Gegründet {{year}}",
       "country": "Belgien",
       "contactAgency": "Agentur kontaktieren",
       "address": "Hauptsitz & Empfang",
@@ -1349,7 +1357,8 @@
       "realEstateAgent": "Immobilienmakler",
       "notary": "Notar",
       "owner": "Privateigentümer",
-      "client": "Kunde"
+      "client": "Kunde",
+      "agencyAgent": "Makler"
     },
     "header": {
       "openMenu": "Navigationsmenü öffnen",
@@ -2432,7 +2441,9 @@
         "valueOne": "{{count}} aktiv",
         "caption": "Gleichzeitig veröffentlichte Inserate",
         "progressLabel": "Veröffentlichte Inserate im Verhältnis zur Tarifgrenze",
-        "usage": "{{count}} von {{limit}} Inseraten Ihres Tarifs"
+        "usage": "{{count}} von {{limit}} Inseraten Ihres Tarifs",
+        "full": "Limit erreicht: Mit diesem Tarif können Sie keine neue Anzeige mehr veröffentlichen.",
+        "over": "Limit überschritten: Ihre {{count}} veröffentlichten Anzeigen bleiben online, Ihr Tarif erlaubt jedoch nur {{limit}}. Neue Anzeigen können erst wieder veröffentlicht werden, wenn Sie unter dem Limit liegen oder einen größeren Tarif wählen."
       },
       "team": {
         "label": "Team",
@@ -2490,7 +2501,9 @@
           "paying": "Zahlung läuft...",
           "close": "Schließen",
           "retry": "Zahlung erneut versuchen",
-          "viewStatus": "Status des Abonnements anzeigen"
+          "viewStatus": "Status des Abonnements anzeigen",
+          "confirmFree": "Abonnement bestätigen",
+          "confirming": "Wird bestätigt..."
         },
         "errors": {
           "PLAN_NOT_FOUND": "Dieser Tarif existiert nicht mehr.",
@@ -2500,7 +2513,12 @@
           "NO_ACTIVE_SUBSCRIPTION": "Ihre Agentur hat kein aktives Abonnement mehr, das verlängert werden kann.",
           "network": "Keine Verbindung zum Server: Prüfen Sie den Status Ihres Abonnements, bevor Sie es erneut versuchen.",
           "failed": "Der Vorgang konnte nicht abgeschlossen werden: Prüfen Sie den Status Ihres Abonnements, bevor Sie es erneut versuchen."
-        }
+        },
+        "overLimit": {
+          "title": "Dieser Tarif erlaubt weniger Anzeigen, als Sie online haben",
+          "message": "Sie haben {{count}} veröffentlichte Anzeigen und „{{plan}}“ erlaubt {{limit}}. Sie bleiben online, aber solange Sie dieses Limit überschreiten, können Sie keine neue Anzeige veröffentlichen."
+        },
+        "freeDescription": "Dieser Tarif ist kostenlos: Es ist keine Zahlung erforderlich. Prüfen Sie die Zusammenfassung und bestätigen Sie."
       }
     },
     "addAgent": {
@@ -2616,8 +2634,8 @@
       "sort": {
         "label": "Inserate sortieren",
         "RECENTES": "Neueste zuerst",
-        "PRIX_CROISSANT": "Preis aufsteigend",
-        "PRIX_DECROISSANT": "Preis absteigend"
+        "PRIX_CROISSANT": "Preis aufsteigend (Verkauf, dann Miete)",
+        "PRIX_DECROISSANT": "Preis absteigend (Verkauf, dann Miete)"
       },
       "tableLabel": "Inserate der Agentur",
       "columns": {
@@ -2812,6 +2830,12 @@
         "slotUnavailable": "Das zugehörige Zeitfenster ist nicht mehr verfügbar.",
         "notFound": "Dieser Termin wurde nicht gefunden.",
         "action": "Ihre Entscheidung konnte nicht gespeichert werden. Bitte erneut versuchen."
+      },
+      "refuseDialog": {
+        "title": "Diese Besichtigungsanfrage ablehnen?",
+        "description": "Die Anfrage von {{client}} für „{{property}}“ erhält den Status „Abgelehnt“ und das Zeitfenster wird wieder freigegeben. Diese Aktion kann nicht rückgängig gemacht werden.",
+        "confirm": "Anfrage ablehnen",
+        "cancel": "Anfrage behalten"
       }
     },
     "dashboard": {
@@ -2865,11 +2889,79 @@
           "agent": "Makler",
           "actions": "Aktionen"
         },
-        "moreUnavailable": "Weitere Aktionen finden Sie auf der Seite „Meine Anzeigen“",
+        "moreUnavailable": "Demnächst verfügbar",
         "empty": {
           "title": "Noch keine Anzeigen",
           "description": "Von den Maklern Ihrer Agentur erstellte Anzeigen erscheinen hier."
-        }
+        },
+        "more": "Weitere Aktionen für „{{title}}“"
+      }
+    },
+    "myProfile": {
+      "title": "Mein Profil",
+      "description": "Verwalten Sie Ihre persönlichen Daten und die Sicherheit Ihres Kontos.",
+      "saved": "Ihre Änderungen wurden gespeichert.",
+      "banner": {
+        "ipi": "IPI {{number}}",
+        "activeListings": "Aktive Anzeigen",
+        "visitsThisMonth": "Besichtigungen diesen Monat",
+        "rating": "Kundenbewertung",
+        "ratingValue": "{{rating}} von 5, {{count}} Bewertungen",
+        "noRating": "Noch keine Bewertung"
+      },
+      "personal": {
+        "title": "Persönliche Daten",
+        "subtitle": "Berufliche Kontaktdaten und Direktkontakt",
+        "verified": "Bestätigt",
+        "emailHint": "An diese Adresse gehen Ihre Terminbenachrichtigungen. Sie kann hier nicht geändert werden.",
+        "languageHint": "Gilt für die Anzeige der Website in diesem Browser."
+      },
+      "fields": {
+        "givenName": "Vorname",
+        "name": "Nachname",
+        "email": "Berufliche E-Mail-Adresse",
+        "phone": "Direkte Telefonnummer",
+        "language": "Bevorzugte Sprache der Oberfläche"
+      },
+      "security": {
+        "title": "Kontosicherheit",
+        "subtitle": "Schutz des Zugangs zu Ihrem Konto",
+        "currentPassword": "Aktuelles Passwort",
+        "newPassword": "Neues Passwort",
+        "confirmation": "Neues Passwort bestätigen",
+        "newPasswordPlaceholder": "Mindestens 8 Zeichen",
+        "confirmationPlaceholder": "Neues Passwort erneut eingeben",
+        "showPassword": "Passwort anzeigen: {{field}}",
+        "rules": {
+          "minLength": "Mind. 8 Zeichen",
+          "uppercase": "1 Großbuchstabe",
+          "lowercase": "1 Kleinbuchstabe",
+          "digit": "1 Ziffer",
+          "special": "1 Sonderzeichen"
+        },
+        "ruleMet": "Regel erfüllt",
+        "ruleMissing": "Regel nicht erfüllt"
+      },
+      "saveBar": {
+        "label": "Profil speichern",
+        "unsaved": "Nicht gespeicherte Änderungen",
+        "cancel": "Abbrechen",
+        "save": "Änderungen speichern",
+        "saving": "Wird gespeichert…"
+      },
+      "errors": {
+        "required": "Dieses Feld ist erforderlich.",
+        "phone": "Geben Sie eine Nummer mit 8 bis 15 Ziffern ein, zum Beispiel +32 4 220 58 70.",
+        "passwordRules": "Das Passwort erfüllt nicht alle unten stehenden Regeln.",
+        "passwordMismatch": "Die beiden Passwörter stimmen nicht überein.",
+        "currentPasswordIncorrect": "Das aktuelle Passwort ist falsch.",
+        "passwordNotChanged": "Das Passwort wurde nicht geändert: Prüfen Sie die markierten Felder.",
+        "form": "Einige Angaben fehlen oder sind falsch: Korrigieren Sie die markierten Felder.",
+        "invalid": "Die Angaben wurden abgelehnt. Prüfen Sie sie und versuchen Sie es erneut.",
+        "session": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an, um Ihre Änderungen zu speichern.",
+        "tooManyAttempts": "Zu viele Versuche. Versuchen Sie es in einigen Minuten erneut.",
+        "network": "Der Server ist nicht erreichbar. Ihre Eingaben bleiben erhalten: Versuchen Sie es erneut.",
+        "server": "Das Speichern ist fehlgeschlagen. Ihre Eingaben bleiben erhalten: Versuchen Sie es erneut."
       }
     }
   },
@@ -2987,6 +3079,97 @@
         "purchase": "Immobilienkauf",
         "sale": "Immobilienverkauf",
         "rental": "Immobilienvermietung"
+      }
+    },
+    "requests": {
+      "description": "Sehen und bearbeiten Sie die Anfragen Ihrer Mandanten zur Zuordnung zu Immobilienakten.",
+      "listLabel": "Liste der Zuordnungsanfragen",
+      "unavailableTitle": "Daten nicht verfügbar",
+      "unavailableDescription": "Anfragen werden angezeigt, sobald der Dienst verfügbar ist.",
+      "errorTitle": "Anfragen konnten nicht geladen werden",
+      "retry": "Erneut versuchen",
+      "stats": {
+        "pending": "Ausstehend",
+        "pendingDescription": "Zu prüfende Anfragen",
+        "accepted": "Angenommen",
+        "acceptedDescription": "Bestätigte Zuordnungen",
+        "refused": "Abgelehnt",
+        "refusedDescription": "Nicht angenommene Anfragen"
+      },
+      "search": {
+        "placeholder": "Mandant, Immobilie oder Referenz suchen...",
+        "label": "Eine Anfrage suchen"
+      },
+      "filters": {
+        "label": "Anfragen nach Status filtern",
+        "all": "Alle",
+        "pending": "Ausstehend",
+        "accepted": "Angenommen",
+        "refused": "Abgelehnt",
+        "reset": "Filter zurücksetzen"
+      },
+      "card": {
+        "receivedAt": "Erhalten am {{date}}",
+        "reference": "Ref.: {{reference}}",
+        "price": "Vorgeschlagener Preis",
+        "refuse": "Ablehnen",
+        "examine": "Anfrage prüfen"
+      },
+      "empty": {
+        "title": "Keine Anfragen",
+        "description": "Sie haben keine Zuordnungsanfragen erhalten.",
+        "noResults": "Keine passenden Anfragen",
+        "noResultsDescription": "Ändern Sie Ihre Suchkriterien oder Filter."
+      },
+      "notice": "Ihre Kanzlei muss Anfragen vor ihrem Ablauf beantworten. Abgelaufene Anfragen können nicht mehr bearbeitet werden.",
+      "drawer": {
+        "title": "Die Zuordnungsanfrage prüfen",
+        "reference": "Ref. {{reference}} · Erhalten am {{date}}",
+        "review": "Anfrage in Prüfung",
+        "preview": "Vorschaumodus",
+        "unavailable": "Weitere Informationen sind noch nicht verfügbar.",
+        "errorTitle": "Die Anfrage konnte nicht geladen werden",
+        "client": {
+          "title": "Abschnitt 01 · Antragsteller",
+          "email": "E-Mail",
+          "phone": "Telefon"
+        },
+        "property": {
+          "title": "Abschnitt 02 · Betroffene Immobilie",
+          "bedrooms": "Schlafzimmer: {{count}}",
+          "agency": "Immobilienagentur",
+          "agent": "Makler {{name}}",
+          "contacted": "Kontaktiert"
+        },
+        "association": {
+          "title": "Abschnitt 03 · Zuordnungsdetails und Nachricht",
+          "status": "Aktueller Status",
+          "deedType": "Erforderliche Urkundenart",
+          "message": "Nachricht des Antragstellers",
+          "noMessage": "Keine Nachricht vorhanden."
+        },
+        "actions": {
+          "accept": "Annehmen",
+          "refuse": "Ablehnen",
+          "close": "Schließen"
+        }
+      },
+      "decision": {
+        "accept": {
+          "title": "Die Zuordnungsanfrage annehmen?",
+          "description": "Durch die Annahme dieser Anfrage wird Ihre Kanzlei der Immobilienakte zugeordnet und erhält Zugriff auf die freigegebenen Informationen und Dokumente.",
+          "confirm": "Anfrage annehmen"
+        },
+        "refuse": {
+          "title": "Die Zuordnungsanfrage ablehnen?",
+          "description": "Diese Anfrage wird abgelehnt und Ihre Kanzlei wird der Immobilienakte nicht zugeordnet.",
+          "confirm": "Anfrage ablehnen"
+        },
+        "cancel": "Abbrechen",
+        "processing": "Wird verarbeitet...",
+        "unavailableTitle": "Aktion nicht verfügbar",
+        "unavailableDescription": "Der Dienst zur Bearbeitung von Anfragen ist noch nicht verfügbar.",
+        "errorTitle": "Die Anfrage konnte nicht bearbeitet werden"
       }
     },
     "accessDenied": {

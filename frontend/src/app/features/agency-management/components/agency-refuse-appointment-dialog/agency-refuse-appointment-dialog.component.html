@@ -1,0 +1,11 @@
+<app-confirm-dialog
+  variant="danger"
+  titleKey="agencyManagement.appointments.refuseDialog.title"
+  descriptionKey="agencyManagement.appointments.refuseDialog.description"
+  confirmLabelKey="agencyManagement.appointments.refuseDialog.confirm"
+  cancelLabelKey="agencyManagement.appointments.refuseDialog.cancel"
+  [open]="appointment() !== null"
+  [descriptionParams]="descriptionParams()"
+  (confirmed)="confirm()"
+  (cancelled)="cancelled.emit()"
+/>

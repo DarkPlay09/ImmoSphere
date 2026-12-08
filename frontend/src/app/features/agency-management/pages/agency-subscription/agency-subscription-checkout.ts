@@ -78,8 +78,8 @@ export function subscribeOffer(plan: AgencyAvailablePlan, today: string): Checko
 }
 
 /**
- * Renouvellement : la période en cours est prolongée de la durée de la formule à partir de son échéance,
- * sans perdre les jours restants ; `null` si l'échéance ou la formule ne le permettent pas.
+ * Renouvellement : la nouvelle période commence à l'échéance actuelle et dure celle de la formule, sans
+ * perdre les jours restants (comme le serveur) ; `null` si l'échéance ou la formule ne le permettent pas.
  */
 export function renewOffer(current: AgencySubscriptionPlan, plan: AgencyAvailablePlan): CheckoutOffer | null {
   const terms = billing(plan);
@@ -87,7 +87,7 @@ export function renewOffer(current: AgencySubscriptionPlan, plan: AgencyAvailabl
     return null;
   }
   const period = {
-    startDate: current.startDate ?? current.endDate,
+    startDate: current.endDate,
     endDate: addDays(current.endDate, terms.durationDays),
     previousEndDate: current.endDate,
   };

@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { agencyManagerGuard } from './features/agency-management/guards/agency-manager.guard';
+import { agencyHomeGuard, agencyMemberGuard } from './features/agency-management/guards/agency-member.guard';
+import { authenticatedGuard } from './features/auth/guards/authenticated.guard';
 
 import { isDevMode } from '@angular/core';
 
@@ -110,64 +112,80 @@ export const routes: Routes = [
     ],
   },
   {
-    // Espace de gestion de l'agence (UC26), réservé à l'agent gestionnaire.
+    // Espace agence (UC26) : tout agent d'une agence y entre ; seule « Mon profil » lui est ouverte.
     path: 'agency',
-    canActivate: [agencyManagerGuard],
+    canActivate: [agencyMemberGuard],
     loadComponent: () =>
       import('./layout/agency-management-layout/agency-management-layout.component').then(
         (m) => m.AgencyManagementLayoutComponent,
       ),
     children: [
       {
-        // Page d'accueil de l'espace : tableau de bord (US 26.9).
+        // Page « Mon profil » (US 26.10), ouverte à l'agent simple comme au gestionnaire.
+        path: 'profile',
+        loadComponent: () =>
+          import('./features/agency-management/pages/agency-my-profile/agency-my-profile-page.component').then(
+            (m) => m.AgencyMyProfilePageComponent,
+          ),
+      },
+      {
+        // Page d'accueil de l'espace : tableau de bord (US 26.9), réservé au gestionnaire.
         path: '',
         pathMatch: 'full',
+        canActivate: [agencyHomeGuard, agencyManagerGuard],
         loadComponent: () =>
           import('./features/agency-management/pages/agency-dashboard/agency-dashboard-page.component').then(
             (m) => m.AgencyDashboardPageComponent,
           ),
       },
       {
-        path: 'information',
-        loadComponent: () =>
-          import('./features/agency-management/pages/agency-information/agency-information-page.component').then(
-            (m) => m.AgencyInformationPageComponent,
-          ),
-      },
-      {
-        path: 'properties',
-        loadComponent: () =>
-          import('./features/agency-management/pages/agency-listings/agency-listings-page.component').then(
-            (m) => m.AgencyListingsPageComponent,
-          ),
-      },
-      {
-        path: 'appointments',
-        loadComponent: () =>
-          import('./features/agency-management/pages/agency-appointments/agency-appointments-page.component').then(
-            (m) => m.AgencyAppointmentsPageComponent,
-          ),
-      },
-      {
-        path: 'team',
-        loadComponent: () =>
-          import('./features/agency-management/pages/agency-team/agency-team-page.component').then(
-            (m) => m.AgencyTeamPageComponent,
-          ),
-      },
-      {
-        path: 'reviews',
-        loadComponent: () =>
-          import('./features/agency-management/pages/agency-reviews/agency-reviews-page.component').then(
-            (m) => m.AgencyReviewsPageComponent,
-          ),
-      },
-      {
-        path: 'subscription',
-        loadComponent: () =>
-          import('./features/agency-management/pages/agency-subscription/agency-subscription-page.component').then(
-            (m) => m.AgencySubscriptionPageComponent,
-          ),
+        // Autres pages de l'espace : réservées à l'agent gestionnaire.
+        path: '',
+        canActivate: [agencyManagerGuard],
+        children: [
+          {
+            path: 'information',
+            loadComponent: () =>
+              import('./features/agency-management/pages/agency-information/agency-information-page.component').then(
+                (m) => m.AgencyInformationPageComponent,
+              ),
+          },
+          {
+            path: 'properties',
+            loadComponent: () =>
+              import('./features/agency-management/pages/agency-listings/agency-listings-page.component').then(
+                (m) => m.AgencyListingsPageComponent,
+              ),
+          },
+          {
+            path: 'appointments',
+            loadComponent: () =>
+              import('./features/agency-management/pages/agency-appointments/agency-appointments-page.component').then(
+                (m) => m.AgencyAppointmentsPageComponent,
+              ),
+          },
+          {
+            path: 'team',
+            loadComponent: () =>
+              import('./features/agency-management/pages/agency-team/agency-team-page.component').then(
+                (m) => m.AgencyTeamPageComponent,
+              ),
+          },
+          {
+            path: 'reviews',
+            loadComponent: () =>
+              import('./features/agency-management/pages/agency-reviews/agency-reviews-page.component').then(
+                (m) => m.AgencyReviewsPageComponent,
+              ),
+          },
+          {
+            path: 'subscription',
+            loadComponent: () =>
+              import('./features/agency-management/pages/agency-subscription/agency-subscription-page.component').then(
+                (m) => m.AgencySubscriptionPageComponent,
+              ),
+          },
+        ],
       },
     ],
   },
@@ -189,6 +207,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien',
+        canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/property-type/property-type.component').then(
             (m) => m.PropertyTypeComponent,
@@ -196,6 +215,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien/:id/localisation',
+        canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/location/location.component').then(
             (m) => m.LocationComponent,
@@ -203,6 +223,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien/:id/caracteristiques',
+        canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/characteristics/characteristics.component').then(
             (m) => m.CharacteristicsComponent,
@@ -210,6 +231,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien/:id/presentation',
+        canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/presentation/presentation.component').then(
             (m) => m.PresentationComponent,
@@ -217,6 +239,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien/:id/publication',
+        canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/publication/publication.component').then(
             (m) => m.PublicationComponent,
@@ -310,6 +333,14 @@ export const routes: Routes = [
             (m) => m.NotaryDashboardPageComponent,
           ),
       },
+      {
+        path: 'requests',
+
+        loadComponent: () =>
+          import('./features/notary-management/pages/notary-requests/notary-requests-page.component').then(
+            (m) => m.NotaryRequestsPageComponent,
+          ),
+      },
     ],
   },
 
@@ -339,6 +370,14 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/notary-management/pages/notary-dashboard/notary-dashboard-page.component').then(
             (m) => m.NotaryDashboardPageComponent,
+          ),
+      },
+      {
+        path: 'requests',
+
+        loadComponent: () =>
+          import('./features/notary-management/pages/notary-requests/notary-requests-page.component').then(
+            (m) => m.NotaryRequestsPageComponent,
           ),
       },
     ],

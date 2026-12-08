@@ -1,0 +1,299 @@
+﻿<div class="notary-requests">
+  <app-management-page-header
+    titleKey="notaryManagement.navigation.requests"
+    [descriptionKey]="keys + '.description'"
+  />
+
+  <div class="notary-requests__stats">
+    @for (card of statCards(); track card.id) {
+      <app-stat-card
+        [labelKey]="card.labelKey"
+        [value]="card.value ?? '—'"
+        [detailKey]="card.detailKey"
+        [iconSrc]="card.iconSrc"
+        [iconTone]="card.tone"
+        [summary]="true"
+      />
+    }
+  </div>
+
+  <div class="notary-requests__toolbar">
+    <app-search-input
+      [value]="search()"
+      (valueChange)="search.set($event)"
+      [placeholderKey]="keys + '.search.placeholder'"
+      [labelKey]="keys + '.search.label'"
+      iconSrc="icons/notary-requests/search.svg"
+    />
+
+    <app-filter-tabs
+      [tabs]="tabs()"
+      [selected]="selectedFilter()"
+      (selectedChange)="selectFilter($event)"
+      [labelKey]="keys + '.filters.label'"
+      [fullWidth]="true"
+    />
+  </div>
+
+  @if (errorKey(); as error) {
+    <div class="notary-requests__error">
+      <app-alert
+        [titleKey]="keys + '.errorTitle'"
+        [messageKey]="error"
+        tone="danger"
+      />
+
+      @if (retryAvailable()) {
+        <app-action-button
+          [labelKey]="keys + '.retry'"
+          variant="secondary"
+          (actionRequested)="retry()"
+        />
+      }
+    </div>
+  }
+
+  <section
+    class="notary-requests__list"
+    [attr.aria-label]="keys + '.listLabel' | translate"
+    [attr.aria-busy]="isLoading()"
+  >
+    @if (isLoading()) {
+      <div class="notary-requests__empty">
+        <app-loading-state />
+      </div>
+    } @else if (isLoaded()) {
+      @for (request of filteredRequests(); track request.id) {
+        <article class="notary-request-card">
+          <div class="notary-request-card__client">
+            <app-avatar
+              class="notary-request-card__avatar"
+              [name]="fullName(
+                request.client.firstName,
+                request.client.lastName
+              )"
+              [imageSrc]="request.client.avatarUrl"
+              size="lg"
+            />
+
+            <div class="notary-request-card__identity">
+              <strong class="notary-request-card__name">
+                {{ fullName(
+                request.client.firstName,
+                request.client.lastName
+              ) }}
+              </strong>
+
+              <span class="notary-request-card__date">
+                <img
+                  src="icons/notary-requests/history.svg"
+                  alt=""
+                />
+
+                {{
+                  keys + '.card.receivedAt'
+                    | translate: {
+                    date: requestDate(request.receivedAt)
+                  }
+                }}
+              </span>
+
+              <app-status-badge
+                [labelKey]="sharedKeys + '.status.' + request.status"
+                [tone]="statusTone(request.status)"
+              />
+
+              <span class="notary-request-card__transaction">
+                {{
+                  sharedKeys + '.transactions.' + request.transactionType
+                    | translate
+                }}
+              </span>
+            </div>
+          </div>
+
+          <div class="notary-request-card__property">
+            <div class="notary-request-card__image">
+              @if (request.property.imageUrl; as image) {
+                <img
+                  [src]="image"
+                  alt=""
+                  loading="lazy"
+                />
+              }
+            </div>
+
+            <div class="notary-request-card__property-info">
+              <div class="notary-request-card__property-meta">
+                @if (request.property.peb; as peb) {
+                  <app-peb-badge
+                    [rating]="peb"
+                    size="small"
+                  />
+                }
+
+                @if (request.property.reference; as reference) {
+                  <span>
+                    {{
+                      keys + '.card.reference'
+                        | translate: {
+                        reference: reference
+                      }
+                    }}
+                  </span>
+                }
+              </div>
+
+              <strong class="notary-request-card__property-title">
+                {{ request.property.title }}
+              </strong>
+
+              <span class="notary-request-card__location">
+                <img
+                  src="icons/notary-requests/location.svg"
+                  alt=""
+                />
+
+                {{ propertyLocation(request.property) }}
+              </span>
+            </div>
+          </div>
+
+          <div class="notary-request-card__right">
+            <div class="notary-request-card__price">
+              <span>
+                {{ keys + '.card.price' | translate }}
+              </span>
+
+              <strong>
+                {{ price(request.property.price) }}
+              </strong>
+            </div>
+
+            <div class="notary-request-card__actions">
+              @if (canProcess(request.status)) {
+                <button
+                  type="button"
+                  class="notary-request-card__refuse"
+                  [disabled]="isPreview"
+                  (click)="openDecision('refuse', request.id)"
+                >
+                  {{ keys + '.card.refuse' | translate }}
+                </button>
+              }
+
+              <app-action-button
+                [labelKey]="keys + '.card.examine'"
+                iconSrc="icons/notary-requests/arrow.svg"
+                iconPosition="end"
+                size="sm"
+                [disabled]="isPreview"
+                (actionRequested)="openRequest(request)"
+              />
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="notary-requests__empty">
+          <app-empty-state
+            [titleKey]="
+              requests().length === 0
+                ? keys + '.empty.title'
+                : keys + '.empty.noResults'
+            "
+            [descriptionKey]="
+              requests().length === 0
+                ? keys + '.empty.description'
+                : keys + '.empty.noResultsDescription'
+            "
+          >
+            @if (
+              requests().length > 0 &&
+              hasActiveFilters()
+              ) {
+              <app-action-button
+                empty-state-actions
+                [labelKey]="keys + '.filters.reset'"
+                variant="secondary"
+                size="sm"
+                (actionRequested)="resetFilters()"
+              />
+            }
+          </app-empty-state>
+        </div>
+      }
+    } @else if (state().status === 'unavailable') {
+      <div class="notary-requests__empty">
+        <app-empty-state
+          [titleKey]="keys + '.unavailableTitle'"
+          [descriptionKey]="keys + '.unavailableDescription'"
+        />
+      </div>
+    }
+  </section>
+
+  <div class="notary-requests__notice">
+    <span class="notary-requests__notice-icon">
+      <img
+        src="icons/notary-requests/shield.svg"
+        alt=""
+      />
+    </span>
+
+    <p>
+      {{ keys + '.notice' | translate }}
+    </p>
+  </div>
+</div>
+<app-notary-request-drawer
+  [open]="drawerOpen()"
+  [preview]="isPreview"
+  [summary]="selectedRequest()"
+  [detailState]="selectedDetailState()"
+  (closed)="closeDrawer()"
+  (decisionRequested)="onDrawerDecision($event)"
+/>
+@if (decision(); as confirmation) {
+  <app-confirm-dialog
+    [open]="true"
+    [titleKey]="
+      keys + '.decision.' +
+      confirmation.action + '.title'
+    "
+    [descriptionKey]="
+      keys + '.decision.' +
+      confirmation.action + '.description'
+    "
+    [confirmLabelKey]="
+      keys + '.decision.' +
+      confirmation.action + '.confirm'
+    "
+    [cancelLabelKey]="keys + '.decision.cancel'"
+    [loadingLabelKey]="keys + '.decision.processing'"
+    [variant]="
+      confirmation.action === 'refuse'
+        ? 'danger'
+        : 'primary'
+    "
+    [loading]="decisionBusy()"
+    [confirmDisabled]="!canConfirmDecision()"
+    (confirmed)="confirmDecision()"
+    (cancelled)="closeDecision()"
+  >
+    @if (isPreview || !decisionAvailable()) {
+      <app-alert
+        [titleKey]="keys + '.decision.unavailableTitle'"
+        [messageKey]="keys + '.decision.unavailableDescription'"
+        tone="neutral"
+      />
+    }
+
+    @if (decisionErrorKey(); as error) {
+      <app-alert
+        [titleKey]="keys + '.decision.errorTitle'"
+        [messageKey]="error"
+        tone="danger"
+      />
+    }
+  </app-confirm-dialog>
+}

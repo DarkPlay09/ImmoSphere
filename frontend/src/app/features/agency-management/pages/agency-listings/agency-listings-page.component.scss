@@ -1,14 +1,15 @@
 @use '../../styles/agency-form' as form;
 
 // Page « Mes annonces » de l'agence (maquette 336:406) : en-tête de 86 px, indicateurs (40 px dessous),
-// filtres (24 px dessous) puis le tableau, qui défile horizontalement comme sur la maquette (1 345 px de colonnes).
+// filtres (24 px dessous) puis le tableau. La colonne « Bien » prend la place restante : tout tient sans
+// défilement dès que le contenu offre 1 120 px ; en dessous, le tableau défile mais la colonne « Actions »
+// reste collée à droite (B6), pour que « Gérer » soit toujours visible.
 $header-height: 86px;
 $stats-spacing: 40px;
 $filters-spacing: 24px;
 $card-radius: 12px;
 $card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 $column-widths: (
-  property: 504px,
   price: 163px,
   publication: 114px,
   state: 127px,
@@ -16,7 +17,7 @@ $column-widths: (
   modified: 132px,
   actions: 138px,
 );
-$table-min-width: 1345px;
+$table-min-width: 1120px;
 
 .agency-listings {
   display: flex;
@@ -160,6 +161,11 @@ $table-min-width: 1345px;
       }
 
       &.agency-listings__th--end {
+        position: sticky;
+        right: 0;
+        z-index: 1;
+        background: form.$field-background;
+        box-shadow: form.$sticky-column-shadow;
         text-align: end;
       }
     }

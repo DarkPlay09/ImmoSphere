@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using ImmoSphere.Domain.Core.Agence;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Domain.Services.Interfaces;
@@ -58,7 +59,7 @@ public class BienService : IBienService
                 StatutCreationBrouillonBien.UtilisateurIntrouvable);
         }
 
-        int limit = ResolveAdvertisementLimit(quota);
+        int limit = ResolveAdvertisementLimit(quota.EstMembreAgence, quota.NomAbonnementActif);
         if (quota.NombreAnnoncesActives >= limit)
         {
             return new ResultatCreationBrouillonBien(
@@ -73,22 +74,31 @@ public class BienService : IBienService
             cancellationToken);
     }
 
-    private int ResolveAdvertisementLimit(DonneesQuotaCreationAnnonce quota)
+    /// <summary>Limite du particulier, ou celle de la formule de l'agence (même règle que la page Abonnement).</summary>
+    private int ResolveAdvertisementLimit(bool isAgencyMember, string? subscriptionName) =>
+        isAgencyMember
+            ? RegleAbonnementAgence.LimiteAnnonces(_configuration, subscriptionName)
+            : Math.Max(1, _configuration.LimiteParticulier);
+
+    /// <summary>
+    /// Limite atteinte ou dépassée à la publication (I2) ; <c>null</c> si une annonce de plus est permise. Une
+    /// agence passée à une formule plus petite garde ses annonces en ligne, mais n'en publie plus de nouvelles.
+    /// </summary>
+    private async Task<int?> FindReachedPublicationLimitAsync(
+        string identityUserId,
+        CancellationToken cancellationToken)
     {
-        if (!quota.EstMembreAgence)
+        DonneesQuotaPublicationAnnonce? quota = await _repository.GetPublicationQuotaDataAsync(
+            identityUserId,
+            DateOnly.FromDateTime(_timeProvider.GetUtcNow().UtcDateTime),
+            cancellationToken);
+        if (quota is null)
         {
-            return Math.Max(1, _configuration.LimiteParticulier);
+            return null;
         }
 
-        if (quota.NomAbonnementActif is not null
-            && _configuration.LimitesParAbonnement.TryGetValue(
-                quota.NomAbonnementActif,
-                out int subscriptionLimit))
-        {
-            return Math.Max(1, subscriptionLimit);
-        }
-
-        return Math.Max(1, _configuration.LimiteAgenceParDefaut);
+        int limit = ResolveAdvertisementLimit(quota.EstMembreAgence, quota.NomAbonnementActif);
+        return quota.NombreAnnoncesPubliees >= limit ? limit : null;
     }
 
     public Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
@@ -261,6 +271,11 @@ public class BienService : IBienService
             return new ResultatPublicationAnnonce(
                 StatutPublicationAnnonce.Incomplete,
                 completeness.ChampsManquants);
+        }
+
+        if (await FindReachedPublicationLimitAsync(identityUserId, cancellationToken) is int limit)
+        {
+            return new ResultatPublicationAnnonce(StatutPublicationAnnonce.QuotaAtteint, Limite: limit);
         }
 
         StatutPublicationAnnonce result = await _repository.PublishAsync(

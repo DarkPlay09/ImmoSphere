@@ -285,12 +285,18 @@
         "year": "Vul een geldig bouwjaar in.",
         "consumption": "Vul een geldig energieverbruik in.",
         "pebFormat": "Het EPC-certificaat moet een PDF-bestand zijn.",
-        "pebSize": "Het EPC-certificaat mag niet groter zijn dan 10 MB."
+        "pebSize": "Het EPC-certificaat mag niet groter zijn dan 10 MB.",
+        "negativeSurface": "De oppervlakte kan niet negatief zijn.",
+        "pebNumberLength": "Het EPC-nummer mag niet langer zijn dan 100 tekens."
       },
       "states": {
         "loading": "Kenmerken laden...",
         "loadError": "De kenmerken van dit concept konden niet worden geladen.",
         "saved": "De kenmerken van het pand zijn opgeslagen."
+      },
+      "errorSummary": {
+        "title": "Corrigeer de volgende velden om verder te gaan:",
+        "item": "{{label}}: {{message}}"
       }
     },
     "presentationStep": {
@@ -417,7 +423,8 @@
         "loading": "Publicatiegegevens laden...",
         "loadError": "De publicatiegegevens konden niet worden geladen.",
         "saved": "De prijs van het pand is opgeslagen.",
-        "publishError": "De advertentie kan nog niet worden gepubliceerd. Controleer de ontbrekende gegevens."
+        "publishError": "De advertentie kan nog niet worden gepubliceerd. Controleer de ontbrekende gegevens.",
+        "quotaReached": "De limiet van {{limit}} gepubliceerde advertenties van uw formule is bereikt. Trek een advertentie in of kies een grotere formule om deze te publiceren; ze blijft bewaard als concept."
       }
     }
   },
@@ -683,6 +690,7 @@
       "ipiNumber": "BIV-erkend nr. {{number}}",
       "federia": "Lid van Federia",
       "bce": "KBO: {{bce}}",
+      "foundedIn": "Opgericht in {{year}}",
       "country": "België",
       "contactAgency": "Kantoor contacteren",
       "address": "Hoofdkantoor & onthaal",
@@ -1349,7 +1357,8 @@
       "realEstateAgent": "Vastgoedmakelaar",
       "notary": "Notaris",
       "owner": "Particuliere eigenaar",
-      "client": "Klant"
+      "client": "Klant",
+      "agencyAgent": "Makelaar"
     },
     "header": {
       "openMenu": "Navigatiemenu openen",
@@ -2432,7 +2441,9 @@
         "valueOne": "{{count}} actief",
         "caption": "Gelijktijdig gepubliceerde zoekertjes",
         "progressLabel": "Gepubliceerde zoekertjes ten opzichte van de limiet van de formule",
-        "usage": "{{count}} van de {{limit}} zoekertjes van uw formule"
+        "usage": "{{count}} van de {{limit}} zoekertjes van uw formule",
+        "full": "Limiet bereikt: met deze formule kunt u geen nieuwe advertentie meer publiceren.",
+        "over": "Limiet overschreden: uw {{count}} gepubliceerde advertenties blijven online, maar uw formule staat er slechts {{limit}} toe. Er kan geen nieuwe advertentie worden gepubliceerd zolang u niet onder de limiet zit of geen grotere formule kiest."
       },
       "team": {
         "label": "Team",
@@ -2490,7 +2501,9 @@
           "paying": "Betaling bezig...",
           "close": "Sluiten",
           "retry": "Betaling opnieuw proberen",
-          "viewStatus": "Status van het abonnement bekijken"
+          "viewStatus": "Status van het abonnement bekijken",
+          "confirmFree": "Abonnement bevestigen",
+          "confirming": "Bezig met bevestigen..."
         },
         "errors": {
           "PLAN_NOT_FOUND": "Deze formule bestaat niet meer.",
@@ -2500,7 +2513,12 @@
           "NO_ACTIVE_SUBSCRIPTION": "Uw kantoor heeft geen actief abonnement meer om te verlengen.",
           "network": "Geen verbinding met de server: controleer de status van uw abonnement voordat u het opnieuw probeert.",
           "failed": "De bewerking kon niet worden voltooid: controleer de status van uw abonnement voordat u het opnieuw probeert."
-        }
+        },
+        "overLimit": {
+          "title": "Deze formule staat minder advertenties toe dan u online hebt",
+          "message": "U hebt {{count}} gepubliceerde advertenties en \"{{plan}}\" staat er {{limit}} toe. Ze blijven online, maar zolang u deze limiet overschrijdt, kunt u geen nieuwe advertentie publiceren."
+        },
+        "freeDescription": "Deze formule is gratis: er is geen betaling nodig. Controleer het overzicht en bevestig."
       }
     },
     "addAgent": {
@@ -2616,8 +2634,8 @@
       "sort": {
         "label": "Advertenties sorteren",
         "RECENTES": "Meest recent",
-        "PRIX_CROISSANT": "Prijs oplopend",
-        "PRIX_DECROISSANT": "Prijs aflopend"
+        "PRIX_CROISSANT": "Prijs oplopend (verkoop, dan verhuur)",
+        "PRIX_DECROISSANT": "Prijs aflopend (verkoop, dan verhuur)"
       },
       "tableLabel": "Advertenties van het agentschap",
       "columns": {
@@ -2812,6 +2830,12 @@
         "slotUnavailable": "Het bijbehorende tijdslot is niet meer beschikbaar.",
         "notFound": "Deze afspraak werd niet gevonden.",
         "action": "Uw beslissing kon niet worden opgeslagen. Probeer opnieuw."
+      },
+      "refuseDialog": {
+        "title": "Deze bezoekaanvraag weigeren?",
+        "description": "De aanvraag van {{client}} voor \"{{property}}\" krijgt de status \"Geweigerd\" en het tijdslot komt opnieuw vrij. Deze actie kan niet ongedaan worden gemaakt.",
+        "confirm": "Aanvraag weigeren",
+        "cancel": "Aanvraag behouden"
       }
     },
     "dashboard": {
@@ -2865,11 +2889,79 @@
           "agent": "Makelaar",
           "actions": "Acties"
         },
-        "moreUnavailable": "Meer acties zijn beschikbaar op de pagina ‘Mijn advertenties’",
+        "moreUnavailable": "Binnenkort beschikbaar",
         "empty": {
           "title": "Nog geen advertenties",
           "description": "Advertenties van de makelaars van uw kantoor verschijnen hier."
-        }
+        },
+        "more": "Meer acties voor \"{{title}}\""
+      }
+    },
+    "myProfile": {
+      "title": "Mijn profiel",
+      "description": "Beheer uw persoonlijke gegevens en de beveiliging van uw account.",
+      "saved": "Uw wijzigingen zijn opgeslagen.",
+      "banner": {
+        "ipi": "BIV {{number}}",
+        "activeListings": "Actieve advertenties",
+        "visitsThisMonth": "Bezoeken deze maand",
+        "rating": "Klantenscore",
+        "ratingValue": "{{rating}} op 5, {{count}} beoordelingen",
+        "noRating": "Nog geen beoordeling"
+      },
+      "personal": {
+        "title": "Persoonlijke gegevens",
+        "subtitle": "Professionele gegevens en rechtstreeks contact",
+        "verified": "Geverifieerd",
+        "emailHint": "Op dit adres ontvangt u uw afspraakmeldingen. Het kan hier niet worden gewijzigd.",
+        "languageHint": "Geldt voor de weergave van de website in deze browser."
+      },
+      "fields": {
+        "givenName": "Voornaam",
+        "name": "Achternaam",
+        "email": "Professioneel e-mailadres",
+        "phone": "Rechtstreeks telefoonnummer",
+        "language": "Voorkeurstaal van de interface"
+      },
+      "security": {
+        "title": "Accountbeveiliging",
+        "subtitle": "Bescherming van de toegang tot uw account",
+        "currentPassword": "Huidig wachtwoord",
+        "newPassword": "Nieuw wachtwoord",
+        "confirmation": "Bevestig het nieuwe wachtwoord",
+        "newPasswordPlaceholder": "Minstens 8 tekens",
+        "confirmationPlaceholder": "Typ het nieuwe wachtwoord opnieuw",
+        "showPassword": "Wachtwoord tonen: {{field}}",
+        "rules": {
+          "minLength": "Min. 8 tekens",
+          "uppercase": "1 hoofdletter",
+          "lowercase": "1 kleine letter",
+          "digit": "1 cijfer",
+          "special": "1 speciaal teken"
+        },
+        "ruleMet": "regel voldaan",
+        "ruleMissing": "regel niet voldaan"
+      },
+      "saveBar": {
+        "label": "Profiel opslaan",
+        "unsaved": "Niet-opgeslagen wijzigingen",
+        "cancel": "Annuleren",
+        "save": "Wijzigingen opslaan",
+        "saving": "Bezig met opslaan…"
+      },
+      "errors": {
+        "required": "Dit veld is verplicht.",
+        "phone": "Voer een nummer van 8 tot 15 cijfers in, bijvoorbeeld +32 4 220 58 70.",
+        "passwordRules": "Het wachtwoord voldoet niet aan alle onderstaande regels.",
+        "passwordMismatch": "De twee wachtwoorden komen niet overeen.",
+        "currentPasswordIncorrect": "Het huidige wachtwoord is onjuist.",
+        "passwordNotChanged": "Het wachtwoord is niet gewijzigd: controleer de aangeduide velden.",
+        "form": "Sommige gegevens ontbreken of zijn onjuist: corrigeer de aangeduide velden.",
+        "invalid": "De gegevens werden geweigerd. Controleer ze en probeer opnieuw.",
+        "session": "Uw sessie is verlopen. Meld u opnieuw aan om uw wijzigingen op te slaan.",
+        "tooManyAttempts": "Te veel pogingen. Probeer het over enkele minuten opnieuw.",
+        "network": "De server is onbereikbaar. Uw invoer blijft bewaard: probeer opnieuw.",
+        "server": "Opslaan is mislukt. Uw invoer blijft bewaard: probeer opnieuw."
       }
     }
   },
@@ -2987,6 +3079,97 @@
         "purchase": "Aankoop van vastgoed",
         "sale": "Verkoop van vastgoed",
         "rental": "Verhuur van vastgoed"
+      }
+    },
+    "requests": {
+      "description": "Bekijk en behandel de aanvragen van uw cliënten om u aan een vastgoeddossier te koppelen.",
+      "listLabel": "Lijst met koppelingsaanvragen",
+      "unavailableTitle": "Gegevens niet beschikbaar",
+      "unavailableDescription": "Aanvragen worden weergegeven zodra de dienst beschikbaar is.",
+      "errorTitle": "Aanvragen kunnen niet worden geladen",
+      "retry": "Opnieuw proberen",
+      "stats": {
+        "pending": "In afwachting",
+        "pendingDescription": "Te beoordelen aanvragen",
+        "accepted": "Aanvaard",
+        "acceptedDescription": "Bevestigde koppelingen",
+        "refused": "Geweigerd",
+        "refusedDescription": "Niet-aanvaarde aanvragen"
+      },
+      "search": {
+        "placeholder": "Zoek een cliënt, vastgoed of referentie...",
+        "label": "Een aanvraag zoeken"
+      },
+      "filters": {
+        "label": "Aanvragen filteren op status",
+        "all": "Alle",
+        "pending": "In afwachting",
+        "accepted": "Aanvaard",
+        "refused": "Geweigerd",
+        "reset": "Filters wissen"
+      },
+      "card": {
+        "receivedAt": "Ontvangen op {{date}}",
+        "reference": "Ref.: {{reference}}",
+        "price": "Voorgestelde prijs",
+        "refuse": "Weigeren",
+        "examine": "Aanvraag beoordelen"
+      },
+      "empty": {
+        "title": "Geen aanvragen",
+        "description": "U hebt geen koppelingsaanvragen ontvangen.",
+        "noResults": "Geen overeenkomende aanvragen",
+        "noResultsDescription": "Wijzig uw zoekcriteria of filters."
+      },
+      "notice": "Uw kantoor moet aanvragen beantwoorden voordat ze verlopen. Verlopen aanvragen kunnen niet meer worden behandeld.",
+      "drawer": {
+        "title": "De koppelingsaanvraag beoordelen",
+        "reference": "Ref. {{reference}} · Ontvangen op {{date}}",
+        "review": "Aanvraag in beoordeling",
+        "preview": "Voorbeeldmodus",
+        "unavailable": "Aanvullende informatie is nog niet beschikbaar.",
+        "errorTitle": "De aanvraag kan niet worden geladen",
+        "client": {
+          "title": "Sectie 01 · Aanvrager",
+          "email": "E-mail",
+          "phone": "Telefoon"
+        },
+        "property": {
+          "title": "Sectie 02 · Betrokken vastgoed",
+          "bedrooms": "Slaapkamers: {{count}}",
+          "agency": "Vastgoedkantoor",
+          "agent": "Makelaar {{name}}",
+          "contacted": "Gecontacteerd"
+        },
+        "association": {
+          "title": "Sectie 03 · Koppelingsdetails en bericht",
+          "status": "Huidige status",
+          "deedType": "Vereist type akte",
+          "message": "Bericht van de aanvrager",
+          "noMessage": "Geen bericht meegedeeld."
+        },
+        "actions": {
+          "accept": "Aanvaarden",
+          "refuse": "Weigeren",
+          "close": "Sluiten"
+        }
+      },
+      "decision": {
+        "accept": {
+          "title": "De koppelingsaanvraag aanvaarden?",
+          "description": "Door deze aanvraag te aanvaarden, wordt uw kantoor aan het vastgoeddossier gekoppeld en krijgt u toegang tot de toegestane informatie en documenten.",
+          "confirm": "Aanvraag aanvaarden"
+        },
+        "refuse": {
+          "title": "De koppelingsaanvraag weigeren?",
+          "description": "Deze aanvraag wordt geweigerd en uw kantoor wordt niet aan het vastgoeddossier gekoppeld.",
+          "confirm": "Aanvraag weigeren"
+        },
+        "cancel": "Annuleren",
+        "processing": "Bezig met verwerken...",
+        "unavailableTitle": "Actie niet beschikbaar",
+        "unavailableDescription": "De dienst voor het verwerken van aanvragen is nog niet beschikbaar.",
+        "errorTitle": "De aanvraag kan niet worden verwerkt"
       }
     },
     "accessDenied": {

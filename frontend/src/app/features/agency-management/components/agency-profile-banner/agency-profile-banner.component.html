@@ -1,0 +1,67 @@
+<section class="agency-profile-banner" aria-labelledby="agency-profile-banner-name">
+  <div class="agency-profile-banner__cover" aria-hidden="true"></div>
+
+  <div class="agency-profile-banner__body">
+    <div class="agency-profile-banner__identity">
+      <app-avatar
+        class="agency-profile-banner__avatar"
+        size="xl"
+        [name]="fullName()"
+        [imageSrc]="photoSrc()"
+      />
+
+      <div class="agency-profile-banner__text">
+        <div class="agency-profile-banner__heading">
+          <h2 class="agency-profile-banner__name" id="agency-profile-banner-name">
+            {{ fullName() }}
+          </h2>
+          <span class="agency-profile-banner__role">{{ roleKey() | translate }}</span>
+        </div>
+
+        <p class="agency-profile-banner__agency">
+          <span class="agency-profile-banner__meta">
+            <img src="icons/agency-management/agency.svg" alt="" width="14" height="14" />
+            {{ member().agency.name }}
+          </span>
+          @if (member().agency.ipiNumber; as ipi) {
+            <span class="agency-profile-banner__dot" aria-hidden="true"></span>
+            <span class="agency-profile-banner__meta">
+              <img src="icons/agency-management/certified.svg" alt="" width="14" height="14" />
+              {{ 'agencyManagement.myProfile.banner.ipi' | translate: { number: ipi } }}
+            </span>
+          }
+        </p>
+      </div>
+    </div>
+
+    <dl class="agency-profile-banner__stats">
+      <div class="agency-profile-banner__stat">
+        <dt>{{ 'agencyManagement.myProfile.banner.activeListings' | translate }}</dt>
+        <dd>{{ member().stats.activeListings }}</dd>
+      </div>
+      <div class="agency-profile-banner__stat">
+        <dt>{{ 'agencyManagement.myProfile.banner.visitsThisMonth' | translate }}</dt>
+        <dd>{{ member().stats.visitsThisMonth }}</dd>
+      </div>
+      <div class="agency-profile-banner__stat">
+        <dt>{{ 'agencyManagement.myProfile.banner.rating' | translate }}</dt>
+        <dd>
+          @if (hasRating()) {
+            <span aria-hidden="true">{{ rating() }}<small>/5</small></span>
+            <span class="agency-profile-banner__sr-only">
+              {{
+                'agencyManagement.myProfile.banner.ratingValue'
+                  | translate: { rating: rating(), count: member().stats.reviewCount }
+              }}
+            </span>
+          } @else {
+            <span aria-hidden="true">{{ rating() }}</span>
+            <span class="agency-profile-banner__sr-only">
+              {{ 'agencyManagement.myProfile.banner.noRating' | translate }}
+            </span>
+          }
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>

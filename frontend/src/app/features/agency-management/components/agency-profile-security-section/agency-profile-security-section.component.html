@@ -1,0 +1,79 @@
+<section class="profile-card" aria-labelledby="agency-profile-security-title" [formGroup]="form()">
+  <header class="profile-card__header">
+    <span class="profile-card__icon material-symbols-outlined" aria-hidden="true">shield_lock</span>
+    <div>
+      <h2 class="profile-card__title" id="agency-profile-security-title">
+        {{ 'agencyManagement.myProfile.security.title' | translate }}
+      </h2>
+      <p class="profile-card__subtitle">
+        {{ 'agencyManagement.myProfile.security.subtitle' | translate }}
+      </p>
+    </div>
+  </header>
+
+  <div class="profile-card__stack">
+    @for (view of fields; track view.field) {
+      <div class="profile-card__field">
+        <label [for]="view.id">{{ view.labelKey | translate }}</label>
+        <div class="profile-card__password">
+          <input
+            [id]="view.id"
+            [type]="isVisible(view.field) ? 'text' : 'password'"
+            [formControlName]="view.field"
+            [autocomplete]="view.autocomplete"
+            [placeholder]="view.placeholderKey ? (view.placeholderKey | translate) : ''"
+            [attr.aria-invalid]="errorKey(view.field) !== null"
+            [attr.aria-describedby]="describedBy(view)"
+          />
+          <button
+            type="button"
+            class="profile-card__reveal"
+            [attr.aria-pressed]="isVisible(view.field)"
+            [attr.aria-controls]="view.id"
+            [attr.aria-label]="
+              'agencyManagement.myProfile.security.showPassword'
+                | translate: { field: (view.labelKey | translate) }
+            "
+            (click)="toggleVisibility(view.field)"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">
+              {{ isVisible(view.field) ? 'visibility_off' : 'visibility' }}
+            </span>
+          </button>
+        </div>
+        @if (errorKey(view.field); as key) {
+          <span class="profile-card__error" [id]="view.id + '-error'">{{ key | translate }}</span>
+        }
+
+        @if (view.field === 'newPassword') {
+          <div class="profile-card__strength" aria-hidden="true">
+            @for (rule of rules; track rule; let index = $index) {
+              <span
+                class="profile-card__strength-bar"
+                [class.is-filled]="index < metRulesCount()"
+              ></span>
+            }
+          </div>
+          <ul class="profile-card__rules" [id]="rulesId">
+            @for (rule of rules; track rule) {
+              <li class="profile-card__rule" [class.is-met]="ruleMet(rule)">
+                <span class="material-symbols-outlined" aria-hidden="true">
+                  {{ ruleMet(rule) ? 'check_circle' : 'radio_button_unchecked' }}
+                </span>
+                {{ 'agencyManagement.myProfile.security.rules.' + rule | translate }}
+                <span class="profile-card__sr-only">
+                  {{
+                    (ruleMet(rule)
+                      ? 'agencyManagement.myProfile.security.ruleMet'
+                      : 'agencyManagement.myProfile.security.ruleMissing'
+                    ) | translate
+                  }}
+                </span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    }
+  </div>
+</section>

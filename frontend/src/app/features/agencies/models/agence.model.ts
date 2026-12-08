@@ -43,6 +43,8 @@ export interface Agence {
   // Agréments
   /** AgenceEntity.Bce */
   bce?: string;
+  /** AgenceEntity.AnneeFondation : facultative, omise par l'API si elle n'est pas renseignée. */
+  foundedYear?: number;
   /** Absent de AgenceEntity : numéro d'agrément IPI (« Agréée IPI N° 508.914 »). */
   ipiNumber?: string;
   /** Absent de AgenceEntity : badge « Membre Federia ». */

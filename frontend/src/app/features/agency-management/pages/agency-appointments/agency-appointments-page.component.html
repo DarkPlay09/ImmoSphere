@@ -243,3 +243,9 @@
     (refuse)="onRefuseAppointment($event)"
   />
 }
+
+<app-agency-refuse-appointment-dialog
+  [appointment]="refusalCandidate()"
+  (confirmed)="onRefusalConfirmed($event)"
+  (cancelled)="refusalCandidate.set(null)"
+/>

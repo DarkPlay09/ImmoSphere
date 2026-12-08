@@ -289,12 +289,18 @@
         "year": "Saisissez une année de construction valide.",
         "consumption": "Saisissez une consommation énergétique valide.",
         "pebFormat": "Le certificat PEB doit être un fichier PDF.",
-        "pebSize": "Le certificat PEB ne peut pas dépasser 10 Mo."
+        "pebSize": "Le certificat PEB ne peut pas dépasser 10 Mo.",
+        "negativeSurface": "La surface ne peut pas être négative.",
+        "pebNumberLength": "Le numéro PEB ne peut pas dépasser 100 caractères."
       },
       "states": {
         "loading": "Chargement des caractéristiques...",
         "loadError": "Impossible de charger les caractéristiques de ce brouillon.",
         "saved": "Les caractéristiques du bien ont bien été enregistrées."
+      },
+      "errorSummary": {
+        "title": "Corrigez les champs suivants pour continuer :",
+        "item": "{{label}} : {{message}}"
       }
     },
     "presentationStep": {
@@ -421,7 +427,8 @@
         "loading": "Chargement de la publication...",
         "loadError": "Impossible de charger les informations de publication.",
         "saved": "Le prix du bien a bien été enregistré.",
-        "publishError": "L'annonce ne peut pas encore être publiée. Vérifiez les informations manquantes."
+        "publishError": "L'annonce ne peut pas encore être publiée. Vérifiez les informations manquantes.",
+        "quotaReached": "La limite de {{limit}} annonces publiées de votre formule est atteinte. Retirez une annonce ou choisissez une formule plus grande pour publier celle-ci ; elle reste enregistrée en brouillon."
       }
     }
   },
@@ -688,6 +695,7 @@
       "ipiNumber": "Agréée IPI N° {{number}}",
       "federia": "Membre Federia",
       "bce": "BCE : {{bce}}",
+      "foundedIn": "Fondée en {{year}}",
       "country": "Belgique",
       "contactAgency": "Contacter l’agence",
       "address": "Siège & accueil",
@@ -1353,7 +1361,8 @@
       "realEstateAgent": "Agent immobilier",
       "notary": "Notaire",
       "owner": "Propriétaire particulier",
-      "client": "Client"
+      "client": "Client",
+      "agencyAgent": "Agent"
     },
     "header": {
       "openMenu": "Ouvrir le menu de navigation",
@@ -2436,7 +2445,9 @@
         "valueOne": "{{count}} active",
         "caption": "Annonces publiées simultanées",
         "progressLabel": "Annonces publiées par rapport à la limite de la formule",
-        "usage": "{{count}} sur {{limit}} annonces de votre formule"
+        "usage": "{{count}} sur {{limit}} annonces de votre formule",
+        "full": "Limite atteinte : vous ne pouvez plus publier de nouvelle annonce avec cette formule.",
+        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais votre formule n’en autorise que {{limit}}. Aucune nouvelle annonce ne peut être publiée tant que vous n’êtes pas repassé sous la limite ou n’avez pas choisi une formule plus grande."
       },
       "team": {
         "label": "Équipe",
@@ -2494,7 +2505,9 @@
           "paying": "Paiement en cours...",
           "close": "Fermer",
           "retry": "Réessayer le paiement",
-          "viewStatus": "Voir l’état de l’abonnement"
+          "viewStatus": "Voir l’état de l’abonnement",
+          "confirmFree": "Confirmer la souscription",
+          "confirming": "Confirmation en cours..."
         },
         "errors": {
           "PLAN_NOT_FOUND": "Cette formule n’existe plus.",
@@ -2504,7 +2517,12 @@
           "NO_ACTIVE_SUBSCRIPTION": "Votre agence n’a plus d’abonnement actif à renouveler.",
           "network": "Connexion au serveur impossible : vérifiez l’état de votre abonnement avant de réessayer.",
           "failed": "L’opération n’a pas pu aboutir : vérifiez l’état de votre abonnement avant de réessayer."
-        }
+        },
+        "overLimit": {
+          "title": "Cette formule compte moins d’annonces que vous n’en avez en ligne",
+          "message": "Vous avez {{count}} annonces publiées et « {{plan}} » en autorise {{limit}}. Elles resteront en ligne, mais vous ne pourrez plus publier de nouvelle annonce tant que vous dépasserez cette limite."
+        },
+        "freeDescription": "Cette formule est gratuite : aucun paiement n’est demandé. Vérifiez le récapitulatif puis confirmez."
       }
     },
     "addAgent": {
@@ -2620,8 +2638,8 @@
       "sort": {
         "label": "Trier les annonces",
         "RECENTES": "Plus récentes",
-        "PRIX_CROISSANT": "Prix croissant",
-        "PRIX_DECROISSANT": "Prix décroissant"
+        "PRIX_CROISSANT": "Prix croissant (ventes, puis locations)",
+        "PRIX_DECROISSANT": "Prix décroissant (ventes, puis locations)"
       },
       "tableLabel": "Annonces de l’agence",
       "columns": {
@@ -2816,6 +2834,12 @@
         "slotUnavailable": "Le créneau associé n’est plus disponible.",
         "notFound": "Ce rendez-vous est introuvable.",
         "action": "Impossible d’enregistrer votre décision. Réessayez."
+      },
+      "refuseDialog": {
+        "title": "Refuser cette demande de visite ?",
+        "description": "La demande de {{client}} pour « {{property}} » passera à l’état « Refusé » et le créneau de disponibilité sera libéré. Cette action ne peut pas être annulée.",
+        "confirm": "Refuser la demande",
+        "cancel": "Garder la demande"
       }
     },
     "dashboard": {
@@ -2869,11 +2893,79 @@
           "agent": "Agent",
           "actions": "Actions"
         },
-        "moreUnavailable": "Autres actions disponibles depuis la page « Mes annonces »",
+        "moreUnavailable": "Bientôt disponible",
         "empty": {
           "title": "Aucune annonce pour le moment",
           "description": "Les annonces créées par les agents de votre agence apparaîtront ici."
-        }
+        },
+        "more": "Autres actions pour « {{title}} »"
+      }
+    },
+    "myProfile": {
+      "title": "Mon profil",
+      "description": "Gérez vos informations personnelles et la sécurité de votre compte.",
+      "saved": "Vos modifications ont été enregistrées.",
+      "banner": {
+        "ipi": "IPI {{number}}",
+        "activeListings": "Annonces actives",
+        "visitsThisMonth": "Visites ce mois",
+        "rating": "Note clients",
+        "ratingValue": "{{rating}} sur 5, {{count}} avis",
+        "noRating": "Aucun avis noté pour le moment"
+      },
+      "personal": {
+        "title": "Informations personnelles",
+        "subtitle": "Coordonnées professionnelles et contact direct",
+        "verified": "Vérifiée",
+        "emailHint": "Cette adresse reçoit vos alertes de rendez-vous. Elle ne peut pas être modifiée ici.",
+        "languageHint": "Appliquée à l’affichage du site dans ce navigateur."
+      },
+      "fields": {
+        "givenName": "Prénom",
+        "name": "Nom",
+        "email": "Adresse e-mail professionnelle",
+        "phone": "Téléphone direct",
+        "language": "Langue d’interface préférée"
+      },
+      "security": {
+        "title": "Sécurité du compte",
+        "subtitle": "Protection de l’accès à votre compte",
+        "currentPassword": "Mot de passe actuel",
+        "newPassword": "Nouveau mot de passe",
+        "confirmation": "Confirmer le nouveau mot de passe",
+        "newPasswordPlaceholder": "8 caractères minimum",
+        "confirmationPlaceholder": "Retapez le nouveau mot de passe",
+        "showPassword": "Afficher le mot de passe : {{field}}",
+        "rules": {
+          "minLength": "8 caractères min.",
+          "uppercase": "1 lettre majuscule",
+          "lowercase": "1 lettre minuscule",
+          "digit": "1 chiffre",
+          "special": "1 caractère spécial"
+        },
+        "ruleMet": "règle respectée",
+        "ruleMissing": "règle non respectée"
+      },
+      "saveBar": {
+        "label": "Enregistrement du profil",
+        "unsaved": "Modifications non enregistrées",
+        "cancel": "Annuler",
+        "save": "Enregistrer les modifications",
+        "saving": "Enregistrement…"
+      },
+      "errors": {
+        "required": "Ce champ est obligatoire.",
+        "phone": "Saisissez un numéro de 8 à 15 chiffres, par exemple +32 4 220 58 70.",
+        "passwordRules": "Le mot de passe ne respecte pas toutes les règles ci-dessous.",
+        "passwordMismatch": "Les deux mots de passe ne sont pas identiques.",
+        "currentPasswordIncorrect": "Le mot de passe actuel est incorrect.",
+        "passwordNotChanged": "Le mot de passe n’a pas été modifié : vérifiez les champs signalés.",
+        "form": "Certaines informations sont manquantes ou incorrectes : corrigez les champs signalés.",
+        "invalid": "Les informations ont été refusées. Vérifiez-les puis réessayez.",
+        "session": "Votre session a expiré. Reconnectez-vous pour enregistrer vos modifications.",
+        "tooManyAttempts": "Trop de tentatives. Réessayez dans quelques minutes.",
+        "network": "Le serveur est injoignable. Vos saisies sont conservées : réessayez.",
+        "server": "L’enregistrement a échoué. Vos saisies sont conservées : réessayez."
       }
     }
   },
@@ -2991,6 +3083,97 @@
         "purchase": "Achat immobilier",
         "sale": "Vente immobilière",
         "rental": "Location immobilière"
+      }
+    },
+    "requests": {
+      "description": "Consultez et traitez les demandes d'association à un dossier immobilier envoyées par vos clients.",
+      "listLabel": "Liste des demandes d'association",
+      "unavailableTitle": "Données indisponibles",
+      "unavailableDescription": "Les demandes seront affichées lorsque le service sera disponible.",
+      "errorTitle": "Impossible de charger les demandes",
+      "retry": "Réessayer",
+      "stats": {
+        "pending": "En attente",
+        "pendingDescription": "Demandes à examiner",
+        "accepted": "Acceptées",
+        "acceptedDescription": "Associations confirmées",
+        "refused": "Refusées",
+        "refusedDescription": "Demandes non acceptées"
+      },
+      "search": {
+        "placeholder": "Rechercher un client, un bien ou une référence...",
+        "label": "Rechercher une demande"
+      },
+      "filters": {
+        "label": "Filtrer les demandes par statut",
+        "all": "Toutes",
+        "pending": "En attente",
+        "accepted": "Acceptées",
+        "refused": "Refusées",
+        "reset": "Réinitialiser les filtres"
+      },
+      "card": {
+        "receivedAt": "Reçu le {{date}}",
+        "reference": "Réf. : {{reference}}",
+        "price": "Prix proposé",
+        "refuse": "Refuser",
+        "examine": "Examiner la demande"
+      },
+      "empty": {
+        "title": "Aucune demande",
+        "description": "Vous n'avez reçu aucune demande d'association.",
+        "noResults": "Aucune demande correspondante",
+        "noResultsDescription": "Modifiez vos critères de recherche ou vos filtres."
+      },
+      "notice": "Votre étude doit répondre aux demandes avant leur expiration. Les demandes expirées ne peuvent plus être traitées.",
+      "drawer": {
+        "title": "Examiner la demande d'association",
+        "reference": "Réf. {{reference}} · Reçu le {{date}}",
+        "review": "Demande en révision",
+        "preview": "Mode aperçu",
+        "unavailable": "Les informations complémentaires ne sont pas encore disponibles.",
+        "errorTitle": "Impossible de charger la demande",
+        "client": {
+          "title": "Section 01 · Demandeur",
+          "email": "E-mail",
+          "phone": "Téléphone"
+        },
+        "property": {
+          "title": "Section 02 · Bien immobilier concerné",
+          "bedrooms": "Chambres : {{count}}",
+          "agency": "Agence immobilière",
+          "agent": "Agent {{name}}",
+          "contacted": "Contacté"
+        },
+        "association": {
+          "title": "Section 03 · Détails de l'association et message",
+          "status": "Statut actuel",
+          "deedType": "Type d'acte requis",
+          "message": "Message du demandeur",
+          "noMessage": "Aucun message communiqué."
+        },
+        "actions": {
+          "accept": "Accepter",
+          "refuse": "Refuser",
+          "close": "Fermer"
+        }
+      },
+      "decision": {
+        "accept": {
+          "title": "Accepter la demande d'association ?",
+          "description": "En acceptant cette demande, votre étude sera associée au dossier immobilier et pourra accéder aux informations et documents autorisés.",
+          "confirm": "Accepter la demande"
+        },
+        "refuse": {
+          "title": "Refuser la demande d'association ?",
+          "description": "Cette demande sera refusée et votre étude ne sera pas associée au dossier immobilier.",
+          "confirm": "Refuser la demande"
+        },
+        "cancel": "Annuler",
+        "processing": "Traitement en cours...",
+        "unavailableTitle": "Action indisponible",
+        "unavailableDescription": "Le service de traitement des demandes n'est pas encore disponible.",
+        "errorTitle": "Impossible de traiter la demande"
       }
     },
     "accessDenied": {

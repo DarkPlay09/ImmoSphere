@@ -20,6 +20,8 @@ public static class ApiErrorCodes
     public const string SearchTooLong = "SEARCH_TOO_LONG";
     public const string FaqCategoryUnknown = "FAQ_CATEGORY_UNKNOWN";
     public const string AuthenticationRequired = "AUTHENTICATION_REQUIRED";
+    public const string CurrentPasswordIncorrect = "CURRENT_PASSWORD_INCORRECT";
+    public const string PasswordTooWeak = "PASSWORD_TOO_WEAK";
     public const string AvisCommentRequired = "AVIS_COMMENT_REQUIRED";
     public const string AvisCommentTooLong = "AVIS_COMMENT_TOO_LONG";
     public const string AvisRatingInvalid = "AVIS_RATING_INVALID";

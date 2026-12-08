@@ -152,6 +152,17 @@ describe('AgencyDashboardPageComponent', () => {
     expect(colleague.getAttribute('aria-disabled')).toBe('true');
   });
 
+  it('explique « Autres actions » inactif par une info-bulle reliée au bouton (I4)', async () => {
+    await open();
+
+    const more = element().querySelector<HTMLButtonElement>('.dashboard-listings__more')!;
+    const hint = element().querySelector(`#${more.getAttribute('aria-describedby')}`);
+    expect(more.getAttribute('aria-disabled')).toBe('true');
+    expect(more.hasAttribute('title')).toBe(false);
+    expect(hint?.getAttribute('role')).toBe('tooltip');
+    expect(hint?.textContent).toContain('agencyManagement.dashboard.listings.moreUnavailable');
+  });
+
   it('affiche des compteurs à 0 et des messages vides pour une agence sans données', async () => {
     api.getDashboard.mockReturnValue(of(EMPTY_DASHBOARD));
 

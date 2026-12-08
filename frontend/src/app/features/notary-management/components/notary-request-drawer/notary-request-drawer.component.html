@@ -1,0 +1,374 @@
+﻿<app-drawer
+  class="request-drawer"
+  [open]="open()"
+  side="end"
+  [fullscreenOnMobile]="true"
+  [titleKey]="keys + '.title'"
+  [descriptionKey]="keys + '.reference'"
+  [descriptionParams]="descriptionParams()"
+  (closeRequested)="onClose()"
+>
+  <div drawer-eyebrow>
+    @if (preview()) {
+      <app-status-badge
+        [labelKey]="keys + '.preview'"
+        tone="neutral"
+        [showDot]="false"
+      />
+    } @else if (request(); as item) {
+      <app-status-badge
+        [labelKey]="
+          pending()
+            ? keys + '.review'
+            : sharedKeys + '.status.' + item.status
+        "
+        [tone]="statusTone(item.status)"
+      />
+    }
+  </div>
+
+  <div class="request-drawer__body">
+    @if (loading()) {
+      <app-loading-state [compact]="true" />
+    }
+
+    @if (errorKey(); as error) {
+      <app-alert
+        [titleKey]="keys + '.errorTitle'"
+        [messageKey]="error"
+        tone="danger"
+      />
+    }
+
+    @if (!detail() && !loading() && !errorKey() && !preview()) {
+      <p class="request-drawer__notice">
+        {{ keys + '.unavailable' | translate }}
+      </p>
+    }
+
+    <section class="request-drawer__section">
+      <h3 class="request-drawer__section-title">
+        {{ keys + '.client.title' | translate }}
+      </h3>
+
+      <div class="request-drawer__card">
+        <div class="request-drawer__client">
+          <app-avatar
+            class="request-drawer__avatar"
+            [name]="clientName()"
+            [imageSrc]="request()?.client?.avatarUrl ?? null"
+            [initials]="clientName() ? null : ''"
+            size="lg"
+          />
+
+          <div class="request-drawer__client-identity">
+            <strong>
+              {{ clientName() || '—' }}
+            </strong>
+
+            @if (detail()?.client?.roleLabel; as role) {
+              <span class="request-drawer__role">
+                {{ role }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="request-drawer__contacts">
+          <div class="request-drawer__contact">
+            <img
+              src="icons/notary-requests/drawer/mail.svg"
+              alt=""
+            />
+
+            @if (detail()?.client?.email; as email) {
+              <a [href]="'mailto:' + email">
+                {{ email }}
+              </a>
+            } @else {
+              <span>
+                {{ keys + '.client.email' | translate }} : —
+              </span>
+            }
+          </div>
+
+          <div class="request-drawer__contact">
+            <img
+              src="icons/notary-requests/drawer/phone.svg"
+              alt=""
+            />
+
+            @if (detail()?.client?.phone; as phone) {
+              <a [href]="'tel:' + phone">
+                {{ phone }}
+              </a>
+            } @else {
+              <span>
+                {{ keys + '.client.phone' | translate }} : —
+              </span>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="request-drawer__section">
+      <h3 class="request-drawer__section-title">
+        {{ keys + '.property.title' | translate }}
+      </h3>
+
+      <article class="request-drawer__property">
+        <div class="request-drawer__image">
+          @if (property()?.imageUrl; as image) {
+            <img
+              [src]="image"
+              alt=""
+            />
+          }
+
+          <strong class="request-drawer__price">
+            {{ price() }}
+          </strong>
+
+          @if (property()?.peb; as peb) {
+            <app-peb-badge
+              class="request-drawer__peb"
+              [rating]="peb"
+              size="small"
+            />
+          }
+        </div>
+
+        <div class="request-drawer__property-details">
+          <h4>
+            {{ property()?.title || '—' }}
+          </h4>
+
+          <div class="request-drawer__location">
+            <img
+              src="icons/notary-requests/drawer/location.svg"
+              alt=""
+            />
+
+            <span>
+              {{ propertyLocation() || '—' }}
+            </span>
+          </div>
+
+          <div class="request-drawer__features">
+            <span>
+              <img
+                src="icons/notary-requests/drawer/bedroom.svg"
+                alt=""
+              />
+
+              @if (propertyDetail(); as info) {
+                @if (info.bedrooms !== null) {
+                  {{
+                    keys + '.property.bedrooms'
+                      | translate: {
+                      count: info.bedrooms
+                    }
+                  }}
+                } @else {
+                  —
+                }
+              } @else {
+                —
+              }
+            </span>
+
+            <span>
+              <img
+                src="icons/notary-requests/drawer/area.svg"
+                alt=""
+              />
+
+              @if (propertyDetail(); as info) {
+                @if (info.livingArea !== null) {
+                  {{ formatNumber(info.livingArea) }} m²
+                } @else {
+                  —
+                }
+              } @else {
+                —
+              }
+            </span>
+
+            <span>
+              <img
+                src="icons/notary-requests/drawer/energy.svg"
+                alt=""
+              />
+
+              PEB {{ property()?.peb || '—' }}
+
+              @if (propertyDetail(); as info) {
+                @if (info.energyConsumption !== null) {
+                  ({{ formatNumber(info.energyConsumption) }} kWh/m²)
+                }
+              }
+            </span>
+          </div>
+
+          @if (agency(); as item) {
+            <div class="request-drawer__agency">
+              <app-avatar
+                class="request-drawer__agency-avatar"
+                [name]="item.name"
+                [imageSrc]="item.logoUrl"
+                size="sm"
+              />
+
+              <div class="request-drawer__agency-info">
+                <strong>{{ item.name }}</strong>
+
+                @if (item.agentName; as agent) {
+                  <span>
+                    {{
+                      keys + '.property.agent'
+                        | translate: { name: agent }
+                    }}
+                  </span>
+                }
+              </div>
+
+              @if (item.contacted === true) {
+                <span class="request-drawer__contacted">
+                  <img
+                    src="icons/notary-requests/drawer/contacted.svg"
+                    alt=""
+                  />
+
+                  {{ keys + '.property.contacted' | translate }}
+                </span>
+              }
+            </div>
+          } @else if (!detail()) {
+            <div class="request-drawer__agency">
+              <app-avatar
+                class="request-drawer__agency-avatar"
+                name=""
+                initials=""
+                size="sm"
+              />
+
+              <div class="request-drawer__agency-info">
+                <strong>
+                  {{ keys + '.property.agency' | translate }}
+                </strong>
+
+                <span>—</span>
+              </div>
+            </div>
+          }
+        </div>
+      </article>
+    </section>
+
+    <section class="request-drawer__section">
+      <h3 class="request-drawer__section-title">
+        {{ keys + '.association.title' | translate }}
+      </h3>
+
+      <div class="request-drawer__card">
+        <div class="request-drawer__association">
+          <div class="request-drawer__field">
+            <span class="request-drawer__field-label">
+              {{ keys + '.association.status' | translate }}
+            </span>
+
+            @if (request(); as item) {
+              <app-status-badge
+                [labelKey]="sharedKeys + '.status.' + item.status"
+                [tone]="statusTone(item.status)"
+              />
+            } @else {
+              <strong>—</strong>
+            }
+          </div>
+
+          <div class="request-drawer__field request-drawer__field--end">
+            <span class="request-drawer__field-label">
+              {{ keys + '.association.deedType' | translate }}
+            </span>
+
+            <strong>
+              {{ detail()?.deedTypeLabel || '—' }}
+            </strong>
+          </div>
+        </div>
+
+        <article class="request-drawer__message">
+          <header class="request-drawer__message-header">
+            <span class="request-drawer__message-label">
+              <img
+                src="icons/notary-requests/drawer/message.svg"
+                alt=""
+              />
+
+              {{ keys + '.association.message' | translate }}
+            </span>
+
+            @if (detail()?.message?.sentAt; as date) {
+              <time [attr.datetime]="date">
+                {{ formatDate(date) }}
+              </time>
+            }
+          </header>
+
+          <p>
+            @if (detail(); as data) {
+              {{
+                data.message?.content ||
+                (keys + '.association.noMessage' | translate)
+              }}
+            } @else {
+              —
+            }
+          </p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div drawer-footer class="request-drawer__actions">
+    @if (showDecisionActions()) {
+      <button
+        type="button"
+        class="request-drawer__button request-drawer__button--refuse"
+        [disabled]="decisionDisabled()"
+        (click)="onDecision('refuse')"
+      >
+        <img
+          src="icons/notary-requests/drawer/refuse.svg"
+          alt=""
+        />
+
+        {{ keys + '.actions.refuse' | translate }}
+      </button>
+
+      <button
+        type="button"
+        class="request-drawer__button request-drawer__button--accept"
+        [disabled]="decisionDisabled()"
+        (click)="onDecision('accept')"
+      >
+        <img
+          src="icons/notary-requests/drawer/accept.svg"
+          alt=""
+        />
+
+        {{ keys + '.actions.accept' | translate }}
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="request-drawer__button request-drawer__button--accept"
+        (click)="onClose()"
+      >
+        {{ keys + '.actions.close' | translate }}
+      </button>
+    }
+  </div>
+</app-drawer>

@@ -142,14 +142,15 @@ public static class DatabaseSeeder
         // Abonnement de l'agence de démonstration (UC26, US 26.7) : souscription active du gestionnaire.
         if (!await db.Souscriptions.AnyAsync(s => s.UtilisateurId == agentDemo.Id))
         {
-            var aujourdHui = DateOnly.FromDateTime(DateTime.UtcNow);
+            var premium = await db.Abonnements.SingleAsync(a => a.Nom == "Premium (démo)");
+            var (debut, fin) = SouscriptionDemoSeed.Periode(DateOnly.FromDateTime(DateTime.UtcNow), premium.Duree!.Value);
             db.Souscriptions.Add(new SouscriptionEntity
             {
                 UtilisateurId = agentDemo.Id,
-                Abonnement = await db.Abonnements.SingleAsync(a => a.Nom == "Premium (démo)"),
+                Abonnement = premium,
                 StatutSouscription = await db.StatutsSouscription.SingleAsync(s => s.Libelle == "Actif"),
-                DateDebut = aujourdHui.AddMonths(-1),
-                DateFin = aujourdHui.AddMonths(11),
+                DateDebut = debut,
+                DateFin = fin,
             });
             await db.SaveChangesAsync();
         }

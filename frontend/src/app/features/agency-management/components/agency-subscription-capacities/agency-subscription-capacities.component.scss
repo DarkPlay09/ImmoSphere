@@ -104,6 +104,23 @@ $listings-icon-background: rgba(82, 20, 83, 0.1);
     height: 100%;
     border-radius: 9999px;
     background: form.$primary;
+
+    &--over {
+      background: form.$danger;
+    }
+  }
+
+  &__quota-message {
+    margin: 8px 0 0;
+    color: form.$text-muted;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+
+    &--over {
+      color: form.$danger;
+      font-weight: 600;
+    }
   }
 
   &__usage {

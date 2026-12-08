@@ -118,6 +118,28 @@ public sealed class BienControllerTest
         Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
     }
 
+    // I2 : publication refusée au-delà de la limite de la formule, avec un code stable et la limite.
+    [TestMethod]
+    public async Task PublishOverTheQuotaShouldReturnConflictWithStableCodeAndLimit()
+    {
+        var service = new StubBienService(new Bien())
+        {
+            PublishResult = new ResultatPublicationAnnonce(StatutPublicationAnnonce.QuotaAtteint, Limite: 5),
+        };
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+        using var provider = new ServiceCollection().BuildServiceProvider();
+        using var verification = new VerificationCouvertureApresPublication(
+            provider.GetRequiredService<IServiceScopeFactory>(), NullLogger<VerificationCouvertureApresPublication>.Instance);
+
+        IActionResult action = await controller.PublishAsync(12, verification, CancellationToken.None);
+
+        var conflict = action as ConflictObjectResult;
+        Assert.IsNotNull(conflict);
+        string json = System.Text.Json.JsonSerializer.Serialize(conflict.Value);
+        StringAssert.Contains(json, "\"code\":\"advertisement_quota_reached\"");
+        StringAssert.Contains(json, "\"limite\":5");
+    }
+
     [TestMethod]
     public async Task WithdrawShouldReturnNoContent()
     {
@@ -721,10 +743,11 @@ public sealed class BienControllerTest
             ReceivedIdentityUserId = identityUserId;
             ReceivedId = bienId;
             ReceivedToken = cancellationToken;
-            return Task.FromResult(
-                new ResultatPublicationAnnonce(
-                    StatutPublicationAnnonce.Publiee));
+            return Task.FromResult(PublishResult);
         }
+
+        public ResultatPublicationAnnonce PublishResult { get; set; } =
+            new(StatutPublicationAnnonce.Publiee);
 
         public Task<StatutRetraitAnnonce> WithdrawAsync(
             string identityUserId,

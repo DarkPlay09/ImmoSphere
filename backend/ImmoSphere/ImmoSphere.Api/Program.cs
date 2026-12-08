@@ -196,6 +196,18 @@ builder.Services.AddRateLimiter(options =>
             }
         )
     );
+
+    // Changement de mot de passe depuis le profil : limite les essais du mot de passe actuel (par compte).
+    options.AddPolicy("changement-mot-de-passe", context => RateLimitPartition.GetFixedWindowLimiter(
+        partitionKey: context.User.FindFirst(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)?.Value
+            ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        factory: _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 5,
+            Window = TimeSpan.FromMinutes(15),
+            QueueLimit = 0,
+            AutoReplenishment = true
+        }));
 });
 
 // ==========================================
@@ -234,6 +246,8 @@ builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
 builder.Services.AddScoped<IRendezVousService, RendezVousService>();
 builder.Services.AddScoped<IAvisVenteRepository, AvisVenteRepository>();
 builder.Services.AddScoped<IGestionAgenceRepository, GestionAgenceRepository>();
+builder.Services.AddScoped<IProfilAgentRepository, ProfilAgentRepository>();
+builder.Services.AddScoped<IMotDePasseRepository, MotDePasseRepository>();
 builder.Services.AddScoped<IEquipeAgenceRepository, EquipeAgenceRepository>();
 builder.Services.AddScoped<IRattachementAgentRepository, RattachementAgentRepository>();
 builder.Services.AddScoped<IAvisGestionAgenceRepository, AvisGestionAgenceRepository>();
@@ -302,6 +316,8 @@ builder.Services.AddScoped<ISouscriptionAgenceService, SouscriptionAgenceService
 builder.Services.AddScoped<IAnnoncesAgenceService, AnnoncesAgenceService>();
 builder.Services.AddScoped<IRendezVousAgenceService, RendezVousAgenceService>();
 builder.Services.AddScoped<ITableauDeBordAgenceService, TableauDeBordAgenceService>();
+builder.Services.AddScoped<IProfilAgentService, ProfilAgentService>();
+builder.Services.AddScoped<IChangementMotDePasseService, ChangementMotDePasseService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION

@@ -67,13 +67,15 @@ describe('agency-subscription-checkout (fonctions pures)', () => {
     expect(isPlanSubscribable({ ...PREMIUM, price: 0 })).toBe(true);
   });
 
-  it('prolonge le renouvellement à partir de l’échéance actuelle', () => {
+  it('prolonge le renouvellement à partir de l’échéance actuelle, pour la durée de la formule', () => {
     expect(renewOffer(CURRENT, PREMIUM)?.period).toEqual({
-      startDate: '2026-11-05',
+      startDate: '2027-11-05',
       endDate: '2027-12-05',
       previousEndDate: '2027-11-05',
     });
+    expect(renewOffer({ ...CURRENT, startDate: null }, PREMIUM)?.period.startDate).toBe('2027-11-05');
     expect(renewOffer({ ...CURRENT, endDate: null }, PREMIUM)).toBeNull();
+    expect(renewOffer(CURRENT, { ...PREMIUM, durationDays: null })).toBeNull();
   });
 
   it('formate le prix en euros selon la langue', () => {
@@ -163,6 +165,50 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
     await render();
 
     expect(element().querySelector('.checkout-dialog__choices')).toBeNull();
+  });
+
+  it('avertit sans bloquer quand la formule choisie compte moins d’annonces que celles en ligne (I2)', async () => {
+    await create({ mode: 'subscribe', plan: { ...PREMIUM, listingLimit: 5 }, publishedListingsCount: 7 });
+
+    const warning = element().querySelector('.checkout-dialog__over-limit');
+    expect(warning?.textContent).toContain('agencyManagement.subscription.checkout.overLimit.title');
+    expect(component().overLimitParams()).toEqual({ count: 7, limit: 5, plan: PREMIUM.name });
+
+    component().goToPayment();
+    await render();
+    expect(component().step()).toBe('payment');
+  });
+
+  it('confirme une formule gratuite depuis le récapitulatif, sans étape de paiement (I3)', async () => {
+    await create({ mode: 'subscribe', plan: { ...PREMIUM, price: 0 }, paymentSimulationEnabled: true });
+
+    expect(element().textContent).toContain('agencyManagement.subscription.checkout.freeDescription');
+    expect(element().querySelector('.checkout-dialog__button--primary')?.textContent).toContain(
+      'agencyManagement.subscription.checkout.actions.confirmFree',
+    );
+
+    component().continueFromSummary();
+    await render();
+
+    expect(api.subscribe).toHaveBeenCalledWith(2, false);
+    expect(element().querySelector('.checkout-dialog__simulation')).toBeNull();
+    expect(component().step()).toBe('success');
+  });
+
+  it('garde l’étape de paiement simulé pour une formule payante', async () => {
+    await create({ mode: 'subscribe', plan: PREMIUM, paymentSimulationEnabled: true });
+
+    component().continueFromSummary();
+    await render();
+
+    expect(api.subscribe).not.toHaveBeenCalled();
+    expect(component().step()).toBe('payment');
+  });
+
+  it('n’avertit pas quand la formule choisie suffit', async () => {
+    await create({ mode: 'subscribe', plan: PREMIUM, publishedListingsCount: 50 });
+
+    expect(element().querySelector('.checkout-dialog__over-limit')).toBeNull();
   });
 
   it('souscrit, affiche le succès avec les dates et transmet l’abonnement à la page', async () => {

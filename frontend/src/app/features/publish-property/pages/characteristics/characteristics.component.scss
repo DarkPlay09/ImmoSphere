@@ -778,3 +778,47 @@
     flex-direction: column-reverse;
   }
 }
+
+// Résumé des erreurs en haut du formulaire (I7), mêmes couleurs que les messages d'erreur.
+.error-summary {
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  border: 1px solid #f3c7cd;
+  border-radius: 10px;
+  background: #fff0f1;
+  color: #9e2536;
+}
+
+.error-summary__title {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.error-summary__list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 32px;
+}
+
+.error-summary__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid #9e2536;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}

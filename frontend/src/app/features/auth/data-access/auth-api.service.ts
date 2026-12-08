@@ -14,6 +14,12 @@ export interface UpdateProfileRequest {
   phoneNumber: string | null;
 }
 
+/** Changement de mot de passe depuis un profil (`POST /api/profile/password`). */
+export interface ChangePasswordRequest {
+  currentPassword: string;
+  newPassword: string;
+}
+
 export interface LoginResponse {
   token: string;
 }
@@ -62,6 +68,13 @@ export class AuthApiService {
   // Modification du profil
   updateProfile(data: UpdateProfileRequest) {
     return this.http.put<AuthenticatedUser>(`${environment.apiUrl}/api/profile/update`, data, {
+      withCredentials: true,
+    });
+  }
+
+  // Changement du mot de passe, en confirmant le mot de passe actuel
+  changePassword(data: ChangePasswordRequest) {
+    return this.http.post<void>(`${environment.apiUrl}/api/profile/password`, data, {
       withCredentials: true,
     });
   }

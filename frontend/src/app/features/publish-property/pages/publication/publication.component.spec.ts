@@ -1,7 +1,8 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 
 import {
   AuthApiService,
@@ -134,6 +135,22 @@ describe('PublicationComponent', () => {
     expect(publishApi.updateDraft).toHaveBeenCalled();
     expect(publishApi.publish).not.toHaveBeenCalled();
     expect(router.navigate).toHaveBeenCalledWith(['/properties', 42]);
+  });
+
+  it('affiche la limite de la formule quand la publication est refusée pour quota (I2)', () => {
+    publishApi.publish.mockReturnValueOnce(
+      throwError(
+        () => new HttpErrorResponse({ status: 409, error: { code: 'advertisement_quota_reached', limite: 5 } }),
+      ),
+    );
+
+    component.publish();
+    fixture.detectChanges();
+
+    expect(component.quotaLimit()).toBe(5);
+    expect(component.publicationError()).toBe(false);
+    expect(router.navigate).not.toHaveBeenCalledWith(['/properties', 42]);
+    expect(fixture.nativeElement.textContent).toContain('publishProperty.publicationStep.states.quotaReached');
   });
 
   it('bloque la publication lorsque des champs sont manquants', () => {

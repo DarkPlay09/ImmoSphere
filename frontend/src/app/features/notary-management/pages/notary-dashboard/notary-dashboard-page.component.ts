@@ -8,6 +8,8 @@
   viewChild,
 } from '@angular/core';
 
+import { ActivatedRoute, RouterLink } from '@angular/router';
+
 import { NgTemplateOutlet } from '@angular/common';
 
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -72,6 +74,7 @@ import {
     AvatarComponent,
     StatusBadgeComponent,
     DataTableComponent,
+    RouterLink,
   ],
 
   templateUrl: './notary-dashboard-page.component.html',
@@ -82,6 +85,17 @@ import {
 })
 export class NotaryDashboardPageComponent {
   private readonly translate = inject(TranslateService);
+
+  private readonly route = inject(ActivatedRoute);
+
+  // ==========================================
+  // NAVIGATION
+  // ==========================================
+
+  readonly requestsRoute =
+    this.route.parent?.snapshot.data['preview'] === true
+      ? '/__preview/notary/requests'
+      : '/notary/requests';
 
   readonly keys = NOTARY_DASHBOARD_KEYS;
 

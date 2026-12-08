@@ -22,6 +22,15 @@ public interface IBienRepository
         string identityUserId,
         CancellationToken cancellationToken);
 
+    /// <summary>
+    /// Annonces publiées de l'agence de l'utilisateur (ou les siennes s'il est particulier) et formule active de
+    /// l'agence : données du contrôle de quota à la publication. <c>null</c> si l'utilisateur est inconnu.
+    /// </summary>
+    Task<DonneesQuotaPublicationAnnonce?> GetPublicationQuotaDataAsync(
+        string identityUserId,
+        DateOnly currentDate,
+        CancellationToken cancellationToken);
+
     Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
         string identityUserId,
         CancellationToken cancellationToken);

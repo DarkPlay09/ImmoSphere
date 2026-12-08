@@ -25,6 +25,9 @@ public class Agence
     public string? SiteWeb { get; set; }
     public string? Bce { get; set; }
 
+    /// <summary>Année de fondation ; null si l'agence ne l'a pas renseignée (champ facultatif).</summary>
+    public int? AnneeFondation { get; set; }
+
     /// <summary>Titres des spécifications qui ne sont pas une catégorie de <see cref="AgenceSpecifications"/>.</summary>
     public IList<string> Tags { get; set; } = new List<string>();
 

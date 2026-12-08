@@ -10,7 +10,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ImmoSphere.Infrastructure.Repositories;
 
-public class BienRepository : IBienRepository
+public partial class BienRepository : IBienRepository
 {
     private readonly ILogger<BienRepository> _logger;
     private readonly ApplicationDbContext _context;

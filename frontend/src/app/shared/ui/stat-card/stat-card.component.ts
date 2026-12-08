@@ -13,6 +13,10 @@ export type StatCardTone = 'primary' | 'neutral' | 'success' | 'warning' | 'dang
 
   imports: [RouterLink, TranslatePipe, NgTemplateOutlet],
 
+  host: {
+    '[class.is-summary]': 'summary()',
+  },
+
   templateUrl: './stat-card.component.html',
   styleUrl: './stat-card.component.scss',
 
@@ -56,4 +60,10 @@ export class StatCardComponent {
   readonly actionRequested = output<void>();
 
   readonly actionDisabled = input(false);
+
+  // ==========================================
+  // APPARENCE
+  // ==========================================
+
+  readonly summary = input(false);
 }

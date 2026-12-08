@@ -40,7 +40,27 @@
         </button>
       </section>
     } @else {
-      <form [formGroup]="form" (submit)="$event.preventDefault(); saveDraft(true)">
+      <form #formElement [formGroup]="form" (submit)="$event.preventDefault(); saveDraft(true)">
+        @if (errorSummary().length > 0) {
+          <section class="error-summary" role="alert" aria-labelledby="features-error-summary-title">
+            <h2 id="features-error-summary-title" class="error-summary__title">
+              <span class="material-symbols-outlined" aria-hidden="true">error</span>
+              {{ 'publishProperty.featuresStep.errorSummary.title' | translate }}
+            </h2>
+            <ul class="error-summary__list">
+              @for (field of errorSummary(); track field.controlName) {
+                <li>
+                  <button type="button" class="error-summary__link" (click)="focusField(field.controlName)">
+                    {{
+                      'publishProperty.featuresStep.errorSummary.item'
+                        | translate: { label: field.labelKey | translate, message: field.messageKey | translate }
+                    }}
+                  </button>
+                </li>
+              }
+            </ul>
+          </section>
+        }
         <section class="form-card" aria-labelledby="surfaces-heading">
           <div class="form-card__heading">
             <div>
