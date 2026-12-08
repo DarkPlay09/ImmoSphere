@@ -4,7 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { map } from 'rxjs';
 
-import type { AgencyAccessDeniedReason } from '../../guards/agency-manager.guard';
+import type { AgencyAccessDeniedReason } from '../../guards/agency-access-refusal';
 
 const REASONS: readonly AgencyAccessDeniedReason[] = ['forbidden', 'no-agency', 'error'];
 
