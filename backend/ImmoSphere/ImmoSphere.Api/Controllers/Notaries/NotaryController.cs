@@ -116,8 +116,9 @@ public class NotaryController : ControllerBase
                         Rating = niveau.Note,
                         Count = niveau.Nombre
                     }).ToList()),
-                Reviews = notary.Reviews.Select(AvisDtoMapper.ToDto).ToList()
-            };
+                Reviews = notary.Reviews
+                    .Select(avis => AvisDtoMapper.ToDto(avis))
+                    .ToList()            };
 
             return Ok(response);
         }
