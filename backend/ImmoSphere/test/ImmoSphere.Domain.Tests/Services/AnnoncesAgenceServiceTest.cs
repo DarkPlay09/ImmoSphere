@@ -10,7 +10,9 @@ public sealed class AnnoncesAgenceServiceTest
 {
     private const string Gestionnaire = "identity-gestionnaire";
     private const string AgentSimple = "identity-agent";
+    private const string Client = "identity-client";
     private const string GestionnaireSansAgence = "identity-sans-agence";
+    private const string AgentSansAgence = "identity-agent-sans-agence";
     private const int AgenceId = 1;
     private const int AgentDeLAgence = 11;
     private const int AgentAutreAgence = 20;
@@ -25,9 +27,11 @@ public sealed class AnnoncesAgenceServiceTest
     public void Initialize()
     {
         _gestion = new FakeGestionAgenceRepository();
-        _gestion.Gestionnaires[Gestionnaire] = new GestionnaireAgence(true, AgenceId);
-        _gestion.Gestionnaires[AgentSimple] = new GestionnaireAgence(false, AgenceId);
-        _gestion.Gestionnaires[GestionnaireSansAgence] = new GestionnaireAgence(true, null);
+        _gestion.Gestionnaires[Gestionnaire] = new GestionnaireAgence(true, AgenceId, true, 10);
+        _gestion.Gestionnaires[AgentSimple] = new GestionnaireAgence(false, AgenceId, true, AgentDeLAgence);
+        _gestion.Gestionnaires[Client] = new GestionnaireAgence(false, AgenceId, false, 13);
+        _gestion.Gestionnaires[GestionnaireSansAgence] = new GestionnaireAgence(true, null, true, 14);
+        _gestion.Gestionnaires[AgentSansAgence] = new GestionnaireAgence(false, null, true, 15);
         _annonces = new FakeAnnoncesAgenceRepository();
         _annonces.AgentsParAgence[(AgenceId, AgentDeLAgence)] = true;
         var maintenant = new DateTimeOffset(2026, 11, 20, 10, 0, 0, TimeSpan.Zero);
@@ -109,20 +113,34 @@ public sealed class AnnoncesAgenceServiceTest
     }
 
     [TestMethod]
-    public async Task NonManagerShouldBeRefusedBeforeAnyRead()
+    public async Task SimpleAgentShouldOnlyReadOwnListingsAndIgnoreOtherAgentFilter()
+    {
+        await _service.ListAnnoncesAsync(AgentSimple, new FiltresAnnoncesAgence(AgentId: AgentAutreAgence), CancellationToken.None);
+
+        Assert.AreEqual(
+            new ContexteAnnoncesAgence(AgenceId, AgentSimple, new DateTime(2026, 10, 1, 0, 0, 0, DateTimeKind.Utc), AgentDeLAgence),
+            _annonces.Contexte);
+        Assert.IsNull(_annonces.Recherche!.AgentId);
+        Assert.IsNull(_annonces.AgentVerifie);
+    }
+
+    [TestMethod]
+    public async Task NonAgentShouldBeRefusedBeforeAnyRead()
     {
         await Assert.ThrowsExactlyAsync<AgenceManagerRequiredException>(
-            () => _service.ListAnnoncesAsync(AgentSimple, SansFiltre, CancellationToken.None));
+            () => _service.ListAnnoncesAsync(Client, SansFiltre, CancellationToken.None));
         await Assert.ThrowsExactlyAsync<AgenceManagerRequiredException>(
             () => _service.ListAnnoncesAsync("identity-inconnu", SansFiltre, CancellationToken.None));
         Assert.IsNull(_annonces.Contexte);
     }
 
     [TestMethod]
-    public async Task ManagerWithoutAgencyShouldGetNotFound()
+    public async Task AgentWithoutAgencyShouldGetNotFound()
     {
         await Assert.ThrowsExactlyAsync<AgenceNonRattacheeException>(
             () => _service.ListAnnoncesAsync(GestionnaireSansAgence, SansFiltre, CancellationToken.None));
+        await Assert.ThrowsExactlyAsync<AgenceNonRattacheeException>(
+            () => _service.ListAnnoncesAsync(AgentSansAgence, SansFiltre, CancellationToken.None));
     }
 
     private sealed class FixedTimeProvider(DateTimeOffset maintenant) : TimeProvider

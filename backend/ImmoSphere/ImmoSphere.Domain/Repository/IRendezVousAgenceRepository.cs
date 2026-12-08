@@ -21,6 +21,11 @@ public interface IRendezVousAgenceRepository
 
     /// <summary>
     /// Demandes de modification en attente et non expirées, adressées à l'agent du bien (et non au client).
+    /// Limité à <paramref name="agentId"/> pour un agent simple.
     /// </summary>
-    Task<int> CompterModificationsEnAttenteAsync(int agenceId, DateTime maintenantUtc, CancellationToken cancellationToken);
+    Task<int> CompterModificationsEnAttenteAsync(
+        int agenceId,
+        DateTime maintenantUtc,
+        CancellationToken cancellationToken,
+        int? agentId = null);
 }

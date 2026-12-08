@@ -35,7 +35,7 @@ public sealed class RendezVousAgenceRepository : IRendezVousAgenceRepository
         RechercheRendezVousAgence recherche,
         CancellationToken cancellationToken)
     {
-        var baseAgence = RendezVousDeLAgence(contexte.AgenceId);
+        var baseAgence = RendezVousDeLAgence(contexte.AgenceId, contexte.AgentId);
         var sansStatut = FiltrerSansStatut(baseAgence, recherche, contexte.Bornes);
         var filtres = FiltrerStatut(sansStatut, recherche.Statut, contexte.Bornes.MaintenantUtc);
 
@@ -57,8 +57,9 @@ public sealed class RendezVousAgenceRepository : IRendezVousAgenceRepository
     public Task<int> CompterModificationsEnAttenteAsync(
         int agenceId,
         DateTime maintenantUtc,
-        CancellationToken cancellationToken) =>
-        RendezVousDeLAgence(agenceId)
+        CancellationToken cancellationToken,
+        int? agentId = null) =>
+        RendezVousDeLAgence(agenceId, agentId)
             .SelectMany(r => r.DemandesModification, (r, d) => new { AgentId = r.Bien!.AnnonceurId, Demande = d })
             .CountAsync(x =>
                 x.Demande.Statut == StatutDemandeModificationRendezVous.EnAttente
@@ -66,12 +67,13 @@ public sealed class RendezVousAgenceRepository : IRendezVousAgenceRepository
                 && x.Demande.DestinataireId == x.AgentId,
                 cancellationToken);
 
-    private IQueryable<RendezVousEntity> RendezVousDeLAgence(int agenceId)
+    private IQueryable<RendezVousEntity> RendezVousDeLAgence(int agenceId, int? agentId = null)
     {
         var agents = AgentsAgenceQuery.Agents(_db, agenceId).Select(u => u.Id);
-        return _db.RendezVous
+        var requete = _db.RendezVous
             .AsNoTracking()
             .Where(r => r.Bien != null && agents.Contains(r.Bien.AnnonceurId));
+        return agentId is int id ? requete.Where(r => r.Bien!.AnnonceurId == id) : requete;
     }
 
     private static IQueryable<RendezVousEntity> FiltrerSansStatut(

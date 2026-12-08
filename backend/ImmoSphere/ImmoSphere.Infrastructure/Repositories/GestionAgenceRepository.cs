@@ -26,7 +26,11 @@ public sealed class GestionAgenceRepository : IGestionAgenceRepository
             .Select(u => new GestionnaireAgence(
                 _db.UserRoles.Any(ur => ur.UserId == identityUserId
                     && _db.Roles.Any(r => r.Id == ur.RoleId && r.Name == RoleNames.AgentGestionnaire)),
-                u.AgenceId))
+                u.AgenceId,
+                _db.UserRoles.Any(ur => ur.UserId == identityUserId
+                    && _db.Roles.Any(r => r.Id == ur.RoleId
+                        && (r.Name == RoleNames.AgentGestionnaire || r.Name == RoleNames.AgentImmobilier))),
+                u.Id))
             .FirstOrDefaultAsync(cancellationToken);
 
     public Task<ProfilGestionAgence?> GetProfilAsync(int agenceId, CancellationToken cancellationToken) =>

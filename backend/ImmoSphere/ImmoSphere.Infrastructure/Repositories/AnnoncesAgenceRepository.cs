@@ -29,7 +29,7 @@ public sealed class AnnoncesAgenceRepository : IAnnoncesAgenceRepository
         RechercheAnnoncesAgence recherche,
         CancellationToken cancellationToken)
     {
-        var annoncesAgence = AnnoncesDeLAgence(contexte.AgenceId);
+        var annoncesAgence = AnnoncesDeLAgence(contexte.AgenceId, contexte.AgentId);
         var sansStatut = FiltrerSansStatut(annoncesAgence, recherche);
         var filtrees = FiltrerStatut(sansStatut, recherche.Statut);
 
@@ -48,10 +48,11 @@ public sealed class AnnoncesAgenceRepository : IAnnoncesAgenceRepository
             await CalculerIndicateursAsync(annoncesAgence, contexte.DebutTrimestreUtc, cancellationToken));
     }
 
-    private IQueryable<BienEntity> AnnoncesDeLAgence(int agenceId)
+    private IQueryable<BienEntity> AnnoncesDeLAgence(int agenceId, int? agentId = null)
     {
         var agents = AgentsAgenceQuery.Agents(_db, agenceId).Select(u => u.Id);
-        return _db.Biens.AsNoTracking().Where(b => agents.Contains(b.AnnonceurId));
+        var biens = _db.Biens.AsNoTracking().Where(b => agents.Contains(b.AnnonceurId));
+        return agentId is int id ? biens.Where(b => b.AnnonceurId == id) : biens;
     }
 
     private static IQueryable<BienEntity> FiltrerSansStatut(IQueryable<BienEntity> biens, RechercheAnnoncesAgence recherche)
