@@ -155,6 +155,79 @@ public sealed class BienControllerTest
     }
 
     [TestMethod]
+    public async Task GetMyFavoritesShouldReturnMappedPropertiesForCurrentUser()
+    {
+        var service = new StubBienService(new Bien())
+        {
+            Favorites = [new BienRechercheResume
+            {
+                Id = 18, Titre = "Maison", Prix = 250000m,
+                Localite = "Liège", ImagePrincipale = "/maison.jpg"
+            }]
+        };
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+        using var cancellation = new CancellationTokenSource();
+
+        var result = await controller.GetMyFavoritesAsync(cancellation.Token);
+
+        var ok = result as OkObjectResult;
+        Assert.IsNotNull(ok);
+        var favorites = ok.Value as BienRechercheItemResponseDto[];
+        Assert.IsNotNull(favorites);
+        var favorite = favorites.Single();
+        Assert.AreEqual(18, favorite.Id);
+        Assert.AreEqual("Maison", favorite.Titre);
+        Assert.AreEqual<decimal?>(250000m, favorite.Prix);
+        Assert.AreEqual("Liège", favorite.Localite);
+        Assert.AreEqual("/maison.jpg", favorite.ImagePrincipale);
+        Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
+        Assert.AreEqual(cancellation.Token, service.ReceivedToken);
+    }
+
+    [TestMethod]
+    public async Task GetMyFavoritesWithoutFavoritesShouldReturnEmptyArray()
+    {
+        var controller = ControllerWithIdentity(
+            new StubBienService(new Bien()), "identity-user-42");
+
+        var result = await controller.GetMyFavoritesAsync(CancellationToken.None);
+
+        var ok = result as OkObjectResult;
+        Assert.IsNotNull(ok);
+        var favorites = ok.Value as BienRechercheItemResponseDto[];
+        Assert.IsNotNull(favorites);
+        Assert.AreEqual(0, favorites.Length);
+    }
+
+    [TestMethod]
+    public async Task GetMyFavoritesWithoutIdentityShouldReturnUnauthorized()
+    {
+        var service = new StubBienService(new Bien());
+        var controller = ControllerWithIdentity(service, null);
+
+        var result = await controller.GetMyFavoritesAsync(CancellationToken.None);
+
+        Assert.IsInstanceOfType<UnauthorizedObjectResult>(result);
+        Assert.IsNull(service.ReceivedIdentityUserId);
+    }
+
+    [TestMethod]
+    public async Task GetMyFavoritesWithoutProfileShouldReturnForbidden()
+    {
+        var service = new StubBienService(new Bien())
+        {
+            FavoritesException = new UnauthorizedAccessException("Aucun profil utilisateur.")
+        };
+        var controller = ControllerWithIdentity(service, "identity-user-42");
+
+        var result = await controller.GetMyFavoritesAsync(CancellationToken.None);
+
+        var forbidden = result as ObjectResult;
+        Assert.IsNotNull(forbidden);
+        Assert.AreEqual(403, forbidden.StatusCode);
+    }
+
+    [TestMethod]
     public async Task GetMyDraftsShouldReturnOnlyServiceDrafts()
     {
         var service = new StubBienService(new Bien());
@@ -568,6 +641,8 @@ public sealed class BienControllerTest
         public int ReceivedId { get; private set; }
 
         public CancellationToken ReceivedToken { get; private set; }
+        public IReadOnlyList<BienRechercheResume> Favorites { get; init; } = [];
+        public Exception? FavoritesException { get; init; }
         public CriteresRechercheBiens? ReceivedSearchCriteria { get; private set; }
         public Func<int, BrouillonBienDetail?> DraftResult { get; init; } = id => new BrouillonBienDetail
         {
@@ -709,6 +784,17 @@ public sealed class BienControllerTest
             }
 
             return Task.FromResult(_bien!);
+        }
+
+        public Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
+            string identityUserId,
+            CancellationToken cancellationToken)
+        {
+            ReceivedIdentityUserId = identityUserId;
+            ReceivedToken = cancellationToken;
+            return FavoritesException is null
+                ? Task.FromResult(Favorites)
+                : Task.FromException<IReadOnlyList<BienRechercheResume>>(FavoritesException);
         }
 
         public Task<ResultatRechercheBiens> SearchAsync(CriteresRechercheBiens criteres, CancellationToken cancellationToken)

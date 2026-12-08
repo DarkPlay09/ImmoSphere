@@ -1,0 +1,115 @@
+﻿<app-modal
+  class="notary-success-modal"
+  [open]="true"
+  titleKey="notaries.association.success.title"
+  [descriptionKey]="changeMode()
+  ? 'notaries.change.successDescription'
+  : 'notaries.association.success.description'"
+  [descriptionParams]="{ name: receipt().notaryName }"
+  size="md"
+  [closeOnBackdrop]="false"
+  (closeRequested)="close()"
+>
+  <span modal-icon class="association-success__icon">
+    <span class="material-symbols-outlined" aria-hidden="true">
+      mark_email_read
+    </span>
+  </span>
+  <div class="association-success">
+    <div class="association-success__status-wrapper">
+      <div class="association-success__status" role="status">
+        <span class="association-success__status-dot" aria-hidden="true"></span>
+        {{ 'notaries.association.success.pendingStatus' | translate }}
+      </div>
+    </div>
+    <dl class="association-success__summary">
+      <div class="association-success__summary-row">
+        <dt>{{ 'notaries.association.success.notary' | translate }}</dt>
+        <dd>{{ notaryLabel() }}</dd>
+      </div>
+      <div class="association-success__summary-row">
+        <dt>{{ 'notaries.association.success.file' | translate }}</dt>
+        <dd>{{ fileLabel() }}</dd>
+      </div>
+      <div class="association-success__summary-row">
+        <dt>{{ 'notaries.association.success.date' | translate }}</dt>
+        <dd>
+          @if (submittedToday()) {
+            {{ 'notaries.association.success.today' | translate }}
+          } @else if (submittedDate(); as date) {
+            {{ date }}
+          } @else {
+            {{ 'notaries.association.success.dateUnavailable' | translate }}
+          }
+        </dd>
+      </div>
+    </dl>
+    <section class="association-success__next-steps">
+      <h3>
+        {{ 'notaries.association.success.nextSteps' | translate }}
+      </h3>
+      <ol>
+        <li>
+          <span class="association-success__step-number" aria-hidden="true">1</span>
+          <span>
+            {{ 'notaries.association.success.step1' | translate: {
+            name: receipt().notaryName
+          } }}
+          </span>
+        </li>
+        <li>
+          <span class="association-success__step-number" aria-hidden="true">2</span>
+          <span>
+            {{ (changeMode()
+            ? 'notaries.change.successNextStep'
+            : 'notaries.association.success.step2') | translate }}
+          </span>
+        </li>
+        <li>
+          <span class="association-success__step-number" aria-hidden="true">3</span>
+          <span>
+            {{ (emailNotificationsEnabled()
+            ? 'notaries.association.success.step3Email'
+            : 'notaries.association.success.step3') | translate }}
+          </span>
+        </li>
+      </ol>
+    </section>
+  </div>
+  <div modal-footer class="association-success__actions">
+    <button
+      type="button"
+      class="association-success__button association-success__button--secondary"
+      (click)="close()"
+    >
+      {{ 'notaries.association.success.backToProfile' | translate }}
+    </button>
+    @if (fileRoute(); as route) {
+      <a
+        class="association-success__button association-success__button--primary"
+        [routerLink]="route"
+      >
+        <span>
+          {{ 'notaries.association.success.viewFile' | translate }}
+        </span>
+        <span class="material-symbols-outlined" aria-hidden="true">
+          arrow_forward
+        </span>
+      </a>
+    } @else {
+      <button
+        type="button"
+        class="association-success__button association-success__button--primary"
+        [title]="'notaries.association.success.fileUnavailable' | translate"
+        disabled
+      >
+        <span>
+          {{ 'notaries.association.success.viewFile' | translate }}
+        </span>
+        <span class="material-symbols-outlined" aria-hidden="true">
+          arrow_forward
+        </span>
+      </button>
+    }
+  </div>
+</app-modal>

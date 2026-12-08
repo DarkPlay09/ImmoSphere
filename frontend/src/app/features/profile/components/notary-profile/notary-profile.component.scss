@@ -1,0 +1,28 @@
+:host { display: block; min-width: 0; }
+.notary-profile {
+  display: grid;
+  gap: 20px;
+  &__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  &__field { display: grid; gap: 7px; min-width: 0; }
+  label, legend { font-size: 13px; font-weight: 600; }
+  input:not([type='checkbox']), select, textarea {
+    box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px;
+    padding: 10px 12px; border: 1px solid transparent; border-radius: var(--management-radius-md, 8px);
+    background: var(--management-background, #f5f2f9); color: var(--management-text, #1b1b20); font: inherit;
+    &:focus { outline: 2px solid var(--management-primary, #521453); outline-offset: 1px; }
+    &.ng-invalid.ng-touched { border-color: var(--management-danger, #b42318); }
+  }
+  textarea { resize: vertical; }
+  &__languages { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 0; padding: 10px 0 0; border: 0; min-width: 0;
+    label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+    input { accent-color: var(--management-primary, #521453); width: 18px; height: 18px; }
+  }
+  &__actions { display: flex; justify-content: flex-end; }
+
+}
+@media (max-width: 600px) {
+  .notary-profile {
+    &__grid { grid-template-columns: 1fr; }
+    &__actions app-action-button { width: 100%; }
+  }
+}

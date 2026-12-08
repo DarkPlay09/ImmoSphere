@@ -619,6 +619,66 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
+    public async Task GetMyFavoritesShouldReturnAllPublishedFavoritesOnlyForCurrentUser()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+
+        // Plus de 50 favoris pour vérifier l'absence de pagination.
+        for (int id = 1; id <= 51; id++)
+        {
+            var bien = DraftEntity(id, 8, StatutAnnonce.Publiee);
+            bien.Titre = $"Maison {id}";
+            context.Biens.Add(bien);
+            context.Favoris.Add(new FavoriEntity { UtilisateurId = 7, BienId = id });
+        }
+
+        context.Biens.AddRange(
+            DraftEntity(52, 8, StatutAnnonce.Publiee),
+            DraftEntity(53, 8, StatutAnnonce.Retiree),
+            DraftEntity(54, 8, StatutAnnonce.Brouillon),
+            DraftEntity(55, 8, StatutAnnonce.RetireeParModeration));
+        context.Favoris.AddRange(
+            new FavoriEntity { UtilisateurId = 8, BienId = 52 },
+            new FavoriEntity { UtilisateurId = 8, BienId = 1 },
+            new FavoriEntity { UtilisateurId = 7, BienId = 53 },
+            new FavoriEntity { UtilisateurId = 7, BienId = 54 },
+            new FavoriEntity { UtilisateurId = 7, BienId = 55 });
+        await context.SaveChangesAsync();
+
+        var repository = CreateRepository(context);
+        var result = await repository.GetMyFavoritesAsync("identity-owner", CancellationToken.None);
+
+        CollectionAssert.AreEqual(Enumerable.Range(1, 51).ToArray(),
+            result.Select(b => b.Id).ToArray());
+        Assert.AreEqual("Maison 1", result[0].Titre);
+        Assert.AreEqual("Maison", result[0].TypeBien);
+        Assert.AreEqual("Vente", result[0].TypeTransaction);
+    }
+
+    [TestMethod]
+    public async Task GetMyFavoritesWithoutFavoritesShouldReturnEmptyList()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+
+        var result = await CreateRepository(context)
+            .GetMyFavoritesAsync("identity-owner", CancellationToken.None);
+
+        Assert.AreEqual(0, result.Count);
+    }
+
+    [TestMethod]
+    public async Task GetMyFavoritesWithoutProfileShouldThrowUnauthorizedAccessException()
+    {
+        await using var context = CreateContext();
+        var repository = CreateRepository(context);
+
+        await Assert.ThrowsExactlyAsync<UnauthorizedAccessException>(() =>
+            repository.GetMyFavoritesAsync("unknown-user", CancellationToken.None));
+    }
+
+    [TestMethod]
     public async Task DefaultSearchShouldOrderByPublicationDateThenId()
     {
         await using var context = CreateContext();

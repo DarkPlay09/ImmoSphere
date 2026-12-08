@@ -25,7 +25,6 @@ interface FooterGroup {
   styleUrl: './footer.component.scss',
   imports: [TranslatePipe, RouterLink, LanguagePickerComponent],
 })
-
 export class FooterComponent {
   private readonly translate = inject(TranslateService);
 
@@ -58,7 +57,7 @@ export class FooterComponent {
       links: [
         { labelKey: 'footer.professionals.agencies' },
         { labelKey: 'footer.professionals.agents' },
-        { labelKey: 'navbar.notaries' },
+        { labelKey: 'navbar.notaries', route: '/notaires' },
         { labelKey: 'footer.professionals.portal' },
       ],
     },
@@ -83,5 +82,4 @@ export class FooterComponent {
       },
     });
   }
-
 }

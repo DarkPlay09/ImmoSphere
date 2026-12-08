@@ -12,7 +12,6 @@ public static class RoleNames
     public static readonly string[] Tous =
     [
         Administrateur,
-        ProprietaireParticulier,
         AgentImmobilier,
         AgentGestionnaire,
         Notaire,

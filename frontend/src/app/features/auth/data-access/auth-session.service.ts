@@ -13,6 +13,8 @@ export interface AuthenticatedUser {
   givenName?: string | null;
   name?: string | null;
   phoneNumber?: string | null;
+  role?: string | null;
+  isVerified?: boolean;
 
   // Autorisation accordée par le backend
   // pour accéder à l'espace notaire.
@@ -107,7 +109,7 @@ export class AuthSessionService {
   // Synchroniser les données de session après une sauvegarde confirmée par l’API.
   updateCurrentUser(user: AuthenticatedUser): void {
     if (this.isAuthenticated() && this.user()?.id === user.id) {
-      this.userState.set(user);
+      this.userState.update((current) => ({ ...current, ...user }));
     }
   }
 

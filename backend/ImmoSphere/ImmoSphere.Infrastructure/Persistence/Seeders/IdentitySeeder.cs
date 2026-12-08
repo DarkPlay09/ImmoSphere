@@ -42,7 +42,7 @@ public static class IdentitySeeder
 
         await EnsureUserAsync(userManager, db,
             EmailProprietaireDemo, demoPassword,
-            "Martin", "Léa", RoleNames.ProprietaireParticulier);
+            "Martin", "Léa", RoleNames.Client);
 
         await EnsureUserAsync(userManager, db,
             EmailAgentDemo, demoPassword,
@@ -68,6 +68,28 @@ public static class IdentitySeeder
             "john.doe@gmail.com", demoPassword,
             "Doe", "John", RoleNames.Client);
 
+    }
+
+    public static async Task SeedDemoNotariesAsync(UserManager<ApplicationUser> userManager,
+        ApplicationDbContext db, string password)
+    {
+        foreach (var (email, nom, prenom) in new[]
+        {
+            ("notaire.liege@example.test", "Demo-Liege", "Alice"),
+            ("notaire.namur@example.test", "Demo-Namur", "Benoit"),
+            ("notaire.mons@example.test", "Demo-Mons", "Claire")
+        })
+        {
+            var profil = await EnsureUserAsync(userManager, db, email, password, nom, prenom, RoleNames.Notaire);
+            if (!await db.Notaries.AnyAsync(n => n.UserId == profil.Id))
+            {
+                db.Notaries.Add(new NotaryEntity { UserId = profil.Id });
+                await db.SaveChangesAsync();
+            }
+        }
+
+        await EnsureUserAsync(userManager, db, "admin.notaires@example.test", password,
+            "Demo-Admin", "Alex", RoleNames.Administrateur);
     }
 
     private static async Task<UtilisateurEntity> EnsureUserAsync(

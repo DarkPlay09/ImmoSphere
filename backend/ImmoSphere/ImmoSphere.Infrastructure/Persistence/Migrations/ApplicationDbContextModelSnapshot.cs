@@ -676,23 +676,6 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         });
                 });
 
-            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.DemarcheAchatEntity", b =>
-                {
-                    b.Property<int>("UtilisateurId")
-                        .HasColumnType("integer")
-                        .HasColumnName("id_utilisateur");
-
-                    b.Property<int>("BienId")
-                        .HasColumnType("integer")
-                        .HasColumnName("id_bien");
-
-                    b.HasKey("UtilisateurId", "BienId");
-
-                    b.HasIndex("BienId");
-
-                    b.ToTable("demarche_achat", (string)null);
-                });
-
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.DemandeCreationAgenceEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -1121,6 +1104,122 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("informations_annexes", (string)null);
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryAssociationRequestEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid")
+                        .HasColumnName("id_demande");
+
+                    b.Property<int>("BienId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_bien");
+
+                    b.Property<string>("Message")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("message");
+
+                    b.Property<int>("NotaryId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_notaire");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("statut");
+
+                    b.Property<DateTime>("SubmittedAtUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_envoi_utc");
+
+                    b.Property<int>("UtilisateurId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_utilisateur");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BienId");
+
+                    b.HasIndex("NotaryId");
+
+                    b.HasIndex("UtilisateurId", "BienId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_demande_association_notaire_pending")
+                        .HasFilter("statut = 'pending'");
+
+                    b.ToTable("demande_association_notaire", (string)null);
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryEntity", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_utilisateur");
+
+                    b.Property<string>("Box")
+                        .HasColumnType("text")
+                        .HasColumnName("boite");
+
+                    b.Property<string>("City")
+                        .HasColumnType("text")
+                        .HasColumnName("localite");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text")
+                        .HasColumnName("description");
+
+                    b.Property<bool>("IsVerified")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false)
+                        .IsConcurrencyToken()
+                        .HasColumnName("est_verifie");
+
+                    b.Property<string>("Number")
+                        .HasColumnType("text")
+                        .HasColumnName("numero");
+
+                    b.Property<string>("PostalCode")
+                        .HasColumnType("text")
+                        .HasColumnName("code_postal");
+
+                    b.Property<int?>("ProvinceId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_province");
+
+                    b.Property<string>("Street")
+                        .HasColumnType("text")
+                        .HasColumnName("rue");
+
+                    b.Property<Guid?>("VerificationRequestId")
+                        .IsConcurrencyToken()
+                        .HasColumnType("uuid")
+                        .HasColumnName("demande_verification_id");
+
+                    b.HasKey("UserId");
+
+                    b.HasIndex("ProvinceId");
+
+                    b.ToTable("notaire", (string)null);
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryLanguageEntity", b =>
+                {
+                    b.Property<int>("NotaryId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_utilisateur");
+
+                    b.Property<string>("Code")
+                        .HasMaxLength(2)
+                        .HasColumnType("character varying(2)")
+                        .HasColumnName("code_langue");
+
+                    b.HasKey("NotaryId", "Code");
+
+                    b.ToTable("notaire_langue", (string)null);
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotificationRendezVousEntity", b =>
@@ -1709,6 +1808,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("text")
                         .HasColumnName("nom");
 
+                    b.Property<string>("NotaryBceNumber")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("notary_bce_number");
+
                     b.Property<string>("PhotoProfil")
                         .HasColumnType("text")
                         .HasColumnName("photo_profil");
@@ -2108,25 +2212,6 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("InformationAnnexe");
                 });
 
-            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.DemarcheAchatEntity", b =>
-                {
-                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", "Bien")
-                        .WithMany("DemarchesAchat")
-                        .HasForeignKey("BienId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Utilisateur")
-                        .WithMany("DemarchesAchat")
-                        .HasForeignKey("UtilisateurId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Bien");
-
-                    b.Navigation("Utilisateur");
-                });
-
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.DemandeCreationAgenceEntity", b =>
                 {
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Utilisateur")
@@ -2267,6 +2352,62 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Bien");
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryAssociationRequestEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", "Bien")
+                        .WithMany()
+                        .HasForeignKey("BienId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.NotaryEntity", "Notary")
+                        .WithMany()
+                        .HasForeignKey("NotaryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Utilisateur")
+                        .WithMany()
+                        .HasForeignKey("UtilisateurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Bien");
+
+                    b.Navigation("Notary");
+
+                    b.Navigation("Utilisateur");
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.ProvinceEntity", "Province")
+                        .WithMany()
+                        .HasForeignKey("ProvinceId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "User")
+                        .WithOne()
+                        .HasForeignKey("ImmoSphere.Infrastructure.Persistence.Entities.NotaryEntity", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Province");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryLanguageEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.NotaryEntity", "Notary")
+                        .WithMany("Languages")
+                        .HasForeignKey("NotaryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Notary");
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.RendezVousEntity", b =>
@@ -2524,8 +2665,6 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                 {
                     b.Navigation("CouverturesInternet");
 
-                    b.Navigation("DemarchesAchat");
-
                     b.Navigation("Disponibilites");
 
                     b.Navigation("Favoris");
@@ -2569,6 +2708,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.InformationAnnexeEntity", b =>
                 {
                     b.Navigation("Biens");
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryEntity", b =>
+                {
+                    b.Navigation("Languages");
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.PebBienEntity", b =>
@@ -2640,8 +2784,6 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("AvisRecus");
 
                     b.Navigation("AvisRediges");
-
-                    b.Navigation("DemarchesAchat");
 
                     b.Navigation("DemandesCreationAgence");
 

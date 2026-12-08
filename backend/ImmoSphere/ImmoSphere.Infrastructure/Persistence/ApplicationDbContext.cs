@@ -36,6 +36,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<SouscriptionEntity> Souscriptions => Set<SouscriptionEntity>();
     public DbSet<StatutSouscriptionEntity> StatutsSouscription => Set<StatutSouscriptionEntity>();
     public DbSet<ProvinceEntity> Provinces => Set<ProvinceEntity>();
+    public DbSet<NotaryEntity> Notaries => Set<NotaryEntity>();
+    public DbSet<NotaryAssociationRequestEntity> NotaryAssociationRequests => Set<NotaryAssociationRequestEntity>();
+    public DbSet<NotaryLanguageEntity> NotaryLanguages => Set<NotaryLanguageEntity>();
     public DbSet<TypeChauffageEntity> TypesChauffage => Set<TypeChauffageEntity>();
     public DbSet<TypeConfigurationEntity> TypesConfiguration => Set<TypeConfigurationEntity>();
     public DbSet<InformationAnnexeEntity> InformationsAnnexes => Set<InformationAnnexeEntity>();
@@ -44,7 +47,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<FaqEntity> Faqs => Set<FaqEntity>();
     public DbSet<CategorieFaqEntity> CategoriesFaq => Set<CategorieFaqEntity>();
     public DbSet<FavoriEntity> Favoris => Set<FavoriEntity>();
-    public DbSet<DemarcheAchatEntity> DemarchesAchat => Set<DemarcheAchatEntity>();
     public DbSet<AgenceAdministrateurEntity> AgencesAdministrateurs => Set<AgenceAdministrateurEntity>();
     public DbSet<AgenceSpecificationEntity> AgencesSpecifications => Set<AgenceSpecificationEntity>();
     public DbSet<BienInformationAnnexeEntity> BiensInformationsAnnexes => Set<BienInformationAnnexeEntity>();

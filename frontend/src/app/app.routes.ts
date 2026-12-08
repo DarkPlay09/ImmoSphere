@@ -281,6 +281,20 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'notaires',
+        loadComponent: () =>
+          import('./features/notaires/pages/list/notaries-list.component').then(
+            (m) => m.NotariesListComponent,
+          ),
+      },
+      {
+        path: 'notaires/:id',
+        loadComponent: () =>
+          import('./features/notaires/pages/detail/notary-detail.component').then(
+            (m) => m.NotaryDetailComponent,
+          ),
+      },
+      {
         path: 'faq',
         loadComponent: () =>
           import('./features/faq/pages/faq/faq.component').then((m) => m.FaqComponent),

@@ -637,6 +637,35 @@ public partial class BienRepository : IBienRepository
     // RECHERCHE DES BIENS
     // ==========================================
 
+    public async Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
+        string identityUserId,
+        CancellationToken cancellationToken)
+    {
+        int? utilisateurId = await _context.Utilisateurs
+            .AsNoTracking()
+            .Where(u => u.IdentityUserId == identityUserId)
+            .Select(u => (int?)u.Id)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (utilisateurId is null)
+        {
+            throw new UnauthorizedAccessException(
+                "Aucun profil utilisateur associé à ce compte.");
+        }
+
+        var favoriIds = _context.Favoris
+            .Where(f => f.UtilisateurId == utilisateurId.Value)
+            .Select(f => f.BienId);
+
+        return await _context.Biens
+            .AsNoTracking()
+            .Where(b => b.StatutPublication == StatutAnnonce.Publiee
+                && favoriIds.Contains(b.Id))
+            .OrderBy(b => b.Id)
+            .Select(ToSearchResume)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<ResultatRechercheBiens> SearchAsync(
         CriteresRechercheBiens criteres,
         CancellationToken cancellationToken)
@@ -675,52 +704,7 @@ public partial class BienRepository : IBienRepository
             biens = await query
                 .Skip((int)offset)
                 .Take(taillePage)
-                .Select(b => new BienRechercheResume
-                {
-                    Id = b.Id,
-
-                    Titre = b.Titre ?? string.Empty,
-                    Description = b.Description,
-                    Prix = b.Prix,
-
-                    CodePostal = b.CodePostal ?? string.Empty,
-                    Localite = b.Localite ?? string.Empty,
-
-                    Province = b.Province != null
-                        ? b.Province.Libelle
-                        : null,
-
-                    AdresseConfidentielle =
-                        b.EstAdresseConfidentielle == true,
-
-                    TypeBien = b.TypeBien != null
-                        ? b.TypeBien.Libelle
-                        : string.Empty,
-
-                    TypeTransaction = b.TypeTransaction != null
-                        ? b.TypeTransaction.Libelle
-                        : string.Empty,
-                    
-                    EtatVente = b.EtatVente != null
-                        ? b.EtatVente.Libelle
-                        : null,
-
-                    Peb = b.PebBien != null
-                        ? b.PebBien.Libelle
-                        : null,
-
-                    SurfaceHabitable = b.SurfaceHab,
-                    NombreChambres = b.NbChambres,
-                    NombreSallesDeBain = b.NbSdb,
-
-                    ImagePrincipale = b.Images
-                        .OrderBy(i => i.Ordre)
-                        .ThenBy(i => i.Id)
-                        .Select(i => i.Chemin)
-                        .FirstOrDefault(),
-
-                    NombrePhotos = b.Images.Count()
-                })
+                .Select(ToSearchResume)
                 .ToListAsync(cancellationToken);
         }
 
@@ -732,6 +716,54 @@ public partial class BienRepository : IBienRepository
             TaillePage = taillePage
         };
     }
+
+    private static readonly Expression<Func<BienEntity, BienRechercheResume>> ToSearchResume =
+        b => new BienRechercheResume
+        {
+            Id = b.Id,
+
+            Titre = b.Titre ?? string.Empty,
+            Description = b.Description,
+            Prix = b.Prix,
+
+            CodePostal = b.CodePostal ?? string.Empty,
+            Localite = b.Localite ?? string.Empty,
+
+            Province = b.Province != null
+                ? b.Province.Libelle
+                : null,
+
+            AdresseConfidentielle =
+                b.EstAdresseConfidentielle == true,
+
+            TypeBien = b.TypeBien != null
+                ? b.TypeBien.Libelle
+                : string.Empty,
+
+            TypeTransaction = b.TypeTransaction != null
+                ? b.TypeTransaction.Libelle
+                : string.Empty,
+
+            EtatVente = b.EtatVente != null
+                ? b.EtatVente.Libelle
+                : null,
+
+            Peb = b.PebBien != null
+                ? b.PebBien.Libelle
+                : null,
+
+            SurfaceHabitable = b.SurfaceHab,
+            NombreChambres = b.NbChambres,
+            NombreSallesDeBain = b.NbSdb,
+
+            ImagePrincipale = b.Images
+                .OrderBy(i => i.Ordre)
+                .ThenBy(i => i.Id)
+                .Select(i => i.Chemin)
+                .FirstOrDefault(),
+
+            NombrePhotos = b.Images.Count()
+        };
 
     // ==========================================
     // FILTRES

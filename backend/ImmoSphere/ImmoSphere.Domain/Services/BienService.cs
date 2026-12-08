@@ -101,6 +101,14 @@ public class BienService : IBienService
         return quota.NombreAnnoncesPubliees >= limit ? limit : null;
     }
 
+    public Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
+        string identityUserId,
+        CancellationToken cancellationToken)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(identityUserId);
+        return _repository.GetMyFavoritesAsync(identityUserId, cancellationToken);
+    }
+
     public Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
         string identityUserId,
         CancellationToken cancellationToken)
