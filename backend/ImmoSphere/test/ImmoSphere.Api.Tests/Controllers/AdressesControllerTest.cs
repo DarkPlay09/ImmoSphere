@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using System.Net;
 using System.Text;
 using System.Text.Json;
@@ -14,6 +15,7 @@ namespace ImmoSphere.Api.Tests.Controllers;
 public sealed class AdressesControllerTest
 {
     private const string IdentifiantBest = "geodata.wallonie.be/id/Address/123/1";
+    private const string IdentifiantRue = "https://data.vlaanderen.be/id/straatnaam/616/2023-11-01T08:19:53+01:00";
     private const string AdresseBest = """
         {"id":"geodata.wallonie.be/id/Address/123/1","status":"current","houseNumber":"10",
          "hasStreetName":{"name":{"fr":"Rue du Trou du Sart"}},
@@ -65,6 +67,53 @@ public sealed class AdressesControllerTest
         Assert.AreEqual("Rue du Trou du Sart", query["streetName"].ToString());
         Assert.AreEqual("10", query["houseNumber"].ToString());
         Assert.AreEqual("5380", query["postCode"].ToString());
+        Assert.IsFalse(query.ContainsKey("streetId"));
+    }
+
+    [TestMethod]
+    [DataRow(null)]
+    [DataRow("Une rue saisie précédemment")]
+    public async Task ConfirmeDansLaRueChoisieMemeEnPresenceDUneRueHomonyme(string? rue)
+    {
+        string adresseChoisie = AdresseAvecRue(IdentifiantRue);
+        string adresseHomonyme = AdresseAvecRue("rue-homonyme");
+        using var handler = new BestAddressHandler(ReponseBest(adresseHomonyme + "," + adresseChoisie));
+
+        var resultat = await ConfirmerAsync(handler, IdentifiantRue, rue);
+
+        Assert.AreEqual(StatusCodes.Status200OK, resultat.StatusCode);
+        Assert.AreEqual(IdentifiantBest, LireCorps(resultat).GetProperty("identifiantBest").GetString());
+        var requete = handler.Requete!;
+        var query = QueryHelpers.ParseQuery(requete.Query);
+        Assert.AreEqual(IdentifiantRue, query["streetId"].ToString());
+        Assert.IsFalse(query.ContainsKey("streetName"));
+        Assert.AreEqual("10", query["houseNumber"].ToString());
+        Assert.AreEqual("5380", query["postCode"].ToString());
+    }
+
+    [TestMethod]
+    public async Task NeConfirmePasUneAdresseDuneAutreRue()
+    {
+        using var handler = new BestAddressHandler(ReponseBest(AdresseAvecRue("rue-homonyme")));
+
+        var resultat = await ConfirmerAsync(handler, IdentifiantRue);
+
+        Assert.AreEqual(StatusCodes.Status422UnprocessableEntity, resultat.StatusCode);
+        Assert.AreEqual("adresse_introuvable", LireCorps(resultat).GetProperty("code").GetString());
+    }
+
+    [TestMethod]
+    [DataRow(null, null, false)]
+    [DataRow("Rue du Trou du Sart", null, true)]
+    [DataRow(null, IdentifiantRue, true)]
+    public void LaValidationExigeUnNomOuUnIdentifiantDeRue(string? rue, string? identifiant, bool valide)
+    {
+        var demande = new ConfirmerAdresseRequestDto
+        {
+            Rue = rue, IdentifiantRueBest = identifiant, Numero = "10", CodePostal = "5380"
+        };
+
+        Assert.AreEqual(valide, Validator.TryValidateObject(demande, new ValidationContext(demande), [], true));
     }
 
     [TestMethod]
@@ -185,13 +234,15 @@ public sealed class AdressesControllerTest
         }, CancellationToken.None);
     }
 
-    private static async Task<ObjectResult> ConfirmerAsync(BestAddressHandler handler)
+    private static async Task<ObjectResult> ConfirmerAsync(
+        BestAddressHandler handler, string? identifiantRueBest = null, string? rue = "Rue du Trou du Sart")
     {
         using var client = new HttpClient(handler, disposeHandler: false) { BaseAddress = new Uri("https://best.example/") };
         var controller = new AdressesController(new BestAddressGeocoder(client));
         return (ObjectResult)await controller.ConfirmerAsync(new ConfirmerAdresseRequestDto
         {
-            Rue = "Rue du Trou du Sart",
+            Rue = rue,
+            IdentifiantRueBest = identifiantRueBest,
             Numero = "10",
             CodePostal = "5380"
         }, CancellationToken.None);
@@ -201,6 +252,9 @@ public sealed class AdressesControllerTest
         JsonSerializer.SerializeToElement(resultat.Value, JsonSerializerOptions.Web);
 
     private static string ReponseBest(string adresses) => $$"""{"items":[{{adresses}}]}""";
+
+    private static string AdresseAvecRue(string idRue) => AdresseBest.Replace("\"hasStreetName\":{",
+        $"\"hasStreetName\":{{\"id\":\"{idRue}\",", StringComparison.Ordinal);
 
     private sealed class BestAddressHandler(string body, HttpStatusCode statut = HttpStatusCode.OK) : HttpMessageHandler
     {

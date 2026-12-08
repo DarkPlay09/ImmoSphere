@@ -25,10 +25,10 @@ public sealed partial class BestAddressGeocoder(HttpClient httpClient, IMemoryCa
 
     public async Task<ResultatConfirmationAdresse> ConfirmerAdresseAsync(
         string? rue, string? numero, string? codePostal, string? boite = null,
-        string langue = "fr", CancellationToken cancellationToken = default)
+        string langue = "fr", string? identifiantRueBest = null, CancellationToken cancellationToken = default)
     {
-        var recherche = AdresseRecherche.Creer(rue, numero, codePostal, boite);
-        if (recherche is null || recherche.Rue.StartsWith('~')
+        var recherche = AdresseRecherche.Creer(rue, numero, codePostal, boite, identifiantRueBest);
+        if (recherche is null || recherche.Rue?.StartsWith('~') == true
             || recherche.CodePostal.Length != 4 || !recherche.CodePostal.All(char.IsAsciiDigit))
         {
             return new(StatutConfirmationAdresse.Introuvable, []);
@@ -99,6 +99,7 @@ public sealed partial class BestAddressGeocoder(HttpClient httpClient, IMemoryCa
         {
             ["postCode"] = recherche.CodePostal,
             ["streetName"] = recherche.Rue,
+            ["streetId"] = recherche.IdentifiantRueBest,
             ["houseNumber"] = recherche.Numero,
             ["boxNumber"] = recherche.Boite,
             ["firstOfBuilding"] = premierPointDuBatiment && recherche.Boite is null ? "true" : null,
@@ -120,21 +121,27 @@ public sealed partial class BestAddressGeocoder(HttpClient httpClient, IMemoryCa
         return result;
     }
 
-    private sealed record AdresseRecherche(string Rue, string Numero, string CodePostal, string? Boite)
+    private sealed record AdresseRecherche(
+        string? Rue, string Numero, string CodePostal, string? Boite, string? IdentifiantRueBest)
     {
-        public static AdresseRecherche? Creer(string? rue, string? numero, string? codePostal, string? boite)
+        public static AdresseRecherche? Creer(
+            string? rue, string? numero, string? codePostal, string? boite, string? identifiantRueBest = null)
         {
-            if (string.IsNullOrWhiteSpace(rue) || string.IsNullOrWhiteSpace(numero)
-                || string.IsNullOrWhiteSpace(codePostal) || rue.Contains('*')) return null;
+            if (string.IsNullOrWhiteSpace(numero) || string.IsNullOrWhiteSpace(codePostal)) return null;
 
-            return new(rue.Trim(), numero.Trim(), codePostal.Trim(),
-                string.IsNullOrWhiteSpace(boite) ? null : boite.Trim());
+            string? id = string.IsNullOrWhiteSpace(identifiantRueBest) ? null : identifiantRueBest.Trim();
+            if (id is null && (string.IsNullOrWhiteSpace(rue) || rue.Contains('*'))) return null;
+
+            return new(id is null ? rue?.Trim() : null, numero.Trim(), codePostal.Trim(),
+                string.IsNullOrWhiteSpace(boite) ? null : boite.Trim(), id);
         }
 
         public bool Correspond(Adresse adresse) => adresse.Status == "current"
             && adresse.HasPostalInfo?.PostCode == CodePostal
             && string.Equals(adresse.HouseNumber, Numero, StringComparison.OrdinalIgnoreCase)
-            && (Boite is null || string.Equals(adresse.BoxNumber, Boite, StringComparison.OrdinalIgnoreCase));
+            && (Boite is null || string.Equals(adresse.BoxNumber, Boite, StringComparison.OrdinalIgnoreCase))
+            && (IdentifiantRueBest is null
+                || string.Equals(adresse.HasStreetName?.Id, IdentifiantRueBest, StringComparison.Ordinal));
     }
 
     private sealed record AddressSearchResponse(Adresse?[]? Items, string? Next);
@@ -161,7 +168,7 @@ public sealed partial class BestAddressGeocoder(HttpClient httpClient, IMemoryCa
     }
 
     private sealed record PostalInfo(string? PostCode, NomMultilingue? Name);
-    private sealed record EntiteNommee(NomMultilingue? Name);
+    private sealed record EntiteNommee(NomMultilingue? Name, string? Id);
     private sealed record NomMultilingue(string? Fr, string? Nl, string? De)
     {
         public string? Lire(string langue)

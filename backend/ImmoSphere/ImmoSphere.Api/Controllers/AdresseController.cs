@@ -32,7 +32,7 @@ public sealed class AdressesController(BestAddressGeocoder geocodeur) : Controll
     {
         var resultat = await geocodeur.ConfirmerAdresseAsync(
             demande.Rue, demande.Numero, demande.CodePostal,
-            demande.Boite, demande.Langue, cancellationToken);
+            demande.Boite, demande.Langue, demande.IdentifiantRueBest, cancellationToken);
 
         return MapperResultat(resultat);
     }
