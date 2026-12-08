@@ -20,13 +20,13 @@ public class NotariesRepository : INotariesRepository
 
     public async Task<IReadOnlyList<Notary>> GetAllNotariesAsync()
     {
-        return await ReadNotariesAsync(EligibleNotaries());
+        return await ReadNotariesAsync(EligibleNotaries(_context));
     }
 
     public async Task<Notary?> GetNotaryByIdAsync(string id)
     {
         // Les avis reçus sont déjà liés à l'utilisateur évalué dans le modèle existant.
-        var notaries = await ReadNotariesAsync(EligibleNotaries()
+        var notaries = await ReadNotariesAsync(EligibleNotaries(_context)
             .Where(n => n.User.IdentityUserId == id)
             .Include(n => n.User)
                 .ThenInclude(u => u.AvisRecus.Where(a => a.NbEtoiles >= 1 && a.NbEtoiles <= 5))
@@ -39,7 +39,7 @@ public class NotariesRepository : INotariesRepository
     public async Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,
         string? province)
     {
-        var query = EligibleNotaries();
+        var query = EligibleNotaries(_context);
 
         // Chaque mot du nom doit correspondre : le nom et le prénom peuvent être saisis dans les deux ordres.
         foreach (var term in RechercheTexte.Normaliser(name)
@@ -59,14 +59,14 @@ public class NotariesRepository : INotariesRepository
         return await ReadNotariesAsync(query);
     }
 
-    private IQueryable<NotaryEntity> EligibleNotaries()
+    internal static IQueryable<NotaryEntity> EligibleNotaries(ApplicationDbContext context)
     {
-        return _context.Notaries
+        return context.Notaries
             .AsNoTracking()
             .Where(n => n.IsVerified && n.ProvinceId != null
                 && !string.IsNullOrWhiteSpace(n.User.IdentityUser.Email)
-                && _context.UserRoles.Any(ur => ur.UserId == n.User.IdentityUserId
-                    && _context.Roles.Any(r => r.Id == ur.RoleId && r.Name == RoleNames.Notaire)));
+                && context.UserRoles.Any(ur => ur.UserId == n.User.IdentityUserId
+                    && context.Roles.Any(r => r.Id == ur.RoleId && r.Name == RoleNames.Notaire)));
     }
 
     private static Expression<Func<NotaryEntity, bool>> ContainsText(
