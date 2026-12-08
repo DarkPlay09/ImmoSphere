@@ -1,5 +1,6 @@
 using System.IdentityModel.Tokens.Jwt;
 using ImmoSphere.Api.Dtos.Adresses;
+using ImmoSphere.Api.Services;
 using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -12,7 +13,8 @@ namespace ImmoSphere.Api.Controllers;
 [ApiController]
 [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public sealed class AdresseBienController(AdresseBienRepository repository, BestAddressGeocoder geocodeur) : ControllerBase
+public sealed class AdresseBienController(AdresseBienRepository repository, BestAddressGeocoder geocodeur,
+    VerificationCouvertureApresPublication verificationCouverture) : ControllerBase
 {
     [HttpPut("/api/biens/{id:int:min(1)}/adresse")]
     public async Task<IActionResult> EnregistrerBien(
@@ -29,7 +31,8 @@ public sealed class AdresseBienController(AdresseBienRepository repository, Best
         {
             try
             {
-                await repository.EnregistrerAsync(bien, adresse, token);
+                if (await repository.EnregistrerAsync(bien, adresse, token))
+                    verificationCouverture.Planifier(id);
                 return Ok(adresse);
             }
             catch (DbUpdateConcurrencyException)

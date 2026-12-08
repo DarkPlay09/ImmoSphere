@@ -17,7 +17,10 @@ namespace ImmoSphere.Infrastructure.Tests.Repositories;
 public sealed class BienRepositoryTest
 {
     [TestMethod]
-    public async Task RattrapageCouvertureInternetEstRelancableEtAlimenteLaFicheEtLaRecherche()
+    [DataRow(false, 4)]
+    [DataRow(true, 3)]
+    public async Task RattrapageCouvertureInternetEstRelancableEtAlimenteLaFicheEtLaRecherche(
+        bool avecCoordonnees, int nombreAppelsAttendu)
     {
         await using var context = CreateContext();
         await SeedDraftDependenciesAsync(context);
@@ -26,6 +29,12 @@ public sealed class BienRepositoryTest
         publie.Rue = "Rue des Prés";
         publie.Numero = "10";
         publie.CodePostal = "5380";
+        if (avecCoordonnees)
+        {
+            publie.IdentifiantAdresseBest = "best/adresse/11";
+            publie.AdresseLatitude = 50.53674;
+            publie.AdresseLongitude = 4.96914;
+        }
         var brouillon = DraftEntity(12, 7, StatutAnnonce.Brouillon);
         context.Biens.AddRange(introuvable, publie, brouillon);
         await context.SaveChangesAsync();
@@ -45,11 +54,11 @@ public sealed class BienRepositoryTest
         Assert.AreEqual(1, await rattrapage.ExecuterAsync(true, 1, 0, sortie, token));
         StringAssert.Contains(sortie.ToString(), "Bien 10 : adresse introuvable");
         Assert.AreEqual(0, await rattrapage.ExecuterAsync(true, 2, 10, sortie, token));
-        Assert.AreEqual(4, handler.NombreAppels);
+        Assert.AreEqual(nombreAppelsAttendu, handler.NombreAppels);
         Assert.AreEqual(3, await context.CouverturesInternetBiens.CountAsync(token));
         Assert.AreEqual(2, await context.CouverturesInternetBiens.CountAsync(c => c.Statut == "aucun_resultat", token));
         Assert.AreEqual(0, await rattrapage.ExecuterAsync(true, 2, 10, sortie, token));
-        Assert.AreEqual(4, handler.NombreAppels);
+        Assert.AreEqual(nombreAppelsAttendu, handler.NombreAppels);
 
         var repository = CreateRepository(context);
         Bien fiche = await repository.GetPublishedBienByIdAsync(11, token);
@@ -420,7 +429,9 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
-    public async Task UpdatePublishedListingShouldPreservePublicationStateAndDate()
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task UpdatePublishedListingShouldPreservePublicationStateAndDate(bool adresseModifiee)
     {
         await using var context = CreateContext();
         await SeedDraftDependenciesAsync(context);
@@ -439,12 +450,15 @@ public sealed class BienRepositoryTest
                 new ModificationBrouillonBien
                 {
                     Titre = "Maison publiée modifiée",
+                    Rue = adresseModifiee ? "Nouvelle rue" : listing.Rue,
                     TypeBienId = 1,
                     TypeTransactionId = 1
                 },
                 CancellationToken.None);
 
-        Assert.AreEqual(StatutModificationBrouillonBien.Modifie, result);
+        Assert.AreEqual(adresseModifiee
+            ? StatutModificationBrouillonBien.AdressePublieeModifiee
+            : StatutModificationBrouillonBien.Modifie, result);
         BienEntity updated = await context.Biens.SingleAsync(b => b.Id == 12);
         Assert.AreEqual("Maison publiée modifiée", updated.Titre);
         Assert.AreEqual(StatutAnnonce.Publiee, updated.StatutPublication);

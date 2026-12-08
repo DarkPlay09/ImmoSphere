@@ -58,7 +58,7 @@ public sealed class RattrapageCouvertureInternet(
         try
         {
             couverture = await verification.VerifierAsync(bien.Rue, bien.Numero, bien.CodePostal, bien.Boite,
-                cancellationToken);
+                bien.Latitude, bien.Longitude, cancellationToken);
         }
         catch (Exception exception) when (exception is HttpRequestException or JsonException
             || exception is OperationCanceledException && !cancellationToken.IsCancellationRequested)

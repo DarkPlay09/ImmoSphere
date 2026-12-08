@@ -12,7 +12,7 @@ public sealed class AdresseBienRepository(ApplicationDbContext db)
         .SingleOrDefaultAsync(b => b.Id == id && b.Annonceur.IdentityUserId == identityUserId
             && b.StatutPublication != StatutAnnonce.RetireeParModeration, token);
 
-    public async Task EnregistrerAsync(BienEntity bien, AdresseBelgeBest adresse, CancellationToken token)
+    public async Task<bool> EnregistrerAsync(BienEntity bien, AdresseBelgeBest adresse, CancellationToken token)
     {
         var point = adresse.Coordonnees
             ?? throw new ArgumentException("L’adresse confirmée doit contenir ses coordonnées.", nameof(adresse));
@@ -34,9 +34,8 @@ public sealed class AdresseBienRepository(ApplicationDbContext db)
 
         bool adresseModifiee = (bien.Rue, bien.Numero, bien.Boite, bien.CodePostal, bien.Localite)
             != (adresse.Rue, adresse.Numero, adresse.Boite, adresse.CodePostal, adresse.Localite)
-            || (bien.IdentifiantAdresseBest is not null && bien.IdentifiantAdresseBest != adresse.IdentifiantBest)
-            || (bien.AdresseLatitude.HasValue && bien.AdresseLatitude != point.Latitude)
-            || (bien.AdresseLongitude.HasValue && bien.AdresseLongitude != point.Longitude);
+            || (bien.IdentifiantAdresseBest, bien.AdresseLatitude, bien.AdresseLongitude)
+                != (adresse.IdentifiantBest, (double?)point.Latitude, (double?)point.Longitude);
 
         bien.Rue = adresse.Rue;
         bien.Numero = adresse.Numero;
@@ -66,6 +65,8 @@ public sealed class AdresseBienRepository(ApplicationDbContext db)
                 await db.CouverturesInternetBiens.Where(c => c.BienId == bien.Id).ExecuteDeleteAsync(token);
             await transaction.CommitAsync(token);
         }
+
+        return adresseModifiee && bien.StatutPublication == StatutAnnonce.Publiee;
     }
 
 }

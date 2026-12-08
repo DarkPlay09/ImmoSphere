@@ -272,12 +272,17 @@ public sealed class BienControllerTest
     }
 
     [TestMethod]
-    [DataRow(true, true)]
-    [DataRow(false, true)]
-    [DataRow(true, false)]
-    public async Task VerifieLaCouvertureAvecLAdresseEnregistree(bool couvertureDetectee, bool enregistrementValide)
+    [DataRow(true, true, false)]
+    [DataRow(false, true, false)]
+    [DataRow(true, false, false)]
+    [DataRow(true, true, true)]
+    public async Task VerifieLaCouvertureAvecLAdresseEnregistree(
+        bool couvertureDetectee, bool enregistrementValide, bool coordonneesEnregistrees)
     {
-        var service = new StubBienService(new Bien()) { DraftResult = id => BrouillonPourLaCouverture(id) };
+        var service = new StubBienService(new Bien())
+        {
+            DraftResult = id => BrouillonPourLaCouverture(id, coordonneesEnregistrees)
+        };
         var controller = ControllerWithIdentity(service, "identity-user-42");
         int appelsGeocodeur = 0;
         using var geocodage = new HttpClient(new CoverageHttpHandler(requete =>
@@ -296,7 +301,7 @@ public sealed class BienControllerTest
         })) { BaseAddress = new Uri("https://geocodeur.example/") };
         using var ibpt = new HttpClient(new CoverageHttpHandler(requete =>
         {
-            Assert.AreEqual(1, appelsGeocodeur);
+            Assert.AreEqual(coordonneesEnregistrees ? 0 : 1, appelsGeocodeur);
             var wms = QueryHelpers.ParseQuery(requete.Query);
             return couvertureDetectee && wms["LAYERS"] == "dp_landline_details:Proximus"
                 ? JsonResponse("""
@@ -315,7 +320,7 @@ public sealed class BienControllerTest
 
         Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
         Assert.AreEqual(12, service.ReceivedId);
-        Assert.AreEqual(1, appelsGeocodeur);
+        Assert.AreEqual(coordonneesEnregistrees ? 0 : 1, appelsGeocodeur);
         Assert.HasCount(couvertureDetectee ? 1 : 0, sauvegarde.Couverture!);
         if (!enregistrementValide)
         {
@@ -402,7 +407,7 @@ public sealed class BienControllerTest
         Assert.IsNull(sauvegarde.Couverture);
     }
 
-    private static BrouillonBienDetail BrouillonPourLaCouverture(int id) => new()
+    private static BrouillonBienDetail BrouillonPourLaCouverture(int id, bool avecCoordonnees = false) => new()
     {
         Id = id,
         StatutPublication = StatutAnnonce.Brouillon,
@@ -410,7 +415,9 @@ public sealed class BienControllerTest
         Rue = "Rue du Trou du Sart",
         Numero = "10",
         CodePostal = "5380",
-        Boite = "2A"
+        Boite = "2A",
+        AdresseLatitude = avecCoordonnees ? 50.5367437 : null,
+        AdresseLongitude = avecCoordonnees ? 4.9691449 : null
     };
 
     private static HttpResponseMessage JsonResponse(string json, HttpStatusCode status = HttpStatusCode.OK) =>
@@ -468,6 +475,9 @@ public sealed class BienControllerTest
     {
         var service = new StubBienService(new Bien());
         var controller = ControllerWithIdentity(service, "identity-user-42");
+        using var provider = new ServiceCollection().BuildServiceProvider();
+        using var verification = new VerificationCouvertureApresPublication(
+            provider.GetRequiredService<IServiceScopeFactory>(), NullLogger<VerificationCouvertureApresPublication>.Instance);
 
         IActionResult action = await controller.UpdateDraftAsync(
             12,
@@ -477,6 +487,7 @@ public sealed class BienControllerTest
                 TypeTransactionId = 1,
                 Titre = "Maison familiale"
             },
+            verification,
             CancellationToken.None);
 
         Assert.IsInstanceOfType<NoContentResult>(action);

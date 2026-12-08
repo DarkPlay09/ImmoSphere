@@ -14,7 +14,10 @@ public sealed class AdresseBienRepositoryTest
         "best/adresse/1", "Rue du Trou du Sart", "10", "2A", "5380", "Fernelmont", "Fernelmont", new(50.53, 4.96));
 
     [TestMethod]
-    public async Task EnregistreLAdresseDuBienEtSupprimeLaCouvertureDeLAdressePrecedente()
+    [DataRow(StatutAnnonce.Brouillon, false)]
+    [DataRow(StatutAnnonce.Publiee, true)]
+    public async Task EnregistreLAdresseDuBienEtSupprimeLaCouvertureDeLAdressePrecedente(
+        StatutAnnonce statut, bool doitRelancerVerification)
     {
         await using var db = CreerBase();
         var profil = AjouterProfil(db);
@@ -22,7 +25,7 @@ public sealed class AdresseBienRepositoryTest
         db.TypesTransaction.Add(new TypeTransactionEntity { Id = 1, Libelle = "Vente" });
         db.Biens.Add(new BienEntity
         {
-            Id = 10, AnnonceurId = profil.Id, StatutPublication = StatutAnnonce.Brouillon,
+            Id = 10, AnnonceurId = profil.Id, StatutPublication = statut,
             TypeBienId = 1, TypeTransactionId = 1, Rue = "Ancienne rue", AdresseLatitude = 50
         });
         db.CouverturesInternetBiens.Add(new BienCouvertureInternetEntity
@@ -36,7 +39,7 @@ public sealed class AdresseBienRepositoryTest
         Assert.IsNull(await repository.TrouverBienAsync("autre-utilisateur", 10, CancellationToken.None));
         var bien = await repository.TrouverBienAsync("utilisateur-test", 10, CancellationToken.None);
         Assert.IsNotNull(bien);
-        await repository.EnregistrerAsync(bien, Adresse, CancellationToken.None);
+        Assert.AreEqual(doitRelancerVerification, await repository.EnregistrerAsync(bien, Adresse, CancellationToken.None));
         db.ChangeTracker.Clear();
 
         var enregistre = await repository.TrouverBienAsync("utilisateur-test", 10, CancellationToken.None);
@@ -44,6 +47,8 @@ public sealed class AdresseBienRepositoryTest
         Assert.AreEqual("2A", enregistre?.Boite);
         Assert.AreEqual(50.53, enregistre?.AdresseLatitude);
         Assert.IsFalse(await db.CouverturesInternetBiens.AnyAsync());
+        Assert.IsNotNull(enregistre);
+        Assert.IsFalse(await repository.EnregistrerAsync(enregistre, Adresse, CancellationToken.None));
     }
 
     private static ApplicationDbContext CreerBase() => new(new DbContextOptionsBuilder<ApplicationDbContext>()

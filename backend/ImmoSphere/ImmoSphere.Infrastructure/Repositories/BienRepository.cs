@@ -193,6 +193,8 @@ public partial class BienRepository : IBienRepository
                 CodePostal = b.CodePostal,
                 Localite = b.Localite,
                 IdentifiantAdresseBest = b.IdentifiantAdresseBest,
+                AdresseLatitude = b.AdresseLatitude,
+                AdresseLongitude = b.AdresseLongitude,
                 AnneeConstruction = b.AnneeConstr,
                 ConsommationEnergie = b.ConsEnergie,
                 NumeroPeb = b.NumPeb,
@@ -369,12 +371,15 @@ public partial class BienRepository : IBienRepository
         entity.ProvinceId = modification.ProvinceId;
         entity.TypeChauffageId = modification.TypeChauffageId;
 
+        StatutAnnonce statutPublication = entity.StatutPublication;
         if (adresseModifiee && _context.Database.IsRelational())
         {
             // L’UPDATE verrouille le bien avant de retirer les résultats de l’adresse précédente.
             await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);
             await _context.CouverturesInternetBiens.Where(c => c.BienId == bienId).ExecuteDeleteAsync(cancellationToken);
+            statutPublication = await _context.Biens.Where(b => b.Id == bienId)
+                .Select(b => b.StatutPublication).SingleAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
         }
         else
@@ -389,7 +394,9 @@ public partial class BienRepository : IBienRepository
             await _context.SaveChangesAsync(cancellationToken);
         }
 
-        return StatutModificationBrouillonBien.Modifie;
+        return adresseModifiee && statutPublication == StatutAnnonce.Publiee
+            ? StatutModificationBrouillonBien.AdressePublieeModifiee
+            : StatutModificationBrouillonBien.Modifie;
     }
 
     public async Task<bool> DeleteDraftAsync(

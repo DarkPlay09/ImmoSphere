@@ -12,6 +12,8 @@ public sealed class BrouillonBienDetail
     public string? CodePostal { get; init; }
     public string? Localite { get; init; }
     public string? IdentifiantAdresseBest { get; init; }
+    public double? AdresseLatitude { get; init; }
+    public double? AdresseLongitude { get; init; }
     public int? AnneeConstruction { get; init; }
     public decimal? ConsommationEnergie { get; init; }
     public string? NumeroPeb { get; init; }
