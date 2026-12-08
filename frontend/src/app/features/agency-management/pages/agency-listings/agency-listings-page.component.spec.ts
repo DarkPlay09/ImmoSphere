@@ -131,6 +131,18 @@ describe('AgencyListingsPageComponent', () => {
     expect(element().querySelector<HTMLSelectElement>('#agency-listings-agent')!.value).toBe('');
   });
 
+  it('ouvre l’onglet reçu dans l’adresse (liens du tableau de bord)', async () => {
+    await open('/agency/properties?statut=BROUILLON');
+
+    expect(lastFilters().tab).toBe('BROUILLON');
+  });
+
+  it('ignore un onglet inconnu reçu dans l’adresse', async () => {
+    await open('/agency/properties?statut=INCONNU');
+
+    expect(lastFilters().tab).toBeNull();
+  });
+
   it('filtre par agent et revient à la première page', async () => {
     api.getListings.mockReturnValue(of({ ...PAGE, total: 25 }));
     await open();

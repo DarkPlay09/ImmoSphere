@@ -16,12 +16,17 @@ public class GestionAvisAgenceController : GestionAgenceControllerBase
 {
     private readonly IAvisGestionAgenceService _service;
     private readonly ILogger<GestionAvisAgenceController> _logger;
+    private readonly ISignalementAvisService? _signalementService;
 
-    public GestionAvisAgenceController(IAvisGestionAgenceService service, ILogger<GestionAvisAgenceController> logger)
+    public GestionAvisAgenceController(
+        IAvisGestionAgenceService service,
+        ILogger<GestionAvisAgenceController> logger,
+        ISignalementAvisService? signalementService = null)
         : base(logger)
     {
         _service = service;
         _logger = logger;
+        _signalementService = signalementService;
     }
 
     /// <param name="q">Texte cherché dans le prénom de l'auteur, le commentaire et la localité du bien (sans casse).</param>
@@ -48,7 +53,13 @@ public class GestionAvisAgenceController : GestionAgenceControllerBase
             try
             {
                 var resultat = await _service.GetAvisAsync(identityUserId, q, statut, page, taillePage, cancellationToken);
-                return Ok(AvisGestionAgenceDtoMapper.ToDto(resultat));
+                var avisSignales = _signalementService is null || resultat.Avis.Count == 0
+                    ? null
+                    : await _signalementService.GetAvisSignalesParUtilisateurAsync(
+                        identityUserId,
+                        resultat.Avis.Select(a => a.Avis.Id).ToArray(),
+                        cancellationToken);
+                return Ok(AvisGestionAgenceDtoMapper.ToDto(resultat, avisSignales));
             }
             catch (PaginationAvisInvalideException ex)
             {

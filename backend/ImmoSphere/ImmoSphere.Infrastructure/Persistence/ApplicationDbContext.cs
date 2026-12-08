@@ -10,6 +10,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
     public DbSet<BienEntity> Biens => Set<BienEntity>();
+    public DbSet<BienCouvertureInternetEntity> CouverturesInternetBiens => Set<BienCouvertureInternetEntity>();
     public DbSet<TypeBienEntity> TypesBien => Set<TypeBienEntity>();
     public DbSet<TypeTransactionEntity> TypesTransaction => Set<TypeTransactionEntity>();
     public DbSet<PebBienEntity> PebBiens => Set<PebBienEntity>();
@@ -23,6 +24,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<DemandeCreationAgenceEntity> DemandesCreationAgence => Set<DemandeCreationAgenceEntity>();
     public DbSet<AvisEntity> Avis => Set<AvisEntity>();
     public DbSet<ReponseAvisEntity> ReponsesAvis => Set<ReponseAvisEntity>();
+    public DbSet<SignalementAvisEntity> SignalementsAvis => Set<SignalementAvisEntity>();
     public DbSet<VenteEntity> Ventes => Set<VenteEntity>();
     public DbSet<RendezVousEntity> RendezVous => Set<RendezVousEntity>();
     public DbSet<DemandeModificationRendezVousEntity> DemandesModificationRendezVous => Set<DemandeModificationRendezVousEntity>();

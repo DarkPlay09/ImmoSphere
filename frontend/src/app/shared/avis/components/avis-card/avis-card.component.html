@@ -17,13 +17,19 @@
     <button
       type="button"
       class="avis-card__report"
-      aria-disabled="true"
-      [attr.title]="'avis.card.reportSoon' | translate"
-      [attr.aria-describedby]="idPrefix() + '-report-soon'"
+      [class.avis-card__report--reported]="isReported()"
+      [disabled]="isReported()"
+      [attr.title]="isReported() ? ('avis.card.reportedExplanation' | translate) : null"
+      [attr.aria-describedby]="isReported() ? idPrefix() + '-report-status' : null"
+      (click)="requestReport()"
     >
       <span class="material-symbols-outlined" aria-hidden="true">flag</span>
-      {{ 'avis.card.report' | translate }}
+      {{ (isReported() ? 'avis.card.reported' : 'avis.card.report') | translate }}
     </button>
-    <span class="avis-card__sr-only" [id]="idPrefix() + '-report-soon'">{{ 'avis.card.reportSoon' | translate }}</span>
+    @if (isReported()) {
+      <span class="avis-card__sr-only" [id]="idPrefix() + '-report-status'">
+        {{ 'avis.card.reportedExplanation' | translate }}
+      </span>
+    }
   </footer>
 </article>

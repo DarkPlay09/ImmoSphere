@@ -1,0 +1,124 @@
+@use '../../styles/agency-form' as form;
+@use '../../styles/agency-modal' as modal;
+
+// Aucun cadre Figma pour la souscription et le renouvellement : style des modales de l'UC24.
+:host {
+  @include modal.skin;
+}
+
+.checkout-dialog {
+  &__eyebrow {
+    @include modal.eyebrow;
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: form.$primary;
+  }
+
+  &__description {
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-family: Manrope, Inter, sans-serif;
+  }
+
+  &__simulation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px dashed form.$primary;
+    border-radius: 12px;
+  }
+
+  &__simulation-title {
+    margin: 0;
+    color: form.$primary;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+  }
+
+  &__simulation-text {
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  &__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__legend {
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 0;
+    @include form.caption;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+  }
+
+  &__choice {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    @include form.label;
+    cursor: pointer;
+
+    input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: form.$primary;
+    }
+
+    input:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+    width: 100%;
+  }
+
+  &__button {
+    @include modal.button;
+
+    &--secondary {
+      background: form.$readonly-background;
+      color: form.$text;
+    }
+
+    &--primary {
+      background: form.$primary;
+      color: #ffffff;
+      filter: drop-shadow(form.$card-shadow);
+    }
+
+    &[aria-disabled='true'],
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+}

@@ -14,7 +14,7 @@ export const AGENCY_MANAGEMENT_SECTIONS: readonly ManagementSidebarSection[] = [
     id: 'main',
     titleKey: 'agencyManagement.navigation.main',
     links: [
-      { id: 'dashboard', labelKey: 'agencyManagement.navigation.dashboard', route: null, iconSrc: `${ICONS}/nav-dashboard.svg` },
+      { id: 'dashboard', labelKey: 'agencyManagement.navigation.dashboard', route: AGENCY_MANAGEMENT_ROOT, iconSrc: `${ICONS}/nav-dashboard.svg`, exact: true },
       { id: 'listings', labelKey: 'agencyManagement.navigation.listings', route: `${AGENCY_MANAGEMENT_ROOT}/properties`, iconSrc: `${ICONS}/nav-listings.svg` },
       { id: 'appointments', labelKey: 'agencyManagement.navigation.appointments', route: `${AGENCY_MANAGEMENT_ROOT}/appointments`, iconSrc: `${ICONS}/nav-appointments.svg` },
     ],

@@ -29,6 +29,7 @@ public enum ConflitEquipeAgence
     DernierGestionnaire,
     RetraitDeSoiMeme,
     AnnoncesEnCours,
+    DejaGestionnaire,
 }
 
 /// <summary>Ajout ou retrait refusé par une règle de l'équipe (réponse 409).</summary>

@@ -5,7 +5,7 @@ namespace ImmoSphere.Api.Dtos.Avis;
 /// <summary>Modèle du domaine → JSON du contrat <c>AvisPage</c> du front.</summary>
 public static class AvisDtoMapper
 {
-    public static AvisPageDto ToDto(PageAvis page) => new()
+    public static AvisPageDto ToDto(PageAvis page, IReadOnlySet<int>? avisSignales = null) => new()
     {
         AverageRating = page.Resume.NoteMoyenne,
         ReviewCount = page.Resume.NombreAvis,
@@ -14,15 +14,16 @@ public static class AvisDtoMapper
             .ToList(),
         Page = page.Page,
         PageSize = page.TaillePage,
-        Reviews = page.Avis.Select(ToDto).ToList(),
+        Reviews = page.Avis.Select(avis => ToDto(avis, avisSignales)).ToList(),
     };
 
-    public static AvisDto ToDto(AvisAgence avis) => new()
+    private static AvisDto ToDto(AvisAgence avis, IReadOnlySet<int>? avisSignales) => new()
     {
         Id = avis.Id,
         AuthorName = avis.NomAuteur,
         Rating = avis.Note,
         Comment = avis.Commentaire,
         PublishedAt = avis.DatePublication,
+        ReportedByCurrentUser = avisSignales?.Contains(avis.Id) ?? false,
     };
 }

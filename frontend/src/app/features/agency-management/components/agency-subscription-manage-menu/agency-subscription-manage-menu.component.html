@@ -15,24 +15,36 @@
 @if (open()) {
   <div class="manage-menu__list" role="menu" [id]="menuId" (keydown)="onMenuKeydown($event)">
     <button
-      #cancelItem
+      #menuItem
+      type="button"
+      role="menuitem"
+      class="manage-menu__item"
+      [attr.aria-disabled]="!hasActivePlan()"
+      [attr.aria-describedby]="hasActivePlan() ? null : menuId + '-inactive-hint'"
+      (click)="requestRenew()"
+    >
+      {{ 'agencyManagement.subscription.manageMenu.renew' | translate }}
+    </button>
+
+    <button
+      #menuItem
       type="button"
       role="menuitem"
       class="manage-menu__item manage-menu__item--danger"
-      [attr.aria-disabled]="!canCancel()"
-      [attr.aria-describedby]="canCancel() ? null : menuId + '-cancel-hint'"
+      [attr.aria-disabled]="!hasActivePlan()"
+      [attr.aria-describedby]="hasActivePlan() ? null : menuId + '-inactive-hint'"
       (click)="requestCancel()"
     >
       {{ 'agencyManagement.subscription.manageMenu.cancel' | translate }}
     </button>
-    @if (!canCancel()) {
-      <p class="manage-menu__note" [id]="menuId + '-cancel-hint'">{{ cancelHintKey() | translate }}</p>
+    @if (!hasActivePlan()) {
+      <p class="manage-menu__note" [id]="menuId + '-inactive-hint'">{{ inactiveHintKey() | translate }}</p>
     }
 
     <hr class="manage-menu__separator" />
 
     <button
-      #changeItem
+      #menuItem
       type="button"
       role="menuitem"
       class="manage-menu__item"

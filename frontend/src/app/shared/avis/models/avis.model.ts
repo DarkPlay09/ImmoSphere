@@ -38,4 +38,6 @@ export interface Avis {
   comment: string;
   /** Date ISO 8601 en UTC (« 2026-10-01T09:30:00Z »). */
   publishedAt: string;
+  /** `true` uniquement si l'utilisateur connecté a déjà signalé cet avis. */
+  reportedByCurrentUser?: boolean;
 }

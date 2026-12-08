@@ -15,6 +15,7 @@ type FilterKey =
   | 'peb'
   | 'provinceId'
   | 'etatId'
+  | 'debitInternetMinMbps'
   | 'garage'
   | 'jardin'
   | 'terrasse'
@@ -189,6 +190,14 @@ export class PropertySearchActiveFiltersComponent {
         label: `État : ${etat?.libelle ?? etatId}`,
       });
 
+    }
+
+    const debitInternetMinMbps = this.readNumber(params.get('debitInternetMinMbps'));
+    if (debitInternetMinMbps !== null) {
+      chips.push({
+        key: 'debitInternetMinMbps',
+        label: `Internet ≥ ${debitInternetMinMbps.toLocaleString('fr-BE', { maximumFractionDigits: 20 })} Mbit/s`,
+      });
     }
 
     const equipment: { key: FilterKey; label: string }[] = [

@@ -157,9 +157,9 @@ describe('AgencyAppointmentsPageComponent', () => {
   };
 
   const element = (): HTMLElement => harness.routeNativeElement as HTMLElement;
-  const open = async (): Promise<void> => {
+  const open = async (url = '/agency/appointments'): Promise<void> => {
     harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/agency/appointments', AgencyAppointmentsPageComponent);
+    await harness.navigateByUrl(url, AgencyAppointmentsPageComponent);
     harness.detectChanges();
     await harness.fixture.whenStable();
     harness.detectChanges();
@@ -205,6 +205,19 @@ describe('AgencyAppointmentsPageComponent', () => {
     expect(cards[1].textContent).toContain('Claire Renard');
     expect(rows[0].textContent).toContain('Penthouse vue Meuse');
     expect(rows[0].textContent).toContain('Claire Renard');
+  });
+
+  it('ouvre le tiroir de la demande indiquée par le tableau de bord (?demande=)', async () => {
+    await open('/agency/appointments?demande=85');
+
+    const drawer = element().querySelector('app-agency-appointment-drawer');
+    expect(drawer?.textContent).toContain('Marie Delvaux');
+  });
+
+  it('n’ouvre aucun tiroir pour une demande absente des demandes à traiter', async () => {
+    await open('/agency/appointments?demande=999');
+
+    expect(element().querySelector('app-agency-appointment-drawer')).toBeNull();
   });
 
   it('n’active Confirmer et Refuser que pour les biens du gestionnaire et appelle l’API existante', async () => {

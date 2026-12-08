@@ -25,6 +25,11 @@
     @case ('ready') {
       @if (store.summary(); as summary) {
         <app-avis-summary [summary]="summary" />
+        <app-public-avis-report-host
+          #reportHost
+          (reported)="store.markReported($event)"
+          (unavailable)="store.retry()"
+        />
         <app-avis-list
           [reviews]="store.reviews()"
           [reviewCount]="summary.reviewCount"
@@ -32,6 +37,7 @@
           [loadingMore]="store.loadingMore()"
           [loadMoreError]="store.loadMoreError()"
           (loadMore)="store.loadMore()"
+          (reportRequested)="reportHost.openFor($event)"
         />
       }
     }

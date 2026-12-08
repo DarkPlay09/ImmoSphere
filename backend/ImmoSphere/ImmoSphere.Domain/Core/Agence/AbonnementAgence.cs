@@ -33,16 +33,17 @@ public sealed record SouscriptionAgence(
     public bool EstActive => Statut == StatutSouscriptionAgence.Actif;
 }
 
-/// <summary>Formule d'abonnement lue dans la table <c>abonnement</c>.</summary>
-public sealed record FormuleAbonnement(int Id, string Nom, int? DureeJours);
+/// <summary>Formule d'abonnement lue dans la table <c>abonnement</c> ; prix en euros, <c>null</c> s'il n'est pas renseigné.</summary>
+public sealed record FormuleAbonnement(int Id, string Nom, int? DureeJours, decimal? Prix = null);
 
-/// <summary>Formule disponible pour une agence, avec sa limite d'annonces et son état courant.</summary>
+/// <summary>Formule disponible pour une agence, avec sa limite d'annonces, son prix et son état courant.</summary>
 public sealed record FormuleAbonnementDisponible(
     int Id,
     string Nom,
     int? DureeJours,
     int LimiteAnnonces,
-    bool EstActuelle);
+    bool EstActuelle,
+    decimal? Prix = null);
 
 /// <summary>Résultat atomique d'une demande de résiliation de la souscription active.</summary>
 public enum ResultatResiliationSouscription

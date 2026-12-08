@@ -47,6 +47,23 @@ public sealed class NotificationEquipeAgenceService : INotificationEquipeAgence
              <p>Si ce retrait vous semble être une erreur, contactez l'agence.</p>
              """);
 
+    public Task NotifierPromotionGestionnaireAsync(string email, string prenom, string nomAgence) =>
+        EnvoyerAsync(
+            email,
+            "Vous êtes maintenant gestionnaire d'une agence sur ImmoSphere",
+            $"""
+             <h2>Bonjour {WebUtility.HtmlEncode(prenom)},</h2>
+             <p>
+                 Vous êtes désormais agent gestionnaire de
+                 <strong>{WebUtility.HtmlEncode(nomAgence)}</strong> sur ImmoSphere.
+             </p>
+             <p>
+                 Vous pouvez gérer le profil de l'agence, son équipe, ses annonces, ses rendez-vous,
+                 ses avis et son abonnement depuis l'espace de gestion de l'agence.
+             </p>
+             <p>Si ce changement vous semble être une erreur, contactez l'agence.</p>
+             """);
+
     private async Task EnvoyerAsync(string email, string sujet, string contenu)
     {
         try

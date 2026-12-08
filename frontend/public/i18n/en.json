@@ -907,8 +907,19 @@
       "mapPlaceholder": "Neighbourhood map area"
     },
     "connectivity": {
-      "title": "Connectivity & High-speed Internet",
-      "description": "Fibre and internet coverage information for the property will be displayed here."
+      "title": "Internet connectivity and speeds",
+      "operator": "Provider",
+      "download": "Download speed",
+      "upload": "Upload speed",
+      "technology": "Technology",
+      "fiber": "Fibre",
+      "range": "{{min}} to {{max}} Mbit/s",
+      "speed": "{{value}} Mbit/s",
+      "atLeast": "From {{value}} Mbit/s",
+      "upTo": "Up to {{value}} Mbit/s",
+      "unknown": "Unavailable",
+      "note": "Estimated speeds at this address. Actual speeds may vary by plan.",
+      "empty": "No estimated internet speed is available for this property."
     },
     "energyCertificate": {
       "title": "Energy certificate (Walloon PEB)",
@@ -1449,7 +1460,8 @@
     "card": {
       "comment": "“{{comment}}”",
       "report": "Report",
-      "reportSoon": "Coming soon"
+      "reported": "Reported",
+      "reportedExplanation": "You have already reported this review; it is currently under review."
     },
     "list": {
       "empty": "This agency has not received any reviews yet.",
@@ -2306,6 +2318,12 @@
           "save": "Saving your reply failed. Your text is preserved: please try again."
         }
       },
+      "reportDialog": {
+        "eyebrow": "Review moderation",
+        "title": "Report this review",
+        "description": "Select the reason for your report. Our moderation team will review it as soon as possible.",
+        "reportedSuccess": "Your report has been recorded and sent for moderation. The review remains visible while under review."
+      },
       "errors": {
         "load": "The reviews could not be loaded. Please try again.",
         "network": "Unable to reach the server. Please try again."
@@ -2319,14 +2337,16 @@
         "manage": "Manage my subscription",
         "planOptions": "Change plan options",
         "unavailable": "Coming soon",
-        "optionsUnavailable": "No plan or billing options are currently configurable."
+        "optionsUnavailable": "No plan or billing options are currently configurable.",
+        "subscribe": "Subscribe to a plan"
       },
       "manageMenu": {
         "cancel": "Cancel subscription",
         "alreadyCancelled": "Your agency’s subscription is already cancelled.",
-        "noActivePlan": "No active subscription to cancel.",
+        "noActivePlan": "No active subscription to renew or cancel.",
         "changePlan": "Change plan",
-        "changePlanUnavailable": "Unavailable online: subscribing and switching plans require payment."
+        "changePlanUnavailable": "Changing plans is not available online yet.",
+        "renew": "Renew subscription"
       },
       "loading": "Loading the subscription...",
       "retry": "Try again",
@@ -2361,7 +2381,6 @@
         "limitLabel": "Listing capacity",
         "listingLimit": "Up to {{count}} simultaneous listings",
         "listingLimitOne": "Up to {{count}} simultaneous listing",
-        "note": "Subscribing, changing plans, and renewing are not available online.",
         "close": "Close",
         "empty": {
           "title": "No plans available",
@@ -2370,7 +2389,13 @@
         "errors": {
           "load": "The plans could not be loaded. Please try again.",
           "network": "Unable to reach the server. Please try again."
-        }
+        },
+        "priceLabel": "Price",
+        "noPrice": "Not provided",
+        "subscribe": "Subscribe",
+        "subscribeLabel": "Subscribe to the \"{{plan}}\" plan",
+        "noteSubscribe": "Price per period, in euros. Payment is simulated: no bank details are requested.",
+        "noteActive": "Your agency already has an active subscription: renew it from \"Manage my subscription\". Changing plans is not available online."
       },
       "cancelDialog": {
         "title": "Cancel subscription?",
@@ -2413,6 +2438,68 @@
         "value": "{{count}} registered agents",
         "valueOne": "{{count}} registered agent",
         "caption": "Linked colleagues"
+      },
+      "checkout": {
+        "loading": "Loading your plan...",
+        "subscribe": {
+          "title": "Subscribe to a plan",
+          "description": "Check the summary before proceeding to payment.",
+          "success": {
+            "title": "Subscription activated",
+            "message": "The \"{{plan}}\" plan is active from {{start}} to {{end}}."
+          },
+          "declined": {
+            "title": "The subscription was not confirmed"
+          }
+        },
+        "renew": {
+          "title": "Renew subscription",
+          "description": "Renewal extends your subscription from its current end date: you do not lose any days.",
+          "success": {
+            "title": "Subscription renewed",
+            "message": "The \"{{plan}}\" plan is now valid until {{end}}."
+          },
+          "declined": {
+            "title": "The renewal was not confirmed"
+          }
+        },
+        "declined": {
+          "description": "The payment was declined: your subscription has not changed. You can try again."
+        },
+        "summary": {
+          "plan": "Plan",
+          "duration": "Duration",
+          "currentEnd": "Current end date",
+          "validity": "Validity",
+          "validityValue": "From {{start}} to {{end}}",
+          "price": "Amount due"
+        },
+        "payment": {
+          "title": "Simulated payment (demo)",
+          "description": "No real payment is made and no bank details are requested.",
+          "resultLegend": "Payment result",
+          "accepted": "Accepted",
+          "declined": "Declined"
+        },
+        "actions": {
+          "cancel": "Cancel",
+          "continue": "Continue to payment",
+          "back": "Back",
+          "pay": "Confirm payment",
+          "paying": "Processing payment...",
+          "close": "Close",
+          "retry": "Retry payment",
+          "viewStatus": "View subscription status"
+        },
+        "errors": {
+          "PLAN_NOT_FOUND": "This plan no longer exists.",
+          "PLAN_NOT_SUBSCRIBABLE": "This plan cannot be subscribed to or renewed online.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "Your agency already has an active subscription.",
+          "SUBSCRIPTION_CHANGED": "Your subscription changed in the meantime: check its status before trying again.",
+          "NO_ACTIVE_SUBSCRIPTION": "Your agency no longer has an active subscription to renew.",
+          "network": "Unable to reach the server: check your subscription status before trying again.",
+          "failed": "The operation could not be completed: check your subscription status before trying again."
+        }
       }
     },
     "addAgent": {
@@ -2472,6 +2559,22 @@
         "CANNOT_REMOVE_SELF": "You cannot remove yourself.",
         "AGENT_HAS_LISTINGS": "This agent still has listings in progress (drafts or published) and cannot be removed for now.",
         "AGENT_NOT_FOUND": "This agent is no longer part of the team."
+      }
+    },
+    "promoteManager": {
+      "menuItem": "Set as manager",
+      "alreadyManagerHint": "This agent is already a manager of the agency.",
+      "title": "Set as manager?",
+      "description": "{{name}} will become a managing agent of {{agency}}. They will be able to manage the agency’s profile, team, listings, appointments, reviews and subscription. They will be notified by email.",
+      "confirm": "Set as manager",
+      "retry": "Try again",
+      "promoting": "Saving...",
+      "success": "{{name}} is now a managing agent of the agency.",
+      "errors": {
+        "AGENT_NOT_FOUND": "This agent is no longer in your team.",
+        "AGENT_ALREADY_MANAGER": "This agent is already a manager of the agency.",
+        "network": "Cannot reach the server. Check your connection, then try again.",
+        "server": "The operation failed. Please try again."
       }
     },
     "listings": {
@@ -2709,6 +2812,100 @@
         "notFound": "This appointment could not be found.",
         "action": "Unable to save your decision. Please try again."
       }
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welcome to the management area of {{name}}. Find your listings, visit requests and your agency’s activity.",
+      "welcomeGeneric": "Welcome to your agency’s management area. Find your listings, visit requests and your agency’s activity.",
+      "create": "Create a listing",
+      "loading": "Loading the dashboard…",
+      "retry": "Try again",
+      "errors": {
+        "load": "Unable to load the dashboard. Please try again.",
+        "network": "Unable to reach the server. Please try again."
+      },
+      "stats": {
+        "activeListings": "Active listings",
+        "activeListingsLink": "View listings",
+        "drafts": "Drafts",
+        "draftsLink": "Listings to complete",
+        "pendingVisits": "To confirm",
+        "pendingVisitsLink": "Visit requests received",
+        "pendingModifications": "Changes",
+        "pendingModificationsLink": "Replies needed"
+      },
+      "requests": {
+        "title": "Visit requests to handle",
+        "newOne": "1 new",
+        "newMany": "{{count}} new",
+        "description": "Confirm or decline the requests received for your properties.",
+        "viewAll": "See all appointments",
+        "pendingBadge": "Awaiting confirmation",
+        "client": "Client:",
+        "agent": "Agent:",
+        "treat": "Handle request",
+        "treatLabel": "Handle the visit request for “{{title}}”",
+        "viewProperty": "View property",
+        "viewPropertyLabel": "View the property “{{title}}”",
+        "empty": {
+          "title": "No requests to handle",
+          "description": "New visit requests for your properties will appear here."
+        }
+      },
+      "listings": {
+        "title": "My listings",
+        "description": "View and manage the properties handled by your agency.",
+        "manageAll": "Manage all listings",
+        "tableLabel": "Latest listings of the agency",
+        "columns": {
+          "property": "Property",
+          "price": "Price",
+          "status": "Listing status",
+          "agent": "Agent",
+          "actions": "Actions"
+        },
+        "moreUnavailable": "More actions are available on the “My listings” page",
+        "empty": {
+          "title": "No listings yet",
+          "description": "Listings created by your agency’s agents will appear here."
+        }
+      }
+    }
+  },
+  "reviewReport": {
+    "eyebrow": "Report",
+    "title": "Report this review",
+    "description": "Tell us why this review appears inappropriate so our moderation team can examine it.",
+    "targetReviewAria": "Review being reported",
+    "reasonLabel": "Reason for reporting",
+    "reasons": {
+      "INAPPROPRIATE_LANGUAGE": "Inappropriate or offensive language",
+      "FALSE_INFORMATION": "False or misleading information",
+      "SPAM": "Spam or promotional content",
+      "PERSONAL_DATA": "Disclosure of personal data",
+      "OFF_TOPIC": "Off-topic content",
+      "OTHER": "Other reason"
+    },
+    "commentLabel": "Additional details",
+    "commentOptional": "Optional",
+    "commentPlaceholder": "Add helpful context for our moderation team...",
+    "counter": "{{count}} / {{max}} characters",
+    "callout": "This review remains visible while being examined by our moderation team. Your identity is never shared with the review author.",
+    "cancel": "Cancel",
+    "close": "Close",
+    "submit": "Report",
+    "submitting": "Sending...",
+    "retry": "Try again",
+    "success": "Thank you, your report has been recorded and sent to moderation.",
+    "errors": {
+      "REPORT_REASON_REQUIRED": "Please select a reason for reporting.",
+      "REPORT_REASON_INVALID": "The selected reason is not recognized.",
+      "REPORT_COMMENT_TOO_LONG": "The comment cannot exceed 500 characters.",
+      "AVIS_ALREADY_REPORTED": "This review has already been reported and is under review.",
+      "AVIS_NOT_FOUND": "This review is no longer available.",
+      "CANNOT_REPORT_OWN_REVIEW": "You cannot report your own review.",
+      "network": "Unable to reach the server. Your input has been kept: please try again.",
+      "save": "Submitting the report failed. Your input has been kept: please try again."
     }
   }
 }

@@ -42,4 +42,7 @@ public class AvisDto
 
     /// <summary>Date UTC, sérialisée en ISO 8601 avec « Z » (« 2026-10-01T09:30:00Z »).</summary>
     public DateTime PublishedAt { get; init; }
+
+    /// <summary><c>true</c> uniquement si l'utilisateur connecté a déjà signalé cet avis ; jamais d'autre information.</summary>
+    public bool ReportedByCurrentUser { get; init; }
 }

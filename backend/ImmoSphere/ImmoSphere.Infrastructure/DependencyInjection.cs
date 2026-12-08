@@ -1,5 +1,7 @@
 using ImmoSphere.Infrastructure.Cloudinary;
+using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Persistence;
+using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -13,14 +15,8 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var connectionString = configuration
-                                   .GetConnectionString("DefaultConnection")
-                               ?? throw new InvalidOperationException(
-                                   "La chaîne de connexion est manquante.");
-
-        // Entity Framework Core
-        services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseNpgsql(connectionString));
+        services.AddPersistence(configuration);
+        services.AddCouvertureInternet();
 
         // Data Protection
         services.AddDataProtection();
@@ -51,6 +47,39 @@ public static class DependencyInjection
             .AddRoles<IdentityRole>()
             .AddEntityFrameworkStores<ApplicationDbContext>()
             .AddDefaultTokenProviders();
+
+        return services;
+    }
+
+    public static IServiceCollection AddPersistence(this IServiceCollection services, IConfiguration configuration)
+    {
+        var connectionString = configuration.GetConnectionString("DefaultConnection")
+            ?? throw new InvalidOperationException("La chaîne de connexion est manquante.");
+
+        return services.AddDbContext<ApplicationDbContext>(options => options.UseNpgsql(connectionString));
+    }
+
+    public static IServiceCollection AddCouvertureInternet(this IServiceCollection services)
+    {
+        services.AddHttpClient<IbptFixedInternetClient>(client =>
+            {
+                client.BaseAddress = new Uri("https://geo.bipt-data.be/");
+                client.Timeout = TimeSpan.FromSeconds(10);
+            })
+            .RemoveAllLoggers();
+
+        services.AddHttpClient<BestAddressGeocoder>(client =>
+            {
+                client.BaseAddress = new Uri("https://best.pr.fedservices.be/api/opendata/best/v1/belgianAddress/v2/");
+                client.Timeout = TimeSpan.FromSeconds(10);
+            })
+            .RemoveAllLoggers();
+
+        services.AddScoped<BienCouvertureInternetRepository>();
+        services.AddScoped<IBienCouvertureInternetRepository>(provider =>
+            provider.GetRequiredService<BienCouvertureInternetRepository>());
+        services.AddScoped<VerificationCouvertureInternet>();
+        services.AddScoped<RattrapageCouvertureInternet>();
 
         return services;
     }

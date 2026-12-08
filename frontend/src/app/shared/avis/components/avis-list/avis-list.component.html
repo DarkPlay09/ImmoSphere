@@ -2,7 +2,7 @@
   @if (reviews().length) {
     <ul class="avis-list__items">
       @for (avis of reviews(); track avis.id) {
-        <li><app-avis-card [avis]="avis" /></li>
+        <li><app-avis-card [avis]="avis" (reportRequested)="reportRequested.emit($event)" /></li>
       }
     </ul>
   } @else {

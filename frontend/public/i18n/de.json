@@ -907,8 +907,19 @@
       "mapPlaceholder": "Bereich für die Umgebungskarte"
     },
     "connectivity": {
-      "title": "Konnektivität & Highspeed-Internet",
-      "description": "Informationen zu Glasfaser und Internetabdeckung der Immobilie werden hier angezeigt."
+      "title": "Internetanschluss und Geschwindigkeit",
+      "operator": "Anbieter",
+      "download": "Downloadgeschwindigkeit",
+      "upload": "Uploadgeschwindigkeit",
+      "technology": "Technologie",
+      "fiber": "Glasfaser",
+      "range": "{{min}} bis {{max}} Mbit/s",
+      "speed": "{{value}} Mbit/s",
+      "atLeast": "Ab {{value}} Mbit/s",
+      "upTo": "Bis zu {{value}} Mbit/s",
+      "unknown": "Nicht verfügbar",
+      "note": "Geschätzte Geschwindigkeiten an dieser Adresse. Die tatsächliche Geschwindigkeit kann je nach Tarif variieren.",
+      "empty": "Für diese Immobilie liegt keine Geschwindigkeitsschätzung vor."
     },
     "energyCertificate": {
       "title": "Energiezertifikat (wallonischer PEB)",
@@ -1449,7 +1460,8 @@
     "card": {
       "comment": "„{{comment}}“",
       "report": "Melden",
-      "reportSoon": "Bald verfügbar"
+      "reported": "Gemeldet",
+      "reportedExplanation": "Sie haben diese Bewertung bereits gemeldet; sie wird derzeit geprüft."
     },
     "list": {
       "empty": "Diese Agentur hat noch keine Bewertungen erhalten.",
@@ -2306,6 +2318,12 @@
           "save": "Das Speichern Ihrer Antwort ist fehlgeschlagen. Ihre Eingabe bleibt erhalten: Bitte versuchen Sie es erneut."
         }
       },
+      "reportDialog": {
+        "eyebrow": "Bewertungsmoderation",
+        "title": "Diese Bewertung melden",
+        "description": "Geben Sie den Grund Ihrer Meldung an. Unser Moderationsteam wird sie schnellstmöglich prüfen.",
+        "reportedSuccess": "Ihre Meldung wurde erfasst und an die Moderation weitergeleitet. Die Bewertung bleibt während der Prüfung sichtbar."
+      },
       "errors": {
         "load": "Die Bewertungen konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
         "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
@@ -2319,14 +2337,16 @@
         "manage": "Mein Abonnement verwalten",
         "planOptions": "Tarifoptionen ändern",
         "unavailable": "Demnächst verfügbar",
-        "optionsUnavailable": "Derzeit sind keine Tarif- oder Abrechnungsoptionen konfigurierbar."
+        "optionsUnavailable": "Derzeit sind keine Tarif- oder Abrechnungsoptionen konfigurierbar.",
+        "subscribe": "Tarif abonnieren"
       },
       "manageMenu": {
         "cancel": "Abonnement kündigen",
         "alreadyCancelled": "Das Abonnement Ihrer Agentur ist bereits gekündigt.",
-        "noActivePlan": "Kein aktives Abonnement zum Kündigen.",
+        "noActivePlan": "Kein aktives Abonnement zum Verlängern oder Kündigen.",
         "changePlan": "Tarif wechseln",
-        "changePlanUnavailable": "Online nicht verfügbar: Abschluss und Tarifwechsel erfordern eine Zahlung."
+        "changePlanUnavailable": "Ein Tarifwechsel ist derzeit online nicht möglich.",
+        "renew": "Abonnement verlängern"
       },
       "loading": "Abonnement wird geladen...",
       "retry": "Erneut versuchen",
@@ -2361,7 +2381,6 @@
         "limitLabel": "Inseratskapazität",
         "listingLimit": "Bis zu {{count}} gleichzeitige Inserate",
         "listingLimitOne": "Bis zu {{count}} gleichzeitiges Inserat",
-        "note": "Abschluss, Tarifwechsel und Verlängerung sind online nicht verfügbar.",
         "close": "Schließen",
         "empty": {
           "title": "Keine Tarife verfügbar",
@@ -2370,7 +2389,13 @@
         "errors": {
           "load": "Die Tarife konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
           "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
-        }
+        },
+        "priceLabel": "Preis",
+        "noPrice": "Nicht angegeben",
+        "subscribe": "Abonnieren",
+        "subscribeLabel": "Tarif „{{plan}}“ abonnieren",
+        "noteSubscribe": "Preis pro Zeitraum, in Euro. Die Zahlung wird simuliert: Es werden keine Bankdaten abgefragt.",
+        "noteActive": "Ihre Agentur hat bereits ein aktives Abonnement: Verlängern Sie es über „Mein Abonnement verwalten“. Ein Tarifwechsel ist online nicht möglich."
       },
       "cancelDialog": {
         "title": "Abonnement kündigen?",
@@ -2413,6 +2438,68 @@
         "value": "{{count}} registrierte Makler",
         "valueOne": "{{count}} registrierter Makler",
         "caption": "Zugeordnete Mitarbeitende"
+      },
+      "checkout": {
+        "loading": "Ihr Tarif wird geladen...",
+        "subscribe": {
+          "title": "Tarif abonnieren",
+          "description": "Prüfen Sie die Zusammenfassung, bevor Sie zur Zahlung übergehen.",
+          "success": {
+            "title": "Abonnement aktiviert",
+            "message": "Der Tarif „{{plan}}“ ist vom {{start}} bis zum {{end}} aktiv."
+          },
+          "declined": {
+            "title": "Das Abonnement wurde nicht bestätigt"
+          }
+        },
+        "renew": {
+          "title": "Abonnement verlängern",
+          "description": "Die Verlängerung setzt ab dem aktuellen Ablaufdatum an: Sie verlieren keinen Tag.",
+          "success": {
+            "title": "Abonnement verlängert",
+            "message": "Der Tarif „{{plan}}“ ist jetzt bis zum {{end}} gültig."
+          },
+          "declined": {
+            "title": "Die Verlängerung wurde nicht bestätigt"
+          }
+        },
+        "declined": {
+          "description": "Die Zahlung wurde abgelehnt: Ihr Abonnement wurde nicht geändert. Sie können es erneut versuchen."
+        },
+        "summary": {
+          "plan": "Tarif",
+          "duration": "Laufzeit",
+          "currentEnd": "Aktuelles Ablaufdatum",
+          "validity": "Gültigkeit",
+          "validityValue": "Vom {{start}} bis zum {{end}}",
+          "price": "Zu zahlender Betrag"
+        },
+        "payment": {
+          "title": "Simulierte Zahlung (Demonstration)",
+          "description": "Es erfolgt keine echte Zahlung und es werden keine Bankdaten abgefragt.",
+          "resultLegend": "Ergebnis der Zahlung",
+          "accepted": "Akzeptiert",
+          "declined": "Abgelehnt"
+        },
+        "actions": {
+          "cancel": "Abbrechen",
+          "continue": "Weiter zur Zahlung",
+          "back": "Zurück",
+          "pay": "Zahlung bestätigen",
+          "paying": "Zahlung läuft...",
+          "close": "Schließen",
+          "retry": "Zahlung erneut versuchen",
+          "viewStatus": "Status des Abonnements anzeigen"
+        },
+        "errors": {
+          "PLAN_NOT_FOUND": "Dieser Tarif existiert nicht mehr.",
+          "PLAN_NOT_SUBSCRIBABLE": "Dieser Tarif kann online weder abonniert noch verlängert werden.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "Ihre Agentur hat bereits ein aktives Abonnement.",
+          "SUBSCRIPTION_CHANGED": "Ihr Abonnement wurde inzwischen geändert: Prüfen Sie seinen Status, bevor Sie es erneut versuchen.",
+          "NO_ACTIVE_SUBSCRIPTION": "Ihre Agentur hat kein aktives Abonnement mehr, das verlängert werden kann.",
+          "network": "Keine Verbindung zum Server: Prüfen Sie den Status Ihres Abonnements, bevor Sie es erneut versuchen.",
+          "failed": "Der Vorgang konnte nicht abgeschlossen werden: Prüfen Sie den Status Ihres Abonnements, bevor Sie es erneut versuchen."
+        }
       }
     },
     "addAgent": {
@@ -2472,6 +2559,22 @@
         "CANNOT_REMOVE_SELF": "Sie können sich nicht selbst entfernen.",
         "AGENT_HAS_LISTINGS": "Dieser Makler hat noch laufende Anzeigen (Entwürfe oder veröffentlicht) und kann vorerst nicht entfernt werden.",
         "AGENT_NOT_FOUND": "Dieser Makler gehört nicht mehr zum Team."
+      }
+    },
+    "promoteManager": {
+      "menuItem": "Als Verwalter festlegen",
+      "alreadyManagerHint": "Dieser Makler ist bereits Verwalter der Agentur.",
+      "title": "Als Verwalter festlegen?",
+      "description": "{{name}} wird verwaltender Makler von {{agency}}. Die Person kann dann das Profil, das Team, die Anzeigen, die Termine, die Bewertungen und das Abonnement der Agentur verwalten. Sie wird per E-Mail benachrichtigt.",
+      "confirm": "Als Verwalter festlegen",
+      "retry": "Erneut versuchen",
+      "promoting": "Wird gespeichert...",
+      "success": "{{name}} ist jetzt verwaltender Makler der Agentur.",
+      "errors": {
+        "AGENT_NOT_FOUND": "Dieser Makler gehört nicht mehr zu Ihrem Team.",
+        "AGENT_ALREADY_MANAGER": "Dieser Makler ist bereits Verwalter der Agentur.",
+        "network": "Keine Verbindung zum Server. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+        "server": "Der Vorgang ist fehlgeschlagen. Bitte erneut versuchen."
       }
     },
     "listings": {
@@ -2709,6 +2812,100 @@
         "notFound": "Dieser Termin wurde nicht gefunden.",
         "action": "Ihre Entscheidung konnte nicht gespeichert werden. Bitte erneut versuchen."
       }
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Willkommen im Verwaltungsbereich von {{name}}. Hier finden Sie Ihre Anzeigen, die Besichtigungsanfragen und die Aktivitäten Ihrer Agentur.",
+      "welcomeGeneric": "Willkommen im Verwaltungsbereich Ihrer Agentur. Hier finden Sie Ihre Anzeigen, die Besichtigungsanfragen und die Aktivitäten Ihrer Agentur.",
+      "create": "Anzeige erstellen",
+      "loading": "Dashboard wird geladen…",
+      "retry": "Erneut versuchen",
+      "errors": {
+        "load": "Das Dashboard konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+        "network": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut."
+      },
+      "stats": {
+        "activeListings": "Aktive Anzeigen",
+        "activeListingsLink": "Anzeigen ansehen",
+        "drafts": "Entwürfe",
+        "draftsLink": "Zu vervollständigende Anzeigen",
+        "pendingVisits": "Zu bestätigen",
+        "pendingVisitsLink": "Erhaltene Besichtigungsanfragen",
+        "pendingModifications": "Änderungen",
+        "pendingModificationsLink": "Antworten erforderlich"
+      },
+      "requests": {
+        "title": "Zu bearbeitende Besichtigungsanfragen",
+        "newOne": "1 neue",
+        "newMany": "{{count}} neue",
+        "description": "Bestätigen oder lehnen Sie die Anfragen für Ihre Immobilien ab.",
+        "viewAll": "Alle Termine ansehen",
+        "pendingBadge": "Wartet auf Bestätigung",
+        "client": "Kunde:",
+        "agent": "Makler:",
+        "treat": "Anfrage bearbeiten",
+        "treatLabel": "Besichtigungsanfrage für „{{title}}“ bearbeiten",
+        "viewProperty": "Immobilie ansehen",
+        "viewPropertyLabel": "Immobilie „{{title}}“ ansehen",
+        "empty": {
+          "title": "Keine Anfragen zu bearbeiten",
+          "description": "Neue Besichtigungsanfragen für Ihre Immobilien erscheinen hier."
+        }
+      },
+      "listings": {
+        "title": "Meine Anzeigen",
+        "description": "Sehen und verwalten Sie die Immobilien Ihrer Agentur.",
+        "manageAll": "Alle Anzeigen verwalten",
+        "tableLabel": "Neueste Anzeigen der Agentur",
+        "columns": {
+          "property": "Immobilie",
+          "price": "Preis",
+          "status": "Anzeigenstatus",
+          "agent": "Makler",
+          "actions": "Aktionen"
+        },
+        "moreUnavailable": "Weitere Aktionen finden Sie auf der Seite „Meine Anzeigen“",
+        "empty": {
+          "title": "Noch keine Anzeigen",
+          "description": "Von den Maklern Ihrer Agentur erstellte Anzeigen erscheinen hier."
+        }
+      }
+    }
+  },
+  "reviewReport": {
+    "eyebrow": "Meldung",
+    "title": "Diese Bewertung melden",
+    "description": "Geben Sie an, warum diese Bewertung unangemessen erscheint, damit unser Team sie prüfen kann.",
+    "targetReviewAria": "Zu meldende Bewertung",
+    "reasonLabel": "Grund der Meldung",
+    "reasons": {
+      "INAPPROPRIATE_LANGUAGE": "Unangemessene oder beleidigende Sprache",
+      "FALSE_INFORMATION": "Falsche oder irreführende Angaben",
+      "SPAM": "Spam oder Werbeinhalte",
+      "PERSONAL_DATA": "Offenlegung personenbezogener Daten",
+      "OFF_TOPIC": "Themenfremder Inhalt",
+      "OTHER": "Anderer Grund"
+    },
+    "commentLabel": "Zusätzliche Angaben",
+    "commentOptional": "Optional",
+    "commentPlaceholder": "Fügen Sie hilfreiche Hinweise für die Moderation hinzu...",
+    "counter": "{{count}} / {{max}} Zeichen",
+    "callout": "Diese Bewertung bleibt während der Prüfung durch unser Moderationsteam sichtbar. Ihre Identität wird dem Verfasser der Bewertung niemals mitgeteilt.",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "submit": "Melden",
+    "submitting": "Wird gesendet...",
+    "retry": "Erneut versuchen",
+    "success": "Vielen Dank, Ihre Meldung wurde erfasst und an die Moderation übermittelt.",
+    "errors": {
+      "REPORT_REASON_REQUIRED": "Bitte wählen Sie einen Grund für die Meldung.",
+      "REPORT_REASON_INVALID": "Der ausgewählte Grund wird nicht erkannt.",
+      "REPORT_COMMENT_TOO_LONG": "Der Kommentar darf höchstens 500 Zeichen enthalten.",
+      "AVIS_ALREADY_REPORTED": "Diese Bewertung wurde bereits gemeldet und wird derzeit geprüft.",
+      "AVIS_NOT_FOUND": "Diese Bewertung ist nicht mehr verfügbar.",
+      "CANNOT_REPORT_OWN_REVIEW": "Sie können Ihre eigene Bewertung nicht melden.",
+      "network": "Keine Verbindung zum Server möglich. Ihre Eingabe bleibt erhalten: bitte versuchen Sie es erneut.",
+      "save": "Die Meldung konnte nicht gespeichert werden. Ihre Eingabe bleibt erhalten: bitte versuchen Sie es erneut."
     }
   }
 }

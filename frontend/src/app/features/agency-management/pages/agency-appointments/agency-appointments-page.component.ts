@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, Subject, catchError, debounceTime, distinctUntilChanged, forkJoin, map, of, switchMap, tap } from 'rxjs';
 
@@ -26,9 +27,10 @@ import {
   AgencyAppointmentsPage,
   DEFAULT_AGENCY_APPOINTMENTS_FILTERS,
 } from '../../models/agency-appointments.model';
-import { pageCount } from '../agency-listings/agency-listings-view';
+import { pageCount, parsePositiveId } from '../agency-listings/agency-listings-view';
 import { memberFullName } from '../agency-team/agency-team-view';
 import {
+  APPOINTMENT_REQUEST_QUERY_PARAM,
   canTreatAppointment,
   hasActiveAppointmentFilters,
   loadErrorKey,
@@ -81,6 +83,10 @@ export class AgencyAppointmentsPageComponent {
   private readonly api = inject(AgencyAppointmentsService);
   private readonly team = inject(AgencyTeamService);
   private readonly destroyRef = inject(DestroyRef);
+  /** Demande à ouvrir au premier chargement (« Traiter la demande » du tableau de bord), lue une seule fois. */
+  private requestedAppointmentId = parsePositiveId(
+    inject(ActivatedRoute).snapshot.queryParamMap.get(APPOINTMENT_REQUEST_QUERY_PARAM),
+  );
 
   readonly pageSize = AGENCY_APPOINTMENTS_PAGE_SIZE;
   readonly agents = toSignal(
@@ -268,6 +274,15 @@ export class AgencyAppointmentsPageComponent {
       this.loaded.set(null);
     } else {
       this.loaded.set(result.data);
+      this.openRequestedAppointment(result.data.pendingItems);
+    }
+  }
+
+  private openRequestedAppointment(pendingItems: AgencyAppointmentItem[]): void {
+    const requested = pendingItems.find((item) => item.id === this.requestedAppointmentId);
+    this.requestedAppointmentId = null;
+    if (requested) {
+      this.openDrawer(requested);
     }
   }
 }

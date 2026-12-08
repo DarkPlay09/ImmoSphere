@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { AvisListComponent } from '../../../../shared/avis/components/avis-list/avis-list.component';
+import { PublicAvisReportHostComponent } from '../../../../shared/avis/components/avis-report-dialog/public-avis-report-host.component';
 import { AvisSummaryComponent } from '../../../../shared/avis/components/avis-summary/avis-summary.component';
 import { AvisAgenceStore } from '../../../../shared/avis/services/avis-agence.store';
 
@@ -13,7 +14,7 @@ import { AvisAgenceStore } from '../../../../shared/avis/services/avis-agence.st
 @Component({
   selector: 'app-agence-avis',
   standalone: true,
-  imports: [AvisListComponent, AvisSummaryComponent, TranslatePipe],
+  imports: [AvisListComponent, AvisSummaryComponent, PublicAvisReportHostComponent, TranslatePipe],
   templateUrl: './agence-avis.component.html',
   styleUrl: './agence-avis.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

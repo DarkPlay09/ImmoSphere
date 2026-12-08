@@ -907,8 +907,19 @@
       "mapPlaceholder": "Ruimte voor de buurtkaart"
     },
     "connectivity": {
-      "title": "Connectiviteit & Snel Internet",
-      "description": "Informatie over glasvezel en internetdekking voor het pand wordt hier weergegeven."
+      "title": "Internetverbinding en snelheden",
+      "operator": "Aanbieder",
+      "download": "Downloadsnelheid",
+      "upload": "Uploadsnelheid",
+      "technology": "Technologie",
+      "fiber": "Glasvezel",
+      "range": "{{min}} tot {{max}} Mbit/s",
+      "speed": "{{value}} Mbit/s",
+      "atLeast": "Vanaf {{value}} Mbit/s",
+      "upTo": "Tot {{value}} Mbit/s",
+      "unknown": "Niet beschikbaar",
+      "note": "Geschatte snelheden op dit adres. De werkelijke snelheid kan per abonnement verschillen.",
+      "empty": "Voor dit pand is geen snelheidsinschatting beschikbaar."
     },
     "energyCertificate": {
       "title": "Energiecertificaat (Waals PEB)",
@@ -1449,7 +1460,8 @@
     "card": {
       "comment": "“{{comment}}”",
       "report": "Melden",
-      "reportSoon": "Binnenkort beschikbaar"
+      "reported": "Gemeld",
+      "reportedExplanation": "U heeft deze beoordeling al gemeld; deze wordt momenteel onderzocht."
     },
     "list": {
       "empty": "Dit kantoor heeft nog geen beoordelingen ontvangen.",
@@ -2306,6 +2318,12 @@
           "save": "Het opslaan van uw antwoord is mislukt. Uw invoer blijft bewaard: probeer het opnieuw."
         }
       },
+      "reportDialog": {
+        "eyebrow": "Moderatie van beoordelingen",
+        "title": "Deze beoordeling melden",
+        "description": "Geef de reden van uw melding aan. Ons moderatieteam zal deze zo snel mogelijk onderzoeken.",
+        "reportedSuccess": "Uw melding is geregistreerd en doorgestuurd naar de moderatie. De beoordeling blijft zichtbaar tijdens het onderzoek."
+      },
       "errors": {
         "load": "De beoordelingen konden niet worden geladen. Probeer het opnieuw.",
         "network": "Geen verbinding met de server. Probeer het opnieuw."
@@ -2319,14 +2337,16 @@
         "manage": "Mijn abonnement beheren",
         "planOptions": "Opties van de formule wijzigen",
         "unavailable": "Binnenkort beschikbaar",
-        "optionsUnavailable": "Er zijn momenteel geen formule- of facturatieopties instelbaar."
+        "optionsUnavailable": "Er zijn momenteel geen formule- of facturatieopties instelbaar.",
+        "subscribe": "Formule afsluiten"
       },
       "manageMenu": {
         "cancel": "Abonnement opzeggen",
         "alreadyCancelled": "Het abonnement van uw kantoor is al opgezegd.",
-        "noActivePlan": "Geen actief abonnement om op te zeggen.",
+        "noActivePlan": "Geen actief abonnement om te verlengen of op te zeggen.",
         "changePlan": "Formule wijzigen",
-        "changePlanUnavailable": "Online niet beschikbaar: afsluiten en wijzigen van een formule vereisen een betaling."
+        "changePlanUnavailable": "Van formule veranderen is momenteel niet online mogelijk.",
+        "renew": "Abonnement verlengen"
       },
       "loading": "Abonnement laden...",
       "retry": "Opnieuw proberen",
@@ -2361,7 +2381,6 @@
         "limitLabel": "Zoekertjescapaciteit",
         "listingLimit": "Tot {{count}} gelijktijdige zoekertjes",
         "listingLimitOne": "Tot {{count}} gelijktijdig zoekertje",
-        "note": "Afsluiten, wijzigen van formule en verlengen zijn online niet beschikbaar.",
         "close": "Sluiten",
         "empty": {
           "title": "Geen formules beschikbaar",
@@ -2370,7 +2389,13 @@
         "errors": {
           "load": "De formules konden niet worden geladen. Probeer het opnieuw.",
           "network": "Geen verbinding met de server. Probeer het opnieuw."
-        }
+        },
+        "priceLabel": "Prijs",
+        "noPrice": "Niet vermeld",
+        "subscribe": "Afsluiten",
+        "subscribeLabel": "Formule “{{plan}}” afsluiten",
+        "noteSubscribe": "Prijs per periode, in euro. De betaling is gesimuleerd: er worden geen bankgegevens gevraagd.",
+        "noteActive": "Uw kantoor heeft al een actief abonnement: verleng het via “Mijn abonnement beheren”. Van formule veranderen is niet online mogelijk."
       },
       "cancelDialog": {
         "title": "Abonnement opzeggen?",
@@ -2413,6 +2438,68 @@
         "value": "{{count}} geregistreerde makelaars",
         "valueOne": "{{count}} geregistreerde makelaar",
         "caption": "Verbonden medewerkers"
+      },
+      "checkout": {
+        "loading": "Uw formule wordt geladen...",
+        "subscribe": {
+          "title": "Formule afsluiten",
+          "description": "Controleer het overzicht voordat u naar de betaling gaat.",
+          "success": {
+            "title": "Abonnement geactiveerd",
+            "message": "De formule “{{plan}}” is actief van {{start}} tot {{end}}."
+          },
+          "declined": {
+            "title": "Het abonnement is niet bevestigd"
+          }
+        },
+        "renew": {
+          "title": "Abonnement verlengen",
+          "description": "De verlenging gaat in vanaf de huidige einddatum: u verliest geen enkele dag.",
+          "success": {
+            "title": "Abonnement verlengd",
+            "message": "De formule “{{plan}}” is nu geldig tot {{end}}."
+          },
+          "declined": {
+            "title": "De verlenging is niet bevestigd"
+          }
+        },
+        "declined": {
+          "description": "De betaling is geweigerd: uw abonnement is niet gewijzigd. U kunt het opnieuw proberen."
+        },
+        "summary": {
+          "plan": "Formule",
+          "duration": "Duur",
+          "currentEnd": "Huidige einddatum",
+          "validity": "Geldigheid",
+          "validityValue": "Van {{start}} tot {{end}}",
+          "price": "Te betalen bedrag"
+        },
+        "payment": {
+          "title": "Gesimuleerde betaling (demonstratie)",
+          "description": "Er wordt geen echte betaling uitgevoerd en er worden geen bankgegevens gevraagd.",
+          "resultLegend": "Resultaat van de betaling",
+          "accepted": "Aanvaard",
+          "declined": "Geweigerd"
+        },
+        "actions": {
+          "cancel": "Annuleren",
+          "continue": "Verder naar betaling",
+          "back": "Terug",
+          "pay": "Betaling bevestigen",
+          "paying": "Betaling bezig...",
+          "close": "Sluiten",
+          "retry": "Betaling opnieuw proberen",
+          "viewStatus": "Status van het abonnement bekijken"
+        },
+        "errors": {
+          "PLAN_NOT_FOUND": "Deze formule bestaat niet meer.",
+          "PLAN_NOT_SUBSCRIBABLE": "Deze formule kan niet online worden afgesloten of verlengd.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "Uw kantoor heeft al een actief abonnement.",
+          "SUBSCRIPTION_CHANGED": "Uw abonnement is intussen gewijzigd: controleer de status voordat u het opnieuw probeert.",
+          "NO_ACTIVE_SUBSCRIPTION": "Uw kantoor heeft geen actief abonnement meer om te verlengen.",
+          "network": "Geen verbinding met de server: controleer de status van uw abonnement voordat u het opnieuw probeert.",
+          "failed": "De bewerking kon niet worden voltooid: controleer de status van uw abonnement voordat u het opnieuw probeert."
+        }
       }
     },
     "addAgent": {
@@ -2472,6 +2559,22 @@
         "CANNOT_REMOVE_SELF": "U kunt uzelf niet verwijderen.",
         "AGENT_HAS_LISTINGS": "Deze makelaar heeft nog lopende advertenties (concepten of gepubliceerd) en kan voorlopig niet worden verwijderd.",
         "AGENT_NOT_FOUND": "Deze makelaar maakt geen deel meer uit van het team."
+      }
+    },
+    "promoteManager": {
+      "menuItem": "Als beheerder aanstellen",
+      "alreadyManagerHint": "Deze makelaar is al beheerder van het kantoor.",
+      "title": "Als beheerder aanstellen?",
+      "description": "{{name}} wordt beherende makelaar van {{agency}}. De persoon kan dan het profiel, het team, de advertenties, de afspraken, de beoordelingen en het abonnement van het kantoor beheren. De persoon wordt per e-mail verwittigd.",
+      "confirm": "Als beheerder aanstellen",
+      "retry": "Opnieuw proberen",
+      "promoting": "Bezig met opslaan...",
+      "success": "{{name}} is nu beherende makelaar van het kantoor.",
+      "errors": {
+        "AGENT_NOT_FOUND": "Deze makelaar maakt geen deel meer uit van uw team.",
+        "AGENT_ALREADY_MANAGER": "Deze makelaar is al beheerder van het kantoor.",
+        "network": "Geen verbinding met de server. Controleer uw verbinding en probeer opnieuw.",
+        "server": "De bewerking is mislukt. Probeer opnieuw."
       }
     },
     "listings": {
@@ -2709,6 +2812,100 @@
         "notFound": "Deze afspraak werd niet gevonden.",
         "action": "Uw beslissing kon niet worden opgeslagen. Probeer opnieuw."
       }
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "welcome": "Welkom in de beheeromgeving van {{name}}. Vind hier uw advertenties, de bezoekaanvragen en de activiteiten van uw kantoor.",
+      "welcomeGeneric": "Welkom in de beheeromgeving van uw kantoor. Vind hier uw advertenties, de bezoekaanvragen en de activiteiten van uw kantoor.",
+      "create": "Advertentie aanmaken",
+      "loading": "Dashboard wordt geladen…",
+      "retry": "Opnieuw proberen",
+      "errors": {
+        "load": "Het dashboard kon niet worden geladen. Probeer het opnieuw.",
+        "network": "Geen verbinding met de server. Probeer het opnieuw."
+      },
+      "stats": {
+        "activeListings": "Actieve advertenties",
+        "activeListingsLink": "Advertenties bekijken",
+        "drafts": "Concepten",
+        "draftsLink": "Aan te vullen advertenties",
+        "pendingVisits": "Te bevestigen",
+        "pendingVisitsLink": "Ontvangen bezoekaanvragen",
+        "pendingModifications": "Wijzigingen",
+        "pendingModificationsLink": "Antwoord vereist"
+      },
+      "requests": {
+        "title": "Te behandelen bezoekaanvragen",
+        "newOne": "1 nieuwe",
+        "newMany": "{{count}} nieuwe",
+        "description": "Bevestig of weiger de aanvragen voor uw panden.",
+        "viewAll": "Alle afspraken bekijken",
+        "pendingBadge": "Wacht op bevestiging",
+        "client": "Klant:",
+        "agent": "Makelaar:",
+        "treat": "Aanvraag behandelen",
+        "treatLabel": "Bezoekaanvraag voor ‘{{title}}’ behandelen",
+        "viewProperty": "Pand bekijken",
+        "viewPropertyLabel": "Pand ‘{{title}}’ bekijken",
+        "empty": {
+          "title": "Geen aanvragen te behandelen",
+          "description": "Nieuwe bezoekaanvragen voor uw panden verschijnen hier."
+        }
+      },
+      "listings": {
+        "title": "Mijn advertenties",
+        "description": "Bekijk en beheer de panden van uw kantoor.",
+        "manageAll": "Alle advertenties beheren",
+        "tableLabel": "Laatste advertenties van het kantoor",
+        "columns": {
+          "property": "Pand",
+          "price": "Prijs",
+          "status": "Status advertentie",
+          "agent": "Makelaar",
+          "actions": "Acties"
+        },
+        "moreUnavailable": "Meer acties zijn beschikbaar op de pagina ‘Mijn advertenties’",
+        "empty": {
+          "title": "Nog geen advertenties",
+          "description": "Advertenties van de makelaars van uw kantoor verschijnen hier."
+        }
+      }
+    }
+  },
+  "reviewReport": {
+    "eyebrow": "Melding",
+    "title": "Deze beoordeling melden",
+    "description": "Geef aan waarom deze beoordeling ongepast lijkt zodat ons moderatieteam deze kan onderzoeken.",
+    "targetReviewAria": "Beoordeling waarop de melding betrekking heeft",
+    "reasonLabel": "Reden van de melding",
+    "reasons": {
+      "INAPPROPRIATE_LANGUAGE": "Ongepaste of beledigende taal",
+      "FALSE_INFORMATION": "Onjuiste of misleidende informatie",
+      "SPAM": "Spam of commerciële inhoud",
+      "PERSONAL_DATA": "Openbaarmaking van persoonsgegevens",
+      "OFF_TOPIC": "Niet-relevante inhoud",
+      "OTHER": "Andere reden"
+    },
+    "commentLabel": "Aanvullende toelichting",
+    "commentOptional": "Optioneel",
+    "commentPlaceholder": "Voeg nuttige context toe voor de moderatie...",
+    "counter": "{{count}} / {{max}} tekens",
+    "callout": "Deze beoordeling blijft zichtbaar tijdens het onderzoek door ons moderatieteam. Uw identiteit wordt nooit gedeeld met de auteur van de beoordeling.",
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "submit": "Melden",
+    "submitting": "Verzenden...",
+    "retry": "Opnieuw proberen",
+    "success": "Bedankt, uw melding is geregistreerd en doorgestuurd naar de moderatie.",
+    "errors": {
+      "REPORT_REASON_REQUIRED": "Kies een reden voor de melding.",
+      "REPORT_REASON_INVALID": "De gekozen reden wordt niet herkend.",
+      "REPORT_COMMENT_TOO_LONG": "De opmerking mag maximaal 500 tekens bevatten.",
+      "AVIS_ALREADY_REPORTED": "Deze beoordeling is al gemeld en wordt momenteel onderzocht.",
+      "AVIS_NOT_FOUND": "Deze beoordeling is niet meer beschikbaar.",
+      "CANNOT_REPORT_OWN_REVIEW": "U kunt uw eigen beoordeling niet melden.",
+      "network": "Kan geen verbinding maken met de server. Uw invoer blijft bewaard: probeer het opnieuw.",
+      "save": "Het opslaan van de melding is mislukt. Uw invoer blijft bewaard: probeer het opnieuw."
     }
   }
 }

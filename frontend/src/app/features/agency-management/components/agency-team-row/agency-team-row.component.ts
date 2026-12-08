@@ -11,8 +11,8 @@ import { memberFullName, memberInitials, propertiesCountKey } from '../../pages/
 
 /**
  * Ligne d'un agent dans le tableau de l'équipe (maquette 336:4284).
- * Le menu « ⋮ » permet de retirer l'agent (UC27) ; le profil et la modification n'existent pas encore :
- * ces deux actions restent visibles mais inactives.
+ * Le menu « ⋮ » permet de définir l'agent comme gestionnaire (US 27.3) ou de le retirer (UC27) ;
+ * le profil et la modification n'existent pas encore : ces deux actions restent visibles mais inactives.
  */
 @Component({
   selector: 'tr[app-agency-team-row]',
@@ -27,6 +27,7 @@ export class AgencyTeamRowComponent {
   /** Faux pour la ligne de l'utilisateur connecté : il ne peut pas se retirer lui-même. */
   readonly removable = input(true);
   readonly removeRequested = output<AgencyTeamMember>();
+  readonly promoteRequested = output<AgencyTeamMember>();
 
   /** La pastille « N biens » ouvre les annonces de l'agence filtrées sur cet agent (US 26.3). */
   readonly listingsRoute = `${AGENCY_MANAGEMENT_ROOT}/properties`;

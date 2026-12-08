@@ -13,6 +13,7 @@ using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Seeders;
 using ImmoSphere.Infrastructure.Repositories;
 using ImmoSphere.Infrastructure.Services.Email;
+using ImmoSphere.Infrastructure.Services.Paiement;
 using ImmoSphere.Infrastructure.Storage;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
@@ -21,7 +22,14 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
 using System.Threading.RateLimiting;
 
-var builder = WebApplication.CreateBuilder(args);
+bool estRattrapageCouverture = args is [CommandeRattrapageCouverture.Nom, ..];
+var builder = WebApplication.CreateBuilder(estRattrapageCouverture ? [] : args);
+
+if (estRattrapageCouverture)
+{
+    Environment.ExitCode = await CommandeRattrapageCouverture.ExecuterAsync(builder, args[1..]);
+    return;
+}
 
 // ==========================================
 // SERILOG
@@ -228,7 +236,12 @@ builder.Services.AddScoped<IGestionAgenceRepository, GestionAgenceRepository>();
 builder.Services.AddScoped<IEquipeAgenceRepository, EquipeAgenceRepository>();
 builder.Services.AddScoped<IRattachementAgentRepository, RattachementAgentRepository>();
 builder.Services.AddScoped<IAvisGestionAgenceRepository, AvisGestionAgenceRepository>();
+builder.Services.AddScoped<ISignalementAvisRepository, SignalementAvisRepository>();
 builder.Services.AddScoped<IAbonnementAgenceRepository, AbonnementAgenceRepository>();
+builder.Services.AddSingleton(
+    builder.Configuration.GetSection("Paiement:Simulation").Get<ConfigurationPaiementSimule>()
+    ?? new ConfigurationPaiementSimule());
+builder.Services.AddSingleton<IPasserelleDePaiement, PasserelleDePaiementSimulee>();
 builder.Services.AddScoped<IAnnoncesAgenceRepository, AnnoncesAgenceRepository>();
 builder.Services.AddScoped<IRendezVousAgenceRepository, RendezVousAgenceRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
@@ -245,6 +258,8 @@ builder.Services.AddScoped<IEtatCommercialBienRepository, EtatCommercialBienRepo
 
 builder.Services.AddHostedService<ExpirationModificationsRendezVousService>();
 builder.Services.AddHostedService<NotificationRendezVousBackgroundService>();
+builder.Services.AddSingleton<VerificationCouvertureApresPublication>();
+builder.Services.AddHostedService(provider => provider.GetRequiredService<VerificationCouvertureApresPublication>());
 builder.Services.AddScoped<IGestionDisponibilitesRepository, GestionDisponibilitesRepository>();
 
 // ==========================================
@@ -277,10 +292,14 @@ builder.Services.AddScoped<IGestionAgenceService, GestionAgenceService>();
 builder.Services.AddScoped<IEquipeAgenceService, EquipeAgenceService>();
 builder.Services.AddScoped<IRattachementAgentService, RattachementAgentService>();
 builder.Services.AddScoped<INotificationEquipeAgence, NotificationEquipeAgenceService>();
+builder.Services.AddScoped<IPromotionGestionnaireService, PromotionGestionnaireService>();
 builder.Services.AddScoped<IAvisGestionAgenceService, AvisGestionAgenceService>();
+builder.Services.AddScoped<ISignalementAvisService, SignalementAvisService>();
 builder.Services.AddScoped<IAbonnementAgenceService, AbonnementAgenceService>();
+builder.Services.AddScoped<ISouscriptionAgenceService, SouscriptionAgenceService>();
 builder.Services.AddScoped<IAnnoncesAgenceService, AnnoncesAgenceService>();
 builder.Services.AddScoped<IRendezVousAgenceService, RendezVousAgenceService>();
+builder.Services.AddScoped<ITableauDeBordAgenceService, TableauDeBordAgenceService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION

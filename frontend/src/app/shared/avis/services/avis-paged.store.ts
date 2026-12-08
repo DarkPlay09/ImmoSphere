@@ -101,6 +101,13 @@ export abstract class AvisPagedStore {
     );
   }
 
+  /** Marque localement un avis comme signalé sans le masquer ni recharger la liste. */
+  markReported(avisId: number): void {
+    this.reviews.update((reviews) =>
+      reviews.map((avis) => (avis.id === avisId ? { ...avis, reportedByCurrentUser: true } : avis)),
+    );
+  }
+
   /** Requête d'une page d'avis du propriétaire (agence ou bien). */
   protected abstract fetchPage(ownerId: number, page: number): Observable<AvisPage>;
 

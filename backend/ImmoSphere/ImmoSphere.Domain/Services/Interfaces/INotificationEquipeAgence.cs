@@ -6,4 +6,6 @@ public interface INotificationEquipeAgence
     Task NotifierRattachementAsync(string email, string prenom, string nomAgence);
 
     Task NotifierRetraitAsync(string email, string prenom, string nomAgence);
+
+    Task NotifierPromotionGestionnaireAsync(string email, string prenom, string nomAgence);
 }

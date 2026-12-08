@@ -1,3 +1,4 @@
+using System.IdentityModel.Tokens.Jwt;
 using ImmoSphere.Api.Dtos.Avis;
 using ImmoSphere.Api.Errors;
 using ImmoSphere.Domain.Exceptions;
@@ -13,11 +14,16 @@ public class AvisController : ControllerBase
 {
     private readonly IAvisService _avisService;
     private readonly ILogger<AvisController> _logger;
+    private readonly ISignalementAvisService? _signalementService;
 
-    public AvisController(IAvisService avisService, ILogger<AvisController> logger)
+    public AvisController(
+        IAvisService avisService,
+        ILogger<AvisController> logger,
+        ISignalementAvisService? signalementService = null)
     {
         _avisService = avisService;
         _logger = logger;
+        _signalementService = signalementService;
     }
 
     /// <summary>Une page d'avis de l'agence, avec la note moyenne et la répartition de tous ses avis.</summary>
@@ -48,7 +54,14 @@ public class AvisController : ControllerBase
                 resultat.Avis.Count,
                 resultat.Resume.NombreAvis);
 
-            return Ok(AvisDtoMapper.ToDto(resultat));
+            var avisSignales = _signalementService is null || resultat.Avis.Count == 0
+                ? null
+                : await _signalementService.GetAvisSignalesParUtilisateurAsync(
+                    User?.FindFirst(JwtRegisteredClaimNames.Sub)?.Value,
+                    resultat.Avis.Select(a => a.Id).ToArray(),
+                    cancellationToken);
+
+            return Ok(AvisDtoMapper.ToDto(resultat, avisSignales));
         }
         catch (PaginationAvisInvalideException ex)
         {

@@ -307,6 +307,69 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.ToTable("avis", (string)null);
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.BienCouvertureInternetEntity", b =>
+                {
+                    b.Property<int>("BienId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_bien");
+
+                    b.Property<string>("Operateur")
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("operateur");
+
+                    b.Property<decimal?>("DescendantMaxMbps")
+                        .HasPrecision(12, 3)
+                        .HasColumnType("numeric(12,3)")
+                        .HasColumnName("descendant_max_mbps");
+
+                    b.Property<decimal?>("DescendantMinMbps")
+                        .HasPrecision(12, 3)
+                        .HasColumnType("numeric(12,3)")
+                        .HasColumnName("descendant_min_mbps");
+
+                    b.Property<decimal?>("MontantMaxMbps")
+                        .HasPrecision(12, 3)
+                        .HasColumnType("numeric(12,3)")
+                        .HasColumnName("montant_max_mbps");
+
+                    b.Property<decimal?>("MontantMinMbps")
+                        .HasPrecision(12, 3)
+                        .HasColumnType("numeric(12,3)")
+                        .HasColumnName("montant_min_mbps");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("statut");
+
+                    b.Property<string>("Technologie")
+                        .HasColumnType("text")
+                        .HasColumnName("technologie");
+
+                    b.Property<string>("TypeReseau")
+                        .HasColumnType("text")
+                        .HasColumnName("type_reseau");
+
+                    b.Property<DateTimeOffset>("VerifieLeUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("verifie_le_utc");
+
+                    b.HasKey("BienId", "Operateur");
+
+                    b.ToTable("bien_couverture_internet", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_bien_couverture_internet_aucun_resultat", "statut <> 'aucun_resultat' OR (\n    type_reseau IS NULL AND technologie IS NULL\n    AND descendant_min_mbps IS NULL AND descendant_max_mbps IS NULL\n    AND montant_min_mbps IS NULL AND montant_max_mbps IS NULL\n)");
+
+                            t.HasCheckConstraint("CK_bien_couverture_internet_debits", "descendant_min_mbps >= 0 AND descendant_max_mbps >= 0\nAND montant_min_mbps >= 0 AND montant_max_mbps >= 0\nAND descendant_min_mbps <= descendant_max_mbps\nAND montant_min_mbps <= montant_max_mbps");
+
+                            t.HasCheckConstraint("CK_bien_couverture_internet_operateur", "operateur IN ('proximus', 'voo', 'wyre')");
+
+                            t.HasCheckConstraint("CK_bien_couverture_internet_statut", "statut IN ('couverture_detectee', 'aucun_resultat')");
+                        });
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -1414,6 +1477,60 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.ToTable("role", (string)null);
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.SignalementAvisEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_signalement_avis");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AuteurId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_utilisateur_auteur");
+
+                    b.Property<int>("AvisId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_avis");
+
+                    b.Property<string>("Commentaire")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("commentaire");
+
+                    b.Property<DateTime>("DateSignalement")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_signalement")
+                        .HasDefaultValueSql("now()");
+
+                    b.Property<string>("Motif")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasColumnName("motif");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)")
+                        .HasDefaultValue("EN_ATTENTE")
+                        .HasColumnName("statut");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuteurId");
+
+                    b.HasIndex("AvisId", "AuteurId")
+                        .IsUnique();
+
+                    b.HasIndex("Statut", "DateSignalement");
+
+                    b.ToTable("signalement_avis", (string)null);
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.SouscriptionEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -1949,6 +2066,17 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Vente");
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.BienCouvertureInternetEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", "Bien")
+                        .WithMany("CouverturesInternet")
+                        .HasForeignKey("BienId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Bien");
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", b =>
                 {
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Annonceur")
@@ -2264,6 +2392,25 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Avis");
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.SignalementAvisEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Auteur")
+                        .WithMany()
+                        .HasForeignKey("AuteurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.AvisEntity", "Avis")
+                        .WithMany()
+                        .HasForeignKey("AvisId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Auteur");
+
+                    b.Navigation("Avis");
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.RetouchePhotoIaEntity", b =>
                 {
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.ImageEntity", "PhotoAcceptee")
@@ -2442,6 +2589,8 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", b =>
                 {
+                    b.Navigation("CouverturesInternet");
+
                     b.Navigation("Disponibilites");
 
                     b.Navigation("Favoris");

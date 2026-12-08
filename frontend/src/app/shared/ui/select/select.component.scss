@@ -8,6 +8,8 @@
   &__trigger {
     display: inline-flex;
     align-items: center;
+    justify-content: space-between;
+    inline-size: var(--select-trigger-width, auto);
     gap: var(--select-trigger-gap, 4px);
     padding: var(--select-trigger-padding, 6px 10px);
     border: 0;

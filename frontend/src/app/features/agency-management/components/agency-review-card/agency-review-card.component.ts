@@ -14,8 +14,8 @@ import { AgencyReviewStarsComponent } from '../agency-review-stars/agency-review
 
 /**
  * Un avis reçu par l'agence (maquette 336:5035 et 336:5096) : auteur, date, note, badge de la vente,
- * commentaire, réponse officielle éventuelle (UC23) et actions (« Répondre à cet avis » / « Modifier la réponse »).
- * « Signaler » reste visible mais inactif, comme sur la page publique (UC9).
+ * commentaire, réponse officielle éventuelle (UC23) et actions (« Répondre à cet avis », « Modifier la réponse »,
+ * « Signaler »).
  */
 @Component({
   selector: 'app-agency-review-card',
@@ -30,6 +30,7 @@ export class AgencyReviewCardComponent {
 
   readonly review = input.required<AgencyReview>();
   readonly replyRequested = output<AgencyReview>();
+  readonly reportRequested = output<AgencyReview>();
 
   /** Préfixe des identifiants HTML de la carte, unique grâce à l'identifiant de l'avis. */
   readonly idPrefix = computed(() => `agency-review-${this.review().id}`);
@@ -37,6 +38,7 @@ export class AgencyReviewCardComponent {
   readonly date = computed(() => formatReviewDate(this.review().publishedAt, this.translate.currentLang()));
   readonly rating = computed(() => formatRating(this.review().rating, this.translate.currentLang()));
   readonly hasReply = computed(() => this.review().reply !== null);
+  readonly isReported = computed(() => this.review().reportedByCurrentUser === true);
 
   /** Badge de la vente évaluée ; `null` si l'avis n'est lié à aucune vente. */
   readonly sale = computed(() => {
@@ -53,4 +55,10 @@ export class AgencyReviewCardComponent {
     }
     return formatReplyDate(reply.updatedAt ?? reply.publishedAt, this.translate.currentLang());
   });
+
+  requestReport(): void {
+    if (!this.isReported()) {
+      this.reportRequested.emit(this.review());
+    }
+  }
 }

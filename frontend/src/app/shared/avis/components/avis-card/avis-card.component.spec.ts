@@ -28,7 +28,14 @@ describe('AvisCardComponent', () => {
 
     translate = TestBed.inject(TranslateService);
     translate.setTranslation('fr', {
-      avis: { card: { comment: '« {{comment}} »', reportSoon: 'Bientôt disponible' } },
+      avis: {
+        card: {
+          comment: '« {{comment}} »',
+          report: 'Signaler',
+          reported: 'Signalé',
+          reportedExplanation: 'Vous avez déjà signalé cet avis ; il est en cours d’examen.',
+        },
+      },
     });
     translate.setTranslation('en', { avis: { card: { comment: '“{{comment}}”' } } });
     translate.use('fr');
@@ -80,21 +87,32 @@ describe('AvisCardComponent', () => {
     expect(text('.avis-card__comment')).toBe('“Estimation juste et vente conclue rapidement.”');
   });
 
-  it('montre un bouton « Signaler » visible mais inactif, toujours atteignable au clavier', () => {
+  it('montre un bouton « Signaler » actif qui émet l’avis au clic', () => {
     const button = reportButton();
+    const emitted: Avis[] = [];
+    fixture.componentInstance.reportRequested.subscribe((item) => emitted.push(item));
 
     expect(button.type).toBe('button');
-    expect(button.getAttribute('aria-disabled')).toBe('true');
     expect(button.disabled).toBe(false);
-    expect(button.textContent).toContain('avis.card.report');
+    expect(button.textContent).toContain('Signaler');
+
+    button.click();
+    expect(emitted).toEqual([avis]);
   });
 
-  it('explique que le signalement sera bientôt disponible (infobulle et description accessible)', () => {
+  it('passe le bouton à « Signalé » (inactif avec explication accessible) quand l’avis a déjà été signalé', () => {
+    fixture.componentRef.setInput('avis', { ...avis, reportedByCurrentUser: true });
+    fixture.detectChanges();
+
     const button = reportButton();
     const descriptionId = button.getAttribute('aria-describedby')!;
 
-    expect(button.getAttribute('title')).toBe('Bientôt disponible');
-    expect(element().querySelector(`#${descriptionId}`)?.textContent?.trim()).toBe('Bientôt disponible');
+    expect(button.disabled).toBe(true);
+    expect(button.textContent).toContain('Signalé');
+    expect(button.getAttribute('title')).toBe('Vous avez déjà signalé cet avis ; il est en cours d’examen.');
+    expect(element().querySelector(`#${descriptionId}`)?.textContent?.trim()).toBe(
+      'Vous avez déjà signalé cet avis ; il est en cours d’examen.',
+    );
   });
 
   it('donne des identifiants uniques à chaque carte', () => {

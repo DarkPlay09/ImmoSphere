@@ -77,6 +77,7 @@ public class BienEntity
     public UtilisateurEntity Annonceur { get; set; } = null!;
 
     public ICollection<ImageEntity> Images { get; set; } = new List<ImageEntity>();
+    public ICollection<BienCouvertureInternetEntity> CouverturesInternet { get; set; } = new List<BienCouvertureInternetEntity>();
 
     public ICollection<Vue360Entity> Vues360 { get; set; } = new List<Vue360Entity>();
 

@@ -1,0 +1,133 @@
+<div
+  class="dashboard-listings__scroll"
+  tabindex="0"
+  role="region"
+  [attr.aria-label]="'agencyManagement.dashboard.listings.tableLabel' | translate"
+>
+  <table class="dashboard-listings__table">
+    <caption class="dashboard-listings__sr-only">
+      {{
+        'agencyManagement.dashboard.listings.tableLabel' | translate
+      }}
+    </caption>
+    <colgroup>
+      <col class="dashboard-listings__col dashboard-listings__col--property" />
+      <col class="dashboard-listings__col dashboard-listings__col--price" />
+      <col class="dashboard-listings__col dashboard-listings__col--status" />
+      <col class="dashboard-listings__col dashboard-listings__col--agent" />
+      <col class="dashboard-listings__col dashboard-listings__col--actions" />
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">
+          {{ 'agencyManagement.dashboard.listings.columns.property' | translate }}
+        </th>
+        <th scope="col">{{ 'agencyManagement.dashboard.listings.columns.price' | translate }}</th>
+        <th scope="col" class="dashboard-listings__head--center">
+          {{ 'agencyManagement.dashboard.listings.columns.status' | translate }}
+        </th>
+        <th scope="col">{{ 'agencyManagement.dashboard.listings.columns.agent' | translate }}</th>
+        <th scope="col" class="dashboard-listings__head--end">
+          {{ 'agencyManagement.dashboard.listings.columns.actions' | translate }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.listing.id) {
+        <tr>
+          <th scope="row" class="dashboard-listings__property-cell">
+            <span class="dashboard-listings__property">
+              <span class="dashboard-listings__photo">
+                @if (row.imageSrc; as src) {
+                  <img [src]="src" alt="" />
+                }
+              </span>
+              <span class="dashboard-listings__identity">
+                <span class="dashboard-listings__title">{{
+                  row.listing.title || ('agencyManagement.listings.untitled' | translate)
+                }}</span>
+                <span class="dashboard-listings__meta">
+                  {{ 'agencyManagement.listings.reference' | translate: { id: row.listing.id } }}
+                  @if (row.listing.city) {
+                    <span aria-hidden="true">•</span>
+                    {{ row.listing.city }}
+                  }
+                </span>
+              </span>
+            </span>
+          </th>
+          <td class="dashboard-listings__price">
+            @if (row.price; as amount) {
+              {{ amount }}
+              @if (row.rental) {
+                <span class="dashboard-listings__price-unit">{{
+                  'agencyManagement.listings.perMonth' | translate
+                }}</span>
+              }
+            } @else {
+              <span class="dashboard-listings__missing">{{
+                'agencyManagement.listings.noPrice' | translate
+              }}</span>
+            }
+          </td>
+          <td>
+            <span
+              class="dashboard-listings__badge"
+              [class]="'dashboard-listings__badge--' + row.publication.modifier"
+            >
+              <span class="dashboard-listings__dot" aria-hidden="true"></span>
+              {{ row.publication.key | translate }}
+            </span>
+          </td>
+          <td class="dashboard-listings__agent" [title]="row.agentFullName">
+            {{ row.agentShortName }}
+          </td>
+          <td>
+            <div class="dashboard-listings__actions">
+              @if (row.listing.isOwnListing) {
+                <a
+                  class="dashboard-listings__manage"
+                  routerLink="/publier-un-bien"
+                  [queryParams]="{ draftId: row.listing.id }"
+                  [attr.aria-label]="
+                    'agencyManagement.listings.actions.manage'
+                      | translate: { title: row.listing.title }
+                  "
+                >
+                  {{ 'agencyManagement.listings.actions.manageShort' | translate }}
+                </a>
+              } @else {
+                <button
+                  type="button"
+                  class="dashboard-listings__manage"
+                  aria-disabled="true"
+                  [attr.aria-label]="
+                    'agencyManagement.listings.actions.manageUnavailable'
+                      | translate: { name: row.agentFullName }
+                  "
+                  [title]="
+                    'agencyManagement.listings.actions.manageUnavailable'
+                      | translate: { name: row.agentFullName }
+                  "
+                >
+                  {{ 'agencyManagement.listings.actions.manageShort' | translate }}
+                </button>
+              }
+              <button
+                type="button"
+                class="dashboard-listings__more"
+                aria-disabled="true"
+                [attr.aria-label]="
+                  'agencyManagement.dashboard.listings.moreUnavailable' | translate
+                "
+                [title]="'agencyManagement.dashboard.listings.moreUnavailable' | translate"
+              >
+                <img src="icons/agency-dashboard/more.svg" alt="" width="3" height="12" />
+              </button>
+            </div>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

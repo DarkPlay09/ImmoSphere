@@ -24,7 +24,8 @@ const USED_KEYS = [
   'avis.summary.reputation.poor',
   'avis.card.comment',
   'avis.card.report',
-  'avis.card.reportSoon',
+  'avis.card.reported',
+  'avis.card.reportedExplanation',
   'avis.list.empty',
   'avis.list.shown',
   'avis.list.shownOne',
@@ -63,6 +64,9 @@ function flatten(translations: Translations, prefix = ''): Record<string, string
 const avisKeys = (translations: Translations): Record<string, string> =>
   flatten({ avis: translations['avis'] as Translations });
 
+const reportKeys = (translations: Translations): Record<string, string> =>
+  flatten({ reviewReport: translations['reviewReport'] as Translations });
+
 const placeholders = (text: string): string[] => (text.match(/\{\{\s*\w+\s*\}\}/g) ?? []).sort();
 
 describe('Traductions des avis', () => {
@@ -88,5 +92,21 @@ describe('Traductions des avis', () => {
     );
 
     expect(mismatches).toEqual([]);
+  });
+
+  describe('Signalement d’un avis (reviewReport)', () => {
+    const reportReference = reportKeys(fr);
+
+    it.each(Object.keys(LANGUAGES))('ont les mêmes clés de signalement en %s qu’en français', (language) => {
+      expect(Object.keys(reportKeys(LANGUAGES[language]!)).sort()).toEqual(Object.keys(reportReference).sort());
+    });
+
+    it.each(Object.keys(LANGUAGES))('gardent les mêmes paramètres de signalement en %s qu’en français', (language) => {
+      const translations = reportKeys(LANGUAGES[language]!);
+      const mismatches = Object.entries(reportReference).filter(
+        ([key, text]) => placeholders(translations[key] ?? '').join() !== placeholders(text).join(),
+      );
+      expect(mismatches).toEqual([]);
+    });
   });
 });

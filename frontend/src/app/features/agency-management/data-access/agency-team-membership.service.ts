@@ -7,7 +7,7 @@ import { AgencyTeamCandidate } from '../models/agency-team-membership.model';
 import { AgencyTeamMember } from '../models/agency-team.model';
 
 /**
- * Ajout d'un professionnel existant à l'équipe et retrait d'un agent (UC27). L'agence est déduite de la session
+ * Ajout d'un professionnel existant à l'équipe, retrait d'un agent et définition d'un gestionnaire (UC27). L'agence est déduite de la session
  * par l'API ; les erreurs HTTP sont propagées.
  */
 @Injectable({ providedIn: 'root' })
@@ -29,5 +29,10 @@ export class AgencyTeamMembershipService {
 
   removeAgent(agentId: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${agentId}`, this.options);
+  }
+
+  /** Définit l'agent comme gestionnaire (US 27.3) et renvoie sa ligne de l'équipe avec son nouveau rôle. */
+  promoteToManager(agentId: number): Observable<AgencyTeamMember> {
+    return this.http.post<AgencyTeamMember>(`${this.apiUrl}/${agentId}/gestionnaire`, null, this.options);
   }
 }

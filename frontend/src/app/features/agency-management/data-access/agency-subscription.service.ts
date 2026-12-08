@@ -3,9 +3,12 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../../../environments/environments';
-import { AgencyAvailablePlan, AgencySubscription } from '../models/agency-subscription.model';
+import { AgencyPlansCatalogue, AgencySubscription } from '../models/agency-subscription.model';
 
-/** Abonnement de l'agence du gestionnaire connecté (UC26, US 26.7 + UC24). */
+/**
+ * Abonnement de l'agence du gestionnaire connecté (UC26, US 26.7 + UC24) : consultation, formules, résiliation,
+ * souscription et renouvellement. Le paiement est simulé : aucune donnée bancaire n'est envoyée.
+ */
 @Injectable({ providedIn: 'root' })
 export class AgencySubscriptionService {
   private readonly http = inject(HttpClient);
@@ -16,11 +19,19 @@ export class AgencySubscriptionService {
     return this.http.get<AgencySubscription>(this.apiUrl, this.options);
   }
 
-  getPlans(): Observable<AgencyAvailablePlan[]> {
-    return this.http.get<AgencyAvailablePlan[]>(`${this.apiUrl}/formules`, this.options);
+  getPlans(): Observable<AgencyPlansCatalogue> {
+    return this.http.get<AgencyPlansCatalogue>(`${this.apiUrl}/formules`, this.options);
   }
 
   cancelSubscription(): Observable<AgencySubscription> {
     return this.http.post<AgencySubscription>(`${this.apiUrl}/resiliation`, {}, this.options);
+  }
+
+  subscribe(planId: number, simulateDecline: boolean): Observable<AgencySubscription> {
+    return this.http.post<AgencySubscription>(`${this.apiUrl}/souscription`, { planId, simulateDecline }, this.options);
+  }
+
+  renew(simulateDecline: boolean): Observable<AgencySubscription> {
+    return this.http.post<AgencySubscription>(`${this.apiUrl}/renouvellement`, { simulateDecline }, this.options);
   }
 }

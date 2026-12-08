@@ -29,6 +29,11 @@ public static class ApiErrorCodes
     public const string AvisReplyRequired = "AVIS_REPLY_REQUIRED";
     public const string AvisAlreadyAnswered = "AVIS_ALREADY_ANSWERED";
     public const string AvisReplyNotFound = "AVIS_REPLY_NOT_FOUND";
+    public const string AvisAlreadyReported = "AVIS_ALREADY_REPORTED";
+    public const string CannotReportOwnReview = "CANNOT_REPORT_OWN_REVIEW";
+    public const string ReportReasonRequired = "REPORT_REASON_REQUIRED";
+    public const string ReportReasonInvalid = "REPORT_REASON_INVALID";
+    public const string ReportCommentTooLong = "REPORT_COMMENT_TOO_LONG";
     public const string AgenceManagerRequired = "AGENCE_MANAGER_REQUIRED";
     public const string AgenceNameRequired = "AGENCE_NAME_REQUIRED";
     public const string AgenceNameTooLong = "AGENCE_NAME_TOO_LONG";
@@ -50,6 +55,12 @@ public static class ApiErrorCodes
     public const string LastManagerCannotBeRemoved = "LAST_MANAGER_CANNOT_BE_REMOVED";
     public const string CannotRemoveSelf = "CANNOT_REMOVE_SELF";
     public const string AgentHasListings = "AGENT_HAS_LISTINGS";
+    public const string AgentAlreadyManager = "AGENT_ALREADY_MANAGER";
     public const string SubscriptionAlreadyCancelled = "SUBSCRIPTION_ALREADY_CANCELLED";
     public const string NoActiveSubscription = "NO_ACTIVE_SUBSCRIPTION";
+    public const string PlanNotFound = "PLAN_NOT_FOUND";
+    public const string PlanNotSubscribable = "PLAN_NOT_SUBSCRIBABLE";
+    public const string SubscriptionAlreadyActive = "SUBSCRIPTION_ALREADY_ACTIVE";
+    public const string SubscriptionChanged = "SUBSCRIPTION_CHANGED";
+    public const string PaymentDeclined = "PAYMENT_DECLINED";
 }

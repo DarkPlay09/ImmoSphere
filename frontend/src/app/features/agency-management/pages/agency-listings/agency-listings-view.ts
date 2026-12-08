@@ -3,6 +3,7 @@ import { toLocale } from '../../../../shared/utils/format-rating';
 import { getMonogram } from '../../../../shared/utils/profile-initials';
 import { loadErrorKey as managementLoadErrorKey } from '../../forms/agency-api-errors';
 import {
+  AGENCY_LISTING_TABS,
   AgencyListing,
   AgencyListingAgent,
   AgencyListingTab,
@@ -11,6 +12,9 @@ import {
 } from '../../models/agency-listings.model';
 
 const LISTINGS_KEYS = 'agencyManagement.listings';
+
+/** Paramètre d'URL qui sélectionne un onglet à l'ouverture de la page (liens du tableau de bord, US 26.9). */
+export const LISTING_TAB_QUERY_PARAM = 'statut';
 
 /** Libellé du type de transaction « Location » dans le référentiel : son prix est mensuel, sans prix au m². */
 const RENTAL_TRANSACTION = 'location';
@@ -135,6 +139,11 @@ export function emptyStateKeys(filters: AgencyListingsFilters): { title: string;
 /** Message d'un échec de chargement : code de l'espace de gestion traduit, sinon réseau ou serveur. */
 export function loadErrorKey(error: unknown): string {
   return managementLoadErrorKey(error, LISTINGS_KEYS);
+}
+
+/** Onglet lu dans l'URL (`?statut=BROUILLON`, liens du tableau de bord), sinon `null` (« Toutes »). */
+export function parseListingTab(value: string | null): AgencyListingTab | null {
+  return AGENCY_LISTING_TABS.find((tab) => tab === value) ?? null;
 }
 
 /** Identifiant positif lu dans l'URL (`?agent=12`), sinon `null`. */

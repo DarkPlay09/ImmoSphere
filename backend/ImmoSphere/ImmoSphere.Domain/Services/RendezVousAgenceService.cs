@@ -52,6 +52,13 @@ public sealed class RendezVousAgenceService : IRendezVousAgenceService
         return await _rendezVousRepository.ListRendezVousAsync(contexte, recherche, cancellationToken);
     }
 
+    public async Task<int> CompterModificationsEnAttenteAsync(string identityUserId, CancellationToken cancellationToken)
+    {
+        int agenceId = await AccesGestionnaireAgence.GetAgenceIdAsync(_gestionRepository, identityUserId, cancellationToken);
+        var maintenantUtc = _timeProvider.GetUtcNow().UtcDateTime;
+        return await _rendezVousRepository.CompterModificationsEnAttenteAsync(agenceId, maintenantUtc, cancellationToken);
+    }
+
     private static RechercheRendezVousAgence Valider(FiltresRendezVousAgence filtres) => new(
         NormaliserTexte(filtres.Texte),
         IdentifiantPositif(filtres.AgentId),
