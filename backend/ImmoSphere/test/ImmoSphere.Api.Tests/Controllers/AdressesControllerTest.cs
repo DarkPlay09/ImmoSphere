@@ -1,0 +1,122 @@
+using System.Net;
+using System.Text;
+using System.Text.Json;
+using ImmoSphere.Api.Controllers;
+using ImmoSphere.Api.Dtos.Adresses;
+using ImmoSphere.Infrastructure.Connectivity;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
+
+namespace ImmoSphere.Api.Tests.Controllers;
+
+[TestClass]
+public sealed class AdressesControllerTest
+{
+    private const string AdresseBest = """
+        {"id":"geodata.wallonie.be/id/Address/123/1","status":"current","houseNumber":"10",
+         "hasStreetName":{"name":{"fr":"Rue du Trou du Sart"}},
+         "hasMunicipality":{"name":{"fr":"Fernelmont"}},
+         "hasPostalInfo":{"postCode":"5380","name":{"fr":"Fernelmont"}},
+         "addressPosition":{"wgs84":{"lat":50.53674,"long":4.96914}}}
+        """;
+
+    [TestMethod]
+    public async Task RetourneLAdresseOfficielleEtLesCoordonnees()
+    {
+        using var handler = new BestAddressHandler(ReponseBest(AdresseBest));
+        var resultat = await ConfirmerAsync(handler);
+
+        Assert.AreEqual(StatusCodes.Status200OK, resultat.StatusCode);
+        Assert.AreEqual(new AdresseBelgeBest("geodata.wallonie.be/id/Address/123/1", "Rue du Trou du Sart",
+            "10", null, "5380", "Fernelmont", "Fernelmont", new BuildingCoordinates(50.53674, 4.96914)),
+            resultat.Value);
+        var query = QueryHelpers.ParseQuery(handler.Requete!.Query);
+        Assert.AreEqual("Rue du Trou du Sart", query["streetName"].ToString());
+        Assert.AreEqual("10", query["houseNumber"].ToString());
+        Assert.AreEqual("5380", query["postCode"].ToString());
+    }
+
+    [TestMethod]
+    public async Task RetourneLesDeuxCorrespondancesEnCasDAmbiguite()
+    {
+        string autreAdresse = AdresseBest.Replace("/123/1", "/456/1", StringComparison.Ordinal)
+            .Replace("\"houseNumber\":\"10\"", "\"houseNumber\":\"10\",\"boxNumber\":\"2A\"", StringComparison.Ordinal);
+        using var handler = new BestAddressHandler(ReponseBest(AdresseBest + "," + autreAdresse));
+        var resultat = await ConfirmerAsync(handler);
+
+        Assert.AreEqual(StatusCodes.Status409Conflict, resultat.StatusCode);
+        var body = LireCorps(resultat);
+        Assert.AreEqual("adresse_ambigue", body.GetProperty("code").GetString());
+        var correspondances = body.GetProperty("correspondances");
+        CollectionAssert.AreEqual(new[] { "geodata.wallonie.be/id/Address/123/1", "geodata.wallonie.be/id/Address/456/1" },
+            correspondances.EnumerateArray().Select(adresse => adresse.GetProperty("identifiantBest").GetString()).ToArray());
+        Assert.AreEqual("2A", correspondances[1].GetProperty("boite").GetString());
+    }
+
+    [TestMethod]
+    public async Task RetourneUneAdresseIntrouvableQuandLaListeBestEstVide()
+    {
+        using var handler = new BestAddressHandler(ReponseBest(""));
+        var resultat = await ConfirmerAsync(handler);
+
+        Assert.AreEqual(StatusCodes.Status422UnprocessableEntity, resultat.StatusCode);
+        Assert.AreEqual("adresse_introuvable", LireCorps(resultat).GetProperty("code").GetString());
+    }
+
+    [TestMethod]
+    public async Task RetourneLAdresseMemeSiLesCoordonneesSontIndisponibles()
+    {
+        string adresseSansCoordonnees = AdresseBest.Replace("50.53674", "null", StringComparison.Ordinal);
+        using var handler = new BestAddressHandler(ReponseBest(adresseSansCoordonnees));
+        var resultat = await ConfirmerAsync(handler);
+
+        Assert.AreEqual(StatusCodes.Status422UnprocessableEntity, resultat.StatusCode);
+        var body = LireCorps(resultat);
+        Assert.AreEqual("coordonnees_indisponibles", body.GetProperty("code").GetString());
+        var adresse = body.GetProperty("correspondances").EnumerateArray().Single();
+        Assert.AreEqual("geodata.wallonie.be/id/Address/123/1", adresse.GetProperty("identifiantBest").GetString());
+        Assert.AreEqual(JsonValueKind.Null, adresse.GetProperty("coordonnees").ValueKind);
+    }
+
+    [TestMethod]
+    public async Task RetourneUneIndisponibiliteQuandBestEstEnPanne()
+    {
+        using var handler = new BestAddressHandler("{}", HttpStatusCode.ServiceUnavailable);
+        var resultat = await ConfirmerAsync(handler);
+
+        Assert.AreEqual(StatusCodes.Status503ServiceUnavailable, resultat.StatusCode);
+        Assert.AreEqual("service_adresses_indisponible", LireCorps(resultat).GetProperty("code").GetString());
+    }
+
+    private static async Task<ObjectResult> ConfirmerAsync(BestAddressHandler handler)
+    {
+        using var client = new HttpClient(handler, disposeHandler: false) { BaseAddress = new Uri("https://best.example/") };
+        var controller = new AdressesController(new BestAddressGeocoder(client));
+        return (ObjectResult)await controller.ConfirmerAsync(new ConfirmerAdresseRequestDto
+        {
+            Rue = "Rue du Trou du Sart",
+            Numero = "10",
+            CodePostal = "5380"
+        }, CancellationToken.None);
+    }
+
+    private static JsonElement LireCorps(ObjectResult resultat) =>
+        JsonSerializer.SerializeToElement(resultat.Value, JsonSerializerOptions.Web);
+
+    private static string ReponseBest(string adresses) => $$"""{"items":[{{adresses}}]}""";
+
+    private sealed class BestAddressHandler(string body, HttpStatusCode statut = HttpStatusCode.OK) : HttpMessageHandler
+    {
+        public Uri? Requete { get; private set; }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            Requete = request.RequestUri;
+            return Task.FromResult(new HttpResponseMessage(statut)
+            {
+                Content = new StringContent(body, Encoding.UTF8, "application/json")
+            });
+        }
+    }
+}
