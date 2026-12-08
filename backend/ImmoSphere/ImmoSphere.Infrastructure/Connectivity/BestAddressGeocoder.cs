@@ -11,22 +11,61 @@ public sealed class BestAddressGeocoder(HttpClient httpClient)
         string? rue, string? numero, string? codePostal, string? boite = null,
         CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrWhiteSpace(rue) || string.IsNullOrWhiteSpace(numero)
-            || string.IsNullOrWhiteSpace(codePostal) || rue.Contains('*'))
+        var recherche = AdresseRecherche.Creer(rue, numero, codePostal, boite);
+        if (recherche is null) return null;
+
+        var resultat = await RechercherAsync(recherche, premierPointDuBatiment: true, cancellationToken);
+        return string.IsNullOrEmpty(resultat.Next)
+            && resultat.Items is [{ } adresse] && recherche.Correspond(adresse)
+            ? adresse.LireCoordonnees()
+            : null;
+    }
+
+    public async Task<ResultatConfirmationAdresse> ConfirmerAdresseAsync(
+        string? rue, string? numero, string? codePostal, string? boite = null,
+        string langue = "fr", CancellationToken cancellationToken = default)
+    {
+        var recherche = AdresseRecherche.Creer(rue, numero, codePostal, boite);
+        if (recherche is null || recherche.Rue.StartsWith('~')
+            || recherche.CodePostal.Length != 4 || !recherche.CodePostal.All(char.IsAsciiDigit))
         {
-            return null;
+            return new(StatutConfirmationAdresse.Introuvable, []);
         }
 
-        string postalCode = codePostal.Trim();
-        string houseNumber = numero.Trim();
-        string? boxNumber = string.IsNullOrWhiteSpace(boite) ? null : boite.Trim();
+        try
+        {
+            // La confirmation porte sur une adresse, y compris sa boîte, plutôt que sur le bâtiment.
+            var resultat = await RechercherAsync(recherche, premierPointDuBatiment: false, cancellationToken);
+            var correspondances = resultat.Items!.OfType<Adresse>().Where(recherche.Correspond).ToArray();
+            var candidats = correspondances.Select(adresse => adresse.LireAdresse(langue))
+                .OfType<AdresseBelgeBest>().ToArray();
+
+            if (!string.IsNullOrEmpty(resultat.Next) || correspondances.Length > 1)
+                return new(StatutConfirmationAdresse.Ambigue, candidats);
+
+            if (correspondances.Length == 0) return new(StatutConfirmationAdresse.Introuvable, []);
+            if (candidats.Length == 0) return new(StatutConfirmationAdresse.ServiceIndisponible, []);
+
+            return new(candidats[0].Coordonnees is null ? StatutConfirmationAdresse.CoordonneesIndisponibles
+                : StatutConfirmationAdresse.Confirmee, candidats);
+        }
+        catch (Exception exception) when (exception is HttpRequestException or JsonException
+            || exception is OperationCanceledException && !cancellationToken.IsCancellationRequested)
+        {
+            return new(StatutConfirmationAdresse.ServiceIndisponible, []);
+        }
+    }
+
+    private async Task<AddressSearchResponse> RechercherAsync(
+        AdresseRecherche recherche, bool premierPointDuBatiment, CancellationToken cancellationToken)
+    {
         string uri = QueryHelpers.AddQueryString("addresses", new Dictionary<string, string?>
         {
-            ["postCode"] = postalCode,
-            ["streetName"] = rue.Trim(),
-            ["houseNumber"] = houseNumber,
-            ["boxNumber"] = boxNumber,
-            ["firstOfBuilding"] = boxNumber is null ? "true" : null,
+            ["postCode"] = recherche.CodePostal,
+            ["streetName"] = recherche.Rue,
+            ["houseNumber"] = recherche.Numero,
+            ["boxNumber"] = recherche.Boite,
+            ["firstOfBuilding"] = premierPointDuBatiment && recherche.Boite is null ? "true" : null,
             ["status"] = "current"
         });
 
@@ -42,25 +81,59 @@ public sealed class BestAddressGeocoder(HttpClient httpClient)
             throw new JsonException("La réponse BeSt Address ne contient pas de liste d’adresses.");
         }
 
-        if (!string.IsNullOrEmpty(result.Next)
-            || result.Items is not [{ Status: "current" } match]
-            || match.HasPostalInfo?.PostCode != postalCode
-            || !string.Equals(match.HouseNumber, houseNumber, StringComparison.OrdinalIgnoreCase)
-            || (boxNumber is not null && !string.Equals(match.BoxNumber, boxNumber, StringComparison.OrdinalIgnoreCase))
-            || match.AddressPosition?.Wgs84 is not { Lat: double latitude, Long: double longitude }
-            || latitude is not (>= -90 and <= 90)
-            || longitude is not (>= -180 and <= 180))
-        {
-            return null;
-        }
-
-        return new BuildingCoordinates(latitude, longitude);
+        return result;
     }
 
-    private sealed record AddressSearchResponse(Address?[]? Items, string? Next);
-    private sealed record Address(
-        string? Status, string? HouseNumber, string? BoxNumber, PostalInfo? HasPostalInfo, AddressPosition? AddressPosition);
-    private sealed record PostalInfo(string? PostCode);
+    private sealed record AdresseRecherche(string Rue, string Numero, string CodePostal, string? Boite)
+    {
+        public static AdresseRecherche? Creer(string? rue, string? numero, string? codePostal, string? boite)
+        {
+            if (string.IsNullOrWhiteSpace(rue) || string.IsNullOrWhiteSpace(numero)
+                || string.IsNullOrWhiteSpace(codePostal) || rue.Contains('*')) return null;
+
+            return new(rue.Trim(), numero.Trim(), codePostal.Trim(),
+                string.IsNullOrWhiteSpace(boite) ? null : boite.Trim());
+        }
+
+        public bool Correspond(Adresse adresse) => adresse.Status == "current"
+            && adresse.HasPostalInfo?.PostCode == CodePostal
+            && string.Equals(adresse.HouseNumber, Numero, StringComparison.OrdinalIgnoreCase)
+            && (Boite is null || string.Equals(adresse.BoxNumber, Boite, StringComparison.OrdinalIgnoreCase));
+    }
+
+    private sealed record AddressSearchResponse(Adresse?[]? Items, string? Next);
+    private sealed record Adresse(
+        string? Id, string? Status, string? HouseNumber, string? BoxNumber, PostalInfo? HasPostalInfo,
+        EntiteNommee? HasStreetName, EntiteNommee? HasMunicipality, EntiteNommee? HasPartOfMunicipality,
+        AddressPosition? AddressPosition)
+    {
+        public BuildingCoordinates? LireCoordonnees() => AddressPosition?.Wgs84 is
+            { Lat: double latitude and >= -90 and <= 90, Long: double longitude and >= -180 and <= 180 }
+            ? new(latitude, longitude) : null;
+
+        public AdresseBelgeBest? LireAdresse(string langue)
+        {
+            string? rue = HasStreetName?.Name?.Lire(langue);
+            string? commune = HasMunicipality?.Name?.Lire(langue);
+            string? localite = HasPartOfMunicipality?.Name?.Lire(langue) ?? HasPostalInfo?.Name?.Lire(langue) ?? commune;
+            if (string.IsNullOrWhiteSpace(Id) || string.IsNullOrWhiteSpace(HouseNumber)
+                || HasPostalInfo?.PostCode is not { } codePostal || rue is null || localite is null)
+                return null;
+
+            return new(Id, rue, HouseNumber, BoxNumber, codePostal, localite, commune, LireCoordonnees());
+        }
+    }
+
+    private sealed record PostalInfo(string? PostCode, NomMultilingue? Name);
+    private sealed record EntiteNommee(NomMultilingue? Name);
+    private sealed record NomMultilingue(string? Fr, string? Nl, string? De)
+    {
+        public string? Lire(string langue)
+        {
+            string? prefere = langue.ToLowerInvariant() switch { "nl" => Nl, "de" => De, _ => Fr };
+            return new[] { prefere, Fr, Nl, De }.FirstOrDefault(nom => !string.IsNullOrWhiteSpace(nom));
+        }
+    }
     private sealed record AddressPosition(Wgs84Position? Wgs84);
     private sealed record Wgs84Position(double? Lat, double? Long);
 }

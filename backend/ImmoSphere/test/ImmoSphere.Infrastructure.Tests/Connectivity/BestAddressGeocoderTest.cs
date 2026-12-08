@@ -18,8 +18,77 @@ public sealed class BestAddressGeocoderTest
         {"status":"current","houseNumber":"10","boxNumber":"2A","hasPostalInfo":{"postCode":"5380"},
         "addressPosition":{"wgs84":{"lat":50.53674370062747,"long":4.96914489035885}}}
         """;
+    private const string AdresseOfficielle = """
+        {"id":"geodata.wallonie.be/id/Address/123/1","status":"current","houseNumber":"10",
+        "hasStreetName":{"name":{"fr":"Rue du Trou du Sart"}},
+        "hasMunicipality":{"name":{"fr":"Fernelmont"}},
+        "hasPostalInfo":{"postCode":"5380","name":{"fr":"Fernelmont"}},
+        "hasPartOfMunicipality":{"name":{"fr":"Bierwart"}},
+        "addressPosition":{"wgs84":{"lat":50.53674370062747,"long":4.96914489035885}}}
+        """;
 
     public TestContext TestContext { get; set; } = null!;
+
+    [TestMethod]
+    public async Task ConfirmeLesChampsOfficielsEtLesCoordonnees()
+    {
+        using var handler = new BestAddressHandler(ResponseWith(AdresseOfficielle));
+        using var http = CreateHttpClient(handler);
+
+        var resultat = await ConfirmerAsync(http);
+
+        Assert.AreEqual(StatutConfirmationAdresse.Confirmee, resultat.Statut);
+        Assert.AreEqual(new AdresseBelgeBest("geodata.wallonie.be/id/Address/123/1", "Rue du Trou du Sart",
+            "10", null, "5380", "Bierwart", "Fernelmont", new BuildingCoordinates(50.53674370062747, 4.96914489035885)),
+            resultat.AdresseConfirmee);
+        Assert.IsFalse(QueryHelpers.ParseQuery(handler.RequestUri!.Query).ContainsKey("firstOfBuilding"));
+    }
+
+    [TestMethod]
+    public async Task RetourneLesBoitesAmbiguesSansConfirmerUneAdresse()
+    {
+        string autreAdresse = AdresseOfficielle.Replace("/123/1", "/456/1", StringComparison.Ordinal)
+            .Replace("\"houseNumber\":\"10\"", "\"houseNumber\":\"10\",\"boxNumber\":\"2A\"", StringComparison.Ordinal);
+        using var handler = new BestAddressHandler(ResponseWith(AdresseOfficielle + "," + autreAdresse));
+        using var http = CreateHttpClient(handler);
+
+        var resultat = await ConfirmerAsync(http);
+
+        Assert.AreEqual(StatutConfirmationAdresse.Ambigue, resultat.Statut);
+        Assert.IsNull(resultat.AdresseConfirmee);
+        CollectionAssert.AreEqual(new string?[] { null, "2A" }, resultat.Correspondances.Select(a => a.Boite).ToArray());
+    }
+
+    [TestMethod]
+    public async Task DistingueAdresseAbsenteServiceIndisponibleEtCoordonneesManquantes()
+    {
+        using var vide = new BestAddressHandler(ResponseWith(""));
+        using var panne = new BestAddressHandler("", HttpStatusCode.ServiceUnavailable);
+        using var sansCoordonnees = new BestAddressHandler(ResponseWith(AdresseOfficielle.Replace(
+            "50.53674370062747", "null", StringComparison.Ordinal)));
+        using var httpVide = CreateHttpClient(vide);
+        using var httpPanne = CreateHttpClient(panne);
+        using var httpSansCoordonnees = CreateHttpClient(sansCoordonnees);
+
+        Assert.AreEqual(StatutConfirmationAdresse.Introuvable, (await ConfirmerAsync(httpVide)).Statut);
+        Assert.AreEqual(StatutConfirmationAdresse.ServiceIndisponible, (await ConfirmerAsync(httpPanne)).Statut);
+        var resultat = await ConfirmerAsync(httpSansCoordonnees);
+        Assert.AreEqual(StatutConfirmationAdresse.CoordonneesIndisponibles, resultat.Statut);
+        Assert.IsNull(resultat.AdresseConfirmee);
+        Assert.AreEqual("geodata.wallonie.be/id/Address/123/1", resultat.Correspondances.Single().IdentifiantBest);
+    }
+
+    [TestMethod]
+    public async Task UnePageSupplementaireEmpecheLaConfirmationAutomatique()
+    {
+        using var handler = new BestAddressHandler($$"""{"items":[{{AdresseOfficielle}}],"next":"addresses?page=2"}""");
+        using var http = CreateHttpClient(handler);
+
+        var resultat = await ConfirmerAsync(http);
+
+        Assert.AreEqual(StatutConfirmationAdresse.Ambigue, resultat.Statut);
+        Assert.IsNull(resultat.AdresseConfirmee);
+    }
 
     [TestMethod]
     public async Task RetourneLesCoordonneesWgs84DuBatiment()
@@ -122,6 +191,10 @@ public sealed class BestAddressGeocoderTest
 
         await Assert.ThrowsExactlyAsync<JsonException>(() => GeocodeAsync(http));
     }
+
+    private Task<ResultatConfirmationAdresse> ConfirmerAsync(HttpClient http) =>
+        new BestAddressGeocoder(http).ConfirmerAdresseAsync("Rue du Trou du Sart", "10", "5380",
+            cancellationToken: TestContext.CancellationTokenSource.Token);
 
     private Task<BuildingCoordinates?> GeocodeAsync(
         HttpClient http, string? numero = "10", string codePostal = "5380", string? boite = null) =>
