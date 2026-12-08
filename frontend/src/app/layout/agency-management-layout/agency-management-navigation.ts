@@ -33,7 +33,22 @@ export const AGENCY_MANAGEMENT_SECTIONS: readonly ManagementSidebarSection[] = [
     titleKey: 'agencyManagement.navigation.account',
     links: [
       { id: 'subscription', labelKey: 'agencyManagement.navigation.subscription', route: `${AGENCY_MANAGEMENT_ROOT}/subscription`, iconSrc: `${ICONS}/nav-subscription.svg` },
-      { id: 'profile', labelKey: 'agencyManagement.navigation.profile', route: '/account/profile', iconSrc: `${ICONS}/nav-profile.svg` },
+      { id: 'profile', labelKey: 'agencyManagement.navigation.profile', route: `${AGENCY_MANAGEMENT_ROOT}/profile`, iconSrc: `${ICONS}/nav-profile.svg` },
     ],
   },
 ];
+
+/** Seules entrées ouvertes à l'agent simple : les autres pages de l'espace sont réservées au gestionnaire. */
+const AGENT_LINK_IDS: ReadonlySet<string> = new Set(['profile']);
+
+/** Menu selon le rôle : complet pour le gestionnaire, réduit à « Mon profil » pour l'agent simple. */
+export function agencyNavigationFor(isManager: boolean): readonly ManagementSidebarSection[] {
+  if (isManager) {
+    return AGENCY_MANAGEMENT_SECTIONS;
+  }
+
+  return AGENCY_MANAGEMENT_SECTIONS.map((section) => ({
+    ...section,
+    links: section.links.filter((link) => AGENT_LINK_IDS.has(link.id)),
+  })).filter((section) => section.links.length > 0);
+}
