@@ -54,10 +54,13 @@ export class AgencyManagementLayoutComponent {
 
   /**
    * Carte de l'agence en tête du menu : logo (sinon carré gris sans texte), nom, « Espace de gestion », rôle.
-   * Le profil complet de l'agence (gestionnaire) prime, pour refléter tout de suite une modification du nom ou du logo.
+   * Le profil complet de l'agence (gestionnaire) prime s'il s'agit bien de son agence, pour refléter tout de suite
+   * une modification du nom ou du logo ; il n'est jamais repris d'un autre compte.
    */
   readonly agencyCard = computed<ManagementSidebarProfile>(() => {
-    const agency = this.store.profile() ?? this.memberStore.member()?.agency;
+    const memberAgency = this.memberStore.member()?.agency;
+    const profile = this.store.profile();
+    const agency = profile && profile.id === memberAgency?.id ? profile : memberAgency;
     return {
       name: agency?.name ?? '',
       subtitleKey: 'management.sidebar.managementArea',
