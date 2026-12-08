@@ -4,6 +4,7 @@ import { Router, RouterOutlet } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { AuthSessionService } from '../../features/auth/data-access/auth-session.service';
+import { AgencyMemberStore } from '../../features/agency-management/data-access/agency-member.store';
 import { AgencyProfileStore } from '../../features/agency-management/data-access/agency-profile.store';
 import { resolveApiImageUrl } from '../../shared/properties/mappers/property-search.mapper';
 import { AlertComponent } from '../../shared/ui/alert/alert.component';
@@ -15,11 +16,11 @@ import type {
   ManagementSidebarProfile,
   ManagementSidebarSection,
 } from '../management/models/management-sidebar.model';
-import { AGENCY_MANAGEMENT_SECTIONS } from './agency-management-navigation';
+import { agencyNavigationFor } from './agency-management-navigation';
 
 /**
  * Espace de gestion de l'agence (UC26) : barre du haut, menu latéral et pied de page partagés.
- * L'accès est contrôlé par `agencyManagerGuard`, qui a déjà chargé le profil de l'agence.
+ * L'accès est contrôlé par `agencyMemberGuard`, qui a déjà chargé l'agent et son agence ; le menu dépend de son rôle.
  */
 @Component({
   selector: 'app-agency-management-layout',
@@ -41,8 +42,9 @@ export class AgencyManagementLayoutComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly session = inject(AuthSessionService);
   private readonly store = inject(AgencyProfileStore);
+  private readonly memberStore = inject(AgencyMemberStore);
 
-  readonly sections: readonly ManagementSidebarSection[] = AGENCY_MANAGEMENT_SECTIONS;
+  readonly sections = computed<readonly ManagementSidebarSection[]>(() => agencyNavigationFor(this.memberStore.isManager()));
 
   readonly sidebarOpen = signal(false);
   readonly logoutPending = signal(false);
@@ -50,14 +52,20 @@ export class AgencyManagementLayoutComponent {
 
   readonly userName = computed(() => this.session.displayName() ?? this.session.user()?.email ?? '');
 
-  /** Carte de l'agence en tête du menu : logo (sinon carré gris sans texte), nom, « Espace de gestion », rôle. */
+  /**
+   * Carte de l'agence en tête du menu : logo (sinon carré gris sans texte), nom, « Espace de gestion », rôle.
+   * Le profil complet de l'agence (gestionnaire) prime s'il s'agit bien de son agence, pour refléter tout de suite
+   * une modification du nom ou du logo ; il n'est jamais repris d'un autre compte.
+   */
   readonly agencyCard = computed<ManagementSidebarProfile>(() => {
+    const memberAgency = this.memberStore.member()?.agency;
     const profile = this.store.profile();
+    const agency = profile && profile.id === memberAgency?.id ? profile : memberAgency;
     return {
-      name: profile?.name ?? '',
+      name: agency?.name ?? '',
       subtitleKey: 'management.sidebar.managementArea',
-      roleKey: 'management.roles.agencyManager',
-      imageSrc: resolveApiImageUrl(profile?.logoUrl ?? null) ?? undefined,
+      roleKey: this.memberStore.isManager() ? 'management.roles.agencyManager' : 'management.roles.agencyAgent',
+      imageSrc: resolveApiImageUrl(agency?.logoUrl ?? null) ?? undefined,
       avatarShape: 'square',
       avatarInitials: '',
     };
@@ -87,6 +95,7 @@ export class AgencyManagementLayoutComponent {
       .subscribe({
         next: () => {
           this.store.clear();
+          this.memberStore.clear();
           this.closeSidebar();
           void this.router.navigate(['/']);
         },

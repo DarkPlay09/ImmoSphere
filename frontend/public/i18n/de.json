@@ -1315,7 +1315,8 @@
       "realEstateAgent": "Immobilienmakler",
       "notary": "Notar",
       "owner": "Privateigentümer",
-      "client": "Kunde"
+      "client": "Kunde",
+      "agencyAgent": "Makler"
     },
     "header": {
       "openMenu": "Navigationsmenü öffnen",
@@ -2659,6 +2660,73 @@
           "description": "Von den Maklern Ihrer Agentur erstellte Anzeigen erscheinen hier."
         },
         "more": "Weitere Aktionen für „{{title}}“"
+      }
+    },
+    "myProfile": {
+      "title": "Mein Profil",
+      "description": "Verwalten Sie Ihre persönlichen Daten und die Sicherheit Ihres Kontos.",
+      "saved": "Ihre Änderungen wurden gespeichert.",
+      "banner": {
+        "ipi": "IPI {{number}}",
+        "activeListings": "Aktive Anzeigen",
+        "visitsThisMonth": "Besichtigungen diesen Monat",
+        "rating": "Kundenbewertung",
+        "ratingValue": "{{rating}} von 5, {{count}} Bewertungen",
+        "noRating": "Noch keine Bewertung"
+      },
+      "personal": {
+        "title": "Persönliche Daten",
+        "subtitle": "Berufliche Kontaktdaten und Direktkontakt",
+        "verified": "Bestätigt",
+        "emailHint": "An diese Adresse gehen Ihre Terminbenachrichtigungen. Sie kann hier nicht geändert werden.",
+        "languageHint": "Gilt für die Anzeige der Website in diesem Browser."
+      },
+      "fields": {
+        "givenName": "Vorname",
+        "name": "Nachname",
+        "email": "Berufliche E-Mail-Adresse",
+        "phone": "Direkte Telefonnummer",
+        "language": "Bevorzugte Sprache der Oberfläche"
+      },
+      "security": {
+        "title": "Kontosicherheit",
+        "subtitle": "Schutz des Zugangs zu Ihrem Konto",
+        "currentPassword": "Aktuelles Passwort",
+        "newPassword": "Neues Passwort",
+        "confirmation": "Neues Passwort bestätigen",
+        "newPasswordPlaceholder": "Mindestens 8 Zeichen",
+        "confirmationPlaceholder": "Neues Passwort erneut eingeben",
+        "showPassword": "Passwort anzeigen: {{field}}",
+        "rules": {
+          "minLength": "Mind. 8 Zeichen",
+          "uppercase": "1 Großbuchstabe",
+          "lowercase": "1 Kleinbuchstabe",
+          "digit": "1 Ziffer",
+          "special": "1 Sonderzeichen"
+        },
+        "ruleMet": "Regel erfüllt",
+        "ruleMissing": "Regel nicht erfüllt"
+      },
+      "saveBar": {
+        "label": "Profil speichern",
+        "unsaved": "Nicht gespeicherte Änderungen",
+        "cancel": "Abbrechen",
+        "save": "Änderungen speichern",
+        "saving": "Wird gespeichert…"
+      },
+      "errors": {
+        "required": "Dieses Feld ist erforderlich.",
+        "phone": "Geben Sie eine Nummer mit 8 bis 15 Ziffern ein, zum Beispiel +32 4 220 58 70.",
+        "passwordRules": "Das Passwort erfüllt nicht alle unten stehenden Regeln.",
+        "passwordMismatch": "Die beiden Passwörter stimmen nicht überein.",
+        "currentPasswordIncorrect": "Das aktuelle Passwort ist falsch.",
+        "passwordNotChanged": "Das Passwort wurde nicht geändert: Prüfen Sie die markierten Felder.",
+        "form": "Einige Angaben fehlen oder sind falsch: Korrigieren Sie die markierten Felder.",
+        "invalid": "Die Angaben wurden abgelehnt. Prüfen Sie sie und versuchen Sie es erneut.",
+        "session": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an, um Ihre Änderungen zu speichern.",
+        "tooManyAttempts": "Zu viele Versuche. Versuchen Sie es in einigen Minuten erneut.",
+        "network": "Der Server ist nicht erreichbar. Ihre Eingaben bleiben erhalten: Versuchen Sie es erneut.",
+        "server": "Das Speichern ist fehlgeschlagen. Ihre Eingaben bleiben erhalten: Versuchen Sie es erneut."
       }
     }
   },

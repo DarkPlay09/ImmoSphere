@@ -1315,7 +1315,8 @@
       "realEstateAgent": "Real estate agent",
       "notary": "Notary",
       "owner": "Private owner",
-      "client": "Client"
+      "client": "Client",
+      "agencyAgent": "Agent"
     },
     "header": {
       "openMenu": "Open navigation menu",
@@ -2659,6 +2660,73 @@
           "description": "Listings created by your agency’s agents will appear here."
         },
         "more": "More actions for \"{{title}}\""
+      }
+    },
+    "myProfile": {
+      "title": "My profile",
+      "description": "Manage your personal information and account security.",
+      "saved": "Your changes have been saved.",
+      "banner": {
+        "ipi": "IPI {{number}}",
+        "activeListings": "Active listings",
+        "visitsThisMonth": "Visits this month",
+        "rating": "Client rating",
+        "ratingValue": "{{rating}} out of 5, {{count}} reviews",
+        "noRating": "No rated review yet"
+      },
+      "personal": {
+        "title": "Personal information",
+        "subtitle": "Professional details and direct contact",
+        "verified": "Verified",
+        "emailHint": "This address receives your appointment alerts. It cannot be changed here.",
+        "languageHint": "Applied to the website display in this browser."
+      },
+      "fields": {
+        "givenName": "First name",
+        "name": "Last name",
+        "email": "Professional email address",
+        "phone": "Direct phone",
+        "language": "Preferred interface language"
+      },
+      "security": {
+        "title": "Account security",
+        "subtitle": "Protection of access to your account",
+        "currentPassword": "Current password",
+        "newPassword": "New password",
+        "confirmation": "Confirm the new password",
+        "newPasswordPlaceholder": "At least 8 characters",
+        "confirmationPlaceholder": "Retype the new password",
+        "showPassword": "Show password: {{field}}",
+        "rules": {
+          "minLength": "8 characters min.",
+          "uppercase": "1 uppercase letter",
+          "lowercase": "1 lowercase letter",
+          "digit": "1 digit",
+          "special": "1 special character"
+        },
+        "ruleMet": "rule met",
+        "ruleMissing": "rule not met"
+      },
+      "saveBar": {
+        "label": "Profile saving",
+        "unsaved": "Unsaved changes",
+        "cancel": "Cancel",
+        "save": "Save changes",
+        "saving": "Saving…"
+      },
+      "errors": {
+        "required": "This field is required.",
+        "phone": "Enter a number with 8 to 15 digits, for example +32 4 220 58 70.",
+        "passwordRules": "The password does not meet all the rules below.",
+        "passwordMismatch": "The two passwords do not match.",
+        "currentPasswordIncorrect": "The current password is incorrect.",
+        "passwordNotChanged": "The password was not changed: check the highlighted fields.",
+        "form": "Some information is missing or incorrect: fix the highlighted fields.",
+        "invalid": "The information was rejected. Check it and try again.",
+        "session": "Your session has expired. Log in again to save your changes.",
+        "tooManyAttempts": "Too many attempts. Try again in a few minutes.",
+        "network": "The server cannot be reached. Your entries are kept: try again.",
+        "server": "Saving failed. Your entries are kept: try again."
       }
     }
   },

@@ -1,0 +1,177 @@
+@use '../../styles/agency-form' as form;
+
+:host {
+  display: block;
+}
+
+// Bandeau de la maquette 336:6774 : couverture violette de 128 px, avatar de 112 px qui la chevauche,
+// chiffres dans une carte blanche à droite. Sous 900 px, tout s'empile.
+.agency-profile-banner {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: form.$card-shadow;
+
+  &__cover {
+    height: 128px;
+    background: linear-gradient(120deg, form.$primary 0%, form.$primary-container 100%);
+  }
+
+  &__body {
+    display: flex;
+    gap: 24px;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 24px 24px;
+  }
+
+  &__identity {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    min-width: 0;
+  }
+
+  &__avatar {
+    --avatar-size: 112px;
+    --avatar-font-size: 40px;
+
+    margin-top: -56px;
+    border: 4px solid #ffffff;
+    border-radius: 9999px;
+    box-shadow: 0 2px 8px rgba(42, 19, 42, 0.18);
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding-bottom: 4px;
+  }
+
+  &__heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__name {
+    margin: 0;
+    color: form.$text;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+    overflow-wrap: anywhere;
+  }
+
+  &__role {
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: form.$chip-background;
+    color: form.$chip-text;
+    @include form.caption;
+  }
+
+  &__agency {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__meta {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  &__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: #d3c2cd;
+  }
+
+  &__stats {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: repeat(3, minmax(96px, 1fr));
+    margin: -40px 0 0;
+    padding: 12px 0;
+    border-radius: 12px;
+    background: form.$field-background;
+    box-shadow: form.$card-shadow;
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    padding: 0 16px;
+    text-align: center;
+
+    & + & {
+      border-left: 1px solid #e4dfe9;
+    }
+
+    dt {
+      @include form.caption;
+    }
+
+    dd {
+      margin: 0;
+      color: form.$primary;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 32px;
+
+      small {
+        color: form.$text-muted;
+        font-size: 12px;
+        font-weight: 600;
+      }
+    }
+  }
+
+  &__sr-only {
+    @include form.visually-hidden;
+  }
+
+  @media (max-width: 900px) {
+    &__body {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0 16px 16px;
+    }
+
+    &__identity {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &__stats {
+      margin: 0;
+    }
+
+    &__stat {
+      padding: 0 8px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    &__stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    &__stat dd {
+      font-size: 20px;
+    }
+  }
+}

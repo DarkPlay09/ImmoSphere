@@ -1,0 +1,125 @@
+<section class="profile-card" aria-labelledby="agency-profile-personal-title" [formGroup]="form()">
+  <header class="profile-card__header">
+    <span class="profile-card__icon material-symbols-outlined" aria-hidden="true">badge</span>
+    <div>
+      <h2 class="profile-card__title" id="agency-profile-personal-title">
+        {{ 'agencyManagement.myProfile.personal.title' | translate }}
+      </h2>
+      <p class="profile-card__subtitle">
+        {{ 'agencyManagement.myProfile.personal.subtitle' | translate }}
+      </p>
+    </div>
+  </header>
+
+  <div class="profile-card__grid">
+    <div class="profile-card__field">
+      <label for="agency-profile-given-name">{{
+        'agencyManagement.myProfile.fields.givenName' | translate
+      }}</label>
+      <input
+        id="agency-profile-given-name"
+        type="text"
+        formControlName="givenName"
+        autocomplete="given-name"
+        required
+        [attr.aria-invalid]="errorKey('givenName') !== null"
+        [attr.aria-describedby]="errorKey('givenName') ? 'agency-profile-given-name-error' : null"
+      />
+      @if (errorKey('givenName'); as key) {
+        <span class="profile-card__error" id="agency-profile-given-name-error">{{
+          key | translate
+        }}</span>
+      }
+    </div>
+
+    <div class="profile-card__field">
+      <label for="agency-profile-name">{{
+        'agencyManagement.myProfile.fields.name' | translate
+      }}</label>
+      <input
+        id="agency-profile-name"
+        type="text"
+        formControlName="name"
+        autocomplete="family-name"
+        required
+        [attr.aria-invalid]="errorKey('name') !== null"
+        [attr.aria-describedby]="errorKey('name') ? 'agency-profile-name-error' : null"
+      />
+      @if (errorKey('name'); as key) {
+        <span class="profile-card__error" id="agency-profile-name-error">{{
+          key | translate
+        }}</span>
+      }
+    </div>
+
+    <div class="profile-card__field profile-card__field--wide">
+      <div class="profile-card__label-row">
+        <label for="agency-profile-email">{{
+          'agencyManagement.myProfile.fields.email' | translate
+        }}</label>
+        @if (emailVerified()) {
+          <span class="profile-card__verified">
+            <img src="icons/agency-management/verified.svg" alt="" width="14" height="14" />
+            {{ 'agencyManagement.myProfile.personal.verified' | translate }}
+          </span>
+        }
+      </div>
+      <div class="profile-card__icon-field">
+        <img src="icons/agency-management/mail.svg" alt="" width="16" height="16" />
+        <input
+          id="agency-profile-email"
+          type="email"
+          readonly
+          autocomplete="email"
+          aria-describedby="agency-profile-email-hint"
+          [value]="email()"
+        />
+      </div>
+      <span class="profile-card__hint" id="agency-profile-email-hint">
+        {{ 'agencyManagement.myProfile.personal.emailHint' | translate }}
+      </span>
+    </div>
+
+    <div class="profile-card__field profile-card__field--wide">
+      <label for="agency-profile-phone">{{
+        'agencyManagement.myProfile.fields.phone' | translate
+      }}</label>
+      <div class="profile-card__icon-field">
+        <img src="icons/agency-management/phone.svg" alt="" width="16" height="16" />
+        <input
+          id="agency-profile-phone"
+          type="tel"
+          formControlName="phoneNumber"
+          autocomplete="tel"
+          placeholder="+32 4 220 58 70"
+          [attr.aria-invalid]="errorKey('phoneNumber') !== null"
+          [attr.aria-describedby]="errorKey('phoneNumber') ? 'agency-profile-phone-error' : null"
+        />
+      </div>
+      @if (errorKey('phoneNumber'); as key) {
+        <span class="profile-card__error" id="agency-profile-phone-error">{{
+          key | translate
+        }}</span>
+      }
+    </div>
+
+    <div class="profile-card__field profile-card__field--wide">
+      <label for="agency-profile-language">{{
+        'agencyManagement.myProfile.fields.language' | translate
+      }}</label>
+      <select
+        id="agency-profile-language"
+        class="profile-card__select"
+        formControlName="language"
+        aria-describedby="agency-profile-language-hint"
+      >
+        @for (language of languages; track language.code) {
+          <option [value]="language.code" [attr.lang]="language.code">{{ language.label }}</option>
+        }
+      </select>
+      <span class="profile-card__hint" id="agency-profile-language-hint">
+        {{ 'agencyManagement.myProfile.personal.languageHint' | translate }}
+      </span>
+    </div>
+  </div>
+</section>

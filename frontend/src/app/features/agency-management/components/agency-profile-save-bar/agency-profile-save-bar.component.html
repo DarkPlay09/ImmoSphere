@@ -1,0 +1,34 @@
+<div
+  class="agency-profile-save-bar"
+  role="region"
+  [attr.aria-label]="'agencyManagement.myProfile.saveBar.label' | translate"
+>
+  <p class="agency-profile-save-bar__status">
+    <span class="material-symbols-outlined" aria-hidden="true">cloud_upload</span>
+    {{ 'agencyManagement.myProfile.saveBar.unsaved' | translate }}
+  </p>
+  <div class="agency-profile-save-bar__actions">
+    <button
+      type="button"
+      class="agency-profile-save-bar__button agency-profile-save-bar__button--secondary"
+      [disabled]="saving()"
+      (click)="cancelRequested.emit()"
+    >
+      {{ 'agencyManagement.myProfile.saveBar.cancel' | translate }}
+    </button>
+    <button
+      type="submit"
+      class="agency-profile-save-bar__button agency-profile-save-bar__button--primary"
+      [disabled]="saving()"
+      [attr.aria-busy]="saving()"
+    >
+      <img src="icons/agency-management/save.svg" alt="" width="14" height="14" />
+      {{
+        (saving()
+          ? 'agencyManagement.myProfile.saveBar.saving'
+          : 'agencyManagement.myProfile.saveBar.save'
+        ) | translate
+      }}
+    </button>
+  </div>
+</div>

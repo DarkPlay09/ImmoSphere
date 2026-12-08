@@ -1319,7 +1319,8 @@
       "realEstateAgent": "Agent immobilier",
       "notary": "Notaire",
       "owner": "Propriétaire particulier",
-      "client": "Client"
+      "client": "Client",
+      "agencyAgent": "Agent"
     },
     "header": {
       "openMenu": "Ouvrir le menu de navigation",
@@ -2663,6 +2664,73 @@
           "description": "Les annonces créées par les agents de votre agence apparaîtront ici."
         },
         "more": "Autres actions pour « {{title}} »"
+      }
+    },
+    "myProfile": {
+      "title": "Mon profil",
+      "description": "Gérez vos informations personnelles et la sécurité de votre compte.",
+      "saved": "Vos modifications ont été enregistrées.",
+      "banner": {
+        "ipi": "IPI {{number}}",
+        "activeListings": "Annonces actives",
+        "visitsThisMonth": "Visites ce mois",
+        "rating": "Note clients",
+        "ratingValue": "{{rating}} sur 5, {{count}} avis",
+        "noRating": "Aucun avis noté pour le moment"
+      },
+      "personal": {
+        "title": "Informations personnelles",
+        "subtitle": "Coordonnées professionnelles et contact direct",
+        "verified": "Vérifiée",
+        "emailHint": "Cette adresse reçoit vos alertes de rendez-vous. Elle ne peut pas être modifiée ici.",
+        "languageHint": "Appliquée à l’affichage du site dans ce navigateur."
+      },
+      "fields": {
+        "givenName": "Prénom",
+        "name": "Nom",
+        "email": "Adresse e-mail professionnelle",
+        "phone": "Téléphone direct",
+        "language": "Langue d’interface préférée"
+      },
+      "security": {
+        "title": "Sécurité du compte",
+        "subtitle": "Protection de l’accès à votre compte",
+        "currentPassword": "Mot de passe actuel",
+        "newPassword": "Nouveau mot de passe",
+        "confirmation": "Confirmer le nouveau mot de passe",
+        "newPasswordPlaceholder": "8 caractères minimum",
+        "confirmationPlaceholder": "Retapez le nouveau mot de passe",
+        "showPassword": "Afficher le mot de passe : {{field}}",
+        "rules": {
+          "minLength": "8 caractères min.",
+          "uppercase": "1 lettre majuscule",
+          "lowercase": "1 lettre minuscule",
+          "digit": "1 chiffre",
+          "special": "1 caractère spécial"
+        },
+        "ruleMet": "règle respectée",
+        "ruleMissing": "règle non respectée"
+      },
+      "saveBar": {
+        "label": "Enregistrement du profil",
+        "unsaved": "Modifications non enregistrées",
+        "cancel": "Annuler",
+        "save": "Enregistrer les modifications",
+        "saving": "Enregistrement…"
+      },
+      "errors": {
+        "required": "Ce champ est obligatoire.",
+        "phone": "Saisissez un numéro de 8 à 15 chiffres, par exemple +32 4 220 58 70.",
+        "passwordRules": "Le mot de passe ne respecte pas toutes les règles ci-dessous.",
+        "passwordMismatch": "Les deux mots de passe ne sont pas identiques.",
+        "currentPasswordIncorrect": "Le mot de passe actuel est incorrect.",
+        "passwordNotChanged": "Le mot de passe n’a pas été modifié : vérifiez les champs signalés.",
+        "form": "Certaines informations sont manquantes ou incorrectes : corrigez les champs signalés.",
+        "invalid": "Les informations ont été refusées. Vérifiez-les puis réessayez.",
+        "session": "Votre session a expiré. Reconnectez-vous pour enregistrer vos modifications.",
+        "tooManyAttempts": "Trop de tentatives. Réessayez dans quelques minutes.",
+        "network": "Le serveur est injoignable. Vos saisies sont conservées : réessayez.",
+        "server": "L’enregistrement a échoué. Vos saisies sont conservées : réessayez."
       }
     }
   },

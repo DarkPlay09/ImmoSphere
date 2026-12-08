@@ -1,0 +1,38 @@
+@if (member(); as agent) {
+  <form
+    class="agency-my-profile"
+    [formGroup]="form"
+    (ngSubmit)="save()"
+    (input)="clearFeedback()"
+    novalidate
+  >
+    <header class="agency-my-profile__intro">
+      <h1>{{ 'agencyManagement.myProfile.title' | translate }}</h1>
+      <p>{{ 'agencyManagement.myProfile.description' | translate }}</p>
+    </header>
+
+    <app-agency-profile-banner [member]="agent" />
+
+    <div class="agency-my-profile__columns">
+      <app-agency-profile-personal-section
+        [form]="personalForm"
+        [email]="agent.email"
+        [emailVerified]="agent.emailVerified"
+      />
+      <app-agency-profile-security-section [form]="passwordForm" [serverError]="passwordError()" />
+    </div>
+
+    <div class="agency-my-profile__feedback" aria-live="polite">
+      @if (savedFeedback()) {
+        <app-alert titleKey="agencyManagement.myProfile.saved" tone="success" />
+      }
+      @if (errorKey(); as key) {
+        <app-alert [titleKey]="key" tone="danger" />
+      }
+    </div>
+
+    @if (hasChanges()) {
+      <app-agency-profile-save-bar [saving]="saving()" (cancelRequested)="cancel()" />
+    }
+  </form>
+}
