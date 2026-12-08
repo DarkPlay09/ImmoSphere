@@ -10,7 +10,7 @@
     <ng-content select="[selectTrigger]">
       <span>{{ selectedOption()?.label ?? placeholder() }}</span>
     </ng-content>
-    <img src="icons/chevron-down.svg" alt="" />
+    <img [src]="iconSrc()" alt="" />
   </button>
 
   @if (isOpen()) {

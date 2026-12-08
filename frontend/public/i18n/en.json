@@ -2930,6 +2930,65 @@
         }
       }
     },
+    "cases": {
+      "description": "View your clients' property cases and access confidential documents associated with validated mandates.",
+      "unavailableTitle": "Data unavailable",
+      "unavailableDescription": "Cases will be displayed when the service becomes available.",
+      "errorTitle": "Unable to load cases",
+      "retry": "Try again",
+      "stats": {
+        "accessibleCases": "Accessible cases",
+        "associatedClients": "Associated clients",
+        "availableDocuments": "Available documents"
+      },
+      "search": {
+        "placeholder": "Search by reference, client name or municipality...",
+        "label": "Search for a case",
+        "reset": "Reset filters"
+      },
+      "transaction": {
+        "label": "Transaction:",
+        "all": "All",
+        "purchase": "Purchase",
+        "rental": "Rental",
+        "other": "Other"
+      },
+      "documentFilter": {
+        "label": "Documents:",
+        "all": "All",
+        "available": "With documents",
+        "empty": "Without documents"
+      },
+      "sort": {
+        "label": "Sort by:",
+        "recent": "Most recent",
+        "oldest": "Oldest",
+        "reference-asc": "Reference (A-Z)",
+        "reference-desc": "Reference (Z-A)"
+      },
+      "table": {
+        "title": "Property cases list",
+        "reference": "Case",
+        "client": "Client",
+        "property": "Property",
+        "transaction": "Transaction",
+        "documents": "Documents",
+        "actions": "Actions",
+        "documentSingle": "{{count}} file",
+        "documentMultiple": "{{count}} files",
+        "noDocuments": "No documents",
+        "open": "Open"
+      },
+      "empty": {
+        "title": "No accessible cases",
+        "description": "No property cases are currently associated with your office.",
+        "noResults": "No matching cases",
+        "noResultsDescription": "Change your search criteria or filters."
+      },
+      "pagination": {
+        "summary": "Showing {{first}} to {{last}} of {{total}} cases"
+      }
+    },
     "accessDenied": {
       "title": "Access denied",
       "forbidden": "You do not have the required permissions to access the notary area.",

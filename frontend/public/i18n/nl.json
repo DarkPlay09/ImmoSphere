@@ -2930,6 +2930,65 @@
         }
       }
     },
+    "cases": {
+      "description": "Bekijk de vastgoeddossiers van uw cliënten en raadpleeg vertrouwelijke documenten die aan gevalideerde mandaten zijn gekoppeld.",
+      "unavailableTitle": "Gegevens niet beschikbaar",
+      "unavailableDescription": "Dossiers worden weergegeven zodra de dienst beschikbaar is.",
+      "errorTitle": "Dossiers kunnen niet worden geladen",
+      "retry": "Opnieuw proberen",
+      "stats": {
+        "accessibleCases": "Toegankelijke dossiers",
+        "associatedClients": "Gekoppelde cliënten",
+        "availableDocuments": "Beschikbare documenten"
+      },
+      "search": {
+        "placeholder": "Zoek op referentie, cliëntnaam of gemeente...",
+        "label": "Een dossier zoeken",
+        "reset": "Filters wissen"
+      },
+      "transaction": {
+        "label": "Transactie:",
+        "all": "Alle",
+        "purchase": "Aankoop",
+        "rental": "Huur",
+        "other": "Andere"
+      },
+      "documentFilter": {
+        "label": "Documenten:",
+        "all": "Alle",
+        "available": "Met documenten",
+        "empty": "Zonder documenten"
+      },
+      "sort": {
+        "label": "Sorteren op:",
+        "recent": "Meest recente",
+        "oldest": "Oudste",
+        "reference-asc": "Referentie (A-Z)",
+        "reference-desc": "Referentie (Z-A)"
+      },
+      "table": {
+        "title": "Lijst met vastgoeddossiers",
+        "reference": "Dossier",
+        "client": "Cliënt",
+        "property": "Vastgoed",
+        "transaction": "Transactie",
+        "documents": "Documenten",
+        "actions": "Acties",
+        "documentSingle": "{{count}} bestand",
+        "documentMultiple": "{{count}} bestanden",
+        "noDocuments": "Geen documenten",
+        "open": "Openen"
+      },
+      "empty": {
+        "title": "Geen toegankelijke dossiers",
+        "description": "Er zijn momenteel geen vastgoeddossiers aan uw kantoor gekoppeld.",
+        "noResults": "Geen overeenkomende dossiers",
+        "noResultsDescription": "Wijzig uw zoekcriteria of filters."
+      },
+      "pagination": {
+        "summary": "Weergave van {{first}} tot {{last}} van {{total}} dossiers"
+      }
+    },
     "accessDenied": {
       "title": "Toegang geweigerd",
       "forbidden": "U beschikt niet over de vereiste rechten om toegang te krijgen tot de notarissenomgeving.",

@@ -9,6 +9,8 @@ import type { UiTone } from '../../../../shared/ui/ui-tone.model';
 
 import { normalizeNotarySearch } from '../../utils/notary-search.util';
 
+import { paginateNotaryItems } from '../../utils/notary-pagination.util';
+
 // ==========================================
 // CONFIGURATION
 // ==========================================
@@ -253,46 +255,15 @@ export function paginateNotaryClients(
 
   pageSize = NOTARY_CLIENTS_PAGE_SIZE,
 ): NotaryClientsPage {
-  const safePageSize =
-    Number.isFinite(pageSize) && pageSize >= 1 ? Math.floor(pageSize) : NOTARY_CLIENTS_PAGE_SIZE;
+  return paginateNotaryItems(
+    clients,
 
-  const totalItems = clients.length;
+    requestedPage,
 
-  const pageCount = Math.ceil(totalItems / safePageSize);
+    pageSize,
 
-  const normalizedPage = Number.isFinite(requestedPage)
-    ? Math.max(1, Math.floor(requestedPage))
-    : 1;
-
-  const page = Math.min(
-    normalizedPage,
-
-    Math.max(1, pageCount),
+    NOTARY_CLIENTS_PAGE_SIZE,
   );
-
-  const start = (page - 1) * safePageSize;
-
-  const items = clients.slice(
-    start,
-
-    start + safePageSize,
-  );
-
-  return {
-    items,
-
-    page,
-
-    pageSize: safePageSize,
-
-    pageCount,
-
-    totalItems,
-
-    firstItem: items.length > 0 ? start + 1 : 0,
-
-    lastItem: items.length > 0 ? start + items.length : 0,
-  };
 }
 
 // ==========================================

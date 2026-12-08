@@ -33,7 +33,7 @@ export const NOTARY_MANAGEMENT_SECTIONS: readonly ManagementSidebarSection[] = [
       {
         id: 'cases',
         labelKey: 'notaryManagement.navigation.cases',
-        route: null,
+        route: `${NOTARY_MANAGEMENT_ROOT}/cases`,
         iconSrc: `${ICONS}/nav-cases.svg`,
         exact: false,
       },

@@ -2934,6 +2934,65 @@
         }
       }
     },
+    "cases": {
+      "description": "Consultez les dossiers immobiliers de vos clients et accédez aux pièces confidentielles associées aux mandats validés.",
+      "unavailableTitle": "Données indisponibles",
+      "unavailableDescription": "Les dossiers seront affichés lorsque le service sera disponible.",
+      "errorTitle": "Impossible de charger les dossiers",
+      "retry": "Réessayer",
+      "stats": {
+        "accessibleCases": "Dossiers accessibles",
+        "associatedClients": "Clients associés",
+        "availableDocuments": "Documents disponibles"
+      },
+      "search": {
+        "placeholder": "Rechercher par référence, nom du client, commune...",
+        "label": "Rechercher un dossier",
+        "reset": "Réinitialiser les filtres"
+      },
+      "transaction": {
+        "label": "Transaction :",
+        "all": "Toutes",
+        "purchase": "Achat",
+        "rental": "Location",
+        "other": "Autre"
+      },
+      "documentFilter": {
+        "label": "Documents :",
+        "all": "Tous",
+        "available": "Avec documents",
+        "empty": "Sans document"
+      },
+      "sort": {
+        "label": "Trier par :",
+        "recent": "Plus récents",
+        "oldest": "Plus anciens",
+        "reference-asc": "Référence (A-Z)",
+        "reference-desc": "Référence (Z-A)"
+      },
+      "table": {
+        "title": "Liste des dossiers immobiliers",
+        "reference": "Dossier",
+        "client": "Client",
+        "property": "Bien immobilier",
+        "transaction": "Transaction",
+        "documents": "Documents",
+        "actions": "Actions",
+        "documentSingle": "{{count}} fichier",
+        "documentMultiple": "{{count}} fichiers",
+        "noDocuments": "Aucun document",
+        "open": "Ouvrir"
+      },
+      "empty": {
+        "title": "Aucun dossier accessible",
+        "description": "Aucun dossier immobilier n'est actuellement associé à votre étude.",
+        "noResults": "Aucun dossier correspondant",
+        "noResultsDescription": "Modifiez vos critères de recherche ou vos filtres."
+      },
+      "pagination": {
+        "summary": "Affichage de {{first}} à {{last}} sur {{total}} dossiers"
+      }
+    },
     "accessDenied": {
       "title": "Accès refusé",
       "forbidden": "Vous ne disposez pas des autorisations nécessaires pour accéder à l'espace notaire.",

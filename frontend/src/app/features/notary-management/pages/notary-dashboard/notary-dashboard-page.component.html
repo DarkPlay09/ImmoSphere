@@ -387,15 +387,14 @@
           </p>
         </div>
 
-        <button
-          type="button"
+        <a
           class="dashboard-link"
-          disabled
+          [routerLink]="casesRoute"
         >
           {{ keys + '.cases.viewAll' | translate }}
 
           <span aria-hidden="true">›</span>
-        </button>
+        </a>
       </header>
 
       <div class="dashboard-cases__table">

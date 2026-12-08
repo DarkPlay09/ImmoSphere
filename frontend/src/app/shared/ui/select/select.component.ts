@@ -30,6 +30,7 @@ export class SelectComponent<T extends string | number> {
   readonly label = input.required<string>();
   readonly placeholder = input('');
   readonly placement = input<'above' | 'below'>('below');
+  readonly iconSrc = input('icons/chevron-down.svg');
 
   readonly valueChange = output<T>();
   readonly isOpen = signal(false);

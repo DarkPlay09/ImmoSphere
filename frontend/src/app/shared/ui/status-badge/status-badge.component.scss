@@ -69,9 +69,15 @@
   }
 
   &[data-tone='warning'] {
-    background: #eae5cc;
+    background: var(
+      --status-badge-warning-background,
+      #e9e3ca
+    );
 
-    color: #716533;
+    color: var(
+      --status-badge-warning-color,
+      #514a35
+    );
   }
 
   &[data-tone='danger'] {

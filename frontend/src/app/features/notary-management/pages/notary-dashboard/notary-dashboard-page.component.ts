@@ -92,16 +92,16 @@ export class NotaryDashboardPageComponent {
   // NAVIGATION
   // ==========================================
 
-  readonly isPreview =
-    this.route.parent?.snapshot.data['preview'] === true;
+  readonly isPreview = this.route.parent?.snapshot.data['preview'] === true;
 
-  readonly requestsRoute = this.isPreview
-    ? '/__preview/notary/requests'
-    : '/notary/requests';
+  readonly requestsRoute = this.isPreview ? '/__preview/notary/requests' : '/notary/requests';
 
-  readonly clientsRoute = this.isPreview
-    ? '/__preview/notary/clients'
-    : '/notary/clients';
+  readonly clientsRoute = this.isPreview ? '/__preview/notary/clients' : '/notary/clients';
+
+  readonly casesRoute =
+    this.route.parent?.snapshot.data['preview'] === true
+      ? '/__preview/notary/cases'
+      : '/notary/cases';
 
   readonly keys = NOTARY_DASHBOARD_KEYS;
 

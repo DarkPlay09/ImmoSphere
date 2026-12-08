@@ -41,4 +41,14 @@ export const NOTARY_MANAGEMENT_CHILD_ROUTES: Routes = [
         (m) => m.NotaryClientDetailPageComponent,
       ),
   },
+  {
+    path: 'cases',
+
+    pathMatch: 'full',
+
+    loadComponent: () =>
+      import('./pages/notary-cases/notary-cases-page.component').then(
+        (m) => m.NotaryCasesPageComponent,
+      ),
+  },
 ];
