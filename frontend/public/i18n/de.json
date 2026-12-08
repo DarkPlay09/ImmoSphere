@@ -2845,6 +2845,52 @@
         "errorTitle": "Die Anfrage konnte nicht bearbeitet werden"
       }
     },
+    "clients": {
+      "description": "Sehen Sie die Ihrer Kanzlei zugeordneten Mandanten ein und greifen Sie unter Einhaltung der Berufsethik auf deren Immobilienakten zu.",
+      "unavailableTitle": "Daten nicht verfügbar",
+      "unavailableDescription": "Mandanten werden angezeigt, sobald der Dienst verfügbar ist.",
+      "errorTitle": "Mandanten konnten nicht geladen werden",
+      "stats": {
+        "associatedClients": "Zugeordnete Mandanten",
+        "associatedClientsDescription": "aktiv",
+        "accessibleCases": "Zugängliche Akten",
+        "accessibleCasesDescription": "laufende Akten",
+        "pendingRequests": "Offene Anfragen",
+        "pendingRequestsDescription": "zu prüfen"
+      },
+      "search": {
+        "placeholder": "Mandanten nach Name, E-Mail oder Gemeinde suchen...",
+        "label": "Mandanten suchen",
+        "reset": "Filter zurücksetzen"
+      },
+      "sort": {
+        "label": "Sortieren nach:",
+        "recent": "Neueste Zuordnung",
+        "oldest": "Älteste Zuordnung",
+        "nameAscending": "Name (A-Z)",
+        "nameDescending": "Name (Z-A)"
+      },
+      "table": {
+        "title": "Liste der zugeordneten Mandanten",
+        "client": "Mandant",
+        "contact": "Kontaktdaten",
+        "cases": "Zugeordnete Akten",
+        "associatedAt": "Zuordnungsdatum",
+        "actions": "Aktionen",
+        "caseCountSingle": "{{count}} zugeordnete Akte",
+        "caseCountMultiple": "{{count}} zugeordnete Akten",
+        "viewClient": "Mandant ansehen"
+      },
+      "empty": {
+        "title": "Keine zugeordneten Mandanten",
+        "description": "Ihrer Kanzlei sind derzeit keine Mandanten zugeordnet.",
+        "noResults": "Keine passenden Mandanten",
+        "noResultsDescription": "Ändern Sie Ihre Suchkriterien."
+      },
+      "pagination": {
+        "summary": "Anzeige von {{first}} bis {{last}} von {{total}} zugeordneten Mandanten"
+      }
+    },
     "accessDenied": {
       "title": "Zugriff verweigert",
       "forbidden": "Sie verfügen nicht über die erforderlichen Berechtigungen für den Notarbereich.",

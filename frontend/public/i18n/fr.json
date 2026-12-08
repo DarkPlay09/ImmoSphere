@@ -2849,6 +2849,52 @@
         "errorTitle": "Impossible de traiter la demande"
       }
     },
+    "clients": {
+      "description": "Consultez les clients associés à votre étude et accédez à leurs dossiers immobiliers en toute conformité déontologique.",
+      "unavailableTitle": "Données indisponibles",
+      "unavailableDescription": "Les clients seront affichés lorsque le service sera disponible.",
+      "errorTitle": "Impossible de charger les clients",
+      "stats": {
+        "associatedClients": "Clients associés",
+        "associatedClientsDescription": "actifs",
+        "accessibleCases": "Dossiers accessibles",
+        "accessibleCasesDescription": "dossiers en cours",
+        "pendingRequests": "Demandes en attente",
+        "pendingRequestsDescription": "à examiner"
+      },
+      "search": {
+        "placeholder": "Rechercher un client par nom, e-mail ou commune...",
+        "label": "Rechercher un client",
+        "reset": "Réinitialiser les filtres"
+      },
+      "sort": {
+        "label": "Trier par :",
+        "recent": "Association récente",
+        "oldest": "Association ancienne",
+        "nameAscending": "Nom (A-Z)",
+        "nameDescending": "Nom (Z-A)"
+      },
+      "table": {
+        "title": "Liste des clients associés",
+        "client": "Client",
+        "contact": "Coordonnées",
+        "cases": "Dossiers associés",
+        "associatedAt": "Date d'association",
+        "actions": "Actions",
+        "caseCountSingle": "{{count}} dossier associé",
+        "caseCountMultiple": "{{count}} dossiers associés",
+        "viewClient": "Voir le client"
+      },
+      "empty": {
+        "title": "Aucun client associé",
+        "description": "Aucun client n'est actuellement rattaché à votre étude.",
+        "noResults": "Aucun client correspondant",
+        "noResultsDescription": "Modifiez vos critères de recherche."
+      },
+      "pagination": {
+        "summary": "Affichage de {{first}} à {{last}} sur {{total}} clients rattachés"
+      }
+    },
     "accessDenied": {
       "title": "Accès refusé",
       "forbidden": "Vous ne disposez pas des autorisations nécessaires pour accéder à l'espace notaire.",

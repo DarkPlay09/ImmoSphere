@@ -1,0 +1,338 @@
+﻿:host {
+  display: block;
+
+  min-width: 0;
+
+  font-family: Manrope, Inter, sans-serif;
+}
+
+.notary-clients {
+  display: flex;
+
+  min-width: 0;
+
+  flex-direction: column;
+
+  gap: 24px;
+
+  &__stats {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+
+    --stat-card-label-transform: uppercase;
+  }
+
+  &__toolbar {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 16px;
+
+    border-radius: 12px;
+
+    background: var(--management-surface, #ffffff);
+
+    box-shadow: var(--management-shadow);
+  }
+
+  &__search {
+    width: 100%;
+    max-width: 448px;
+
+    min-width: 0;
+
+    --search-input-background: #f3eff7;
+  }
+
+  &__sort {
+    display: flex;
+
+    flex-shrink: 0;
+
+    align-items: center;
+
+    gap: 8px;
+
+    > span {
+      color: var(--management-muted, #4f434c);
+
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+  }
+
+  &__select {
+    min-width: 0;
+
+    border-radius: 8px;
+
+    background: #f3eff7;
+
+    --select-trigger-padding: 9px 16px;
+    --select-trigger-gap: 10px;
+    --select-trigger-color: #1b1b20;
+    --select-trigger-font: 600 13px / 18px Manrope, sans-serif;
+  }
+
+  &__table {
+    min-width: 0;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    background: var(--management-surface, #ffffff);
+
+    box-shadow: var(--management-shadow);
+
+    --data-table-min-width: 860px;
+  }
+
+  &__reset {
+    display: flex;
+
+    justify-content: center;
+
+    padding: 0 16px 20px;
+  }
+
+  &__pagination {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    padding: 16px 24px;
+
+    background: var(--management-background, #f3eff7);
+
+    app-pagination {
+      width: min(100%, 300px);
+
+      margin-left: auto;
+    }
+  }
+
+  &__summary {
+    margin: 0;
+
+    color: var(--management-muted, #4f434c);
+
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.stat-clients {
+  --stat-card-neutral-icon-background: #f0edf4;
+  --stat-card-neutral-icon-color: #521453;
+  --stat-card-summary-icon-width: 23.833px;
+  --stat-card-summary-icon-height: 17.333px;
+}
+
+.stat-cases {
+  --stat-card-warning-icon-background: #e9e3ca;
+  --stat-card-warning-icon-color: #514a35;
+  --stat-card-summary-icon-width: 21.667px;
+  --stat-card-summary-icon-height: 17.333px;
+}
+
+.stat-requests {
+  --stat-card-primary-icon-background: #ffd6f7;
+  --stat-card-primary-icon-color: #521453;
+  --stat-card-summary-value-color: #521453;
+  --stat-card-summary-icon-width: 19.5px;
+  --stat-card-summary-icon-height: 21.667px;
+}
+
+.client-identity {
+  display: flex;
+
+  min-width: 0;
+
+  align-items: center;
+
+  gap: 12px;
+
+  &__avatar {
+    flex-shrink: 0;
+
+    --avatar-background: #6c2d6b;
+    --avatar-color: #ffffff;
+    --avatar-size: 40px;
+    --avatar-font-size: 16px;
+  }
+
+  strong {
+    color: var(--management-text, #1b1b20);
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+
+    overflow-wrap: anywhere;
+  }
+}
+
+.client-contact {
+  display: flex;
+
+  min-width: 0;
+
+  flex-direction: column;
+
+  gap: 3px;
+
+  &__item {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: var(--management-text, #1b1b20);
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+
+    img {
+      display: block;
+
+      flex-shrink: 0;
+    }
+
+    span {
+      min-width: 0;
+
+      overflow-wrap: anywhere;
+    }
+
+    &--secondary {
+      color: var(--management-muted, #4f434c);
+
+      font-size: 12px;
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .notary-clients {
+    &__toolbar {
+      flex-wrap: wrap;
+    }
+
+    &__search {
+      flex: 1 1 280px;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .notary-clients {
+    &__stats {
+      grid-template-columns: minmax(0, 1fr);
+
+      gap: 12px;
+    }
+
+    &__toolbar {
+      flex-direction: column;
+
+      align-items: stretch;
+    }
+
+    &__search {
+      max-width: none;
+
+      flex: initial;
+    }
+
+    &__sort {
+      flex-wrap: wrap;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .notary-clients {
+    gap: 20px;
+
+    &__toolbar {
+      padding: 12px;
+
+      gap: 12px;
+    }
+
+    &__pagination {
+      flex-direction: column;
+
+      align-items: center;
+
+      gap: 12px;
+
+      padding: 16px;
+
+      app-pagination {
+        width: 100%;
+
+        margin-left: 0;
+      }
+    }
+
+    &__summary {
+      text-align: center;
+    }
+  }
+
+  .client-identity {
+    gap: 8px;
+
+    &__avatar {
+      --avatar-size: 36px;
+      --avatar-font-size: 14px;
+    }
+
+    strong {
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+}
+
+.client-cases {
+  --status-badge-neutral-background: #eeeaf0;
+  --status-badge-neutral-color: #1b1b20;
+  --status-badge-dot-color: #521453;
+}
+
+.client-cases-multiple {
+  --status-badge-primary-background: #521453;
+  --status-badge-primary-color: #ffffff;
+  --status-badge-dot-color: #ffffff;
+}
+
+.client-action {
+  --action-button-secondary-border: transparent;
+  --action-button-secondary-background: #eae7ee;
+  --action-button-secondary-color: #1b1b20;
+}

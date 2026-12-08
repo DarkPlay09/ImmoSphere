@@ -1,4 +1,4 @@
-﻿import type { ManagementSidebarSection } from '../management/models/management-sidebar.model';
+import type { ManagementSidebarSection } from '../management/models/management-sidebar.model';
 
 const ICONS = 'icons/notary-management';
 
@@ -26,7 +26,7 @@ export const NOTARY_MANAGEMENT_SECTIONS: readonly ManagementSidebarSection[] = [
       {
         id: 'clients',
         labelKey: 'notaryManagement.navigation.clients',
-        route: null,
+        route: `${NOTARY_MANAGEMENT_ROOT}/clients`,
         iconSrc: `${ICONS}/nav-clients.svg`,
         exact: false,
       },

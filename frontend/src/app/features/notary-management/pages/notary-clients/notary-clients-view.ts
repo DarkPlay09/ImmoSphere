@@ -33,6 +33,8 @@ export interface NotaryClientStatCard {
   value: number | null;
 
   tone: UiTone;
+
+  iconSrc: string;
 }
 
 type StatCardDefinition = Omit<NotaryClientStatCard, 'value'>;
@@ -46,6 +48,8 @@ const STAT_CARDS: readonly StatCardDefinition[] = [
     detailKey: `${NOTARY_CLIENTS_KEYS}.stats.associatedClientsDescription`,
 
     tone: 'neutral',
+
+    iconSrc: 'icons/notary-clients/stat-clients.svg',
   },
   {
     id: 'accessibleCases',
@@ -55,6 +59,8 @@ const STAT_CARDS: readonly StatCardDefinition[] = [
     detailKey: `${NOTARY_CLIENTS_KEYS}.stats.accessibleCasesDescription`,
 
     tone: 'warning',
+
+    iconSrc: 'icons/notary-clients/stat-cases.svg',
   },
   {
     id: 'pendingRequests',
@@ -64,6 +70,8 @@ const STAT_CARDS: readonly StatCardDefinition[] = [
     detailKey: `${NOTARY_CLIENTS_KEYS}.stats.pendingRequestsDescription`,
 
     tone: 'primary',
+
+    iconSrc: 'icons/notary-clients/stat-requests.svg',
   },
 ];
 

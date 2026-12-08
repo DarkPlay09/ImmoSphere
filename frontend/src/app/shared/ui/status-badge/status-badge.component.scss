@@ -48,16 +48,18 @@
   // ==========================================
 
   &[data-tone='primary'] {
-    background: #f1e8f4;
+    background: var(--status-badge-primary-background, #f1e8f4);
 
-    color:
-      var(--management-primary, #521453);
+    color: var(
+      --status-badge-primary-color,
+      var(--management-primary, #521453)
+    );
   }
 
   &[data-tone='neutral'] {
-    background: #eeeaf0;
+    background: var(--status-badge-neutral-background, #eeeaf0);
 
-    color: #655a64;
+    color: var(--status-badge-neutral-color, #655a64);
   }
 
   &[data-tone='success'] {
@@ -91,7 +93,7 @@
 
     border-radius: 50%;
 
-    background: currentColor;
+    background: var(--status-badge-dot-color, currentColor);
   }
 
   // ==========================================

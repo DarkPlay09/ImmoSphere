@@ -2845,6 +2845,52 @@
         "errorTitle": "De aanvraag kan niet worden verwerkt"
       }
     },
+    "clients": {
+      "description": "Bekijk de cliënten die aan uw kantoor zijn gekoppeld en raadpleeg hun vastgoeddossiers met inachtneming van de beroepsethiek.",
+      "unavailableTitle": "Gegevens niet beschikbaar",
+      "unavailableDescription": "Cliënten worden weergegeven zodra de dienst beschikbaar is.",
+      "errorTitle": "Cliënten kunnen niet worden geladen",
+      "stats": {
+        "associatedClients": "Gekoppelde cliënten",
+        "associatedClientsDescription": "actief",
+        "accessibleCases": "Toegankelijke dossiers",
+        "accessibleCasesDescription": "lopende dossiers",
+        "pendingRequests": "Openstaande aanvragen",
+        "pendingRequestsDescription": "te beoordelen"
+      },
+      "search": {
+        "placeholder": "Zoek een cliënt op naam, e-mail of gemeente...",
+        "label": "Een cliënt zoeken",
+        "reset": "Filters wissen"
+      },
+      "sort": {
+        "label": "Sorteren op:",
+        "recent": "Recentste koppeling",
+        "oldest": "Oudste koppeling",
+        "nameAscending": "Naam (A-Z)",
+        "nameDescending": "Naam (Z-A)"
+      },
+      "table": {
+        "title": "Lijst met gekoppelde cliënten",
+        "client": "Cliënt",
+        "contact": "Contactgegevens",
+        "cases": "Gekoppelde dossiers",
+        "associatedAt": "Datum van koppeling",
+        "actions": "Acties",
+        "caseCountSingle": "{{count}} gekoppeld dossier",
+        "caseCountMultiple": "{{count}} gekoppelde dossiers",
+        "viewClient": "Cliënt bekijken"
+      },
+      "empty": {
+        "title": "Geen gekoppelde cliënten",
+        "description": "Er zijn momenteel geen cliënten aan uw kantoor gekoppeld.",
+        "noResults": "Geen overeenkomende cliënten",
+        "noResultsDescription": "Wijzig uw zoekcriteria."
+      },
+      "pagination": {
+        "summary": "Weergave van {{first}} tot {{last}} van {{total}} gekoppelde cliënten"
+      }
+    },
     "accessDenied": {
       "title": "Toegang geweigerd",
       "forbidden": "U beschikt niet over de vereiste rechten om toegang te krijgen tot de notarissenomgeving.",

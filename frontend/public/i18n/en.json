@@ -2845,6 +2845,52 @@
         "errorTitle": "Unable to process the request"
       }
     },
+    "clients": {
+      "description": "View the clients associated with your office and access their property cases in compliance with professional ethics.",
+      "unavailableTitle": "Data unavailable",
+      "unavailableDescription": "Clients will be displayed when the service becomes available.",
+      "errorTitle": "Unable to load clients",
+      "stats": {
+        "associatedClients": "Associated clients",
+        "associatedClientsDescription": "active",
+        "accessibleCases": "Accessible cases",
+        "accessibleCasesDescription": "ongoing cases",
+        "pendingRequests": "Pending requests",
+        "pendingRequestsDescription": "to review"
+      },
+      "search": {
+        "placeholder": "Search for a client by name, email or municipality...",
+        "label": "Search for a client",
+        "reset": "Reset filters"
+      },
+      "sort": {
+        "label": "Sort by:",
+        "recent": "Recent association",
+        "oldest": "Oldest association",
+        "nameAscending": "Name (A-Z)",
+        "nameDescending": "Name (Z-A)"
+      },
+      "table": {
+        "title": "Associated clients list",
+        "client": "Client",
+        "contact": "Contact details",
+        "cases": "Associated cases",
+        "associatedAt": "Association date",
+        "actions": "Actions",
+        "caseCountSingle": "{{count}} associated case",
+        "caseCountMultiple": "{{count}} associated cases",
+        "viewClient": "View client"
+      },
+      "empty": {
+        "title": "No associated clients",
+        "description": "No clients are currently associated with your office.",
+        "noResults": "No matching clients",
+        "noResultsDescription": "Change your search criteria."
+      },
+      "pagination": {
+        "summary": "Showing {{first}} to {{last}} of {{total}} associated clients"
+      }
+    },
     "accessDenied": {
       "title": "Access denied",
       "forbidden": "You do not have the required permissions to access the notary area.",

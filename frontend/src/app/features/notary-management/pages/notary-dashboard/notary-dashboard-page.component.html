@@ -1,4 +1,4 @@
-﻿<div class="notary-dashboard">
+<div class="notary-dashboard">
   <app-management-page-header
     titleKey="notaryManagement.navigation.dashboard"
     [descriptionKey]="keys + '.description'"
@@ -21,11 +21,13 @@
         [iconTone]="card.tone"
         [actionLabelKey]="card.actionLabelKey"
         [actionRoute]="
-    card.id === 'pendingRequests'
-      ? requestsRoute
-      : null
-  "
-        [actionDisabled]="card.id !== 'pendingRequests'"
+          card.id === 'pendingRequests'
+            ? requestsRoute
+            : card.id === 'clients'
+              ? clientsRoute
+              : null
+        "
+        [actionDisabled]="card.id !== 'pendingRequests' && card.id !== 'clients'"
       />
     }
   </div>
@@ -206,18 +208,17 @@
         [descriptionKey]="keys + '.clients.description'"
         padding="compact"
       >
-        <button
+        <a
           section-card-actions
-          type="button"
           class="dashboard-link"
-          disabled
+          [routerLink]="clientsRoute"
         >
           {{ keys + '.clients.viewAll' | translate }}
 
           @if (dashboard(); as data) {
             ({{ data.counts.clients }})
           }
-        </button>
+        </a>
 
         <div class="dashboard-clients__list">
           @for (client of recentClients(); track client.id) {

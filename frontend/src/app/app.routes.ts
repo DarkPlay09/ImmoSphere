@@ -6,6 +6,8 @@ import { isDevMode } from '@angular/core';
 
 import { notaryManagementGuard } from './features/notary-management/guards/notary-management.guard';
 
+import { NOTARY_MANAGEMENT_CHILD_ROUTES } from './features/notary-management/notary-management.routes';
+
 export const routes: Routes = [
   {
     path: 'inscription',
@@ -272,6 +274,7 @@ export const routes: Routes = [
       },
     ],
   },
+
   // ==========================================
   // ESPACE DE GESTION DU NOTAIRE
   // ==========================================
@@ -286,25 +289,7 @@ export const routes: Routes = [
         (m) => m.NotaryManagementLayoutComponent,
       ),
 
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-
-        loadComponent: () =>
-          import('./features/notary-management/pages/notary-dashboard/notary-dashboard-page.component').then(
-            (m) => m.NotaryDashboardPageComponent,
-          ),
-      },
-      {
-        path: 'requests',
-
-        loadComponent: () =>
-          import('./features/notary-management/pages/notary-requests/notary-requests-page.component').then(
-            (m) => m.NotaryRequestsPageComponent,
-          ),
-      },
-    ],
+    children: NOTARY_MANAGEMENT_CHILD_ROUTES,
   },
 
   // ==========================================
@@ -325,24 +310,6 @@ export const routes: Routes = [
         (m) => m.NotaryManagementLayoutComponent,
       ),
 
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-
-        loadComponent: () =>
-          import('./features/notary-management/pages/notary-dashboard/notary-dashboard-page.component').then(
-            (m) => m.NotaryDashboardPageComponent,
-          ),
-      },
-      {
-        path: 'requests',
-
-        loadComponent: () =>
-          import('./features/notary-management/pages/notary-requests/notary-requests-page.component').then(
-            (m) => m.NotaryRequestsPageComponent,
-          ),
-      },
-    ],
+    children: NOTARY_MANAGEMENT_CHILD_ROUTES,
   },
 ];

@@ -119,14 +119,20 @@
   // ==========================================
 
   &[data-variant='secondary'] {
-    border-color:
-      var(--management-primary, #521453);
+    border-color: var(
+      --action-button-secondary-border,
+      var(--management-primary, #521453)
+    );
 
-    background:
-      var(--management-surface, #fff);
+    background: var(
+      --action-button-secondary-background,
+      var(--management-surface, #fff)
+    );
 
-    color:
-      var(--management-primary, #521453);
+    color: var(
+      --action-button-secondary-color,
+      var(--management-primary, #521453)
+    );
 
     &:hover:not(:disabled) {
       background:

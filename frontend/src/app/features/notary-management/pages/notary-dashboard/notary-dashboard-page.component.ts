@@ -1,4 +1,4 @@
-﻿import {
+import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -92,10 +92,16 @@ export class NotaryDashboardPageComponent {
   // NAVIGATION
   // ==========================================
 
-  readonly requestsRoute =
-    this.route.parent?.snapshot.data['preview'] === true
-      ? '/__preview/notary/requests'
-      : '/notary/requests';
+  readonly isPreview =
+    this.route.parent?.snapshot.data['preview'] === true;
+
+  readonly requestsRoute = this.isPreview
+    ? '/__preview/notary/requests'
+    : '/notary/requests';
+
+  readonly clientsRoute = this.isPreview
+    ? '/__preview/notary/clients'
+    : '/notary/clients';
 
   readonly keys = NOTARY_DASHBOARD_KEYS;
 
