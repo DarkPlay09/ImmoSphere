@@ -232,6 +232,7 @@ builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
 builder.Services.AddScoped<IRendezVousService, RendezVousService>();
 builder.Services.AddScoped<IAvisVenteRepository, AvisVenteRepository>();
 builder.Services.AddScoped<IGestionAgenceRepository, GestionAgenceRepository>();
+builder.Services.AddScoped<IProfilAgentRepository, ProfilAgentRepository>();
 builder.Services.AddScoped<IEquipeAgenceRepository, EquipeAgenceRepository>();
 builder.Services.AddScoped<IRattachementAgentRepository, RattachementAgentRepository>();
 builder.Services.AddScoped<IAvisGestionAgenceRepository, AvisGestionAgenceRepository>();
@@ -291,6 +292,7 @@ builder.Services.AddScoped<ISouscriptionAgenceService, SouscriptionAgenceService
 builder.Services.AddScoped<IAnnoncesAgenceService, AnnoncesAgenceService>();
 builder.Services.AddScoped<IRendezVousAgenceService, RendezVousAgenceService>();
 builder.Services.AddScoped<ITableauDeBordAgenceService, TableauDeBordAgenceService>();
+builder.Services.AddScoped<IProfilAgentService, ProfilAgentService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION
