@@ -61,9 +61,16 @@
   <div class="management-header__actions">
     <app-language-picker />
     <div class="management-header__profile">
-      <app-avatar class="management-header__avatar" [name]="profileName()" />
-      <span class="management-header__profile-name">{{ profileName() }}</span>
-      <img src="icons/management/user-chevron.svg" alt="" width="10" height="6.16667" />
+      <app-avatar
+        class="management-header__avatar"
+        [name]="profileName()"
+      />
+
+      @if (profileName()) {
+        <span class="management-header__profile-name">
+      {{ profileName() }}
+    </span>
+      }
     </div>
   </div>
 

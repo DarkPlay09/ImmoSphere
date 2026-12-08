@@ -2673,5 +2673,93 @@
       "network": "Kan geen verbinding maken met de server. Uw invoer blijft bewaard: probeer het opnieuw.",
       "save": "Het opslaan van de melding is mislukt. Uw invoer blijft bewaard: probeer het opnieuw."
     }
+  },
+  "notaryManagement": {
+    "navigation": {
+      "main": "Hoofdmenu",
+      "dashboard": "Dashboard",
+      "requests": "Mijn aanvragen",
+      "clients": "Mijn cliënten",
+      "cases": "Mijn dossiers",
+      "account": "Professioneel account",
+      "subscription": "Abonnement",
+      "profile": "Mijn profiel"
+    },
+    "dashboard": {
+      "description": "Bekijk uw aanvragen, cliënten en de vastgoeddossiers die u begeleidt.",
+      "unavailableTitle": "Gegevens niet beschikbaar",
+      "unavailableDescription": "Gegevens worden weergegeven zodra de dienst beschikbaar is.",
+      "errorTitle": "Gegevens kunnen niet worden geladen",
+      "stats": {
+        "pendingRequests": "Openstaande aanvragen",
+        "pendingRequestsLink": "Aanvragen bekijken",
+        "clients": "Mijn cliënten",
+        "clientsLink": "Mijn cliënten beheren",
+        "availableDocuments": "Beschikbare documenten",
+        "availableDocumentsLink": "Documenten bekijken"
+      },
+      "requests": {
+        "title": "Te behandelen koppelingsaanvragen",
+        "description": "Cliënten willen u aan hun vastgoeddossier koppelen. Volledige toegang tot vertrouwelijke documenten wordt na aanvaarding verleend.",
+        "count": "{{count}} aanvraag/aanvragen",
+        "viewAll": "Alle aanvragen bekijken",
+        "displayedPrice": "Vraagprijs",
+        "privacy": "Beperkt voorlopig dossier. Goedkeuring is vereist voor volledige inzage in akten en attesten.",
+        "refuse": "Weigeren",
+        "examine": "Aanvraag beoordelen",
+        "empty": "Geen openstaande aanvragen"
+      },
+      "clients": {
+        "title": "Mijn cliënten",
+        "description": "Cliënten verbonden aan uw kantoor",
+        "viewAll": "Alles bekijken",
+        "caseCount": "{{count}} gekoppeld(e) dossier(s)",
+        "view": "Bekijken",
+        "associate": "Nieuwe cliënt koppelen",
+        "empty": "Geen gekoppelde cliënten"
+      },
+      "documents": {
+        "title": "Dossierdocumenten",
+        "description": "Recentste documenten in uw goedgekeurde dossiers.",
+        "download": "Document downloaden",
+        "notice": "Het genereren en verzenden van documenten gebeurt binnen elk afzonderlijk dossier om de notariële traceerbaarheid te waarborgen.",
+        "send": "Documenten per e-mail verzenden",
+        "empty": "Geen documenten beschikbaar"
+      },
+      "cases": {
+        "title": "Mijn recente dossiers",
+        "description": "Bekijk de vastgoeddossiers waarvoor uw koppeling is aanvaard.",
+        "viewAll": "Al mijn dossiers bekijken",
+        "reference": "Dossier",
+        "client": "Cliënt",
+        "property": "Vastgoed",
+        "association": "Koppeling",
+        "documents": "Documenten",
+        "actions": "Acties",
+        "documentCount": "{{count}} bestand(en)",
+        "open": "Dossier openen",
+        "summary": "{{count}} van {{total}} toegankelijke dossiers weergegeven",
+        "empty": "Geen toegankelijke dossiers"
+      },
+      "status": {
+        "pending": "In afwachting van aanvaarding",
+        "accepted": "Aanvaard",
+        "refused": "Geweigerd",
+        "expired": "Verlopen",
+        "replaced": "Vervangen"
+      },
+      "transactions": {
+        "purchase": "Aankoop van vastgoed",
+        "sale": "Verkoop van vastgoed",
+        "rental": "Verhuur van vastgoed"
+      }
+    },
+    "accessDenied": {
+      "title": "Toegang geweigerd",
+      "forbidden": "U beschikt niet over de vereiste rechten om toegang te krijgen tot de notarissenomgeving.",
+      "unavailable": "De toegangsautorisatie voor de notarissenomgeving is momenteel niet beschikbaar.",
+      "error": "Er is een fout opgetreden bij het controleren van uw toegangsrechten.",
+      "retry": "Opnieuw proberen"
+    }
   }
 }

@@ -44,45 +44,35 @@
   }
 
   @if (actionLabelKey(); as actionLabel) {
-
     <div class="stat-card__footer">
-
-      @if (actionRoute(); as route) {
-
+      @if (actionRoute() && !actionDisabled()) {
         <a
           class="stat-card__action"
-
-          [routerLink]="route"
+          [routerLink]="actionRoute()"
         >
           <ng-container
             *ngTemplateOutlet="
-              actionContent;
-              context: { $implicit: actionLabel }
-            "
+            actionContent;
+            context: { $implicit: actionLabel }
+          "
           />
         </a>
-
       } @else {
-
         <button
           type="button"
-
           class="stat-card__action"
-
+          [disabled]="actionDisabled()"
           (click)="actionRequested.emit()"
         >
           <ng-container
             *ngTemplateOutlet="
-              actionContent;
-              context: { $implicit: actionLabel }
-            "
+            actionContent;
+            context: { $implicit: actionLabel }
+          "
           />
         </button>
-
       }
-
     </div>
-
   }
 
 </article>

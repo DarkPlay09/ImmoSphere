@@ -1,0 +1,31 @@
+﻿<section class="access-denied" role="alert">
+  <span
+    class="material-symbols-outlined access-denied__icon"
+    aria-hidden="true"
+  >
+    lock
+  </span>
+
+  <h1>
+    {{ 'notaryManagement.accessDenied.title' | translate }}
+  </h1>
+
+  <p>
+    {{
+      'notaryManagement.accessDenied.' + reason()
+        | translate
+    }}
+  </p>
+
+  <div class="access-denied__actions">
+    @if (canRetry()) {
+      <a routerLink="/notary">
+        {{ 'notaryManagement.accessDenied.retry' | translate }}
+      </a>
+    }
+
+    <a routerLink="/">
+      {{ 'management.sidebar.backToPublic' | translate }}
+    </a>
+  </div>
+</section>
