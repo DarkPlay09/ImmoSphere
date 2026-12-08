@@ -779,6 +779,9 @@ public partial class BienRepository : IBienRepository
 
             AdresseConfidentielle =
                 b.EstAdresseConfidentielle == true,
+            Position = PositionBien.DepuisCoordonnees(
+                b.EstAdresseConfidentielle == true ? null : b.AdresseLatitude,
+                b.EstAdresseConfidentielle == true ? null : b.AdresseLongitude),
 
             TypeBien = b.TypeBien != null
                 ? b.TypeBien.Libelle

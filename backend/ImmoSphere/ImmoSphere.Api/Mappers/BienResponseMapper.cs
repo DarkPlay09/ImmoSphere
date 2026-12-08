@@ -22,6 +22,7 @@ public static class BienResponseMapper
             Localite = adresse.Localite,
             Province = adresse.Province,
             AdresseConfidentielle = adresse.EstConfidentielle,
+            Position = ToPositionResponseDto(adresse.Position),
             Rue = adresse.Rue,
             Numero = adresse.Numero,
             Boite = adresse.Boite,
@@ -143,6 +144,7 @@ public static class BienResponseMapper
             Localite = bien.Localite,
             Province = bien.Province,
             AdresseConfidentielle = bien.AdresseConfidentielle,
+            Position = bien.AdresseConfidentielle ? null : ToPositionResponseDto(bien.Position),
             TypeBien = bien.TypeBien,
             TypeTransaction = bien.TypeTransaction,
             EtatCommercial =
@@ -157,4 +159,7 @@ public static class BienResponseMapper
             NombrePhotos = bien.NombrePhotos
         };
     }
+
+    private static PositionBienResponseDto? ToPositionResponseDto(PositionBien? position) =>
+        position is null ? null : new(position.Latitude, position.Longitude);
 }

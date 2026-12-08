@@ -684,6 +684,7 @@ public sealed class BienRepositoryTest
     public async Task UnrestrictedQueryShouldReturnDraftBien()
     {
         await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
         context.Biens.Add(BienEntityWithStatus(3, StatutAnnonce.Brouillon));
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
@@ -760,6 +761,7 @@ public sealed class BienRepositoryTest
     public async Task DefaultSearchShouldOrderByPublicationDateThenId()
     {
         await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
 
         var ancienneDate =
             new DateTime(2026, 11, 10, 10, 0, 0, DateTimeKind.Utc);
@@ -781,6 +783,32 @@ public sealed class BienRepositoryTest
         CollectionAssert.AreEqual(
             new[] { 5, 2, 99 },
             resultat.Biens.Select(b => b.Id).ToArray());
+    }
+
+    [TestMethod]
+    [DataRow(false, 50.63, 5.57, true)]
+    [DataRow(true, 50.63, 5.57, false)]
+    [DataRow(false, null, null, false)]
+    [DataRow(false, 50.63, null, false)]
+    public async Task ExposeLaPositionPubliqueDansLaRechercheEtLeDetail(
+        bool confidentielle, double? latitude, double? longitude, bool positionVisible)
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        var entity = BienEntityWithStatus(17, StatutAnnonce.Publiee);
+        entity.EstAdresseConfidentielle = confidentielle;
+        entity.AdresseLatitude = latitude;
+        entity.AdresseLongitude = longitude;
+        context.Biens.Add(entity);
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        Bien bien = await repository.GetPublishedBienByIdAsync(entity.Id, CancellationToken.None);
+        ResultatRechercheBiens recherche = await repository.SearchAsync(new CriteresRechercheBiens(), CancellationToken.None);
+        PositionBien? attendue = positionVisible ? new(50.63, 5.57) : null;
+
+        Assert.AreEqual(attendue, bien.ObtenirAdressePublique().Position);
+        Assert.AreEqual(attendue, recherche.Biens.Single().Position);
     }
 
     [TestMethod]
@@ -969,7 +997,7 @@ public sealed class BienRepositoryTest
         {
             Id = id,
             Titre = $"Bien {id}",
-            AnnonceurId = 1,
+            AnnonceurId = 7,
             TypeBienId = 1,
             TypeTransactionId = 1,
             StatutPublication = statut,
