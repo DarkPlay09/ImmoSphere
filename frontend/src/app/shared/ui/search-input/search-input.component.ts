@@ -40,6 +40,8 @@ export class SearchInputComponent {
 
   readonly clearable = input(true);
 
+  readonly iconSrc = input<string | null>(null);
+
   // ==========================================
   // ÉVÉNEMENTS
   // ==========================================

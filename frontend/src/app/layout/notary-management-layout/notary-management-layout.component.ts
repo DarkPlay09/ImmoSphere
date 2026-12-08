@@ -75,7 +75,11 @@ export class NotaryManagementLayoutComponent {
       links: section.links.map((link) => ({
         ...link,
 
-        route: link.id === 'dashboard' ? '/__preview/notary' : null,
+        route:
+          typeof link.route === 'string' &&
+          (link.route === '/notary' || link.route.startsWith('/notary/'))
+            ? `/__preview${link.route}`
+            : null,
       })),
     }));
   });

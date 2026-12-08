@@ -19,7 +19,7 @@ export const NOTARY_MANAGEMENT_SECTIONS: readonly ManagementSidebarSection[] = [
       {
         id: 'requests',
         labelKey: 'notaryManagement.navigation.requests',
-        route: null,
+        route: `${NOTARY_MANAGEMENT_ROOT}/requests`,
         iconSrc: `${ICONS}/nav-requests.svg`,
         exact: false,
       },

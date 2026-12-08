@@ -2782,6 +2782,97 @@
         "rental": "Location immobilière"
       }
     },
+    "requests": {
+      "description": "Consultez et traitez les demandes d'association à un dossier immobilier envoyées par vos clients.",
+      "listLabel": "Liste des demandes d'association",
+      "unavailableTitle": "Données indisponibles",
+      "unavailableDescription": "Les demandes seront affichées lorsque le service sera disponible.",
+      "errorTitle": "Impossible de charger les demandes",
+      "retry": "Réessayer",
+      "stats": {
+        "pending": "En attente",
+        "pendingDescription": "Demandes à examiner",
+        "accepted": "Acceptées",
+        "acceptedDescription": "Associations confirmées",
+        "refused": "Refusées",
+        "refusedDescription": "Demandes non acceptées"
+      },
+      "search": {
+        "placeholder": "Rechercher un client, un bien ou une référence...",
+        "label": "Rechercher une demande"
+      },
+      "filters": {
+        "label": "Filtrer les demandes par statut",
+        "all": "Toutes",
+        "pending": "En attente",
+        "accepted": "Acceptées",
+        "refused": "Refusées",
+        "reset": "Réinitialiser les filtres"
+      },
+      "card": {
+        "receivedAt": "Reçu le {{date}}",
+        "reference": "Réf. : {{reference}}",
+        "price": "Prix proposé",
+        "refuse": "Refuser",
+        "examine": "Examiner la demande"
+      },
+      "empty": {
+        "title": "Aucune demande",
+        "description": "Vous n'avez reçu aucune demande d'association.",
+        "noResults": "Aucune demande correspondante",
+        "noResultsDescription": "Modifiez vos critères de recherche ou vos filtres."
+      },
+      "notice": "Votre étude doit répondre aux demandes avant leur expiration. Les demandes expirées ne peuvent plus être traitées.",
+      "drawer": {
+        "title": "Examiner la demande d'association",
+        "reference": "Réf. {{reference}} · Reçu le {{date}}",
+        "review": "Demande en révision",
+        "preview": "Mode aperçu",
+        "unavailable": "Les informations complémentaires ne sont pas encore disponibles.",
+        "errorTitle": "Impossible de charger la demande",
+        "client": {
+          "title": "Section 01 · Demandeur",
+          "email": "E-mail",
+          "phone": "Téléphone"
+        },
+        "property": {
+          "title": "Section 02 · Bien immobilier concerné",
+          "bedrooms": "Chambres : {{count}}",
+          "agency": "Agence immobilière",
+          "agent": "Agent {{name}}",
+          "contacted": "Contacté"
+        },
+        "association": {
+          "title": "Section 03 · Détails de l'association et message",
+          "status": "Statut actuel",
+          "deedType": "Type d'acte requis",
+          "message": "Message du demandeur",
+          "noMessage": "Aucun message communiqué."
+        },
+        "actions": {
+          "accept": "Accepter",
+          "refuse": "Refuser",
+          "close": "Fermer"
+        }
+      },
+      "decision": {
+        "accept": {
+          "title": "Accepter la demande d'association ?",
+          "description": "En acceptant cette demande, votre étude sera associée au dossier immobilier et pourra accéder aux informations et documents autorisés.",
+          "confirm": "Accepter la demande"
+        },
+        "refuse": {
+          "title": "Refuser la demande d'association ?",
+          "description": "Cette demande sera refusée et votre étude ne sera pas associée au dossier immobilier.",
+          "confirm": "Refuser la demande"
+        },
+        "cancel": "Annuler",
+        "processing": "Traitement en cours...",
+        "unavailableTitle": "Action indisponible",
+        "unavailableDescription": "Le service de traitement des demandes n'est pas encore disponible.",
+        "errorTitle": "Impossible de traiter la demande"
+      }
+    },
     "accessDenied": {
       "title": "Accès refusé",
       "forbidden": "Vous ne disposez pas des autorisations nécessaires pour accéder à l'espace notaire.",

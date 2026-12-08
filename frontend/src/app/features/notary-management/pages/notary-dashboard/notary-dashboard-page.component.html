@@ -20,7 +20,12 @@
         [iconSrc]="card.iconSrc"
         [iconTone]="card.tone"
         [actionLabelKey]="card.actionLabelKey"
-        [actionDisabled]="true"
+        [actionRoute]="
+    card.id === 'pendingRequests'
+      ? requestsRoute
+      : null
+  "
+        [actionDisabled]="card.id !== 'pendingRequests'"
       />
     }
   </div>
@@ -49,15 +54,14 @@
           </p>
         </div>
 
-        <button
-          type="button"
+        <a
           class="dashboard-link"
-          disabled
+          [routerLink]="requestsRoute"
         >
           {{ keys + '.requests.viewAll' | translate }}
 
           <span aria-hidden="true">›</span>
-        </button>
+        </a>
       </header>
 
       <div class="dashboard-requests__list">
