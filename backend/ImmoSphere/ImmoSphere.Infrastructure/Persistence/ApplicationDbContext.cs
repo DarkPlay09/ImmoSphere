@@ -46,7 +46,6 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<FaqEntity> Faqs => Set<FaqEntity>();
     public DbSet<CategorieFaqEntity> CategoriesFaq => Set<CategorieFaqEntity>();
     public DbSet<FavoriEntity> Favoris => Set<FavoriEntity>();
-    public DbSet<DemarcheAchatEntity> DemarchesAchat => Set<DemarcheAchatEntity>();
     public DbSet<AgenceAdministrateurEntity> AgencesAdministrateurs => Set<AgenceAdministrateurEntity>();
     public DbSet<AgenceSpecificationEntity> AgencesSpecifications => Set<AgenceSpecificationEntity>();
     public DbSet<BienInformationAnnexeEntity> BiensInformationsAnnexes => Set<BienInformationAnnexeEntity>();
