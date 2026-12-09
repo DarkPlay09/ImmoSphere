@@ -18,7 +18,7 @@ public class NotaryAssociationConfiguration : IEntityTypeConfiguration<NotaryAss
         builder.Property(e => e.NotaryId).HasColumnName("id_notaire");
         builder.Property(e => e.BienId).HasColumnName("id_bien");
         builder.Property(e => e.Message).HasColumnName("message").HasMaxLength(1000);
-        builder.Property(e => e.StatusId).HasColumnName("id_statut");
+        builder.Property(e => e.StatusId).HasColumnName("id_statut").IsConcurrencyToken();
         builder.Property(e => e.SubmittedAtUtc).HasColumnName("date_envoi_utc");
 
         builder.HasOne(e => e.Utilisateur).WithMany().HasForeignKey(e => e.UtilisateurId)
