@@ -1,0 +1,178 @@
+<app-modal
+  [open]="true"
+  size="lg"
+  [fullscreenOnMobile]="true"
+  titleKey="admin.reportedListings.detail.title"
+  [titleParams]="{ ref: detail()?.reference ?? '' }"
+  [closeDisabled]="submitting()"
+  (closeRequested)="requestClose()"
+>
+  <div class="listing-detail" aria-live="polite">
+    @if (loading()) {
+      <app-loading-state labelKey="admin.reportedListings.detail.loading" [compact]="true" />
+    } @else if (loadErrorKey(); as key) {
+      <div class="listing-detail__error">
+        <app-alert [titleKey]="key" tone="danger" role="alert" />
+        <button type="button" class="listing-detail__btn listing-detail__btn--ghost" (click)="loadDetail()">
+          {{ 'admin.actions.retry' | translate }}
+        </button>
+      </div>
+    } @else if (detail(); as item) {
+      <section class="listing-detail__card">
+        <div class="listing-detail__media">
+          @if (item.imageUrl) {
+            <img [src]="item.imageUrl" [alt]="item.titre" class="listing-detail__thumb" />
+          } @else {
+            <div class="listing-detail__thumb-placeholder" aria-hidden="true">
+              <img src="icons/admin/building.svg" alt="" width="24" height="24" />
+            </div>
+          }
+        </div>
+
+        <div class="listing-detail__info">
+          <div class="listing-detail__badges">
+            <span class="listing-detail__ref">{{ item.reference }}</span>
+            <span
+              class="listing-detail__priority"
+              [class.listing-detail__priority--high]="item.priorite === 'haute'"
+            >
+              {{ 'admin.moderation.priority.' + item.priorite | translate }}
+            </span>
+            <span
+              class="listing-detail__status"
+              [class.listing-detail__status--removed]="item.statut === 'retiree'"
+            >
+              {{ 'admin.reportedListings.statuses.' + item.statut | translate }}
+            </span>
+          </div>
+
+          <h3>{{ item.titre }}</h3>
+
+          <div class="listing-detail__meta">
+            @if (locationLabel(); as loc) {
+              <span>{{ loc }}</span>
+            }
+            @if (formattedPrice(); as price) {
+              <span>· {{ price }}</span>
+            }
+            @if (item.typeBien) {
+              <span>· {{ item.typeBien }}</span>
+            }
+          </div>
+
+          <p class="listing-detail__advertiser">
+            <strong>{{ item.annonceurNom }}</strong>
+            <span class="listing-detail__advertiser-type">
+              {{ 'admin.reportedListings.advertiserTypes.' + item.typeAnnonceur | translate }}
+            </span>
+            @if (item.annonceurEmail) {
+              <span class="listing-detail__email">({{ item.annonceurEmail }})</span>
+            }
+          </p>
+        </div>
+      </section>
+
+      @if (item.description) {
+        <section class="listing-detail__section">
+          <h4>{{ 'admin.reportedListings.detail.descriptionHeading' | translate }}</h4>
+          <p class="listing-detail__description">{{ item.description }}</p>
+        </section>
+      }
+
+      @if (recordedDecision(); as decision) {
+        <section class="listing-detail__decision" role="status">
+          <strong>{{ 'admin.reportedListings.detail.decisionHeading' | translate }}</strong>
+          <p>{{ 'admin.moderation.reasonPrefix' | translate }} {{ decision.motif }}</p>
+          <span class="listing-detail__decision-date">
+            {{ dateTime(decision.dateTraitementUtc) }}
+          </span>
+        </section>
+      }
+
+      @if (actionErrorKey(); as errKey) {
+        <app-alert [titleKey]="errKey" tone="danger" role="alert" />
+      }
+
+      <section class="listing-detail__section">
+        <h4>
+          {{ 'admin.reportedListings.detail.reportsHeading' | translate }} ({{ item.signalements.length }})
+        </h4>
+        @if (item.signalements.length === 0) {
+          <p class="listing-detail__empty">{{ 'admin.reportedListings.detail.noReports' | translate }}</p>
+        } @else {
+          <ul class="listing-detail__list">
+            @for (report of item.signalements; track report.id) {
+              <li class="listing-detail__report">
+                <div class="listing-detail__report-top">
+                  <span class="listing-detail__reason-pill">{{ reasonKey(report.motif) | translate }}</span>
+                  <span class="listing-detail__report-date">{{ dateTime(report.dateSignalementUtc) }}</span>
+                </div>
+                @if (report.commentaire) {
+                  <p class="listing-detail__report-body">{{ report.commentaire }}</p>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      @if (canRemove()) {
+        <section class="listing-detail__remove-box">
+          <h4>{{ 'admin.reportedListings.detail.removeHeading' | translate }}</h4>
+          <p class="listing-detail__hint">{{ 'admin.reportedListings.detail.removeHint' | translate }}</p>
+          <label class="listing-detail__label" for="admin-listing-remove-reason">
+            {{ 'admin.reportedListings.detail.reasonLabel' | translate }} *
+          </label>
+          <textarea
+            id="admin-listing-remove-reason"
+            class="listing-detail__textarea"
+            rows="3"
+            data-modal-initial-focus
+            [value]="reason()"
+            [placeholder]="'admin.reportedListings.detail.reasonPlaceholder' | translate"
+            (input)="onReasonInput($event)"
+          ></textarea>
+        </section>
+      }
+    }
+  </div>
+
+  <div modalFooter class="listing-detail__footer">
+    <button
+      type="button"
+      class="listing-detail__btn listing-detail__btn--ghost"
+      [disabled]="submitting()"
+      (click)="requestClose()"
+    >
+      {{
+        (canRemove()
+          ? 'admin.reportedListings.detail.leaveWithoutRemoving'
+          : 'admin.actions.close') | translate
+      }}
+    </button>
+
+    @if (canRemove()) {
+      <button
+        type="button"
+        class="listing-detail__btn listing-detail__btn--danger"
+        [disabled]="submitting()"
+        (click)="askRemoveConfirmation()"
+      >
+        {{ 'admin.reportedListings.detail.removeButton' | translate }}
+      </button>
+    }
+  </div>
+</app-modal>
+
+<app-confirm-dialog
+  variant="danger"
+  titleKey="admin.reportedListings.removeDialog.title"
+  descriptionKey="admin.reportedListings.removeDialog.description"
+  [descriptionParams]="{ title: listingTitle() }"
+  confirmLabelKey="admin.reportedListings.removeDialog.confirm"
+  loadingLabelKey="admin.reportedListings.removeDialog.submitting"
+  [open]="confirmOpen()"
+  [loading]="submitting()"
+  (confirmed)="confirmRemove()"
+  (cancelled)="confirmOpen.set(false)"
+/>

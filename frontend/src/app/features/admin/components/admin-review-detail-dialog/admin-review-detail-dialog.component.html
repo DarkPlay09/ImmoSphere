@@ -1,0 +1,174 @@
+<app-modal
+  [open]="true"
+  size="lg"
+  [fullscreenOnMobile]="true"
+  titleKey="admin.reportedReviews.detail.title"
+  [titleParams]="{ ref: detail()?.reference ?? '' }"
+  [closeDisabled]="submitting()"
+  (closeRequested)="requestClose()"
+>
+  <div class="review-detail" aria-live="polite">
+    @if (loading()) {
+      <app-loading-state labelKey="admin.reportedReviews.detail.loading" [compact]="true" />
+    } @else if (loadErrorKey(); as key) {
+      <div class="review-detail__error">
+        <app-alert [titleKey]="key" tone="danger" role="alert" />
+        <button type="button" class="review-detail__btn review-detail__btn--ghost" (click)="loadDetail()">
+          {{ 'admin.actions.retry' | translate }}
+        </button>
+      </div>
+    } @else if (detail(); as item) {
+      <section class="review-detail__summary">
+        <div class="review-detail__header">
+          <div class="review-detail__author">
+            <app-avatar
+              class="review-detail__avatar"
+              [name]="authorName()"
+              [initials]="authorInitials()"
+            />
+            <div class="review-detail__author-meta">
+              <div class="review-detail__name-row">
+                <h3>{{ authorName() }}</h3>
+                @if (item.estAcheteurVerifie) {
+                  <span class="review-detail__verified-pill">
+                    <img src="icons/admin/verified-buyer.svg" alt="" width="12" height="11" aria-hidden="true" />
+                    <span>{{ 'admin.reportedReviews.verifiedBuyer' | translate }}</span>
+                  </span>
+                }
+              </div>
+              <p class="review-detail__submeta">
+                <span>{{ item.reference }}</span>
+                <span>· {{ dateTime(item.datePublicationUtc) }}</span>
+                @if (item.auteurEmail) {
+                  <span>· {{ item.auteurEmail }}</span>
+                }
+              </p>
+            </div>
+          </div>
+
+          <div class="review-detail__rating-col">
+            <div class="review-detail__stars" [attr.aria-label]="'admin.reportedReviews.ratingOf5' | translate : { note: item.note }">
+              @for (filled of stars(); track $index) {
+                <img
+                  [src]="filled ? 'icons/admin/star-filled.svg' : 'icons/admin/star-empty.svg'"
+                  alt=""
+                  width="15"
+                  height="14"
+                  [class.review-detail__star--empty]="!filled"
+                  aria-hidden="true"
+                />
+              }
+              <strong>{{ 'admin.reportedReviews.ratingOf5' | translate : { note: item.note } }}</strong>
+            </div>
+
+            <div class="review-detail__target">
+              <img src="icons/admin/building.svg" alt="" width="14" height="14" aria-hidden="true" />
+              <span>{{ 'admin.reportedReviews.evaluates' | translate }} <strong>{{ item.profilEvalueNom }}</strong></span>
+              <span class="review-detail__target-type">
+                {{ 'admin.reportedReviews.profileTypes.' + item.profilEvalueType | translate }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <blockquote class="review-detail__quote">
+          <img src="icons/admin/quote.svg" alt="" width="17" height="12" aria-hidden="true" />
+          <p>{{ item.commentaire || ('admin.reportedReviews.noComment' | translate) }}</p>
+        </blockquote>
+      </section>
+
+      @if (recordedDecision(); as decision) {
+        <section class="review-detail__decision" role="status">
+          <strong>{{ 'admin.reportedReviews.detail.decisionHeading' | translate }}</strong>
+          <p>{{ 'admin.moderation.reasonPrefix' | translate }} {{ decision.motif }}</p>
+          <span class="review-detail__decision-date">{{ dateTime(decision.dateTraitementUtc) }}</span>
+        </section>
+      }
+
+      @if (actionErrorKey(); as errKey) {
+        <app-alert [titleKey]="errKey" tone="danger" role="alert" />
+      }
+
+      <section class="review-detail__section">
+        <h4>
+          {{ 'admin.reportedReviews.detail.reportsHeading' | translate }} ({{ item.signalements.length }})
+        </h4>
+        @if (item.signalements.length === 0) {
+          <p class="review-detail__empty">{{ 'admin.reportedReviews.detail.noReports' | translate }}</p>
+        } @else {
+          <ul class="review-detail__list">
+            @for (report of item.signalements; track report.id) {
+              <li class="review-detail__report">
+                <div class="review-detail__report-top">
+                  <span class="review-detail__reason-pill">{{ reasonKey(report.motif) | translate }}</span>
+                  <span class="review-detail__report-date">{{ dateTime(report.dateSignalementUtc) }}</span>
+                </div>
+                @if (report.commentaire) {
+                  <p class="review-detail__report-body">{{ report.commentaire }}</p>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      @if (canDelete()) {
+        <section class="review-detail__delete-box">
+          <h4>{{ 'admin.reportedReviews.detail.deleteHeading' | translate }}</h4>
+          <p class="review-detail__hint">{{ 'admin.reportedReviews.detail.deleteHint' | translate }}</p>
+          <label class="review-detail__label" for="admin-review-delete-reason">
+            {{ 'admin.reportedReviews.detail.reasonLabel' | translate }} *
+          </label>
+          <textarea
+            id="admin-review-delete-reason"
+            class="review-detail__textarea"
+            rows="3"
+            data-modal-initial-focus
+            [value]="reason()"
+            [placeholder]="'admin.reportedReviews.detail.reasonPlaceholder' | translate"
+            (input)="onReasonInput($event)"
+          ></textarea>
+        </section>
+      }
+    }
+  </div>
+
+  <div modalFooter class="review-detail__footer">
+    <button
+      type="button"
+      class="review-detail__btn review-detail__btn--ghost"
+      [disabled]="submitting()"
+      (click)="requestClose()"
+    >
+      {{
+        (canDelete()
+          ? 'admin.reportedReviews.detail.leaveWithoutDeleting'
+          : 'admin.actions.close') | translate
+      }}
+    </button>
+
+    @if (canDelete()) {
+      <button
+        type="button"
+        class="review-detail__btn review-detail__btn--danger"
+        [disabled]="submitting()"
+        (click)="askDeleteConfirmation()"
+      >
+        {{ 'admin.reportedReviews.detail.deleteButton' | translate }}
+      </button>
+    }
+  </div>
+</app-modal>
+
+<app-confirm-dialog
+  variant="danger"
+  titleKey="admin.reportedReviews.deleteDialog.title"
+  descriptionKey="admin.reportedReviews.deleteDialog.description"
+  [descriptionParams]="{ author: authorName(), profile: detail()?.profilEvalueNom ?? '' }"
+  confirmLabelKey="admin.reportedReviews.deleteDialog.confirm"
+  loadingLabelKey="admin.reportedReviews.deleteDialog.submitting"
+  [open]="confirmOpen()"
+  [loading]="submitting()"
+  (confirmed)="confirmDelete()"
+  (cancelled)="confirmOpen.set(false)"
+/>

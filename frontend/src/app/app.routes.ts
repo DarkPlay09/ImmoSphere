@@ -372,35 +372,23 @@ export const routes: Routes = [
       },
       {
         path: 'users',
-        data: {
-          titleKey: 'admin.navigation.users',
-          descriptionKey: 'admin.placeholders.users',
-        },
         loadComponent: () =>
-          import('./features/admin/pages/admin-placeholder/admin-placeholder-page.component').then(
-            (m) => m.AdminPlaceholderPageComponent,
+          import('./features/admin/pages/admin-users/admin-users-page.component').then(
+            (m) => m.AdminUsersPageComponent,
           ),
       },
       {
         path: 'reported-listings',
-        data: {
-          titleKey: 'admin.navigation.reportedListings',
-          descriptionKey: 'admin.placeholders.reportedListings',
-        },
         loadComponent: () =>
-          import('./features/admin/pages/admin-placeholder/admin-placeholder-page.component').then(
-            (m) => m.AdminPlaceholderPageComponent,
+          import('./features/admin/pages/admin-reported-listings/admin-reported-listings-page.component').then(
+            (m) => m.AdminReportedListingsPageComponent,
           ),
       },
       {
         path: 'reported-reviews',
-        data: {
-          titleKey: 'admin.navigation.reportedReviews',
-          descriptionKey: 'admin.placeholders.reportedReviews',
-        },
         loadComponent: () =>
-          import('./features/admin/pages/admin-placeholder/admin-placeholder-page.component').then(
-            (m) => m.AdminPlaceholderPageComponent,
+          import('./features/admin/pages/admin-reported-reviews/admin-reported-reviews-page.component').then(
+            (m) => m.AdminReportedReviewsPageComponent,
           ),
       },
       {

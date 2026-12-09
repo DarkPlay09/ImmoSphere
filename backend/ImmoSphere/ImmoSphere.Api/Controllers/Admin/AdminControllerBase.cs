@@ -1,5 +1,6 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using ImmoSphere.Api.Dtos.Admin;
 using ImmoSphere.Api.Errors;
 using ImmoSphere.Domain.Exceptions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -55,7 +56,55 @@ public abstract class AdminControllerBase : ControllerBase
             _logger.LogInformation("Opération d'administration refusée : {Conflit}", ex.Conflit);
             return Conflict(new ApiError(CodeErreurConflit(ex.Conflit), ex.Message));
         }
+        catch (ModerationNotFoundException ex)
+        {
+            return NotFound(new ApiError(CodeErreurNotFoundModeration(ex.Ressource), ex.Message));
+        }
+        catch (ModerationValidationException ex)
+        {
+            return BadRequest(new ApiError(CodeErreurValidationModeration(ex.Regle), ex.Message));
+        }
+        catch (ModerationConflitException ex)
+        {
+            _logger.LogInformation("Opération de modération refusée : {Conflit}", ex.Conflit);
+            string code = CodeErreurConflitModeration(ex.Conflit);
+            if (ex.DecisionEnregistree is not null)
+            {
+                return Conflict(new ApiModerationConflictError(
+                    code,
+                    ex.Message,
+                    ModerationAdminDtoMapper.ToDto(ex.DecisionEnregistree)));
+            }
+
+            return Conflict(new ApiError(code, ex.Message));
+        }
     }
+
+    private static string CodeErreurNotFoundModeration(RessourceModeration ressource) => ressource switch
+    {
+        RessourceModeration.Annonce => ApiErrorCodes.ListingNotFound,
+        RessourceModeration.Avis => ApiErrorCodes.ReviewNotFound,
+        _ => ApiErrorCodes.AdminUserNotFound,
+    };
+
+    private static string CodeErreurValidationModeration(RegleModerationInvalide regle) => regle switch
+    {
+        RegleModerationInvalide.MotifObligatoire => ApiErrorCodes.ModerationReasonRequired,
+        RegleModerationInvalide.MessageObligatoire => ApiErrorCodes.WarningMessageRequired,
+        RegleModerationInvalide.TexteTropLong => ApiErrorCodes.ModerationTextTooLong,
+        RegleModerationInvalide.TypeSuspensionInvalide => ApiErrorCodes.InvalidSuspensionType,
+        RegleModerationInvalide.DureeSuspensionInvalide => ApiErrorCodes.InvalidSuspensionDuration,
+        _ => ApiErrorCodes.InvalidModerationFilter,
+    };
+
+    private static string CodeErreurConflitModeration(ConflitModeration conflit) => conflit switch
+    {
+        ConflitModeration.ModerationAdminInterdite => ApiErrorCodes.CannotModerateAdmin,
+        ConflitModeration.UtilisateurDejaSuspendu => ApiErrorCodes.UserAlreadySuspended,
+        ConflitModeration.UtilisateurNonSuspendu => ApiErrorCodes.UserNotSuspended,
+        ConflitModeration.AnnonceDejaRetiree => ApiErrorCodes.ListingAlreadyRemoved,
+        _ => ApiErrorCodes.ReviewAlreadyDeleted,
+    };
 
     private static string CodeErreurRecherche(RegleRechercheAdmin regle) => regle switch
     {

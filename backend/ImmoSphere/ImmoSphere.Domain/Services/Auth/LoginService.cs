@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using ImmoSphere.Domain.Core.Admin;
 using ImmoSphere.Domain.Exceptions.Auth;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Domain.Services.Interfaces;
@@ -11,17 +12,23 @@ public class LoginService : ILoginService
     private readonly ITokenService _tokenService;
     private readonly IPasswordResetRepository _passwordResetRepository;
     private readonly IEmailService _emailService;
+    private readonly IVerificationSuspensionRepository _suspensionRepository;
+    private readonly TimeProvider _timeProvider;
 
     public LoginService(
         IUserRepository userRepository,
         ITokenService tokenService,
         IPasswordResetRepository passwordResetRepository,
-        IEmailService emailService)
+        IEmailService emailService,
+        IVerificationSuspensionRepository suspensionRepository,
+        TimeProvider timeProvider)
     {
         _userRepository = userRepository;
         _tokenService = tokenService;
         _passwordResetRepository = passwordResetRepository;
         _emailService = emailService;
+        _suspensionRepository = suspensionRepository;
+        _timeProvider = timeProvider;
     }
 
     public async Task<string?> Login(string login, string password, bool remember)
@@ -41,7 +48,20 @@ public class LoginService : ILoginService
             throw new LoginException.WrongPassword("Mot de passe incorrect, connexion impossible");
         }
 
-        // 4. Retourner token si remeber=true sinon retourner rien
+        // 4. Vérifier si le compte est actuellement suspendu (UC 32, règle 3)
+        var suspension = await _suspensionRepository.GetActiveByEmailAsync(login, _timeProvider.GetUtcNow());
+        if (suspension is not null)
+        {
+            string typeCode = suspension.Type == TypeSuspension.Temporaire
+                ? ReglesModerationAdmin.TypeSuspensionTemporaire
+                : ReglesModerationAdmin.TypeSuspensionDefinitive;
+            throw new LoginException.AccountSuspended(
+                typeCode,
+                suspension.DateFinUtc,
+                "Votre compte est suspendu et ne peut pas se connecter.");
+        }
+
+        // 5. Retourner token si remeber=true sinon retourner rien
         return await _tokenService.GenerateTokenAsync(login, remember);
     }
 

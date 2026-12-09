@@ -529,7 +529,10 @@
       "backendPending": "Le formulaire est prêt. La connexion sera disponible après l'intégration de l'API.",
       "errors": {
         "required": "Ce champ est obligatoire.",
-        "email": "Saisissez une adresse e-mail valide."
+        "email": "Saisissez une adresse e-mail valide.",
+        "invalidCredentials": "Adresse e-mail ou mot de passe incorrect.",
+        "accountSuspendedTemporary": "Votre compte est suspendu temporairement jusqu’au {{date}}.",
+        "accountSuspendedPermanent": "Votre compte a été suspendu définitivement par la modération."
       }
     },
     "register": {
@@ -3587,7 +3590,9 @@
       "terms": "Rédigez et publiez les conditions d'utilisation affichées sur le site public."
     },
     "actions": {
-      "retry": "Réessayer"
+      "retry": "Réessayer",
+      "cancel": "Annuler",
+      "close": "Fermer"
     },
     "errors": {
       "forbidden": "Droits administrateur requis pour effectuer cette opération.",
@@ -3691,6 +3696,282 @@
           "alreadyRevoked": "Les droits de cet administrateur ont déjà été retirés par un autre administrateur.",
           "userNotFound": "Cet utilisateur est introuvable."
         }
+      }
+    },
+    "moderation": {
+      "reportsCountSingle": "{{count}} signalement",
+      "reportsCountPlural": "{{count}} signalements",
+      "reasonPrefix": "Motif :",
+      "priority": {
+        "normale": "Priorité normale",
+        "haute": "Priorité haute"
+      },
+      "reasons": {
+        "INAPPROPRIATE_BEHAVIOR": "Comportement inapproprié",
+        "SPAM": "Spam / sollicitations",
+        "MISLEADING_INFORMATION": "Informations inexactes",
+        "MISLEADING_CONTENT": "Contenu trompeur",
+        "SUSPICIOUS_INFORMATION": "Informations suspectes",
+        "INAPPROPRIATE_PHOTOS": "Photos inappropriées",
+        "INAPPROPRIATE_LANGUAGE": "Propos inappropriés",
+        "FALSE_INFORMATION": "Fausses informations",
+        "OFF_TOPIC": "Hors sujet",
+        "OTHER": "Autre motif"
+      },
+      "errors": {
+        "reasonRequired": "Veuillez renseigner un motif obligatoire.",
+        "warningRequired": "Veuillez rédiger un message d’avertissement.",
+        "textTooLong": "Le texte saisi dépasse la longueur maximale autorisée (1 000 caractères).",
+        "invalidSuspensionType": "Le type de suspension sélectionné est invalide.",
+        "invalidSuspensionDuration": "La durée d’une suspension temporaire doit être comprise entre 1 et 365 jours.",
+        "cannotModerateAdmin": "Un compte administrateur ne peut pas être modéré depuis cette section.",
+        "userAlreadySuspended": "Ce compte est déjà suspendu.",
+        "userNotSuspended": "Ce compte n’est pas actuellement suspendu.",
+        "userNotFound": "Cet utilisateur est introuvable.",
+        "listingNotFound": "Cette annonce est introuvable.",
+        "listingAlreadyRemoved": "Cette annonce a déjà été retirée par un autre administrateur.",
+        "reviewNotFound": "Cet avis est introuvable.",
+        "reviewAlreadyDeleted": "Cet avis a déjà été supprimé par un autre administrateur."
+      }
+    },
+    "users": {
+      "title": "Gestion des utilisateurs",
+      "subtitle": "Consultez les comptes utilisateurs, examinez les signalements et appliquez les mesures nécessaires.",
+      "filtersLabel": "Filtres de recherche des utilisateurs",
+      "searchLabel": "Rechercher un utilisateur",
+      "searchPlaceholder": "Rechercher par nom ou adresse e-mail...",
+      "statusFilterLabel": "Filtrer par statut du compte",
+      "statusTabs": {
+        "tous": "Tous",
+        "actifs": "Actifs",
+        "suspendus": "Suspendus"
+      },
+      "reportsFilterLabel": "Filtrer par signalements",
+      "reportsFilter": {
+        "tous": "Signalements : Tous",
+        "signales": "Signalements : Signalés",
+        "haute_priorite": "Signalements : Haute priorité",
+        "aucun": "Signalements : Aucun"
+      },
+      "typeFilterLabel": "Filtrer par type de compte",
+      "typeFilter": {
+        "tous": "Type de compte : Tous",
+        "client": "Type : Client",
+        "proprietaire": "Type : Propriétaire particulier",
+        "agent": "Type : Agent immobilier",
+        "notaire": "Type : Notaire",
+        "administrateur": "Type : Administrateur"
+      },
+      "resetFilters": "Réinitialiser",
+      "sortLabel": "Trier :",
+      "sortOptions": {
+        "recents": "Plus récents",
+        "anciens": "Plus anciens",
+        "signalements": "Plus signalés",
+        "nom": "Nom (A-Z)"
+      },
+      "loading": "Chargement des utilisateurs...",
+      "tableLabel": "Liste des utilisateurs de la plateforme",
+      "columns": {
+        "user": "Utilisateur",
+        "accountType": "Type de compte",
+        "status": "Statut du compte",
+        "reports": "Signalements",
+        "registeredAt": "Inscription",
+        "actions": "Actions"
+      },
+      "accountTypes": {
+        "client": "Client",
+        "proprietaire": "Propriétaire particulier",
+        "agent": "Agent immobilier",
+        "notaire": "Notaire",
+        "administrateur": "Administrateur"
+      },
+      "statuses": {
+        "actif": "Actif",
+        "suspendu_temporairement": "Suspendu temporairement",
+        "suspendu_definitivement": "Suspendu définitivement"
+      },
+      "actions": {
+        "examine": "Examiner",
+        "viewAccount": "Voir le compte"
+      },
+      "showingCount": "Affichage de {{shown}} utilisateurs sur {{total}}",
+      "empty": {
+        "title": "Aucun utilisateur",
+        "description": "Aucun compte utilisateur n’est enregistré pour le moment.",
+        "filteredTitle": "Aucun résultat",
+        "filteredDescription": "Aucun utilisateur ne correspond à vos critères de recherche."
+      },
+      "notices": {
+        "warned": "Un avertissement a été envoyé à {{name}}.",
+        "suspended": "Le compte de {{name}} a été suspendu.",
+        "reactivated": "Le compte de {{name}} a été réactivé."
+      },
+      "detail": {
+        "title": "Compte utilisateur — {{name}}",
+        "loading": "Chargement du profil utilisateur...",
+        "registeredOn": "Inscrit le {{date}}",
+        "activeTemporarySuspension": "Compte suspendu temporairement jusqu’au {{date}}.",
+        "activePermanentSuspension": "Compte suspendu définitivement.",
+        "cannotModerateAdmin": "Les comptes administrateur ne peuvent pas être avertis ni suspendus depuis la modération des utilisateurs.",
+        "actionsLabel": "Actions de modération utilisateur",
+        "warnAction": "Avertir",
+        "suspendAction": "Suspendre le compte",
+        "reactivateAction": "Réactiver le compte",
+        "warnTitle": "Envoyer un avertissement",
+        "warnHint": "Le compte reste actif. Un e-mail officiel sera transmis à l’utilisateur.",
+        "warnMessageLabel": "Message d’avertissement",
+        "warnMessagePlaceholder": "Expliquez le manquement constaté et le comportement attendu...",
+        "sendWarning": "Envoyer l’avertissement",
+        "suspendTitle": "Suspendre le compte",
+        "suspensionTypeLabel": "Type de suspension",
+        "temporary": "Suspension temporaire",
+        "permanent": "Suspension définitive",
+        "durationDaysLabel": "Durée (en jours)",
+        "suspendReasonLabel": "Motif de la suspension",
+        "suspendReasonPlaceholder": "Indiquez le motif précis qui sera transmis à l’utilisateur...",
+        "confirmSuspendStep": "Poursuivre vers la confirmation",
+        "reportsHeading": "Signalements reçus",
+        "noReports": "Aucun signalement enregistré pour cet utilisateur.",
+        "warningsHeading": "Avertissements envoyés"
+      },
+      "suspendDialog": {
+        "title": "Confirmer la suspension",
+        "descriptionTemporary": "Voulez-vous vraiment suspendre temporairement le compte de {{name}} pendant {{days}} jour(s) ? L’utilisateur ne pourra plus se connecter ni utiliser l’API et sera informé par e-mail.",
+        "descriptionPermanent": "Voulez-vous vraiment suspendre définitivement le compte de {{name}} ? L’accès sera bloqué immédiatement et un e-mail de notification lui sera envoyé.",
+        "confirm": "Suspendre le compte",
+        "submitting": "Suspension en cours..."
+      },
+      "reactivateDialog": {
+        "title": "Confirmer la réactivation",
+        "description": "Voulez-vous réactiver le compte de {{name}} ? Toutes ses informations sont conservées et un e-mail de confirmation lui sera envoyé.",
+        "confirm": "Réactiver le compte",
+        "submitting": "Réactivation..."
+      }
+    },
+    "reportedListings": {
+      "title": "Annonces signalées",
+      "subtitle": "Examinez les annonces immobilières signalées et vérifiez leur conformité aux conditions d’utilisation.",
+      "filtersLabel": "Filtres des annonces signalées",
+      "searchLabel": "Rechercher une annonce signalée",
+      "searchPlaceholder": "Rechercher une annonce, un annonceur ou une référence...",
+      "statusTabsLabel": "Statut de modération des annonces",
+      "tabs": {
+        "a_examiner": "À examiner",
+        "retirees": "Retirées"
+      },
+      "loading": "Chargement des annonces signalées...",
+      "tableLabel": "Liste des annonces signalées",
+      "columns": {
+        "listing": "Annonce",
+        "advertiser": "Annonceur",
+        "reason": "Motif du signalement",
+        "reports": "Signalements",
+        "lastReport": "Dernier signalement",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "advertiserTypes": {
+        "particulier": "Particulier",
+        "agence": "Agence"
+      },
+      "statuses": {
+        "a_examiner": "À examiner",
+        "retiree": "Retirée"
+      },
+      "actions": {
+        "examine": "Examiner"
+      },
+      "empty": {
+        "title": "Aucune annonce dans cette catégorie",
+        "description": "Il n’y a actuellement aucune annonce à afficher ici.",
+        "searchTitle": "Aucun résultat",
+        "searchDescription": "Aucune annonce signalée ne correspond à votre recherche."
+      },
+      "notices": {
+        "removed": "L’annonce « {{title}} » a été retirée et l’annonceur a été informé."
+      },
+      "detail": {
+        "title": "Examen de l’annonce {{ref}}",
+        "loading": "Chargement du détail de l’annonce...",
+        "descriptionHeading": "Description de l’annonce",
+        "decisionHeading": "Décision enregistrée — Annonce retirée",
+        "reportsHeading": "Signalements reçus",
+        "noReports": "Aucun signalement enregistré.",
+        "removeHeading": "Supprimer l’annonce",
+        "removeHint": "L’annonce disparaîtra immédiatement des recherches et de son lien public. L’annonceur recevra un e-mail avec le motif.",
+        "reasonLabel": "Motif de suppression",
+        "reasonPlaceholder": "Précisez la raison du retrait (contenu trompeur, photos non conformes...)...",
+        "leaveWithoutRemoving": "Quitter sans supprimer",
+        "removeButton": "Supprimer l’annonce"
+      },
+      "removeDialog": {
+        "title": "Confirmer la suppression de l’annonce",
+        "description": "Voulez-vous vraiment retirer l’annonce « {{title}} » de la plateforme ? Cette action est irréversible et l’annonceur en sera informé par e-mail.",
+        "confirm": "Supprimer l’annonce",
+        "submitting": "Suppression en cours..."
+      }
+    },
+    "reportedReviews": {
+      "title": "Avis signalés",
+      "subtitle": "Consultez les avis signalés et vérifiez leur conformité aux conditions d’utilisation d’ImmoSphere.",
+      "filtersLabel": "Filtres des avis signalés",
+      "searchLabel": "Rechercher un avis signalé",
+      "searchPlaceholder": "Rechercher un avis, un auteur ou un profil…",
+      "statusTabsLabel": "Statut de modération des avis",
+      "tabs": {
+        "a_examiner": "À examiner",
+        "supprimes": "Supprimés"
+      },
+      "loading": "Chargement des avis signalés...",
+      "verifiedBuyer": "Client acheteur certifié",
+      "refPrefix": "Réf.",
+      "publishedOn": "Publié le {{date}}",
+      "ratingOf5": "{{note}} sur 5",
+      "evaluates": "Évalue :",
+      "profileTypes": {
+        "agence": "Agence immobilière",
+        "notaire": "Notaire",
+        "agent": "Agent immobilier",
+        "particulier": "Particulier"
+      },
+      "noComment": "Aucun commentaire saisi.",
+      "statuses": {
+        "a_examiner": "À examiner",
+        "supprime": "Supprimé"
+      },
+      "actions": {
+        "examine": "Examiner"
+      },
+      "empty": {
+        "title": "Aucun avis dans cette catégorie",
+        "description": "Il n’y a actuellement aucun avis à afficher ici.",
+        "searchTitle": "Aucun résultat",
+        "searchDescription": "Aucun avis signalé ne correspond à votre recherche."
+      },
+      "notices": {
+        "deleted": "L’avis concernant {{profile}} a été supprimé et son auteur a été informé.",
+        "deletedWithAverage": "L’avis concernant {{profile}} a été supprimé (nouvelle note moyenne : {{average}} / 5)."
+      },
+      "detail": {
+        "title": "Examen de l’avis {{ref}}",
+        "loading": "Chargement du détail de l’avis...",
+        "decisionHeading": "Décision enregistrée — Avis supprimé",
+        "reportsHeading": "Signalements reçus",
+        "noReports": "Aucun détail de signalement disponible pour cette archive.",
+        "deleteHeading": "Supprimer l’avis",
+        "deleteHint": "L’avis disparaîtra du profil concerné, la note moyenne sera recalculée automatiquement et l’auteur sera informé par e-mail.",
+        "reasonLabel": "Motif de suppression",
+        "reasonPlaceholder": "Précisez la raison de la suppression de cet avis...",
+        "leaveWithoutDeleting": "Quitter sans supprimer",
+        "deleteButton": "Supprimer l’avis"
+      },
+      "deleteDialog": {
+        "title": "Confirmer la suppression de l’avis",
+        "description": "Voulez-vous vraiment supprimer l’avis de {{author}} sur {{profile}} ? La note moyenne sera recalculée et l’auteur en sera informé par e-mail.",
+        "confirm": "Supprimer l’avis",
+        "submitting": "Suppression en cours..."
       }
     }
   }
