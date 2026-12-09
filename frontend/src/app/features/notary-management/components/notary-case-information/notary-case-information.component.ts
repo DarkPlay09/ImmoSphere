@@ -161,9 +161,9 @@ export class NotaryCaseInformationComponent {
       {
         id: 'price',
 
-        labelKey: `${this.keys}.features.price`,
+        labelKey: `${this.keys}.features.${property?.agreedPrice != null ? 'price' : 'listedPrice'}`,
 
-        value: this.price(property?.agreedPrice),
+        value: this.price(property?.agreedPrice ?? this.caseData()?.property.price),
 
         large: true,
       },

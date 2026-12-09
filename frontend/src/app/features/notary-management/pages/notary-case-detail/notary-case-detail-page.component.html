@@ -251,6 +251,9 @@
         }
 
         @case ('documents') {
+          @if (downloadError()) {
+            <app-alert [titleKey]="'notaryManagement.cases.downloadError'" tone="danger" />
+          }
           <app-notary-case-documents
             [caseData]="caseData()"
             [preview]="isPreview"
