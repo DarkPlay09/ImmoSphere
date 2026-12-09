@@ -278,27 +278,24 @@ public sealed class ModerationAvisRepository : IModerationAvisRepository
     private async Task<(string Nom, TypeProfilEvalueModeration Type)> ResoudreProfilEvalueAsync(
         string? agenceNom, string prenom, string nom, string? identityUserId, CancellationToken ct)
     {
-        bool estNotaire = false, estAgent = false;
-        if (!string.IsNullOrWhiteSpace(identityUserId))
-        {
-            var roles = await (from ur in _db.UserRoles
-                               join r in _db.Roles on ur.RoleId equals r.Id
-                               where ur.UserId == identityUserId && r.Name != null
-                               select r.Name!).ToListAsync(ct);
-            estNotaire = roles.Contains(RoleNames.Notaire);
-            estAgent = roles.Contains(RoleNames.AgentImmobilier) || roles.Contains(RoleNames.AgentGestionnaire);
-        }
-
+        var roles = await RolesDeAsync(identityUserId, ct);
+        bool estNotaire = roles.Contains(RoleNames.Notaire);
+        bool estAgent = roles.Contains(RoleNames.AgentImmobilier) || roles.Contains(RoleNames.AgentGestionnaire);
         return ClasserProfil(agenceNom, prenom, nom, estNotaire, estAgent);
     }
 
-    private async Task<string> ResoudreRoleAuteurAsync(string? identityUserId, CancellationToken ct)
+    private async Task<string> ResoudreRoleAuteurAsync(string? identityUserId, CancellationToken ct) =>
+        (await RolesDeAsync(identityUserId, ct)).FirstOrDefault() ?? RoleNames.Client;
+
+    // Rôles Identity d'un compte, triés pour un résultat stable.
+    private async Task<List<string>> RolesDeAsync(string? identityUserId, CancellationToken ct)
     {
-        if (string.IsNullOrWhiteSpace(identityUserId)) return RoleNames.Client;
+        if (string.IsNullOrWhiteSpace(identityUserId)) return [];
         return await (from ur in _db.UserRoles
                       join r in _db.Roles on ur.RoleId equals r.Id
                       where ur.UserId == identityUserId && r.Name != null
-                      select r.Name!).FirstOrDefaultAsync(ct) ?? RoleNames.Client;
+                      orderby r.Name
+                      select r.Name!).ToListAsync(ct);
     }
 
     private IQueryable<string> ComptesAvecRole(string role) =>

@@ -1,6 +1,7 @@
 using ImmoSphere.Domain.Core.Admin;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Infrastructure.Persistence;
+using ImmoSphere.Infrastructure.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace ImmoSphere.Infrastructure.Repositories;
@@ -18,41 +19,32 @@ public sealed class VerificationSuspensionRepository : IVerificationSuspensionRe
         CancellationToken cancellationToken = default)
     {
         string normalized = email.Trim().ToUpperInvariant();
-        DateTime now = nowUtc.UtcDateTime;
-
-        return _db.SuspensionsUtilisateurs
-            .AsNoTracking()
-            .Where(s =>
-                s.Utilisateur.IdentityUser.NormalizedEmail == normalized
-                && s.DateLeveeUtc == null
-                && (s.DateFinUtc == null || s.DateFinUtc > now))
-            .OrderByDescending(s => s.DateDebutUtc)
-            .Select(s => new SuspensionActive(
-                s.Id,
-                s.Type == ReglesModerationAdmin.TypeSuspensionDefinitive
-                    ? TypeSuspension.Definitive
-                    : TypeSuspension.Temporaire,
-                s.Motif,
-                new DateTimeOffset(DateTime.SpecifyKind(s.DateDebutUtc, DateTimeKind.Utc)),
-                s.DateFinUtc.HasValue
-                    ? new DateTimeOffset(DateTime.SpecifyKind(s.DateFinUtc.Value, DateTimeKind.Utc))
-                    : null))
-            .FirstOrDefaultAsync(cancellationToken);
+        return PremiereSuspensionActiveAsync(
+            SuspensionsActives(nowUtc).Where(s => s.Utilisateur.IdentityUser.NormalizedEmail == normalized),
+            cancellationToken);
     }
 
     public Task<SuspensionActive?> GetActiveByIdentityUserIdAsync(
         string identityUserId,
         DateTimeOffset nowUtc,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default) =>
+        PremiereSuspensionActiveAsync(
+            SuspensionsActives(nowUtc).Where(s => s.Utilisateur.IdentityUserId == identityUserId),
+            cancellationToken);
+
+    // Une suspension est active tant qu'elle n'est pas levée et que sa date de fin (si temporaire) n'est pas atteinte.
+    private IQueryable<SuspensionUtilisateurEntity> SuspensionsActives(DateTimeOffset nowUtc)
     {
         DateTime now = nowUtc.UtcDateTime;
-
         return _db.SuspensionsUtilisateurs
             .AsNoTracking()
-            .Where(s =>
-                s.Utilisateur.IdentityUserId == identityUserId
-                && s.DateLeveeUtc == null
-                && (s.DateFinUtc == null || s.DateFinUtc > now))
+            .Where(s => s.DateLeveeUtc == null && (s.DateFinUtc == null || s.DateFinUtc > now));
+    }
+
+    private static Task<SuspensionActive?> PremiereSuspensionActiveAsync(
+        IQueryable<SuspensionUtilisateurEntity> query,
+        CancellationToken cancellationToken) =>
+        query
             .OrderByDescending(s => s.DateDebutUtc)
             .Select(s => new SuspensionActive(
                 s.Id,
@@ -65,5 +57,4 @@ public sealed class VerificationSuspensionRepository : IVerificationSuspensionRe
                     ? new DateTimeOffset(DateTime.SpecifyKind(s.DateFinUtc.Value, DateTimeKind.Utc))
                     : null))
             .FirstOrDefaultAsync(cancellationToken);
-    }
 }

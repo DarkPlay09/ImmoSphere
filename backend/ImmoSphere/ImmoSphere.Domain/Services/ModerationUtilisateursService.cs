@@ -41,10 +41,10 @@ public sealed class ModerationUtilisateursService : IModerationUtilisateursServi
         ValidationModerationAdmin.ValiderPagination(page, taillePage);
         var criteres = new RechercheUtilisateursAdmin(
             ValidationModerationAdmin.NormaliserRecherche(recherche),
-            ParserStatut(statut),
-            ParserSignalements(signalements),
-            ParserTypeCompte(typeCompte),
-            ParserTri(tri),
+            FiltresModerationUtilisateurs.ParserStatut(statut),
+            FiltresModerationUtilisateurs.ParserSignalements(signalements),
+            FiltresModerationUtilisateurs.ParserTypeCompte(typeCompte),
+            FiltresModerationUtilisateurs.ParserTri(tri),
             page,
             taillePage);
 
@@ -59,11 +59,11 @@ public sealed class ModerationUtilisateursService : IModerationUtilisateursServi
         await _accesService.ExigerAccesAsync(currentIdentityUserId, cancellationToken);
         if (utilisateurId <= 0)
         {
-            throw new ModerationNotFoundException(RessourceModeration.Utilisateur, "Utilisateur introuvable.");
+            throw UtilisateurIntrouvable();
         }
 
         return await _repository.GetDetailAsync(utilisateurId, _timeProvider.GetUtcNow(), cancellationToken)
-            ?? throw new ModerationNotFoundException(RessourceModeration.Utilisateur, "Utilisateur introuvable.");
+            ?? throw UtilisateurIntrouvable();
     }
 
     public async Task<AvertissementUtilisateur> AvertirAsync(
@@ -75,7 +75,7 @@ public sealed class ModerationUtilisateursService : IModerationUtilisateursServi
         var admin = await _accesService.ExigerAccesAsync(currentIdentityUserId, cancellationToken);
         if (utilisateurId <= 0)
         {
-            throw new ModerationNotFoundException(RessourceModeration.Utilisateur, "Utilisateur introuvable.");
+            throw UtilisateurIntrouvable();
         }
 
         string messageValide = ValidationModerationAdmin.ValiderMotifObligatoire(
@@ -91,7 +91,7 @@ public sealed class ModerationUtilisateursService : IModerationUtilisateursServi
 
         if (cible is null)
         {
-            throw new ModerationNotFoundException(RessourceModeration.Utilisateur, "Utilisateur introuvable.");
+            throw UtilisateurIntrouvable();
         }
 
         if (cible.EstAdministrateur || avertissement is null)
@@ -116,10 +116,10 @@ public sealed class ModerationUtilisateursService : IModerationUtilisateursServi
         var admin = await _accesService.ExigerAccesAsync(currentIdentityUserId, cancellationToken);
         if (utilisateurId <= 0)
         {
-            throw new ModerationNotFoundException(RessourceModeration.Utilisateur, "Utilisateur introuvable.");
+            throw UtilisateurIntrouvable();
         }
 
-        var typeSuspension = ParserTypeSuspension(type);
+        var typeSuspension = FiltresModerationUtilisateurs.ParserTypeSuspension(type);
         string motifValide = ValidationModerationAdmin.ValiderMotifObligatoire(
             motif,
             RegleModerationInvalide.MotifObligatoire);
@@ -156,7 +156,7 @@ public sealed class ModerationUtilisateursService : IModerationUtilisateursServi
         var admin = await _accesService.ExigerAccesAsync(currentIdentityUserId, cancellationToken);
         if (utilisateurId <= 0)
         {
-            throw new ModerationNotFoundException(RessourceModeration.Utilisateur, "Utilisateur introuvable.");
+            throw UtilisateurIntrouvable();
         }
 
         var (resultat, cible) = await _repository.ReactiverAsync(
@@ -168,7 +168,7 @@ public sealed class ModerationUtilisateursService : IModerationUtilisateursServi
         switch (resultat)
         {
             case ResultatReactivationUtilisateur.UtilisateurIntrouvable:
-                throw new ModerationNotFoundException(RessourceModeration.Utilisateur, "Utilisateur introuvable.");
+                throw UtilisateurIntrouvable();
             case ResultatReactivationUtilisateur.NonSuspendu:
                 throw new ModerationConflitException(
                     ConflitModeration.UtilisateurNonSuspendu,
@@ -188,7 +188,7 @@ public sealed class ModerationUtilisateursService : IModerationUtilisateursServi
         switch (resultat)
         {
             case ResultatSuspensionUtilisateur.UtilisateurIntrouvable:
-                throw new ModerationNotFoundException(RessourceModeration.Utilisateur, "Utilisateur introuvable.");
+                throw UtilisateurIntrouvable();
             case ResultatSuspensionUtilisateur.AdministrateurInterdit:
                 throw new ModerationConflitException(
                     ConflitModeration.ModerationAdminInterdite,
@@ -226,62 +226,6 @@ public sealed class ModerationUtilisateursService : IModerationUtilisateursServi
         return nowUtc.AddDays(dureeJours.Value);
     }
 
-    private static TypeSuspension ParserTypeSuspension(string? raw) =>
-        (raw ?? string.Empty).Trim().ToUpperInvariant() switch
-        {
-            ReglesModerationAdmin.TypeSuspensionTemporaire => TypeSuspension.Temporaire,
-            ReglesModerationAdmin.TypeSuspensionDefinitive => TypeSuspension.Definitive,
-            _ => throw new ModerationValidationException(
-                RegleModerationInvalide.TypeSuspensionInvalide,
-                "Le type de suspension doit être TEMPORAIRE ou DEFINITIVE."),
-        };
-
-    private static FiltreStatutUtilisateur ParserStatut(string? raw) =>
-        (raw ?? "tous").Trim().ToLowerInvariant() switch
-        {
-            "" or "tous" => FiltreStatutUtilisateur.Tous,
-            "actifs" => FiltreStatutUtilisateur.Actifs,
-            "suspendus" => FiltreStatutUtilisateur.Suspendus,
-            _ => throw new ModerationValidationException(
-                RegleModerationInvalide.FiltreInvalide,
-                "Filtre de statut utilisateur invalide."),
-        };
-
-    private static FiltreSignalementUtilisateur ParserSignalements(string? raw) =>
-        (raw ?? "tous").Trim().ToLowerInvariant() switch
-        {
-            "" or "tous" => FiltreSignalementUtilisateur.Tous,
-            "signales" => FiltreSignalementUtilisateur.Signales,
-            "haute_priorite" => FiltreSignalementUtilisateur.HautePriorite,
-            "aucun" => FiltreSignalementUtilisateur.Aucun,
-            _ => throw new ModerationValidationException(
-                RegleModerationInvalide.FiltreInvalide,
-                "Filtre de signalements invalide."),
-        };
-
-    private static TypeCompteAdmin? ParserTypeCompte(string? raw) =>
-        (raw ?? "tous").Trim().ToLowerInvariant() switch
-        {
-            "" or "tous" => null,
-            "client" => TypeCompteAdmin.Client,
-            "proprietaire" => TypeCompteAdmin.ProprietaireParticulier,
-            "agent" => TypeCompteAdmin.AgentImmobilier,
-            "notaire" => TypeCompteAdmin.Notaire,
-            "administrateur" => TypeCompteAdmin.Administrateur,
-            _ => throw new ModerationValidationException(
-                RegleModerationInvalide.FiltreInvalide,
-                "Filtre de type de compte invalide."),
-        };
-
-    private static TriUtilisateurAdmin ParserTri(string? raw) =>
-        (raw ?? "recents").Trim().ToLowerInvariant() switch
-        {
-            "" or "recents" => TriUtilisateurAdmin.Recents,
-            "anciens" => TriUtilisateurAdmin.Anciens,
-            "signalements" => TriUtilisateurAdmin.Signalements,
-            "nom" => TriUtilisateurAdmin.Nom,
-            _ => throw new ModerationValidationException(
-                RegleModerationInvalide.FiltreInvalide,
-                "Critère de tri invalide."),
-        };
+    private static ModerationNotFoundException UtilisateurIntrouvable() =>
+        new(RessourceModeration.Utilisateur, "Utilisateur introuvable.");
 }
