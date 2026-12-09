@@ -122,11 +122,11 @@ public sealed class BienControllerTest
 
     // I2 : publication refusée au-delà de la limite de la formule, avec un code stable et la limite.
     [TestMethod]
-    public async Task PublishOverTheQuotaShouldReturnConflictWithStableCodeAndLimit()
+    public async Task PublishOverTheQuotaShouldReturnConflictWithStableCodeLimitAndCurrentCount()
     {
         var service = new StubBienService(new Bien())
         {
-            PublishResult = new ResultatPublicationAnnonce(StatutPublicationAnnonce.QuotaAtteint, Limite: 5),
+            PublishResult = new ResultatPublicationAnnonce(StatutPublicationAnnonce.QuotaAtteint, Limite: 2, NombreActuel: 2),
         };
         var controller = ControllerWithIdentity(service, "identity-user-42");
         using var provider = new ServiceCollection().BuildServiceProvider();
@@ -139,7 +139,8 @@ public sealed class BienControllerTest
         Assert.IsNotNull(conflict);
         string json = System.Text.Json.JsonSerializer.Serialize(conflict.Value);
         StringAssert.Contains(json, "\"code\":\"advertisement_quota_reached\"");
-        StringAssert.Contains(json, "\"limite\":5");
+        StringAssert.Contains(json, "\"limite\":2");
+        StringAssert.Contains(json, "\"actuel\":2");
     }
 
     [TestMethod]

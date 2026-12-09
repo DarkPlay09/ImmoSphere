@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
+import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 
@@ -45,6 +45,7 @@ describe('PublicationComponent', () => {
       name: 'Carlier',
       email: 'loick.carlier@exemple.be',
       phoneNumber: '+32 4 123 45 67',
+      role: 'Agent gestionnaire' as string | null,
     })),
   };
   const authApi = {
@@ -65,6 +66,7 @@ describe('PublicationComponent', () => {
     await TestBed.configureTestingModule({
       imports: [PublicationComponent],
       providers: [
+        provideRouter([]),
         provideTranslateService(),
         {
           provide: ActivatedRoute,
@@ -137,20 +139,47 @@ describe('PublicationComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/properties', 42]);
   });
 
-  it('affiche la limite de la formule quand la publication est refusée pour quota (I2)', () => {
+  it('affiche le message gestionnaire avec lien vers /agency/subscription quand le quota est atteint', () => {
     publishApi.publish.mockReturnValueOnce(
       throwError(
-        () => new HttpErrorResponse({ status: 409, error: { code: 'advertisement_quota_reached', limite: 5 } }),
+        () => new HttpErrorResponse({ status: 409, error: { code: 'advertisement_quota_reached', limite: 2, actuel: 2 } }),
       ),
     );
 
     component.publish();
     fixture.detectChanges();
 
-    expect(component.quotaLimit()).toBe(5);
+    expect(component.quotaLimit()).toBe(2);
+    expect(component.quotaCurrent()).toBe(2);
+    expect(component.quotaGuidance().actionRoute).toBe('/agency/subscription');
     expect(component.publicationError()).toBe(false);
     expect(router.navigate).not.toHaveBeenCalledWith(['/properties', 42]);
-    expect(fixture.nativeElement.textContent).toContain('publishProperty.publicationStep.states.quotaReached');
+    expect(fixture.nativeElement.textContent).toContain('publishProperty.publicationStep.states.quotaReachedManager');
+    expect(fixture.nativeElement.querySelector('.feedback__action')?.textContent).toContain(
+      'publishProperty.publicationStep.actions.manageSubscription',
+    );
+  });
+
+  it('affiche le message agent simple sans lien vers l’abonnement quand le quota est atteint', () => {
+    session.user.mockReturnValue({
+      id: 'user-agent',
+      givenName: 'Julien',
+      name: 'Masset',
+      email: 'agent3.demo@example.test',
+      phoneNumber: '+32 4 123 45 67',
+      role: 'Agent immobilier',
+    });
+    publishApi.publish.mockReturnValueOnce(
+      throwError(
+        () => new HttpErrorResponse({ status: 409, error: { code: 'advertisement_quota_reached', limite: 2, actuel: 2 } }),
+      ),
+    );
+
+    component.publish();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('publishProperty.publicationStep.states.quotaReachedAgent');
+    expect(fixture.nativeElement.querySelector('.feedback__action')).toBeNull();
   });
 
   it('bloque la publication lorsque des champs sont manquants', () => {

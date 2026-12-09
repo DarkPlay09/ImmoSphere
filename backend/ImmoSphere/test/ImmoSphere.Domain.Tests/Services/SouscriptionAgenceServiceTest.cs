@@ -17,7 +17,7 @@ public sealed class SouscriptionAgenceServiceTest
     private const int FormulePremiumId = 2;
     private static readonly DateOnly Aujourdhui = new(2026, 12, 4);
     private static readonly DateTimeOffset Maintenant = new(2026, 12, 4, 23, 30, 0, TimeSpan.Zero);
-    private static readonly FormuleAbonnement Premium = new(FormulePremiumId, "Premium (démo)", 30, 19.99m);
+    private static readonly FormuleAbonnement Premium = new(FormulePremiumId, "Premium", 30, 10m);
 
     private FakeGestionAgenceRepository _gestion = null!;
     private FakeAbonnementAgenceRepository _abonnements = null!;
@@ -42,14 +42,14 @@ public sealed class SouscriptionAgenceServiceTest
     }
 
     [TestMethod]
-    public async Task SubscribeShouldPayThePlanPriceThenCreateActiveSubscriptionFromTodayForThePlanDuration()
+    public async Task SubscribeShouldPayThePlanPriceThenCreateActiveSubscriptionFromTodayForOneMonth()
     {
         await _service.SouscrireAsync(Gestionnaire, FormulePremiumId, SimulationPaiement.Acceptation, CancellationToken.None);
 
-        Assert.AreEqual(19.99m, _passerelle.Demande?.Montant);
+        Assert.AreEqual(10m, _passerelle.Demande?.Montant);
         Assert.AreEqual(SimulationPaiement.Acceptation, _passerelle.Demande?.Simulation);
         Assert.AreEqual(
-            new NouvelleSouscription(AgenceId, Gestionnaire, FormulePremiumId, Aujourdhui, new DateOnly(2027, 1, 3)),
+            new NouvelleSouscription(AgenceId, Gestionnaire, FormulePremiumId, Aujourdhui, new DateOnly(2027, 1, 4)),
             _abonnements.SouscriptionCreee);
     }
 
@@ -84,30 +84,19 @@ public sealed class SouscriptionAgenceServiceTest
     }
 
     [TestMethod]
-    public async Task SubscribeToPlanWithoutPriceOrDurationShouldBeRefused()
+    public async Task SubscribeToPlanWithoutPriceOrDurationOrLegacyFreePlanShouldBeRefused()
     {
-        _abonnements.Formules[3] = new FormuleAbonnement(3, "Sans prix", 30);
-        _abonnements.Formules[4] = new FormuleAbonnement(4, "Sans durée", null, 10m);
+        _abonnements.Formules[3] = new FormuleAbonnement(3, "Premium", 30);
+        _abonnements.Formules[4] = new FormuleAbonnement(4, "Premium", null, 10m);
+        _abonnements.Formules[5] = new FormuleAbonnement(5, "Découverte (démo)", 30, 0m);
 
         await Assert.ThrowsExactlyAsync<FormuleNonSouscriptibleException>(
             () => _service.SouscrireAsync(Gestionnaire, 3, SimulationPaiement.Acceptation, CancellationToken.None));
         await Assert.ThrowsExactlyAsync<FormuleNonSouscriptibleException>(
             () => _service.SouscrireAsync(Gestionnaire, 4, SimulationPaiement.Acceptation, CancellationToken.None));
-    }
-
-    // I3 : une formule à 0 € ne passe pas par la passerelle, même si un refus simulé est demandé.
-    [TestMethod]
-    public async Task SubscribeToAFreePlanShouldCreateTheSubscriptionWithoutAskingForPayment()
-    {
-        _abonnements.Formules[1] = new FormuleAbonnement(1, "Découverte (démo)", 30, 0m);
-        _passerelle.Resultat = ResultatPaiement.Refuse;
-
-        await _service.SouscrireAsync(Gestionnaire, 1, SimulationPaiement.Refus, CancellationToken.None);
-
+        await Assert.ThrowsExactlyAsync<FormuleNonSouscriptibleException>(
+            () => _service.SouscrireAsync(Gestionnaire, 5, SimulationPaiement.Acceptation, CancellationToken.None));
         Assert.IsNull(_passerelle.Demande);
-        Assert.AreEqual(
-            new NouvelleSouscription(AgenceId, Gestionnaire, 1, Aujourdhui, new DateOnly(2027, 1, 3)),
-            _abonnements.SouscriptionCreee);
     }
 
     [TestMethod]
@@ -134,14 +123,14 @@ public sealed class SouscriptionAgenceServiceTest
     }
 
     [TestMethod]
-    public async Task RenewShouldExtendFromThePreviousEndDateWithoutLosingRemainingDays()
+    public async Task RenewShouldExtendByOneMonthFromThePreviousEndDateWithoutLosingRemainingDays()
     {
         _abonnements.SouscriptionARenouveler = new SouscriptionARenouveler(7, Premium, new DateOnly(2027, 1, 10));
 
         await _service.RenouvelerAsync(Gestionnaire, SimulationPaiement.Acceptation, CancellationToken.None);
 
-        Assert.AreEqual(19.99m, _passerelle.Demande?.Montant);
-        Assert.AreEqual((7, new DateOnly(2027, 1, 10), new DateOnly(2027, 2, 9)), _abonnements.Prolongation);
+        Assert.AreEqual(10m, _passerelle.Demande?.Montant);
+        Assert.AreEqual((7, new DateOnly(2027, 1, 10), new DateOnly(2027, 2, 10)), _abonnements.Prolongation);
         Assert.AreEqual((AgenceId, Aujourdhui), _abonnements.LectureRenouvellement);
     }
 

@@ -40,8 +40,8 @@ public sealed class GestionAbonnementAgenceSouscriptionControllerTest
         var souscription = json.GetProperty("subscription");
         Assert.AreEqual("ACTIVE", souscription.GetProperty("status").GetString());
         Assert.AreEqual("2026-12-04", souscription.GetProperty("startDate").GetString());
-        Assert.AreEqual("2027-01-03", souscription.GetProperty("endDate").GetString());
-        Assert.AreEqual(50, json.GetProperty("listingLimit").GetInt32());
+        Assert.AreEqual("2027-01-04", souscription.GetProperty("endDate").GetString());
+        Assert.AreEqual(JsonValueKind.Null, json.GetProperty("listingLimit").ValueKind);
         Assert.AreEqual((UserId, 2, SimulationPaiement.Refus), (_souscriptions.ReceivedUserId, _souscriptions.ReceivedPlanId, _souscriptions.ReceivedSimulation));
     }
 
@@ -155,9 +155,10 @@ public sealed class GestionAbonnementAgenceSouscriptionControllerTest
         {
             Lu = true;
             return Task.FromResult(new AbonnementAgence(
-                new SouscriptionAgence("Premium (démo)", 30, new DateOnly(2026, 12, 4), new DateOnly(2027, 1, 3)),
-                50,
-                new CapacitesAgence(6, 3)));
+                new SouscriptionAgence("Premium", 30, new DateOnly(2026, 12, 4), new DateOnly(2027, 1, 4)),
+                null,
+                new CapacitesAgence(6, 3),
+                new FonctionnalitesAbonnement(true, true, true)));
         }
 
         public Task<IReadOnlyList<FormuleAbonnementDisponible>> GetFormulesAsync(string identityUserId, CancellationToken cancellationToken) =>
