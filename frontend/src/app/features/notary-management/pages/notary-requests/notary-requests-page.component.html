@@ -174,7 +174,7 @@
                 <button
                   type="button"
                   class="notary-request-card__refuse"
-                  [disabled]="isPreview || !decisionAvailable()"
+                  [disabled]="isPreview || !decisionAvailable() || decisionBusy()"
                   (click)="openDecision('refuse', request.id)"
                 >
                   {{ keys + '.card.refuse' | translate }}
@@ -186,7 +186,7 @@
                 iconSrc="icons/notary-requests/arrow.svg"
                 iconPosition="end"
                 size="sm"
-                [disabled]="isPreview || requestDetailState().status !== 'loaded'"
+                [disabled]="isPreview"
                 (actionRequested)="openRequest(request)"
               />
             </div>

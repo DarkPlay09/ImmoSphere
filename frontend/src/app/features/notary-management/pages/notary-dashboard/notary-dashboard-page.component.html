@@ -170,7 +170,8 @@
                 <button
                   type="button"
                   class="dashboard-button"
-                  disabled
+                  [disabled]="isPreview || decisionBusy()"
+                  (click)="openDecision('refuse', request.id)"
                 >
                   {{ keys + '.requests.refuse' | translate }}
                 </button>
@@ -178,7 +179,8 @@
                 <button
                   type="button"
                   class="dashboard-button dashboard-button--primary"
-                  disabled
+                  [disabled]="isPreview"
+                  (click)="openRequest(request.id)"
                 >
                   {{ keys + '.requests.examine' | translate }}
                 </button>
@@ -505,3 +507,30 @@
     {{ keys + '.cases.open' | translate }}
   </button>
 </ng-template>
+
+<app-notary-request-drawer
+  [open]="selectedRequestId() !== null"
+  [summary]="selectedRequest()"
+  [detailState]="selectedDetailState()"
+  (closed)="closeDrawer()"
+  (decisionRequested)="openDecision($event, selectedRequestId())"
+/>
+@if (decision(); as confirmation) {
+  <app-confirm-dialog
+    [open]="true"
+    [titleKey]="requestKeys + '.decision.' + confirmation.action + '.title'"
+    [descriptionKey]="requestKeys + '.decision.' + confirmation.action + '.description'"
+    [confirmLabelKey]="requestKeys + '.decision.' + confirmation.action + '.confirm'"
+    [cancelLabelKey]="requestKeys + '.decision.cancel'"
+    [loadingLabelKey]="requestKeys + '.decision.processing'"
+    [variant]="confirmation.action === 'refuse' ? 'danger' : 'primary'"
+    [loading]="decisionBusy()"
+    [confirmDisabled]="!canConfirmDecision()"
+    (confirmed)="confirmDecision()"
+    (cancelled)="closeDecision()"
+  >
+    @if (decisionErrorKey(); as error) {
+      <app-alert [titleKey]="requestKeys + '.decision.errorTitle'" [messageKey]="error" tone="danger" />
+    }
+  </app-confirm-dialog>
+}
