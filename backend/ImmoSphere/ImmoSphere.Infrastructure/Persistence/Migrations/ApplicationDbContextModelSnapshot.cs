@@ -1126,6 +1126,7 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnName("id_notaire");
 
                     b.Property<int>("StatusId")
+                        .IsConcurrencyToken()
                         .HasColumnType("integer")
                         .HasColumnName("id_statut");
 
