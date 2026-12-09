@@ -23,8 +23,10 @@ public class FaqController : ControllerBase
 
     /// <summary>
     /// FAQ publique (UC7) : catégories avec leur nombre de questions et questions triées par catégorie.
-    /// <paramref name="search"/> filtre sur la question et la réponse, sans tenir compte de la casse
-    /// ni des accents ; <paramref name="category"/> (code de catégorie) ne filtre que les questions.
+    /// <paramref name="search"/> filtre sur la question et la réponse dans la langue active, sans tenir
+    /// compte de la casse ni des accents ; <paramref name="category"/> (code de catégorie) ne filtre que
+    /// les questions ; <paramref name="lang"/> (ou l'en-tête <c>Accept-Language</c>) choisit la langue
+    /// (fr, en, de, nl) avec repli sur le français.
     /// </summary>
     [HttpGet]
     [ProducesResponseType<FaqSearchResultDto>(StatusCodes.Status200OK)]
@@ -32,16 +34,22 @@ public class FaqController : ControllerBase
     public async Task<ActionResult<FaqSearchResultDto>> Search(
         [FromQuery] string? search,
         [FromQuery] string? category,
-        CancellationToken cancellationToken)
+        [FromQuery] string? lang = null,
+        CancellationToken cancellationToken = default)
     {
         try
         {
-            var resultat = await _faqService.SearchAsync(search, category, cancellationToken);
+            string? langueDemandee = string.IsNullOrWhiteSpace(lang)
+                ? Request?.Headers.AcceptLanguage.ToString()
+                : lang;
+
+            var resultat = await _faqService.SearchAsync(search, category, langueDemandee, cancellationToken);
 
             _logger.LogInformation(
-                "Recherche dans la FAQ ({Recherche}, catégorie : {Categorie}) : {Total} résultat(s)",
+                "Recherche dans la FAQ ({Recherche}, catégorie : {Categorie}, langue : {Langue}) : {Total} résultat(s)",
                 search,
                 category,
+                langueDemandee,
                 resultat.Questions.Count);
 
             return Ok(FaqDtoMapper.ToDto(resultat));

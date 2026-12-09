@@ -25,7 +25,7 @@ public sealed class FaqControllerTest
         using var cancellation = new CancellationTokenSource();
 
         ActionResult<FaqSearchResultDto> action =
-            await controller.Search("compte", "account", cancellation.Token);
+            await controller.Search("compte", "account", "en", cancellation.Token);
 
         var ok = action.Result as OkObjectResult;
         Assert.IsNotNull(ok);
@@ -35,6 +35,7 @@ public sealed class FaqControllerTest
         Assert.AreEqual("account", dto.Questions[0].CategoryCode);
         Assert.AreEqual("compte", service.ReceivedSearch);
         Assert.AreEqual("account", service.ReceivedCategory);
+        Assert.AreEqual("en", service.ReceivedLanguage);
         Assert.AreEqual(cancellation.Token, service.ReceivedToken);
     }
 
@@ -44,7 +45,7 @@ public sealed class FaqControllerTest
         var controller = CreateController(new StubFaqService(new RechercheTropLongueException(100)));
 
         ActionResult<FaqSearchResultDto> action =
-            await controller.Search(new string('a', 101), null, CancellationToken.None);
+            await controller.Search(new string('a', 101), null, null, CancellationToken.None);
 
         AssertBadRequest(action, ApiErrorCodes.SearchTooLong);
     }
@@ -55,7 +56,7 @@ public sealed class FaqControllerTest
         var controller = CreateController(new StubFaqService(new CategorieFaqInconnueException("inconnue")));
 
         ActionResult<FaqSearchResultDto> action =
-            await controller.Search(null, "inconnue", CancellationToken.None);
+            await controller.Search(null, "inconnue", null, CancellationToken.None);
 
         AssertBadRequest(action, ApiErrorCodes.FaqCategoryUnknown);
     }
@@ -91,15 +92,19 @@ public sealed class FaqControllerTest
 
         public string? ReceivedCategory { get; private set; }
 
+        public string? ReceivedLanguage { get; private set; }
+
         public CancellationToken ReceivedToken { get; private set; }
 
         public Task<ResultatFaq> SearchAsync(
             string? recherche,
             string? codeCategorie,
+            string? langue,
             CancellationToken cancellationToken)
         {
             ReceivedSearch = recherche;
             ReceivedCategory = codeCategorie;
+            ReceivedLanguage = langue;
             ReceivedToken = cancellationToken;
             return _exception is null ? Task.FromResult(_result!) : Task.FromException<ResultatFaq>(_exception);
         }

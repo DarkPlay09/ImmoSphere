@@ -14,4 +14,6 @@ public class FaqEntity
     // Catégorie facultative : une question sans catégorie reste affichée dans « Toutes ».
     public int? CategorieFaqId { get; set; }
     public CategorieFaqEntity? CategorieFaq { get; set; }
+
+    public ICollection<FaqTraductionEntity> Traductions { get; set; } = new List<FaqTraductionEntity>();
 }
