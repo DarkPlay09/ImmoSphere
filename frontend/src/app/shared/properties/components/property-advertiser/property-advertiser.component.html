@@ -1,0 +1,32 @@
+﻿<div
+  class="property-advertiser"
+  [attr.data-kind]="kind()"
+>
+  <span
+    class="property-advertiser__icon"
+    aria-hidden="true"
+  >
+    <span class="material-symbols-outlined">
+      {{ icon() }}
+    </span>
+  </span>
+
+  <div class="property-advertiser__identity">
+    @if (name(); as advertiserName) {
+      <span
+        class="property-advertiser__name"
+        [title]="advertiserName"
+      >
+        {{ advertiserName }}
+      </span>
+
+      <span class="property-advertiser__type">
+        {{ labelKey() | translate }}
+      </span>
+    } @else {
+      <span class="property-advertiser__type">
+        {{ labelKey() | translate }}
+      </span>
+    }
+  </div>
+</div>

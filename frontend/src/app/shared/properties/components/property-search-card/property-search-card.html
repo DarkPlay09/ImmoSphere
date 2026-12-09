@@ -144,10 +144,10 @@
       </div>
 
       <div class="search-card__bottom">
-        <div class="search-card__advertiser">
-          <span class="search-card__avatar" aria-hidden="true"></span>
-          <span>{{ property().advertiserName ?? 'Annonceur' }}</span>
-        </div>
+        <app-property-advertiser
+          class="search-card__advertiser"
+          [advertiser]="advertiser()"
+        />
 
         <button
           class="search-card__details"

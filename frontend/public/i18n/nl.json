@@ -3988,5 +3988,10 @@
     "confidential": "Vertrouwelijk adres",
     "approximate": "Geschatte locatie",
     "legend": "Volle markering: exacte locatie · 🔒: vertrouwelijk adres · ≈: geschatte locatie"
+  },
+  "propertyAdvertiser": {
+    "private": "Particuliere aanbieder",
+    "agency": "Vastgoedkantoor",
+    "unknown": "Aanbieder niet opgegeven"
   }
 }

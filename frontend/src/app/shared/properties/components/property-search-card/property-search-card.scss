@@ -294,21 +294,11 @@
   }
 
   &__advertiser {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+    display: block;
+
     min-width: 0;
 
-    color: $muted;
-    font-size: 10px;
-    font-weight: 600;
-    line-height: 15px;
-
-    span:last-child {
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
+    flex: 1;
   }
 
   &__avatar {

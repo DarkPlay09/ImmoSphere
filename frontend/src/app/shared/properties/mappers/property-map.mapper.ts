@@ -10,6 +10,8 @@ import type {
 
 import { getMapCityCenter, normalizeCity } from '../data-access/map-city-centers';
 
+import type { PropertyAdvertiser } from '../models/property-advertiser.model';
+
 // ==========================================
 // MODÈLES DE LOCALISATION
 // ==========================================
@@ -24,6 +26,8 @@ export interface PropertyMapLocation {
 
 export type MappedProperty = PropertyMapItem & {
   title: string;
+
+  advertiser?: PropertyAdvertiser | null;
 };
 
 // ==========================================

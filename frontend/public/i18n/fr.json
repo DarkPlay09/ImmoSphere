@@ -3992,5 +3992,10 @@
     "confidential": "Adresse confidentielle",
     "approximate": "Position approximative",
     "legend": "Marqueur plein : position exacte · 🔒 : adresse confidentielle · ≈ : position approximative"
+  },
+  "propertyAdvertiser": {
+    "private": "Particulier",
+    "agency": "Agence immobilière",
+    "unknown": "Annonceur non renseigné"
   }
 }

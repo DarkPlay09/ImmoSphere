@@ -11,7 +11,7 @@ import {
 
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Subscription, switchMap } from 'rxjs';
+import { Subscription, switchMap, from, mergeMap, map, catchError, of } from 'rxjs';
 
 import { PropertySearchCardComponent } from '../../../../shared/properties/components/property-search-card/property-search-card';
 import { PebBadgeComponent } from '../../../../shared/properties/components/peb-badge/peb-badge.component';
@@ -44,6 +44,14 @@ import { mapPropertyToMarker } from '../../../../shared/properties/mappers/prope
 
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { PropertyDetailApiService } from '../../data-access/property-detail-api.service';
+
+import { PropertyAdvertiserComponent } from '../../../../shared/properties/components/property-advertiser/property-advertiser.component';
+
+import { mapPropertyAdvertiser } from '../../../../shared/properties/mappers/property-advertiser.mapper';
+
+import type { PropertyAdvertiser } from '../../../../shared/properties/models/property-advertiser.model';
+
 import {
   PropertySearchOption,
   PropertySearchOptionsResponse,
@@ -62,6 +70,7 @@ type SearchSort = NonNullable<PropertySearchQuery['tri']>;
     PropertySearchResultsToolbarComponent,
     PropertySearchActiveFiltersComponent,
     PropertyMapComponent,
+    PropertyAdvertiserComponent,
   ],
   templateUrl: './properties-search.html',
   styleUrl: './properties-search.scss',
@@ -82,6 +91,8 @@ export class PropertiesSearchComponent implements OnInit {
   readonly filtersOpen = signal(false);
 
   private readonly pageSize = 12;
+
+  private readonly propertyDetailApi = inject(PropertyDetailApiService);
 
   readonly results = signal<PropertySearchResult[]>([]);
   readonly total = signal(0);
@@ -160,6 +171,14 @@ export class PropertiesSearchComponent implements OnInit {
         this.selectedPiscine(),
       ].filter(Boolean).length,
   );
+
+  // ==========================================
+  // IDENTIFICATION DES ANNONCEURS
+  // ==========================================
+
+  private advertiserRequest?: Subscription;
+
+  readonly advertisers = signal<ReadonlyMap<number, PropertyAdvertiser>>(new Map());
 
   // ==========================================
   // MARQUEURS DES RÉSULTATS DE RECHERCHE
@@ -411,7 +430,12 @@ export class PropertiesSearchComponent implements OnInit {
   loadResults(): void {
     this.currentRequest?.unsubscribe();
 
+    this.advertiserRequest?.unsubscribe();
+
+    this.advertisers.set(new Map());
+
     this.loading.set(true);
+
     this.error.set(null);
 
     this.currentRequest = this.optionsService
@@ -436,6 +460,7 @@ export class PropertiesSearchComponent implements OnInit {
           this.selectedPropertyId.set(this.mapProperties()[0]?.id ?? null);
 
           this.loading.set(false);
+          this.loadAdvertisers(this.results());
         },
 
         error: (error) => {
@@ -539,5 +564,55 @@ export class PropertiesSearchComponent implements OnInit {
 
   setViewMode(mode: 'list' | 'grid'): void {
     this.viewMode.set(mode);
+  }
+
+  // ==========================================
+  // CHARGEMENT DES ANNONCEURS
+  // ==========================================
+
+  private loadAdvertisers(properties: readonly PropertySearchResult[]): void {
+    this.advertiserRequest?.unsubscribe();
+
+    this.advertisers.set(new Map());
+
+    this.advertiserRequest = from(properties)
+      .pipe(
+        mergeMap(
+          (property) =>
+            this.propertyDetailApi.getById(property.id).pipe(
+              map((detail) => ({
+                propertyId: property.id,
+
+                advertiser:
+                  detail.id === property.id ? mapPropertyAdvertiser(detail.vendeur) : null,
+              })),
+
+              catchError(() =>
+                of({
+                  propertyId: property.id,
+
+                  advertiser: null,
+                }),
+              ),
+            ),
+
+          4,
+        ),
+
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(({ propertyId, advertiser }) => {
+        if (!advertiser) {
+          return;
+        }
+
+        this.advertisers.update((current) => {
+          const next = new Map(current);
+
+          next.set(propertyId, advertiser);
+
+          return next;
+        });
+      });
   }
 }
