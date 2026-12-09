@@ -3270,19 +3270,6 @@
       "forbidden": "Vous ne disposez pas des droits administrateur nécessaires pour accéder à cet espace.",
       "error": "Impossible de vérifier vos droits d'administration pour le moment. Réessayez plus tard."
     },
-    "comingSoon": {
-      "title": "Bientôt disponible",
-      "description": "Cette section de l'espace administrateur sera activée dans une prochaine étape.",
-      "backToDashboard": "Retour au tableau de bord"
-    },
-    "placeholders": {
-      "proRequests": "Examinez les demandes de création d'agence et de vérification notaire.",
-      "users": "Consultez et modérez les comptes utilisateurs de la plateforme.",
-      "reportedListings": "Examinez les annonces immobilières signalées par les utilisateurs.",
-      "reportedReviews": "Modérez les avis signalés sur les agences et les notaires.",
-      "faq": "Gérez les questions fréquentes dans les quatre langues de la plateforme.",
-      "terms": "Rédigez et publiez les conditions d'utilisation affichées sur le site public."
-    },
     "actions": {
       "retry": "Réessayer",
       "cancel": "Annuler",
@@ -3298,9 +3285,7 @@
       "title": "Tableau de bord",
       "subtitle": "Supervisez les demandes de validation, les signalements et les activités de modération d'ImmoSphere.",
       "metricsLabel": "Indicateurs de l'espace administrateur",
-      "pendingCounter": "Compteur disponible prochainement",
-      "stubTitle": "Socle d'administration actif",
-      "stubDescription": "Les compteurs en temps réel et les files de modération seront activés prochainement. Vous pouvez dès maintenant gérer les administrateurs et votre profil.",
+      "pendingCounter": "à traiter",
       "metrics": {
         "proRequests": "Demandes professionnelles",
         "reportedUsers": "Utilisateurs signalés",
@@ -3319,7 +3304,56 @@
         "termsDescription": "Consulter et publier les conditions",
         "open": "Accès →",
         "manage": "Gérer →",
-        "edit": "Éditer →"
+        "edit": "Éditer →",
+        "faqTitle": "FAQ"
+      },
+      "loading": "Chargement du tableau de bord…",
+      "receivedOn": "Reçu le {{date}}",
+      "requests": {
+        "title": "Demandes de validation",
+        "pendingCount": "{{count}} en attente",
+        "description": "Les demandes les plus récentes à examiner.",
+        "seeAll": "Voir toutes les demandes",
+        "empty": "Aucune demande en attente.",
+        "underReview": "À examiner",
+        "types": {
+          "agence": "Création d’agence",
+          "notaire": "Vérification notaire"
+        }
+      },
+      "reports": {
+        "title": "Signalements récents",
+        "total": "{{count}} à traiter",
+        "description": "Annonces, avis et utilisateurs signalés récemment.",
+        "seeAll": "Voir les signalements",
+        "empty": "Aucun signalement à traiter.",
+        "types": {
+          "annonce": "Annonce",
+          "avis": "Avis",
+          "utilisateur": "Utilisateur"
+        }
+      },
+      "priority": {
+        "title": "Actions prioritaires",
+        "demandesPro": {
+          "title": "Valider les demandes pro",
+          "count": "{{count}} en attente"
+        },
+        "utilisateursSignales": {
+          "title": "Examiner les utilisateurs signalés",
+          "count": "{{count}} à traiter"
+        },
+        "annoncesSignalees": {
+          "title": "Examiner les annonces signalées",
+          "count": "{{count}} à traiter"
+        },
+        "avisSignales": {
+          "title": "Examiner les avis signalés",
+          "count": "{{count}} à traiter"
+        }
+      },
+      "platform": {
+        "title": "Gestion de la plateforme"
       }
     },
     "administrators": {
@@ -3667,6 +3701,197 @@
         "confirm": "Supprimer l’avis",
         "submitting": "Suppression en cours..."
       }
+    },
+    "content": {
+      "languagesLabel": "Langue de saisie",
+      "languages": {
+        "fr": "Français",
+        "nl": "Néerlandais",
+        "de": "Allemand",
+        "en": "Anglais"
+      },
+      "filled": "complété",
+      "errors": {
+        "textTooLong": "Le texte saisi est trop long."
+      }
+    },
+    "proRequests": {
+      "title": "Demandes professionnelles",
+      "subtitle": "Examinez les demandes de création d’agence et de vérification des notaires.",
+      "filtersLabel": "Filtres des demandes",
+      "searchLabel": "Rechercher une demande",
+      "searchPlaceholder": "Nom, entité ou localité…",
+      "statusTabsLabel": "Statut des demandes",
+      "tabs": {
+        "toutes": "Toutes",
+        "en_attente": "En attente",
+        "acceptees": "Acceptées",
+        "refusees": "Refusées"
+      },
+      "statuses": {
+        "en_attente": "En attente",
+        "acceptee": "Acceptée",
+        "refusee": "Refusée"
+      },
+      "types": {
+        "agence": "Création d’agence",
+        "notaire": "Vérification notaire"
+      },
+      "accreditationNotice": "Vérifiez les justificatifs avant d’accepter : une agence confirmée ou un notaire vérifié apparaît comme professionnel reconnu sur ImmoSphere.",
+      "loading": "Chargement des demandes…",
+      "empty": {
+        "title": "Aucune demande",
+        "description": "Aucune demande ne correspond à ces critères."
+      },
+      "tableLabel": "Liste des demandes professionnelles",
+      "columns": {
+        "request": "Demande",
+        "type": "Type",
+        "requester": "Demandeur",
+        "date": "Date",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "notaryOffice": "Étude {{name}}",
+      "dateUnknown": "Date inconnue",
+      "summary": "{{shown}} demande(s) affichée(s) sur {{total}}",
+      "submitting": "Enregistrement…",
+      "actions": {
+        "examine": "Examiner",
+        "accept": "Accepter",
+        "reject": "Refuser"
+      },
+      "detail": {
+        "title": "Examen de la demande",
+        "loading": "Chargement de la demande…",
+        "requester": "Demandeur",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "location": "Localité",
+        "bce": "Numéro BCE",
+        "submittedAt": "Date de la demande",
+        "descriptionHeading": "Présentation",
+        "documentsHeading": "Justificatifs",
+        "noDocuments": "Aucun justificatif joint.",
+        "sizeKb": "{{size}} Ko",
+        "download": "Ouvrir",
+        "decisionHeading": "Décision enregistrée",
+        "reasonLabel": "Motif du refus",
+        "reasonHint": "Obligatoire en cas de refus : il est transmis au demandeur.",
+        "reasonPlaceholder": "Expliquez pourquoi la demande est refusée…"
+      },
+      "acceptDialog": {
+        "title": "Accepter la demande ?",
+        "description": "La demande {{ref}} sera acceptée et le demandeur en sera informé par e-mail.",
+        "confirm": "Accepter"
+      },
+      "rejectDialog": {
+        "title": "Refuser la demande ?",
+        "description": "La demande {{ref}} sera refusée et le motif sera transmis au demandeur par e-mail.",
+        "confirm": "Refuser"
+      },
+      "notices": {
+        "accepted": "La demande a été acceptée.",
+        "rejected": "La demande a été refusée."
+      },
+      "errors": {
+        "notFound": "Cette demande est introuvable.",
+        "alreadyProcessed": "Cette demande a déjà été traitée par un autre administrateur.",
+        "reasonRequired": "Le motif du refus est obligatoire.",
+        "documentNotFound": "Ce justificatif est introuvable."
+      }
+    },
+    "faq": {
+      "title": "FAQ",
+      "subtitle": "Ajoutez, modifiez ou retirez les questions fréquentes, dans les quatre langues du site.",
+      "actions": {
+        "add": "Ajouter une réponse",
+        "edit": "Modifier",
+        "delete": "Retirer"
+      },
+      "filtersLabel": "Filtres de la FAQ",
+      "searchLabel": "Rechercher une question",
+      "searchPlaceholder": "Question ou réponse…",
+      "categoryLabel": "Catégorie",
+      "allCategories": "Toutes les catégories",
+      "loading": "Chargement de la FAQ…",
+      "empty": {
+        "title": "Aucune question",
+        "description": "Aucune question ne correspond à ces critères."
+      },
+      "languagesLabel": "Langues disponibles",
+      "summary": "{{shown}} question(s) affichée(s) sur {{total}}",
+      "form": {
+        "createTitle": "Ajouter une réponse",
+        "editTitle": "Modifier la question",
+        "description": "Le français est obligatoire ; une traduction commencée doit être complète.",
+        "category": "Catégorie",
+        "question": "Question",
+        "answer": "Réponse",
+        "frenchHint": "Version française obligatoire, utilisée en repli pour les autres langues.",
+        "translationHint": "Facultatif : laissez la question et la réponse vides pour afficher le français.",
+        "save": "Enregistrer",
+        "saving": "Enregistrement…"
+      },
+      "deleteDialog": {
+        "title": "Retirer cette question ?",
+        "description": "« {{question}} » ne sera plus affichée sur la page FAQ.",
+        "confirm": "Retirer",
+        "submitting": "Retrait…"
+      },
+      "notices": {
+        "created": "La question a été ajoutée.",
+        "updated": "La question a été modifiée.",
+        "deleted": "La question a été retirée."
+      },
+      "errors": {
+        "notFound": "Cette question est introuvable.",
+        "frenchRequired": "La question et la réponse en français sont obligatoires.",
+        "translationIncomplete": "Une traduction commencée doit contenir la question et la réponse.",
+        "categoryUnknown": "Cette catégorie n’existe pas."
+      }
+    },
+    "terms": {
+      "title": "Conditions d’utilisation",
+      "subtitle": "Préparez un brouillon puis publiez la nouvelle version sur la page publique.",
+      "loading": "Chargement des conditions…",
+      "statusLabel": "État des conditions",
+      "published": "Version publiée",
+      "notPublished": "Aucune version publiée",
+      "draft": "Brouillon",
+      "draftSavedAt": "Enregistré le {{date}}",
+      "noDraft": "Aucun brouillon",
+      "editorLabel": "Édition des conditions",
+      "textLabel": "Texte des conditions",
+      "textHint": "Le brouillon n’est pas public tant qu’il n’est pas publié. Séparez les paragraphes par une ligne vide.",
+      "actions": {
+        "saveDraft": "Enregistrer le brouillon",
+        "publish": "Publier la nouvelle version"
+      },
+      "publishHint": "Enregistrez d’abord un brouillon avec le texte français.",
+      "publishDialog": {
+        "title": "Publier la nouvelle version ?",
+        "description": "Le brouillon remplacera les conditions affichées sur la page publique, avec la date du jour.",
+        "confirm": "Publier",
+        "submitting": "Publication…"
+      },
+      "notices": {
+        "draftSaved": "Le brouillon a été enregistré.",
+        "published": "La nouvelle version a été publiée."
+      },
+      "errors": {
+        "frenchRequired": "Le texte français est obligatoire.",
+        "noDraft": "Aucun brouillon à publier."
+      }
     }
+  },
+  "terms": {
+    "breadcrumbLabel": "Fil d’Ariane",
+    "home": "Accueil",
+    "title": "Conditions d’utilisation",
+    "loading": "Chargement des conditions d’utilisation…",
+    "publishedOn": "Version publiée le {{date}}",
+    "notPublished": "Les conditions d’utilisation ne sont pas encore publiées.",
+    "loadFailed": "Impossible de charger les conditions d’utilisation pour le moment."
   }
 }

@@ -1,0 +1,178 @@
+<div class="admin-requests">
+  <header class="admin-requests__header">
+    <h1>{{ 'admin.proRequests.title' | translate }}</h1>
+    <p>{{ 'admin.proRequests.subtitle' | translate }}</p>
+  </header>
+
+  <section class="admin-requests__controls" [attr.aria-label]="'admin.proRequests.filtersLabel' | translate">
+    <div class="admin-requests__search-box">
+      <img src="icons/admin/search.svg" alt="" width="15" height="15" aria-hidden="true" />
+      <label class="admin-requests__sr-only" for="admin-requests-search">
+        {{ 'admin.proRequests.searchLabel' | translate }}
+      </label>
+      <input
+        id="admin-requests-search"
+        type="search"
+        class="admin-requests__search-input"
+        [value]="queryText()"
+        [placeholder]="'admin.proRequests.searchPlaceholder' | translate"
+        (input)="onSearchInput($event)"
+      />
+    </div>
+
+    <div class="admin-requests__tabs" role="tablist" [attr.aria-label]="'admin.proRequests.statusTabsLabel' | translate">
+      @for (tab of tabs; track tab.id) {
+        <button
+          type="button"
+          role="tab"
+          class="admin-requests__tab"
+          [class.admin-requests__tab--active]="filters().statut === tab.id"
+          [attr.aria-selected]="filters().statut === tab.id"
+          (click)="setTab(tab.id)"
+        >
+          <span>{{ 'admin.proRequests.tabs.' + tab.id | translate }}</span>
+          @if (tabCount(tab); as count) {
+            <span
+              class="admin-requests__tab-count"
+              [class.admin-requests__tab-count--active]="filters().statut === tab.id"
+            >
+              {{ count }}
+            </span>
+          }
+        </button>
+      }
+    </div>
+  </section>
+
+  @if (noticeKey(); as key) {
+    <app-alert [titleKey]="key" tone="success" [dismissible]="true" (dismissed)="noticeKey.set(null)" />
+  }
+
+  <section class="admin-requests__table-card" aria-live="polite" [attr.aria-busy]="loading()">
+    <p class="admin-requests__notice">
+      <img src="icons/admin/request-info.svg" alt="" width="15" height="15" aria-hidden="true" />
+      <span>{{ 'admin.proRequests.accreditationNotice' | translate }}</span>
+    </p>
+
+    @if (loading()) {
+      <app-loading-state labelKey="admin.proRequests.loading" [compact]="true" />
+    } @else if (errorKey(); as key) {
+      <div class="admin-requests__error">
+        <app-alert [titleKey]="key" tone="danger" />
+        <button type="button" class="admin-requests__retry-btn" (click)="retry()">
+          {{ 'admin.actions.retry' | translate }}
+        </button>
+      </div>
+    } @else if (requests().length === 0) {
+      <app-empty-state
+        titleKey="admin.proRequests.empty.title"
+        descriptionKey="admin.proRequests.empty.description"
+        [compact]="true"
+      />
+    } @else {
+      <div
+        class="admin-requests__scroll"
+        role="region"
+        tabindex="0"
+        [attr.aria-label]="'admin.proRequests.tableLabel' | translate"
+      >
+        <table class="admin-requests__table">
+          <caption class="admin-requests__sr-only">{{ 'admin.proRequests.tableLabel' | translate }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'admin.proRequests.columns.request' | translate }}</th>
+              <th scope="col">{{ 'admin.proRequests.columns.type' | translate }}</th>
+              <th scope="col">{{ 'admin.proRequests.columns.requester' | translate }}</th>
+              <th scope="col">{{ 'admin.proRequests.columns.date' | translate }}</th>
+              <th scope="col">{{ 'admin.proRequests.columns.status' | translate }}</th>
+              <th scope="col" class="admin-requests__th--end">{{ 'admin.proRequests.columns.actions' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of requests(); track item.type + item.reference) {
+              <tr>
+                <th scope="row" class="admin-requests__reference">{{ reference(item) }}</th>
+                <td>
+                  <span class="admin-requests__type">
+                    <img
+                      [src]="item.type === 'agence' ? 'icons/admin/request-agency.svg' : 'icons/admin/request-notary.svg'"
+                      alt=""
+                      width="13"
+                      height="12"
+                      aria-hidden="true"
+                    />
+                    {{ 'admin.proRequests.types.' + item.type | translate }}
+                  </span>
+                </td>
+                <td>
+                  <div class="admin-requests__requester">
+                    <span
+                      class="admin-requests__avatar"
+                      [class.admin-requests__avatar--notary]="item.type === 'notaire'"
+                      aria-hidden="true"
+                    >{{ initials(item) }}</span>
+                    <span class="admin-requests__requester-text">
+                      <strong>{{ fullName(item) }}</strong>
+                      <span>
+                        @if (item.type === 'notaire') {
+                          {{ 'admin.proRequests.notaryOffice' | translate: { name: item.entiteNom } }}
+                        } @else {
+                          {{ item.entiteNom }}
+                        }
+                        @if (location(item); as loc) {
+                          <span class="admin-requests__dot" aria-hidden="true">•</span>
+                          <span class="admin-requests__muted">{{ loc }}</span>
+                        }
+                      </span>
+                    </span>
+                  </div>
+                </td>
+                <td class="admin-requests__date">
+                  {{ date(item.dateDemandeUtc) ?? ('admin.proRequests.dateUnknown' | translate) }}
+                </td>
+                <td>
+                  <span [class]="'admin-requests__status admin-requests__status--' + item.statut">
+                    @if (item.statut === 'en_attente') {
+                      <img src="icons/admin/request-pending.svg" alt="" width="9" height="12" aria-hidden="true" />
+                    }
+                    {{ 'admin.proRequests.statuses.' + item.statut | translate }}
+                  </span>
+                </td>
+                <td class="admin-requests__actions">
+                  <button type="button" class="admin-requests__examine-btn" (click)="open(item)">
+                    <img src="icons/admin/request-eye.svg" alt="" width="16" height="11" aria-hidden="true" />
+                    <span>{{ 'admin.proRequests.actions.examine' | translate }}</span>
+                    <span class="admin-requests__sr-only">{{ reference(item) }}</span>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="admin-requests__footer">
+        <p>{{ 'admin.proRequests.summary' | translate: { shown: requests().length, total: pageData().total } }}</p>
+        @if (pageData().totalPages > 1) {
+          <app-pagination
+            [page]="pageData().page"
+            [pageSize]="pageData().taillePage"
+            [totalItems]="pageData().total"
+            [pageSizeOptions]="[10, 20, 50]"
+            [loading]="loading()"
+            (paginationChange)="onPaginationChange($event)"
+          />
+        }
+      </div>
+    }
+  </section>
+</div>
+
+@if (selected(); as request) {
+  <app-admin-pro-request-detail-dialog
+    [type]="request.type"
+    [reference]="request.reference"
+    (closed)="close()"
+    (decided)="onDecided($event)"
+  />
+}

@@ -1,0 +1,186 @@
+<app-modal
+  [open]="true"
+  size="lg"
+  [fullscreenOnMobile]="true"
+  titleKey="admin.proRequests.detail.title"
+  [titleParams]="{ ref: displayReference() }"
+  [closeDisabled]="submitting()"
+  (closeRequested)="requestClose()"
+>
+  <div class="request-detail" aria-live="polite">
+    @if (loading()) {
+      <app-loading-state labelKey="admin.proRequests.detail.loading" [compact]="true" />
+    } @else if (loadErrorKey(); as key) {
+      <div class="request-detail__error">
+        <app-alert [titleKey]="key" tone="danger" role="alert" />
+        <button type="button" class="request-detail__btn request-detail__btn--ghost" (click)="loadDetail()">
+          {{ 'admin.actions.retry' | translate }}
+        </button>
+      </div>
+    } @else if (detail(); as item) {
+      <section class="request-detail__card">
+        <div class="request-detail__badges">
+          <span class="request-detail__type">{{ 'admin.proRequests.types.' + item.demande.type | translate }}</span>
+          <span [class]="'request-detail__status request-detail__status--' + item.demande.statut">
+            {{ 'admin.proRequests.statuses.' + item.demande.statut | translate }}
+          </span>
+        </div>
+        <h3>
+          @if (item.demande.type === 'notaire') {
+            {{ 'admin.proRequests.notaryOffice' | translate: { name: item.demande.entiteNom } }}
+          } @else {
+            {{ item.demande.entiteNom }}
+          }
+        </h3>
+        <dl class="request-detail__facts">
+          <div>
+            <dt>{{ 'admin.proRequests.detail.requester' | translate }}</dt>
+            <dd>{{ fullName(item) }}</dd>
+          </div>
+          @if (item.demandeurEmail) {
+            <div>
+              <dt>{{ 'admin.proRequests.detail.email' | translate }}</dt>
+              <dd>{{ item.demandeurEmail }}</dd>
+            </div>
+          }
+          @if (item.demandeurTelephone) {
+            <div>
+              <dt>{{ 'admin.proRequests.detail.phone' | translate }}</dt>
+              <dd>{{ item.demandeurTelephone }}</dd>
+            </div>
+          }
+          @if (location(item); as loc) {
+            <div>
+              <dt>{{ 'admin.proRequests.detail.location' | translate }}</dt>
+              <dd>{{ loc }}</dd>
+            </div>
+          }
+          @if (item.numeroBce) {
+            <div>
+              <dt>{{ 'admin.proRequests.detail.bce' | translate }}</dt>
+              <dd>{{ item.numeroBce }}</dd>
+            </div>
+          }
+          <div>
+            <dt>{{ 'admin.proRequests.detail.submittedAt' | translate }}</dt>
+            <dd>{{ dateTime(item.demande.dateDemandeUtc) ?? ('admin.proRequests.dateUnknown' | translate) }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      @if (item.description) {
+        <section class="request-detail__section">
+          <h4>{{ 'admin.proRequests.detail.descriptionHeading' | translate }}</h4>
+          <p class="request-detail__description">{{ item.description }}</p>
+        </section>
+      }
+
+      <section class="request-detail__section">
+        <h4>{{ 'admin.proRequests.detail.documentsHeading' | translate }} ({{ item.justificatifs.length }})</h4>
+        @if (item.justificatifs.length === 0) {
+          <p class="request-detail__empty">{{ 'admin.proRequests.detail.noDocuments' | translate }}</p>
+        } @else {
+          <ul class="request-detail__documents">
+            @for (document of item.justificatifs; track document.id) {
+              <li>
+                <button type="button" class="request-detail__document" (click)="openDocument(document)">
+                  <span class="request-detail__document-name">{{ document.nomFichier }}</span>
+                  <span class="request-detail__document-size">
+                    {{ 'admin.proRequests.detail.sizeKb' | translate: { size: sizeInKb(document) } }}
+                  </span>
+                  <span class="request-detail__document-action">
+                    {{ 'admin.proRequests.detail.download' | translate }}
+                  </span>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      @if (recordedDecision(); as decision) {
+        <section
+          class="request-detail__decision"
+          [class.request-detail__decision--accepted]="decision.statut === 'acceptee'"
+          role="status"
+        >
+          <strong>{{ 'admin.proRequests.detail.decisionHeading' | translate }}</strong>
+          <p>{{ 'admin.proRequests.statuses.' + decision.statut | translate }}</p>
+          @if (decision.motif) {
+            <p>{{ 'admin.moderation.reasonPrefix' | translate }} {{ decision.motif }}</p>
+          }
+          <span class="request-detail__decision-date">{{ dateTime(decision.dateDecisionUtc) }}</span>
+        </section>
+      }
+
+      @if (actionErrorKey(); as errKey) {
+        <app-alert [titleKey]="errKey" tone="danger" role="alert" />
+      }
+
+      @if (canDecide()) {
+        <section class="request-detail__reject-box">
+          <label class="request-detail__label" for="admin-request-reject-reason">
+            {{ 'admin.proRequests.detail.reasonLabel' | translate }}
+          </label>
+          <p class="request-detail__hint" id="admin-request-reject-hint">
+            {{ 'admin.proRequests.detail.reasonHint' | translate }}
+          </p>
+          <textarea
+            id="admin-request-reject-reason"
+            class="request-detail__textarea"
+            rows="3"
+            maxlength="1000"
+            aria-describedby="admin-request-reject-hint"
+            data-modal-initial-focus
+            [value]="reason()"
+            [placeholder]="'admin.proRequests.detail.reasonPlaceholder' | translate"
+            (input)="onReasonInput($event)"
+          ></textarea>
+        </section>
+      }
+    }
+  </div>
+
+  <div modalFooter class="request-detail__footer">
+    <button
+      type="button"
+      class="request-detail__btn request-detail__btn--ghost"
+      [disabled]="submitting()"
+      (click)="requestClose()"
+    >
+      {{ 'admin.actions.close' | translate }}
+    </button>
+
+    @if (canDecide()) {
+      <button
+        type="button"
+        class="request-detail__btn request-detail__btn--danger"
+        [disabled]="submitting()"
+        (click)="askReject()"
+      >
+        {{ 'admin.proRequests.actions.reject' | translate }}
+      </button>
+      <button
+        type="button"
+        class="request-detail__btn request-detail__btn--primary"
+        [disabled]="submitting()"
+        (click)="askAccept()"
+      >
+        {{ 'admin.proRequests.actions.accept' | translate }}
+      </button>
+    }
+  </div>
+</app-modal>
+
+<app-confirm-dialog
+  [variant]="confirmDialog().variant"
+  [titleKey]="confirmDialog().prefix + '.title'"
+  [descriptionKey]="confirmDialog().prefix + '.description'"
+  [descriptionParams]="{ ref: displayReference() }"
+  [confirmLabelKey]="confirmDialog().prefix + '.confirm'"
+  loadingLabelKey="admin.proRequests.submitting"
+  [open]="pendingAction() !== null"
+  [loading]="submitting()"
+  (confirmed)="confirmDecision()"
+  (cancelled)="pendingAction.set(null)"
+/>

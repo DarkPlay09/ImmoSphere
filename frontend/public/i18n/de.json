@@ -3266,19 +3266,6 @@
       "forbidden": "Sie verfügen nicht über die erforderlichen Administratorrechte für diesen Bereich.",
       "error": "Ihre Administratorrechte konnten derzeit nicht überprüft werden. Bitte versuchen Sie es später erneut."
     },
-    "comingSoon": {
-      "title": "Demnächst verfügbar",
-      "description": "Dieser Bereich der Verwaltung wird in einem kommenden Schritt freigeschaltet.",
-      "backToDashboard": "Zurück zum Dashboard"
-    },
-    "placeholders": {
-      "proRequests": "Prüfen Sie Anträge auf Agenturerstellung und Notarverifizierung.",
-      "users": "Durchsuchen und moderieren Sie Benutzerkonten der Plattform.",
-      "reportedListings": "Prüfen Sie von Benutzern gemeldete Immobilieninserate.",
-      "reportedReviews": "Moderieren Sie gemeldete Bewertungen zu Agenturen und Notaren.",
-      "faq": "Verwalten Sie häufig gestellte Fragen in allen vier Sprachen der Plattform.",
-      "terms": "Verfassen und veröffentlichen Sie die Nutzungsbedingungen der öffentlichen Website."
-    },
     "actions": {
       "retry": "Erneut versuchen",
       "cancel": "Abbrechen",
@@ -3294,9 +3281,7 @@
       "title": "Dashboard",
       "subtitle": "Überwachen Sie Prüfungsanfragen, Meldungen und Moderationsaktivitäten auf ImmoSphere.",
       "metricsLabel": "Kennzahlen der Verwaltung",
-      "pendingCounter": "Zähler demnächst verfügbar",
-      "stubTitle": "Verwaltungsgrundlage aktiv",
-      "stubDescription": "Echtzeitzähler und Moderationslisten werden in Kürze aktiviert. Sie können bereits Administratoren und Ihr Profil verwalten.",
+      "pendingCounter": "zu bearbeiten",
       "metrics": {
         "proRequests": "Profi-Anfragen",
         "reportedUsers": "Gemeldete Benutzer",
@@ -3315,7 +3300,56 @@
         "termsDescription": "Nutzungsbedingungen einsehen und veröffentlichen",
         "open": "Zugriff →",
         "manage": "Verwalten →",
-        "edit": "Bearbeiten →"
+        "edit": "Bearbeiten →",
+        "faqTitle": "FAQ"
+      },
+      "loading": "Dashboard wird geladen…",
+      "receivedOn": "Eingegangen am {{date}}",
+      "requests": {
+        "title": "Validierungsanfragen",
+        "pendingCount": "{{count}} ausstehend",
+        "description": "Die neuesten zu prüfenden Anfragen.",
+        "seeAll": "Alle Anfragen anzeigen",
+        "empty": "Keine ausstehenden Anfragen.",
+        "underReview": "Zu prüfen",
+        "types": {
+          "agence": "Agenturgründung",
+          "notaire": "Notarprüfung"
+        }
+      },
+      "reports": {
+        "title": "Neueste Meldungen",
+        "total": "{{count}} zu bearbeiten",
+        "description": "Kürzlich gemeldete Anzeigen, Bewertungen und Nutzer.",
+        "seeAll": "Meldungen anzeigen",
+        "empty": "Keine Meldungen zu bearbeiten.",
+        "types": {
+          "annonce": "Anzeige",
+          "avis": "Bewertung",
+          "utilisateur": "Nutzer"
+        }
+      },
+      "priority": {
+        "title": "Vorrangige Aktionen",
+        "demandesPro": {
+          "title": "Pro-Anfragen validieren",
+          "count": "{{count}} ausstehend"
+        },
+        "utilisateursSignales": {
+          "title": "Gemeldete Nutzer prüfen",
+          "count": "{{count}} zu bearbeiten"
+        },
+        "annoncesSignalees": {
+          "title": "Gemeldete Anzeigen prüfen",
+          "count": "{{count}} zu bearbeiten"
+        },
+        "avisSignales": {
+          "title": "Gemeldete Bewertungen prüfen",
+          "count": "{{count}} zu bearbeiten"
+        }
+      },
+      "platform": {
+        "title": "Plattformverwaltung"
       }
     },
     "administrators": {
@@ -3663,6 +3697,197 @@
         "confirm": "Bewertung löschen",
         "submitting": "Wird gelöscht..."
       }
+    },
+    "content": {
+      "languagesLabel": "Eingabesprache",
+      "languages": {
+        "fr": "Französisch",
+        "nl": "Niederländisch",
+        "de": "Deutsch",
+        "en": "Englisch"
+      },
+      "filled": "ausgefüllt",
+      "errors": {
+        "textTooLong": "Der eingegebene Text ist zu lang."
+      }
+    },
+    "proRequests": {
+      "title": "Professionelle Anfragen",
+      "subtitle": "Prüfen Sie Anfragen zur Agenturgründung und zur Verifizierung von Notaren.",
+      "filtersLabel": "Anfragefilter",
+      "searchLabel": "Anfrage suchen",
+      "searchPlaceholder": "Name, Einrichtung oder Ort…",
+      "statusTabsLabel": "Status der Anfragen",
+      "tabs": {
+        "toutes": "Alle",
+        "en_attente": "Ausstehend",
+        "acceptees": "Angenommen",
+        "refusees": "Abgelehnt"
+      },
+      "statuses": {
+        "en_attente": "Ausstehend",
+        "acceptee": "Angenommen",
+        "refusee": "Abgelehnt"
+      },
+      "types": {
+        "agence": "Agenturgründung",
+        "notaire": "Notarprüfung"
+      },
+      "accreditationNotice": "Prüfen Sie die Nachweise vor der Annahme: Eine bestätigte Agentur oder ein verifizierter Notar erscheint auf ImmoSphere als anerkannter Fachmann.",
+      "loading": "Anfragen werden geladen…",
+      "empty": {
+        "title": "Keine Anfragen",
+        "description": "Keine Anfrage entspricht diesen Kriterien."
+      },
+      "tableLabel": "Liste der professionellen Anfragen",
+      "columns": {
+        "request": "Anfrage",
+        "type": "Art",
+        "requester": "Antragsteller",
+        "date": "Datum",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "notaryOffice": "Notariat {{name}}",
+      "dateUnknown": "Unbekanntes Datum",
+      "summary": "{{shown}} von {{total}} Anfrage(n) angezeigt",
+      "submitting": "Wird gespeichert…",
+      "actions": {
+        "examine": "Prüfen",
+        "accept": "Annehmen",
+        "reject": "Ablehnen"
+      },
+      "detail": {
+        "title": "Prüfung der Anfrage",
+        "loading": "Anfrage wird geladen…",
+        "requester": "Antragsteller",
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "location": "Ort",
+        "bce": "ZDU-Nummer",
+        "submittedAt": "Datum der Anfrage",
+        "descriptionHeading": "Vorstellung",
+        "documentsHeading": "Nachweise",
+        "noDocuments": "Kein Nachweis beigefügt.",
+        "sizeKb": "{{size}} KB",
+        "download": "Öffnen",
+        "decisionHeading": "Gespeicherte Entscheidung",
+        "reasonLabel": "Ablehnungsgrund",
+        "reasonHint": "Bei Ablehnung erforderlich: Er wird dem Antragsteller übermittelt.",
+        "reasonPlaceholder": "Erklären Sie, warum die Anfrage abgelehnt wird…"
+      },
+      "acceptDialog": {
+        "title": "Anfrage annehmen?",
+        "description": "Die Anfrage {{ref}} wird angenommen und der Antragsteller per E-Mail benachrichtigt.",
+        "confirm": "Annehmen"
+      },
+      "rejectDialog": {
+        "title": "Anfrage ablehnen?",
+        "description": "Die Anfrage {{ref}} wird abgelehnt und der Grund dem Antragsteller per E-Mail übermittelt.",
+        "confirm": "Ablehnen"
+      },
+      "notices": {
+        "accepted": "Die Anfrage wurde angenommen.",
+        "rejected": "Die Anfrage wurde abgelehnt."
+      },
+      "errors": {
+        "notFound": "Diese Anfrage wurde nicht gefunden.",
+        "alreadyProcessed": "Diese Anfrage wurde bereits von einem anderen Administrator bearbeitet.",
+        "reasonRequired": "Ein Ablehnungsgrund ist erforderlich.",
+        "documentNotFound": "Dieser Nachweis wurde nicht gefunden."
+      }
+    },
+    "faq": {
+      "title": "FAQ",
+      "subtitle": "Fügen Sie häufige Fragen in den vier Sprachen der Website hinzu, bearbeiten oder entfernen Sie sie.",
+      "actions": {
+        "add": "Antwort hinzufügen",
+        "edit": "Bearbeiten",
+        "delete": "Entfernen"
+      },
+      "filtersLabel": "FAQ-Filter",
+      "searchLabel": "Frage suchen",
+      "searchPlaceholder": "Frage oder Antwort…",
+      "categoryLabel": "Kategorie",
+      "allCategories": "Alle Kategorien",
+      "loading": "FAQ wird geladen…",
+      "empty": {
+        "title": "Keine Fragen",
+        "description": "Keine Frage entspricht diesen Kriterien."
+      },
+      "languagesLabel": "Verfügbare Sprachen",
+      "summary": "{{shown}} von {{total}} Frage(n) angezeigt",
+      "form": {
+        "createTitle": "Antwort hinzufügen",
+        "editTitle": "Frage bearbeiten",
+        "description": "Französisch ist Pflicht; eine begonnene Übersetzung muss vollständig sein.",
+        "category": "Kategorie",
+        "question": "Frage",
+        "answer": "Antwort",
+        "frenchHint": "Französische Fassung erforderlich, dient als Ersatz für die anderen Sprachen.",
+        "translationHint": "Optional: Lassen Sie Frage und Antwort leer, um die französische Fassung anzuzeigen.",
+        "save": "Speichern",
+        "saving": "Wird gespeichert…"
+      },
+      "deleteDialog": {
+        "title": "Diese Frage entfernen?",
+        "description": "„{{question}}“ wird nicht mehr auf der FAQ-Seite angezeigt.",
+        "confirm": "Entfernen",
+        "submitting": "Wird entfernt…"
+      },
+      "notices": {
+        "created": "Die Frage wurde hinzugefügt.",
+        "updated": "Die Frage wurde geändert.",
+        "deleted": "Die Frage wurde entfernt."
+      },
+      "errors": {
+        "notFound": "Diese Frage wurde nicht gefunden.",
+        "frenchRequired": "Frage und Antwort auf Französisch sind erforderlich.",
+        "translationIncomplete": "Eine begonnene Übersetzung muss Frage und Antwort enthalten.",
+        "categoryUnknown": "Diese Kategorie existiert nicht."
+      }
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "subtitle": "Erstellen Sie einen Entwurf und veröffentlichen Sie dann die neue Fassung auf der öffentlichen Seite.",
+      "loading": "Bedingungen werden geladen…",
+      "statusLabel": "Status der Bedingungen",
+      "published": "Veröffentlichte Fassung",
+      "notPublished": "Keine veröffentlichte Fassung",
+      "draft": "Entwurf",
+      "draftSavedAt": "Gespeichert am {{date}}",
+      "noDraft": "Kein Entwurf",
+      "editorLabel": "Bearbeitung der Bedingungen",
+      "textLabel": "Text der Bedingungen",
+      "textHint": "Der Entwurf ist erst nach der Veröffentlichung öffentlich. Trennen Sie Absätze durch eine Leerzeile.",
+      "actions": {
+        "saveDraft": "Entwurf speichern",
+        "publish": "Neue Fassung veröffentlichen"
+      },
+      "publishHint": "Speichern Sie zuerst einen Entwurf mit dem französischen Text.",
+      "publishDialog": {
+        "title": "Neue Fassung veröffentlichen?",
+        "description": "Der Entwurf ersetzt die auf der öffentlichen Seite angezeigten Bedingungen, mit dem heutigen Datum.",
+        "confirm": "Veröffentlichen",
+        "submitting": "Wird veröffentlicht…"
+      },
+      "notices": {
+        "draftSaved": "Der Entwurf wurde gespeichert.",
+        "published": "Die neue Fassung wurde veröffentlicht."
+      },
+      "errors": {
+        "frenchRequired": "Der französische Text ist erforderlich.",
+        "noDraft": "Kein Entwurf zum Veröffentlichen."
+      }
     }
+  },
+  "terms": {
+    "breadcrumbLabel": "Brotkrumennavigation",
+    "home": "Startseite",
+    "title": "Nutzungsbedingungen",
+    "loading": "Nutzungsbedingungen werden geladen…",
+    "publishedOn": "Fassung veröffentlicht am {{date}}",
+    "notPublished": "Die Nutzungsbedingungen sind noch nicht veröffentlicht.",
+    "loadFailed": "Die Nutzungsbedingungen können derzeit nicht geladen werden."
   }
 }

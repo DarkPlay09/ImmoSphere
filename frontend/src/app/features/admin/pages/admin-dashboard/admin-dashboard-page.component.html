@@ -4,30 +4,19 @@
     <p>{{ 'admin.dashboard.subtitle' | translate }}</p>
   </header>
 
-  <section
-    class="admin-dashboard__metrics"
-    [attr.aria-label]="'admin.dashboard.metricsLabel' | translate"
-  >
+  <section class="admin-dashboard__metrics" [attr.aria-label]="'admin.dashboard.metricsLabel' | translate" aria-live="polite">
     @for (metric of metrics; track metric.id) {
       <article class="admin-dashboard__metric-card">
         <div class="admin-dashboard__metric-top">
           <div class="admin-dashboard__metric-header">
-            <span class="admin-dashboard__metric-label">{{ metric.labelKey | translate }}</span>
-            <span
-              class="admin-dashboard__metric-icon"
-              [class]="'admin-dashboard__metric-icon admin-dashboard__metric-icon--' + metric.tone"
-              aria-hidden="true"
-            >
-              <img
-                [src]="metric.iconSrc"
-                alt=""
-                [attr.width]="metric.iconWidth"
-                [attr.height]="metric.iconHeight"
-              />
+            <h2 class="admin-dashboard__metric-label">{{ metric.labelKey | translate }}</h2>
+            <span [class]="'admin-dashboard__metric-icon admin-dashboard__metric-icon--' + metric.tone" aria-hidden="true">
+              <img [src]="metric.icon.src" alt="" [attr.width]="metric.icon.width" [attr.height]="metric.icon.height" />
             </span>
           </div>
-          <p class="admin-dashboard__metric-value" [attr.aria-label]="'admin.dashboard.pendingCounter' | translate">
-            —
+          <p class="admin-dashboard__metric-value">
+            {{ counterValue(metric.counter) ?? '—' }}
+            <span class="admin-dashboard__sr-only">{{ 'admin.dashboard.pendingCounter' | translate }}</span>
           </p>
         </div>
 
@@ -39,30 +28,81 @@
     }
   </section>
 
-  <section class="admin-dashboard__notice-card" aria-labelledby="admin-dashboard-preview-title">
-    <h2 id="admin-dashboard-preview-title">{{ 'admin.dashboard.stubTitle' | translate }}</h2>
-    <p>{{ 'admin.dashboard.stubDescription' | translate }}</p>
-
-    <div class="admin-dashboard__shortcuts">
-      @for (shortcut of shortcuts; track shortcut.id) {
-        <a class="admin-dashboard__shortcut" [routerLink]="shortcut.route">
-          <span class="admin-dashboard__shortcut-icon" aria-hidden="true">
-            <img
-              [src]="shortcut.iconSrc"
-              alt=""
-              [attr.width]="shortcut.iconWidth"
-              [attr.height]="shortcut.iconHeight"
-            />
-          </span>
-          <span class="admin-dashboard__shortcut-body">
-            <strong>{{ shortcut.titleKey | translate }}</strong>
-            <span>{{ shortcut.descriptionKey | translate }}</span>
-          </span>
-          <span class="admin-dashboard__shortcut-action">
-            {{ shortcut.actionKey | translate }}
-          </span>
-        </a>
-      }
+  @if (loading()) {
+    <app-loading-state labelKey="admin.dashboard.loading" [compact]="true" />
+  } @else if (errorKey(); as key) {
+    <div class="admin-dashboard__error">
+      <app-alert [titleKey]="key" tone="danger" role="alert" />
+      <button type="button" class="admin-dashboard__retry" (click)="load()">
+        {{ 'admin.actions.retry' | translate }}
+      </button>
     </div>
-  </section>
+  } @else if (dashboard(); as data) {
+    <div class="admin-dashboard__columns">
+      <div class="admin-dashboard__main">
+        <app-admin-dashboard-requests
+          [requests]="data.demandesRecentes"
+          [pendingCount]="data.compteurs.demandesPro"
+          [language]="currentLang()"
+          (examine)="selected.set($event)"
+        />
+        <app-admin-dashboard-reports
+          [reports]="data.signalementsRecents"
+          [total]="reportsTotal()"
+          [language]="currentLang()"
+        />
+      </div>
+
+      <aside class="admin-dashboard__side">
+        <section class="admin-dashboard__panel" aria-labelledby="admin-dashboard-priority-title">
+          <h2 id="admin-dashboard-priority-title">{{ 'admin.dashboard.priority.title' | translate }}</h2>
+          <ul class="admin-dashboard__priority-list">
+            @for (action of priorityActions; track action.id) {
+              <li>
+                <a class="admin-dashboard__priority" [routerLink]="action.route">
+                  <span [class]="'admin-dashboard__metric-icon admin-dashboard__metric-icon--' + action.tone" aria-hidden="true">
+                    <img [src]="action.icon.src" alt="" [attr.width]="action.icon.width" [attr.height]="action.icon.height" />
+                  </span>
+                  <span class="admin-dashboard__priority-body">
+                    <strong>{{ action.titleKey | translate }}</strong>
+                    <span>{{ action.countKey | translate: { count: data.compteurs[action.counter] } }}</span>
+                  </span>
+                  <img src="icons/admin/chevron-down.svg" class="admin-dashboard__chevron" alt="" width="9" height="6" aria-hidden="true" />
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="admin-dashboard__panel" aria-labelledby="admin-dashboard-platform-title">
+          <h2 id="admin-dashboard-platform-title">{{ 'admin.dashboard.platform.title' | translate }}</h2>
+          <ul class="admin-dashboard__priority-list">
+            @for (shortcut of shortcuts; track shortcut.id) {
+              <li>
+                <a class="admin-dashboard__shortcut" [routerLink]="shortcut.route">
+                  <span class="admin-dashboard__shortcut-icon" aria-hidden="true">
+                    <img [src]="shortcut.icon.src" alt="" [attr.width]="shortcut.icon.width" [attr.height]="shortcut.icon.height" />
+                  </span>
+                  <span class="admin-dashboard__shortcut-body">
+                    <strong>{{ shortcut.titleKey | translate }}</strong>
+                    <span>{{ shortcut.descriptionKey | translate }}</span>
+                  </span>
+                  <span class="admin-dashboard__shortcut-action">{{ shortcut.actionKey | translate }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      </aside>
+    </div>
+  }
 </div>
+
+@if (selected(); as request) {
+  <app-admin-pro-request-detail-dialog
+    [type]="request.type"
+    [reference]="request.reference"
+    (closed)="selected.set(null)"
+    (decided)="onDecided()"
+  />
+}

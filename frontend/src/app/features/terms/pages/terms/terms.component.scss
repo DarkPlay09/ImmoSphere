@@ -1,0 +1,103 @@
+// Pas de maquette dédiée : mise en page de lecture simple, couleurs de la palette du site.
+:host {
+  display: block;
+  background: #fbf8ff;
+}
+
+.terms-page {
+  padding: 40px 24px 64px;
+  color: #1b1b20;
+  font-family: Manrope, Inter, sans-serif;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 840px;
+    margin: 0 auto;
+  }
+
+  &__breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #4f434c;
+    font-size: 13px;
+
+    a {
+      color: #4f434c;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #521453;
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+    }
+
+    span[aria-hidden='true'] {
+      color: #d3c2cd;
+    }
+  }
+
+  h1 {
+    margin: 0;
+    color: #521453;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+  }
+
+  &__date {
+    margin: 0;
+    color: #4f434c;
+    font-size: 14px;
+  }
+
+  &__content {
+    padding: 32px;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 2px 8px -2px rgba(42, 19, 42, 0.04);
+
+    p {
+      margin: 0 0 16px;
+      font-size: 15px;
+      line-height: 24px;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &__message {
+    margin: 0;
+    padding: 20px;
+    border-radius: 12px;
+    background: #f5f2f9;
+    color: #4f434c;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .terms-page {
+    padding: 24px 16px 40px;
+
+    h1 {
+      font-size: 24px;
+      line-height: 32px;
+    }
+
+    &__content {
+      padding: 20px;
+    }
+  }
+}

@@ -3266,19 +3266,6 @@
       "forbidden": "You do not have the required administrator rights to access this area.",
       "error": "Unable to verify your administrator rights right now. Please try again later."
     },
-    "comingSoon": {
-      "title": "Coming soon",
-      "description": "This administration section will be enabled in an upcoming release.",
-      "backToDashboard": "Back to dashboard"
-    },
-    "placeholders": {
-      "proRequests": "Review agency creation and notary verification requests.",
-      "users": "Browse and moderate platform user accounts.",
-      "reportedListings": "Review property listings reported by users.",
-      "reportedReviews": "Moderate reviews reported on agencies and notaries.",
-      "faq": "Manage frequently asked questions across all four platform languages.",
-      "terms": "Draft and publish the terms of use displayed on the public site."
-    },
     "actions": {
       "retry": "Try again",
       "cancel": "Cancel",
@@ -3294,9 +3281,7 @@
       "title": "Dashboard",
       "subtitle": "Monitor validation requests, reports, and moderation activities across ImmoSphere.",
       "metricsLabel": "Administration overview indicators",
-      "pendingCounter": "Counter coming soon",
-      "stubTitle": "Administration foundation active",
-      "stubDescription": "Real-time counters and moderation queues will be enabled shortly. You can already manage administrators and your profile.",
+      "pendingCounter": "to process",
       "metrics": {
         "proRequests": "Professional requests",
         "reportedUsers": "Reported users",
@@ -3315,7 +3300,56 @@
         "termsDescription": "View and publish terms of use",
         "open": "Open →",
         "manage": "Manage →",
-        "edit": "Edit →"
+        "edit": "Edit →",
+        "faqTitle": "FAQ"
+      },
+      "loading": "Loading the dashboard…",
+      "receivedOn": "Received on {{date}}",
+      "requests": {
+        "title": "Validation requests",
+        "pendingCount": "{{count}} pending",
+        "description": "The most recent requests to review.",
+        "seeAll": "See all requests",
+        "empty": "No pending requests.",
+        "underReview": "To review",
+        "types": {
+          "agence": "Agency creation",
+          "notaire": "Notary verification"
+        }
+      },
+      "reports": {
+        "title": "Recent reports",
+        "total": "{{count}} to process",
+        "description": "Recently reported listings, reviews and users.",
+        "seeAll": "See reports",
+        "empty": "No reports to process.",
+        "types": {
+          "annonce": "Listing",
+          "avis": "Review",
+          "utilisateur": "User"
+        }
+      },
+      "priority": {
+        "title": "Priority actions",
+        "demandesPro": {
+          "title": "Validate pro requests",
+          "count": "{{count}} pending"
+        },
+        "utilisateursSignales": {
+          "title": "Review reported users",
+          "count": "{{count}} to process"
+        },
+        "annoncesSignalees": {
+          "title": "Review reported listings",
+          "count": "{{count}} to process"
+        },
+        "avisSignales": {
+          "title": "Review reported reviews",
+          "count": "{{count}} to process"
+        }
+      },
+      "platform": {
+        "title": "Platform management"
       }
     },
     "administrators": {
@@ -3663,6 +3697,197 @@
         "confirm": "Delete review",
         "submitting": "Deleting..."
       }
+    },
+    "content": {
+      "languagesLabel": "Input language",
+      "languages": {
+        "fr": "French",
+        "nl": "Dutch",
+        "de": "German",
+        "en": "English"
+      },
+      "filled": "completed",
+      "errors": {
+        "textTooLong": "The text entered is too long."
+      }
+    },
+    "proRequests": {
+      "title": "Professional requests",
+      "subtitle": "Review agency creation and notary verification requests.",
+      "filtersLabel": "Request filters",
+      "searchLabel": "Search for a request",
+      "searchPlaceholder": "Name, entity or town…",
+      "statusTabsLabel": "Request status",
+      "tabs": {
+        "toutes": "All",
+        "en_attente": "Pending",
+        "acceptees": "Accepted",
+        "refusees": "Rejected"
+      },
+      "statuses": {
+        "en_attente": "Pending",
+        "acceptee": "Accepted",
+        "refusee": "Rejected"
+      },
+      "types": {
+        "agence": "Agency creation",
+        "notaire": "Notary verification"
+      },
+      "accreditationNotice": "Check the supporting documents before accepting: a confirmed agency or a verified notary appears as a recognised professional on ImmoSphere.",
+      "loading": "Loading requests…",
+      "empty": {
+        "title": "No requests",
+        "description": "No request matches these criteria."
+      },
+      "tableLabel": "List of professional requests",
+      "columns": {
+        "request": "Request",
+        "type": "Type",
+        "requester": "Requester",
+        "date": "Date",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "notaryOffice": "{{name}} office",
+      "dateUnknown": "Unknown date",
+      "summary": "{{shown}} of {{total}} request(s) shown",
+      "submitting": "Saving…",
+      "actions": {
+        "examine": "Review",
+        "accept": "Accept",
+        "reject": "Reject"
+      },
+      "detail": {
+        "title": "Request review",
+        "loading": "Loading the request…",
+        "requester": "Requester",
+        "email": "Email",
+        "phone": "Phone",
+        "location": "Town",
+        "bce": "CBE number",
+        "submittedAt": "Request date",
+        "descriptionHeading": "Presentation",
+        "documentsHeading": "Supporting documents",
+        "noDocuments": "No supporting document attached.",
+        "sizeKb": "{{size}} KB",
+        "download": "Open",
+        "decisionHeading": "Recorded decision",
+        "reasonLabel": "Reason for rejection",
+        "reasonHint": "Required when rejecting: it is sent to the requester.",
+        "reasonPlaceholder": "Explain why the request is rejected…"
+      },
+      "acceptDialog": {
+        "title": "Accept the request?",
+        "description": "Request {{ref}} will be accepted and the requester will be notified by email.",
+        "confirm": "Accept"
+      },
+      "rejectDialog": {
+        "title": "Reject the request?",
+        "description": "Request {{ref}} will be rejected and the reason will be sent to the requester by email.",
+        "confirm": "Reject"
+      },
+      "notices": {
+        "accepted": "The request has been accepted.",
+        "rejected": "The request has been rejected."
+      },
+      "errors": {
+        "notFound": "This request cannot be found.",
+        "alreadyProcessed": "This request has already been processed by another administrator.",
+        "reasonRequired": "A reason for rejection is required.",
+        "documentNotFound": "This supporting document cannot be found."
+      }
+    },
+    "faq": {
+      "title": "FAQ",
+      "subtitle": "Add, edit or remove frequently asked questions in the four languages of the site.",
+      "actions": {
+        "add": "Add an answer",
+        "edit": "Edit",
+        "delete": "Remove"
+      },
+      "filtersLabel": "FAQ filters",
+      "searchLabel": "Search for a question",
+      "searchPlaceholder": "Question or answer…",
+      "categoryLabel": "Category",
+      "allCategories": "All categories",
+      "loading": "Loading the FAQ…",
+      "empty": {
+        "title": "No questions",
+        "description": "No question matches these criteria."
+      },
+      "languagesLabel": "Available languages",
+      "summary": "{{shown}} of {{total}} question(s) shown",
+      "form": {
+        "createTitle": "Add an answer",
+        "editTitle": "Edit the question",
+        "description": "French is required; a started translation must be complete.",
+        "category": "Category",
+        "question": "Question",
+        "answer": "Answer",
+        "frenchHint": "French version required, used as a fallback for the other languages.",
+        "translationHint": "Optional: leave the question and answer empty to display the French version.",
+        "save": "Save",
+        "saving": "Saving…"
+      },
+      "deleteDialog": {
+        "title": "Remove this question?",
+        "description": "“{{question}}” will no longer be shown on the FAQ page.",
+        "confirm": "Remove",
+        "submitting": "Removing…"
+      },
+      "notices": {
+        "created": "The question has been added.",
+        "updated": "The question has been updated.",
+        "deleted": "The question has been removed."
+      },
+      "errors": {
+        "notFound": "This question cannot be found.",
+        "frenchRequired": "The question and answer in French are required.",
+        "translationIncomplete": "A started translation must contain both the question and the answer.",
+        "categoryUnknown": "This category does not exist."
+      }
+    },
+    "terms": {
+      "title": "Terms of use",
+      "subtitle": "Prepare a draft, then publish the new version on the public page.",
+      "loading": "Loading the terms…",
+      "statusLabel": "Terms status",
+      "published": "Published version",
+      "notPublished": "No published version",
+      "draft": "Draft",
+      "draftSavedAt": "Saved on {{date}}",
+      "noDraft": "No draft",
+      "editorLabel": "Terms editor",
+      "textLabel": "Terms text",
+      "textHint": "The draft is not public until it is published. Separate paragraphs with a blank line.",
+      "actions": {
+        "saveDraft": "Save draft",
+        "publish": "Publish the new version"
+      },
+      "publishHint": "First save a draft with the French text.",
+      "publishDialog": {
+        "title": "Publish the new version?",
+        "description": "The draft will replace the terms shown on the public page, with today’s date.",
+        "confirm": "Publish",
+        "submitting": "Publishing…"
+      },
+      "notices": {
+        "draftSaved": "The draft has been saved.",
+        "published": "The new version has been published."
+      },
+      "errors": {
+        "frenchRequired": "The French text is required.",
+        "noDraft": "There is no draft to publish."
+      }
     }
+  },
+  "terms": {
+    "breadcrumbLabel": "Breadcrumb",
+    "home": "Home",
+    "title": "Terms of use",
+    "loading": "Loading the terms of use…",
+    "publishedOn": "Version published on {{date}}",
+    "notPublished": "The terms of use have not been published yet.",
+    "loadFailed": "The terms of use cannot be loaded at the moment."
   }
 }
