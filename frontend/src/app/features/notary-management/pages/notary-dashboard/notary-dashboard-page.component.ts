@@ -201,7 +201,6 @@ export class NotaryDashboardPageComponent {
 
   readonly pendingRequestCount = this.requestsService.pendingCount;
 
-  readonly isPreview = this.route.parent?.snapshot.data['preview'] === true;
   readonly requestKeys = 'notaryManagement.requests';
   readonly selectedRequestId = signal<string | null>(null);
   readonly selectedRequest = computed(() => (this.requestsService.data()?.requests ?? []).find(
