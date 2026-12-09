@@ -68,4 +68,10 @@ public static class ApiErrorCodes
     public const string PaymentDeclined = "PAYMENT_DECLINED";
     public const string PremiumRequired = "PREMIUM_REQUIRED";
     public const string PersonalSubscriptionOnly = "PERSONAL_SUBSCRIPTION_ONLY";
+    public const string AdminRequired = "ADMIN_REQUIRED";
+    public const string AdminUserNotFound = "ADMIN_USER_NOT_FOUND";
+    public const string AdminAlreadyExists = "ADMIN_ALREADY_EXISTS";
+    public const string AccountAlreadyHasRole = "ACCOUNT_ALREADY_HAS_ROLE";
+    public const string LastAdminCannotBeRemoved = "LAST_ADMIN_CANNOT_BE_REMOVED";
+    public const string AdminAlreadyRevoked = "ADMIN_ALREADY_REVOKED";
 }

@@ -160,7 +160,11 @@ builder.Services
 builder.Services.AddScoped<UtilisateurRegistrationService>();
 
 // Autorisation des accès
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(AdminPolicies.Administrateur, policy =>
+        policy.RequireAuthenticatedUser().RequireRole(RoleNames.Administrateur));
+});
 
 // ==========================================
 // LIMITATION DES REQUÊTES
@@ -277,6 +281,8 @@ builder.Services.AddHostedService<NotificationRendezVousBackgroundService>();
 builder.Services.AddSingleton<VerificationCouvertureApresPublication>();
 builder.Services.AddHostedService(provider => provider.GetRequiredService<VerificationCouvertureApresPublication>());
 builder.Services.AddScoped<IGestionDisponibilitesRepository, GestionDisponibilitesRepository>();
+builder.Services.AddScoped<IAdminAccesRepository, AdminAccesRepository>();
+builder.Services.AddScoped<IAdministrateurRepository, AdministrateurRepository>();
 
 // ==========================================
 // Inscription des services
@@ -321,6 +327,9 @@ builder.Services.AddScoped<IRendezVousAgenceService, RendezVousAgenceService>();
 builder.Services.AddScoped<ITableauDeBordAgenceService, TableauDeBordAgenceService>();
 builder.Services.AddScoped<IProfilAgentService, ProfilAgentService>();
 builder.Services.AddScoped<IChangementMotDePasseService, ChangementMotDePasseService>();
+builder.Services.AddScoped<IAdminAccesService, AdminAccesService>();
+builder.Services.AddScoped<IAdministrateurService, AdministrateurService>();
+builder.Services.AddScoped<INotificationAdminService, NotificationAdminService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION
