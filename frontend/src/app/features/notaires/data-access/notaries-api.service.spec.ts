@@ -44,7 +44,7 @@ describe('NotariesApiService', () => {
     http.expectOne(`${environment.apiUrl}/api/notaries/search`).flush([]);
   });
 
-  it('récupère les favoris et les adapte à la sélection du bien', () => {
+  it('récupère uniquement les favoris éligibles et les adapte à la sélection du bien', () => {
     service.getFavoriteProperty().subscribe((result) => {
       expect(result).toEqual([
         {
@@ -59,7 +59,7 @@ describe('NotariesApiService', () => {
       ]);
     });
 
-    const request = http.expectOne(`${environment.apiUrl}/api/biens/favoris`);
+    const request = http.expectOne(`${environment.apiUrl}/api/biens/favoris?withoutActiveNotaryAssociation=true`);
     expect(request.request.method).toBe('GET');
     expect(request.request.withCredentials).toBe(true);
     request.flush([
@@ -75,9 +75,9 @@ describe('NotariesApiService', () => {
     ]);
   });
 
-  it('retourne une liste vide si aucun bien ne figure dans les favoris', () => {
+  it('retourne une liste vide si aucun favori n’est éligible', () => {
     service.getFavoriteProperty().subscribe((result) => expect(result).toEqual([]));
-    http.expectOne(`${environment.apiUrl}/api/biens/favoris`).flush([]);
+    http.expectOne(`${environment.apiUrl}/api/biens/favoris?withoutActiveNotaryAssociation=true`).flush([]);
   });
 
   it('envoie une demande avec le bien sélectionné et retourne le reçu', () => {
