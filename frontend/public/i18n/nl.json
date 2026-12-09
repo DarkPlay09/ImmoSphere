@@ -3515,6 +3515,17 @@
           "title": "Dossierdocumenten",
           "description": "Bekijk, selecteer en download bewijsstukken en attesten die aan dit dossier zijn gekoppeld.",
           "sendEmail": "Versturen via e-mail",
+          "email": {
+            "title": "Documenten per e-mail versturen",
+            "documents": "Geselecteerde documenten",
+            "recipients": "Ontvangers",
+            "subject": "Onderwerp",
+            "message": "Bericht",
+            "cancel": "Annuleren",
+            "send": "Versturen",
+            "success": "Documenten per e-mail verstuurd.",
+            "error": "Verzenden mislukt. Controleer de gegevens en probeer opnieuw (maximaal 10 MB aan bijlagen)."
+          },
           "download": "Downloaden",
           "downloadOne": "{{name}} downloaden",
           "selectAll": "Alle documenten selecteren",
