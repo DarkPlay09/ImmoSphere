@@ -123,12 +123,49 @@ $listings-icon-background: rgba(82, 20, 83, 0.1);
     }
   }
 
-  &__usage {
+  &__usage,
+  &__unlimited {
     display: flex;
     gap: 4px;
     align-items: center;
     margin: 5.5px 0 0;
     @include form.caption;
+  }
+
+  &__unlimited {
+    margin-top: 16px;
+    color: form.$primary;
+    font-weight: 600;
+  }
+
+  &__card-symbol {
+    color: form.$primary;
+    font-size: 20px;
+  }
+
+  &__services {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      color: form.$text;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 18px;
+    }
+  }
+
+  &__service-icon {
+    flex-shrink: 0;
+    color: form.$primary;
+    font-size: 18px;
   }
 
   &__note {

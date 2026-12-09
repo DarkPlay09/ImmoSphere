@@ -108,13 +108,7 @@
           [attr.aria-disabled]="processing()"
           (click)="continueFromSummary()"
         >
-          @if (!isFree()) {
-            {{ 'agencyManagement.subscription.checkout.actions.continue' | translate }}
-          } @else if (processing()) {
-            {{ 'agencyManagement.subscription.checkout.actions.confirming' | translate }}
-          } @else {
-            {{ 'agencyManagement.subscription.checkout.actions.confirmFree' | translate }}
-          }
+          {{ 'agencyManagement.subscription.checkout.actions.continue' | translate }}
         </button>
       }
       @case ('payment') {

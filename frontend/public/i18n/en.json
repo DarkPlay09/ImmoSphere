@@ -83,7 +83,13 @@
         "minimaliste": "Minimalist",
         "classique": "Classic",
         "contemporain": "Contemporary"
-      }
+      },
+      "lockedLabel": "AI photo editing requires a Premium subscription",
+      "premiumRequired": "An active Premium subscription is required to use AI photo editing.",
+      "premiumLockedTitle": "Premium feature",
+      "premiumLockedManager": "Upgrade to the Premium plan (€10 / month) to edit photos with AI and publish unlimited listings.",
+      "premiumLockedAgent": "AI photo editing is reserved for agencies with a Premium plan. Contact your agency manager.",
+      "premiumLockedOwner": "Upgrade to the Premium plan (€10 / month) to edit your photos with AI and publish unlimited listings."
     },
     "progress": {
       "label": "Publication steps",
@@ -417,14 +423,19 @@
         "publish": "Publish listing",
         "publishing": "Publishing...",
         "saveChanges": "Save changes",
-        "savingChanges": "Saving..."
+        "savingChanges": "Saving...",
+        "manageSubscription": "Manage agency subscription",
+        "upgradePremium": "Upgrade to Premium"
       },
       "states": {
         "loading": "Loading publication details...",
         "loadError": "Unable to load publication details.",
         "saved": "The property price has been saved.",
         "publishError": "The listing cannot be published yet. Check the missing information.",
-        "quotaReached": "Your plan's limit of {{limit}} published listings has been reached. Withdraw a listing or choose a larger plan to publish this one; it remains saved as a draft."
+        "quotaReached": "Your plan's limit of {{limit}} published listings has been reached. Withdraw a listing or choose a larger plan to publish this one; it remains saved as a draft.",
+        "quotaReachedManager": "Your agency has reached the free limit of {{limit}} active published listings ({{current}} / {{limit}}). Upgrade to Premium (€10 / month) for unlimited listings; this listing remains saved as a draft.",
+        "quotaReachedAgent": "Your agency has reached the free limit of {{limit}} active published listings ({{current}} / {{limit}}). Contact your agency manager to upgrade to Premium; this listing remains saved as a draft.",
+        "quotaReachedOwner": "You have reached the free limit of {{limit}} active published listings ({{current}} / {{limit}}). Upgrade to Premium (€10 / month) for unlimited listings; this listing remains saved as a draft."
       }
     }
   },
@@ -2381,7 +2392,7 @@
       "plan": {
         "status": "Subscription status: Active",
         "statusCancelled": "Subscription status: Cancelled",
-        "cancelledDescription": "Your subscription has been cancelled with immediate effect: the default agency listing limit applies, without removing your existing listings.",
+        "cancelledDescription": "Your subscription has been cancelled with immediate effect: the free limit of 2 active published listings applies to new publications without removing existing listings.",
         "commitment": "Commitment",
         "renewal": "Renewal",
         "duration": "{{count}}-day plan",
@@ -2393,12 +2404,14 @@
         "endsOn": "Ends on {{date}}",
         "noEnd": "No end date",
         "cancelledEndsOn": "Cancelled (original end date: {{date}})",
-        "cancelledNoEnd": "Cancelled"
+        "cancelledNoEnd": "Cancelled",
+        "monthly": "Monthly plan (1 month)",
+        "monthlySince": "Monthly plan (1 month), since {{date}}"
       },
       "plansDialog": {
         "eyebrow": "Professional subscription",
         "title": "Available plans",
-        "description": "Compare the plans offered to agencies and their listing capacities.",
+        "description": "Discover the single Premium plan at €10 per month and see what is included.",
         "loading": "Loading plans...",
         "currentBadge": "Current plan",
         "durationLabel": "Duration",
@@ -2419,12 +2432,20 @@
         "subscribe": "Subscribe",
         "subscribeLabel": "Subscribe to the \"{{plan}}\" plan",
         "noteSubscribe": "Price per period, in euros. Payment is simulated: no bank details are requested.",
-        "noteActive": "Your agency already has an active subscription: renew it from \"Manage my subscription\". Changing plans is not available online."
+        "noteActive": "Your agency already has an active subscription: renew it from \"Manage my subscription\". Changing plans is not available online.",
+        "listingLimitUnlimited": "Unlimited published listings",
+        "includedLabel": "Included services",
+        "features": {
+          "unlimitedListings": "Unlimited published listings",
+          "aiImageEditing": "AI image editing included",
+          "virtualTour360Free": "360° virtual tours included (free for everyone)"
+        },
+        "freeTierSummary": "Without an active subscription (free): up to 2 active published listings and 360° virtual tours free for everyone."
       },
       "cancelDialog": {
         "title": "Cancel subscription?",
         "description": "You are about to cancel the \"{{planName}}\" plan for your agency.",
-        "consequence": "Cancellation takes effect immediately: your listing quota returns to the default agency limit. No published listings are deleted or unpublished.",
+        "consequence": "Cancellation takes effect immediately: the free limit of 2 active published listings applies to new publications. No published listing is deleted or unpublished.",
         "confirm": "Cancel subscription",
         "cancel": "Keep my plan",
         "cancelling": "Cancelling...",
@@ -2437,12 +2458,12 @@
       },
       "cancelSuccess": {
         "title": "Subscription cancelled",
-        "description": "Your plan has been cancelled. Existing listings stay online and the default agency limit now applies.",
+        "description": "The plan has been cancelled. Your existing listings remain online and the free limit of 2 active listings applies to new publications.",
         "announcement": "Your agency’s subscription has been cancelled."
       },
       "noPlan": {
         "title": "No active subscription",
-        "description": "Your agency has no active plan: the default agency listing limit applies."
+        "description": "Free account: up to 2 active published listings (excluding drafts, sold and archived properties) and 360° virtual tours included."
       },
       "capacities": {
         "title": "Publishing capacity & active portfolio",
@@ -2457,7 +2478,8 @@
         "progressLabel": "Published listings compared with the plan limit",
         "usage": "{{count}} of the {{limit}} listings in your plan",
         "full": "Limit reached: you cannot publish any new listing with this plan.",
-        "over": "Limit exceeded: your {{count}} published listings stay online, but your plan only allows {{limit}}. No new listing can be published until you are back under the limit or choose a larger plan."
+        "over": "Limit exceeded: your {{count}} published listings stay online, but your plan only allows {{limit}}. No new listing can be published until you are back under the limit or choose a larger plan.",
+        "unlimited": "Unlimited published listings (Premium plan)"
       },
       "team": {
         "label": "Team",
@@ -2533,6 +2555,13 @@
           "message": "You have {{count}} published listings and \"{{plan}}\" allows {{limit}}. They will stay online, but you will not be able to publish new listings while you exceed this limit."
         },
         "freeDescription": "This plan is free: no payment is required. Check the summary, then confirm."
+      },
+      "personalDescription": "View your Premium plan (€10 / month), your publishing capacity and included services.",
+      "services": {
+        "label": "Included services",
+        "aiIncluded": "AI image editing included",
+        "aiLocked": "AI image editing reserved for Premium",
+        "virtualTourFree": "360° virtual tours free for everyone"
       }
     },
     "addAgent": {

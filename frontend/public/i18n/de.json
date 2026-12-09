@@ -83,7 +83,13 @@
         "minimaliste": "Minimalistisch",
         "classique": "Klassisch",
         "contemporain": "Zeitgenössisch"
-      }
+      },
+      "lockedLabel": "KI-Fotobearbeitung ist dem Premium-Abonnement vorbehalten",
+      "premiumRequired": "Für die KI-Fotobearbeitung ist ein aktives Premium-Abonnement erforderlich.",
+      "premiumLockedTitle": "Premium-Funktion",
+      "premiumLockedManager": "Wechseln Sie zum Premium-Tarif (10 € / Monat), um Fotos mit KI zu bearbeiten und unbegrenzt Anzeigen zu veröffentlichen.",
+      "premiumLockedAgent": "Die KI-Fotobearbeitung ist Agenturen mit Premium-Abonnement vorbehalten. Kontaktieren Sie den Leiter Ihrer Agentur.",
+      "premiumLockedOwner": "Wechseln Sie zum Premium-Tarif (10 € / Monat), um Ihre Fotos mit KI zu bearbeiten und unbegrenzt Anzeigen zu veröffentlichen."
     },
     "progress": {
       "label": "Veröffentlichungsschritte",
@@ -417,14 +423,19 @@
         "publish": "Anzeige veröffentlichen",
         "publishing": "Wird veröffentlicht...",
         "saveChanges": "Änderungen speichern",
-        "savingChanges": "Wird gespeichert..."
+        "savingChanges": "Wird gespeichert...",
+        "manageSubscription": "Agentur-Abonnement verwalten",
+        "upgradePremium": "Auf Premium upgraden"
       },
       "states": {
         "loading": "Veröffentlichungsdaten werden geladen...",
         "loadError": "Die Veröffentlichungsdaten konnten nicht geladen werden.",
         "saved": "Der Immobilienpreis wurde gespeichert.",
         "publishError": "Die Anzeige kann noch nicht veröffentlicht werden. Prüfen Sie die fehlenden Angaben.",
-        "quotaReached": "Das Limit Ihres Tarifs von {{limit}} veröffentlichten Anzeigen ist erreicht. Ziehen Sie eine Anzeige zurück oder wählen Sie einen größeren Tarif, um diese zu veröffentlichen; sie bleibt als Entwurf gespeichert."
+        "quotaReached": "Das Limit Ihres Tarifs von {{limit}} veröffentlichten Anzeigen ist erreicht. Ziehen Sie eine Anzeige zurück oder wählen Sie einen größeren Tarif, um diese zu veröffentlichen; sie bleibt als Entwurf gespeichert.",
+        "quotaReachedManager": "Ihre Agentur hat das kostenlose Limit von {{limit}} aktiven veröffentlichten Anzeigen erreicht ({{current}} / {{limit}}). Wechseln Sie zu Premium (10 € / Monat) für unbegrenzte Anzeigen; diese Anzeige bleibt als Entwurf gespeichert.",
+        "quotaReachedAgent": "Ihre Agentur hat das kostenlose Limit von {{limit}} aktiven veröffentlichten Anzeigen erreicht ({{current}} / {{limit}}). Kontaktieren Sie den Leiter Ihrer Agentur für Premium; diese Anzeige bleibt als Entwurf gespeichert.",
+        "quotaReachedOwner": "Sie haben das kostenlose Limit von {{limit}} aktiven veröffentlichten Anzeigen erreicht ({{current}} / {{limit}}). Wechseln Sie zu Premium (10 € / Monat) für unbegrenzte Anzeigen; diese Anzeige bleibt als Entwurf gespeichert."
       }
     }
   },
@@ -2381,7 +2392,7 @@
       "plan": {
         "status": "Status des Abonnements: Aktiv",
         "statusCancelled": "Status des Abonnements: Gekündigt",
-        "cancelledDescription": "Ihr Abonnement wurde mit sofortiger Wirkung gekündigt: Es gilt die Standardgrenze für Agenturen, ohne Ihre bestehenden Inserate zu löschen.",
+        "cancelledDescription": "Ihr Abonnement wurde mit sofortiger Wirkung gekündigt: Für neue Veröffentlichungen gilt das kostenlose Limit von 2 aktiven Anzeigen, bestehende Anzeigen bleiben online.",
         "commitment": "Laufzeit",
         "renewal": "Verlängerung",
         "duration": "Tarif über {{count}} Tage",
@@ -2393,12 +2404,14 @@
         "endsOn": "Endet am {{date}}",
         "noEnd": "Ohne Enddatum",
         "cancelledEndsOn": "Gekündigt (ursprüngliches Enddatum: {{date}})",
-        "cancelledNoEnd": "Gekündigt"
+        "cancelledNoEnd": "Gekündigt",
+        "monthly": "Monatstarif (1 Monat)",
+        "monthlySince": "Monatstarif (1 Monat), seit {{date}}"
       },
       "plansDialog": {
         "eyebrow": "Professionelles Abonnement",
         "title": "Verfügbare Tarife",
-        "description": "Vergleichen Sie die Tarife für Agenturen und ihre Veröffentlichungskapazitäten.",
+        "description": "Entdecken Sie den einzigen Premium-Tarif für 10 € pro Monat und seine Leistungen.",
         "loading": "Tarife werden geladen...",
         "currentBadge": "Aktueller Tarif",
         "durationLabel": "Laufzeit",
@@ -2419,12 +2432,20 @@
         "subscribe": "Abonnieren",
         "subscribeLabel": "Tarif „{{plan}}“ abonnieren",
         "noteSubscribe": "Preis pro Zeitraum, in Euro. Die Zahlung wird simuliert: Es werden keine Bankdaten abgefragt.",
-        "noteActive": "Ihre Agentur hat bereits ein aktives Abonnement: Verlängern Sie es über „Mein Abonnement verwalten“. Ein Tarifwechsel ist online nicht möglich."
+        "noteActive": "Ihre Agentur hat bereits ein aktives Abonnement: Verlängern Sie es über „Mein Abonnement verwalten“. Ein Tarifwechsel ist online nicht möglich.",
+        "listingLimitUnlimited": "Unbegrenzte veröffentlichte Anzeigen",
+        "includedLabel": "Enthaltene Leistungen",
+        "features": {
+          "unlimitedListings": "Unbegrenzte veröffentlichte Anzeigen",
+          "aiImageEditing": "KI-Bildbearbeitung inklusive",
+          "virtualTour360Free": "360°-Rundgänge inklusive (kostenlos für alle)"
+        },
+        "freeTierSummary": "Ohne aktives Abonnement (kostenlos): bis zu 2 aktive veröffentlichte Anzeigen und kostenlose 360°-Rundgänge für alle."
       },
       "cancelDialog": {
         "title": "Abonnement kündigen?",
         "description": "Sie sind dabei, den Tarif „{{planName}}“ Ihrer Agentur zu kündigen.",
-        "consequence": "Die Kündigung wirkt sofort: Das Inseratskontingent fällt auf die Standardgrenze für Agenturen zurück. Keine veröffentlichten Inserate werden gelöscht oder zurückgezogen.",
+        "consequence": "Die Kündigung gilt sofort: Für neue Veröffentlichungen gilt das kostenlose Limit von 2 aktiven Anzeigen. Keine veröffentlichte Anzeige wird gelöscht oder zurückgezogen.",
         "confirm": "Abonnement kündigen",
         "cancel": "Tarif behalten",
         "cancelling": "Kündigung läuft...",
@@ -2437,12 +2458,12 @@
       },
       "cancelSuccess": {
         "title": "Abonnement gekündigt",
-        "description": "Der Tarif wurde gekündigt. Bestehende Inserate bleiben online und es gilt die Standardgrenze für Agenturen.",
+        "description": "Der Tarif wurde gekündigt. Ihre bestehenden Anzeigen bleiben online und das kostenlose Limit von 2 aktiven Anzeigen gilt für neue Veröffentlichungen.",
         "announcement": "Das Abonnement Ihrer Agentur wurde gekündigt."
       },
       "noPlan": {
         "title": "Kein aktives Abonnement",
-        "description": "Ihre Agentur hat keinen aktiven Tarif: Es gilt die Standardgrenze für Agenturen."
+        "description": "Kostenloses Konto: bis zu 2 aktive veröffentlichte Anzeigen (ohne Entwürfe, verkaufte und archivierte Immobilien) und kostenlose 360°-Rundgänge."
       },
       "capacities": {
         "title": "Veröffentlichungskapazität & aktives Portfolio",
@@ -2457,7 +2478,8 @@
         "progressLabel": "Veröffentlichte Inserate im Verhältnis zur Tarifgrenze",
         "usage": "{{count}} von {{limit}} Inseraten Ihres Tarifs",
         "full": "Limit erreicht: Mit diesem Tarif können Sie keine neue Anzeige mehr veröffentlichen.",
-        "over": "Limit überschritten: Ihre {{count}} veröffentlichten Anzeigen bleiben online, Ihr Tarif erlaubt jedoch nur {{limit}}. Neue Anzeigen können erst wieder veröffentlicht werden, wenn Sie unter dem Limit liegen oder einen größeren Tarif wählen."
+        "over": "Limit überschritten: Ihre {{count}} veröffentlichten Anzeigen bleiben online, Ihr Tarif erlaubt jedoch nur {{limit}}. Neue Anzeigen können erst wieder veröffentlicht werden, wenn Sie unter dem Limit liegen oder einen größeren Tarif wählen.",
+        "unlimited": "Unbegrenzte veröffentlichte Anzeigen (Premium-Tarif)"
       },
       "team": {
         "label": "Team",
@@ -2533,6 +2555,13 @@
           "message": "Sie haben {{count}} veröffentlichte Anzeigen und „{{plan}}“ erlaubt {{limit}}. Sie bleiben online, aber solange Sie dieses Limit überschreiten, können Sie keine neue Anzeige veröffentlichen."
         },
         "freeDescription": "Dieser Tarif ist kostenlos: Es ist keine Zahlung erforderlich. Prüfen Sie die Zusammenfassung und bestätigen Sie."
+      },
+      "personalDescription": "Verwalten Sie Ihren Premium-Tarif (10 € / Monat), Ihre Veröffentlichungskapazität und die enthaltenen Leistungen.",
+      "services": {
+        "label": "Enthaltene Leistungen",
+        "aiIncluded": "KI-Bildbearbeitung inklusive",
+        "aiLocked": "KI-Bildbearbeitung nur mit Premium",
+        "virtualTourFree": "360°-Rundgänge kostenlos für alle"
       }
     },
     "addAgent": {

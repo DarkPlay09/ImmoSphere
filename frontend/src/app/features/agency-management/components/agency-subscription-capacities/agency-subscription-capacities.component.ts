@@ -20,7 +20,13 @@ import {
 })
 export class AgencySubscriptionCapacitiesComponent {
   readonly subscription = input.required<AgencySubscription>();
+  /** Affiche la carte « Équipe » uniquement pour une agence (masquée pour un particulier). */
+  readonly showTeamCard = input(true);
 
+  readonly isUnlimited = computed(() => this.subscription().listingLimit === null);
+  readonly aiImageEditingIncluded = computed(
+    () => this.subscription().features?.aiImageEditing ?? this.subscription().subscription?.status === 'ACTIVE',
+  );
   readonly usagePercent = computed(() => usagePercent(this.subscription()));
   readonly quotaState = computed(() =>
     listingQuotaState(this.subscription().publishedListingsCount, this.subscription().listingLimit),
@@ -31,9 +37,10 @@ export class AgencySubscriptionCapacitiesComponent {
     return state === 'ok' ? null : `${SUBSCRIPTION_KEYS}.listings.${state}`;
   });
   /** La barre ne peut pas annoncer plus que son maximum : le dépassement est dit dans le message. */
-  readonly progressValue = computed(() =>
-    Math.min(this.subscription().publishedListingsCount, this.subscription().listingLimit),
-  );
+  readonly progressValue = computed(() => {
+    const limit = this.subscription().listingLimit;
+    return limit === null ? 0 : Math.min(this.subscription().publishedListingsCount, limit);
+  });
   readonly listingsKey = computed(() =>
     pluralKey(`${SUBSCRIPTION_KEYS}.listings.value`, this.subscription().publishedListingsCount),
   );

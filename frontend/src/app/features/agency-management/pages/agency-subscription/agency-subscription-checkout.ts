@@ -14,6 +14,7 @@ export const PLAN_CURRENCY = 'EUR';
 export const CHECKOUT_KEYS = `${SUBSCRIPTION_KEYS}.checkout`;
 
 const MS_PER_DAY = 86_400_000;
+const MONTHLY_DURATION_DAYS = 30;
 const ISO_DATE_LENGTH = 10;
 const PAYMENT_DECLINED = 'PAYMENT_DECLINED';
 const CONFLICT_CODES = new Set([
@@ -48,6 +49,21 @@ export function addDays(isoDate: string, days: number): string {
   return new Date(Date.UTC(year, month - 1, day) + days * MS_PER_DAY).toISOString().slice(0, ISO_DATE_LENGTH);
 }
 
+/**
+ * Ajoute une période à une date ISO : un mois calendaire pour la formule mensuelle (30 jours, comme `DateOnly.AddMonths(1)`),
+ * sinon le nombre de jours configuré.
+ */
+export function addPlanPeriod(isoDate: string, durationDays: number): string {
+  if (durationDays !== MONTHLY_DURATION_DAYS) {
+    return addDays(isoDate, durationDays);
+  }
+  const [year, month, day] = isoDate.split('-').map(Number);
+  const targetMonthIndex = month; // month est 1-based, donc index 0-based du mois suivant.
+  const lastDayOfTargetMonth = new Date(Date.UTC(year, targetMonthIndex + 1, 0)).getUTCDate();
+  const clampedDay = Math.min(day, lastDayOfTargetMonth);
+  return new Date(Date.UTC(year, targetMonthIndex, clampedDay)).toISOString().slice(0, ISO_DATE_LENGTH);
+}
+
 /** Offre présentée au récapitulatif : formule, durée et prix facturés, période de validité. */
 export interface CheckoutOffer {
   planName: string;
@@ -56,29 +72,29 @@ export interface CheckoutOffer {
   period: CheckoutPeriod;
 }
 
-/** Prix et durée d'une formule souscriptible en ligne ; `null` s'il en manque un. */
+/** Prix strictement positif et durée d'une formule payante souscriptible en ligne ; `null` sinon. */
 function billing(plan: AgencyAvailablePlan): { price: number; durationDays: number } | null {
   const { price, durationDays } = plan;
-  return price !== null && durationDays !== null && durationDays > 0 ? { price, durationDays } : null;
+  return price !== null && price > 0 && durationDays !== null && durationDays > 0 ? { price, durationDays } : null;
 }
 
-/** Une formule se souscrit en ligne si elle a un prix et une durée. */
+/** Une formule payante se souscrit en ligne si elle a un prix (> 0) et une durée. */
 export function isPlanSubscribable(plan: AgencyAvailablePlan): boolean {
   return billing(plan) !== null;
 }
 
-/** Souscription : du jour à la fin de la durée de la formule ; `null` si la formule n'est pas souscriptible. */
+/** Souscription : du jour à la fin de la période d'un mois ; `null` si la formule n'est pas souscriptible. */
 export function subscribeOffer(plan: AgencyAvailablePlan, today: string): CheckoutOffer | null {
   const terms = billing(plan);
   if (!terms) {
     return null;
   }
-  const period = { startDate: today, endDate: addDays(today, terms.durationDays), previousEndDate: null };
+  const period = { startDate: today, endDate: addPlanPeriod(today, terms.durationDays), previousEndDate: null };
   return { planName: plan.name, ...terms, period };
 }
 
 /**
- * Renouvellement : la nouvelle période commence à l'échéance actuelle et dure celle de la formule, sans
+ * Renouvellement : la nouvelle période commence à l'échéance actuelle et dure un mois, sans
  * perdre les jours restants (comme le serveur) ; `null` si l'échéance ou la formule ne le permettent pas.
  */
 export function renewOffer(current: AgencySubscriptionPlan, plan: AgencyAvailablePlan): CheckoutOffer | null {
@@ -88,7 +104,7 @@ export function renewOffer(current: AgencySubscriptionPlan, plan: AgencyAvailabl
   }
   const period = {
     startDate: current.endDate,
-    endDate: addDays(current.endDate, terms.durationDays),
+    endDate: addPlanPeriod(current.endDate, terms.durationDays),
     previousEndDate: current.endDate,
   };
   return { planName: plan.name, ...terms, period };
