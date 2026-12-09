@@ -91,14 +91,7 @@ public static class DatabaseSeeder
         foreach (var agence in agencesDemo)
             if (!await db.Agences.AnyAsync(x => x.Nom == agence.Nom)) db.Agences.Add(agence);
 
-        var faqsDemo = new[]
-        {
-            new FaqEntity { Titre = "Comment rechercher un bien ?", Libelle = "Utilisez les filtres de localisation, prix et caractéristiques." },
-            new FaqEntity { Titre = "Comment contacter une agence ?", Libelle = "Consultez la fiche de l'agence pour ses coordonnées." },
-            new FaqEntity { Titre = "Comment publier un bien ?", Libelle = "Connectez-vous avec un compte autorisé et ouvrez l'espace de publication." }
-        };
-        foreach (var faq in faqsDemo)
-            if (!await db.Faqs.AnyAsync(x => x.Titre == faq.Titre)) db.Faqs.Add(faq);
+        await FaqSeeder.SeedDemoFaqsAsync(db);
 
         var specsDemo = new[]
         {

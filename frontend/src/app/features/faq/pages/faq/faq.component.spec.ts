@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
+import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 import { NEVER, of, throwError } from 'rxjs';
 import { Mock } from 'vitest';
 
@@ -62,7 +62,7 @@ describe('FaqComponent', () => {
   afterEach(() => vi.useRealTimers());
 
   it('affiche toutes les questions regroupées par catégorie, « Autres » en dernier', () => {
-    expect(search).toHaveBeenCalledWith({ term: '', category: null });
+    expect(search).toHaveBeenCalledWith({ term: '', category: null, lang: 'fr' });
     expect(items()).toBe(ALL_QUESTIONS.length);
     expect(groupTitles()).toEqual([
       'faq.categories.account',
@@ -85,7 +85,7 @@ describe('FaqComponent', () => {
     navButtons()[5]!.click();
     await render();
 
-    expect(search).toHaveBeenLastCalledWith({ term: '', category: 'notariesReviews' });
+    expect(search).toHaveBeenLastCalledWith({ term: '', category: 'notariesReviews', lang: 'fr' });
     expect(groupTitles()).toEqual(['faq.categories.notariesReviews']);
     expect(items()).toBe(3);
     expect(navCounts()).toEqual(['12', '2', '2', '2', '2', '3']);
@@ -98,7 +98,7 @@ describe('FaqComponent', () => {
     component.searchNow();
     await render();
 
-    expect(search).toHaveBeenLastCalledWith({ term: '360', category: 'visitsAppointments' });
+    expect(search).toHaveBeenLastCalledWith({ term: '360', category: 'visitsAppointments', lang: 'fr' });
     expect(items()).toBe(1);
     expect(component.countKey()).toBe('faq.list.countOne');
     expect(navCounts()).toEqual(['1', '0', '0', '1', '0', '0']);
@@ -122,7 +122,7 @@ describe('FaqComponent', () => {
     expect(search).not.toHaveBeenCalled();
 
     vi.advanceTimersByTime(1);
-    expect(search).toHaveBeenCalledExactlyOnceWith({ term: '360', category: null });
+    expect(search).toHaveBeenCalledExactlyOnceWith({ term: '360', category: null, lang: 'fr' });
   });
 
   it('affiche l’état « aucun résultat » et la réinitialisation remet aussi « Toutes »', async () => {
@@ -140,7 +140,7 @@ describe('FaqComponent', () => {
 
     expect(component.searchInput()).toBe('');
     expect(component.selectedCategory()).toBeNull();
-    expect(search).toHaveBeenLastCalledWith({ term: '', category: null });
+    expect(search).toHaveBeenLastCalledWith({ term: '', category: null, lang: 'fr' });
     expect(items()).toBe(ALL_QUESTIONS.length);
   });
 
@@ -178,8 +178,17 @@ describe('FaqComponent', () => {
     element().querySelector<HTMLButtonElement>('.faq-page__action')!.click();
     await render();
 
-    expect(search).toHaveBeenLastCalledWith({ term: '', category: null });
+    expect(search).toHaveBeenLastCalledWith({ term: '', category: null, lang: 'fr' });
     expect(element().querySelector('[role="alert"]')).toBeNull();
     expect(items()).toBe(ALL_QUESTIONS.length);
+  });
+
+  it('recharge la FAQ dans la nouvelle langue quand l’utilisateur change de langue', async () => {
+    const translate = TestBed.inject(TranslateService);
+    translate.setTranslation('de', {});
+    translate.use('de');
+    await render();
+
+    expect(search).toHaveBeenLastCalledWith({ term: '', category: null, lang: 'de' });
   });
 });
