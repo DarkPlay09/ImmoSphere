@@ -3217,6 +3217,7 @@
         "preview": "Mode aperçu",
         "unavailable": "Les informations complémentaires ne sont pas encore disponibles.",
         "errorTitle": "Impossible de charger la demande",
+        "errorDescription": "Veuillez fermer puis rouvrir la demande pour réessayer.",
         "client": {
           "title": "Section 01 · Demandeur",
           "email": "E-mail",
@@ -3257,7 +3258,9 @@
         "processing": "Traitement en cours...",
         "unavailableTitle": "Action indisponible",
         "unavailableDescription": "Le service de traitement des demandes n'est pas encore disponible.",
-        "errorTitle": "Impossible de traiter la demande"
+        "errorTitle": "Impossible de traiter la demande",
+        "errorDescription": "Veuillez réessayer après actualisation des demandes.",
+        "conflictDescription": "Cette demande a déjà été traitée. La liste a été actualisée."
       }
     },
     "clients": {

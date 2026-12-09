@@ -66,30 +66,39 @@ describe('notaryManagementGuard', () => {
   // AUTORISATIONS
   // ==========================================
 
-  it('should allow authorized notaries', async () => {
+  it('should allow verified notaries', async () => {
     const result = await run(
-      of({
-        ...user,
-        canAccessNotaryManagement: true,
-      }),
+      of({ ...user, role: 'Notaire', isVerified: true }),
     );
 
     expect(result).toBe(true);
   });
 
-  it('should deny unauthorized users', async () => {
+  it('should deny unverified notaries', async () => {
     const result = await run(
-      of({
-        ...user,
-        canAccessNotaryManagement: false,
-      }),
+      of({ ...user, role: 'Notaire', isVerified: false }),
     );
 
     expect(url(result)).toBe('/notary-access-denied?reason=forbidden');
   });
 
-  it('should deny access when authorization is unavailable', async () => {
-    const result = await run(of(user));
+  it.each(['Client', 'Agent immobilier', 'Agent gestionnaire', 'Administrateur'])(
+    'should deny users with role %s even when verified',
+    async (role) => {
+      const result = await run(of({ ...user, role, isVerified: true }));
+
+      expect(url(result)).toBe('/notary-access-denied?reason=forbidden');
+    },
+  );
+
+  it('should deny access when the role is unavailable', async () => {
+    const result = await run(of({ ...user, isVerified: true }));
+
+    expect(url(result)).toBe('/notary-access-denied?reason=unavailable');
+  });
+
+  it('should deny access when notary verification is unavailable', async () => {
+    const result = await run(of({ ...user, role: 'Notaire' }));
 
     expect(url(result)).toBe('/notary-access-denied?reason=unavailable');
   });

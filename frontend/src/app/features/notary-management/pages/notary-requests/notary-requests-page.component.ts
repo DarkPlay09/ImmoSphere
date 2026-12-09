@@ -9,11 +9,11 @@
   signal,
 } from '@angular/core';
 
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { map } from 'rxjs';
+import { map, switchMap } from 'rxjs';
 
 import { ManagementPageHeaderComponent } from '../../../../layout/management/management-page-header/management-page-header.component';
 
@@ -43,7 +43,6 @@ import type {
   NotaryRequestDecision,
   NotaryRequestDecisionAction,
   NotaryRequestDecisionCommand,
-  NotaryRequestDecisionState,
 } from '../../models/notary-request-decision.model';
 
 import type {
@@ -55,6 +54,8 @@ import type {
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { NotaryRequestDrawerComponent } from '../../components/notary-request-drawer/notary-request-drawer.component';
+
+import { NotaryRequestsService } from '../../data-access/notary-requests.service';
 
 import type { NotaryRequestDetailState } from '../../models/notary-request-detail.model';
 
@@ -158,9 +159,11 @@ export class NotaryRequestsPageComponent {
   // ÉTAT DE LA PAGE
   // ==========================================
 
-  readonly state = input<NotaryRequestsState>({
-    status: 'unavailable',
-  });
+  private readonly requestsService = inject(NotaryRequestsService);
+
+  readonly previewState = input<NotaryRequestsState>({ status: 'unavailable' }, { alias: 'state' });
+
+  readonly state = computed(() => this.isPreview ? this.previewState() : this.requestsService.state());
 
   readonly data = computed(() => {
     const state = this.state();
@@ -192,7 +195,7 @@ export class NotaryRequestsPageComponent {
 
   readonly search = signal('');
 
-  readonly selectedFilter = signal<NotaryRequestFilter>('pending');
+  readonly selectedFilter = signal<NotaryRequestFilter>('all');
 
   readonly tabs = computed(() => notaryRequestTabs(this.counts()));
 
@@ -228,12 +231,13 @@ export class NotaryRequestsPageComponent {
   // CHARGEMENT ET ERREURS
   // ==========================================
 
-  readonly retryAvailable = input(false);
+  readonly retryAvailable = computed(() => !this.isPreview);
 
   readonly retryRequested = output<void>();
 
   retry(): void {
     if (this.retryAvailable() && !this.isLoading()) {
+      this.requestsService.load();
       this.retryRequested.emit();
     }
   }
@@ -286,9 +290,10 @@ export class NotaryRequestsPageComponent {
   // ÉTAT DU DÉTAIL
   // ==========================================
 
-  readonly requestDetailState = input<NotaryRequestDetailState>({
-    status: 'unavailable',
-  });
+  readonly requestDetailState = toSignal(
+    toObservable(this.selectedRequestId).pipe(switchMap((id) => this.requestsService.getDetail(id))),
+    { initialValue: { status: 'unavailable' } as NotaryRequestDetailState },
+  );
 
   readonly selectedDetailState = computed<NotaryRequestDetailState>(() => {
     const id = this.selectedRequestId();
@@ -300,7 +305,10 @@ export class NotaryRequestsPageComponent {
     }
 
     if (state.status === 'loaded' && state.detail.id === id) {
-      return state;
+      const current = this.selectedRequest();
+      return current && current.status !== 'pending'
+        ? { status: 'loaded', detail: { ...state.detail, status: current.status } }
+        : state;
     }
 
     if ((state.status === 'loading' || state.status === 'error') && state.requestId === id) {
@@ -356,13 +364,9 @@ export class NotaryRequestsPageComponent {
   // CONFIGURATION DU TRAITEMENT
   // ==========================================
 
-  readonly decisionAvailable = input(false);
+  readonly decisionAvailable = computed(() => !this.isPreview && this.isLoaded());
 
-  readonly decisionState = input<NotaryRequestDecisionState>({
-    status: 'idle',
-  });
-
-  readonly decisionRequested = output<NotaryRequestDecisionCommand>();
+  readonly decisionState = this.requestsService.decisionState;
 
   // ==========================================
   // CONFIRMATION SÉLECTIONNÉE
@@ -372,7 +376,6 @@ export class NotaryRequestsPageComponent {
 
   private readonly activeCommand = signal<NotaryRequestDecisionCommand | null>(null);
 
-  private nextOperationId = 0;
 
   // ==========================================
   // RÉSULTAT DU TRAITEMENT
@@ -413,11 +416,12 @@ export class NotaryRequestsPageComponent {
   private resolveDecisionRequest(requestId: string): NotaryRequestListItem | null {
     const detailState = this.selectedDetailState();
 
-    if (detailState.status === 'loaded' && detailState.detail.id === requestId) {
+    const request = this.requests().find((item) => item.id === requestId);
+    if (request && detailState.status === 'loaded' && detailState.detail.id === requestId
+      && detailState.detail.status !== 'pending') {
       return detailState.detail;
     }
-
-    return this.requests().find((request) => request.id === requestId) ?? null;
+    return request ?? null;
   }
 
   readonly canConfirmDecision = computed(() => {
@@ -429,6 +433,7 @@ export class NotaryRequestsPageComponent {
       this.isPreview ||
       !this.decisionAvailable() ||
       this.decisionBusy() ||
+      this.requestsService.decisionBusy() ||
       this.decisionResult()?.status === 'succeeded'
     ) {
       return false;
@@ -448,7 +453,7 @@ export class NotaryRequestsPageComponent {
 
     requestId: string | null,
   ): void {
-    if (this.decision() || this.decisionBusy()) {
+    if (this.decision() || this.decisionBusy() || this.requestsService.decisionBusy()) {
       return;
     }
 
@@ -517,7 +522,7 @@ export class NotaryRequestsPageComponent {
     }
 
     const command: NotaryRequestDecisionCommand = {
-      operationId: ++this.nextOperationId,
+      operationId: this.requestsService.nextOperationId(),
 
       requestId: decision.requestId,
 
@@ -526,7 +531,7 @@ export class NotaryRequestsPageComponent {
 
     this.activeCommand.set(command);
 
-    this.decisionRequested.emit(command);
+    this.requestsService.submitDecision(command);
   }
 
   // ==========================================

@@ -15,11 +15,6 @@ export interface AuthenticatedUser {
   phoneNumber?: string | null;
   role?: string | null;
   isVerified?: boolean;
-
-  // Autorisation accordée par le backend
-  // pour accéder à l'espace notaire.
-  // A supprimer quand on aura fait le backend (tibo et loick)
-  canAccessNotaryManagement?: boolean;
 }
 
 export type AuthSessionStatus = 'idle' | 'loading' | 'authenticated' | 'anonymous' | 'error';
