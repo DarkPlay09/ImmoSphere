@@ -715,6 +715,20 @@
         "languages": "Gesproken talen"
       },
       "nativeLanguage": "{{language}} (moedertaal)",
+      "soldProperties": {
+        "eyebrow": "Recente realisaties",
+        "title": "Recent verkochte panden",
+        "subtitle": "Laatste transacties die door dit kantoor zijn afgerond.",
+        "soldBadge": "Verkocht",
+        "types": {
+          "house": "Huis",
+          "apartment": "Appartement",
+          "studio": "Studio",
+          "villa": "Villa",
+          "land": "Grond",
+          "commercial": "Handelspand / Kantoor"
+        }
+      },
       "notFound": {
         "title": "Kantoor niet gevonden",
         "text": "Dit kantoor bestaat niet of staat niet meer op ImmoSphere.",

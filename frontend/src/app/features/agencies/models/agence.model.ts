@@ -78,6 +78,17 @@ export interface Agence {
   // Hors périmètre UC37 (biens : autre UC). Affiché seulement s'il est fourni.
   /** Absent de AgenceEntity : nombre de biens disponibles. */
   propertyCount?: number;
+  /** Six derniers biens vendus récemment par l'agence (sans prix ni adresse exacte). */
+  recentSoldProperties?: AgenceSoldProperty[];
+}
+
+/** Aperçu public d'un bien vendu par une agence : photo, titre, type et commune uniquement. */
+export interface AgenceSoldProperty {
+  id: number;
+  title: string;
+  imageUrl?: string;
+  propertyType: string;
+  city: string;
 }
 
 /** Clés alignées sur `footer.regions` des traductions. */

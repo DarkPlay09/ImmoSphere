@@ -8,6 +8,7 @@ import { AvisAgenceStore } from '../../../../shared/avis/services/avis-agence.st
 import { AgenceAboutComponent } from '../../components/agence-about/agence-about.component';
 import { AgenceAvisComponent } from '../../components/agence-avis/agence-avis.component';
 import { AgenceHeaderComponent } from '../../components/agence-header/agence-header.component';
+import { AgenceSoldPropertiesComponent } from '../../components/agence-sold-properties/agence-sold-properties.component';
 import { AgenceSpecsComponent } from '../../components/agence-specs/agence-specs.component';
 import { AgencesService } from '../../data-access/agences.service';
 import { Agence } from '../../models/agence.model';
@@ -21,7 +22,15 @@ type AgenceDetailState =
 @Component({
   selector: 'app-agence-detail',
   standalone: true,
-  imports: [AgenceAboutComponent, AgenceAvisComponent, AgenceHeaderComponent, AgenceSpecsComponent, RouterLink, TranslatePipe],
+  imports: [
+    AgenceAboutComponent,
+    AgenceAvisComponent,
+    AgenceHeaderComponent,
+    AgenceSoldPropertiesComponent,
+    AgenceSpecsComponent,
+    RouterLink,
+    TranslatePipe,
+  ],
   // Un chargement des avis par page : partagé entre la note d'en-tête et la section « Avis ».
   providers: [AvisAgenceStore],
   templateUrl: './agence-detail.component.html',
@@ -57,6 +66,8 @@ export class AgenceDetailComponent {
     const state = this.state();
     return state.status === 'found' ? state.agence : null;
   });
+
+  readonly soldProperties = computed(() => this.agence()?.recentSoldProperties ?? []);
 
   constructor() {
     // Charge les avis dès que l'agence est trouvée, et à nouveau si l'identifiant de la route change.

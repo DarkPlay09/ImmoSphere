@@ -720,6 +720,20 @@
         "languages": "Langues véhiculées"
       },
       "nativeLanguage": "{{language}} (maternelle)",
+      "soldProperties": {
+        "eyebrow": "Réalisations récentes",
+        "title": "Biens vendus récemment",
+        "subtitle": "Dernières transactions concrétisées par l’agence.",
+        "soldBadge": "Vendu",
+        "types": {
+          "house": "Maison",
+          "apartment": "Appartement",
+          "studio": "Studio",
+          "villa": "Villa",
+          "land": "Terrain",
+          "commercial": "Commerce / Bureau"
+        }
+      },
       "notFound": {
         "title": "Agence introuvable",
         "text": "Cette agence n’existe pas ou n’est plus référencée sur ImmoSphere.",
