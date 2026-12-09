@@ -4,6 +4,7 @@ using ImmoSphere.Domain.Core.Admin;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Infrastructure.Identity;
 using ImmoSphere.Infrastructure.Persistence;
+using ImmoSphere.Infrastructure.Persistence.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -25,10 +26,7 @@ public sealed class AdministrateurRepository : IAdministrateurRepository
 
     private readonly ApplicationDbContext _db;
 
-    public AdministrateurRepository(ApplicationDbContext db)
-    {
-        _db = db;
-    }
+    public AdministrateurRepository(ApplicationDbContext db) => _db = db;
 
     public async Task<PageAdministrateurs> ListAsync(
         RechercheAdministrateurs recherche,
@@ -36,18 +34,11 @@ public sealed class AdministrateurRepository : IAdministrateurRepository
         CancellationToken cancellationToken)
     {
         var comptesAdmin = ComptesAvecRole(RoleNames.Administrateur);
-
-        var query = _db.Utilisateurs
-            .AsNoTracking()
-            .Where(u => comptesAdmin.Contains(u.IdentityUserId));
+        var query = _db.Utilisateurs.AsNoTracking().Where(u => comptesAdmin.Contains(u.IdentityUserId));
 
         if (!string.IsNullOrEmpty(recherche.Texte))
         {
-            string motif = recherche.Texte.ToLower();
-            query = query.Where(u =>
-                (u.Prenom + " " + u.Nom).ToLower().Contains(motif)
-                || (u.Nom + " " + u.Prenom).ToLower().Contains(motif)
-                || (u.IdentityUser.Email != null && u.IdentityUser.Email.ToLower().Contains(motif)));
+            query = FiltrerParTexte(query, recherche.Texte);
         }
 
         int total = await query.CountAsync(cancellationToken);
@@ -94,18 +85,12 @@ public sealed class AdministrateurRepository : IAdministrateurRepository
         int limite,
         CancellationToken cancellationToken)
     {
-        string motif = texte.ToLower();
         var admins = ComptesAvecRole(RoleNames.Administrateur);
         var notaires = ComptesAvecRole(RoleNames.Notaire);
         var gestionnaires = ComptesAvecRole(RoleNames.AgentGestionnaire);
         var agents = ComptesAvecRole(RoleNames.AgentImmobilier);
 
-        var lignes = await _db.Utilisateurs
-            .AsNoTracking()
-            .Where(u =>
-                (u.Prenom + " " + u.Nom).ToLower().Contains(motif)
-                || (u.Nom + " " + u.Prenom).ToLower().Contains(motif)
-                || (u.IdentityUser.Email != null && u.IdentityUser.Email.ToLower().Contains(motif)))
+        var lignes = await FiltrerParTexte(_db.Utilisateurs.AsNoTracking(), texte)
             .OrderBy(u => admins.Contains(u.IdentityUserId))
             .ThenBy(u => u.Nom)
             .ThenBy(u => u.Prenom)
@@ -127,31 +112,18 @@ public sealed class AdministrateurRepository : IAdministrateurRepository
             .Select(l =>
             {
                 bool aRolePro = l.EstNotaire || l.EstGestionnaire || l.EstAgent;
-                string rolePrincipal = l.EstAdmin
-                    ? RoleNames.Administrateur
-                    : l.EstNotaire
-                        ? RoleNames.Notaire
-                        : l.EstGestionnaire
-                            ? RoleNames.AgentGestionnaire
-                            : l.EstAgent
-                                ? RoleNames.AgentImmobilier
-                                : RoleNames.Client;
+                string rolePrincipal = l.EstAdmin ? RoleNames.Administrateur
+                    : l.EstNotaire ? RoleNames.Notaire
+                    : l.EstGestionnaire ? RoleNames.AgentGestionnaire
+                    : l.EstAgent ? RoleNames.AgentImmobilier
+                    : RoleNames.Client;
 
-                RaisonIneligibiliteAdmin? raison = l.EstAdmin
-                    ? RaisonIneligibiliteAdmin.DejaAdministrateur
-                    : aRolePro
-                        ? RaisonIneligibiliteAdmin.RoleProfessionnelExistant
-                        : null;
+                RaisonIneligibiliteAdmin? raison = l.EstAdmin ? RaisonIneligibiliteAdmin.DejaAdministrateur
+                    : aRolePro ? RaisonIneligibiliteAdmin.RoleProfessionnelExistant
+                    : null;
 
                 return new CandidatAdministrateur(
-                    l.Id,
-                    l.Prenom,
-                    l.Nom,
-                    l.Email,
-                    rolePrincipal,
-                    l.EstAdmin,
-                    raison is null,
-                    raison);
+                    l.Id, l.Prenom, l.Nom, l.Email, rolePrincipal, l.EstAdmin, raison is null, raison);
             })
             .ToList();
     }
@@ -165,62 +137,40 @@ public sealed class AdministrateurRepository : IAdministrateurRepository
             ? await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken)
             : null;
 
-        var utilisateur = await _db.Utilisateurs
-            .Include(u => u.IdentityUser)
-            .FirstOrDefaultAsync(u => u.Id == utilisateurId, cancellationToken);
-
+        var utilisateur = await FindUtilisateurAsync(utilisateurId, cancellationToken);
         if (utilisateur is null)
-        {
             return (ResultatAttributionAdmin.UtilisateurIntrouvable, null);
-        }
 
         var rolesUtilisateur = await RolesDuCompteAsync(utilisateur.IdentityUserId, cancellationToken);
         if (rolesUtilisateur.Contains(RoleNames.Administrateur))
-        {
             return (ResultatAttributionAdmin.DejaAdministrateur, null);
-        }
-
         if (rolesUtilisateur.Any(r => RolesProfessionnels.Contains(r)))
-        {
             return (ResultatAttributionAdmin.RoleProfessionnelExistant, null);
-        }
 
-        string adminRoleId = await _db.Roles
-            .Where(r => r.Name == RoleNames.Administrateur)
-            .Select(r => r.Id)
-            .SingleAsync(cancellationToken);
+        string adminRoleId = await FindRoleIdAsync(RoleNames.Administrateur, cancellationToken)
+            ?? throw new InvalidOperationException("Rôle Administrateur introuvable.");
 
-        _db.UserRoles.Add(new IdentityUserRole<string>
+        _db.UserRoles.Add(new IdentityUserRole<string> { UserId = utilisateur.IdentityUserId, RoleId = adminRoleId });
+        await SupprimerDateAttributionClaimsAsync(utilisateur.IdentityUserId, cancellationToken);
+        _db.UserClaims.Add(new IdentityUserClaim<string>
         {
             UserId = utilisateur.IdentityUserId,
-            RoleId = adminRoleId,
+            ClaimType = AdminClaimTypes.DateAttributionAdmin,
+            ClaimValue = dateAttribution.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture),
         });
-
-        await RemplacerDateAttributionClaimAsync(utilisateur.IdentityUserId, dateAttribution, cancellationToken);
 
         try
         {
             await _db.SaveChangesAsync(cancellationToken);
             if (transaction is not null)
-            {
                 await transaction.CommitAsync(cancellationToken);
-            }
         }
         catch (DbUpdateException ex) when (EstConflitConcurrencePostgres(ex))
         {
             return (ResultatAttributionAdmin.DejaAdministrateur, null);
         }
 
-        var compte = new AdministrateurCompte(
-            utilisateur.Id,
-            utilisateur.IdentityUserId,
-            utilisateur.Prenom,
-            utilisateur.Nom,
-            utilisateur.IdentityUser.Email ?? string.Empty,
-            dateAttribution,
-            utilisateur.IdentityUser.EmailConfirmed ? StatutAdministrateur.Actif : StatutAdministrateur.EnAttente);
-
-        return (ResultatAttributionAdmin.Attribue, compte);
+        return (ResultatAttributionAdmin.Attribue, ToCompte(utilisateur, dateAttribution));
     }
 
     public async Task<(ResultatRetraitAdmin Resultat, AdministrateurCompte? Compte)> RetirerDroitsAsync(
@@ -231,78 +181,32 @@ public sealed class AdministrateurRepository : IAdministrateurRepository
             ? await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable, cancellationToken)
             : null;
 
-        var utilisateur = await _db.Utilisateurs
-            .Include(u => u.IdentityUser)
-            .FirstOrDefaultAsync(u => u.Id == utilisateurId, cancellationToken);
-
+        var utilisateur = await FindUtilisateurAsync(utilisateurId, cancellationToken);
         if (utilisateur is null)
-        {
             return (ResultatRetraitAdmin.UtilisateurIntrouvable, null);
-        }
 
-        string? adminRoleId = await _db.Roles
-            .Where(r => r.Name == RoleNames.Administrateur)
-            .Select(r => r.Id)
-            .FirstOrDefaultAsync(cancellationToken);
-
+        string? adminRoleId = await FindRoleIdAsync(RoleNames.Administrateur, cancellationToken);
         if (adminRoleId is null)
-        {
             return (ResultatRetraitAdmin.NonAdministrateur, null);
-        }
 
-        var lienAdmin = await _db.UserRoles
-            .FirstOrDefaultAsync(
-                ur => ur.UserId == utilisateur.IdentityUserId && ur.RoleId == adminRoleId,
-                cancellationToken);
-
+        var lienAdmin = await _db.UserRoles.FirstOrDefaultAsync(
+            ur => ur.UserId == utilisateur.IdentityUserId && ur.RoleId == adminRoleId,
+            cancellationToken);
         if (lienAdmin is null)
-        {
             return (ResultatRetraitAdmin.NonAdministrateur, null);
-        }
 
-        int nombreAdmins = await _db.UserRoles
-            .CountAsync(ur => ur.RoleId == adminRoleId, cancellationToken);
-
-        if (nombreAdmins <= 1)
-        {
+        if (await _db.UserRoles.CountAsync(ur => ur.RoleId == adminRoleId, cancellationToken) <= 1)
             return (ResultatRetraitAdmin.DernierAdministrateur, null);
-        }
 
         _db.UserRoles.Remove(lienAdmin);
-
-        var anciensClaims = await _db.UserClaims
-            .Where(c => c.UserId == utilisateur.IdentityUserId && c.ClaimType == AdminClaimTypes.DateAttributionAdmin)
-            .ToListAsync(cancellationToken);
-        _db.UserClaims.RemoveRange(anciensClaims);
-
-        // Conserve un rôle Client si le compte n'aurait plus aucun rôle après le retrait.
-        bool aAutreRole = await _db.UserRoles
-            .AnyAsync(ur => ur.UserId == utilisateur.IdentityUserId && ur.RoleId != adminRoleId, cancellationToken);
-
-        if (!aAutreRole)
-        {
-            string? clientRoleId = await _db.Roles
-                .Where(r => r.Name == RoleNames.Client)
-                .Select(r => r.Id)
-                .FirstOrDefaultAsync(cancellationToken);
-
-            if (clientRoleId is not null)
-            {
-                _db.UserRoles.Add(new IdentityUserRole<string>
-                {
-                    UserId = utilisateur.IdentityUserId,
-                    RoleId = clientRoleId,
-                });
-            }
-        }
+        await SupprimerDateAttributionClaimsAsync(utilisateur.IdentityUserId, cancellationToken);
+        await AssurerRoleClientSiOrphelinAsync(utilisateur.IdentityUserId, adminRoleId, cancellationToken);
 
         try
         {
             await _db.SaveChangesAsync(cancellationToken);
             if (transaction is not null)
-            {
                 await transaction.CommitAsync(cancellationToken);
-            }
         }
         catch (DbUpdateConcurrencyException)
         {
@@ -313,22 +217,26 @@ public sealed class AdministrateurRepository : IAdministrateurRepository
             return (ResultatRetraitAdmin.NonAdministrateur, null);
         }
 
-        var compte = new AdministrateurCompte(
-            utilisateur.Id,
-            utilisateur.IdentityUserId,
-            utilisateur.Prenom,
-            utilisateur.Nom,
-            utilisateur.IdentityUser.Email ?? string.Empty,
-            null,
-            utilisateur.IdentityUser.EmailConfirmed ? StatutAdministrateur.Actif : StatutAdministrateur.EnAttente);
-
-        return (ResultatRetraitAdmin.Retire, compte);
+        return (ResultatRetraitAdmin.Retire, ToCompte(utilisateur, null));
     }
 
+    private static IQueryable<UtilisateurEntity> FiltrerParTexte(IQueryable<UtilisateurEntity> query, string texte)
+    {
+        string motif = texte.ToLower();
+        return query.Where(u =>
+            (u.Prenom + " " + u.Nom).ToLower().Contains(motif)
+            || (u.Nom + " " + u.Prenom).ToLower().Contains(motif)
+            || (u.IdentityUser.Email != null && u.IdentityUser.Email.ToLower().Contains(motif)));
+    }
+
+    private Task<UtilisateurEntity?> FindUtilisateurAsync(int utilisateurId, CancellationToken cancellationToken) =>
+        _db.Utilisateurs.Include(u => u.IdentityUser).FirstOrDefaultAsync(u => u.Id == utilisateurId, cancellationToken);
+
+    private Task<string?> FindRoleIdAsync(string roleName, CancellationToken cancellationToken) =>
+        _db.Roles.Where(r => r.Name == roleName).Select(r => r.Id).FirstOrDefaultAsync(cancellationToken);
+
     private IQueryable<string> ComptesAvecRole(string role) =>
-        _db.UserRoles
-            .Where(ur => _db.Roles.Any(r => r.Id == ur.RoleId && r.Name == role))
-            .Select(ur => ur.UserId);
+        _db.UserRoles.Where(ur => _db.Roles.Any(r => r.Id == ur.RoleId && r.Name == role)).Select(ur => ur.UserId);
 
     private Task<List<string>> RolesDuCompteAsync(string identityUserId, CancellationToken cancellationToken) =>
         (from ur in _db.UserRoles
@@ -336,27 +244,37 @@ public sealed class AdministrateurRepository : IAdministrateurRepository
          where ur.UserId == identityUserId && r.Name != null
          select r.Name!).ToListAsync(cancellationToken);
 
-    private async Task RemplacerDateAttributionClaimAsync(
-        string identityUserId,
-        DateTimeOffset dateAttribution,
-        CancellationToken cancellationToken)
+    private async Task SupprimerDateAttributionClaimsAsync(string identityUserId, CancellationToken cancellationToken)
     {
         var anciens = await _db.UserClaims
             .Where(c => c.UserId == identityUserId && c.ClaimType == AdminClaimTypes.DateAttributionAdmin)
             .ToListAsync(cancellationToken);
-
         if (anciens.Count > 0)
-        {
             _db.UserClaims.RemoveRange(anciens);
-        }
-
-        _db.UserClaims.Add(new IdentityUserClaim<string>
-        {
-            UserId = identityUserId,
-            ClaimType = AdminClaimTypes.DateAttributionAdmin,
-            ClaimValue = dateAttribution.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture),
-        });
     }
+
+    private async Task AssurerRoleClientSiOrphelinAsync(string identityUserId, string adminRoleId, CancellationToken cancellationToken)
+    {
+        bool aAutreRole = await _db.UserRoles.AnyAsync(
+            ur => ur.UserId == identityUserId && ur.RoleId != adminRoleId,
+            cancellationToken);
+        if (aAutreRole)
+            return;
+
+        string? clientRoleId = await FindRoleIdAsync(RoleNames.Client, cancellationToken);
+        if (clientRoleId is not null)
+            _db.UserRoles.Add(new IdentityUserRole<string> { UserId = identityUserId, RoleId = clientRoleId });
+    }
+
+    private static AdministrateurCompte ToCompte(UtilisateurEntity u, DateTimeOffset? dateAttribution) =>
+        new(
+            u.Id,
+            u.IdentityUserId,
+            u.Prenom,
+            u.Nom,
+            u.IdentityUser.Email ?? string.Empty,
+            dateAttribution,
+            u.IdentityUser.EmailConfirmed ? StatutAdministrateur.Actif : StatutAdministrateur.EnAttente);
 
     private static DateTimeOffset? ParseDateAttribution(string? raw) =>
         !string.IsNullOrWhiteSpace(raw)
