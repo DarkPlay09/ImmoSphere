@@ -1,5 +1,7 @@
 <section class="characteristics" aria-labelledby="characteristics-title">
-  <h2 id="characteristics-title">{{ 'propertyDetail.characteristics.title' | translate }}</h2>
+  <h2 id="characteristics-title">
+    {{ 'propertyDetail.characteristics.title' | translate }}
+  </h2>
 
   <div class="characteristics__groups">
     @for (group of groups(); track group.titleKey) {
@@ -13,8 +15,14 @@
           @for (item of group.items; track item.labelKey) {
             <div class="characteristics__row">
               <dt>{{ item.labelKey | translate }}</dt>
+
               <dd>
-                @if (item.valueKey) {
+                @if (item.pebRating; as rating) {
+                  <app-peb-badge
+                    [rating]="rating"
+                    size="medium"
+                  />
+                } @else if (item.valueKey) {
                   {{ item.valueKey | translate: item.valueParams }}
                 } @else {
                   {{ item.value }}
@@ -32,6 +40,7 @@
       <h3 id="additional-title">
         {{ 'propertyDetail.characteristics.additionalTitle' | translate }}
       </h3>
+
       <ul>
         @for (information of property().informationsAnnexes; track information) {
           <li>{{ information }}</li>

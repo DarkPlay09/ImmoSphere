@@ -981,7 +981,8 @@
       "title": "Energiezertifikat (wallonischer PEB)",
       "certificateNumber": "Zertifikatsnummer: {{number}}",
       "ratingLabel": "Energieklasse {{rating}}",
-      "specificConsumption": "Spezifischer Energieverbrauch"
+      "specificConsumption": "Spezifischer Energieverbrauch",
+      "consumptionUnavailable": "Genauer Energieverbrauch nicht angegeben."
     },
     "agent": {
       "title": "Immobilienmakler",

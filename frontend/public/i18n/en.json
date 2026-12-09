@@ -981,7 +981,8 @@
       "title": "Energy certificate (Walloon PEB)",
       "certificateNumber": "Certificate number: {{number}}",
       "ratingLabel": "Energy rating {{rating}}",
-      "specificConsumption": "Specific energy consumption"
+      "specificConsumption": "Specific energy consumption",
+      "consumptionUnavailable": "Exact energy consumption not specified."
     },
     "agent": {
       "title": "Property agent",
