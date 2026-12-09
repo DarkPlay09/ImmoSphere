@@ -3,7 +3,6 @@
   Component,
   computed,
   inject,
-  input,
   signal,
   TemplateRef,
   viewChild,
@@ -15,7 +14,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { map } from 'rxjs';
+import { map, of, startWith, Subject, switchMap } from 'rxjs';
+import { NotaryCasesService } from '../../data-access/notary-cases.service';
 
 import { ManagementPageHeaderComponent } from '../../../../layout/management/management-page-header/management-page-header.component';
 
@@ -68,6 +68,7 @@ import {
   selector: 'app-notary-clients-page',
 
   standalone: true,
+  providers: [NotaryCasesService],
 
   imports: [
     TranslatePipe,
@@ -141,9 +142,11 @@ export class NotaryClientsPageComponent {
   // ÉTAT DE LA PAGE
   // ==========================================
 
-  readonly state = input<NotaryClientsState>({
-    status: 'unavailable',
-  });
+  private readonly caseService = inject(NotaryCasesService);
+  private readonly reload = new Subject<void>();
+  retry(): void { this.reload.next(); }
+
+  readonly state = toSignal(this.reload.pipe(startWith(undefined), switchMap(() => this.isPreview ? of<NotaryClientsState>({ status: 'unavailable' }) : this.caseService.getClients())), { initialValue: { status: 'unavailable' } as NotaryClientsState });
 
   readonly effectiveState = computed<NotaryClientsState>(() =>
     this.isPreview ? { status: 'unavailable' } : this.state(),

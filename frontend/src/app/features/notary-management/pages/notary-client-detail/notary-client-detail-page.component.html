@@ -32,6 +32,11 @@
       [messageKey]="error"
       tone="danger"
     />
+    <app-action-button labelKey="notaryManagement.cases.retry" (actionRequested)="retry()" />
+  }
+
+  @if (downloadError()) {
+    <app-alert [titleKey]="'notaryManagement.cases.downloadError'" tone="danger" />
   }
 
   <section class="client-header">

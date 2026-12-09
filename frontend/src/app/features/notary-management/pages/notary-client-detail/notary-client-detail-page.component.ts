@@ -1,4 +1,4 @@
-﻿import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+﻿import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
 import { NgTemplateOutlet } from '@angular/common';
 
@@ -8,7 +8,8 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { map } from 'rxjs';
+import { combineLatest, distinctUntilChanged, map, of, startWith, Subject, switchMap } from 'rxjs';
+import { NotaryCasesService } from '../../data-access/notary-cases.service';
 
 import { AvatarComponent } from '../../../../shared/ui/avatar/avatar.component';
 
@@ -26,7 +27,6 @@ import { PebBadgeComponent } from '../../../../shared/properties/components/peb-
 
 import type {
   NotaryClientDetailState,
-  NotaryClientDownloadCommand,
   NotaryClientDocumentCategory,
 } from '../../models/notary-client-detail.model';
 
@@ -44,6 +44,7 @@ import { formatClientAssociationDate } from '../notary-clients/notary-clients-vi
   selector: 'app-notary-client-detail-page',
 
   standalone: true,
+  providers: [NotaryCasesService],
 
   imports: [
     NgTemplateOutlet,
@@ -143,9 +144,13 @@ export class NotaryClientDetailPageComponent {
   // ÉTAT DE LA FICHE CLIENT
   // ==========================================
 
-  readonly state = input<NotaryClientDetailState>({
-    status: 'unavailable',
-  });
+  private readonly caseService = inject(NotaryCasesService);
+  private readonly reload = new Subject<void>();
+  retry(): void { this.reload.next(); }
+
+  readonly state = toSignal(combineLatest([this.route.queryParamMap.pipe(map(params => params.get('client')?.trim() || null), distinctUntilChanged()), this.reload.pipe(startWith(undefined))]).pipe(
+      switchMap(([id]) => this.isPreview ? of<NotaryClientDetailState>({ status: 'unavailable' }) : this.caseService.getClient(id)),
+    ), { initialValue: { status: 'unavailable' } as NotaryClientDetailState });
 
   readonly effectiveState = computed<NotaryClientDetailState>(() => {
     const id = this.clientId();
@@ -265,9 +270,9 @@ export class NotaryClientDetailPageComponent {
   // TÉLÉCHARGEMENT DES DOCUMENTS
   // ==========================================
 
-  readonly downloadsAvailable = input(false);
+  readonly downloadsAvailable = computed(() => !this.isPreview && !this.caseService.downloadPending());
+  readonly downloadError = this.caseService.downloadError;
 
-  readonly downloadRequested = output<NotaryClientDownloadCommand>();
 
   downloadDocument(
     caseId: string,
@@ -284,13 +289,7 @@ export class NotaryClientDetailPageComponent {
       return;
     }
 
-    this.downloadRequested.emit({
-      caseId,
-
-      documentId,
-
-      type: 'document',
-    });
+    this.caseService.download(caseId, [documentId]);
   }
 
   downloadArchive(caseId: string): void {
@@ -304,10 +303,6 @@ export class NotaryClientDetailPageComponent {
       return;
     }
 
-    this.downloadRequested.emit({
-      caseId,
-
-      type: 'archive',
-    });
+    this.caseService.download(caseId, item.documents.map(document => document.id), true);
   }
 }

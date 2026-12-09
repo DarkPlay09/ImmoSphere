@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 
 import { toSignal } from '@angular/core/rxjs-interop';
 
@@ -6,7 +6,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { map } from 'rxjs';
+import { combineLatest, distinctUntilChanged, map, of, startWith, Subject, switchMap } from 'rxjs';
+import { NotaryCasesService } from '../../data-access/notary-cases.service';
 
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
 
@@ -49,6 +50,7 @@ import {
   selector: 'app-notary-case-detail-page',
 
   standalone: true,
+  providers: [NotaryCasesService],
 
   imports: [
     RouterLink,
@@ -152,9 +154,11 @@ export class NotaryCaseDetailPageComponent {
   // ÉTAT DU DOSSIER
   // ==========================================
 
-  readonly state = input<NotaryCaseDetailState>({
-    status: 'unavailable',
-  });
+  private readonly caseService = inject(NotaryCasesService);
+  private readonly reload = new Subject<void>();
+  readonly state = toSignal(combineLatest([this.route.queryParamMap.pipe(map(params => params.get('case')?.trim() || null), distinctUntilChanged()), this.reload.pipe(startWith(undefined))]).pipe(
+      switchMap(([id]) => this.isPreview ? of<NotaryCaseDetailState>({ status: 'unavailable' }) : this.caseService.getCase(id)),
+    ), { initialValue: { status: 'unavailable' } as NotaryCaseDetailState });
 
   readonly effectiveState = computed(() =>
     resolveNotaryCaseDetailState(
@@ -228,9 +232,8 @@ export class NotaryCaseDetailPageComponent {
   // NOUVELLE TENTATIVE DE CHARGEMENT
   // ==========================================
 
-  readonly retryAvailable = input(false);
+  readonly retryAvailable = computed(() => !this.isPreview);
 
-  readonly retryRequested = output<string>();
 
   retry(): void {
     const caseId = this.caseId();
@@ -245,20 +248,20 @@ export class NotaryCaseDetailPageComponent {
       return;
     }
 
-    this.retryRequested.emit(caseId);
+    this.reload.next();
   }
 
   // ==========================================
   // ACTIONS SUR LES DOCUMENTS
   // ==========================================
 
-  readonly documentDownloadsAvailable = input(false);
+  readonly documentDownloadsAvailable = computed(() => !this.isPreview && this.isLoaded());
+  readonly downloadError = this.caseService.downloadError;
 
   readonly documentEmailAvailable = input(false);
 
-  readonly documentActionPending = input(false);
+  readonly documentActionPending = this.caseService.downloadPending;
 
-  readonly documentActionRequested = output<NotaryCaseDocumentCommand>();
 
   forwardDocumentAction(command: NotaryCaseDocumentCommand): void {
     if (
@@ -288,6 +291,6 @@ export class NotaryCaseDetailPageComponent {
       return;
     }
 
-    this.documentActionRequested.emit(command);
+    if (command.action === 'download') this.caseService.download(command.caseId, command.documentIds);
   }
 }

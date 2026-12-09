@@ -3,8 +3,6 @@
   Component,
   computed,
   inject,
-  input,
-  output,
   signal,
   TemplateRef,
   viewChild,
@@ -16,7 +14,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { map } from 'rxjs';
+import { map, of, startWith, Subject, switchMap } from 'rxjs';
+import { NotaryCasesService } from '../../data-access/notary-cases.service';
 
 import { ManagementPageHeaderComponent } from '../../../../layout/management/management-page-header/management-page-header.component';
 
@@ -76,6 +75,7 @@ import {
   selector: 'app-notary-cases-page',
 
   standalone: true,
+  providers: [NotaryCasesService],
 
   imports: [
     TranslatePipe,
@@ -126,9 +126,9 @@ export class NotaryCasesPageComponent {
   // ÉTAT DE LA PAGE
   // ==========================================
 
-  readonly state = input<NotaryCasesState>({
-    status: 'unavailable',
-  });
+  private readonly caseService = inject(NotaryCasesService);
+  private readonly reload = new Subject<void>();
+  readonly state = toSignal(this.reload.pipe(startWith(undefined), switchMap(() => this.isPreview ? of<NotaryCasesState>({ status: 'unavailable' }) : this.caseService.getCases())), { initialValue: { status: 'unavailable' } as NotaryCasesState });
 
   readonly effectiveState = computed<NotaryCasesState>(() =>
     this.isPreview ? { status: 'unavailable' } : this.state(),
@@ -444,13 +444,12 @@ export class NotaryCasesPageComponent {
   // NOUVELLE TENTATIVE DE CHARGEMENT
   // ==========================================
 
-  readonly retryAvailable = input(false);
+  readonly retryAvailable = computed(() => !this.isPreview);
 
-  readonly retryRequested = output<void>();
 
   retry(): void {
     if (!this.isPreview && this.retryAvailable() && !this.isLoading()) {
-      this.retryRequested.emit();
+      this.reload.next();
     }
   }
 

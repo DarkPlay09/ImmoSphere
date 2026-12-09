@@ -3351,6 +3351,7 @@
       }
     },
     "cases": {
+      "downloadError": "Der Download ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
       "description": "Sehen Sie die Immobilienakten Ihrer Mandanten ein und greifen Sie auf vertrauliche Dokumente zu bestätigten Mandaten zu.",
       "unavailableTitle": "Daten nicht verfügbar",
       "unavailableDescription": "Akten werden angezeigt, sobald der Dienst verfügbar ist.",
@@ -3439,6 +3440,7 @@
             "propertyType": "Immobilientyp",
             "actNature": "Art der Urkunde",
             "price": "Vereinbarter Preis",
+            "listedPrice": "Angebotspreis",
             "livingArea": "Wohnfläche",
             "bedrooms": "Schlafzimmer",
             "bathrooms": "Sanitäreinrichtungen",

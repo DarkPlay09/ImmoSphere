@@ -3351,6 +3351,7 @@
       }
     },
     "cases": {
+      "downloadError": "Het downloaden is mislukt. Probeer opnieuw.",
       "description": "Bekijk de vastgoeddossiers van uw cliënten en raadpleeg vertrouwelijke documenten die aan gevalideerde mandaten zijn gekoppeld.",
       "unavailableTitle": "Gegevens niet beschikbaar",
       "unavailableDescription": "Dossiers worden weergegeven zodra de dienst beschikbaar is.",
@@ -3439,6 +3440,7 @@
             "propertyType": "Type vastgoed",
             "actNature": "Aard van de akte",
             "price": "Overeengekomen prijs",
+            "listedPrice": "Vraagprijs",
             "livingArea": "Bewoonbare oppervlakte",
             "bedrooms": "Slaapkamers",
             "bathrooms": "Sanitaire voorzieningen",

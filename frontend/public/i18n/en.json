@@ -3351,6 +3351,7 @@
       }
     },
     "cases": {
+      "downloadError": "Download failed. Please try again.",
       "description": "View your clients' property cases and access confidential documents associated with validated mandates.",
       "unavailableTitle": "Data unavailable",
       "unavailableDescription": "Cases will be displayed when the service becomes available.",
@@ -3439,6 +3440,7 @@
             "propertyType": "Property type",
             "actNature": "Type of deed",
             "price": "Agreed price",
+            "listedPrice": "Listed price",
             "livingArea": "Living area",
             "bedrooms": "Bedrooms",
             "bathrooms": "Sanitary facilities",
