@@ -985,7 +985,8 @@
       "title": "Certificat Énergétique (PEB Wallonie)",
       "certificateNumber": "Numéro de certificat : {{number}}",
       "ratingLabel": "Classe énergétique {{rating}}",
-      "specificConsumption": "Consommation spécifique"
+      "specificConsumption": "Consommation spécifique",
+      "consumptionUnavailable": "Consommation énergétique exacte non renseignée."
     },
     "agent": {
       "title": "Agent du bien",

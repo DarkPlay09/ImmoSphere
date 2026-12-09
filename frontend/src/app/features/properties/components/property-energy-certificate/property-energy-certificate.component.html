@@ -15,39 +15,117 @@
       }
     </div>
 
-    <app-peb-badge [rating]="property().peb" size="certificate" />
+    <app-peb-badge
+      [rating]="property().peb"
+      size="certificate"
+    />
   </header>
 
-  <div class="energy-certificate__scale-container">
-    <span class="energy-certificate__scale-unit">kWh/m²·an</span>
-
+  @if (canDisplayScale()) {
     <div
-      class="energy-certificate__scale"
-      role="img"
-      [attr.aria-label]="
-        'propertyDetail.energyCertificate.ratingLabel' | translate: { rating: property().peb }
+      class="energy-certificate__scale-container"
+      [class.energy-certificate__scale-container--marked]="
+        marker() !== null || classMarker() !== null
       "
     >
-      @for (step of scale; track step.label) {
-        <div
-          class="energy-certificate__scale-step"
-          [class.energy-certificate__scale-step--active]="isActive(step.rating)"
-          [style.--peb-color]="step.color"
-        >
-          <span class="energy-certificate__segment" aria-hidden="true"></span>
-          <span class="energy-certificate__scale-label">{{ step.label }}</span>
-          <span class="energy-certificate__scale-range">{{ step.range }}</span>
-        </div>
-      }
-    </div>
-  </div>
+      <span class="energy-certificate__scale-unit">
+        kWh/m²·an
+      </span>
 
-  @if (consumption() > 0) {
+      <div
+        class="energy-certificate__scale"
+        role="img"
+        [attr.aria-label]="
+          'propertyDetail.energyCertificate.ratingLabel'
+            | translate: { rating: property().peb }
+        "
+      >
+        @let activeMarker = marker();
+        @let activeClassMarker = classMarker();
+
+        @for (step of scale; track step.rating) {
+          <div
+            class="energy-certificate__scale-step"
+            [class.energy-certificate__scale-step--active]="
+              isActive(step.rating)
+            "
+            [style.--peb-color]="step.color"
+          >
+            <div
+              class="energy-certificate__segment-container"
+              [class.energy-certificate__segment-container--highlighted]="
+                activeClassMarker === step.rating
+              "
+            >
+              <span
+                class="energy-certificate__segment"
+                [style.background-color]="step.color"
+                aria-hidden="true"
+              ></span>
+
+              @if (activeMarker && activeMarker.rating === step.rating) {
+                <span
+                  class="energy-certificate__marker"
+                  [style.left.%]="activeMarker.position"
+                  aria-hidden="true"
+                >
+                  <span class="energy-certificate__marker-value">
+                    {{ consumption() }}
+                  </span>
+
+                  <span class="energy-certificate__marker-arrow"></span>
+                </span>
+              } @else if (activeClassMarker === step.rating) {
+                <span
+                  class="energy-certificate__class-marker"
+                  aria-hidden="true"
+                >
+                  <span class="energy-certificate__marker-value">
+                    {{ step.label }}
+                  </span>
+
+                  <span class="energy-certificate__class-marker-bracket"></span>
+                </span>
+              }
+            </div>
+
+            <span class="energy-certificate__scale-label">
+              {{ step.label }}
+            </span>
+
+            <span class="energy-certificate__scale-range">
+              {{ step.range }}
+            </span>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (classMarker()) {
+    <p class="energy-certificate__consumption-unavailable">
+      {{
+        'propertyDetail.energyCertificate.consumptionUnavailable'
+          | translate
+      }}
+    </p>
+  }
+
+  @if (hasConsumption()) {
     <dl class="energy-certificate__metrics">
       <div class="energy-certificate__metric">
-        <dt>{{ 'propertyDetail.energyCertificate.specificConsumption' | translate }}</dt>
+        <dt>
+          {{
+            'propertyDetail.energyCertificate.specificConsumption'
+              | translate
+          }}
+        </dt>
+
         <dd>
-          {{ 'propertyDetail.values.energyConsumption' | translate: { value: consumption() } }}
+          {{
+            'propertyDetail.values.energyConsumption'
+              | translate: { value: consumption() }
+          }}
         </dd>
       </div>
     </dl>

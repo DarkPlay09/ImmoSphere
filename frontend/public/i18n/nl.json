@@ -981,7 +981,8 @@
       "title": "Energiecertificaat (Waals PEB)",
       "certificateNumber": "Certificaatnummer: {{number}}",
       "ratingLabel": "Energieklasse {{rating}}",
-      "specificConsumption": "Specifiek energieverbruik"
+      "specificConsumption": "Specifiek energieverbruik",
+      "consumptionUnavailable": "Exact energieverbruik niet opgegeven."
     },
     "agent": {
       "title": "Makelaar van het pand",
