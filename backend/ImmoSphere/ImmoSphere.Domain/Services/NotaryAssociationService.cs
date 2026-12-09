@@ -14,6 +14,20 @@ public class NotaryAssociationService : INotaryAssociationService
         _repository = repository;
     }
 
+    public async Task<NotaryAssociationRequests> GetReceivedRequestsAsync(string identityUserId)
+    {
+        if (string.IsNullOrWhiteSpace(identityUserId))
+            throw new UnauthorizedAccessException("Session invalide.");
+
+        var requests = await _repository.GetReceivedRequestsAsync(identityUserId);
+        var counts = new NotaryAssociationRequestCounts(
+            requests.Count(r => r.Status == "pending"),
+            requests.Count(r => r.Status == "accepted"),
+            requests.Count(r => r.Status == "refused"));
+
+        return new NotaryAssociationRequests(counts, requests);
+    }
+
     public async Task<NotaryAssociationReceipt> CreateAsync(string identityUserId, string notaryId,
         int bienId, string? message)
     {

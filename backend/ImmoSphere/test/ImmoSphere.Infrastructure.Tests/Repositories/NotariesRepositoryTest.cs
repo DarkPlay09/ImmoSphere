@@ -545,6 +545,135 @@ public sealed class NotariesRepositoryTest
             statuses.Select(s => s.Libelle).ToArray());
     }
 
+    [TestMethod]
+    public async Task ReceivedRequestsOnlyReturnsOwnRequestsInReverseChronologicalOrder()
+    {
+        await using var context = await CreateAssociationContext();
+        var bien = await context.Biens.SingleAsync();
+        bien.Prix = 285000m;
+        bien.Rue = "Quai de la Meuse";
+        context.PebBiens.Add(new PebBienEntity { Id = 1, Libelle = "B" });
+        bien.PebBienId = 1;
+        context.Images.AddRange(
+            new ImageEntity { Id = 1, BienId = 18, Ordre = 2, Chemin = "second.jpg" },
+            new ImageEntity { Id = 2, BienId = 18, Ordre = 1, Chemin = "first.jpg" });
+        var client = await context.Utilisateurs.SingleAsync(u => u.Id == 1);
+        client.PhotoProfil = "avatar.jpg";
+        var now = new DateTime(2026, 12, 8, 10, 0, 0, DateTimeKind.Utc);
+        var pending = AddAssociationRequest(context, 2, NotaryAssociationStatuses.Pending, now);
+        AddProfile(context, 4, "Autre", false, "client-role", "another@example.test", hasNotaryProfile: false);
+        var accepted = AddAssociationRequest(context, 2, NotaryAssociationStatuses.Accepted, now.AddDays(-1));
+        accepted.UtilisateurId = 4;
+        var expired = AddAssociationRequest(context, 2, NotaryAssociationStatuses.Expired, now.AddDays(-3));
+        var refused = AddAssociationRequest(context, 2, NotaryAssociationStatuses.Refused, now.AddDays(-2));
+        var other = AddAssociationRequest(context, 3, NotaryAssociationStatuses.Refused, now.AddHours(1));
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+
+        var repository = new NotaryAssociationRepository(context);
+        var result = await repository.GetReceivedRequestsAsync("user-2");
+
+        CollectionAssert.AreEqual(new[] { pending.Id, accepted.Id, refused.Id, expired.Id }, result.Select(r => r.Id).ToArray());
+        Assert.AreEqual("pending", result[0].Status);
+        Assert.AreEqual("accepted", result[1].Status);
+        Assert.AreEqual("refused", result[2].Status);
+        Assert.AreEqual("expired", result[3].Status);
+        Assert.AreEqual(now, result[0].ReceivedAt);
+        Assert.AreEqual(pending.Id.ToString(), result[0].Reference);
+        Assert.AreEqual("purchase", result[0].TransactionType);
+        Assert.AreEqual("user-1", result[0].Client.Id);
+        Assert.AreEqual("Claire", result[0].Client.FirstName);
+        Assert.AreEqual("Martin", result[0].Client.LastName);
+        Assert.AreEqual("avatar.jpg", result[0].Client.AvatarUrl);
+        Assert.AreEqual("18", result[0].Property.Id);
+        Assert.AreEqual("18", result[0].Property.Reference);
+        Assert.AreEqual("Maison", result[0].Property.Title);
+        Assert.AreEqual("Liège", result[0].Property.City);
+        Assert.AreEqual("4000", result[0].Property.PostalCode);
+        Assert.AreEqual("Quai de la Meuse", result[0].Property.LocationLabel);
+        Assert.AreEqual("first.jpg", result[0].Property.ImageUrl);
+        Assert.AreEqual("B", result[0].Property.Peb);
+        Assert.AreEqual<decimal?>(285000m, result[0].Property.Price);
+        Assert.AreEqual(other.Id, (await repository.GetReceivedRequestsAsync("user-3")).Single().Id);
+    }
+
+    [TestMethod]
+    public async Task ReceivedRequestsReturnsEmptyListForNotaryWithoutRequests()
+    {
+        await using var context = await CreateAssociationContext();
+        AddAssociationRequest(context, 3, NotaryAssociationStatuses.Pending, DateTime.UtcNow);
+        await context.SaveChangesAsync();
+        Assert.AreEqual(0, (await new NotaryAssociationRepository(context)
+            .GetReceivedRequestsAsync("user-2")).Count);
+    }
+
+    [TestMethod]
+    public async Task ReceivedRequestsHidesConfidentialStreetAndHandlesMissingOptionalFields()
+    {
+        await using var context = await CreateAssociationContext();
+        var bien = await context.Biens.SingleAsync();
+        bien.Rue = "Rue privée";
+        bien.EstAdresseConfidentielle = true;
+        bien.Titre = null;
+        context.TypesTransaction.Add(new TypeTransactionEntity { Id = 2, Libelle = "Location" });
+        bien.TypeTransactionId = 2;
+        AddAssociationRequest(context, 2, NotaryAssociationStatuses.Pending, DateTime.UtcNow);
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+
+        var result = (await new NotaryAssociationRepository(context)
+            .GetReceivedRequestsAsync("user-2")).Single();
+        Assert.AreEqual("rental", result.TransactionType);
+        Assert.AreEqual("Bien #18", result.Property.Title);
+        Assert.IsNull(result.Property.LocationLabel);
+        Assert.IsNull(result.Property.Peb);
+        Assert.IsNull(result.Property.ImageUrl);
+        Assert.IsNull(result.Property.Price);
+        Assert.IsNull(result.Client.AvatarUrl);
+    }
+
+    [TestMethod]
+    [DataRow("unknown")]
+    [DataRow("user-1")]
+    public async Task ReceivedRequestsRejectsUnknownUserOrClient(string identityUserId)
+    {
+        await using var context = await CreateAssociationContext();
+        await Assert.ThrowsExactlyAsync<UnauthorizedAccessException>(() =>
+            new NotaryAssociationRepository(context).GetReceivedRequestsAsync(identityUserId));
+    }
+
+    [TestMethod]
+    public async Task ReceivedRequestsRejectsNotaryWhoseRoleWasRemoved()
+    {
+        await using var context = await CreateAssociationContext();
+        context.UserRoles.Remove(await context.UserRoles.SingleAsync(r => r.UserId == "user-2"));
+        await context.SaveChangesAsync();
+        await Assert.ThrowsExactlyAsync<UnauthorizedAccessException>(() =>
+            new NotaryAssociationRepository(context).GetReceivedRequestsAsync("user-2"));
+    }
+
+    [TestMethod]
+    public async Task ReceivedRequestsRejectsUnverifiedNotary()
+    {
+        await using var context = await CreateAssociationContext();
+        (await context.Notaries.SingleAsync(n => n.UserId == 2)).IsVerified = false;
+        await context.SaveChangesAsync();
+        await Assert.ThrowsExactlyAsync<UnauthorizedAccessException>(() =>
+            new NotaryAssociationRepository(context).GetReceivedRequestsAsync("user-2"));
+    }
+
+    private static NotaryAssociationEntity AddAssociationRequest(ApplicationDbContext context,
+        int notaryId, int status, DateTime date)
+    {
+        var request = new NotaryAssociationEntity
+        {
+            Id = Guid.NewGuid(), UtilisateurId = 1, NotaryId = notaryId, BienId = 18,
+            StatusId = status, SubmittedAtUtc = date
+        };
+        context.NotaryAssociations.Add(request);
+        return request;
+    }
+
     private static async Task<ApplicationDbContext> CreateAssociationContext()
     {
         var context = CreateContext();
@@ -553,9 +682,12 @@ public sealed class NotariesRepositoryTest
         AddProfile(context, 1, "Martin", false, "client-role", "client@example.test", hasNotaryProfile: false);
         AddProfile(context, 2, "Dubois", true, "notary-role", "notary@example.test");
         AddProfile(context, 3, "Adam", true, "notary-role", "other@example.test");
+        context.TypesBien.Add(new TypeBienEntity { Id = 1, Libelle = "Maison" });
+        context.TypesTransaction.Add(new TypeTransactionEntity { Id = 1, Libelle = "Vente" });
         context.Biens.Add(new BienEntity
         {
             Id = 18, Titre = "Maison", CodePostal = "4000", Localite = "Liège",
+            TypeBienId = 1, TypeTransactionId = 1,
             AnnonceurId = 3, StatutPublication = StatutAnnonce.Publiee
         });
         context.Favoris.Add(new FavoriEntity { UtilisateurId = 1, BienId = 18 });

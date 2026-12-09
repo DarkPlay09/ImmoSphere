@@ -52,10 +52,60 @@ public sealed class NotaryAssociationServiceTest
         Assert.AreEqual(0, repository.CallCount);
     }
 
+    [TestMethod]
+    public async Task ReceivedRequestsReturnsAllStatusesAndCountsOnlyExpectedStatuses()
+    {
+        var repository = new StubRepository
+        {
+            Requests = new[] { Summary("pending"), Summary("accepted"), Summary("pending"),
+                Summary("refused"), Summary("expired"), Summary("replaced") }
+        };
+        var result = await new NotaryAssociationService(repository).GetReceivedRequestsAsync("notary");
+
+        Assert.AreEqual("notary", repository.UserId);
+        Assert.AreEqual(1, repository.CallCount);
+        Assert.AreEqual(new NotaryAssociationRequestCounts(2, 1, 1), result.Counts);
+        CollectionAssert.AreEqual(repository.Requests.ToArray(), result.Requests.ToArray());
+    }
+
+    [TestMethod]
+    public async Task ReceivedRequestsReturnsZeroCountsForEmptyList()
+    {
+        var result = await new NotaryAssociationService(new StubRepository())
+            .GetReceivedRequestsAsync("notary");
+        Assert.AreEqual(new NotaryAssociationRequestCounts(0, 0, 0), result.Counts);
+        Assert.AreEqual(0, result.Requests.Count);
+    }
+
+    [TestMethod]
+    [DataRow("")]
+    [DataRow("   ")]
+    public async Task ReceivedRequestsRejectsMissingSession(string identityUserId)
+    {
+        var repository = new StubRepository();
+        await Assert.ThrowsExactlyAsync<UnauthorizedAccessException>(() =>
+            new NotaryAssociationService(repository).GetReceivedRequestsAsync(identityUserId));
+        Assert.AreEqual(0, repository.CallCount);
+    }
+
+    private static NotaryAssociationRequestSummary Summary(string status) => new(
+        Guid.NewGuid(), "reference", status, "purchase", new DateTime(2026, 12, 8, 10, 0, 0, DateTimeKind.Utc),
+        new NotaryAssociationClient("client", "Loick", "Carlier", null),
+        new NotaryAssociationProperty("18", "Maison", "Liège", "4000", null, null, 285000m, "18", "B"));
+
     private sealed class StubRepository : INotaryAssociationRepository
     {
         public string? Message { get; private set; }
         public int CallCount { get; private set; }
+        public string? UserId { get; private set; }
+        public IReadOnlyList<NotaryAssociationRequestSummary> Requests { get; init; } = [];
+
+        public Task<IReadOnlyList<NotaryAssociationRequestSummary>> GetReceivedRequestsAsync(string identityUserId)
+        {
+            CallCount++;
+            UserId = identityUserId;
+            return Task.FromResult(Requests);
+        }
 
         public Task<NotaryAssociationReceipt> CreateAsync(string identityUserId, string notaryId,
             int bienId, string? message)

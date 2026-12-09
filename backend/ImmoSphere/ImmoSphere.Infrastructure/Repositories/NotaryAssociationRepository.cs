@@ -3,6 +3,7 @@ using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Core.Notaries;
 using ImmoSphere.Domain.Exceptions.Notaries;
 using ImmoSphere.Domain.Repository;
+using ImmoSphere.Infrastructure.Identity;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Configurations;
 using ImmoSphere.Infrastructure.Persistence.Entities;
@@ -18,6 +19,70 @@ public class NotaryAssociationRepository : INotaryAssociationRepository
     public NotaryAssociationRepository(ApplicationDbContext context)
     {
         _context = context;
+    }
+
+    public async Task<IReadOnlyList<NotaryAssociationRequestSummary>> GetReceivedRequestsAsync(
+        string identityUserId)
+    {
+        // L'identifiant du compte connecté est différent de la clé primaire du notaire.
+        var notaryId = await _context.Notaries.AsNoTracking()
+            .Where(n => n.User.IdentityUserId == identityUserId
+                && n.IsVerified
+                && _context.UserRoles.Any(ur => ur.UserId == identityUserId
+                    && _context.Roles.Any(r => r.Id == ur.RoleId && r.Name == RoleNames.Notaire)))
+            .Select(n => (int?)n.UserId)
+            .SingleOrDefaultAsync();
+
+        if (notaryId is null)
+            throw new UnauthorizedAccessException("Aucun profil notaire associé à ce compte.");
+
+        // Ne récupérer que les informations nécessaires aux cartes de demandes.
+        var requests = await _context.NotaryAssociations.AsNoTracking()
+            .Where(r => r.NotaryId == notaryId.Value)
+            .OrderByDescending(r => r.SubmittedAtUtc)
+            .ThenBy(r => r.Id)
+            .Select(r => new
+            {
+                r.Id,
+                r.StatusId,
+                r.SubmittedAtUtc,
+                ClientId = r.Utilisateur.IdentityUserId,
+                r.Utilisateur.Prenom,
+                r.Utilisateur.Nom,
+                r.Utilisateur.PhotoProfil,
+                r.BienId,
+                r.Bien.Titre,
+                r.Bien.Localite,
+                r.Bien.CodePostal,
+                LocationLabel = r.Bien.EstAdresseConfidentielle == true
+                    || r.Bien.StatutPublication != StatutAnnonce.Publiee ? null : r.Bien.Rue,
+                r.Bien.Prix,
+                Peb = r.Bien.PebBien == null ? null : r.Bien.PebBien.Libelle,
+                Transaction = r.Bien.TypeTransaction.Libelle,
+                ImageUrl = r.Bien.Images.OrderBy(i => i.Ordre).ThenBy(i => i.Id)
+                    .Select(i => i.Chemin).FirstOrDefault()
+            })
+            .ToListAsync();
+
+        return requests.Select(r =>
+        {
+            var bienId = r.BienId.ToString(CultureInfo.InvariantCulture);
+            return new NotaryAssociationRequestSummary(
+                r.Id, r.Id.ToString(), r.StatusId switch
+                {
+                    NotaryAssociationStatuses.Pending => "pending",
+                    NotaryAssociationStatuses.Accepted => "accepted",
+                    NotaryAssociationStatuses.Refused => "refused",
+                    NotaryAssociationStatuses.Expired => "expired",
+                    _ => throw new InvalidOperationException("Statut d’association inconnu.")
+                },
+                r.Transaction.Contains("Location", StringComparison.OrdinalIgnoreCase) ? "rental" : "purchase", r.SubmittedAtUtc,
+                new NotaryAssociationClient(r.ClientId, r.Prenom, r.Nom, r.PhotoProfil),
+                new NotaryAssociationProperty(bienId,
+                    string.IsNullOrWhiteSpace(r.Titre) ? $"Bien #{bienId}" : r.Titre,
+                    r.Localite ?? string.Empty, r.CodePostal, r.LocationLabel,
+                    r.ImageUrl, r.Prix, bienId, r.Peb));
+        }).ToList();
     }
 
     public async Task<NotaryAssociationReceipt> CreateAsync(string identityUserId, string notaryId,
