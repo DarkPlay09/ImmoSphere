@@ -11,11 +11,14 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { concatMap, finalize, forkJoin, from, toArray } from 'rxjs';
+import { catchError, concatMap, finalize, forkJoin, from, of, toArray } from 'rxjs';
 
+import { AccountSubscriptionStatus } from '../../../agency-management/models/agency-subscription.model';
+import { PersonalSubscriptionService } from '../../../profile/data-access/personal-subscription.service';
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
+import { aiLockGuidanceForRole } from '../../data-access/advertisement-quota';
 import { PhotoEditorComponent } from '../../components/photo-editor/photo-editor.component';
 import {
   PropertyDraftDetail,
@@ -33,7 +36,7 @@ const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 @Component({
   selector: 'app-publish-property-presentation',
   standalone: true,
-  imports: [ReactiveFormsModule, TranslatePipe, PhotoEditorComponent],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, PhotoEditorComponent],
   templateUrl: './presentation.component.html',
   styleUrl: './presentation.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,6 +48,7 @@ export class PresentationComponent implements OnInit {
   private readonly publishApi = inject(PublishPropertyApiService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
+  private readonly subscriptionStatusApi = inject(PersonalSubscriptionService, { optional: true });
 
   readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
   readonly maxPhotos = MAX_PHOTOS;
@@ -67,6 +71,20 @@ export class PresentationComponent implements OnInit {
   private readonly draft = signal<PropertyDraftDetail | null>(null);
   private draftId: number | null = null;
   readonly canEditPhotos = computed(() => this.draft()?.statutPublication === 'Brouillon');
+  /** Vrai si le compte dispose d'un abonnement Premium actif autorisant la retouche IA (A4). */
+  readonly aiPhotoEditingAllowed = signal(true);
+  readonly aiLockBannerVisible = signal(false);
+  private readonly subscriptionStatus = signal<AccountSubscriptionStatus | null>(null);
+  readonly aiLockGuidance = computed(() => {
+    const status = this.subscriptionStatus();
+    if (status?.isAgencyManager) {
+      return aiLockGuidanceForRole('Agent gestionnaire');
+    }
+    if (status?.isAgencyMember) {
+      return aiLockGuidanceForRole('Agent immobilier');
+    }
+    return aiLockGuidanceForRole('Client');
+  });
   readonly photoEditor = signal<{
     bienId: number;
     photo: PropertyDraftPhoto;
@@ -94,6 +112,8 @@ export class PresentationComponent implements OnInit {
     this.loading.set(true);
     this.loadError.set(false);
 
+    this.loadSubscriptionStatus();
+
     forkJoin({
       draft: this.publishApi.getDraft(id),
       photos: this.publishApi.getPhotos(id),
@@ -117,14 +137,38 @@ export class PresentationComponent implements OnInit {
       });
   }
 
+  private loadSubscriptionStatus(): void {
+    if (!this.subscriptionStatusApi) {
+      return;
+    }
+    this.subscriptionStatusApi
+      .getAccountStatus()
+      .pipe(
+        catchError(() => of(null)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((status) => {
+        if (status !== null) {
+          this.subscriptionStatus.set(status);
+          this.aiPhotoEditingAllowed.set(status.features.aiImageEditing);
+        }
+      });
+  }
+
   photoUrl(photo: PropertyDraftPhoto): string {
     return resolveApiImageUrl(photo.chemin) ?? '';
   }
 
   openPhotoEditor(photo: PropertyDraftPhoto, trigger: HTMLButtonElement): void {
-    if (this.draftId !== null && this.canEditPhotos()) {
-      this.photoEditor.set({ bienId: this.draftId, photo, trigger });
+    if (this.draftId === null || !this.canEditPhotos()) {
+      return;
     }
+    if (!this.aiPhotoEditingAllowed()) {
+      this.aiLockBannerVisible.set(true);
+      return;
+    }
+    this.aiLockBannerVisible.set(false);
+    this.photoEditor.set({ bienId: this.draftId, photo, trigger });
   }
 
   closePhotoEditor(): void {

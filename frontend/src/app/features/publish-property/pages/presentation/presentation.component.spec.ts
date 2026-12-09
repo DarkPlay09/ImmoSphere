@@ -1,9 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
+import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of, Subject } from 'rxjs';
 
+import { PersonalSubscriptionService } from '../../../profile/data-access/personal-subscription.service';
 import { PhotoEditorComponent } from '../../components/photo-editor/photo-editor.component';
 import type { PhotoEditStatus } from '../../data-access/property-photo-edit.model';
 import { PublishPropertyApiService } from '../../data-access/publish-property-api.service';
@@ -234,6 +235,50 @@ describe('PresentationComponent', () => {
     component.deleteTour(9);
     expect(publishApi.deleteTour).toHaveBeenCalledWith(42, 9);
     expect(component.tours()).toHaveLength(1);
+  });
+
+  it('verrouille la retouche photo IA pour un compte gratuit et affiche le renvoi vers l’abonnement', async () => {
+    TestBed.resetTestingModule();
+    await TestBed.configureTestingModule({
+      imports: [PresentationComponent],
+      providers: [
+        provideRouter([]),
+        provideTranslateService(),
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ id: '42' }) } },
+        },
+        { provide: PublishPropertyApiService, useValue: publishApi },
+        {
+          provide: PersonalSubscriptionService,
+          useValue: {
+            getAccountStatus: () =>
+              of({
+                isPremium: false,
+                planName: null,
+                features: { unlimitedListings: false, aiImageEditing: false, virtualTour360: true },
+                isAgencyMember: false,
+                isAgencyManager: false,
+              }),
+          },
+        },
+      ],
+    }).compileComponents();
+
+    const freeFixture = TestBed.createComponent(PresentationComponent);
+    freeFixture.detectChanges();
+
+    const editButton = freeFixture.debugElement.query(By.css('.icon-action--edit'));
+    expect(editButton.nativeElement.classList.contains('icon-action--locked')).toBe(true);
+    editButton.nativeElement.click();
+    freeFixture.detectChanges();
+
+    expect(freeFixture.componentInstance.photoEditor()).toBeNull();
+    expect(freeFixture.componentInstance.aiLockBannerVisible()).toBe(true);
+    expect(freeFixture.nativeElement.textContent).toContain('publishProperty.photoEditor.premiumLockedOwner');
+    expect(freeFixture.nativeElement.querySelector('.premium-lock-notice__link')?.getAttribute('href')).toContain(
+      '/account/subscription',
+    );
   });
 
   it('revient aux caractéristiques avec le même brouillon', () => {

@@ -7,7 +7,7 @@ import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
 import { ModalComponent } from '../../../../shared/ui/modal/modal.component';
-import { AgencySubscriptionService } from '../../data-access/agency-subscription.service';
+import { SUBSCRIPTION_API } from '../../data-access/agency-subscription.service';
 import { loadErrorKey } from '../../forms/agency-api-errors';
 import { AgencyAvailablePlan, AgencyPlansCatalogue } from '../../models/agency-subscription.model';
 import { formatPrice, isPlanSubscribable } from '../../pages/agency-subscription/agency-subscription-checkout';
@@ -36,13 +36,14 @@ interface PlanCardView {
   canSubscribe: boolean;
   duration: TranslatedText;
   limitKey: string;
-  listingLimit: number;
+  listingLimit: number | null;
+  aiImageEditing: boolean;
+  virtualTour360: boolean;
 }
 
 /**
- * Fenêtre « Consulter les formules » (UC24) : liste les formules disponibles en base avec leur prix, dans le même
- * style que la modale de l'UC27 (pas d'écran dédié dans la maquette Figma). Sans abonnement actif, chaque formule
- * souscriptible propose « Souscrire » (US 24.2) ; le changement de formule reste hors périmètre.
+ * Fenêtre « Consulter les formules » (UC24) : présente la formule unique Premium (10 €/mois, annonces illimitées,
+ * modification d'images par IA, visites 360° gratuites pour tous) et rappelle les limites du compte gratuit.
  */
 @Component({
   selector: 'app-agency-subscription-plans-dialog',
@@ -53,10 +54,10 @@ interface PlanCardView {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AgencySubscriptionPlansDialogComponent {
-  private readonly api = inject(AgencySubscriptionService);
+  private readonly api = inject(SUBSCRIPTION_API);
   private readonly translate = inject(TranslateService);
 
-  /** Vrai si l'agence n'a aucun abonnement actif : la souscription est alors proposée. */
+  /** Vrai si le compte n'a aucun abonnement actif : la souscription est alors proposée. */
   readonly subscriptionAllowed = input(false);
 
   readonly closed = output<void>();
@@ -78,6 +79,8 @@ export class AgencySubscriptionPlansDialogComponent {
       duration: planDurationText(plan.durationDays),
       limitKey: planLimitKey(plan.listingLimit),
       listingLimit: plan.listingLimit,
+      aiImageEditing: plan.features?.aiImageEditing ?? true,
+      virtualTour360: plan.features?.virtualTour360 ?? true,
     }));
   });
 

@@ -8,6 +8,7 @@ import { AgencySubscription, AgencySubscriptionPlan } from '../../models/agency-
 export const SUBSCRIPTION_KEYS = 'agencyManagement.subscription';
 
 const PERCENT = 100;
+const MONTHLY_DURATION_DAYS = 30;
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const CANCEL_CONFLICT_CODES = new Set(['SUBSCRIPTION_ALREADY_CANCELLED', 'NO_ACTIVE_SUBSCRIPTION']);
 
@@ -34,6 +35,11 @@ export function commitmentText(plan: AgencySubscriptionPlan, language: string | 
   if (plan.durationDays === null) {
     return since ? { key: `${SUBSCRIPTION_KEYS}.plan.since`, params: { date: since } } : { key: `${SUBSCRIPTION_KEYS}.plan.noDuration` };
   }
+  if (plan.durationDays === MONTHLY_DURATION_DAYS) {
+    return since
+      ? { key: `${SUBSCRIPTION_KEYS}.plan.monthlySince`, params: { date: since } }
+      : { key: `${SUBSCRIPTION_KEYS}.plan.monthly` };
+  }
   const key = pluralKey(`${SUBSCRIPTION_KEYS}.plan.duration`, plan.durationDays);
   return since
     ? { key: `${key}Since`, params: { count: plan.durationDays, date: since } }
@@ -45,11 +51,17 @@ export function planDurationText(durationDays: number | null): TranslatedText {
   if (durationDays === null) {
     return { key: `${SUBSCRIPTION_KEYS}.plan.noDuration` };
   }
+  if (durationDays === MONTHLY_DURATION_DAYS) {
+    return { key: `${SUBSCRIPTION_KEYS}.plan.monthly` };
+  }
   return { key: pluralKey(`${SUBSCRIPTION_KEYS}.plan.duration`, durationDays), params: { count: durationDays } };
 }
 
-/** Limite d'annonces d'une formule dans le catalogue des formules disponibles. */
-export function planLimitKey(listingLimit: number): string {
+/** Limite d'annonces d'une formule dans le catalogue des formules disponibles (`null` = illimité). */
+export function planLimitKey(listingLimit: number | null): string {
+  if (listingLimit === null) {
+    return `${SUBSCRIPTION_KEYS}.plansDialog.listingLimitUnlimited`;
+  }
   return pluralKey(`${SUBSCRIPTION_KEYS}.plansDialog.listingLimit`, listingLimit);
 }
 
@@ -84,21 +96,21 @@ export function isCancelConflict(error: unknown): boolean {
 }
 
 /**
- * Position des annonces publiées par rapport à la limite (I2) : `full` quand plus aucune publication n'est permise,
- * `over` quand la limite est dépassée (formule plus petite choisie alors que des annonces étaient en ligne).
+ * Position des annonces publiées par rapport à la limite : `full` quand plus aucune publication n'est permise,
+ * `over` quand la limite est dépassée (retour en gratuit avec plus de 2 annonces déjà publiées).
  */
 export type ListingQuotaState = 'ok' | 'full' | 'over';
 
-export function listingQuotaState(publishedListingsCount: number, listingLimit: number): ListingQuotaState {
-  if (listingLimit <= 0 || publishedListingsCount < listingLimit) {
+export function listingQuotaState(publishedListingsCount: number, listingLimit: number | null): ListingQuotaState {
+  if (listingLimit === null || listingLimit <= 0 || publishedListingsCount < listingLimit) {
     return 'ok';
   }
   return publishedListingsCount === listingLimit ? 'full' : 'over';
 }
 
-/** Part de la limite d'annonces utilisée, de 0 à 100 (barre de progression). */
+/** Part de la limite d'annonces utilisée, de 0 à 100 (barre de progression) ; 0 si illimité. */
 export function usagePercent({ publishedListingsCount, listingLimit }: AgencySubscription): number {
-  if (listingLimit <= 0) {
+  if (listingLimit === null || listingLimit <= 0) {
     return 0;
   }
   return Math.min(PERCENT, Math.round((publishedListingsCount / listingLimit) * PERCENT));

@@ -28,12 +28,12 @@ public sealed class AbonnementAgenceRepository : IAbonnementAgenceRepository
     public Task<SouscriptionAgence?> FindSouscriptionResilieeAsync(int agenceId, DateOnly date, CancellationToken cancellationToken) =>
         FindSouscriptionAsync(agenceId, RegleAbonnementAgence.StatutAnnule, StatutSouscriptionAgence.Resilie, date, cancellationToken);
 
-    /// <summary>Annonces publiées : même règle que le reste du site (statut « publiée »), annonceur membre de l'agence.</summary>
+    /// <summary>Annonces publiées actives (brouillons, biens vendus/loués et archivés exclus), annonceur membre de l'agence.</summary>
     public async Task<CapacitesAgence> GetCapacitesAsync(int agenceId, CancellationToken cancellationToken)
     {
-        int annoncesPubliees = await _db.Biens
-            .AsNoTracking()
-            .CountAsync(b => b.StatutPublication == StatutAnnonce.Publiee && b.Annonceur.AgenceId == agenceId, cancellationToken);
+        int annoncesPubliees = await AnnoncesActivesQuotaQuery
+            .AnnoncesPublieesActives(_db.Biens.AsNoTracking())
+            .CountAsync(b => b.Annonceur.AgenceId == agenceId, cancellationToken);
 
         int agents = await AgentsAgenceQuery.Agents(_db, agenceId).AsNoTracking().CountAsync(cancellationToken);
 

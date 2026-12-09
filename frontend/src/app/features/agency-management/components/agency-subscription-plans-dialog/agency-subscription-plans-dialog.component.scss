@@ -171,6 +171,31 @@ $card-border: #e7e1ee;
     background: form.$field-background;
   }
 
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__feature {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  &__feature-icon {
+    flex-shrink: 0;
+    color: form.$primary;
+    font-size: 18px;
+  }
+
   &__note {
     display: flex;
     gap: 8px;

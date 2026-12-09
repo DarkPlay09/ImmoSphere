@@ -24,9 +24,9 @@ import {
 const PLAN: AgencySubscriptionPlan = {
   status: 'ACTIVE',
   planName: 'Premium',
-  durationDays: 365,
+  durationDays: 30,
   startDate: '2026-01-15',
-  endDate: '2027-01-15',
+  endDate: '2026-02-15',
 };
 
 const CANCELLED_PLAN: AgencySubscriptionPlan = {
@@ -36,20 +36,29 @@ const CANCELLED_PLAN: AgencySubscriptionPlan = {
 
 const SUBSCRIPTION: AgencySubscription = {
   subscription: PLAN,
-  listingLimit: 50,
+  listingLimit: null,
   publishedListingsCount: 6,
   agentsCount: 3,
+  features: { unlimitedListings: true, aiImageEditing: true, virtualTour360: true },
 };
 
 const CANCELLED_SUBSCRIPTION: AgencySubscription = {
   ...SUBSCRIPTION,
   subscription: CANCELLED_PLAN,
-  listingLimit: 20,
+  listingLimit: 2,
+  features: { unlimitedListings: false, aiImageEditing: false, virtualTour360: true },
 };
 
 const AVAILABLE_PLANS: AgencyAvailablePlan[] = [
-  { id: 1, name: 'Découverte (démo)', durationDays: 30, listingLimit: 5, isCurrent: false, price: 0 },
-  { id: 2, name: 'Premium', durationDays: 365, listingLimit: 50, isCurrent: true, price: 19.99 },
+  {
+    id: 2,
+    name: 'Premium',
+    durationDays: 30,
+    listingLimit: null,
+    isCurrent: true,
+    price: 10,
+    features: { unlimitedListings: true, aiImageEditing: true, virtualTour360: true },
+  },
 ];
 
 const CATALOGUE: AgencyPlansCatalogue = { plans: AVAILABLE_PLANS, paymentSimulationEnabled: true };
@@ -88,27 +97,28 @@ describe('AgencySubscriptionPageComponent', () => {
     expect(element().querySelector('.agency-subscription__plan-name')?.textContent).toContain('Premium');
     expect(element().querySelector('.agency-subscription__status')).not.toBeNull();
     expect(element().querySelectorAll('.agency-subscription__fact').length).toBe(2);
-    expect(element().textContent).toContain('agencyManagement.subscription.plan.durationSince');
+    expect(element().textContent).toContain('agencyManagement.subscription.plan.monthlySince');
     expect(element().textContent).toContain('agencyManagement.subscription.plan.endsOn');
   });
 
-  it('affiche les annonces publiées par rapport à la limite et le nombre d’agents', async () => {
+  it('affiche les annonces illimitées en Premium, les agents et les services inclus', async () => {
     await render();
-    const progress = element().querySelector<HTMLElement>('[role="progressbar"]')!;
 
-    expect(progress.getAttribute('aria-valuenow')).toBe('6');
-    expect(progress.getAttribute('aria-valuemax')).toBe('50');
-    expect(progress.querySelector<HTMLElement>('.subscription-capacities__progress-fill')!.style.width).toBe('12%');
-    expect(element().querySelectorAll('.subscription-capacities__card').length).toBe(2);
+    expect(element().querySelector('[role="progressbar"]')).toBeNull();
+    expect(element().textContent).toContain('agencyManagement.subscription.listings.unlimited');
+    expect(element().querySelectorAll('.subscription-capacities__card').length).toBe(3);
     expect(element().textContent).toContain('agencyManagement.subscription.team.value');
+    expect(element().textContent).toContain('agencyManagement.subscription.services.aiIncluded');
+    expect(element().textContent).toContain('agencyManagement.subscription.services.virtualTourFree');
   });
 
-  it('signale une limite dépassée : barre pleine en alerte, valeur bornée et message explicatif (I2)', async () => {
-    api.getSubscription.mockReturnValue(of({ ...SUBSCRIPTION, publishedListingsCount: 7, listingLimit: 5 }));
+  it('signale une limite dépassée en gratuit : barre pleine en alerte, valeur bornée et message explicatif', async () => {
+    api.getSubscription.mockReturnValue(of({ ...CANCELLED_SUBSCRIPTION, publishedListingsCount: 4, listingLimit: 2 }));
     await render();
     const progress = element().querySelector<HTMLElement>('[role="progressbar"]')!;
 
-    expect(progress.getAttribute('aria-valuenow')).toBe('5');
+    expect(progress.getAttribute('aria-valuenow')).toBe('2');
+    expect(progress.getAttribute('aria-valuemax')).toBe('2');
     expect(progress.querySelector('.subscription-capacities__progress-fill--over')).not.toBeNull();
     expect(element().querySelector('.subscription-capacities__quota-message--over')?.textContent).toContain(
       'agencyManagement.subscription.listings.over',
@@ -144,7 +154,7 @@ describe('AgencySubscriptionPageComponent', () => {
     expect(element().querySelector('.agency-subscription__plan-action')).toBeNull();
   });
 
-  it('ouvre le catalogue des formules et repère la formule actuelle', async () => {
+  it('ouvre le catalogue avec la formule unique Premium et ses services inclus', async () => {
     await render();
     const plansButton = element().querySelector<HTMLButtonElement>('.agency-subscription__actions > button')!;
     plansButton.click();
@@ -152,8 +162,11 @@ describe('AgencySubscriptionPageComponent', () => {
 
     expect(api.getPlans).toHaveBeenCalledTimes(1);
     const cards = element().querySelectorAll('.plans-dialog__card');
-    expect(cards.length).toBe(2);
+    expect(cards.length).toBe(1);
     expect(element().querySelector('.plans-dialog__card--current')?.textContent).toContain('Premium');
+    expect(element().textContent).toContain('agencyManagement.subscription.plansDialog.features.unlimitedListings');
+    expect(element().textContent).toContain('agencyManagement.subscription.plansDialog.features.aiImageEditing');
+    expect(element().textContent).toContain('agencyManagement.subscription.plansDialog.features.virtualTour360Free');
     expect(element().querySelector('.plans-dialog__badge')).not.toBeNull();
   });
 
@@ -184,7 +197,7 @@ describe('AgencySubscriptionPageComponent', () => {
     expect(element().querySelector('.agency-subscription__status--cancelled')).not.toBeNull();
     expect(element().textContent).toContain('agencyManagement.subscription.plan.statusCancelled');
     expect(element().textContent).toContain('agencyManagement.subscription.plan.cancelledEndsOn');
-    expect(element().querySelector('[role="progressbar"]')?.getAttribute('aria-valuemax')).toBe('20');
+    expect(element().querySelector('[role="progressbar"]')?.getAttribute('aria-valuemax')).toBe('2');
     expect(element().textContent).toContain('agencyManagement.subscription.cancelSuccess.title');
   });
 
@@ -208,31 +221,31 @@ describe('AgencySubscriptionPageComponent', () => {
     expect(api.getSubscription).toHaveBeenCalledTimes(2);
   });
 
-  it('indique l’absence de formule active sans masquer les capacités', async () => {
-    api.getSubscription.mockReturnValue(of({ ...SUBSCRIPTION, subscription: null, listingLimit: 10 }));
+  it('indique l’absence de formule active avec la limite gratuite de 2 annonces', async () => {
+    api.getSubscription.mockReturnValue(of({ ...CANCELLED_SUBSCRIPTION, subscription: null, publishedListingsCount: 1, listingLimit: 2 }));
 
     await render();
 
     expect(element().textContent).toContain('agencyManagement.subscription.noPlan.title');
     expect(element().querySelector('.agency-subscription__status')).toBeNull();
-    expect(element().querySelector('[role="progressbar"]')?.getAttribute('aria-valuemax')).toBe('10');
+    expect(element().querySelector('[role="progressbar"]')?.getAttribute('aria-valuemax')).toBe('2');
   });
 
-  it('sans abonnement actif, propose « Souscrire » puis ouvre le parcours de la formule choisie', async () => {
-    api.getSubscription.mockReturnValue(of({ ...SUBSCRIPTION, subscription: null, listingLimit: 20 }));
+  it('sans abonnement actif, propose « Souscrire » puis ouvre le parcours de la formule Premium', async () => {
+    api.getSubscription.mockReturnValue(of({ ...CANCELLED_SUBSCRIPTION, subscription: null, listingLimit: 2 }));
     api.getPlans.mockReturnValue(of({ ...CATALOGUE, plans: AVAILABLE_PLANS.map((plan) => ({ ...plan, isCurrent: false })) }));
     await render();
 
     element().querySelector<HTMLButtonElement>('.agency-subscription__subscribe')!.click();
     await render();
     const subscribeButtons = element().querySelectorAll<HTMLButtonElement>('.plans-dialog__subscribe');
-    expect(subscribeButtons.length).toBe(2);
+    expect(subscribeButtons.length).toBe(1);
 
-    subscribeButtons[1].click();
+    subscribeButtons[0].click();
     await render();
 
     expect(fixture.componentInstance.plansDialogOpen()).toBe(false);
-    expect(fixture.componentInstance.checkout()).toEqual({ mode: 'subscribe', plan: { ...AVAILABLE_PLANS[1], isCurrent: false }, paymentSimulationEnabled: true });
+    expect(fixture.componentInstance.checkout()).toEqual({ mode: 'subscribe', plan: { ...AVAILABLE_PLANS[0], isCurrent: false }, paymentSimulationEnabled: true });
     expect(element().querySelector('app-agency-subscription-checkout-dialog .subscription-summary')).not.toBeNull();
   });
 
@@ -300,8 +313,8 @@ describe('agency-subscription-view', () => {
 
   it('décrit l’engagement selon la durée et la date de début renseignées', () => {
     expect(commitmentText(PLAN, 'fr')).toEqual({
-      key: 'agencyManagement.subscription.plan.durationSince',
-      params: { count: 365, date: '15 janvier 2026' },
+      key: 'agencyManagement.subscription.plan.monthlySince',
+      params: { date: '15 janvier 2026' },
     });
     expect(commitmentText({ ...PLAN, durationDays: 1, startDate: null }, 'fr')).toEqual({
       key: 'agencyManagement.subscription.plan.durationOne',
@@ -316,12 +329,12 @@ describe('agency-subscription-view', () => {
   it('décrit le renouvellement selon le statut actif ou résilié', () => {
     expect(renewalText(PLAN, 'fr')).toEqual({
       key: 'agencyManagement.subscription.plan.endsOn',
-      params: { date: '15 janvier 2027' },
+      params: { date: '15 février 2026' },
     });
     expect(renewalText({ ...PLAN, endDate: null }, 'fr').key).toBe('agencyManagement.subscription.plan.noEnd');
     expect(renewalText(CANCELLED_PLAN, 'fr')).toEqual({
       key: 'agencyManagement.subscription.plan.cancelledEndsOn',
-      params: { date: '15 janvier 2027' },
+      params: { date: '15 février 2026' },
     });
     expect(renewalText({ ...CANCELLED_PLAN, endDate: null }, 'fr').key).toBe(
       'agencyManagement.subscription.plan.cancelledNoEnd',
@@ -330,8 +343,7 @@ describe('agency-subscription-view', () => {
 
   it('traduit la durée d’une formule et les erreurs de résiliation', () => {
     expect(planDurationText(30)).toEqual({
-      key: 'agencyManagement.subscription.plan.duration',
-      params: { count: 30 },
+      key: 'agencyManagement.subscription.plan.monthly',
     });
     expect(planDurationText(null).key).toBe('agencyManagement.subscription.plan.noDuration');
     expect(
@@ -343,15 +355,15 @@ describe('agency-subscription-view', () => {
   });
 
   it('situe les annonces publiées par rapport à la limite', () => {
-    expect(listingQuotaState(4, 5)).toBe('ok');
-    expect(listingQuotaState(5, 5)).toBe('full');
-    expect(listingQuotaState(7, 5)).toBe('over');
-    expect(listingQuotaState(3, 0)).toBe('ok');
+    expect(listingQuotaState(1, 2)).toBe('ok');
+    expect(listingQuotaState(2, 2)).toBe('full');
+    expect(listingQuotaState(4, 2)).toBe('over');
+    expect(listingQuotaState(10, null)).toBe('ok');
   });
 
   it('borne la part utilisée de la limite entre 0 et 100', () => {
-    expect(usagePercent(SUBSCRIPTION)).toBe(12);
-    expect(usagePercent({ ...SUBSCRIPTION, publishedListingsCount: 80 })).toBe(100);
-    expect(usagePercent({ ...SUBSCRIPTION, listingLimit: 0 })).toBe(0);
+    expect(usagePercent({ ...CANCELLED_SUBSCRIPTION, publishedListingsCount: 1, listingLimit: 2 })).toBe(50);
+    expect(usagePercent({ ...CANCELLED_SUBSCRIPTION, publishedListingsCount: 8, listingLimit: 2 })).toBe(100);
+    expect(usagePercent({ ...SUBSCRIPTION, listingLimit: null })).toBe(0);
   });
 });

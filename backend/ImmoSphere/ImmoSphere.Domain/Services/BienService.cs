@@ -59,12 +59,13 @@ public class BienService : IBienService
                 StatutCreationBrouillonBien.UtilisateurIntrouvable);
         }
 
-        int limit = ResolveAdvertisementLimit(quota.EstMembreAgence, quota.NomAbonnementActif);
-        if (quota.NombreAnnoncesActives >= limit)
+        int? limit = ResolveAdvertisementLimit(quota.EstMembreAgence, quota.NomAbonnementActif);
+        if (limit is int max && quota.NombreAnnoncesActives >= max)
         {
             return new ResultatCreationBrouillonBien(
                 StatutCreationBrouillonBien.QuotaAtteint,
-                Limite: limit);
+                Limite: max,
+                NombreActuel: quota.NombreAnnoncesActives);
         }
 
         return await _repository.CreateDraftAsync(
@@ -74,17 +75,15 @@ public class BienService : IBienService
             cancellationToken);
     }
 
-    /// <summary>Limite du particulier, ou celle de la formule de l'agence (même règle que la page Abonnement).</summary>
-    private int ResolveAdvertisementLimit(bool isAgencyMember, string? subscriptionName) =>
-        isAgencyMember
-            ? RegleAbonnementAgence.LimiteAnnonces(_configuration, subscriptionName)
-            : Math.Max(1, _configuration.LimiteParticulier);
+    /// <summary>Limite du compte (agence ou particulier) ; <c>null</c> lorsque la formule Premium est active.</summary>
+    private int? ResolveAdvertisementLimit(bool isAgencyMember, string? subscriptionName) =>
+        RegleAbonnementAgence.LimiteAnnoncesCompte(_configuration, isAgencyMember, subscriptionName);
 
     /// <summary>
-    /// Limite atteinte ou dépassée à la publication (I2) ; <c>null</c> si une annonce de plus est permise. Une
-    /// agence passée à une formule plus petite garde ses annonces en ligne, mais n'en publie plus de nouvelles.
+    /// Limite atteinte ou dépassée à la publication ; <c>null</c> si une annonce de plus est permise. Un compte
+    /// revenu en gratuit garde ses annonces déjà en ligne, mais n'en publie plus de nouvelles au-delà de la limite.
     /// </summary>
-    private async Task<int?> FindReachedPublicationLimitAsync(
+    private async Task<(int Limite, int Actuel)?> FindReachedPublicationLimitAsync(
         string identityUserId,
         CancellationToken cancellationToken)
     {
@@ -97,8 +96,10 @@ public class BienService : IBienService
             return null;
         }
 
-        int limit = ResolveAdvertisementLimit(quota.EstMembreAgence, quota.NomAbonnementActif);
-        return quota.NombreAnnoncesPubliees >= limit ? limit : null;
+        int? limit = ResolveAdvertisementLimit(quota.EstMembreAgence, quota.NomAbonnementActif);
+        return limit is int max && quota.NombreAnnoncesPubliees >= max
+            ? (max, quota.NombreAnnoncesPubliees)
+            : null;
     }
 
     public Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
@@ -273,9 +274,12 @@ public class BienService : IBienService
                 completeness.ChampsManquants);
         }
 
-        if (await FindReachedPublicationLimitAsync(identityUserId, cancellationToken) is int limit)
+        if (await FindReachedPublicationLimitAsync(identityUserId, cancellationToken) is { } quotaAtteint)
         {
-            return new ResultatPublicationAnnonce(StatutPublicationAnnonce.QuotaAtteint, Limite: limit);
+            return new ResultatPublicationAnnonce(
+                StatutPublicationAnnonce.QuotaAtteint,
+                Limite: quotaAtteint.Limite,
+                NombreActuel: quotaAtteint.Actuel);
         }
 
         StatutPublicationAnnonce result = await _repository.PublishAsync(

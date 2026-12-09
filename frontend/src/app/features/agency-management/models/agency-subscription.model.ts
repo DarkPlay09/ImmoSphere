@@ -1,7 +1,23 @@
-/** Statuts stables renvoyés par l'API pour la souscription de l'agence. */
+/** Statuts stables renvoyés par l'API pour la souscription. */
 export type AgencySubscriptionStatus = 'ACTIVE' | 'CANCELLED';
 
-/** Souscription active ou résiliée de l'agence. */
+/** Fonctionnalités incluses selon la formule active (A1, A3, A4). */
+export interface SubscriptionFeatures {
+  unlimitedListings: boolean;
+  aiImageEditing: boolean;
+  virtualTour360: boolean;
+}
+
+/** Statut synthétique retourné par `GET /api/abonnement/statut` pour tout compte connecté. */
+export interface AccountSubscriptionStatus {
+  isPremium: boolean;
+  planName: string | null;
+  features: SubscriptionFeatures;
+  isAgencyMember: boolean;
+  isAgencyManager: boolean;
+}
+
+/** Souscription active ou résiliée de l'agence ou du particulier. */
 export interface AgencySubscriptionPlan {
   status: AgencySubscriptionStatus;
   planName: string;
@@ -12,29 +28,33 @@ export interface AgencySubscriptionPlan {
   endDate: string | null;
 }
 
-/** Formule disponible retournée par `GET /api/gestion/agence/abonnement/formules`. */
+/** Formule disponible retournée par `/formules`. */
 export interface AgencyAvailablePlan {
   id: number;
   name: string;
   durationDays: number | null;
-  listingLimit: number;
+  /** Limite d'annonces publiées actives ; `null` si annonces illimitées (Premium). */
+  listingLimit: number | null;
   isCurrent: boolean;
   /** Prix de la période en euros, `null` s'il n'est pas renseigné (formule non souscriptible en ligne). */
   price: number | null;
+  features?: SubscriptionFeatures;
 }
 
-/** Contrat de `GET /api/gestion/agence/abonnement/formules`. */
+/** Contrat de `GET .../formules`. */
 export interface AgencyPlansCatalogue {
   plans: AgencyAvailablePlan[];
   /** Vrai si le serveur accepte un refus de paiement simulé (démonstration). */
   paymentSimulationEnabled: boolean;
 }
 
-/** Contrat de `GET /api/gestion/agence/abonnement` et `POST /api/gestion/agence/abonnement/resiliation`. */
+/** Contrat de consultation et de mutation d'abonnement (agence ou particulier). */
 export interface AgencySubscription {
-  /** `null` si aucun membre de l'agence n'a de souscription en cours (active ou résiliée). */
+  /** `null` s'il n'y a aucune souscription en cours (active ou résiliée). */
   subscription: AgencySubscriptionPlan | null;
-  listingLimit: number;
+  /** Limite d'annonces publiées actives ; `null` lorsque la formule Premium est active (illimité). */
+  listingLimit: number | null;
   publishedListingsCount: number;
   agentsCount: number;
+  features?: SubscriptionFeatures;
 }

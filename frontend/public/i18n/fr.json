@@ -83,7 +83,13 @@
         "minimaliste": "Minimaliste",
         "classique": "Classique",
         "contemporain": "Contemporain"
-      }
+      },
+      "lockedLabel": "Retouche photo IA réservée à l’abonnement Premium",
+      "premiumRequired": "Un abonnement Premium actif est requis pour utiliser la retouche photo par IA.",
+      "premiumLockedTitle": "Fonctionnalité réservée à l’abonnement Premium",
+      "premiumLockedManager": "Passez à la formule Premium (10 € / mois) pour modifier les photos par IA et publier des annonces illimitées.",
+      "premiumLockedAgent": "La retouche photo par IA est réservée aux agences abonnées à Premium. Contactez le gestionnaire de votre agence.",
+      "premiumLockedOwner": "Passez à la formule Premium (10 € / mois) pour modifier vos photos par IA et publier des annonces illimitées."
     },
     "progress": {
       "label": "Étapes de publication",
@@ -444,14 +450,19 @@
         "publish": "Publier l'annonce",
         "publishing": "Publication...",
         "saveChanges": "Enregistrer les modifications",
-        "savingChanges": "Enregistrement..."
+        "savingChanges": "Enregistrement...",
+        "manageSubscription": "Gérer l’abonnement de l’agence",
+        "upgradePremium": "Passer à l’abonnement Premium"
       },
       "states": {
         "loading": "Chargement de la publication...",
         "loadError": "Impossible de charger les informations de publication.",
         "saved": "Le prix du bien a bien été enregistré.",
         "publishError": "L'annonce ne peut pas encore être publiée. Vérifiez les informations manquantes.",
-        "quotaReached": "La limite de {{limit}} annonces publiées de votre formule est atteinte. Retirez une annonce ou choisissez une formule plus grande pour publier celle-ci ; elle reste enregistrée en brouillon."
+        "quotaReached": "La limite de {{limit}} annonces publiées de votre formule est atteinte. Retirez une annonce ou choisissez une formule plus grande pour publier celle-ci ; elle reste enregistrée en brouillon.",
+        "quotaReachedManager": "Votre agence a atteint la limite gratuite de {{limit}} annonces publiées actives ({{current}} / {{limit}}). Passez à la formule Premium (10 € / mois) pour publier sans limite ; cette annonce reste enregistrée en brouillon.",
+        "quotaReachedAgent": "Votre agence a atteint la limite gratuite de {{limit}} annonces publiées actives ({{current}} / {{limit}}). Contactez le gestionnaire de votre agence pour passer à Premium ; cette annonce reste enregistrée en brouillon.",
+        "quotaReachedOwner": "Vous avez atteint la limite gratuite de {{limit}} annonces publiées actives ({{current}} / {{limit}}). Passez à la formule Premium (10 € / mois) pour publier sans limite ; cette annonce reste enregistrée en brouillon."
       }
     }
   },
@@ -2408,7 +2419,7 @@
       "plan": {
         "status": "Statut de l’abonnement : Actif",
         "statusCancelled": "Statut de l’abonnement : Résilié",
-        "cancelledDescription": "Votre abonnement a été résilié avec effet immédiat : la limite d’annonces par défaut des agences s’applique, sans supprimer vos annonces existantes.",
+        "cancelledDescription": "Votre abonnement a été résilié avec effet immédiat : la limite gratuite de 2 annonces publiées actives s’applique pour les nouvelles publications, sans supprimer vos annonces existantes.",
         "commitment": "Engagement",
         "renewal": "Renouvellement",
         "duration": "Formule de {{count}} jours",
@@ -2420,12 +2431,14 @@
         "endsOn": "Échéance le {{date}}",
         "noEnd": "Sans échéance",
         "cancelledEndsOn": "Résilié (échéance initiale le {{date}})",
-        "cancelledNoEnd": "Résilié"
+        "cancelledNoEnd": "Résilié",
+        "monthly": "Formule mensuelle (1 mois)",
+        "monthlySince": "Formule mensuelle (1 mois), depuis le {{date}}"
       },
       "plansDialog": {
         "eyebrow": "Abonnement professionnel",
         "title": "Formules disponibles",
-        "description": "Comparez les formules proposées aux agences et leurs capacités de diffusion.",
+        "description": "Découvrez la formule unique Premium à 10 € par mois et comparez-la au compte gratuit.",
         "loading": "Chargement des formules...",
         "currentBadge": "Formule actuelle",
         "durationLabel": "Durée",
@@ -2446,12 +2459,20 @@
         "subscribe": "Souscrire",
         "subscribeLabel": "Souscrire à la formule « {{plan}} »",
         "noteSubscribe": "Prix par période, en euros. Le paiement est simulé : aucune donnée bancaire n’est demandée.",
-        "noteActive": "Votre agence a déjà un abonnement actif : renouvelez-le depuis « Gérer mon abonnement ». Le changement de formule n’est pas disponible en ligne."
+        "noteActive": "Votre agence a déjà un abonnement actif : renouvelez-le depuis « Gérer mon abonnement ». Le changement de formule n’est pas disponible en ligne.",
+        "listingLimitUnlimited": "Annonces publiées illimitées",
+        "includedLabel": "Services inclus dans la formule",
+        "features": {
+          "unlimitedListings": "Annonces publiées illimitées",
+          "aiImageEditing": "Modification d’images par IA incluse",
+          "virtualTour360Free": "Visites virtuelles à 360° incluses (gratuites pour tous)"
+        },
+        "freeTierSummary": "Sans abonnement actif (gratuit) : jusqu’à 2 annonces publiées actives et visites virtuelles à 360° gratuites pour tous."
       },
       "cancelDialog": {
         "title": "Résilier l’abonnement ?",
         "description": "Vous êtes sur le point de résilier la formule « {{planName}} » de votre agence.",
-        "consequence": "La résiliation prend effet immédiatement : le quota d’annonces revient à la limite par défaut des agences. Aucune annonce publiée n’est supprimée ni dépubliée.",
+        "consequence": "La résiliation prend effet immédiatement : la limite gratuite de 2 annonces publiées actives s’applique pour les nouvelles publications. Aucune annonce publiée n’est supprimée ni dépubliée.",
         "confirm": "Résilier l’abonnement",
         "cancel": "Conserver ma formule",
         "cancelling": "Résiliation...",
@@ -2464,12 +2485,12 @@
       },
       "cancelSuccess": {
         "title": "Abonnement résilié",
-        "description": "La formule a été résiliée. Vos annonces existantes restent en ligne et la limite par défaut des agences s’applique.",
+        "description": "La formule a été résiliée. Vos annonces existantes restent en ligne et la limite gratuite de 2 annonces actives s’applique pour les nouvelles publications.",
         "announcement": "L’abonnement de votre agence a été résilié."
       },
       "noPlan": {
         "title": "Aucun abonnement actif",
-        "description": "Votre agence n’a pas de formule active : la limite d’annonces par défaut des agences s’applique."
+        "description": "Compte gratuit : jusqu’à 2 annonces publiées actives (hors brouillons, biens vendus et archivés) et visites virtuelles 360° incluses."
       },
       "capacities": {
         "title": "Capacités de publication & Portefeuille actif",
@@ -2484,7 +2505,8 @@
         "progressLabel": "Annonces publiées par rapport à la limite de la formule",
         "usage": "{{count}} sur {{limit}} annonces de votre formule",
         "full": "Limite atteinte : vous ne pouvez plus publier de nouvelle annonce avec cette formule.",
-        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais votre formule n’en autorise que {{limit}}. Aucune nouvelle annonce ne peut être publiée tant que vous n’êtes pas repassé sous la limite ou n’avez pas choisi une formule plus grande."
+        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais votre formule n’en autorise que {{limit}}. Aucune nouvelle annonce ne peut être publiée tant que vous n’êtes pas repassé sous la limite ou n’avez pas choisi une formule plus grande.",
+        "unlimited": "Annonces publiées illimitées (formule Premium)"
       },
       "team": {
         "label": "Équipe",
@@ -2560,6 +2582,13 @@
           "message": "Vous avez {{count}} annonces publiées et « {{plan}} » en autorise {{limit}}. Elles resteront en ligne, mais vous ne pourrez plus publier de nouvelle annonce tant que vous dépasserez cette limite."
         },
         "freeDescription": "Cette formule est gratuite : aucun paiement n’est demandé. Vérifiez le récapitulatif puis confirmez."
+      },
+      "personalDescription": "Consultez votre formule Premium (10 € / mois), vos capacités de diffusion et les services inclus.",
+      "services": {
+        "label": "Services inclus",
+        "aiIncluded": "Modification d’images par IA incluse",
+        "aiLocked": "Modification d’images par IA réservée au Premium",
+        "virtualTourFree": "Visites virtuelles à 360° gratuites pour tous"
       }
     },
     "addAgent": {
