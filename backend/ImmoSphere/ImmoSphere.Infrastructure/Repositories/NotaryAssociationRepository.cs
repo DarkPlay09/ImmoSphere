@@ -21,8 +21,7 @@ public class NotaryAssociationRepository : INotaryAssociationRepository
         _context = context;
     }
 
-    public async Task<IReadOnlyList<NotaryAssociationRequestSummary>> GetReceivedRequestsAsync(
-        string identityUserId)
+    private async Task<int> GetVerifiedNotaryIdAsync(string identityUserId)
     {
         // L'identifiant du compte connecté est différent de la clé primaire du notaire.
         var notaryId = await _context.Notaries.AsNoTracking()
@@ -36,9 +35,20 @@ public class NotaryAssociationRepository : INotaryAssociationRepository
         if (notaryId is null)
             throw new UnauthorizedAccessException("Aucun profil notaire associé à ce compte.");
 
+        return notaryId.Value;
+    }
+
+    public async Task<IReadOnlyList<NotaryAssociationRequestSummary>> GetReceivedRequestsAsync(string identityUserId)
+    {
+        var notaryId = await GetVerifiedNotaryIdAsync(identityUserId);
+        return await GetSummariesAsync(notaryId);
+    }
+
+    private async Task<IReadOnlyList<NotaryAssociationRequestSummary>> GetSummariesAsync(int notaryId, Guid? requestId = null)
+    {
         // Ne récupérer que les informations nécessaires aux cartes de demandes.
         var requests = await _context.NotaryAssociations.AsNoTracking()
-            .Where(r => r.NotaryId == notaryId.Value)
+            .Where(r => r.NotaryId == notaryId && (!requestId.HasValue || r.Id == requestId.Value))
             .OrderByDescending(r => r.SubmittedAtUtc)
             .ThenBy(r => r.Id)
             .Select(r => new
@@ -83,6 +93,74 @@ public class NotaryAssociationRepository : INotaryAssociationRepository
                     r.Localite ?? string.Empty, r.CodePostal, r.LocationLabel,
                     r.ImageUrl, r.Prix, bienId, r.Peb));
         }).ToList();
+    }
+
+    public async Task<NotaryAssociationRequestDetail> GetRequestDetailAsync(string identityUserId, Guid requestId)
+    {
+        var notaryId = await GetVerifiedNotaryIdAsync(identityUserId);
+        var summary = (await GetSummariesAsync(notaryId, requestId)).SingleOrDefault();
+        if (summary is null)
+            throw new KeyNotFoundException("Demande d'association introuvable.");
+
+        var details = await _context.NotaryAssociations.AsNoTracking()
+            .Where(r => r.NotaryId == notaryId && r.Id == requestId)
+            .Select(r => new
+            {
+                r.Message,
+                Email = r.Utilisateur.IdentityUser.Email,
+                Phone = r.Utilisateur.Telephone ?? r.Utilisateur.IdentityUser.PhoneNumber,
+                r.Bien.NbChambres,
+                r.Bien.SurfaceHab,
+                r.Bien.ConsEnergie,
+                AgencyId = r.Bien.Annonceur.AgenceId,
+                AgencyName = r.Bien.Annonceur.Agence == null ? null : r.Bien.Annonceur.Agence.Nom,
+                AgencyLogo = r.Bien.Annonceur.Agence == null ? null : r.Bien.Annonceur.Agence.Logo,
+                AgentName = r.Bien.Annonceur.Prenom + " " + r.Bien.Annonceur.Nom
+            })
+            .SingleOrDefaultAsync();
+        if (details is null)
+            throw new KeyNotFoundException("Demande d'association introuvable.");
+
+        var client = summary.Client;
+        var property = summary.Property;
+        var agency = details.AgencyId.HasValue && details.AgencyName is not null
+            ? new NotaryAssociationAgency(details.AgencyId.Value.ToString(CultureInfo.InvariantCulture),
+                details.AgencyName, details.AgencyLogo, details.AgentName.Trim(), null)
+            : null;
+        return new NotaryAssociationRequestDetail(summary.Id, summary.Reference, summary.Status,
+            summary.TransactionType, summary.ReceivedAt,
+            new NotaryAssociationClientDetail(client.Id, client.FirstName, client.LastName, client.AvatarUrl,
+                details.Email, details.Phone, null),
+            new NotaryAssociationPropertyDetail(property.Id, property.Title, property.City, property.PostalCode,
+                property.LocationLabel, property.ImageUrl, property.Price, property.Reference, property.Peb,
+                details.NbChambres, details.SurfaceHab, details.ConsEnergie, agency),
+            null, string.IsNullOrWhiteSpace(details.Message) ? null : new NotaryAssociationMessage(details.Message, summary.ReceivedAt));
+    }
+
+    public async Task UpdateStatusAsync(string identityUserId, Guid requestId, int statusId)
+    {
+        if (statusId != NotaryAssociationStatuses.Accepted && statusId != NotaryAssociationStatuses.Refused)
+            throw new ArgumentException("Décision invalide.");
+
+        var notaryId = await GetVerifiedNotaryIdAsync(identityUserId);
+        var request = await _context.NotaryAssociations
+            .SingleOrDefaultAsync(r => r.Id == requestId && r.NotaryId == notaryId);
+        if (request is null)
+            throw new KeyNotFoundException("Demande d'association introuvable.");
+        if (request.StatusId != NotaryAssociationStatuses.Pending)
+            throw new NotaryAssociationAlreadyProcessedException();
+
+        request.StatusId = statusId;
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            // Le statut a changé entre la lecture et la sauvegarde.
+            _context.Entry(request).State = EntityState.Detached;
+            throw new NotaryAssociationAlreadyProcessedException();
+        }
     }
 
     public async Task<NotaryAssociationReceipt> CreateAsync(string identityUserId, string notaryId,

@@ -52,6 +52,73 @@ public class NotaryAssociationController : ControllerBase
         }
     }
 
+    [HttpGet("{requestId:guid}")]
+    [Authorize(Roles = RoleNames.Notaire)]
+    public async Task<IActionResult> GetRequestDetailAsync(Guid requestId)
+    {
+        var identityUserId = User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
+        if (string.IsNullOrWhiteSpace(identityUserId))
+            return Unauthorized(new { message = "Session invalide." });
+
+        try
+        {
+            return Ok(await _service.GetRequestDetailAsync(identityUserId, requestId));
+        }
+        catch (ArgumentException e)
+        {
+            return BadRequest(new { message = e.Message });
+        }
+        catch (UnauthorizedAccessException e)
+        {
+            return StatusCode(403, new { message = e.Message });
+        }
+        catch (KeyNotFoundException e)
+        {
+            return NotFound(new { message = e.Message });
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "Erreur serveur lors de la consultation d'une demande d'association notaire");
+            return Problem("Une erreur interne est survenue.");
+        }
+    }
+
+    [HttpPut("{requestId:guid}/status")]
+    [Authorize(Roles = RoleNames.Notaire)]
+    public async Task<IActionResult> UpdateStatusAsync(Guid requestId, [FromBody] NotaryAssociationDecisionDto request)
+    {
+        var identityUserId = User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
+        if (string.IsNullOrWhiteSpace(identityUserId))
+            return Unauthorized(new { message = "Session invalide." });
+
+        try
+        {
+            _logger.LogInformation("Nouvelle requête : Traitement d'une demande d'association notaire");
+            return Ok(await _service.UpdateStatusAsync(identityUserId, requestId, request.Action));
+        }
+        catch (ArgumentException e)
+        {
+            return BadRequest(new { message = e.Message });
+        }
+        catch (UnauthorizedAccessException e)
+        {
+            return StatusCode(403, new { message = e.Message });
+        }
+        catch (KeyNotFoundException e)
+        {
+            return NotFound(new { message = e.Message });
+        }
+        catch (NotaryAssociationAlreadyProcessedException e)
+        {
+            return Conflict(new { message = e.Message });
+        }
+        catch (Exception e)
+        {
+            _logger.LogError(e, "Erreur serveur lors du traitement d'une demande d'association notaire");
+            return Problem("Une erreur interne est survenue.");
+        }
+    }
+
     [HttpPost]
     public async Task<IActionResult> CreateAsync([FromBody] NotaryAssociationRequestDto request)
     {
