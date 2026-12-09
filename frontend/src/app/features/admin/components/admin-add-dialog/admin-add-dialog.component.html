@@ -1,0 +1,152 @@
+<app-modal
+  [open]="true"
+  titleKey="admin.administrators.addDialog.title"
+  descriptionKey="admin.administrators.addDialog.description"
+  size="md"
+  [closeDisabled]="submitting()"
+  (closeRequested)="close()"
+>
+  <div class="add-admin">
+    <div class="add-admin__search">
+      <label class="add-admin__label" for="admin-candidate-search">
+        {{ 'admin.administrators.addDialog.searchLabel' | translate }}
+      </label>
+      <div class="add-admin__input-wrapper">
+        <img src="icons/admin/search.svg" alt="" width="15" height="15" aria-hidden="true" />
+        <input
+          #searchInput
+          id="admin-candidate-search"
+          type="search"
+          class="add-admin__input"
+          data-modal-initial-focus
+          [value]="query()"
+          [placeholder]="'admin.administrators.addDialog.searchPlaceholder' | translate"
+          [disabled]="submitting()"
+          autocomplete="off"
+          (input)="onQueryInput($event)"
+        />
+      </div>
+      <p class="add-admin__hint">{{ 'admin.administrators.addDialog.eligibilityHint' | translate }}</p>
+    </div>
+
+    <div class="add-admin__results" aria-live="polite" [attr.aria-busy]="search().kind === 'loading'">
+      @switch (search().kind) {
+        @case ('idle') {
+          <p class="add-admin__status">
+            {{ 'admin.administrators.addDialog.minCharsHint' | translate }}
+          </p>
+        }
+        @case ('loading') {
+          <app-loading-state labelKey="admin.administrators.addDialog.searching" [compact]="true" />
+        }
+        @case ('error') {
+          <app-alert titleKey="admin.errors.loadFailed" tone="danger" />
+        }
+        @case ('results') {
+          @if (results().length === 0) {
+            <p class="add-admin__status">
+              {{ 'admin.administrators.addDialog.noResults' | translate }}
+            </p>
+          } @else {
+            <ul class="add-admin__list" role="listbox" [attr.aria-label]="'admin.administrators.addDialog.resultsLabel' | translate">
+              @for (candidate of results(); track candidate.id) {
+                <li>
+                  <button
+                    type="button"
+                    class="add-admin__candidate"
+                    role="option"
+                    [attr.aria-selected]="selected()?.id === candidate.id"
+                    [class.add-admin__candidate--selected]="selected()?.id === candidate.id"
+                    [class.add-admin__candidate--disabled]="!candidate.estEligible"
+                    [disabled]="!candidate.estEligible || submitting()"
+                    (click)="selectCandidate(candidate)"
+                  >
+                    <app-avatar
+                      class="add-admin__avatar"
+                      [name]="fullName(candidate)"
+                      [initials]="initials(candidate)"
+                    />
+                    <span class="add-admin__candidate-info">
+                      <strong>{{ fullName(candidate) }}</strong>
+                      <span>{{ candidate.email }}</span>
+                    </span>
+                    <span class="add-admin__candidate-meta">
+                      @if (ineligibilityKey(candidate); as reasonKey) {
+                        <span class="add-admin__badge add-admin__badge--blocked">
+                          {{ reasonKey | translate }}
+                        </span>
+                      } @else {
+                        <span class="add-admin__badge add-admin__badge--eligible">
+                          {{ roleKey(candidate) | translate }}
+                        </span>
+                      }
+                    </span>
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        }
+      }
+    </div>
+
+    @if (confirming() && selected(); as target) {
+      <div class="add-admin__confirm-box" role="region" aria-live="polite">
+        <p class="add-admin__confirm-text">
+          {{
+            'admin.administrators.addDialog.confirmMessage'
+              | translate: { name: fullName(target), email: target.email }
+          }}
+        </p>
+      </div>
+    }
+
+    @if (submitErrorKey(); as errorKey) {
+      <app-alert [titleKey]="errorKey" tone="danger" role="alert" />
+    }
+  </div>
+
+  <div modal-footer class="add-admin__footer">
+    @if (confirming()) {
+      <button
+        type="button"
+        class="add-admin__btn add-admin__btn--secondary"
+        [disabled]="submitting()"
+        (click)="backToSelection()"
+      >
+        {{ 'admin.administrators.addDialog.back' | translate }}
+      </button>
+      <button
+        type="button"
+        class="add-admin__btn add-admin__btn--primary"
+        [disabled]="submitting()"
+        [attr.aria-busy]="submitting()"
+        (click)="confirmGrant()"
+      >
+        {{
+          (submitting()
+            ? 'admin.administrators.addDialog.granting'
+            : 'admin.administrators.addDialog.confirmAction'
+          ) | translate
+        }}
+      </button>
+    } @else {
+      <button
+        type="button"
+        class="add-admin__btn add-admin__btn--secondary"
+        [disabled]="submitting()"
+        (click)="close()"
+      >
+        {{ 'ui.confirmDialog.cancel' | translate }}
+      </button>
+      <button
+        type="button"
+        class="add-admin__btn add-admin__btn--primary"
+        [disabled]="!canProceedToConfirm()"
+        (click)="askConfirmation()"
+      >
+        {{ 'admin.administrators.addDialog.continue' | translate }}
+      </button>
+    }
+  </div>
+</app-modal>

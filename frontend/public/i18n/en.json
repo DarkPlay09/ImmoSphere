@@ -3240,5 +3240,148 @@
       "error": "An error occurred while checking your permissions.",
       "retry": "Try again"
     }
+  },
+  "admin": {
+    "navigation": {
+      "overview": "Overview",
+      "dashboard": "Dashboard",
+      "validation": "Validation",
+      "proRequests": "Pro requests",
+      "moderation": "Moderation",
+      "users": "Users",
+      "reportedListings": "Reported listings",
+      "reportedReviews": "Reported reviews",
+      "platform": "Platform management",
+      "administrators": "Administrators",
+      "faq": "FAQ",
+      "terms": "Terms of use",
+      "account": "Account",
+      "profile": "My profile"
+    },
+    "accessDenied": {
+      "title": "Access denied",
+      "forbidden": "You do not have the required administrator rights to access this area.",
+      "error": "Unable to verify your administrator rights right now. Please try again later."
+    },
+    "comingSoon": {
+      "title": "Coming soon",
+      "description": "This administration section will be enabled in an upcoming release.",
+      "backToDashboard": "Back to dashboard"
+    },
+    "placeholders": {
+      "proRequests": "Review agency creation and notary verification requests.",
+      "users": "Browse and moderate platform user accounts.",
+      "reportedListings": "Review property listings reported by users.",
+      "reportedReviews": "Moderate reviews reported on agencies and notaries.",
+      "faq": "Manage frequently asked questions across all four platform languages.",
+      "terms": "Draft and publish the terms of use displayed on the public site."
+    },
+    "actions": {
+      "retry": "Try again"
+    },
+    "errors": {
+      "forbidden": "Administrator rights are required to perform this action.",
+      "searchTooLong": "Your search query is too long (100 characters maximum).",
+      "loadFailed": "Unable to load data right now.",
+      "actionFailed": "The action failed. Please try again."
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Monitor validation requests, reports, and moderation activities across ImmoSphere.",
+      "metricsLabel": "Administration overview indicators",
+      "pendingCounter": "Counter coming soon",
+      "stubTitle": "Administration foundation active",
+      "stubDescription": "Real-time counters and moderation queues will be enabled shortly. You can already manage administrators and your profile.",
+      "metrics": {
+        "proRequests": "Professional requests",
+        "reportedUsers": "Reported users",
+        "reportedListings": "Reported listings",
+        "reportedReviews": "Reported reviews"
+      },
+      "links": {
+        "proRequests": "View requests",
+        "reportedUsers": "Moderate users",
+        "reportedListings": "Inspect listings",
+        "reportedReviews": "Inspect reviews"
+      },
+      "shortcuts": {
+        "administratorsDescription": "Manage administrator access and roles",
+        "faqDescription": "Update questions and answers",
+        "termsDescription": "View and publish terms of use",
+        "open": "Open →",
+        "manage": "Manage →",
+        "edit": "Edit →"
+      }
+    },
+    "administrators": {
+      "title": "Administrators",
+      "subtitle": "Manage users authorized to administer the ImmoSphere platform.",
+      "addButton": "+ Add administrator",
+      "searchLabel": "Search administrators",
+      "searchPlaceholder": "Search by name or email address...",
+      "loading": "Loading administrators...",
+      "tableLabel": "List of platform administrators",
+      "youBadge": "You",
+      "dateUnknown": "—",
+      "columns": {
+        "administrator": "Administrator",
+        "email": "Email address",
+        "grantedAt": "Granted on",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "status": {
+        "active": "Active",
+        "pending": "Pending"
+      },
+      "actions": {
+        "view": "View",
+        "revoke": "Revoke rights"
+      },
+      "empty": {
+        "title": "No administrators",
+        "description": "No administrator accounts were found.",
+        "searchTitle": "No results",
+        "searchDescription": "No administrator matches your search."
+      },
+      "addDialog": {
+        "title": "Add an administrator",
+        "description": "Search for a user account by name or email address to grant administrator rights.",
+        "searchLabel": "Search for a user",
+        "searchPlaceholder": "First name, last name, or email address...",
+        "eligibilityHint": "Only accounts without a professional role (client or individual) can be granted administrator rights.",
+        "minCharsHint": "Enter at least 2 characters to start searching.",
+        "searching": "Searching...",
+        "noResults": "No users found for this search.",
+        "resultsLabel": "Matching users",
+        "continue": "Continue",
+        "back": "Back",
+        "confirmMessage": "Confirm granting administrator rights to {{name}} ({{email}})? A notification email will be sent to them.",
+        "confirmAction": "Confirm grant",
+        "granting": "Granting...",
+        "success": "{{name}} now has administrator rights.",
+        "ineligible": {
+          "alreadyAdmin": "Already administrator",
+          "professionalRole": "Existing professional role"
+        },
+        "errors": {
+          "accountAlreadyHasRole": "This account already holds a professional role and cannot become an administrator.",
+          "alreadyAdmin": "This user already has administrator rights.",
+          "userNotFound": "This user could not be found."
+        }
+      },
+      "revokeDialog": {
+        "title": "Revoke administrator rights",
+        "description": "Are you sure you want to revoke administrator rights from {{name}}? Their user account will be kept and a notification email will be sent.",
+        "confirm": "Revoke rights",
+        "revoking": "Revoking...",
+        "success": "Administrator rights have been revoked for {{name}}.",
+        "errors": {
+          "lastAdmin": "Cannot revoke rights from the last remaining platform administrator.",
+          "alreadyRevoked": "This administrator's rights were already revoked by another administrator.",
+          "userNotFound": "This user could not be found."
+        }
+      }
+    }
   }
 }

@@ -73,7 +73,7 @@
           <app-account-menu
             [email]="session.user()?.email ?? ''"
             [displayName]="session.displayName()"
-            accountRoute="/account"
+            [accountRoute]="accountRoute()"
             [isLoggingOut]="isLoggingOut()"
             [logoutFailed]="logoutFailed()"
             (logoutRequested)="logout()"

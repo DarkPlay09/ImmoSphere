@@ -1,0 +1,68 @@
+<div class="admin-dashboard">
+  <header class="admin-dashboard__header">
+    <h1>{{ 'admin.dashboard.title' | translate }}</h1>
+    <p>{{ 'admin.dashboard.subtitle' | translate }}</p>
+  </header>
+
+  <section
+    class="admin-dashboard__metrics"
+    [attr.aria-label]="'admin.dashboard.metricsLabel' | translate"
+  >
+    @for (metric of metrics; track metric.id) {
+      <article class="admin-dashboard__metric-card">
+        <div class="admin-dashboard__metric-top">
+          <div class="admin-dashboard__metric-header">
+            <span class="admin-dashboard__metric-label">{{ metric.labelKey | translate }}</span>
+            <span
+              class="admin-dashboard__metric-icon"
+              [class]="'admin-dashboard__metric-icon admin-dashboard__metric-icon--' + metric.tone"
+              aria-hidden="true"
+            >
+              <img
+                [src]="metric.iconSrc"
+                alt=""
+                [attr.width]="metric.iconWidth"
+                [attr.height]="metric.iconHeight"
+              />
+            </span>
+          </div>
+          <p class="admin-dashboard__metric-value" [attr.aria-label]="'admin.dashboard.pendingCounter' | translate">
+            —
+          </p>
+        </div>
+
+        <a class="admin-dashboard__metric-link" [routerLink]="metric.route">
+          <span>{{ metric.linkLabelKey | translate }}</span>
+          <img src="icons/admin/arrow-right.svg" alt="" width="11" height="11" aria-hidden="true" />
+        </a>
+      </article>
+    }
+  </section>
+
+  <section class="admin-dashboard__notice-card" aria-labelledby="admin-dashboard-preview-title">
+    <h2 id="admin-dashboard-preview-title">{{ 'admin.dashboard.stubTitle' | translate }}</h2>
+    <p>{{ 'admin.dashboard.stubDescription' | translate }}</p>
+
+    <div class="admin-dashboard__shortcuts">
+      @for (shortcut of shortcuts; track shortcut.id) {
+        <a class="admin-dashboard__shortcut" [routerLink]="shortcut.route">
+          <span class="admin-dashboard__shortcut-icon" aria-hidden="true">
+            <img
+              [src]="shortcut.iconSrc"
+              alt=""
+              [attr.width]="shortcut.iconWidth"
+              [attr.height]="shortcut.iconHeight"
+            />
+          </span>
+          <span class="admin-dashboard__shortcut-body">
+            <strong>{{ shortcut.titleKey | translate }}</strong>
+            <span>{{ shortcut.descriptionKey | translate }}</span>
+          </span>
+          <span class="admin-dashboard__shortcut-action">
+            {{ shortcut.actionKey | translate }}
+          </span>
+        </a>
+      }
+    </div>
+  </section>
+</div>
