@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.RateLimiting;
 using System.IdentityModel.Tokens.Jwt;
 using ImmoSphere.Domain.Repository;
+using ImmoSphere.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity.Data;
 
 namespace ImmoSphere.Api.Controllers.Auth;
@@ -396,7 +397,8 @@ public class AuthController : ControllerBase
             name = profil?.Nom,
             phoneNumber = account.Value.PhoneNumber,
             role = account.Value.Role,
-            isVerified = account.Value.IsVerified
+            isVerified = account.Value.IsVerified,
+            canAccessNotaryManagement = account.Value.Role == RoleNames.Notaire && account.Value.IsVerified
         });
     }
 
