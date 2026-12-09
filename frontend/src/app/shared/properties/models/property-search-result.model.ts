@@ -1,5 +1,7 @@
 ﻿import { Property } from './property.model';
 
+import type { PropertyPosition } from './property-position.model';
+
 export interface PropertySearchResult extends Property {
   description?: string;
 
@@ -12,4 +14,10 @@ export interface PropertySearchResult extends Property {
 
   financialNote?: string;
   advertiserName?: string;
+
+  province?: string | null;
+
+  addressConfidential?: boolean;
+
+  position?: PropertyPosition | null;
 }

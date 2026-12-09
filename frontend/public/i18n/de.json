@@ -3541,5 +3541,12 @@
       "error": "Bei der Überprüfung Ihrer Zugriffsrechte ist ein Fehler aufgetreten.",
       "retry": "Erneut versuchen"
     }
+  },
+  "propertyMap": {
+    "legendTitle": "Legende",
+    "exact": "Genaue Position",
+    "confidential": "Vertrauliche Adresse",
+    "approximate": "Ungefähre Position",
+    "legend": "Ausgefüllte Markierung: genaue Position · 🔒: vertrauliche Adresse · ≈: ungefähre Position"
   }
 }

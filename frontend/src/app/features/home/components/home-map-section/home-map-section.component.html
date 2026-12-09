@@ -21,7 +21,6 @@
         class="home-map__search-button"
         (click)="focusMap()"
       >
-        <!-- Mettre le logo -->
 
         {{ 'home.map.searchOnMap' | translate }}
       </button>
@@ -98,13 +97,57 @@
               [title]="'home.map.detailsUnavailable' | translate"
             >
               {{ 'home.map.viewProperty' | translate }}
-
-              <!-- Mettre le logo -->
             </button>
           </div>
         </article>
       }
 
     </div>
+
+    <div
+      class="home-map__legend"
+      role="note"
+      [attr.aria-label]="'propertyMap.legendTitle' | translate"
+    >
+      <p class="home-map__legend-title">
+        {{ 'propertyMap.legendTitle' | translate }}
+      </p>
+
+      <div class="home-map__legend-items">
+        <div class="home-map__legend-item">
+          <span class="home-map__legend-marker home-map__legend-marker--exact" aria-hidden="true">
+            €
+          </span>
+
+          <span class="home-map__legend-label">
+            {{ 'propertyMap.exact' | translate }}
+          </span>
+        </div>
+
+        <div class="home-map__legend-item">
+          <span class="home-map__legend-marker home-map__legend-marker--confidential" aria-hidden="true">
+            <span class="material-symbols-outlined">
+              lock
+            </span>
+            €
+          </span>
+
+          <span class="home-map__legend-label">
+            {{ 'propertyMap.confidential' | translate }}
+          </span>
+        </div>
+
+        <div class="home-map__legend-item">
+          <span class="home-map__legend-marker home-map__legend-marker--approximate" aria-hidden="true">
+            ≈ €
+          </span>
+
+          <span class="home-map__legend-label">
+            {{ 'propertyMap.approximate' | translate }}
+          </span>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>

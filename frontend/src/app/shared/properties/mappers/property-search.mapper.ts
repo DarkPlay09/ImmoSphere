@@ -3,6 +3,7 @@
 import { PropertySearchApiItem } from '../models/property-search-api.model';
 import { PropertySearchResult } from '../models/property-search-result.model';
 import { parsePebRating } from '../models/peb-rating.model';
+import { publicMapPosition } from './property-map.mapper';
 
 function mapTransactionType(type: string): 'sale' | 'rent' {
   const normalized = type.trim().toLowerCase();
@@ -41,7 +42,17 @@ export function mapPropertySearchResult(item: PropertySearchApiItem): PropertySe
     city: item.localite,
     postalCode: item.codePostal,
 
-    addressVisibility: 'city-only',
+    addressVisibility: item.adresseConfidentielle === false ? 'full' : 'city-only',
+
+    addressConfidential: item.adresseConfidentielle,
+
+    province: item.province,
+
+    position: publicMapPosition(
+      item.adresseConfidentielle,
+
+      item.position,
+    ),
 
     imageUrl: mapImageUrl(item.imagePrincipale),
 

@@ -3545,5 +3545,12 @@
       "error": "Une erreur est survenue lors de la vérification de vos accès.",
       "retry": "Réessayer"
     }
+  },
+  "propertyMap": {
+    "legendTitle": "Légende",
+    "exact": "Position exacte",
+    "confidential": "Adresse confidentielle",
+    "approximate": "Position approximative",
+    "legend": "Marqueur plein : position exacte · 🔒 : adresse confidentielle · ≈ : position approximative"
   }
 }

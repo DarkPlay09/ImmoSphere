@@ -3541,5 +3541,12 @@
       "error": "Er is een fout opgetreden bij het controleren van uw toegangsrechten.",
       "retry": "Opnieuw proberen"
     }
+  },
+  "propertyMap": {
+    "legendTitle": "Legenda",
+    "exact": "Exacte locatie",
+    "confidential": "Vertrouwelijk adres",
+    "approximate": "Geschatte locatie",
+    "legend": "Volle markering: exacte locatie · 🔒: vertrouwelijk adres · ≈: geschatte locatie"
   }
 }

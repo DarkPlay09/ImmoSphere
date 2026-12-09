@@ -3541,5 +3541,12 @@
       "error": "An error occurred while checking your permissions.",
       "retry": "Try again"
     }
+  },
+  "propertyMap": {
+    "legendTitle": "Legend",
+    "exact": "Exact location",
+    "confidential": "Confidential address",
+    "approximate": "Approximate location",
+    "legend": "Solid marker: exact location · 🔒: confidential address · ≈: approximate location"
   }
 }
