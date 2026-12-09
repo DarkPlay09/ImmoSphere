@@ -3129,6 +3129,7 @@
         "preview": "Vorschaumodus",
         "unavailable": "Weitere Informationen sind noch nicht verfügbar.",
         "errorTitle": "Die Anfrage konnte nicht geladen werden",
+        "errorDescription": "Schließen und öffnen Sie die Anfrage erneut.",
         "client": {
           "title": "Abschnitt 01 · Antragsteller",
           "email": "E-Mail",
@@ -3169,7 +3170,9 @@
         "processing": "Wird verarbeitet...",
         "unavailableTitle": "Aktion nicht verfügbar",
         "unavailableDescription": "Der Dienst zur Bearbeitung von Anfragen ist noch nicht verfügbar.",
-        "errorTitle": "Die Anfrage konnte nicht bearbeitet werden"
+        "errorTitle": "Die Anfrage konnte nicht bearbeitet werden",
+        "errorDescription": "Versuchen Sie es nach dem Aktualisieren der Anfragen erneut.",
+        "conflictDescription": "Diese Anfrage wurde bereits bearbeitet. Die Liste wurde aktualisiert."
       }
     },
     "accessDenied": {

@@ -3129,6 +3129,7 @@
         "preview": "Preview mode",
         "unavailable": "Additional information is not yet available.",
         "errorTitle": "Unable to load the request",
+        "errorDescription": "Close and reopen the request to try again.",
         "client": {
           "title": "Section 01 · Applicant",
           "email": "Email",
@@ -3169,7 +3170,9 @@
         "processing": "Processing...",
         "unavailableTitle": "Action unavailable",
         "unavailableDescription": "The request processing service is not yet available.",
-        "errorTitle": "Unable to process the request"
+        "errorTitle": "Unable to process the request",
+        "errorDescription": "Please try again after refreshing the requests.",
+        "conflictDescription": "This request has already been processed. The list has been refreshed."
       }
     },
     "accessDenied": {

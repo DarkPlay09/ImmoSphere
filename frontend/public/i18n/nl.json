@@ -3129,6 +3129,7 @@
         "preview": "Voorbeeldmodus",
         "unavailable": "Aanvullende informatie is nog niet beschikbaar.",
         "errorTitle": "De aanvraag kan niet worden geladen",
+        "errorDescription": "Sluit en heropen de aanvraag om opnieuw te proberen.",
         "client": {
           "title": "Sectie 01 · Aanvrager",
           "email": "E-mail",
@@ -3169,7 +3170,9 @@
         "processing": "Bezig met verwerken...",
         "unavailableTitle": "Actie niet beschikbaar",
         "unavailableDescription": "De dienst voor het verwerken van aanvragen is nog niet beschikbaar.",
-        "errorTitle": "De aanvraag kan niet worden verwerkt"
+        "errorTitle": "De aanvraag kan niet worden verwerkt",
+        "errorDescription": "Probeer het opnieuw nadat de aanvragen zijn vernieuwd.",
+        "conflictDescription": "Deze aanvraag is al verwerkt. De lijst is vernieuwd."
       }
     },
     "accessDenied": {
