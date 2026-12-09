@@ -79,6 +79,13 @@ export class NotaryCasesService {
     );
   }
 
+  sendDocuments(caseId: string, documentIds: readonly string[], recipients: readonly string[],
+                subject: string, message: string): Observable<void> {
+    return this.http.post<void>(`${this.url}/cases/${encodeURIComponent(caseId)}/documents/email`, {
+      documentIds, recipients, subject, message,
+    }, { withCredentials: true });
+  }
+
   download(caseId: string, documentIds: readonly string[], archive = false): void {
     if (this.downloadPending() || documentIds.length === 0) return;
     this.downloadPending.set(true);
