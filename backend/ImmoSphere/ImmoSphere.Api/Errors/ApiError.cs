@@ -88,4 +88,17 @@ public static class ApiErrorCodes
     public const string InvalidSuspensionType = "INVALID_SUSPENSION_TYPE";
     public const string InvalidSuspensionDuration = "INVALID_SUSPENSION_DURATION";
     public const string InvalidModerationFilter = "INVALID_MODERATION_FILTER";
+    public const string ProRequestNotFound = "PRO_REQUEST_NOT_FOUND";
+    public const string ProRequestAlreadyProcessed = "PRO_REQUEST_ALREADY_PROCESSED";
+    public const string RejectionReasonRequired = "REJECTION_REASON_REQUIRED";
+    public const string SupportingDocumentNotFound = "SUPPORTING_DOCUMENT_NOT_FOUND";
+    public const string InvalidAdminFilter = "INVALID_ADMIN_FILTER";
+    public const string AdminTextTooLong = "ADMIN_TEXT_TOO_LONG";
+    public const string FaqNotFound = "FAQ_NOT_FOUND";
+    public const string FaqQuestionRequired = "FAQ_QUESTION_REQUIRED";
+    public const string FaqAnswerRequired = "FAQ_ANSWER_REQUIRED";
+    public const string FaqTranslationIncomplete = "FAQ_TRANSLATION_INCOMPLETE";
+    public const string TermsTextRequired = "TERMS_TEXT_REQUIRED";
+    public const string TermsNoDraft = "TERMS_NO_DRAFT";
+    public const string TermsNotPublished = "TERMS_NOT_PUBLISHED";
 }
