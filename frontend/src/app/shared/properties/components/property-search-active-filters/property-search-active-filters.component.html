@@ -8,13 +8,16 @@
       chip of chips();
       track chip.key + ':' + (chip.provinceId ?? '')
       ) {
+      @let label = chip.labelKey
+        ? (chip.labelKey | translate: chip.labelParams)
+        : chip.label;
       <button
         type="button"
         class="active-filters__chip"
-        [attr.aria-label]="'Supprimer le filtre ' + chip.label"
+        [attr.aria-label]="'propertyRadiusFilter.removeFilter' | translate: { label: label }"
         (click)="removeFilter(chip.key, chip.provinceId)"
       >
-        {{ chip.label }}
+        {{ label }}
 
         <span
           class="material-symbols-outlined"

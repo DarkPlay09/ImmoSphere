@@ -4016,5 +4016,15 @@
     "clear": "Effacer la sélection",
     "all": "Toutes les provinces",
     "done": "Terminé"
+  },
+  "propertyRadiusFilter": {
+    "title": "Rayon de recherche",
+    "none": "Sans rayon",
+    "hint": "Distance à vol d’oiseau autour de la commune.",
+    "chip": "Rayon : {{radius}} km",
+    "invalidCenter": "Saisissez le nom d’une localité prise en charge (par exemple Liège ou Namur) pour utiliser le rayon.",
+    "approximateNotice": "Les distances des biens sans coordonnées publiques sont estimées depuis le centre de leur commune. Certains biens peuvent être absents si leur localisation est indisponible.",
+    "zone": "Zone de recherche",
+    "removeFilter": "Supprimer le filtre {{label}}"
   }
 }

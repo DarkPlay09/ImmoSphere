@@ -1,10 +1,12 @@
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   ElementRef,
   HostListener,
   effect,
   input,
+  inject,
   viewChild,
 } from '@angular/core';
 
@@ -14,12 +16,17 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { PropertySearchOptionsResponse } from '../../models/property-search-options.model';
 
+import { SEARCH_RADIUS_OPTIONS, readSearchRadius } from '../../utils/property-radius-search';
+import type { SearchRadiusKm } from '../../utils/property-radius-search';
+
 // ==========================================
 // MODÈLE DES FILTRES AVANCÉS
 // ==========================================
 
 export interface PropertySearchAdvancedFilters {
   provinceIds: number[];
+
+  radiusKm: SearchRadiusKm | null;
 
   etatId: number | null;
 
@@ -61,6 +68,12 @@ export class PropertySearchAdvancedFiltersComponent {
 
   readonly initialProvinceIds = input<readonly number[]>([]);
 
+  readonly initialRadiusKm = input<SearchRadiusKm | null>(null);
+
+  readonly radiusOptions = SEARCH_RADIUS_OPTIONS;
+
+  private readonly changeDetectorRef = inject(ChangeDetectorRef);
+
   readonly initialEtatId = input<number | null>(null);
 
   readonly initialDebitInternetMinMbps = input<number | null>(null);
@@ -93,6 +106,8 @@ export class PropertySearchAdvancedFiltersComponent {
     provinceIds: new FormControl<number[]>([], {
       nonNullable: true,
     }),
+
+    radiusKm: new FormControl<SearchRadiusKm | null>(null),
 
     etatId: new FormControl('', {
       nonNullable: true,
@@ -143,6 +158,8 @@ export class PropertySearchAdvancedFiltersComponent {
         {
           provinceIds: [...this.initialProvinceIds()],
 
+          radiusKm: this.initialRadiusKm(),
+
           etatId: this.initialEtatId()?.toString() ?? '',
 
           debitInternetMinMbps: this.initialDebitInternetMinMbps(),
@@ -166,6 +183,8 @@ export class PropertySearchAdvancedFiltersComponent {
           emitEvent: false,
         },
       );
+
+      this.changeDetectorRef.markForCheck();
     });
   }
 
@@ -254,6 +273,8 @@ export class PropertySearchAdvancedFiltersComponent {
 
       provinceIds: [...values.provinceIds],
 
+      radiusKm: readSearchRadius(values.radiusKm),
+
       etatId: this.parseId(values.etatId),
     };
   }
@@ -264,5 +285,7 @@ export class PropertySearchAdvancedFiltersComponent {
 
   resetDraft(): void {
     this.form.reset();
+    this.closeProvinceMenu();
+    this.changeDetectorRef.markForCheck();
   }
 }

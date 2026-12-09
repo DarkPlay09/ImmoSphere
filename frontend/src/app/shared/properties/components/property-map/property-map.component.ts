@@ -17,6 +17,7 @@ import {
 
 import * as L from 'leaflet';
 import { PropertyMapItem } from '../../../notaries/models/property-map-tiem.model';
+import type { PropertySearchArea } from '../../utils/property-radius-search';
 
 import { TranslateService } from '@ngx-translate/core';
 
@@ -36,6 +37,7 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
 
   readonly properties = input.required<readonly PropertyMapItem[]>();
   readonly selectedPropertyId = input<number | null>(null);
+  readonly searchArea = input<PropertySearchArea | null>(null);
   readonly ariaLabel = input('Carte interactive des biens immobiliers');
 
   readonly propertySelected = output<number>();
@@ -46,6 +48,7 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
 
   private map?: L.Map;
   private markerLayer?: L.LayerGroup;
+  private radiusLayer?: L.Circle;
   private readonly markers = new Map<number, L.Marker>();
 
   constructor() {
@@ -88,7 +91,7 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
   ngOnChanges(changes: SimpleChanges): void {
     if (!this.map) return;
 
-    if (changes['properties']) {
+    if (changes['properties'] || changes['searchArea']) {
       this.renderMarkers();
     } else if (changes['selectedPropertyId']) {
       this.updateSelectedMarker();
@@ -181,7 +184,15 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
       this.markers.set(property.id, marker);
     }
 
-    if (properties.length > 0) {
+    const searchBounds = this.renderSearchArea();
+
+    if (searchBounds) {
+      this.map.fitBounds(searchBounds, {
+        padding: [24, 24],
+        maxZoom: 13,
+        animate: false,
+      });
+    } else if (properties.length > 0) {
       const bounds = L.latLngBounds(
         properties.map((property) => [property.latitude, property.longitude]),
       );
@@ -194,6 +205,34 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
     }
 
     this.updateSelectedMarker();
+  }
+
+  // ==========================================
+  // ZONE DE RECHERCHE
+  // ==========================================
+
+  private renderSearchArea(): L.LatLngBounds | null {
+    this.radiusLayer?.remove();
+    this.radiusLayer = undefined;
+
+    const area = this.searchArea();
+
+    if (!this.map || !area) {
+      return null;
+    }
+
+    this.radiusLayer = L.circle([area.center.latitude, area.center.longitude], {
+      radius: area.radiusKm * 1000,
+      color: '#521453',
+      weight: 2,
+      opacity: 0.85,
+      fillColor: '#521453',
+      fillOpacity: 0.10,
+      dashArray: '6 4',
+      interactive: false,
+    }).addTo(this.map);
+
+    return this.radiusLayer.getBounds();
   }
 
   // ==========================================
@@ -251,6 +290,8 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
   }
 
   ngOnDestroy(): void {
+    this.radiusLayer?.remove();
+    this.radiusLayer = undefined;
     this.map?.remove();
     this.markers.clear();
   }

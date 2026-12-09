@@ -394,4 +394,46 @@ describe('Property province search', () => {
       ),
     ).rejects.toThrow('Erreur API');
   });
+  // ==========================================
+  // FILTRAGE SUPPLÉMENTAIRE ET PAGINATION
+  // ==========================================
+
+  it('combine plusieurs provinces avec un filtre supplémentaire', async () => {
+    const search = vi.fn(() => of(createResponse([
+      createProperty(1, 'Liège'),
+      createProperty(2, 'Hainaut'),
+      createProperty(3, 'Namur'),
+    ])));
+
+    const result = await firstValueFrom(searchByProvinces({}, [1, 2], PROVINCES, search,
+      (property) => property.id !== 3,
+    ));
+
+    expect(result.biens.map((property) => property.id)).toEqual([1]);
+    expect(result.total).toBe(1);
+  });
+
+  it('filtre toutes les pages avant de reconstruire la pagination, sans province', async () => {
+    const search = vi.fn((query: PropertySearchQuery) => of(query.page === 1
+      ? createResponse([createProperty(1, 'Liège'), createProperty(2, 'Namur')], 1, 4, 2)
+      : createResponse([createProperty(3, 'Liège'), createProperty(4, 'Namur')], 2, 4, 2),
+    ));
+
+    const result = await firstValueFrom(searchByProvinces({ page: 2, taillePage: 1 }, [], PROVINCES, search,
+      (property) => property.id % 2 === 1,
+    ));
+
+    expect(result.total).toBe(2);
+    expect(result.nombrePages).toBe(2);
+    expect(result.biens.map((property) => property.id)).toEqual([3]);
+    expect(search).toHaveBeenCalledTimes(2);
+  });
+
+  it('conserve le filtre natif pour une seule province avec un filtre supplémentaire', async () => {
+    const search = vi.fn(() => of(createResponse([createProperty(1, 'Liège')])));
+
+    await firstValueFrom(searchByProvinces({}, [1], PROVINCES, search, () => true));
+
+    expect(search).toHaveBeenCalledWith(expect.objectContaining({ provinceId: 1, page: 1, taillePage: 50 }));
+  });
 });

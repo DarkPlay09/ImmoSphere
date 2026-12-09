@@ -16,15 +16,29 @@ import { Subscription, switchMap, from, mergeMap, map, catchError, of } from 'rx
 import { PropertySearchCardComponent } from '../../../../shared/properties/components/property-search-card/property-search-card';
 import { PebBadgeComponent } from '../../../../shared/properties/components/peb-badge/peb-badge.component';
 
-import {
-  PropertySearchAdvancedFiltersComponent,
-} from '../../../../shared/properties/components/property-search-advanced-filters/property-search-advanced-filters.component';
-
-import { PropertySearchResultsToolbarComponent } from '../../../../shared/properties/components/property-search-results-toolbar/property-search-results-toolbar.component';
+import { PropertySearchAdvancedFiltersComponent } from '../../../../shared/properties/components/property-search-advanced-filters/property-search-advanced-filters.component';
 
 import { PropertySearchActiveFiltersComponent } from '../../../../shared/properties/components/property-search-active-filters/property-search-active-filters.component';
 
 import { PropertyMapComponent } from '../../../../shared/properties/components/property-map/property-map.component';
+
+import {
+  readProvinceIds,
+  searchByProvinces,
+} from '../../../../shared/properties/utils/property-province-search';
+
+import {
+  createSearchArea,
+  matchesSearchRadius,
+  readSearchRadius,
+} from '../../../../shared/properties/utils/property-radius-search';
+
+import type {
+  PropertySearchArea,
+  SearchRadiusKm,
+} from '../../../../shared/properties/utils/property-radius-search';
+
+import { PropertySearchResultsToolbarComponent } from '../../../../shared/properties/components/property-search-results-toolbar/property-search-results-toolbar.component';
 
 import { PropertySearchService } from '../../../../shared/properties/data-access/property-search.service';
 
@@ -33,8 +47,6 @@ import { PropertySearchOptionsService } from '../../../../shared/properties/data
 import { mapPropertySearchResult } from '../../../../shared/properties/mappers/property-search.mapper';
 
 import { PropertySearchResult } from '../../../../shared/properties/models/property-search-result.model';
-
-import { MOCK_PROPERTIES } from '../../../../shared/properties/data/properties.mock';
 
 import { PropertySearchQuery } from '../../../../shared/properties/models/property-search-api.model';
 
@@ -51,11 +63,6 @@ import { PropertyAdvertiserComponent } from '../../../../shared/properties/compo
 import { mapPropertyAdvertiser } from '../../../../shared/properties/mappers/property-advertiser.mapper';
 
 import type { PropertyAdvertiser } from '../../../../shared/properties/models/property-advertiser.model';
-
-import {
-  readProvinceIds,
-  searchByProvinces,
-} from '../../../../shared/properties/utils/property-province-search';
 
 import {
   PropertySearchOption,
@@ -156,6 +163,25 @@ export class PropertiesSearchComponent implements OnInit {
   readonly filterOptions = signal<PropertySearchOptionsResponse | null>(null);
 
   readonly selectedProvinceIds = signal<readonly number[]>([]);
+
+  // ==========================================
+  // RECHERCHE PAR RAYON KILOMÉTRIQUE
+  // ==========================================
+
+  readonly selectedRadiusKm = signal<SearchRadiusKm | null>(null);
+
+  readonly radiusValidationError = signal(false);
+
+  readonly searchArea = computed<PropertySearchArea | null>(() => {
+    const radius = this.selectedRadiusKm();
+
+    return radius === null ? null : createSearchArea(this.appliedLocation(), radius);
+  });
+
+  readonly appliedRadiusInvalid = computed(() =>
+    this.selectedRadiusKm() !== null && this.searchArea() === null,
+  );
+
   readonly selectedEtatId = signal<number | null>(null);
   readonly selectedDebitInternetMinMbps = signal<number | null>(null);
 
@@ -171,6 +197,7 @@ export class PropertiesSearchComponent implements OnInit {
     () =>
       [
         this.selectedProvinceIds().length > 0,
+        this.selectedRadiusKm() !== null,
         this.selectedEtatId() !== null,
         this.selectedDebitInternetMinMbps() !== null,
         this.selectedGarage(),
@@ -240,6 +267,13 @@ export class PropertiesSearchComponent implements OnInit {
       this.selectedSort.set(this.isSort(sort) ? sort : 'id-desc');
 
       this.selectedProvinceIds.set(readProvinceIds(params.getAll('provinceId')));
+
+      this.selectedRadiusKm.set(readSearchRadius(params.get('radiusKm')));
+      this.radiusValidationError.set(false);
+
+      if (this.appliedRadiusInvalid()) {
+        this.filtersOpen.set(true);
+      }
 
       this.selectedEtatId.set(this.readId(params.get('etatId')));
       this.selectedDebitInternetMinMbps.set(
@@ -452,6 +486,19 @@ export class PropertiesSearchComponent implements OnInit {
           const query = this.buildSearchQuery(options);
 
           const provinceIds = this.selectedProvinceIds();
+          const area = this.searchArea();
+
+          if (this.appliedRadiusInvalid()) {
+            return of({
+              response: { biens: [], total: 0, page: 1, taillePage: this.pageSize, nombrePages: 0 },
+              query: {},
+            });
+          }
+
+          if (area) {
+            delete query.localite;
+            delete query.codePostal;
+          }
 
           return searchByProvinces(
             query,
@@ -461,6 +508,8 @@ export class PropertiesSearchComponent implements OnInit {
             options.provinces,
 
             (request) => this.searchService.search(request),
+
+            area ? (property) => matchesSearchRadius(property, area) : undefined,
           ).pipe(
             map((response) => ({
               response,
@@ -511,9 +560,23 @@ export class PropertiesSearchComponent implements OnInit {
     }
 
     const filters = this.advancedFilters?.getFilters();
+    const radiusKm = filters ? filters.radiusKm : this.selectedRadiusKm();
+    const location = typeof params['location'] === 'string'
+      ? params['location'].trim()
+      : params['location'] === null ? '' : this.appliedLocation();
+
+    if (radiusKm !== null && !createSearchArea(location, radiusKm)) {
+      this.radiusValidationError.set(true);
+      this.filtersOpen.set(true);
+      return;
+    }
+
+    this.radiusValidationError.set(false);
+
     const advancedParams: Params = filters
       ? {
           provinceId: filters.provinceIds.length > 0 ? filters.provinceIds : null,
+          radiusKm: filters.radiusKm,
           etatId: filters.etatId,
           debitInternetMinMbps: filters.debitInternetMinMbps,
           garage: filters.garage ? 'true' : null,
@@ -528,7 +591,7 @@ export class PropertiesSearchComponent implements OnInit {
 
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { ...params, ...advancedParams, page: null },
+      queryParams: { ...params, ...advancedParams, radiusKm, page: null },
       queryParamsHandling: 'merge',
     });
   }
@@ -538,6 +601,7 @@ export class PropertiesSearchComponent implements OnInit {
   }
 
   clearSearch(toolbar: PropertySearchResultsToolbarComponent): void {
+    this.radiusValidationError.set(false);
     toolbar.resetDraft();
     this.advancedFilters?.resetDraft();
 
