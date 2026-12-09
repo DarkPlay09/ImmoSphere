@@ -1106,11 +1106,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.ToTable("informations_annexes", (string)null);
                 });
 
-            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryAssociationRequestEntity", b =>
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryAssociationEntity", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid")
-                        .HasColumnName("id_demande");
+                        .HasColumnName("id_association");
 
                     b.Property<int>("BienId")
                         .HasColumnType("integer")
@@ -1125,11 +1125,9 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("id_notaire");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("character varying(20)")
-                        .HasColumnName("statut");
+                    b.Property<int>("StatusId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_statut");
 
                     b.Property<DateTime>("SubmittedAtUtc")
                         .HasColumnType("timestamp with time zone")
@@ -1145,12 +1143,33 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("NotaryId");
 
+                    b.HasIndex("StatusId");
+
                     b.HasIndex("UtilisateurId", "BienId")
                         .IsUnique()
-                        .HasDatabaseName("UX_demande_association_notaire_pending")
-                        .HasFilter("statut = 'pending'");
+                        .HasDatabaseName("UX_association_notaire_active")
+                        .HasFilter("id_statut IN (1, 2)");
 
-                    b.ToTable("demande_association_notaire", (string)null);
+                    b.ToTable("association_notaire", (string)null);
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryAssociationStatusEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_statut");
+
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("libelle");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Libelle")
+                        .IsUnique();
+
+                    b.ToTable("statut_association_notaire", (string)null);
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryEntity", b =>
@@ -2354,7 +2373,7 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Bien");
                 });
 
-            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryAssociationRequestEntity", b =>
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryAssociationEntity", b =>
                 {
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", "Bien")
                         .WithMany()
@@ -2368,6 +2387,12 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.NotaryAssociationStatusEntity", "Status")
+                        .WithMany()
+                        .HasForeignKey("StatusId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Utilisateur")
                         .WithMany()
                         .HasForeignKey("UtilisateurId")
@@ -2377,6 +2402,8 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Bien");
 
                     b.Navigation("Notary");
+
+                    b.Navigation("Status");
 
                     b.Navigation("Utilisateur");
                 });

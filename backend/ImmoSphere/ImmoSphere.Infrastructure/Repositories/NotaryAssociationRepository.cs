@@ -44,21 +44,21 @@ public class NotaryAssociationRepository : INotaryAssociationRepository
         if (!await _context.Favoris.AnyAsync(f => f.UtilisateurId == user.Id && f.BienId == bienId))
             throw new UnauthorizedAccessException("Ce bien ne figure pas dans vos favoris.");
 
-        var pending = await FindPendingAsync(user.Id, bienId);
-        if (pending is not null)
-            return ExistingReceipt(pending, notary, bien, message);
+        var active = await FindActiveAsync(user.Id, bienId);
+        if (active is not null)
+            return ExistingReceipt(active, notary, bien, message);
 
-        var request = new NotaryAssociationRequestEntity
+        var request = new NotaryAssociationEntity
         {
             Id = Guid.NewGuid(),
             UtilisateurId = user.Id,
             NotaryId = notary.UserId,
             BienId = bienId,
             Message = message,
-            Status = "pending",
+            StatusId = NotaryAssociationStatuses.Pending,
             SubmittedAtUtc = DateTime.UtcNow
         };
-        _context.NotaryAssociationRequests.Add(request);
+        _context.NotaryAssociations.Add(request);
         try
         {
             await _context.SaveChangesAsync();
@@ -66,36 +66,38 @@ public class NotaryAssociationRepository : INotaryAssociationRepository
         catch (DbUpdateException e) when (e.InnerException is PostgresException
             {
                 SqlState: PostgresErrorCodes.UniqueViolation,
-                ConstraintName: NotaryAssociationRequestConfiguration.PendingIndex
+                ConstraintName: NotaryAssociationConfiguration.ActiveIndex
             })
         {
             // Deux envois simultanés : l'index protège la base contre les doublons.
             _context.Entry(request).State = EntityState.Detached;
-            pending = await FindPendingAsync(user.Id, bienId);
-            if (pending is null)
+            active = await FindActiveAsync(user.Id, bienId);
+            if (active is null)
                 throw new NotaryAssociationConflictException();
-            return ExistingReceipt(pending, notary, bien, message);
+            return ExistingReceipt(active, notary, bien, message);
         }
 
         return ToReceipt(request, notary, bien);
     }
 
-    private Task<NotaryAssociationRequestEntity?> FindPendingAsync(int userId, int bienId)
+    private Task<NotaryAssociationEntity?> FindActiveAsync(int userId, int bienId)
     {
-        return _context.NotaryAssociationRequests.AsNoTracking().SingleOrDefaultAsync(r =>
-            r.UtilisateurId == userId && r.BienId == bienId && r.Status == "pending");
+        return _context.NotaryAssociations.AsNoTracking().SingleOrDefaultAsync(r =>
+            r.UtilisateurId == userId && r.BienId == bienId && (r.StatusId == NotaryAssociationStatuses.Pending ||
+                r.StatusId == NotaryAssociationStatuses.Accepted));
     }
 
-    private static NotaryAssociationReceipt ExistingReceipt(NotaryAssociationRequestEntity request,
+    private static NotaryAssociationReceipt ExistingReceipt(NotaryAssociationEntity request,
         NotaryEntity notary, BienEntity bien, string? message)
     {
         // Une nouvelle tentative identique retourne le reçu initial sans créer de doublon.
-        if (request.NotaryId != notary.UserId || request.Message != message)
+        if (request.StatusId != NotaryAssociationStatuses.Pending ||
+            request.NotaryId != notary.UserId || request.Message != message)
             throw new NotaryAssociationConflictException();
         return ToReceipt(request, notary, bien);
     }
 
-    private static NotaryAssociationReceipt ToReceipt(NotaryAssociationRequestEntity request,
+    private static NotaryAssociationReceipt ToReceipt(NotaryAssociationEntity request,
         NotaryEntity notary, BienEntity bien)
     {
         var location = $"{bien.CodePostal} {bien.Localite}".Trim();
@@ -104,6 +106,6 @@ public class NotaryAssociationRepository : INotaryAssociationRepository
             $"{notary.User.Prenom} {notary.User.Nom}".Trim(), null,
             string.IsNullOrWhiteSpace(bien.Titre) ? $"Bien #{bien.Id}" : bien.Titre,
             string.IsNullOrWhiteSpace(location) ? null : location,
-            request.SubmittedAtUtc, request.Status);
+            request.SubmittedAtUtc, "pending");
     }
 }

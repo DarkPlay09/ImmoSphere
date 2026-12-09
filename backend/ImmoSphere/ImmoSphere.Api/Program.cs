@@ -378,6 +378,7 @@ await using (var scope = app.Services.CreateAsyncScope())
     await IdentitySeeder.SeedRolesAsync(roleManager);
     app.Logger.LogInformation("Rôles Identity initialisés.");
     await DatabaseSeeder.SeedProvincesAsync(db);
+    await DatabaseSeeder.SeedNotaryAssociationStatusesAsync(db);
 
     // 2. Comptes de démonstration, créés avant les annonces qui les référencent.
     if (seedDemoUsers)

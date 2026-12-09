@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Core.Notaries;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,6 +21,23 @@ public static class DatabaseSeeder
         await SeedLookupAsync(db.Provinces, x => x.Libelle, s => new ProvinceEntity { Libelle = s },
             "Liège", "Namur", "Hainaut", "Brabant wallon", "Luxembourg", "Flandre-Orientale",
             "Flandre-Occidentale", "Anvers", "Limbourg", "Brabant flamand", "Bruxelles-Capitale");
+        await db.SaveChangesAsync();
+    }
+
+    public static async Task SeedNotaryAssociationStatusesAsync(ApplicationDbContext db)
+    {
+        var statuses = new[]
+        {
+            new NotaryAssociationStatusEntity { Id = NotaryAssociationStatuses.Pending, Libelle = "Demandé" },
+            new NotaryAssociationStatusEntity { Id = NotaryAssociationStatuses.Accepted, Libelle = "Accepté" },
+            new NotaryAssociationStatusEntity { Id = NotaryAssociationStatuses.Refused, Libelle = "Refusé" },
+            new NotaryAssociationStatusEntity { Id = NotaryAssociationStatuses.Expired, Libelle = "Expiré" }
+        };
+
+        foreach (var status in statuses)
+            if (!await db.NotaryAssociationStatuses.AnyAsync(x => x.Id == status.Id))
+                db.NotaryAssociationStatuses.Add(status);
+
         await db.SaveChangesAsync();
     }
 
@@ -47,6 +65,7 @@ public static class DatabaseSeeder
         await SeedLookupAsync(db.StatutsSouscription, x => x.Libelle, s => new StatutSouscriptionEntity { Libelle = s },
             "Actif", "Expiré", "Annulé");
         await SeedProvincesAsync(db);
+        await SeedNotaryAssociationStatusesAsync(db);
         await SeedLookupAsync(db.TypesChauffage, x => x.Libelle, s => new TypeChauffageEntity { Libelle = s },
             "Gaz", "Mazout", "Électrique", "Pompe à chaleur", "Bois / pellets");
         await SeedLookupAsync(db.TypesConfiguration, x => x.Libelle, s => new TypeConfigurationEntity { Libelle = s },
