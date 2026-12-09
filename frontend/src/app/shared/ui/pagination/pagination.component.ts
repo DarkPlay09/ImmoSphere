@@ -46,6 +46,10 @@ export class PaginationComponent {
 
   readonly loading = input(false);
 
+  readonly previousIconSrc = input<string | null>(null);
+
+  readonly nextIconSrc = input<string | null>(null);
+
   // ==========================================
   // ÉVÉNEMENT
   // ==========================================

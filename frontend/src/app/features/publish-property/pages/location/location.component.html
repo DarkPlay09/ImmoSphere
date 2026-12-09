@@ -41,7 +41,7 @@
       </section>
     } @else {
       <form [formGroup]="form" (submit)="$event.preventDefault(); saveDraft(true)">
-        <section class="form-card" aria-labelledby="address-heading">
+        <section class="form-card" aria-labelledby="address-heading" [attr.inert]="saving() ? '' : null">
           <div class="form-card__heading">
             <div>
               <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
@@ -53,19 +53,55 @@
           </div>
 
           <div class="address-grid">
-            <label class="field field--street">
-              <span>{{ 'publishProperty.locationStep.address.street' | translate }} *</span>
-              <input type="text" formControlName="rue" autocomplete="address-line1" />
+            <div class="field field--street">
+              <label for="draft-street">
+                {{ 'publishProperty.locationStep.address.street' | translate }} *
+              </label>
+              <input
+                #streetInput
+                id="draft-street"
+                type="text"
+                formControlName="rue"
+                [placeholder]="'publishProperty.locationStep.address.streetPlaceholder' | translate"
+                autocomplete="off"
+              />
+              @let suggestions = suggestionsRues();
+              @if (suggestions.statut === 'resultats' && suggestions.rues.length > 0) {
+                <ul
+                  class="street-suggestions"
+                  [attr.aria-label]="'publishProperty.locationStep.streetSuggestions.label' | translate"
+                >
+                  @for (suggestion of suggestions.rues; track suggestion.identifiantRueBest) {
+                    <li>
+                      <button type="button" (click)="selectionnerRue(suggestion); streetInput.focus()">
+                        {{ suggestion.rue }}
+                        @if (suggestion.commune; as commune) {
+                          <span>{{ commune }}</span>
+                        }
+                      </button>
+                    </li>
+                  }
+                </ul>
+              } @else if (suggestions.statut !== 'repos') {
+                <small class="street-suggestions__status" role="status">{{
+                  ('publishProperty.locationStep.streetSuggestions.' + suggestions.statut) | translate
+                }}</small>
+              }
               @if (hasError('rue', 'required')) {
                 <small class="field__error">{{
                   'publishProperty.locationStep.errors.required' | translate
                 }}</small>
               }
-            </label>
+            </div>
 
             <label class="field field--number">
               <span>{{ 'publishProperty.locationStep.address.number' | translate }} *</span>
-              <input type="text" formControlName="numero" autocomplete="address-line2" />
+              <input
+                type="text"
+                formControlName="numero"
+                [placeholder]="'publishProperty.locationStep.address.numberPlaceholder' | translate"
+                autocomplete="address-line2"
+              />
               @if (hasError('numero', 'required')) {
                 <small class="field__error">{{
                   'publishProperty.locationStep.errors.required' | translate
@@ -87,6 +123,7 @@
               <input
                 type="text"
                 formControlName="codePostal"
+                [placeholder]="'publishProperty.locationStep.address.postcodePlaceholder' | translate"
                 inputmode="numeric"
                 autocomplete="postal-code"
               />
@@ -103,7 +140,12 @@
 
             <label class="field">
               <span>{{ 'publishProperty.locationStep.address.city' | translate }} *</span>
-              <input type="text" formControlName="localite" autocomplete="address-level2" />
+              <input
+                type="text"
+                formControlName="localite"
+                [placeholder]="'publishProperty.locationStep.address.cityPlaceholder' | translate"
+                autocomplete="address-level2"
+              />
               @if (hasError('localite', 'required')) {
                 <small class="field__error">{{
                   'publishProperty.locationStep.errors.required' | translate
@@ -132,9 +174,59 @@
               }
             </label>
           </div>
+
+          <div class="address-confirmation">
+            @let confirmation = confirmationAdresse();
+            @if (confirmation.statut !== 'enregistree') {
+              <button
+                type="button"
+                class="button button--secondary address-confirmation__verify"
+                [disabled]="confirmation.statut === 'verification'"
+                (click)="verifierAdresse()"
+              >
+                {{ 'publishProperty.locationStep.addressConfirmation.verify' | translate }}
+              </button>
+            }
+            @if (confirmation.statut !== 'repos') {
+              <p
+                class="address-confirmation__status"
+                [class.address-confirmation__status--confirmed]="confirmation.statut === 'confirmee' || confirmation.statut === 'enregistree'"
+                role="status"
+              >
+                {{ ('publishProperty.locationStep.addressConfirmation.' + confirmation.statut) | translate }}
+                @if (confirmation.statut === 'confirmee' || confirmation.statut === 'enregistree') {
+                  <strong>
+                    {{ confirmation.adresse.rue }} {{ confirmation.adresse.numero }}
+                    @if (confirmation.adresse.boite; as boite) {
+                      ({{ 'publishProperty.locationStep.address.box' | translate }} {{ boite }})
+                    }
+                    · {{ confirmation.adresse.codePostal }} {{ confirmation.adresse.localite }}
+                  </strong>
+                }
+              </p>
+            }
+            @if (confirmation.statut === 'ambigue') {
+              <ul
+                class="street-suggestions address-confirmation__choices"
+                [attr.aria-label]="'publishProperty.locationStep.addressConfirmation.choices' | translate"
+              >
+                @for (adresse of confirmation.correspondances; track adresse.identifiantBest) {
+                  <li>
+                    <button type="button" (click)="choisirAdresse(adresse)">
+                      {{ adresse.rue }} {{ adresse.numero }}
+                      @if (adresse.boite; as boite) {
+                        ({{ 'publishProperty.locationStep.address.box' | translate }} {{ boite }})
+                      }
+                      <span>{{ adresse.codePostal }} {{ adresse.localite }}</span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
         </section>
 
-        <section class="form-card" aria-labelledby="privacy-heading">
+        <section class="form-card" aria-labelledby="privacy-heading" [attr.inert]="saving() ? '' : null">
           <div class="form-card__heading form-card__heading--privacy">
             <div>
               <span class="material-symbols-outlined" aria-hidden="true">visibility_lock</span>
@@ -203,16 +295,21 @@
         } @else if (submitError()) {
           <p class="form-message form-message--error" role="alert">
             <span class="material-symbols-outlined" aria-hidden="true">error</span>
-            {{ 'publishProperty.states.saveError' | translate }}
+            {{
+              (submitError() === 'adresse'
+                ? 'publishProperty.locationStep.addressConfirmation.saveError'
+                : 'publishProperty.states.saveError'
+              ) | translate
+            }}
           </p>
         }
 
         <footer class="form-actions">
           <div class="form-actions__left">
-            <button type="button" class="button button--ghost" (click)="cancel()">
+            <button type="button" class="button button--ghost" [disabled]="saving()" (click)="cancel()">
               {{ 'publishProperty.actions.cancel' | translate }}
             </button>
-            <button type="button" class="button button--back" (click)="backToPropertyType()">
+            <button type="button" class="button button--back" [disabled]="saving()" (click)="backToPropertyType()">
               <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
               {{ 'publishProperty.locationStep.actions.back' | translate }}
             </button>
@@ -221,7 +318,7 @@
             <button
               type="button"
               class="button button--secondary"
-              [disabled]="saving()"
+              [disabled]="saving() || confirmationAdresse().statut === 'verification'"
               (click)="saveDraft(false)"
             >
               {{
@@ -231,7 +328,11 @@
                 ) | translate
               }}
             </button>
-            <button type="submit" class="button button--primary" [disabled]="saving()">
+            <button
+              type="submit"
+              class="button button--primary"
+              [disabled]="saving() || confirmationAdresse().statut === 'verification'"
+            >
               {{
                 (saving() && continuing()
                   ? 'publishProperty.actions.saving'

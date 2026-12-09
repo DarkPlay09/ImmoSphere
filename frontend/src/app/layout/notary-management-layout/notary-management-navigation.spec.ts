@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { NOTARY_MANAGEMENT_ROOT, NOTARY_MANAGEMENT_SECTIONS } from './notary-management-navigation';
 
@@ -40,7 +40,7 @@ describe('Notary management navigation', () => {
   });
 
   it('should disable navigation to unfinished pages', () => {
-    const unfinishedPages = ['clients', 'cases', 'subscription'];
+    const unfinishedPages = ['cases', 'subscription'];
 
     for (const id of unfinishedPages) {
       expect(links.find((link) => link.id === id)?.route).toBeNull();
@@ -61,5 +61,13 @@ describe('Notary management navigation', () => {
     expect(requests?.route).toBe('/notary/requests');
 
     expect(requests?.exact).toBe(false);
+  });
+
+  it('should provide the clients route', () => {
+    const clients = links.find((link) => link.id === 'clients');
+
+    expect(clients?.route).toBe('/notary/clients');
+
+    expect(clients?.exact).toBe(false);
   });
 });

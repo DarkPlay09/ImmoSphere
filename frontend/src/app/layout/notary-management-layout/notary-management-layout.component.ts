@@ -30,12 +30,16 @@ import type {
   ManagementSidebarSection,
 } from '../management/models/management-sidebar.model';
 
+import { NotaryRequestsService } from '../../features/notary-management/data-access/notary-requests.service';
+
 import { NOTARY_MANAGEMENT_SECTIONS } from './notary-management-navigation';
 
 @Component({
   selector: 'app-notary-management-layout',
 
   standalone: true,
+
+  providers: [NotaryRequestsService],
 
   imports: [
     RouterOutlet,
@@ -60,13 +64,20 @@ export class NotaryManagementLayoutComponent {
 
   private readonly session = inject(AuthSessionService);
 
+  private readonly requestsService = inject(NotaryRequestsService);
+
   // ==========================================
   // NAVIGATION
   // ==========================================
 
   readonly sections = computed<readonly ManagementSidebarSection[]>(() => {
     if (!this.isPreview) {
-      return NOTARY_MANAGEMENT_SECTIONS;
+      return NOTARY_MANAGEMENT_SECTIONS.map((section) => ({
+        ...section,
+        links: section.links.map((link) => link.id === 'requests'
+          ? { ...link, count: this.requestsService.pendingCount() }
+          : link),
+      }));
     }
 
     return NOTARY_MANAGEMENT_SECTIONS.map((section) => ({
@@ -118,6 +129,12 @@ export class NotaryManagementLayoutComponent {
   // ==========================================
 
   readonly isPreview = this.route.snapshot.data['preview'] === true;
+
+  constructor() {
+    if (!this.isPreview) {
+      this.requestsService.load();
+    }
+  }
 
   // ==========================================
   // SIDEBAR

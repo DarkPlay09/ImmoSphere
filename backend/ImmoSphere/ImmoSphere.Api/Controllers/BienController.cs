@@ -216,7 +216,8 @@ public class BienController : ControllerBase
         {
             DateTimeOffset verifieLeUtc = DateTimeOffset.UtcNow;
             IReadOnlyList<FixedInternetCoverage>? couverture = await verification.VerifierAsync(
-                brouillon.Rue, brouillon.Numero, brouillon.CodePostal, brouillon.Boite, cancellationToken);
+                brouillon.Rue, brouillon.Numero, brouillon.CodePostal, brouillon.Boite,
+                brouillon.AdresseLatitude, brouillon.AdresseLongitude, cancellationToken);
             if (couverture is null)
             {
                 return UnprocessableEntity(new
@@ -372,6 +373,7 @@ public class BienController : ControllerBase
     public async Task<IActionResult> UpdateDraftAsync(
         int id,
         [FromBody] ModificationBrouillonBienRequestDto request,
+        [FromServices] VerificationCouvertureApresPublication verificationCouverture,
         CancellationToken cancellationToken)
     {
         string? identityUserId = GetIdentityUserId();
@@ -388,6 +390,9 @@ public class BienController : ControllerBase
                     id,
                     ToDraftModification(request),
                     cancellationToken);
+
+            if (result == StatutModificationBrouillonBien.AdressePublieeModifiee)
+                verificationCouverture.Planifier(id);
 
             return MapDraftUpdateResult(result);
         }
@@ -611,7 +616,7 @@ public class BienController : ControllerBase
     {
         return result switch
         {
-            StatutModificationBrouillonBien.Modifie => NoContent(),
+            StatutModificationBrouillonBien.Modifie or StatutModificationBrouillonBien.AdressePublieeModifiee => NoContent(),
             StatutModificationBrouillonBien.Introuvable => DraftNotFound(),
             StatutModificationBrouillonBien.Interdit => PropertyNotOwned(),
             StatutModificationBrouillonBien.TypeBienIntrouvable =>
@@ -664,6 +669,7 @@ public class BienController : ControllerBase
             Boite = draft.Boite,
             CodePostal = draft.CodePostal,
             Localite = draft.Localite,
+            IdentifiantAdresseBest = draft.IdentifiantAdresseBest,
             AnneeConstruction = draft.AnneeConstruction,
             ConsommationEnergie = draft.ConsommationEnergie,
             NumeroPeb = draft.NumeroPeb,

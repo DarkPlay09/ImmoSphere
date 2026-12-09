@@ -1,0 +1,202 @@
+﻿<div class="notary-clients">
+  <app-management-page-header
+    titleKey="notaryManagement.navigation.clients"
+    [descriptionKey]="keys + '.description'"
+  />
+
+  <div class="notary-clients__stats">
+    @for (card of statCards(); track card.id) {
+      <app-stat-card
+        [class.stat-clients]="card.id === 'associatedClients'"
+        [class.stat-cases]="card.id === 'accessibleCases'"
+        [class.stat-requests]="card.id === 'pendingRequests'"
+        [labelKey]="card.labelKey"
+        [value]="card.value ?? '—'"
+        [detailKey]="card.detailKey"
+        [iconSrc]="card.iconSrc"
+        [iconTone]="card.tone"
+        [summary]="true"
+      />
+    }
+  </div>
+
+  <div class="notary-clients__toolbar">
+    <app-search-input
+      class="notary-clients__search"
+      [value]="search()"
+      (valueChange)="changeSearch($event)"
+      [placeholderKey]="keys + '.search.placeholder'"
+      [labelKey]="keys + '.search.label'"
+      iconSrc="icons/notary-clients/search.svg"
+    />
+
+    <div class="notary-clients__sort">
+      <span>
+        {{ keys + '.sort.label' | translate }}
+      </span>
+
+      <app-select
+        class="notary-clients__select"
+        [options]="sortOptions()"
+        [value]="selectedSort()"
+        [label]="keys + '.sort.label' | translate"
+        (valueChange)="changeSort($event)"
+      />
+    </div>
+  </div>
+
+  @if (errorKey(); as error) {
+    <app-alert
+      [titleKey]="keys + '.errorTitle'"
+      [messageKey]="error"
+      tone="danger"
+    />
+  }
+
+  <section
+    class="notary-clients__table"
+    [attr.aria-label]="keys + '.table.title' | translate"
+  >
+    <app-data-table
+      [rows]="page().items"
+      [columns]="columns()"
+      [rowKey]="rowKey"
+      [labelKey]="keys + '.table.title'"
+      [loading]="isLoading()"
+      [emptyTitleKey]="emptyTitleKey()"
+      [emptyDescriptionKey]="emptyDescriptionKey()"
+      [compact]="true"
+    />
+
+    @if (
+      isLoaded() &&
+      page().totalItems === 0 &&
+      clients().length > 0 &&
+      hasActiveFilters()
+      ) {
+      <div class="notary-clients__reset">
+        <app-action-button
+          [labelKey]="keys + '.search.reset'"
+          variant="secondary"
+          size="sm"
+          (actionRequested)="resetFilters()"
+        />
+      </div>
+    }
+
+    @if (isLoaded()) {
+      <footer class="notary-clients__pagination">
+        <p
+          class="notary-clients__summary"
+          aria-live="polite"
+        >
+          {{
+            keys + '.pagination.summary'
+              | translate: {
+              first: page().firstItem,
+              last: page().lastItem,
+              total: page().totalItems
+            }
+          }}
+        </p>
+
+        @if (page().totalItems > 0) {
+          <app-pagination
+            [page]="page().page"
+            [pageSize]="page().pageSize"
+            [totalItems]="page().totalItems"
+            [showSummary]="false"
+            [showPageSize]="false"
+            [showFirstLast]="false"
+            [hideSinglePage]="false"
+            previousIconSrc="icons/notary-clients/previous.svg"
+            nextIconSrc="icons/notary-clients/next.svg"
+            (paginationChange)="changePage($event)"
+          />
+        }
+      </footer>
+    }
+  </section>
+</div>
+
+<ng-template #identityCell let-client>
+  <div class="client-identity">
+    <app-avatar
+      class="client-identity__avatar"
+      [name]="fullName(
+        client.firstName,
+        client.lastName
+      )"
+      [imageSrc]="client.avatarUrl"
+      size="md"
+    />
+
+    <strong>
+      {{
+        fullName(
+          client.firstName,
+          client.lastName
+        )
+      }}
+    </strong>
+  </div>
+</ng-template>
+
+<ng-template #contactCell let-client>
+  <div class="client-contact">
+    <div class="client-contact__item">
+      <img
+        src="icons/notary-clients/mail.svg"
+        alt=""
+      />
+
+      <span>
+        {{ client.email || '—' }}
+      </span>
+    </div>
+
+    <div class="client-contact__item client-contact__item--secondary">
+      <img
+        src="icons/notary-clients/phone.svg"
+        alt=""
+      />
+
+      <span>
+        {{ client.phone || '—' }}
+      </span>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #casesCell let-client>
+  <app-status-badge
+    [class.client-cases-multiple]="client.associatedCaseCount > 1"
+    class="client-cases"
+    [labelKey]="
+      client.associatedCaseCount === 1
+        ? keys + '.table.caseCountSingle'
+        : keys + '.table.caseCountMultiple'
+    "
+    [labelParams]="{
+      count: client.associatedCaseCount
+    }"
+    [tone]="
+      client.associatedCaseCount > 1
+        ? 'primary'
+        : 'neutral'
+    "
+  />
+</ng-template>
+
+<ng-template #actionsCell let-client>
+  <app-action-button
+    class="client-action"
+    [labelKey]="keys + '.table.viewClient'"
+    variant="secondary"
+    size="sm"
+    iconSrc="icons/notary-clients/arrow.svg"
+    iconPosition="end"
+    [disabled]="isPreview"
+    (actionRequested)="openClient(client.id)"
+  />
+</ng-template>

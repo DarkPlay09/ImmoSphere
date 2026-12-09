@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace ImmoSphere.Api.Dtos.Biens;
 
 public sealed class BrouillonBienDetailResponseDto
@@ -11,6 +13,8 @@ public sealed class BrouillonBienDetailResponseDto
     public string? Boite { get; init; }
     public string? CodePostal { get; init; }
     public string? Localite { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? IdentifiantAdresseBest { get; init; }
     public int? AnneeConstruction { get; init; }
     public decimal? ConsommationEnergie { get; init; }
     public string? NumeroPeb { get; init; }
