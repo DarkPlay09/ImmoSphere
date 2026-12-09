@@ -158,7 +158,9 @@ public sealed class BienControllerTest
     }
 
     [TestMethod]
-    public async Task GetMyFavoritesShouldReturnMappedPropertiesForCurrentUser()
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task GetMyFavoritesShouldReturnMappedPropertiesForCurrentUser(bool withoutActiveNotaryAssociation)
     {
         var service = new StubBienService(new Bien())
         {
@@ -171,7 +173,7 @@ public sealed class BienControllerTest
         var controller = ControllerWithIdentity(service, "identity-user-42");
         using var cancellation = new CancellationTokenSource();
 
-        var result = await controller.GetMyFavoritesAsync(cancellation.Token);
+        var result = await controller.GetMyFavoritesAsync(cancellation.Token, withoutActiveNotaryAssociation);
 
         var ok = result as OkObjectResult;
         Assert.IsNotNull(ok);
@@ -183,6 +185,7 @@ public sealed class BienControllerTest
         Assert.AreEqual<decimal?>(250000m, favorite.Prix);
         Assert.AreEqual("Liège", favorite.Localite);
         Assert.AreEqual("/maison.jpg", favorite.ImagePrincipale);
+        Assert.AreEqual(withoutActiveNotaryAssociation, service.ReceivedWithoutActiveNotaryAssociation);
         Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
         Assert.AreEqual(cancellation.Token, service.ReceivedToken);
     }
@@ -852,12 +855,16 @@ public sealed class BienControllerTest
             return Task.FromResult(_bien!);
         }
 
+        public bool ReceivedWithoutActiveNotaryAssociation { get; private set; }
+
         public Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
             string identityUserId,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken,
+            bool withoutActiveNotaryAssociation = false)
         {
             ReceivedIdentityUserId = identityUserId;
             ReceivedToken = cancellationToken;
+            ReceivedWithoutActiveNotaryAssociation = withoutActiveNotaryAssociation;
             return FavoritesException is null
                 ? Task.FromResult(Favorites)
                 : Task.FromException<IReadOnlyList<BienRechercheResume>>(FavoritesException);
