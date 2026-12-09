@@ -3538,5 +3538,148 @@
       "error": "Bei der Überprüfung Ihrer Zugriffsrechte ist ein Fehler aufgetreten.",
       "retry": "Erneut versuchen"
     }
+  },
+  "admin": {
+    "navigation": {
+      "overview": "Übersicht",
+      "dashboard": "Dashboard",
+      "validation": "Prüfung",
+      "proRequests": "Profi-Anfragen",
+      "moderation": "Moderation",
+      "users": "Benutzer",
+      "reportedListings": "Gemeldete Inserate",
+      "reportedReviews": "Gemeldete Bewertungen",
+      "platform": "Plattformverwaltung",
+      "administrators": "Administratoren",
+      "faq": "FAQ",
+      "terms": "Nutzungsbedingungen",
+      "account": "Konto",
+      "profile": "Mein Profil"
+    },
+    "accessDenied": {
+      "title": "Zugriff verweigert",
+      "forbidden": "Sie verfügen nicht über die erforderlichen Administratorrechte für diesen Bereich.",
+      "error": "Ihre Administratorrechte konnten derzeit nicht überprüft werden. Bitte versuchen Sie es später erneut."
+    },
+    "comingSoon": {
+      "title": "Demnächst verfügbar",
+      "description": "Dieser Bereich der Verwaltung wird in einem kommenden Schritt freigeschaltet.",
+      "backToDashboard": "Zurück zum Dashboard"
+    },
+    "placeholders": {
+      "proRequests": "Prüfen Sie Anträge auf Agenturerstellung und Notarverifizierung.",
+      "users": "Durchsuchen und moderieren Sie Benutzerkonten der Plattform.",
+      "reportedListings": "Prüfen Sie von Benutzern gemeldete Immobilieninserate.",
+      "reportedReviews": "Moderieren Sie gemeldete Bewertungen zu Agenturen und Notaren.",
+      "faq": "Verwalten Sie häufig gestellte Fragen in allen vier Sprachen der Plattform.",
+      "terms": "Verfassen und veröffentlichen Sie die Nutzungsbedingungen der öffentlichen Website."
+    },
+    "actions": {
+      "retry": "Erneut versuchen"
+    },
+    "errors": {
+      "forbidden": "Für diese Aktion sind Administratorrechte erforderlich.",
+      "searchTooLong": "Ihre Suchanfrage ist zu lang (maximal 100 Zeichen).",
+      "loadFailed": "Die Daten konnten derzeit nicht geladen werden.",
+      "actionFailed": "Der Vorgang ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Überwachen Sie Prüfungsanfragen, Meldungen und Moderationsaktivitäten auf ImmoSphere.",
+      "metricsLabel": "Kennzahlen der Verwaltung",
+      "pendingCounter": "Zähler demnächst verfügbar",
+      "stubTitle": "Verwaltungsgrundlage aktiv",
+      "stubDescription": "Echtzeitzähler und Moderationslisten werden in Kürze aktiviert. Sie können bereits Administratoren und Ihr Profil verwalten.",
+      "metrics": {
+        "proRequests": "Profi-Anfragen",
+        "reportedUsers": "Gemeldete Benutzer",
+        "reportedListings": "Gemeldete Inserate",
+        "reportedReviews": "Gemeldete Bewertungen"
+      },
+      "links": {
+        "proRequests": "Anfragen ansehen",
+        "reportedUsers": "Benutzer moderieren",
+        "reportedListings": "Inserate prüfen",
+        "reportedReviews": "Bewertungen prüfen"
+      },
+      "shortcuts": {
+        "administratorsDescription": "Zugriffe und Administratorrollen verwalten",
+        "faqDescription": "Fragen und Antworten aktualisieren",
+        "termsDescription": "Nutzungsbedingungen einsehen und veröffentlichen",
+        "open": "Zugriff →",
+        "manage": "Verwalten →",
+        "edit": "Bearbeiten →"
+      }
+    },
+    "administrators": {
+      "title": "Administratoren",
+      "subtitle": "Verwalten Sie Benutzer, die zur Verwaltung der ImmoSphere-Plattform berechtigt sind.",
+      "addButton": "+ Administrator hinzufügen",
+      "searchLabel": "Administrator suchen",
+      "searchPlaceholder": "Nach Name oder E-Mail-Adresse suchen...",
+      "loading": "Administratoren werden geladen...",
+      "tableLabel": "Liste der Plattform-Administratoren",
+      "youBadge": "Sie",
+      "dateUnknown": "—",
+      "columns": {
+        "administrator": "Administrator",
+        "email": "E-Mail-Adresse",
+        "grantedAt": "Zuweisungsdatum",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "status": {
+        "active": "Aktiv",
+        "pending": "Ausstehend"
+      },
+      "actions": {
+        "view": "Ansehen",
+        "revoke": "Rechte entziehen"
+      },
+      "empty": {
+        "title": "Keine Administratoren",
+        "description": "Es wurden keine Administratorkonten gefunden.",
+        "searchTitle": "Keine Ergebnisse",
+        "searchDescription": "Kein Administrator entspricht Ihrer Suche."
+      },
+      "addDialog": {
+        "title": "Administrator hinzufügen",
+        "description": "Suchen Sie ein Benutzerkonto nach Name oder E-Mail-Adresse, um Administratorrechte zu vergeben.",
+        "searchLabel": "Benutzer suchen",
+        "searchPlaceholder": "Vorname, Nachname oder E-Mail-Adresse...",
+        "eligibilityHint": "Nur Konten ohne berufliche Rolle (Kunde oder Privatperson) können Administratorrechte erhalten.",
+        "minCharsHint": "Geben Sie mindestens 2 Zeichen ein, um die Suche zu starten.",
+        "searching": "Suche läuft...",
+        "noResults": "Keine Benutzer für diese Suche gefunden.",
+        "resultsLabel": "Gefundene Benutzer",
+        "continue": "Weiter",
+        "back": "Zurück",
+        "confirmMessage": "Bestätigen Sie die Vergabe der Administratorrechte an {{name}} ({{email}})? Eine Benachrichtigungs-E-Mail wird gesendet.",
+        "confirmAction": "Vergabe bestätigen",
+        "granting": "Wird vergeben...",
+        "success": "{{name}} verfügt nun über Administratorrechte.",
+        "ineligible": {
+          "alreadyAdmin": "Bereits Administrator",
+          "professionalRole": "Vorhandene berufliche Rolle"
+        },
+        "errors": {
+          "accountAlreadyHasRole": "Dieses Konto hat bereits eine berufliche Rolle und kann kein Administrator werden.",
+          "alreadyAdmin": "Dieser Benutzer verfügt bereits über Administratorrechte.",
+          "userNotFound": "Dieser Benutzer wurde nicht gefunden."
+        }
+      },
+      "revokeDialog": {
+        "title": "Administratorrechte entziehen",
+        "description": "Möchten Sie {{name}} die Administratorrechte wirklich entziehen? Das Benutzerkonto bleibt erhalten und eine Benachrichtigungs-E-Mail wird gesendet.",
+        "confirm": "Rechte entziehen",
+        "revoking": "Wird entzogen...",
+        "success": "Die Administratorrechte von {{name}} wurden entzogen.",
+        "errors": {
+          "lastAdmin": "Die Rechte des letzten Administrators der Plattform können nicht entzogen werden.",
+          "alreadyRevoked": "Die Rechte dieses Administrators wurden bereits von einem anderen Administrator entzogen.",
+          "userNotFound": "Dieser Benutzer wurde nicht gefunden."
+        }
+      }
+    }
   }
 }

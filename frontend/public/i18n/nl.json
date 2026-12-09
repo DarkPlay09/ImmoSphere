@@ -3538,5 +3538,148 @@
       "error": "Er is een fout opgetreden bij het controleren van uw toegangsrechten.",
       "retry": "Opnieuw proberen"
     }
+  },
+  "admin": {
+    "navigation": {
+      "overview": "Overzicht",
+      "dashboard": "Dashboard",
+      "validation": "Validatie",
+      "proRequests": "Pro-aanvragen",
+      "moderation": "Moderatie",
+      "users": "Gebruikers",
+      "reportedListings": "Gemelde advertenties",
+      "reportedReviews": "Gemelde beoordelingen",
+      "platform": "Platformbeheer",
+      "administrators": "Beheerders",
+      "faq": "FAQ",
+      "terms": "Gebruiksvoorwaarden",
+      "account": "Account",
+      "profile": "Mijn profiel"
+    },
+    "accessDenied": {
+      "title": "Toegang geweigerd",
+      "forbidden": "U beschikt niet over de vereiste beheerdersrechten om deze omgeving te openen.",
+      "error": "Uw beheerdersrechten kunnen momenteel niet worden gecontroleerd. Probeer het later opnieuw."
+    },
+    "comingSoon": {
+      "title": "Binnenkort beschikbaar",
+      "description": "Dit onderdeel van het beheerpaneel wordt in een volgende stap geactiveerd.",
+      "backToDashboard": "Terug naar het dashboard"
+    },
+    "placeholders": {
+      "proRequests": "Beoordeel aanvragen voor het aanmaken van makelaarskantoren en notarisverificatie.",
+      "users": "Bekijk en modereer gebruikersaccounts van het platform.",
+      "reportedListings": "Controleer vastgoedadvertenties die door gebruikers zijn gemeld.",
+      "reportedReviews": "Modereer gemelde beoordelingen over makelaars en notarissen.",
+      "faq": "Beheer veelgestelde vragen in de vier talen van het platform.",
+      "terms": "Stel de gebruiksvoorwaarden op en publiceer ze op de openbare website."
+    },
+    "actions": {
+      "retry": "Opnieuw proberen"
+    },
+    "errors": {
+      "forbidden": "Beheerdersrechten zijn vereist om deze actie uit te voeren.",
+      "searchTooLong": "Uw zoekopdracht is te lang (maximaal 100 tekens).",
+      "loadFailed": "De gegevens kunnen momenteel niet worden geladen.",
+      "actionFailed": "De bewerking is mislukt. Probeer het opnieuw."
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Volg validatieaanvragen, meldingen en moderatieactiviteiten op ImmoSphere op.",
+      "metricsLabel": "Indicatoren van het beheerpaneel",
+      "pendingCounter": "Teller binnenkort beschikbaar",
+      "stubTitle": "Beheerbasis actief",
+      "stubDescription": "Realtime tellers en moderatiewachtrijen worden binnenkort geactiveerd. U kunt nu al beheerders en uw profiel beheren.",
+      "metrics": {
+        "proRequests": "Professionele aanvragen",
+        "reportedUsers": "Gemelde gebruikers",
+        "reportedListings": "Gemelde advertenties",
+        "reportedReviews": "Gemelde beoordelingen"
+      },
+      "links": {
+        "proRequests": "Aanvragen bekijken",
+        "reportedUsers": "Gebruikers modereren",
+        "reportedListings": "Advertenties bekijken",
+        "reportedReviews": "Beoordelingen bekijken"
+      },
+      "shortcuts": {
+        "administratorsDescription": "Toegang en beheerdersrollen beheren",
+        "faqDescription": "Vragen en antwoorden bijwerken",
+        "termsDescription": "Gebruiksvoorwaarden bekijken en publiceren",
+        "open": "Toegang →",
+        "manage": "Beheren →",
+        "edit": "Bewerken →"
+      }
+    },
+    "administrators": {
+      "title": "Beheerders",
+      "subtitle": "Beheer de gebruikers die bevoegd zijn om het ImmoSphere-platform te beheren.",
+      "addButton": "+ Beheerder toevoegen",
+      "searchLabel": "Beheerder zoeken",
+      "searchPlaceholder": "Zoek op naam of e-mailadres...",
+      "loading": "Beheerders laden...",
+      "tableLabel": "Lijst van platformbeheerders",
+      "youBadge": "U",
+      "dateUnknown": "—",
+      "columns": {
+        "administrator": "Beheerder",
+        "email": "E-mailadres",
+        "grantedAt": "Toekenningsdatum",
+        "status": "Status",
+        "actions": "Acties"
+      },
+      "status": {
+        "active": "Actief",
+        "pending": "In afwachting"
+      },
+      "actions": {
+        "view": "Bekijken",
+        "revoke": "Rechten intrekken"
+      },
+      "empty": {
+        "title": "Geen beheerders",
+        "description": "Er zijn geen beheerdersaccounts gevonden.",
+        "searchTitle": "Geen resultaten",
+        "searchDescription": "Geen enkele beheerder komt overeen met uw zoekopdracht."
+      },
+      "addDialog": {
+        "title": "Beheerder toevoegen",
+        "description": "Zoek een gebruikersaccount op naam of e-mailadres om beheerdersrechten toe te kennen.",
+        "searchLabel": "Gebruiker zoeken",
+        "searchPlaceholder": "Voornaam, achternaam of e-mailadres...",
+        "eligibilityHint": "Alleen accounts zonder professionele rol (klant of particulier) kunnen beheerdersrechten krijgen.",
+        "minCharsHint": "Voer minstens 2 tekens in om te zoeken.",
+        "searching": "Zoeken...",
+        "noResults": "Geen gebruikers gevonden voor deze zoekopdracht.",
+        "resultsLabel": "Gevonden gebruikers",
+        "continue": "Doorgaan",
+        "back": "Terug",
+        "confirmMessage": "Bevestigt u het toekennen van beheerdersrechten aan {{name}} ({{email}})? Er wordt een melding per e-mail verzonden.",
+        "confirmAction": "Toekenning bevestigen",
+        "granting": "Toekennen...",
+        "success": "{{name}} beschikt nu over beheerdersrechten.",
+        "ineligible": {
+          "alreadyAdmin": "Al beheerder",
+          "professionalRole": "Bestaande professionele rol"
+        },
+        "errors": {
+          "accountAlreadyHasRole": "Dit account heeft al een professionele rol en kan geen beheerder worden.",
+          "alreadyAdmin": "Deze gebruiker beschikt al over beheerdersrechten.",
+          "userNotFound": "Deze gebruiker is niet gevonden."
+        }
+      },
+      "revokeDialog": {
+        "title": "Beheerdersrechten intrekken",
+        "description": "Weet u zeker dat u de beheerdersrechten van {{name}} wilt intrekken? Het gebruikersaccount blijft behouden en er wordt een e-mail verzonden.",
+        "confirm": "Rechten intrekken",
+        "revoking": "Intrekken...",
+        "success": "De beheerdersrechten van {{name}} zijn ingetrokken.",
+        "errors": {
+          "lastAdmin": "De rechten van de laatste beheerder van het platform kunnen niet worden ingetrokken.",
+          "alreadyRevoked": "De rechten van deze beheerder zijn al door een andere beheerder ingetrokken.",
+          "userNotFound": "Deze gebruiker is niet gevonden."
+        }
+      }
+    }
   }
 }

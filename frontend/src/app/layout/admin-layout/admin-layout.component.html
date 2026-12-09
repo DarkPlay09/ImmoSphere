@@ -1,0 +1,34 @@
+<app-management-layout
+  class="admin-layout"
+  [sidebarOpen]="sidebarOpen()"
+  (sidebarCloseRequested)="closeSidebar()"
+>
+  <app-management-header
+    management-header
+    spaceLabelKey="management.spaces.admin"
+    [homeRoute]="adminRoot"
+    [profileName]="userName()"
+    roleKey="management.roles.admin"
+    [menuExpanded]="sidebarOpen()"
+    (menuToggleRequested)="toggleSidebar()"
+  />
+  <app-management-sidebar
+    management-sidebar
+    [profile]="adminCard()"
+    [sections]="sections"
+    [logoutPending]="logoutPending()"
+    (linkSelected)="closeSidebar()"
+    (logoutRequested)="logout()"
+  />
+  @if (logoutFailed()) {
+    <app-alert
+      class="admin-layout__alert"
+      titleKey="navbar.logoutError"
+      tone="danger"
+      [dismissible]="true"
+      (dismissed)="logoutFailed.set(false)"
+    />
+  }
+  <router-outlet />
+  <app-management-footer management-footer />
+</app-management-layout>

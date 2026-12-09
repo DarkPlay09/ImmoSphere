@@ -7,6 +7,7 @@ import { authenticatedGuard } from './features/auth/guards/authenticated.guard';
 import { isDevMode } from '@angular/core';
 
 import { notaryManagementGuard } from './features/notary-management/guards/notary-management.guard';
+import { adminGuard } from './features/admin/guards/admin.guard';
 
 import { NOTARY_MANAGEMENT_CHILD_ROUTES } from './features/notary-management/notary-management.routes';
 
@@ -209,6 +210,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'admin-access-denied',
+        loadComponent: () =>
+          import('./features/admin/pages/admin-access-denied/admin-access-denied-page.component').then(
+            (m) => m.AdminAccessDeniedPageComponent,
+          ),
+      },
+      {
         path: '',
         loadComponent: () =>
           import('./features/home/pages/home/home.component').then((m) => m.HomeComponent),
@@ -318,6 +326,107 @@ export const routes: Routes = [
     ],
   },
 
+  // ==========================================
+  // ESPACE ADMINISTRATEUR (LOT C / UC35)
+  // ==========================================
+  {
+    path: 'admin',
+    canActivate: [adminGuard],
+    loadComponent: () =>
+      import('./layout/admin-layout/admin-layout.component').then(
+        (m) => m.AdminLayoutComponent,
+      ),
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () =>
+          import('./features/admin/pages/admin-dashboard/admin-dashboard-page.component').then(
+            (m) => m.AdminDashboardPageComponent,
+          ),
+      },
+      {
+        path: 'administrators',
+        loadComponent: () =>
+          import('./features/admin/pages/admin-administrators/admin-administrators-page.component').then(
+            (m) => m.AdminAdministratorsPageComponent,
+          ),
+      },
+      {
+        path: 'profile',
+        loadComponent: () =>
+          import('./features/profile/pages/my-profile/my-profile.component').then(
+            (m) => m.MyProfileComponent,
+          ),
+      },
+      {
+        path: 'pro-requests',
+        data: {
+          titleKey: 'admin.navigation.proRequests',
+          descriptionKey: 'admin.placeholders.proRequests',
+        },
+        loadComponent: () =>
+          import('./features/admin/pages/admin-placeholder/admin-placeholder-page.component').then(
+            (m) => m.AdminPlaceholderPageComponent,
+          ),
+      },
+      {
+        path: 'users',
+        data: {
+          titleKey: 'admin.navigation.users',
+          descriptionKey: 'admin.placeholders.users',
+        },
+        loadComponent: () =>
+          import('./features/admin/pages/admin-placeholder/admin-placeholder-page.component').then(
+            (m) => m.AdminPlaceholderPageComponent,
+          ),
+      },
+      {
+        path: 'reported-listings',
+        data: {
+          titleKey: 'admin.navigation.reportedListings',
+          descriptionKey: 'admin.placeholders.reportedListings',
+        },
+        loadComponent: () =>
+          import('./features/admin/pages/admin-placeholder/admin-placeholder-page.component').then(
+            (m) => m.AdminPlaceholderPageComponent,
+          ),
+      },
+      {
+        path: 'reported-reviews',
+        data: {
+          titleKey: 'admin.navigation.reportedReviews',
+          descriptionKey: 'admin.placeholders.reportedReviews',
+        },
+        loadComponent: () =>
+          import('./features/admin/pages/admin-placeholder/admin-placeholder-page.component').then(
+            (m) => m.AdminPlaceholderPageComponent,
+          ),
+      },
+      {
+        path: 'faq',
+        data: {
+          titleKey: 'admin.navigation.faq',
+          descriptionKey: 'admin.placeholders.faq',
+        },
+        loadComponent: () =>
+          import('./features/admin/pages/admin-placeholder/admin-placeholder-page.component').then(
+            (m) => m.AdminPlaceholderPageComponent,
+          ),
+      },
+      {
+        path: 'terms',
+        data: {
+          titleKey: 'admin.navigation.terms',
+          descriptionKey: 'admin.placeholders.terms',
+        },
+        loadComponent: () =>
+          import('./features/admin/pages/admin-placeholder/admin-placeholder-page.component').then(
+            (m) => m.AdminPlaceholderPageComponent,
+          ),
+      },
+    ],
+  },
   // ==========================================
   // ESPACE DE GESTION DU NOTAIRE
   // ==========================================

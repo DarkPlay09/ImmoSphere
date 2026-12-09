@@ -88,8 +88,19 @@ public static class IdentitySeeder
             }
         }
 
-        await EnsureUserAsync(userManager, db, "admin.notaires@example.test", password,
+        var adminProfil = await EnsureUserAsync(userManager, db, "admin.notaires@example.test", password,
             "Demo-Admin", "Alex", RoleNames.Administrateur);
+        if (!await db.UserClaims.AnyAsync(c =>
+                c.UserId == adminProfil.IdentityUserId && c.ClaimType == AdminClaimTypes.DateAttributionAdmin))
+        {
+            db.UserClaims.Add(new IdentityUserClaim<string>
+            {
+                UserId = adminProfil.IdentityUserId,
+                ClaimType = AdminClaimTypes.DateAttributionAdmin,
+                ClaimValue = DateTimeOffset.UtcNow.ToString("O"),
+            });
+            await db.SaveChangesAsync();
+        }
     }
 
     private static async Task<UtilisateurEntity> EnsureUserAsync(

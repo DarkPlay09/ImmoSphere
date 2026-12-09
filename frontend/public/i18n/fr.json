@@ -3542,5 +3542,148 @@
       "error": "Une erreur est survenue lors de la vérification de vos accès.",
       "retry": "Réessayer"
     }
+  },
+  "admin": {
+    "navigation": {
+      "overview": "Vue d'ensemble",
+      "dashboard": "Tableau de bord",
+      "validation": "Validation",
+      "proRequests": "Demandes pro",
+      "moderation": "Modération",
+      "users": "Utilisateurs",
+      "reportedListings": "Annonces signalées",
+      "reportedReviews": "Avis signalés",
+      "platform": "Gestion de la plateforme",
+      "administrators": "Administrateurs",
+      "faq": "FAQ",
+      "terms": "Conditions d'utilisation",
+      "account": "Compte",
+      "profile": "Mon profil"
+    },
+    "accessDenied": {
+      "title": "Accès refusé",
+      "forbidden": "Vous ne disposez pas des droits administrateur nécessaires pour accéder à cet espace.",
+      "error": "Impossible de vérifier vos droits d'administration pour le moment. Réessayez plus tard."
+    },
+    "comingSoon": {
+      "title": "Bientôt disponible",
+      "description": "Cette section de l'espace administrateur sera activée dans une prochaine étape.",
+      "backToDashboard": "Retour au tableau de bord"
+    },
+    "placeholders": {
+      "proRequests": "Examinez les demandes de création d'agence et de vérification notaire.",
+      "users": "Consultez et modérez les comptes utilisateurs de la plateforme.",
+      "reportedListings": "Examinez les annonces immobilières signalées par les utilisateurs.",
+      "reportedReviews": "Modérez les avis signalés sur les agences et les notaires.",
+      "faq": "Gérez les questions fréquentes dans les quatre langues de la plateforme.",
+      "terms": "Rédigez et publiez les conditions d'utilisation affichées sur le site public."
+    },
+    "actions": {
+      "retry": "Réessayer"
+    },
+    "errors": {
+      "forbidden": "Droits administrateur requis pour effectuer cette opération.",
+      "searchTooLong": "Votre recherche est trop longue (100 caractères maximum).",
+      "loadFailed": "Impossible de charger les données pour le moment.",
+      "actionFailed": "L'opération a échoué. Veuillez réessayer."
+    },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "subtitle": "Supervisez les demandes de validation, les signalements et les activités de modération d'ImmoSphere.",
+      "metricsLabel": "Indicateurs de l'espace administrateur",
+      "pendingCounter": "Compteur disponible prochainement",
+      "stubTitle": "Socle d'administration actif",
+      "stubDescription": "Les compteurs en temps réel et les files de modération seront activés prochainement. Vous pouvez dès maintenant gérer les administrateurs et votre profil.",
+      "metrics": {
+        "proRequests": "Demandes professionnelles",
+        "reportedUsers": "Utilisateurs signalés",
+        "reportedListings": "Annonces signalées",
+        "reportedReviews": "Avis signalés"
+      },
+      "links": {
+        "proRequests": "Voir les demandes",
+        "reportedUsers": "Modérer les utilisateurs",
+        "reportedListings": "Consulter les annonces",
+        "reportedReviews": "Consulter les avis"
+      },
+      "shortcuts": {
+        "administratorsDescription": "Gérer les accès et rôles administrateur",
+        "faqDescription": "Mettre à jour les questions et réponses",
+        "termsDescription": "Consulter et publier les conditions",
+        "open": "Accès →",
+        "manage": "Gérer →",
+        "edit": "Éditer →"
+      }
+    },
+    "administrators": {
+      "title": "Administrateurs",
+      "subtitle": "Gérez les utilisateurs autorisés à administrer la plateforme ImmoSphere.",
+      "addButton": "+ Ajouter un administrateur",
+      "searchLabel": "Rechercher un administrateur",
+      "searchPlaceholder": "Rechercher par nom ou adresse e-mail...",
+      "loading": "Chargement des administrateurs...",
+      "tableLabel": "Liste des administrateurs de la plateforme",
+      "youBadge": "Vous",
+      "dateUnknown": "—",
+      "columns": {
+        "administrator": "Administrateur",
+        "email": "Adresse e-mail",
+        "grantedAt": "Date d'attribution",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "status": {
+        "active": "Actif",
+        "pending": "En attente"
+      },
+      "actions": {
+        "view": "Voir",
+        "revoke": "Retirer les droits"
+      },
+      "empty": {
+        "title": "Aucun administrateur",
+        "description": "Aucun compte administrateur n'a été trouvé.",
+        "searchTitle": "Aucun résultat",
+        "searchDescription": "Aucun administrateur ne correspond à votre recherche."
+      },
+      "addDialog": {
+        "title": "Ajouter un administrateur",
+        "description": "Recherchez un compte utilisateur par nom ou adresse e-mail pour lui attribuer les droits d'administration.",
+        "searchLabel": "Rechercher un utilisateur",
+        "searchPlaceholder": "Nom, prénom ou adresse e-mail...",
+        "eligibilityHint": "Seuls les comptes sans rôle professionnel (client ou particulier) peuvent recevoir les droits administrateur.",
+        "minCharsHint": "Saisissez au moins 2 caractères pour lancer la recherche.",
+        "searching": "Recherche en cours...",
+        "noResults": "Aucun utilisateur trouvé pour cette recherche.",
+        "resultsLabel": "Utilisateurs correspondants",
+        "continue": "Continuer",
+        "back": "Retour",
+        "confirmMessage": "Confirmez-vous l'attribution des droits d'administrateur à {{name}} ({{email}}) ? Un e-mail de notification lui sera envoyé.",
+        "confirmAction": "Confirmer l'attribution",
+        "granting": "Attribution...",
+        "success": "{{name}} dispose désormais des droits administrateur.",
+        "ineligible": {
+          "alreadyAdmin": "Déjà administrateur",
+          "professionalRole": "Rôle professionnel existant"
+        },
+        "errors": {
+          "accountAlreadyHasRole": "Ce compte possède déjà un rôle professionnel et ne peut pas devenir administrateur.",
+          "alreadyAdmin": "Cet utilisateur dispose déjà des droits administrateur.",
+          "userNotFound": "Cet utilisateur est introuvable."
+        }
+      },
+      "revokeDialog": {
+        "title": "Retirer les droits administrateur",
+        "description": "Voulez-vous vraiment retirer les droits administrateur à {{name}} ? Son compte utilisateur sera conservé et un e-mail de notification lui sera envoyé.",
+        "confirm": "Retirer les droits",
+        "revoking": "Retrait en cours...",
+        "success": "Les droits administrateur de {{name}} ont été retirés.",
+        "errors": {
+          "lastAdmin": "Impossible de retirer les droits du dernier administrateur de la plateforme.",
+          "alreadyRevoked": "Les droits de cet administrateur ont déjà été retirés par un autre administrateur.",
+          "userNotFound": "Cet utilisateur est introuvable."
+        }
+      }
+    }
   }
 }
