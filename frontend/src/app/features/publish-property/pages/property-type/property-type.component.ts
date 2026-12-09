@@ -1,18 +1,24 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   OnInit,
   inject,
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { finalize, map, of, switchMap } from 'rxjs';
 
+import { AuthSessionService } from '../../../auth/data-access/auth-session.service';
 import { PropertySearchOptionsService } from '../../../../shared/properties/data-access/property-search-options.service';
 import { PropertySearchOption } from '../../../../shared/properties/models/property-search-options.model';
+import {
+  advertisementQuotaInfo,
+  quotaFeedbackForRole,
+} from '../../data-access/advertisement-quota';
 import { PublishPropertyApiService } from '../../data-access/publish-property-api.service';
 
 interface ChoicePresentation {
@@ -38,7 +44,7 @@ const PROPERTY_PRESENTATIONS: Record<string, ChoicePresentation> = {
 @Component({
   selector: 'app-property-type',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './property-type.component.html',
   styleUrl: './property-type.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -49,6 +55,7 @@ export class PropertyTypeComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly session = inject(AuthSessionService, { optional: true });
 
   readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
   readonly transactionTypes = signal<PropertySearchOption[]>([]);
@@ -61,6 +68,9 @@ export class PropertyTypeComponent implements OnInit {
   readonly saving = signal(false);
   readonly loadError = signal(false);
   readonly submitError = signal(false);
+  readonly quotaLimit = signal<number | null>(null);
+  readonly quotaCurrent = signal<number | null>(null);
+  readonly quotaGuidance = computed(() => quotaFeedbackForRole(this.session?.user()?.role));
   readonly savedDraftId = signal<number | null>(null);
   readonly saveSucceeded = signal(false);
 
@@ -165,6 +175,8 @@ export class PropertyTypeComponent implements OnInit {
 
     this.saving.set(true);
     this.submitError.set(false);
+    this.quotaLimit.set(null);
+    this.quotaCurrent.set(null);
     this.saveSucceeded.set(false);
 
     const existingDraftId = this.savedDraftId();
@@ -217,13 +229,23 @@ export class PropertyTypeComponent implements OnInit {
             void this.router.navigate(['/publier-un-bien', draftId, 'localisation']);
           }
         },
-        error: () => this.submitError.set(true),
+        error: (error: unknown) => {
+          const quota = advertisementQuotaInfo(error);
+          if (quota !== null) {
+            this.quotaLimit.set(quota.limit);
+            this.quotaCurrent.set(quota.current);
+          } else {
+            this.submitError.set(true);
+          }
+        },
       });
   }
 
   private resetSaveState(): void {
     this.saveSucceeded.set(false);
     this.submitError.set(false);
+    this.quotaLimit.set(null);
+    this.quotaCurrent.set(null);
   }
 
   private readDraftId(): number | null {

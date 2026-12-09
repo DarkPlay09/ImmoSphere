@@ -156,6 +156,21 @@
           <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
           {{ 'publishProperty.states.saved' | translate }}
         </p>
+      } @else if (quotaLimit(); as limit) {
+        <div class="form-message form-message--error" role="alert">
+          <span class="material-symbols-outlined" aria-hidden="true">error</span>
+          <div>
+            <p>
+              {{
+                quotaGuidance().messageKey
+                  | translate: { limit, current: quotaCurrent() ?? limit }
+              }}
+            </p>
+            @if (quotaGuidance().actionRoute; as route) {
+              <a [routerLink]="route">{{ quotaGuidance().actionLabelKey! | translate }}</a>
+            }
+          </div>
+        </div>
       } @else if (submitError()) {
         <p class="form-message form-message--error" role="alert">
           <span class="material-symbols-outlined" aria-hidden="true">error</span>

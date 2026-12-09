@@ -109,6 +109,13 @@ export const routes: Routes = [
             (m) => m.MyPropertiesComponent,
           ),
       },
+      {
+        path: 'subscription',
+        loadComponent: () =>
+          import('./features/profile/pages/account-subscription/account-subscription-page.component').then(
+            (m) => m.AccountSubscriptionPageComponent,
+          ),
+      },
     ],
   },
   {
