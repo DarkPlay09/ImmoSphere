@@ -3993,5 +3993,17 @@
         "submitting": "Deleting..."
       }
     }
+  },
+  "propertySearchFeatures": {
+    "bedrooms": "{{count}} bed.",
+    "bathrooms": "{{count}} bath.",
+    "area": "{{count}} m²",
+    "garage": "Garage",
+    "parking": "Parking",
+    "garden": "Garden",
+    "terrace": "Terrace",
+    "balcony": "Balcony",
+    "elevator": "Lift",
+    "pool": "Swimming pool"
   }
 }

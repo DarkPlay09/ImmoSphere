@@ -3993,5 +3993,17 @@
         "submitting": "Bezig met verwijderen..."
       }
     }
+  },
+  "propertySearchFeatures": {
+    "bedrooms": "{{count}} slpk.",
+    "bathrooms": "{{count}} badk.",
+    "area": "{{count}} m²",
+    "garage": "Garage",
+    "parking": "Parkeerplaats",
+    "garden": "Tuin",
+    "terrace": "Terras",
+    "balcony": "Balkon",
+    "elevator": "Lift",
+    "pool": "Zwembad"
   }
 }

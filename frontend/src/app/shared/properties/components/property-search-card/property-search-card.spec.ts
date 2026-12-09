@@ -149,4 +149,46 @@ describe('PropertySearchCardComponent', () => {
       'unknown',
     );
   });
+
+  // ==========================================
+  // CARACTÉRISTIQUES PERSONNALISÉES
+  // ==========================================
+
+  it('adapte les caractéristiques aux filtres appliqués', () => {
+    fixture.componentRef.setInput('searchQuery', {
+      jardin: true,
+
+      garage: true,
+    });
+
+    fixture.detectChanges();
+
+    expect(component.features().map((feature) => feature.id)).toEqual([
+      'garage',
+      'garden',
+      'bedrooms',
+    ]);
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelectorAll('.search-card__feature--highlighted')).toHaveLength(2);
+  });
+
+  it('restaure les caractéristiques après suppression des filtres', () => {
+    fixture.componentRef.setInput('searchQuery', {
+      jardin: true,
+    });
+
+    fixture.detectChanges();
+
+    fixture.componentRef.setInput('searchQuery', {});
+
+    fixture.detectChanges();
+
+    expect(component.features().map((feature) => feature.id)).toEqual([
+      'bedrooms',
+      'bathrooms',
+      'area',
+    ]);
+  });
 });

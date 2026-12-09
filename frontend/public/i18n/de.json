@@ -3993,5 +3993,17 @@
         "submitting": "Wird gelöscht..."
       }
     }
+  },
+  "propertySearchFeatures": {
+    "bedrooms": "{{count}} Schlafz.",
+    "bathrooms": "{{count}} Bad",
+    "area": "{{count}} m²",
+    "garage": "Garage",
+    "parking": "Stellplatz",
+    "garden": "Garten",
+    "terrace": "Terrasse",
+    "balcony": "Balkon",
+    "elevator": "Aufzug",
+    "pool": "Schwimmbad"
   }
 }

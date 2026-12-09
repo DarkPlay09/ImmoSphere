@@ -3997,5 +3997,17 @@
         "submitting": "Suppression en cours..."
       }
     }
+  },
+  "propertySearchFeatures": {
+    "bedrooms": "{{count}} ch.",
+    "bathrooms": "{{count}} sdb.",
+    "area": "{{count}} m²",
+    "garage": "Garage",
+    "parking": "Parking",
+    "garden": "Jardin",
+    "terrace": "Terrasse",
+    "balcony": "Balcon",
+    "elevator": "Ascenseur",
+    "pool": "Piscine"
   }
 }
