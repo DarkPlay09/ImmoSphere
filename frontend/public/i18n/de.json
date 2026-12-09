@@ -811,7 +811,12 @@
       "tryComplete": "360°-Rundgang im Vollbild ausprobieren",
       "viewProperty": "Immobilienanzeige ansehen",
       "loading": "360°-Rundgang wird geladen...",
-      "error": "Der 360°-Rundgang kann derzeit nicht geladen werden."
+      "error": "Der 360°-Rundgang kann derzeit nicht geladen werden.",
+      "featuredProperty": "Immobilie im Fokus",
+      "sale": "Zu verkaufen",
+      "rent": "Zu vermieten",
+      "perMonth": "/ Monat",
+      "unavailable": "Derzeit ist keine Immobilie mit einem virtuellen Rundgang verfügbar."
     },
     "latest": {
       "eyebrow": "Immobilienauswahl",

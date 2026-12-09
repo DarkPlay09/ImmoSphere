@@ -1,28 +1,167 @@
-<section class="home-virtual-tour" aria-labelledby="home-virtual-tour-title">
+<section
+  class="home-virtual-tour"
+  aria-labelledby="home-virtual-tour-title"
+>
   <div class="home-virtual-tour__container">
     <header class="home-virtual-tour__header">
       <span class="home-virtual-tour__eyebrow">
-        {{ 'home.virtualTour.eyebrow' | translate }}
+        {{ keys + '.eyebrow' | translate }}
       </span>
-      <h2 id="home-virtual-tour-title">{{ 'home.virtualTour.title' | translate }}</h2>
-      <p>{{ 'home.virtualTour.description' | translate }}</p>
+
+      <h2 id="home-virtual-tour-title">
+        {{ keys + '.title' | translate }}
+      </h2>
+
+      <p>{{ keys + '.description' | translate }}</p>
     </header>
 
     @if (property(); as featuredProperty) {
-      @if (featuredProperty.vues360.length > 0) {
-        <app-property-virtual-tour
-          variant="showcase"
-          [views]="featuredProperty.vues360"
-          [propertyId]="featuredProperty.id"
-        />
-      }
+      <article class="featured-property">
+        <div class="featured-property__identity">
+          <div class="featured-property__labels">
+            <span
+              class="featured-property__transaction"
+              [class.featured-property__transaction--rent]="isRental()"
+            >
+              {{ transactionKey() | translate }}
+            </span>
+
+            <span class="featured-property__label">
+              {{ keys + '.featuredProperty' | translate }}
+            </span>
+          </div>
+
+          <h3>{{ featuredProperty.titre }}</h3>
+
+          @if (location()) {
+            <p class="featured-property__location">
+              <span
+                class="material-symbols-outlined"
+                aria-hidden="true"
+              >
+                location_on
+              </span>
+
+              {{ location() }}
+            </p>
+          }
+        </div>
+
+        <div class="featured-property__details">
+          <div class="featured-property__pricing">
+            @if (formattedPrice(); as price) {
+              <p class="featured-property__price">
+                {{ price }}
+
+                @if (isRental()) {
+                  <span class="featured-property__period">
+                    {{ keys + '.perMonth' | translate }}
+                  </span>
+                }
+              </p>
+            }
+
+            @if (peb(); as rating) {
+              <app-peb-badge
+                [rating]="rating"
+                size="medium"
+              />
+            }
+          </div>
+
+          @if (characteristics(); as info) {
+            <div class="featured-property__features">
+              @if (info.nombreChambres > 0) {
+                <span class="featured-property__feature">
+                  <span
+                    class="material-symbols-outlined"
+                    aria-hidden="true"
+                  >
+                    bed
+                  </span>
+
+                  {{ info.nombreChambres }}
+
+                  {{
+                    'propertyDetail.summary.facts.bedrooms'
+                      | translate
+                  }}
+                </span>
+              }
+
+              @if (info.nombreSallesDeBain > 0) {
+                <span class="featured-property__feature">
+                  <span
+                    class="material-symbols-outlined"
+                    aria-hidden="true"
+                  >
+                    bathtub
+                  </span>
+
+                  {{ info.nombreSallesDeBain }}
+
+                  {{
+                    'propertyDetail.summary.facts.bathrooms'
+                      | translate
+                  }}
+                </span>
+              }
+
+              @if (info.surfaceHabitable > 0) {
+                <span class="featured-property__feature">
+                  <span
+                    class="material-symbols-outlined"
+                    aria-hidden="true"
+                  >
+                    square_foot
+                  </span>
+
+                  {{
+                    'propertyDetail.values.area'
+                      | translate: {
+                      value: info.surfaceHabitable
+                    }
+                  }}
+                </span>
+              }
+            </div>
+          }
+        </div>
+      </article>
+
+      <app-property-virtual-tour
+        variant="showcase"
+        [views]="featuredProperty.vues360"
+        [propertyId]="featuredProperty.id"
+      />
     } @else if (loading()) {
-      <div class="home-virtual-tour__status">
-        {{ 'home.virtualTour.loading' | translate }}
+      <div
+        class="home-virtual-tour__status"
+        role="status"
+        aria-live="polite"
+      >
+        {{ keys + '.loading' | translate }}
       </div>
     } @else if (error()) {
-      <div class="home-virtual-tour__status home-virtual-tour__status--error">
-        {{ 'home.virtualTour.error' | translate }}
+      <div
+        class="home-virtual-tour__status home-virtual-tour__status--error"
+        role="alert"
+      >
+        {{ keys + '.error' | translate }}
+      </div>
+    } @else {
+      <div
+        class="home-virtual-tour__status"
+        role="status"
+      >
+        <span
+          class="material-symbols-outlined"
+          aria-hidden="true"
+        >
+          360
+        </span>
+
+        {{ keys + '.unavailable' | translate }}
       </div>
     }
   </div>

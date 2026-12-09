@@ -815,7 +815,12 @@
       "tryComplete": "Essayer la visite 360° en plein écran",
       "viewProperty": "Consulter la fiche du bien",
       "loading": "Chargement de la visite 360°...",
-      "error": "Impossible de charger la visite 360° pour le moment."
+      "error": "Impossible de charger la visite 360° pour le moment.",
+      "featuredProperty": "Bien à découvrir",
+      "sale": "À vendre",
+      "rent": "À louer",
+      "perMonth": "/ mois",
+      "unavailable": "Aucun bien avec une visite virtuelle n'est disponible actuellement."
     },
     "latest": {
       "eyebrow": "Sélection immobilière",

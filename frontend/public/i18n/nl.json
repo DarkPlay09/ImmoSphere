@@ -810,7 +810,12 @@
       "tryComplete": "Probeer de 360°-rondleiding op volledig scherm",
       "viewProperty": "Bekijk de woningfiche",
       "loading": "360°-rondleiding laden...",
-      "error": "De 360°-rondleiding kan momenteel niet worden geladen."
+      "error": "De 360°-rondleiding kan momenteel niet worden geladen.",
+      "featuredProperty": "Uitgelicht vastgoed",
+      "sale": "Te koop",
+      "rent": "Te huur",
+      "perMonth": "/ maand",
+      "unavailable": "Er is momenteel geen woning met een virtuele rondleiding beschikbaar."
     },
     "latest": {
       "eyebrow": "Vastgoedselectie",
