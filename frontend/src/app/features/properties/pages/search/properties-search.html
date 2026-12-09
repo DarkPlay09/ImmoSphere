@@ -223,6 +223,7 @@
             >
               <app-property-search-card
                 [property]="property"
+                [advertiser]="advertisers().get(property.id) ?? null"
                 [selected]="property.id === selectedPropertyId()"
                 (detailsRequested)="onDetailsRequested($event)"
               />
@@ -308,6 +309,11 @@
                       <span>/mois</span>
                     }
                   </p>
+
+                  <app-property-advertiser
+                    class="search-results__preview-advertiser"
+                    [advertiser]="advertisers().get(property.id) ?? null"
+                  />
 
                   <a
                     class="search-results__preview-link"

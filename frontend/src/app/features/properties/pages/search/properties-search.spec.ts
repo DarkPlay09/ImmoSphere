@@ -6,6 +6,10 @@ import { PropertySearchOptionsService } from '../../../../shared/properties/data
 import { PropertySearchService } from '../../../../shared/properties/data-access/property-search.service';
 import { PropertiesSearchComponent } from './properties-search';
 
+import { PropertyDetailApiService } from '../../data-access/property-detail-api.service';
+
+import { EMPTY } from 'rxjs';
+
 describe('PropertiesSearchComponent', () => {
   let component: PropertiesSearchComponent;
   let fixture: ComponentFixture<PropertiesSearchComponent>;
@@ -31,6 +35,13 @@ describe('PropertiesSearchComponent', () => {
         {
           provide: PropertySearchService,
           useValue: { search: () => of({ biens: [], total: 0, page: 1, nombrePages: 0 }) },
+        },
+        {
+          provide: PropertyDetailApiService,
+
+          useValue: {
+            getById: () => EMPTY,
+          },
         },
       ],
     }).compileComponents();

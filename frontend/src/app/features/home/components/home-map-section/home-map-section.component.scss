@@ -336,6 +336,10 @@
     outline: 2px solid #521453;
     outline-offset: 3px;
   }
+
+  &__preview-advertiser {
+    margin: 4px 0;
+  }
 }
 
 @media (max-width: 700px) {

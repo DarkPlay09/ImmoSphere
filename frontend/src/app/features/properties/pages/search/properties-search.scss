@@ -741,6 +741,10 @@
       outline-offset: 3px;
     }
   }
+
+  &__preview-advertiser {
+    margin: 4px 0;
+  }
 }
 
 :host ::ng-deep .search-results__map-wrapper app-property-map .property-map {
