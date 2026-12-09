@@ -219,7 +219,7 @@ export class NotaryRequestDrawerComponent {
       return false;
     }
 
-    return !this.pending() || this.loading() || this.errorKey() !== null;
+    return !this.pending() || !this.detail() || this.loading() || this.errorKey() !== null;
   });
 
   onDecision(action: NotaryRequestDecisionAction): void {

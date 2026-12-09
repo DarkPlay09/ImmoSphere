@@ -2,6 +2,7 @@
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   signal,
   TemplateRef,
@@ -12,11 +13,11 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { NgTemplateOutlet } from '@angular/common';
 
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { map } from 'rxjs';
+import { map, switchMap } from 'rxjs';
 
 import { ManagementPageHeaderComponent } from '../../../../layout/management/management-page-header/management-page-header.component';
 
@@ -41,6 +42,10 @@ import type {
   DataTableCellContext,
 } from '../../../../shared/ui/data-table/data-table.model';
 
+import { NotaryRequestDrawerComponent } from '../../components/notary-request-drawer/notary-request-drawer.component';
+import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/confirm-dialog.component';
+import type { NotaryRequestDetailState } from '../../models/notary-request-detail.model';
+import type { NotaryRequestDecisionAction, NotaryRequestDecisionCommand, NotaryRequestDecision } from '../../models/notary-request-decision.model';
 import { NotaryRequestsService } from '../../data-access/notary-requests.service';
 
 import type { NotaryDashboardState } from '../../models/notary-dashboard.model';
@@ -77,6 +82,8 @@ import {
     StatusBadgeComponent,
     DataTableComponent,
     RouterLink,
+    NotaryRequestDrawerComponent,
+    ConfirmDialogComponent,
   ],
 
   templateUrl: './notary-dashboard-page.component.html',
@@ -187,6 +194,88 @@ export class NotaryDashboardPageComponent {
     (this.requestsService.data()?.requests ?? []).filter((request) => request.status === 'pending'));
 
   readonly pendingRequestCount = this.requestsService.pendingCount;
+
+  readonly isPreview = this.route.parent?.snapshot.data['preview'] === true;
+  readonly requestKeys = 'notaryManagement.requests';
+  readonly selectedRequestId = signal<string | null>(null);
+  readonly selectedRequest = computed(() => (this.requestsService.data()?.requests ?? []).find(
+    (request) => request.id === this.selectedRequestId(),
+  ) ?? null);
+  private readonly detailState = toSignal(
+    toObservable(this.selectedRequestId).pipe(switchMap((id) => this.requestsService.getDetail(id))),
+    { initialValue: { status: 'unavailable' } as NotaryRequestDetailState },
+  );
+  readonly selectedDetailState = computed<NotaryRequestDetailState>(() => {
+    const state = this.detailState();
+    const id = this.selectedRequestId();
+    if (state.status === 'loaded' && state.detail.id === id) {
+      const current = this.selectedRequest();
+      return current && current.status !== 'pending'
+        ? { status: 'loaded', detail: { ...state.detail, status: current.status } }
+        : state;
+    }
+    if ((state.status === 'loading' || state.status === 'error') && state.requestId === id) return state;
+    return { status: 'unavailable' };
+  });
+
+  readonly decision = signal<NotaryRequestDecision | null>(null);
+  private readonly activeCommand = signal<NotaryRequestDecisionCommand | null>(null);
+  readonly decisionBusy = this.requestsService.decisionBusy;
+  readonly decisionResult = computed(() => {
+    const command = this.activeCommand();
+    const state = this.requestsService.decisionState();
+    return command && state.status !== 'idle' && state.operationId === command.operationId ? state : null;
+  });
+  readonly decisionErrorKey = computed(() => {
+    const result = this.decisionResult();
+    return result?.status === 'error' ? result.errorKey : null;
+  });
+  readonly canConfirmDecision = computed(() => !this.isPreview && !this.decisionBusy()
+    && this.requestsState().status === 'loaded' && this.pendingRequests().some(
+      (request) => request.id === this.decision()?.requestId,
+    ));
+
+  openRequest(requestId: string): void {
+    if (!this.isPreview) this.selectedRequestId.set(requestId);
+  }
+
+  closeDrawer(): void {
+    this.selectedRequestId.set(null);
+  }
+
+  openDecision(action: NotaryRequestDecisionAction, requestId: string | null): void {
+    if (this.isPreview || this.decisionBusy() || this.decision() || !requestId
+      || !this.pendingRequests().some((request) => request.id === requestId)) return;
+    this.activeCommand.set(null);
+    this.decision.set({ action, requestId });
+  }
+
+  closeDecision(): void {
+    if (this.decisionBusy()) return;
+    this.decision.set(null);
+    this.activeCommand.set(null);
+  }
+
+  confirmDecision(): void {
+    const decision = this.decision();
+    if (!decision?.requestId || !this.canConfirmDecision()) return;
+    const command = {
+      operationId: this.requestsService.nextOperationId(),
+      requestId: decision.requestId,
+      action: decision.action,
+    };
+    this.activeCommand.set(command);
+    this.requestsService.submitDecision(command);
+  }
+
+  constructor() {
+    effect(() => {
+      const command = this.activeCommand();
+      if (!command || this.decisionResult()?.status !== 'succeeded') return;
+      this.closeDecision();
+      if (this.selectedRequestId() === command.requestId) this.closeDrawer();
+    });
+  }
 
   retryRequests(): void {
     this.requestsService.load();
