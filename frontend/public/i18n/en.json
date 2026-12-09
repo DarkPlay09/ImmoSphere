@@ -3548,5 +3548,10 @@
     "confidential": "Confidential address",
     "approximate": "Approximate location",
     "legend": "Solid marker: exact location · 🔒: confidential address · ≈: approximate location"
+  },
+  "propertyAdvertiser": {
+    "private": "Private advertiser",
+    "agency": "Real estate agency",
+    "unknown": "Advertiser not specified"
   }
 }

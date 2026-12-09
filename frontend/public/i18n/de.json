@@ -3548,5 +3548,10 @@
     "confidential": "Vertrauliche Adresse",
     "approximate": "Ungefähre Position",
     "legend": "Ausgefüllte Markierung: genaue Position · 🔒: vertrauliche Adresse · ≈: ungefähre Position"
+  },
+  "propertyAdvertiser": {
+    "private": "Privater Anbieter",
+    "agency": "Immobilienagentur",
+    "unknown": "Anbieter nicht angegeben"
   }
 }

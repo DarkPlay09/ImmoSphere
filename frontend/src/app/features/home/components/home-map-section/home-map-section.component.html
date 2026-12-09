@@ -90,6 +90,11 @@
               {{ property.price.toLocaleString('fr-BE') }} €
             </p>
 
+            <app-property-advertiser
+              class="home-map__preview-advertiser"
+              [advertiser]="property.advertiser ?? null"
+            />
+
             <button
               type="button"
               class="home-map__view-property"

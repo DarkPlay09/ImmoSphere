@@ -27,6 +27,10 @@ import { HomePropertiesApiService } from '../../data-access/home-properties-api.
 
 import { PropertyDetailApiService } from '../../../properties/data-access/property-detail-api.service';
 
+import { PropertyAdvertiserComponent } from '../../../../shared/properties/components/property-advertiser/property-advertiser.component';
+
+import { mapPropertyAdvertiser } from '../../../../shared/properties/mappers/property-advertiser.mapper';
+
 type RegionFilter = BelgiumRegion | 'all';
 
 @Component({
@@ -34,7 +38,7 @@ type RegionFilter = BelgiumRegion | 'all';
 
   standalone: true,
 
-  imports: [TranslatePipe, PropertyMapComponent, PebBadgeComponent],
+  imports: [TranslatePipe, PropertyMapComponent, PebBadgeComponent, PropertyAdvertiserComponent],
 
   templateUrl: './home-map-section.component.html',
 
@@ -99,13 +103,13 @@ export class HomeMapSectionComponent {
           mergeMap(
             (property, index) =>
               this.detailApi.getById(property.id).pipe(
-                map((detail) => ({
-                  index,
+                map((detail) => {
+                  const validDetail = detail.id === property.id;
 
-                  marker: mapPropertyToMarker(
+                  const marker = mapPropertyToMarker(
                     property,
 
-                    detail.id === property.id
+                    validDetail
                       ? {
                           province: detail.province,
 
@@ -114,8 +118,20 @@ export class HomeMapSectionComponent {
                           position: detail.position,
                         }
                       : {},
-                  ),
-                })),
+                  );
+
+                  return {
+                    index,
+
+                    marker: marker
+                      ? {
+                          ...marker,
+
+                          advertiser: validDetail ? mapPropertyAdvertiser(detail.vendeur) : null,
+                        }
+                      : null,
+                  };
+                }),
 
                 catchError(() =>
                   of({
