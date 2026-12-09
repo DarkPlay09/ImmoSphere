@@ -75,6 +75,7 @@ builder.Services.AddAntiforgery(options =>
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<IEmailService, SmtpEmailService>();
+builder.Services.AddScoped<IEmailWithAttachmentsService, SmtpEmailService>();
 builder.Services.AddScoped<ITokenService, JwtTokenService>();
 
 // ==========================================
@@ -311,6 +312,7 @@ builder.Services.AddScoped<IFaqService, FaqService>();
 builder.Services.AddScoped<INotariesService, NotariesService>();
 builder.Services.AddScoped<INotaryAssociationService, NotaryAssociationService>();
 builder.Services.AddScoped<INotaryCaseService, NotaryCaseService>();
+builder.Services.AddScoped<INotaryDocumentEmailService, NotaryDocumentEmailService>();
 builder.Services.AddScoped<INotaryProfileService, NotaryProfileService>();
 builder.Services.AddScoped<IFavoriService, FavoriService>();
 builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
