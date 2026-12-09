@@ -1,4 +1,4 @@
-﻿<div class="case-detail">
+<div class="case-detail">
   <header class="case-detail__header">
     <div class="case-detail__heading">
       <nav
@@ -207,6 +207,10 @@
 
   <section
     class="case-detail__content"
+    [class.case-detail__content--standalone]="
+      selectedTab() === 'information' &&
+      (isPreview || isLoaded())
+    "
     [attr.aria-label]="selectedTabLabelKey() | translate"
     [attr.aria-busy]="isLoading()"
   >
@@ -231,10 +235,12 @@
     } @else if (isPreview || isLoaded()) {
       @switch (selectedTab()) {
         @case ('information') {
-          <app-empty-state
-            [titleKey]="keys + '.tabs.information'"
-            [descriptionKey]="keys + '.sectionUnavailable'"
-            [iconSrc]="icons + '/information-active.svg'"
+          <app-notary-case-information
+            [caseData]="caseData()"
+            [preview]="isPreview"
+            [locale]="locale()"
+            [detailRoute]="detailRoute"
+            [documentsQueryParams]="tabQueryParams('documents')"
           />
         }
 

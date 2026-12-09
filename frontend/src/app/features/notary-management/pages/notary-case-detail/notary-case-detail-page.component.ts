@@ -1,4 +1,4 @@
-﻿import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 
 import { toSignal } from '@angular/core/rxjs-interop';
 
@@ -29,6 +29,8 @@ import { formatClientAssociationDate } from '../notary-clients/notary-clients-vi
 
 import { casePropertyLocation } from '../notary-cases/notary-cases-view';
 
+import { NotaryCaseInformationComponent } from '../../components/notary-case-information/notary-case-information.component';
+
 import {
   NOTARY_CASE_DETAIL_KEYS,
   NOTARY_CASE_DETAIL_ICONS,
@@ -50,6 +52,7 @@ import {
     AlertComponent,
     ActionButtonComponent,
     PebBadgeComponent,
+    NotaryCaseInformationComponent,
   ],
 
   templateUrl: './notary-case-detail-page.component.html',

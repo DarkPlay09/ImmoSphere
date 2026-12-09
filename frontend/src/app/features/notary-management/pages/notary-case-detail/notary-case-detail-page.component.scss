@@ -1,4 +1,4 @@
-﻿:host {
+:host {
   display: block;
 
   min-width: 0;
@@ -627,4 +627,16 @@ a:focus-visible {
       font-size: 13px;
     }
   }
+}
+
+.case-detail__content--standalone {
+  min-height: 0;
+
+  padding: 0;
+
+  border-radius: 0;
+
+  background: transparent;
+
+  box-shadow: none;
 }

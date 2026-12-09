@@ -1,5 +1,7 @@
 ﻿import type { NotaryCaseListItem, NotaryCaseListProperty } from './notary-cases.model';
 
+import type { NotaryCaseInformation } from './notary-case-information.model';
+
 // ==========================================
 // ONGLETS DU DOSSIER
 // ==========================================
@@ -34,6 +36,8 @@ export interface NotaryCaseDetail extends Omit<NotaryCaseListItem, 'property'> {
   expectedAgreementDate: string | null;
 
   partyCount: number | null;
+
+  information?: NotaryCaseInformation | null;
 }
 
 // ==========================================

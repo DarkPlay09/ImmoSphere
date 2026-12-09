@@ -3012,6 +3012,50 @@
           "information": "Property information",
           "parties": "Parties involved",
           "documents": "Documents"
+        },
+        "information": {
+          "generalTitle": "General information",
+          "features": {
+            "propertyType": "Property type",
+            "actNature": "Type of deed",
+            "price": "Agreed price",
+            "livingArea": "Living area",
+            "bedrooms": "Bedrooms",
+            "bathrooms": "Sanitary facilities",
+            "floor": "Level & Floor",
+            "terrace": "Private terrace",
+            "constructionYear": "Year built",
+            "availability": "Property availability",
+            "parking": "Parking",
+            "condition": "Property condition"
+          },
+          "values": {
+            "text": "{{value}}",
+            "area": "{{value}} m²",
+            "bedroomSingle": "{{value}} bedroom",
+            "bedroomMultiple": "{{value}} bedrooms",
+            "bathrooms": "{{bathrooms}} bathroom(s) + {{toilets}} WC",
+            "floor": "Floor {{floor}} / {{total}}"
+          },
+          "description": {
+            "title": "Property description",
+            "publicListing": "View the public ImmoSphere listing",
+            "equipmentUnavailable": "Equipment: data unavailable",
+            "noEquipment": "No equipment specified"
+          },
+          "legal": {
+            "title": "Notarial case",
+            "reference": "Internal reference",
+            "openedAt": "Case opening date",
+            "actingNotary": "Acting notary",
+            "partnerAgency": "Partner real estate agency",
+            "agent": "Contact person: {{name}}",
+            "status": "Status",
+            "openDocuments": "Access documents",
+            "progress": "Deed progress",
+            "progressUnavailable": "Progress unavailable",
+            "nextStep": "Next step: {{step}}"
+          }
         }
       }
     },

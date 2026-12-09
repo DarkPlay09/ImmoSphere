@@ -3016,6 +3016,50 @@
           "information": "Informations du bien",
           "parties": "Parties impliquées",
           "documents": "Documents"
+        },
+        "information": {
+          "generalTitle": "Informations générales",
+          "features": {
+            "propertyType": "Type de bien",
+            "actNature": "Nature de l'acte",
+            "price": "Prix convenu",
+            "livingArea": "Surface habitable",
+            "bedrooms": "Chambres",
+            "bathrooms": "Sanitaires",
+            "floor": "Niveau & Étage",
+            "terrace": "Terrasse privative",
+            "constructionYear": "Année de constr.",
+            "availability": "Disponibilité du bien",
+            "parking": "Stationnement",
+            "condition": "État du bien"
+          },
+          "values": {
+            "text": "{{value}}",
+            "area": "{{value}} m²",
+            "bedroomSingle": "{{value}} chambre",
+            "bedroomMultiple": "{{value}} chambres",
+            "bathrooms": "{{bathrooms}} SDB + {{toilets}} WC",
+            "floor": "Étage {{floor}} / {{total}}"
+          },
+          "description": {
+            "title": "Description du bien",
+            "publicListing": "Voir l'annonce publique ImmoSphere",
+            "equipmentUnavailable": "Équipements : données indisponibles",
+            "noEquipment": "Aucun équipement renseigné"
+          },
+          "legal": {
+            "title": "Dossier notarial",
+            "reference": "Référence interne",
+            "openedAt": "Ouverture du dossier",
+            "actingNotary": "Notaire instrumentant",
+            "partnerAgency": "Agence immobilière partenaire",
+            "agent": "Référent : {{name}}",
+            "status": "Statut",
+            "openDocuments": "Accéder aux documents",
+            "progress": "Progression de l'acte",
+            "progressUnavailable": "Progression indisponible",
+            "nextStep": "Étape suivante : {{step}}"
+          }
         }
       }
     },

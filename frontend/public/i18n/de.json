@@ -3012,6 +3012,50 @@
           "information": "Immobilieninformationen",
           "parties": "Beteiligte Parteien",
           "documents": "Dokumente"
+        },
+        "information": {
+          "generalTitle": "Allgemeine Informationen",
+          "features": {
+            "propertyType": "Immobilientyp",
+            "actNature": "Art der Urkunde",
+            "price": "Vereinbarter Preis",
+            "livingArea": "Wohnfläche",
+            "bedrooms": "Schlafzimmer",
+            "bathrooms": "Sanitäreinrichtungen",
+            "floor": "Ebene & Etage",
+            "terrace": "Private Terrasse",
+            "constructionYear": "Baujahr",
+            "availability": "Verfügbarkeit",
+            "parking": "Parkmöglichkeiten",
+            "condition": "Zustand der Immobilie"
+          },
+          "values": {
+            "text": "{{value}}",
+            "area": "{{value}} m²",
+            "bedroomSingle": "{{value}} Schlafzimmer",
+            "bedroomMultiple": "{{value}} Schlafzimmer",
+            "bathrooms": "{{bathrooms}} Bad/Bäder + {{toilets}} WC",
+            "floor": "Etage {{floor}} / {{total}}"
+          },
+          "description": {
+            "title": "Beschreibung der Immobilie",
+            "publicListing": "Öffentliches ImmoSphere-Inserat ansehen",
+            "equipmentUnavailable": "Ausstattung: Daten nicht verfügbar",
+            "noEquipment": "Keine Ausstattung angegeben"
+          },
+          "legal": {
+            "title": "Notarielle Akte",
+            "reference": "Interne Referenz",
+            "openedAt": "Eröffnung der Akte",
+            "actingNotary": "Beurkundender Notar",
+            "partnerAgency": "Partner-Immobilienagentur",
+            "agent": "Ansprechpartner: {{name}}",
+            "status": "Status",
+            "openDocuments": "Dokumente aufrufen",
+            "progress": "Fortschritt der Beurkundung",
+            "progressUnavailable": "Fortschritt nicht verfügbar",
+            "nextStep": "Nächster Schritt: {{step}}"
+          }
         }
       }
     },

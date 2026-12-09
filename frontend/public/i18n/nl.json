@@ -3012,6 +3012,50 @@
           "information": "Vastgoedinformatie",
           "parties": "Betrokken partijen",
           "documents": "Documenten"
+        },
+        "information": {
+          "generalTitle": "Algemene informatie",
+          "features": {
+            "propertyType": "Type vastgoed",
+            "actNature": "Aard van de akte",
+            "price": "Overeengekomen prijs",
+            "livingArea": "Bewoonbare oppervlakte",
+            "bedrooms": "Slaapkamers",
+            "bathrooms": "Sanitaire voorzieningen",
+            "floor": "Niveau & Verdieping",
+            "terrace": "Privéterras",
+            "constructionYear": "Bouwjaar",
+            "availability": "Beschikbaarheid",
+            "parking": "Parkeergelegenheid",
+            "condition": "Staat van het vastgoed"
+          },
+          "values": {
+            "text": "{{value}}",
+            "area": "{{value}} m²",
+            "bedroomSingle": "{{value}} slaapkamer",
+            "bedroomMultiple": "{{value}} slaapkamers",
+            "bathrooms": "{{bathrooms}} badkamer(s) + {{toilets}} WC",
+            "floor": "Verdieping {{floor}} / {{total}}"
+          },
+          "description": {
+            "title": "Beschrijving van het vastgoed",
+            "publicListing": "Bekijk de openbare ImmoSphere-advertentie",
+            "equipmentUnavailable": "Uitrusting: gegevens niet beschikbaar",
+            "noEquipment": "Geen uitrusting opgegeven"
+          },
+          "legal": {
+            "title": "Notarieel dossier",
+            "reference": "Interne referentie",
+            "openedAt": "Opening van het dossier",
+            "actingNotary": "Instrumenterende notaris",
+            "partnerAgency": "Partner-vastgoedkantoor",
+            "agent": "Contactpersoon: {{name}}",
+            "status": "Status",
+            "openDocuments": "Documenten raadplegen",
+            "progress": "Voortgang van de akte",
+            "progressUnavailable": "Voortgang niet beschikbaar",
+            "nextStep": "Volgende stap: {{step}}"
+          }
         }
       }
     },
