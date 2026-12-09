@@ -811,7 +811,12 @@
       "tryComplete": "Try the 360° tour in full screen",
       "viewProperty": "View property details",
       "loading": "Loading the 360° tour...",
-      "error": "Unable to load the 360° tour at the moment."
+      "error": "Unable to load the 360° tour at the moment.",
+      "featuredProperty": "Featured property",
+      "sale": "For sale",
+      "rent": "For rent",
+      "perMonth": "/ month",
+      "unavailable": "No property with a virtual tour is currently available."
     },
     "latest": {
       "eyebrow": "Property selection",
