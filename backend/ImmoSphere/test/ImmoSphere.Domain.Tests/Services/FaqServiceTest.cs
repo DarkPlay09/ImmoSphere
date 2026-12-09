@@ -91,6 +91,22 @@ public sealed class FaqServiceTest
             () => service.SearchAsync(null, "Account", null, CancellationToken.None));
     }
 
+    [TestMethod]
+    [DataRow("nl-BE", "nl")]
+    [DataRow("de-DE,de;q=0.9,en;q=0.8", "de")]
+    [DataRow("es-ES,en;q=0.8", "en")]
+    [DataRow("it", "fr")]
+    [DataRow(null, "fr")]
+    public async Task LanguageShouldBeNormalizedWithFallbackToFrench(string? input, string expected)
+    {
+        var repository = new StubFaqRepository(ResultWithCategories("account"));
+        var service = new FaqService(repository);
+
+        await service.SearchAsync(null, null, input, CancellationToken.None);
+
+        Assert.AreEqual(expected, repository.ReceivedLanguage);
+    }
+
     private static ResultatFaq ResultWithCategories(params string[] codes)
     {
         return new ResultatFaq

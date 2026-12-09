@@ -4,6 +4,7 @@ using ImmoSphere.Api.Errors;
 using ImmoSphere.Domain.Core.Faq;
 using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Domain.Services.Interfaces;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -59,6 +60,22 @@ public sealed class FaqControllerTest
             await controller.Search(null, "inconnue", null, CancellationToken.None);
 
         AssertBadRequest(action, ApiErrorCodes.FaqCategoryUnknown);
+    }
+
+    [TestMethod]
+    public async Task SearchShouldFallbackToAcceptLanguageHeaderWhenLangQueryIsMissing()
+    {
+        var service = new StubFaqService(new ResultatFaq());
+        var controller = CreateController(service);
+        controller.ControllerContext = new ControllerContext
+        {
+            HttpContext = new DefaultHttpContext(),
+        };
+        controller.Request.Headers.AcceptLanguage = "nl-BE,nl;q=0.9";
+
+        await controller.Search(null, null, null, CancellationToken.None);
+
+        Assert.AreEqual("nl-BE,nl;q=0.9", service.ReceivedLanguage);
     }
 
     private static FaqController CreateController(IFaqService service) =>

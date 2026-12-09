@@ -1,4 +1,5 @@
 using System.Linq.Expressions;
+using System.Reflection;
 using ImmoSphere.Domain.Core.Faq;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Infrastructure.Mappers;
@@ -10,6 +11,14 @@ namespace ImmoSphere.Infrastructure.Repositories;
 
 public class FaqRepository : IFaqRepository
 {
+    private static readonly MethodInfo ContientEnMemoire =
+        typeof(RechercheTexte).GetMethod(nameof(RechercheTexte.ContientEnMemoire), [typeof(string), typeof(string)])!;
+
+    private static readonly MethodInfo EnumerableAny = typeof(Enumerable)
+        .GetMethods()
+        .Single(m => m.Name == nameof(Enumerable.Any) && m.GetParameters().Length == 2)
+        .MakeGenericMethod(typeof(FaqTraductionEntity));
+
     private readonly ApplicationDbContext _context;
 
     public FaqRepository(ApplicationDbContext context)
@@ -40,6 +49,20 @@ public class FaqRepository : IFaqRepository
             .ToListAsync(cancellationToken);
 
         var questions = await FiltrerParCategorie(questionsTrouvees, codeCategorie)
+            .Select(f => new FaqTraduite
+            {
+                Id = f.Id,
+                CodeCategorie = f.CategorieFaq != null ? f.CategorieFaq.Code : null,
+                OrdreCategorie = f.CategorieFaq == null ? int.MaxValue : f.CategorieFaq.Ordre,
+                Titre = f.Traductions
+                    .Where(t => t.CodeLangue == codeLangue && t.Titre != null && t.Titre.Trim() != string.Empty)
+                    .Select(t => t.Titre)
+                    .FirstOrDefault() ?? f.Titre,
+                Libelle = f.Traductions
+                    .Where(t => t.CodeLangue == codeLangue && t.Libelle != null && t.Libelle.Trim() != string.Empty)
+                    .Select(t => t.Libelle)
+                    .FirstOrDefault() ?? f.Libelle!,
+            })
             // Les questions sans catégorie viennent en dernier ; à défaut d'ordre propre, l'ordre de création fait foi.
             .OrderBy(f => f.OrdreCategorie)
             .ThenBy(f => f.Id)
@@ -73,50 +96,88 @@ public class FaqRepository : IFaqRepository
         };
     }
 
-    /// <summary>
-    /// Questions publiques (avec une réponse) projetées dans la langue demandée (repli sur le français)
-    /// puis filtrées sur la recherche dans cette langue.
-    /// </summary>
-    private IQueryable<FaqTraduite> QuestionsTrouvees(string? recherche, string codeLangue)
+    /// <summary>Questions publiques (avec une réponse) correspondant à la recherche dans la langue active.</summary>
+    private IQueryable<FaqEntity> QuestionsTrouvees(string? recherche, string codeLangue)
     {
         var requete = _context.Faqs
             .AsNoTracking()
-            .Where(f => f.Libelle != null && f.Libelle.Trim() != string.Empty)
-            .Select(f => new FaqTraduite
-            {
-                Id = f.Id,
-                CategorieFaqId = f.CategorieFaqId,
-                CodeCategorie = f.CategorieFaq != null ? f.CategorieFaq.Code : null,
-                OrdreCategorie = f.CategorieFaq == null ? int.MaxValue : f.CategorieFaq.Ordre,
-                Titre = f.Traductions
-                    .Where(t => t.CodeLangue == codeLangue && t.Titre != null && t.Titre.Trim() != string.Empty)
-                    .Select(t => t.Titre)
-                    .FirstOrDefault() ?? f.Titre,
-                Libelle = f.Traductions
-                    .Where(t => t.CodeLangue == codeLangue && t.Libelle != null && t.Libelle.Trim() != string.Empty)
-                    .Select(t => t.Libelle)
-                    .FirstOrDefault() ?? f.Libelle!,
-            });
+            .Where(f => f.Libelle != null && f.Libelle.Trim() != string.Empty);
 
         string terme = RechercheTexte.Normaliser(recherche);
-        return terme.Length > 0 ? requete.Where(QuestionOuReponseContient(terme)) : requete;
+        if (terme.Length == 0)
+        {
+            return requete;
+        }
+
+        // En base relationnelle (PostgreSQL), le filtre est entièrement traduit en SQL ;
+        // EF InMemory (tests) ne supporte pas les 29 Replace imbriqués (explosion du visiteur de nullité).
+        bool enSql = _context.Database.IsRelational();
+        return requete.Where(QuestionOuReponseContient(terme, codeLangue, enSql));
     }
 
-    private static IQueryable<FaqTraduite> FiltrerParCategorie(IQueryable<FaqTraduite> requete, string? codeCategorie) =>
+    private static IQueryable<FaqEntity> FiltrerParCategorie(IQueryable<FaqEntity> requete, string? codeCategorie) =>
         codeCategorie is null
             ? requete
-            : requete.Where(f => f.CodeCategorie == codeCategorie);
+            : requete.Where(f => f.CategorieFaq != null && f.CategorieFaq.Code == codeCategorie);
 
-    private static Expression<Func<FaqTraduite, bool>> QuestionOuReponseContient(string terme)
+    private static Expression<Func<FaqEntity, bool>> QuestionOuReponseContient(string terme, string codeLangue, bool enSql)
     {
-        var faq = Expression.Parameter(typeof(FaqTraduite), "f");
+        var faq = Expression.Parameter(typeof(FaqEntity), "f");
 
         var corps = Expression.OrElse(
-            RechercheTexte.Contient(Expression.Property(faq, nameof(FaqTraduite.Titre)), terme),
-            RechercheTexte.Contient(Expression.Property(faq, nameof(FaqTraduite.Libelle)), terme));
+            ChampTraduitOuRepliContient(faq, nameof(FaqTraductionEntity.Titre), nameof(FaqEntity.Titre), codeLangue, terme, enSql),
+            ChampTraduitOuRepliContient(faq, nameof(FaqTraductionEntity.Libelle), nameof(FaqEntity.Libelle), codeLangue, terme, enSql));
 
-        return Expression.Lambda<Func<FaqTraduite, bool>>(corps, faq);
+        return Expression.Lambda<Func<FaqEntity, bool>>(corps, faq);
     }
+
+    /// <summary>
+    /// Filtre sur la traduction dans <paramref name="codeLangue"/> si elle est renseignée,
+    /// sinon sur la colonne française de repli.
+    /// </summary>
+    private static Expression ChampTraduitOuRepliContient(
+        ParameterExpression faq,
+        string proprieteTraduction,
+        string proprieteRepli,
+        string codeLangue,
+        string terme,
+        bool enSql)
+    {
+        var traductions = Expression.Property(faq, nameof(FaqEntity.Traductions));
+        var t = Expression.Parameter(typeof(FaqTraductionEntity), "t");
+        var champTraduit = Expression.Property(t, proprieteTraduction);
+
+        var estLangueAvecTexte = Expression.AndAlso(
+            Expression.Equal(Expression.Property(t, nameof(FaqTraductionEntity.CodeLangue)), Expression.Constant(codeLangue)),
+            Expression.AndAlso(
+                Expression.NotEqual(champTraduit, Expression.Constant(null, typeof(string))),
+                Expression.NotEqual(
+                    Expression.Call(champTraduit, nameof(string.Trim), Type.EmptyTypes),
+                    Expression.Constant(string.Empty))));
+
+        var aTraduction = Expression.Call(
+            EnumerableAny,
+            traductions,
+            Expression.Lambda<Func<FaqTraductionEntity, bool>>(estLangueAvecTexte, t));
+
+        var traductionCorrespond = Expression.Call(
+            EnumerableAny,
+            traductions,
+            Expression.Lambda<Func<FaqTraductionEntity, bool>>(
+                Expression.AndAlso(estLangueAvecTexte, ContientTexte(champTraduit, terme, enSql)),
+                t));
+
+        var repliCorrespond = Expression.AndAlso(
+            Expression.Not(aTraduction),
+            ContientTexte(Expression.Property(faq, proprieteRepli), terme, enSql));
+
+        return Expression.OrElse(traductionCorrespond, repliCorrespond);
+    }
+
+    private static Expression ContientTexte(Expression champ, string terme, bool enSql) =>
+        enSql
+            ? RechercheTexte.Contient(champ, terme)
+            : Expression.Call(ContientEnMemoire, champ, Expression.Constant(terme));
 
     /// <summary>Nombre de questions trouvées pour une catégorie (null : sans catégorie).</summary>
     private sealed record Compteur(int? CategorieId, int Nombre);
@@ -125,7 +186,6 @@ public class FaqRepository : IFaqRepository
     private sealed class FaqTraduite
     {
         public int Id { get; init; }
-        public int? CategorieFaqId { get; init; }
         public string? CodeCategorie { get; init; }
         public int OrdreCategorie { get; init; }
         public string Titre { get; init; } = string.Empty;

@@ -54,6 +54,10 @@ internal static class RechercheTexte
         return texte.Replace("œ", "oe").Replace("æ", "ae").Replace("ß", "ss");
     }
 
+    /// <summary>Équivalent en mémoire de <see cref="Contient"/> (fournisseur EF InMemory des tests).</summary>
+    public static bool ContientEnMemoire(string? valeur, string terme) =>
+        Normaliser(valeur).Contains(terme, StringComparison.Ordinal);
+
     /// <summary>
     /// Construit <c>normaliser(champ).Contains(terme)</c> pour EF Core.
     /// <paramref name="terme"/> doit déjà être passé par <see cref="Normaliser"/>.
