@@ -62,6 +62,7 @@
                 id="draft-street"
                 type="text"
                 formControlName="rue"
+                [placeholder]="'publishProperty.locationStep.address.streetPlaceholder' | translate"
                 autocomplete="off"
               />
               @let suggestions = suggestionsRues();
@@ -95,7 +96,12 @@
 
             <label class="field field--number">
               <span>{{ 'publishProperty.locationStep.address.number' | translate }} *</span>
-              <input type="text" formControlName="numero" autocomplete="address-line2" />
+              <input
+                type="text"
+                formControlName="numero"
+                [placeholder]="'publishProperty.locationStep.address.numberPlaceholder' | translate"
+                autocomplete="address-line2"
+              />
               @if (hasError('numero', 'required')) {
                 <small class="field__error">{{
                   'publishProperty.locationStep.errors.required' | translate
@@ -117,6 +123,7 @@
               <input
                 type="text"
                 formControlName="codePostal"
+                [placeholder]="'publishProperty.locationStep.address.postcodePlaceholder' | translate"
                 inputmode="numeric"
                 autocomplete="postal-code"
               />
@@ -133,7 +140,12 @@
 
             <label class="field">
               <span>{{ 'publishProperty.locationStep.address.city' | translate }} *</span>
-              <input type="text" formControlName="localite" autocomplete="address-level2" />
+              <input
+                type="text"
+                formControlName="localite"
+                [placeholder]="'publishProperty.locationStep.address.cityPlaceholder' | translate"
+                autocomplete="address-level2"
+              />
               @if (hasError('localite', 'required')) {
                 <small class="field__error">{{
                   'publishProperty.locationStep.errors.required' | translate
