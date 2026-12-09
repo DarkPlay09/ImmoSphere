@@ -58,6 +58,16 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<HistoriqueEtatCommercialBienEntity>
         HistoriquesEtatsCommerciauxBiens
         => Set<HistoriqueEtatCommercialBienEntity>();
+    public DbSet<SuspensionUtilisateurEntity> SuspensionsUtilisateurs
+        => Set<SuspensionUtilisateurEntity>();
+    public DbSet<AvertissementUtilisateurEntity> AvertissementsUtilisateurs
+        => Set<AvertissementUtilisateurEntity>();
+    public DbSet<SignalementUtilisateurEntity> SignalementsUtilisateurs
+        => Set<SignalementUtilisateurEntity>();
+    public DbSet<SignalementBienEntity> SignalementsBiens
+        => Set<SignalementBienEntity>();
+    public DbSet<DecisionModerationAvisEntity> DecisionsModerationAvis
+        => Set<DecisionModerationAvisEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

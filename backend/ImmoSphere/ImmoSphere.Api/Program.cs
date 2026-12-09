@@ -283,6 +283,10 @@ builder.Services.AddHostedService(provider => provider.GetRequiredService<Verifi
 builder.Services.AddScoped<IGestionDisponibilitesRepository, GestionDisponibilitesRepository>();
 builder.Services.AddScoped<IAdminAccesRepository, AdminAccesRepository>();
 builder.Services.AddScoped<IAdministrateurRepository, AdministrateurRepository>();
+builder.Services.AddScoped<IVerificationSuspensionRepository, VerificationSuspensionRepository>();
+builder.Services.AddScoped<IModerationUtilisateursRepository, ModerationUtilisateursRepository>();
+builder.Services.AddScoped<IModerationAnnoncesRepository, ModerationAnnoncesRepository>();
+builder.Services.AddScoped<IModerationAvisRepository, ModerationAvisRepository>();
 
 // ==========================================
 // Inscription des services
@@ -330,6 +334,10 @@ builder.Services.AddScoped<IChangementMotDePasseService, ChangementMotDePasseSer
 builder.Services.AddScoped<IAdminAccesService, AdminAccesService>();
 builder.Services.AddScoped<IAdministrateurService, AdministrateurService>();
 builder.Services.AddScoped<INotificationAdminService, NotificationAdminService>();
+builder.Services.AddScoped<INotificationModerationService, NotificationModerationService>();
+builder.Services.AddScoped<IModerationUtilisateursService, ModerationUtilisateursService>();
+builder.Services.AddScoped<IModerationAnnoncesService, ModerationAnnoncesService>();
+builder.Services.AddScoped<IModerationAvisService, ModerationAvisService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION
@@ -420,6 +428,7 @@ await using (var scope = app.Services.CreateAsyncScope())
             await AvisSeeder.SeedDemoAvisAsync(db);
             await VenteSeeder.SeedDemoVentesAsync(db);
             await RendezVousSeeder.SeedDemoRendezVousAsync(db);
+            await ModerationSeeder.SeedDemoModerationAsync(db);
         }
     }
 }
@@ -458,6 +467,7 @@ app.UseStaticFiles();
 
 // Authentification
 app.UseAuthentication();
+app.UseMiddleware<VerificationSuspensionMiddleware>();
 app.UseRateLimiter();
 
 // Autorisation

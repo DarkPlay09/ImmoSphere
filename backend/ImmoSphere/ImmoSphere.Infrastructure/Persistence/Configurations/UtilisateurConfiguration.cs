@@ -28,6 +28,10 @@ public class UtilisateurConfiguration : IEntityTypeConfiguration<UtilisateurEnti
         builder.Property(e => e.NotaryBceNumber).HasColumnName("notary_bce_number").HasMaxLength(10);
         builder.Property(e => e.Telephone).HasColumnName("telephone");
         builder.Property(e => e.PhotoProfil).HasColumnName("photo_profil");
+        builder.Property(e => e.DateInscription)
+            .HasColumnName("date_inscription")
+            .HasColumnType("timestamp with time zone")
+            .HasDefaultValueSql("now()");
 
         // Associations et clés étrangères
         builder.Property(e => e.AgenceId).HasColumnName("id_agence");

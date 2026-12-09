@@ -69,6 +69,7 @@ public class AgenceRepository : IAgenceRepository
             .Where(b =>
                 b.Annonceur.AgenceId == agenceId
                 && b.StatutPublication != StatutAnnonce.Brouillon
+                && b.StatutPublication != StatutAnnonce.RetireeParModeration
                 && b.EtatVente != null
                 && b.EtatVente.Libelle == EtatsCommerciauxBien.Vendu)
             // PostgreSQL place les NULL en tête d'un tri décroissant : les biens datés passent d'abord.

@@ -14,6 +14,7 @@ public class UtilisateurEntity
     public string? NotaryBceNumber { get; set; }
     public string? Telephone { get; set; }
     public string? PhotoProfil { get; set; }
+    public DateTime? DateInscription { get; set; }
 
     // Relations EF Core (choix à vérifier contre le MLD Looping)
     public ICollection<BienEntity> AnnoncesGerees { get; set; } = new List<BienEntity>();
