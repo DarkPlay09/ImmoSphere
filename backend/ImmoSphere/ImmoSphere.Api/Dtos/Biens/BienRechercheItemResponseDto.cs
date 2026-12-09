@@ -38,6 +38,8 @@ public class BienRechercheItemResponseDto
     public string? Province { get; init; }
 
     public bool AdresseConfidentielle { get; init; }
+
+    public PositionBienResponseDto? Position { get; init; }
     
     
     // ========================================

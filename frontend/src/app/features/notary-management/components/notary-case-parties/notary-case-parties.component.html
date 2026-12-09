@@ -1,0 +1,224 @@
+﻿<div class="case-parties">
+  <header class="case-parties__heading">
+    <h2>{{ keys + '.title' | translate }}</h2>
+
+    <p>{{ keys + '.description' | translate }}</p>
+  </header>
+
+  @if (cards().length > 0) {
+    <div class="case-parties__grid">
+      @for (card of cards(); track card.kind) {
+        <article
+          class="party-card"
+          [attr.data-kind]="card.kind"
+          [attr.aria-label]="card.roleKey | translate"
+        >
+          <div class="party-card__body">
+            <div class="party-card__roles">
+              <span class="party-card__role">
+                <img
+                  [src]="card.roleIconSrc"
+                  alt=""
+                />
+
+                {{ card.roleKey | translate }}
+              </span>
+
+              @if (card.relationshipKey; as relationship) {
+                <span class="party-card__relationship">
+                  @if (card.kind === 'client') {
+                    <span
+                      class="party-card__dot"
+                      aria-hidden="true"
+                    ></span>
+                  }
+
+                  {{ relationship | translate }}
+                </span>
+              }
+            </div>
+
+            <div class="party-card__identity">
+              <app-avatar
+                class="party-card__avatar"
+                [name]="card.name || ''"
+                [imageSrc]="card.avatarUrl"
+                [initials]="card.name ? null : ''"
+                [shape]="
+                  card.kind === 'agency'
+                    ? 'square'
+                    : 'circle'
+                "
+                size="xl"
+              />
+
+              <div class="party-card__person">
+                <h3>{{ card.name || '—' }}</h3>
+
+                @if (card.subtitle; as subtitle) {
+                  <p class="party-card__subtitle">
+                    {{ subtitle }}
+                  </p>
+                } @else if (preview()) {
+                  <p class="party-card__subtitle">
+                    {{ keys + '.unavailable' | translate }}
+                  </p>
+                }
+
+                @if (card.verification; as verification) {
+                  <span class="party-card__verification">
+                    <img
+                      [src]="verification.iconSrc"
+                      alt=""
+                    />
+
+                    {{
+                      verification.labelKey
+                        | translate: verification.params
+                    }}
+                  </span>
+                }
+              </div>
+            </div>
+
+            <dl class="party-fields">
+              @for (field of card.fields; track field.id) {
+                <div class="party-fields__row">
+                  <dt>
+                    <img
+                      [src]="field.iconSrc"
+                      alt=""
+                    />
+
+                    <span>
+                      {{ field.labelKey | translate }}
+                    </span>
+                  </dt>
+
+                  <dd>
+                    @if (field.href; as href) {
+                      <a
+                        class="party-fields__link"
+                        [class.is-email]="field.id === 'email'"
+                        [href]="href"
+                      >
+                        {{ field.value }}
+                      </a>
+                    } @else {
+                      <span
+                        [class.party-fields__badge]="
+                          field.badge && field.value
+                        "
+                      >
+                        {{ field.value || '—' }}
+                      </span>
+                    }
+
+                    @if (field.secondaryValue; as secondary) {
+                      <small>{{ secondary }}</small>
+                    }
+                  </dd>
+                </div>
+              }
+            </dl>
+          </div>
+
+          <footer class="party-card__actions">
+            @if (card.kind === 'client') {
+              @if (card.profileId; as clientId) {
+                <a
+                  class="party-action party-action--primary"
+                  [routerLink]="clientDetailRoute"
+                  [queryParams]="{ client: clientId }"
+                >
+                  <img
+                    [src]="icons + '/client-profile.svg'"
+                    alt=""
+                  />
+
+                  {{ keys + '.viewClient' | translate }}
+                </a>
+              } @else {
+                <button
+                  type="button"
+                  class="party-action party-action--primary"
+                  disabled
+                >
+                  <img
+                    [src]="icons + '/client-profile.svg'"
+                    alt=""
+                  />
+
+                  {{ keys + '.viewClient' | translate }}
+                </button>
+              }
+            }
+
+            @if (card.kind === 'agency') {
+              @if (card.profileId; as agencyId) {
+                <a
+                  class="party-action"
+                  [routerLink]="['/agences', agencyId]"
+                >
+                  <img
+                    [src]="icons + '/external-link.svg'"
+                    alt=""
+                  />
+
+                  {{ keys + '.viewAgency' | translate }}
+                </a>
+              } @else {
+                <button
+                  type="button"
+                  class="party-action"
+                  disabled
+                >
+                  <img
+                    [src]="icons + '/external-link.svg'"
+                    alt=""
+                  />
+
+                  {{ keys + '.viewAgency' | translate }}
+                </button>
+              }
+            }
+
+            @if (card.emailHref; as emailHref) {
+              <a
+                class="party-action"
+                [href]="emailHref"
+              >
+                <img
+                  [src]="icons + '/send.svg'"
+                  alt=""
+                />
+
+                {{ keys + '.contact' | translate }}
+              </a>
+            } @else {
+              <button
+                type="button"
+                class="party-action"
+                disabled
+              >
+                <img
+                  [src]="icons + '/send.svg'"
+                  alt=""
+                />
+
+                {{ keys + '.contact' | translate }}
+              </button>
+            }
+          </footer>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="case-parties__empty">
+      <app-empty-state
+        [titleKey]="emptyTitleKey()"
+        [iconSrc]="icons + '/client.svg'"
+      />
+    </div>
+  }
+</div>

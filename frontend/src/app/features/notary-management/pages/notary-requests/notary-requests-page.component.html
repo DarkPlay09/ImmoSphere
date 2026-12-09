@@ -35,11 +35,10 @@
     />
   </div>
 
-  @if (errorKey(); as error) {
+  @if (errorKey()) {
     <div class="notary-requests__error">
       <app-alert
         [titleKey]="keys + '.errorTitle'"
-        [messageKey]="error"
         tone="danger"
       />
 
@@ -175,7 +174,7 @@
                 <button
                   type="button"
                   class="notary-request-card__refuse"
-                  [disabled]="isPreview"
+                  [disabled]="isPreview || !decisionAvailable() || decisionBusy()"
                   (click)="openDecision('refuse', request.id)"
                 >
                   {{ keys + '.card.refuse' | translate }}

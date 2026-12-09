@@ -1,0 +1,286 @@
+﻿<div class="notary-cases">
+  <app-management-page-header
+    titleKey="notaryManagement.navigation.cases"
+    [descriptionKey]="keys + '.description'"
+  />
+
+  <div class="notary-cases__stats">
+    @for (card of statCards(); track card.id) {
+      <app-stat-card
+        [labelKey]="card.labelKey"
+        [value]="card.value ?? '—'"
+        [iconSrc]="card.iconSrc"
+        [iconTone]="card.tone"
+        [summary]="true"
+      />
+    }
+  </div>
+
+  <div class="notary-cases__toolbar">
+    <app-search-input
+      class="notary-cases__search"
+      [value]="search()"
+      (valueChange)="changeSearch($event)"
+      [placeholderKey]="keys + '.search.placeholder'"
+      [labelKey]="keys + '.search.label'"
+      [iconSrc]="icons + '/search.svg'"
+    />
+
+    <div class="notary-cases__filters">
+      <app-select
+        class="notary-cases__select"
+        [options]="transactionOptions()"
+        [value]="selectedTransaction()"
+        [label]="keys + '.transaction.label' | translate"
+        [iconSrc]="icons + '/chevron.svg'"
+        (valueChange)="changeTransaction($event)"
+      >
+        <span selectTrigger class="filter-trigger">
+          <span>
+            {{ keys + '.transaction.label' | translate }}
+          </span>
+
+          <strong>
+            {{
+              keys + '.transaction.' + selectedTransaction()
+                | translate
+            }}
+          </strong>
+        </span>
+      </app-select>
+
+      <app-select
+        class="notary-cases__select"
+        [options]="documentOptions()"
+        [value]="selectedDocuments()"
+        [label]="keys + '.documentFilter.label' | translate"
+        [iconSrc]="icons + '/chevron.svg'"
+        (valueChange)="changeDocuments($event)"
+      >
+        <span selectTrigger class="filter-trigger">
+          <span>
+            {{ keys + '.documentFilter.label' | translate }}
+          </span>
+
+          <strong>
+            {{
+              keys + '.documentFilter.' + selectedDocuments()
+                | translate
+            }}
+          </strong>
+        </span>
+      </app-select>
+
+      <app-select
+        class="notary-cases__select"
+        [options]="sortOptions()"
+        [value]="selectedSort()"
+        [label]="keys + '.sort.label' | translate"
+        [iconSrc]="icons + '/sort.svg'"
+        (valueChange)="changeSort($event)"
+      >
+        <span selectTrigger class="filter-trigger">
+          <span>
+            {{ keys + '.sort.label' | translate }}
+          </span>
+
+          <strong>
+            {{
+              keys + '.sort.' + selectedSort()
+                | translate
+            }}
+          </strong>
+        </span>
+      </app-select>
+    </div>
+  </div>
+
+  @if (errorKey(); as error) {
+    <div class="notary-cases__error">
+      <app-alert
+        [titleKey]="keys + '.errorTitle'"
+        [messageKey]="error"
+        tone="danger"
+      />
+
+      @if (retryAvailable() && !isPreview) {
+        <app-action-button
+          [labelKey]="keys + '.retry'"
+          variant="secondary"
+          size="sm"
+          (actionRequested)="retry()"
+        />
+      }
+    </div>
+  }
+
+  <section
+    class="notary-cases__table"
+    [attr.aria-label]="keys + '.table.title' | translate"
+  >
+    <app-data-table
+      [rows]="page().items"
+      [columns]="columns()"
+      [rowKey]="rowKey"
+      [labelKey]="keys + '.table.title'"
+      [loading]="isLoading()"
+      [emptyTitleKey]="emptyTitleKey()"
+      [emptyDescriptionKey]="emptyDescriptionKey()"
+      [compact]="true"
+    />
+
+    @if (
+      isLoaded() &&
+      page().totalItems === 0 &&
+      cases().length > 0 &&
+      hasActiveFilters()
+      ) {
+      <div class="notary-cases__reset">
+        <app-action-button
+          [labelKey]="keys + '.search.reset'"
+          variant="secondary"
+          size="sm"
+          (actionRequested)="resetFilters()"
+        />
+      </div>
+    }
+
+    @if (isLoaded()) {
+      <footer class="notary-cases__pagination">
+        <p
+          class="notary-cases__summary"
+          aria-live="polite"
+        >
+          {{
+            keys + '.pagination.summary'
+              | translate: {
+              first: page().firstItem,
+              last: page().lastItem,
+              total: page().totalItems
+            }
+          }}
+        </p>
+
+        @if (page().totalItems > 0) {
+          <app-pagination
+            [page]="page().page"
+            [pageSize]="page().pageSize"
+            [totalItems]="page().totalItems"
+            [showSummary]="false"
+            [showPageSize]="false"
+            [showFirstLast]="false"
+            [hideSinglePage]="false"
+            [previousIconSrc]="icons + '/previous.svg'"
+            [nextIconSrc]="icons + '/next.svg'"
+            (paginationChange)="changePage($event)"
+          />
+        }
+      </footer>
+    }
+  </section>
+</div>
+
+<ng-template #referenceCell let-item>
+  <span class="case-reference">
+    {{ item.reference || '—' }}
+  </span>
+</ng-template>
+
+<ng-template #clientCell let-item>
+  <div class="case-client">
+    <app-avatar
+      class="case-client__avatar"
+      [name]="fullName(
+        item.client.firstName,
+        item.client.lastName
+      )"
+      [imageSrc]="item.client.avatarUrl"
+      size="md"
+    />
+
+    <span>
+      {{
+        fullName(
+          item.client.firstName,
+          item.client.lastName
+        )
+      }}
+    </span>
+  </div>
+</ng-template>
+
+<ng-template #propertyCell let-item>
+  <div class="case-property">
+    <strong>{{ item.property.title }}</strong>
+
+    <span class="case-property__location">
+      <img [src]="icons + '/location.svg'" alt="" />
+
+      {{ propertyLocation(item.property) }}
+    </span>
+  </div>
+</ng-template>
+
+<ng-template #transactionCell let-item>
+  <app-status-badge
+    class="case-transaction"
+    [class.case-transaction--purchase]="
+      item.transactionType === 'purchase'
+    "
+    [labelKey]="
+      keys + '.transaction.' + item.transactionType
+    "
+    [tone]="
+      item.transactionType === 'purchase'
+        ? 'warning'
+        : 'neutral'
+    "
+    [showDot]="false"
+  />
+</ng-template>
+
+<ng-template #documentsCell let-item>
+  @if (item.documentCount === null) {
+    <span class="case-documents case-documents--empty">
+      —
+    </span>
+  } @else if (item.documentCount === 0) {
+    <span class="case-documents case-documents--empty">
+      <img
+        [src]="icons + '/no-documents.svg'"
+        alt=""
+      />
+
+      {{ keys + '.table.noDocuments' | translate }}
+    </span>
+  } @else {
+    <span class="case-documents">
+      <img
+        [src]="icons + '/documents.svg'"
+        alt=""
+      />
+
+      {{
+        (
+          item.documentCount === 1
+            ? keys + '.table.documentSingle'
+            : keys + '.table.documentMultiple'
+        )
+          | translate: {
+          count: item.documentCount
+        }
+      }}
+    </span>
+  }
+</ng-template>
+
+<ng-template #actionsCell let-item>
+  <app-action-button
+    [labelKey]="keys + '.table.open'"
+    [iconSrc]="icons + '/arrow.svg'"
+    iconPosition="end"
+    size="sm"
+    [disabled]="isPreview"
+    (actionRequested)="openCase(item.id)"
+  />
+</ng-template>

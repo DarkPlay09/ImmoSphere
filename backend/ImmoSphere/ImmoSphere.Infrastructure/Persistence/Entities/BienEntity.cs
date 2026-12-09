@@ -9,6 +9,9 @@ public class BienEntity
     public string? Titre { get; set; }
     public string? Description { get; set; }
     public string? Rue { get; set; }
+    public string? IdentifiantAdresseBest { get; set; }
+    public double? AdresseLatitude { get; set; }
+    public double? AdresseLongitude { get; set; }
     public string? Numero { get; set; }
     public string? CodePostal { get; set; }
     public string? Localite { get; set; }

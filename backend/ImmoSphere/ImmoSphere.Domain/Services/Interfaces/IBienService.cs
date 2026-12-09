@@ -12,7 +12,8 @@ public interface IBienService
 
     Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
         string identityUserId,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken,
+        bool withoutActiveNotaryAssociation = false);
 
     Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(
         string identityUserId,

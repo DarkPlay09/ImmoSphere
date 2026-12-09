@@ -1,0 +1,387 @@
+﻿:host {
+  display: block;
+
+  min-width: 0;
+
+  font-family: Manrope, Inter, sans-serif;
+
+  color: var(--management-text, #1b1b20);
+}
+
+.notary-cases {
+  display: flex;
+
+  min-width: 0;
+
+  flex-direction: column;
+
+  gap: 24px;
+
+  &__stats {
+    display: grid;
+
+    grid-template-columns: repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+    gap: 24px;
+
+    --stat-card-warning-icon-background: #e9e3ca;
+    --stat-card-warning-icon-color: #514a35;
+    --stat-card-label-transform: none;
+
+    app-stat-card:nth-child(1) {
+      --stat-card-summary-icon-width: 20px;
+      --stat-card-summary-icon-height: 16px;
+    }
+
+    app-stat-card:nth-child(2) {
+      --stat-card-summary-icon-width: 22px;
+      --stat-card-summary-icon-height: 16px;
+    }
+
+    app-stat-card:nth-child(3) {
+      --stat-card-summary-icon-width: 16px;
+      --stat-card-summary-icon-height: 20px;
+    }
+  }
+
+  &__toolbar {
+    position: relative;
+
+    z-index: 1;
+
+    display: flex;
+
+    min-width: 0;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+    background: var(
+      --management-surface,
+      #ffffff
+    );
+
+    box-shadow: var(--management-shadow);
+  }
+
+  &__search {
+    min-width: 0;
+
+    flex: 1;
+
+    --search-input-background: #f3eff7;
+  }
+
+  &__filters {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 10px;
+  }
+
+  &__select {
+    min-width: 0;
+
+    border-radius: 8px;
+
+    background: #f3eff7;
+
+    --select-trigger-padding: 8px 12px;
+    --select-trigger-gap: 8px;
+    --select-trigger-color: #1b1b20;
+    --select-trigger-font: 500 13px / 18px Manrope, sans-serif;
+  }
+
+  &__error {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 12px;
+  }
+
+  &__table {
+    min-width: 0;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    background: var(
+      --management-surface,
+      #ffffff
+    );
+
+    box-shadow: var(--management-shadow);
+
+    --data-table-min-width: 900px;
+  }
+
+  &__reset {
+    display: flex;
+
+    justify-content: center;
+
+    padding: 0 16px 20px;
+  }
+
+  &__pagination {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    padding: 16px 24px;
+
+    background: #f3eff7;
+
+    app-pagination {
+      width: min(100%, 300px);
+
+      margin-left: auto;
+    }
+  }
+
+  &__summary {
+    margin: 0;
+
+    color: #81737d;
+
+    font-size: 13px;
+    line-height: 18px;
+
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.filter-trigger {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  white-space: nowrap;
+
+  > span {
+    color: #4f434c;
+
+    font-weight: 400;
+  }
+
+  > strong {
+    color: #1b1b20;
+
+    font-weight: 600;
+  }
+}
+
+.case-reference {
+  display: inline-flex;
+
+  padding: 4px 10px;
+
+  border-radius: 6px;
+
+  background: #ffd6f7;
+
+  color: #521453;
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+
+  white-space: nowrap;
+}
+
+.case-client {
+  display: flex;
+
+  min-width: 0;
+
+  align-items: center;
+
+  gap: 12px;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+
+  &__avatar {
+    --avatar-size: 32px;
+    --avatar-font-size: 12px;
+    --avatar-background: #6c2d6b;
+    --avatar-color: #ffffff;
+  }
+
+  > span {
+    overflow-wrap: anywhere;
+  }
+}
+
+.case-property {
+  display: flex;
+
+  min-width: 0;
+
+  flex-direction: column;
+
+  gap: 3px;
+
+  strong {
+    color: #1b1b20;
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__location {
+    display: flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    color: #81737d;
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+
+    img {
+      flex-shrink: 0;
+    }
+  }
+}
+
+.case-transaction {
+  --status-badge-neutral-background: #eae7ee;
+  --status-badge-neutral-color: #4f434c;
+}
+
+.case-transaction--purchase {
+  --status-badge-warning-background: #e9e3ca;
+  --status-badge-warning-color: #514a35;
+}
+
+.case-documents {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  color: #1b1b20;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+
+  img {
+    display: block;
+
+    flex-shrink: 0;
+  }
+
+  &--empty {
+    color: #81737d;
+  }
+}
+
+@media (max-width: 1400px) {
+  .notary-cases {
+    &__toolbar {
+      flex-wrap: wrap;
+    }
+
+    &__search {
+      flex: 1 1 280px;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .notary-cases {
+    &__stats {
+      grid-template-columns: minmax(0, 1fr);
+
+      gap: 16px;
+    }
+
+    &__toolbar {
+      flex-direction: column;
+
+      align-items: stretch;
+    }
+
+    &__search {
+      width: 100%;
+
+      flex: initial;
+    }
+
+    &__filters {
+      justify-content: flex-start;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .notary-cases {
+    gap: 20px;
+
+    &__filters {
+      gap: 8px;
+    }
+
+    &__select {
+      --select-trigger-padding: 8px 10px;
+      --select-trigger-font: 500 12px / 18px Manrope, sans-serif;
+    }
+
+    &__pagination {
+      flex-direction: column;
+
+      align-items: flex-end;
+
+      gap: 12px;
+
+      padding: 16px;
+
+      app-pagination {
+        width: 100%;
+
+        margin-left: 0;
+      }
+    }
+
+    &__summary {
+      width: 100%;
+
+      font-size: 12px;
+
+      text-align: center;
+    }
+  }
+}

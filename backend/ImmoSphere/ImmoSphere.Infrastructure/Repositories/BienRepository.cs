@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Core.Notaries;
 using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Domain.Services.Interfaces;
@@ -192,6 +193,9 @@ public partial class BienRepository : IBienRepository
                 Boite = b.Boite,
                 CodePostal = b.CodePostal,
                 Localite = b.Localite,
+                IdentifiantAdresseBest = b.IdentifiantAdresseBest,
+                AdresseLatitude = b.AdresseLatitude,
+                AdresseLongitude = b.AdresseLongitude,
                 AnneeConstruction = b.AnneeConstr,
                 ConsommationEnergie = b.ConsEnergie,
                 NumeroPeb = b.NumPeb,
@@ -312,6 +316,21 @@ public partial class BienRepository : IBienRepository
 
         bool adresseModifiee = (entity.Rue, entity.Numero, entity.Boite, entity.CodePostal, entity.Localite)
             != (modification.Rue, modification.Numero, modification.Boite, modification.CodePostal, modification.Localite);
+        if (adresseModifiee)
+        {
+            entity.IdentifiantAdresseBest = null;
+            entity.AdresseLatitude = null;
+            entity.AdresseLongitude = null;
+            var entree = _context.Entry(entity);
+            entree.Property(b => b.Rue).IsModified = true;
+            entree.Property(b => b.Numero).IsModified = true;
+            entree.Property(b => b.Boite).IsModified = true;
+            entree.Property(b => b.CodePostal).IsModified = true;
+            entree.Property(b => b.Localite).IsModified = true;
+            entree.Property(b => b.IdentifiantAdresseBest).IsModified = true;
+            entree.Property(b => b.AdresseLatitude).IsModified = true;
+            entree.Property(b => b.AdresseLongitude).IsModified = true;
+        }
 
         entity.Titre = modification.Titre;
         entity.Description = modification.Description;
@@ -353,12 +372,15 @@ public partial class BienRepository : IBienRepository
         entity.ProvinceId = modification.ProvinceId;
         entity.TypeChauffageId = modification.TypeChauffageId;
 
+        StatutAnnonce statutPublication = entity.StatutPublication;
         if (adresseModifiee && _context.Database.IsRelational())
         {
             // L’UPDATE verrouille le bien avant de retirer les résultats de l’adresse précédente.
             await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);
             await _context.CouverturesInternetBiens.Where(c => c.BienId == bienId).ExecuteDeleteAsync(cancellationToken);
+            statutPublication = await _context.Biens.Where(b => b.Id == bienId)
+                .Select(b => b.StatutPublication).SingleAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
         }
         else
@@ -373,7 +395,9 @@ public partial class BienRepository : IBienRepository
             await _context.SaveChangesAsync(cancellationToken);
         }
 
-        return StatutModificationBrouillonBien.Modifie;
+        return adresseModifiee && statutPublication == StatutAnnonce.Publiee
+            ? StatutModificationBrouillonBien.AdressePublieeModifiee
+            : StatutModificationBrouillonBien.Modifie;
     }
 
     public async Task<bool> DeleteDraftAsync(
@@ -659,7 +683,8 @@ public partial class BienRepository : IBienRepository
 
     public async Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
         string identityUserId,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        bool withoutActiveNotaryAssociation = false)
     {
         int? utilisateurId = await _context.Utilisateurs
             .AsNoTracking()
@@ -677,10 +702,21 @@ public partial class BienRepository : IBienRepository
             .Where(f => f.UtilisateurId == utilisateurId.Value)
             .Select(f => f.BienId);
 
-        return await _context.Biens
+        var query = _context.Biens
             .AsNoTracking()
             .Where(b => b.StatutPublication == StatutAnnonce.Publiee
-                && favoriIds.Contains(b.Id))
+                && favoriIds.Contains(b.Id));
+
+        if (withoutActiveNotaryAssociation)
+        {
+            // Une association en attente ou acceptée bloque une nouvelle demande pour ce client.
+            query = query.Where(b => !_context.NotaryAssociations.Any(a =>
+                a.UtilisateurId == utilisateurId.Value && a.BienId == b.Id &&
+                (a.StatusId == NotaryAssociationStatuses.Pending ||
+                 a.StatusId == NotaryAssociationStatuses.Accepted)));
+        }
+
+        return await query
             .OrderBy(b => b.Id)
             .Select(ToSearchResume)
             .ToListAsync(cancellationToken);
@@ -756,6 +792,9 @@ public partial class BienRepository : IBienRepository
 
             AdresseConfidentielle =
                 b.EstAdresseConfidentielle == true,
+            Position = PositionBien.DepuisCoordonnees(
+                b.EstAdresseConfidentielle == true ? null : b.AdresseLatitude,
+                b.EstAdresseConfidentielle == true ? null : b.AdresseLongitude),
 
             TypeBien = b.TypeBien != null
                 ? b.TypeBien.Libelle

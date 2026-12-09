@@ -23,14 +23,15 @@ export const notaryManagementGuard: CanActivateChildFn = (_route, state) => {
 
   return authApi.getCurrentUser().pipe(
     map((user): true | UrlTree => {
-      if (user.canAccessNotaryManagement === true) {
+      if (user.role === 'Notaire' && user.isVerified === true) {
         return true;
       }
 
-      return accessDenied(
-        router,
-        user.canAccessNotaryManagement === false ? 'forbidden' : 'unavailable',
-      );
+      if (!user.role || (user.role === 'Notaire' && user.isVerified == null)) {
+        return accessDenied(router, 'unavailable');
+      }
+
+      return accessDenied(router, 'forbidden');
     }),
 
     catchError((error: unknown) => {

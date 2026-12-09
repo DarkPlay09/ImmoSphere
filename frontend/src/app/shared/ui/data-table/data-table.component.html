@@ -32,7 +32,11 @@
               [attr.aria-sort]="getAriaSort(column)"
             >
 
-              @if (column.sortKey) {
+              @if (column.headerTemplate; as headerTemplate) {
+                <ng-container
+                  [ngTemplateOutlet]="headerTemplate"
+                />
+              } @else if (column.sortKey) {
 
                 <button
                   type="button"

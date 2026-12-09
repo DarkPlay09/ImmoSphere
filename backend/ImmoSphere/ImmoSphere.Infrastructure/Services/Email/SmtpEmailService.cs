@@ -7,7 +7,7 @@ using MimeKit;
 
 namespace ImmoSphere.Infrastructure.Services.Email;
 
-public class SmtpEmailService : IEmailService
+public class SmtpEmailService : IEmailService, IEmailWithAttachmentsService
 {
     private readonly IConfiguration _configuration;
 
@@ -20,6 +20,29 @@ public class SmtpEmailService : IEmailService
         string to,
         string subject,
         string body)
+    {
+        var message = new MimeMessage();
+        message.To.Add(MailboxAddress.Parse(to));
+        message.Subject = subject;
+        message.Body = new BodyBuilder { HtmlBody = body }.ToMessageBody();
+        await SendAsync(message);
+    }
+
+    public async Task SendEmailWithAttachmentsAsync(IReadOnlyList<string> recipients, string subject, string body,
+        IReadOnlyList<EmailAttachment> attachments)
+    {
+        var message = new MimeMessage { Subject = subject };
+        // Les destinataires ne voient pas les adresses des autres parties.
+        foreach (var recipient in recipients)
+            message.Bcc.Add(MailboxAddress.Parse(recipient));
+        var builder = new BodyBuilder { TextBody = body };
+        foreach (var attachment in attachments)
+            builder.Attachments.Add(attachment.Name, attachment.Content, ContentType.Parse(attachment.MimeType));
+        message.Body = builder.ToMessageBody();
+        await SendAsync(message);
+    }
+
+    private async Task SendAsync(MimeMessage message)
     {
         var host = _configuration["Smtp:Host"]
             ?? throw new InvalidOperationException(
@@ -44,16 +67,7 @@ public class SmtpEmailService : IEmailService
                 "L'authentification SMTP est incomplète.");
         }
 
-        var message = new MimeMessage();
-
         message.From.Add(new MailboxAddress(fromName, from));
-        message.To.Add(MailboxAddress.Parse(to));
-        message.Subject = subject;
-
-        message.Body = new BodyBuilder
-        {
-            HtmlBody = body
-        }.ToMessageBody();
 
         using var smtpClient = new SmtpClient
         {

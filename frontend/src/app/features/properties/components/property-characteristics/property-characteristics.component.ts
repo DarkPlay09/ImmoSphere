@@ -3,11 +3,16 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { BienDetailResponseDto } from '../../data-access/property-detail-response.model';
 
+import { PebBadgeComponent } from '../../../../shared/properties/components/peb-badge/peb-badge.component';
+
+import { parsePebRating } from '../../../../shared/properties/models/peb-rating.model';
+
 interface CharacteristicItem {
   readonly labelKey: string;
   readonly value?: string;
   readonly valueKey?: string;
   readonly valueParams?: Readonly<Record<string, string | number>>;
+  readonly pebRating?: string;
 }
 
 interface CharacteristicGroup {
@@ -18,7 +23,7 @@ interface CharacteristicGroup {
 
 @Component({
   selector: 'app-property-characteristics',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, PebBadgeComponent],
   templateUrl: './property-characteristics.component.html',
   styleUrl: './property-characteristics.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -110,7 +115,7 @@ export class PropertyCharacteristicsComponent {
             'propertyDetail.values.energyConsumption',
           ),
           this.text('propertyDetail.characteristics.labels.pebNumber', characteristics.numeroPeb),
-          this.text('propertyDetail.characteristics.labels.energyClass', property.peb),
+          this.peb('propertyDetail.characteristics.labels.energyClass', property.peb),
           this.boolean('propertyDetail.characteristics.equipment.cellar', equipment.cave),
           this.boolean('propertyDetail.characteristics.equipment.attic', equipment.grenier),
           this.boolean('propertyDetail.characteristics.equipment.pool', equipment.piscine),
@@ -153,5 +158,18 @@ export class PropertyCharacteristicsComponent {
 
   private boolean(labelKey: string, value: boolean): CharacteristicItem | null {
     return value ? { labelKey, valueKey: 'propertyDetail.values.yes' } : null;
+  }
+
+  private peb(labelKey: string, value: string |null | undefined): CharacteristicItem | null {
+    const rating = parsePebRating(value);
+
+    if (rating) {
+      return {
+        labelKey,
+        pebRating: rating,
+      }
+    }
+
+    return this.text(labelKey, value);
   }
 }

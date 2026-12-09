@@ -75,6 +75,7 @@ builder.Services.AddAntiforgery(options =>
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<IEmailService, SmtpEmailService>();
+builder.Services.AddScoped<IEmailWithAttachmentsService, SmtpEmailService>();
 builder.Services.AddScoped<ITokenService, JwtTokenService>();
 
 // ==========================================
@@ -243,6 +244,7 @@ builder.Services.AddScoped<IPasswordResetRepository, PasswordResetRepository>();
 builder.Services.AddScoped<IFaqRepository, FaqRepository>();
 builder.Services.AddScoped<INotariesRepository, NotariesRepository>();
 builder.Services.AddScoped<INotaryAssociationRepository, NotaryAssociationRepository>();
+builder.Services.AddScoped<INotaryCaseRepository, NotaryCaseRepository>();
 builder.Services.AddScoped<INotaryProfileRepository, NotaryProfileRepository>();
 builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
 builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
@@ -313,6 +315,8 @@ builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IFaqService, FaqService>();
 builder.Services.AddScoped<INotariesService, NotariesService>();
 builder.Services.AddScoped<INotaryAssociationService, NotaryAssociationService>();
+builder.Services.AddScoped<INotaryCaseService, NotaryCaseService>();
+builder.Services.AddScoped<INotaryDocumentEmailService, NotaryDocumentEmailService>();
 builder.Services.AddScoped<INotaryProfileService, NotaryProfileService>();
 builder.Services.AddScoped<IFavoriService, FavoriService>();
 builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
@@ -407,6 +411,7 @@ await using (var scope = app.Services.CreateAsyncScope())
     await IdentitySeeder.SeedRolesAsync(roleManager);
     app.Logger.LogInformation("Rôles Identity initialisés.");
     await DatabaseSeeder.SeedProvincesAsync(db);
+    await DatabaseSeeder.SeedNotaryAssociationStatusesAsync(db);
 
     // 2. Comptes de démonstration, créés avant les annonces qui les référencent.
     if (seedDemoUsers)
