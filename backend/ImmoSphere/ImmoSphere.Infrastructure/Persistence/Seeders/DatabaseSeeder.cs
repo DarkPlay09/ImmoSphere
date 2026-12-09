@@ -447,6 +447,45 @@ public static class DatabaseSeeder
                 CodePostal = "4800", Localite = "Verviers", Prix = 139000m,
                 SurfaceHab = 66m, NbChambres = 2, NbSdb = 1, NbToilettes = 1,
                 StatutPublication = StatutAnnonce.Brouillon, EstAdresseConfidentielle = false
+            },
+            new BienEntity
+            {
+                TypeBien = typesBien["Maison"],
+                TypeTransaction = typesTransactions["Vente"],
+                PebBien = pebs["B"],
+                Etat = etats["Bon état"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Vendu],
+                EtatCommercialModifieLeUtc = new DateTime(2026, 11, 28, 15, 0, 0, DateTimeKind.Utc),
+                Province = provinces["Liège"],
+                TypeConfiguration = configurations["3 façades"],
+                TypeChauffage = chauffages["Gaz"],
+                Annonceur = agentDemo,
+
+                Titre = "Maison de maître rénovée à Cointe (démo)",
+                Description = "Bien vendu de démonstration pour la vitrine de l'agence Immo Meuse.",
+                Rue = "Boulevard Gustave Kleyer", Numero = "51",
+                CodePostal = "4000", Localite = "Liège", Prix = 395000m,
+                SurfaceHab = 185m, NbChambres = 4, NbSdb = 2, NbToilettes = 2,
+                StatutPublication = StatutAnnonce.Publiee, EstAdresseConfidentielle = false
+            },
+            new BienEntity
+            {
+                TypeBien = typesBien["Appartement"],
+                TypeTransaction = typesTransactions["Vente"],
+                PebBien = pebs["A"],
+                Etat = etats["Neuf"],
+                EtatVente = etatsVente[EtatsCommerciauxBien.Vendu],
+                EtatCommercialModifieLeUtc = new DateTime(2026, 12, 4, 11, 30, 0, DateTimeKind.Utc),
+                Province = provinces["Liège"],
+                TypeChauffage = chauffages["Pompe à chaleur"],
+                Annonceur = agentDemo,
+
+                Titre = "Penthouse avec vue sur la Meuse à Liège (démo)",
+                Description = "Bien vendu récemment de démonstration pour la page publique de l'agence.",
+                Rue = "Quai de Rome", Numero = "14", Boite = "8",
+                CodePostal = "4000", Localite = "Liège", Prix = 445000m,
+                SurfaceHab = 128m, NbChambres = 3, NbSdb = 2, NbToilettes = 2,
+                StatutPublication = StatutAnnonce.Publiee, EstAdresseConfidentielle = false
             }
         };
 
@@ -455,7 +494,7 @@ public static class DatabaseSeeder
 
         for (int index = 0; index < biensDemo.Count; index++)
         {
-            biensDemo[index].Annonceur = index % 2 == 0
+            biensDemo[index].Annonceur ??= index % 2 == 0
                 ? proprietaireDemo
                 : agentDemo;
 
@@ -606,6 +645,14 @@ public static class DatabaseSeeder
             ["Appartement en brouillon à Verviers (démo)"] =
             [
                 ("/images/properties/demo/penthouse.png", 0, "Vue de l'appartement en brouillon à Verviers")
+            ],
+            ["Maison de maître rénovée à Cointe (démo)"] =
+            [
+                ("/images/properties/demo/maison.png", 0, "Façade de la maison de maître vendue à Cointe")
+            ],
+            ["Penthouse avec vue sur la Meuse à Liège (démo)"] =
+            [
+                ("/images/properties/demo/penthouse.png", 0, "Terrasse du penthouse vendu à Liège")
             ]
         };
 

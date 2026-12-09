@@ -29,10 +29,11 @@ public sealed class BiensListeController : ControllerBase
         var biens = await _db.Biens
             .AsNoTracking()
 
-            // Ne jamais exposer une annonce non publiée.
+            // Ne jamais exposer une annonce non publiée ni un bien déjà vendu.
             .Where(b =>
                 b.StatutPublication == StatutAnnonce.Publiee &&
-                b.Prix != null)
+                b.Prix != null &&
+                (b.EtatVente == null || b.EtatVente.Libelle != EtatsCommerciauxBien.Vendu))
 
             .OrderByDescending(b => b.DatePublication)
             .ThenByDescending(b => b.Id)
