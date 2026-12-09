@@ -1,7 +1,15 @@
 import { HttpErrorResponse } from '@angular/common/http';
 
 import { apiErrorCode } from './admin-administrators/admin-administrators-view';
-import type { ModerationDecision } from '../models/admin-moderation.model';
+import type { ModerationDecision, SuspensionTypeCode } from '../models/admin-moderation.model';
+
+/** Bornes d'une suspension temporaire, alignées sur ReglesModerationAdmin côté API. */
+export const SUSPENSION_MIN_DAYS = 1;
+export const SUSPENSION_MAX_DAYS = 365;
+export const SUSPENSION_DEFAULT_DAYS = 7;
+
+const MAX_STARS = 5;
+const DEFAULT_LOCALE = 'fr-BE';
 
 const LOCALES: Record<string, string> = {
   fr: 'fr-BE',
@@ -23,18 +31,25 @@ const KNOWN_REASON_CODES = new Set([
   'OTHER',
 ]);
 
-export function formatShortDate(isoDate: string | null, language: string): string | null {
+function localeFor(language: string): string {
+  return LOCALES[language] ?? DEFAULT_LOCALE;
+}
+
+function parseIsoDate(isoDate: string | null): Date | null {
   if (!isoDate) {
     return null;
   }
-
   const parsed = new Date(isoDate);
-  if (Number.isNaN(parsed.getTime())) {
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
+export function formatShortDate(isoDate: string | null, language: string): string | null {
+  const parsed = parseIsoDate(isoDate);
+  if (!parsed) {
     return null;
   }
 
-  const locale = LOCALES[language] ?? 'fr-BE';
-  return new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat(localeFor(language), {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -42,26 +57,25 @@ export function formatShortDate(isoDate: string | null, language: string): strin
 }
 
 export function formatDateTime(isoDate: string | null, language: string): string | null {
-  if (!isoDate) {
+  const datePart = formatShortDate(isoDate, language);
+  const parsed = parseIsoDate(isoDate);
+  if (!datePart || !parsed) {
     return null;
   }
 
-  const parsed = new Date(isoDate);
-  if (Number.isNaN(parsed.getTime())) {
-    return null;
-  }
-
-  const locale = LOCALES[language] ?? 'fr-BE';
-  const datePart = new Intl.DateTimeFormat(locale, {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  }).format(parsed);
-  const timePart = new Intl.DateTimeFormat(locale, {
+  const timePart = new Intl.DateTimeFormat(localeFor(language), {
     hour: '2-digit',
     minute: '2-digit',
   }).format(parsed);
   return `${datePart} · ${timePart}`;
+}
+
+/** Une suspension définitive n'a pas de durée ; une temporaire exige un nombre entier de jours borné. */
+export function isValidSuspensionDuration(type: SuspensionTypeCode, days: number): boolean {
+  if (type !== 'TEMPORAIRE') {
+    return true;
+  }
+  return Number.isInteger(days) && days >= SUSPENSION_MIN_DAYS && days <= SUSPENSION_MAX_DAYS;
 }
 
 export function formatCurrency(price: number | null, language: string): string | null {
@@ -69,7 +83,7 @@ export function formatCurrency(price: number | null, language: string): string |
     return null;
   }
 
-  const locale = LOCALES[language] ?? 'fr-BE';
+  const locale = localeFor(language);
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency: 'EUR',
@@ -152,8 +166,8 @@ export function isAlreadyProcessedConflict(error: unknown): boolean {
 }
 
 export function starSlots(note: number): readonly boolean[] {
-  const clamped = Math.max(0, Math.min(5, Math.round(note)));
-  return [1, 2, 3, 4, 5].map((index) => index <= clamped);
+  const clamped = Math.max(0, Math.min(MAX_STARS, Math.round(note)));
+  return Array.from({ length: MAX_STARS }, (_, index) => index < clamped);
 }
 
 export function formatLocation(localite: string | null, codePostal: string | null): string {

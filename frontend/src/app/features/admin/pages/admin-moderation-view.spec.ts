@@ -2,11 +2,16 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 import {
   extractConflictDecision,
+  formatDateTime,
   formatLocation,
+  formatShortDate,
   isAlreadyProcessedConflict,
+  isValidSuspensionDuration,
   moderationErrorKey,
   reasonLabelKey,
   starSlots,
+  SUSPENSION_MAX_DAYS,
+  SUSPENSION_MIN_DAYS,
 } from './admin-moderation-view';
 
 describe('admin-moderation-view helpers', () => {
@@ -50,5 +55,20 @@ describe('admin-moderation-view helpers', () => {
     expect(reasonLabelKey('MISLEADING_CONTENT')).toBe('admin.moderation.reasons.MISLEADING_CONTENT');
     expect(reasonLabelKey('UNKNOWN_CODE')).toBe('admin.moderation.reasons.OTHER');
     expect(formatLocation('Liège', '4000')).toBe('Liège 4000');
+  });
+
+  it('valide la durée d’une suspension temporaire entre les bornes et ignore la définitive', () => {
+    expect(isValidSuspensionDuration('TEMPORAIRE', SUSPENSION_MIN_DAYS)).toBe(true);
+    expect(isValidSuspensionDuration('TEMPORAIRE', SUSPENSION_MAX_DAYS)).toBe(true);
+    expect(isValidSuspensionDuration('TEMPORAIRE', 0)).toBe(false);
+    expect(isValidSuspensionDuration('TEMPORAIRE', SUSPENSION_MAX_DAYS + 1)).toBe(false);
+    expect(isValidSuspensionDuration('TEMPORAIRE', 2.5)).toBe(false);
+    expect(isValidSuspensionDuration('DEFINITIVE', 0)).toBe(true);
+  });
+
+  it('formate les dates et rejette une date invalide', () => {
+    expect(formatShortDate(null, 'fr')).toBeNull();
+    expect(formatShortDate('pas-une-date', 'fr')).toBeNull();
+    expect(formatDateTime('2026-12-09T10:00:00Z', 'en')).toContain('·');
   });
 });

@@ -25,8 +25,12 @@ import {
   formatDateTime,
   formatShortDate,
   isAlreadyProcessedConflict,
+  isValidSuspensionDuration,
   moderationErrorKey,
   reasonLabelKey,
+  SUSPENSION_DEFAULT_DAYS,
+  SUSPENSION_MAX_DAYS,
+  SUSPENSION_MIN_DAYS,
 } from '../../pages/admin-moderation-view';
 
 export interface UserModerationResult {
@@ -71,7 +75,9 @@ export class AdminUserDetailDialogComponent implements OnInit {
   readonly activePanel = signal<ActionPanel>('none');
   readonly warningMessage = signal('');
   readonly suspensionType = signal<SuspensionTypeCode>('TEMPORAIRE');
-  readonly suspensionDays = signal<number>(7);
+  readonly suspensionDays = signal<number>(SUSPENSION_DEFAULT_DAYS);
+  readonly suspensionMinDays = SUSPENSION_MIN_DAYS;
+  readonly suspensionMaxDays = SUSPENSION_MAX_DAYS;
   readonly suspensionReason = signal('');
 
   readonly submitting = signal(false);
@@ -180,10 +186,7 @@ export class AdminUserDetailDialogComponent implements OnInit {
       this.actionErrorKey.set('admin.moderation.errors.reasonRequired');
       return;
     }
-    if (
-      this.suspensionType() === 'TEMPORAIRE' &&
-      (!Number.isInteger(this.suspensionDays()) || this.suspensionDays() < 1 || this.suspensionDays() > 365)
-    ) {
+    if (!isValidSuspensionDuration(this.suspensionType(), this.suspensionDays())) {
       this.actionErrorKey.set('admin.moderation.errors.invalidSuspensionDuration');
       return;
     }

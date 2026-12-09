@@ -179,8 +179,8 @@
                 <input
                   id="admin-suspend-days"
                   type="number"
-                  min="1"
-                  max="365"
+                  [min]="suspensionMinDays"
+                  [max]="suspensionMaxDays"
                   class="user-detail__number"
                   [value]="suspensionDays()"
                   (input)="onSuspensionDaysInput($event)"
