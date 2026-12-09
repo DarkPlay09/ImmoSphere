@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {
   Observable,
   Subject,
@@ -50,6 +50,7 @@ export const FAQ_SEARCH_DEBOUNCE_MS = 300;
 })
 export class FaqComponent {
   private readonly faqService = inject(FaqService);
+  private readonly translate = inject(TranslateService);
 
   /** Texte saisi dans la barre de recherche. */
   readonly searchInput = signal('');
@@ -81,15 +82,22 @@ export class FaqComponent {
     tap((term) => this.appliedTerm.set(term)),
   );
 
+  private readonly lang$ = this.translate.onLangChange.pipe(
+    map((event) => event.lang || 'fr'),
+    startWith(this.translate.getCurrentLang() || 'fr'),
+    distinctUntilChanged(),
+  );
+
   /** Dernière réponse de l'API, ou `null` avant la première réponse et après une erreur. */
   readonly result = toSignal(
     combineLatest([
       this.terms$,
       toObservable(this.selectedCategory),
+      this.lang$,
       this.retryRequests.pipe(startWith(undefined)),
     ]).pipe(
       // `switchMap` annule la recherche précédente quand une nouvelle commence.
-      switchMap(([term, category]) => this.load({ term, category })),
+      switchMap(([term, category, lang]) => this.load({ term, category, lang })),
     ),
     { initialValue: null },
   );

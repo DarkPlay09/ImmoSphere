@@ -823,6 +823,34 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
+    public async Task SearchShouldExcludeSoldProperties()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.EtatsVente.AddRange(
+            new EtatVenteEntity { Id = 1, Libelle = EtatsCommerciauxBien.Disponible },
+            new EtatVenteEntity { Id = 2, Libelle = EtatsCommerciauxBien.SousOption },
+            new EtatVenteEntity { Id = 3, Libelle = EtatsCommerciauxBien.Vendu });
+
+        var disponible = DraftEntity(21, 7, StatutAnnonce.Publiee);
+        disponible.EtatVenteId = 1;
+        var sousOption = DraftEntity(22, 7, StatutAnnonce.Publiee);
+        sousOption.EtatVenteId = 2;
+        var vendu = DraftEntity(23, 7, StatutAnnonce.Publiee);
+        vendu.EtatVenteId = 3;
+
+        context.Biens.AddRange(disponible, sousOption, vendu);
+        await context.SaveChangesAsync();
+
+        var resultat = await CreateRepository(context).SearchAsync(
+            new CriteresRechercheBiens(),
+            CancellationToken.None);
+
+        Assert.AreEqual(2, resultat.Total);
+        CollectionAssert.AreEquivalent(new[] { 21, 22 }, resultat.Biens.Select(b => b.Id).ToArray());
+    }
+
+    [TestMethod]
     public async Task MissingBienShouldBeRejected()
     {
         await using var context = CreateContext();

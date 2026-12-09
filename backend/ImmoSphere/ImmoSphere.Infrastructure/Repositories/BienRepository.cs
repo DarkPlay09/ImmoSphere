@@ -692,11 +692,12 @@ public partial class BienRepository : IBienRepository
     {
         ArgumentNullException.ThrowIfNull(criteres);
 
-        // On ne recherche que les annonces publiées.
+        // On ne recherche que les annonces publiées et non vendues.
         IQueryable<BienEntity> query = _context.Biens
             .AsNoTracking()
             .Where(b =>
-                b.StatutPublication == StatutAnnonce.Publiee);
+                b.StatutPublication == StatutAnnonce.Publiee
+                && (b.EtatVente == null || b.EtatVente.Libelle != EtatsCommerciauxBien.Vendu));
 
         // Application des filtres
         query = ApplyFilters(query, criteres);

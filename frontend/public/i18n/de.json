@@ -716,6 +716,20 @@
         "languages": "Gesprochene Sprachen"
       },
       "nativeLanguage": "{{language}} (Muttersprache)",
+      "soldProperties": {
+        "eyebrow": "Aktuelle Referenzen",
+        "title": "Kürzlich verkaufte Immobilien",
+        "subtitle": "Die letzten erfolgreich abgeschlossenen Verkäufe dieser Agentur.",
+        "soldBadge": "Verkauft",
+        "types": {
+          "house": "Haus",
+          "apartment": "Wohnung",
+          "studio": "Studio",
+          "villa": "Villa",
+          "land": "Grundstück",
+          "commercial": "Gewerbe / Büro"
+        }
+      },
       "notFound": {
         "title": "Agentur nicht gefunden",
         "text": "Diese Agentur existiert nicht oder ist nicht mehr auf ImmoSphere gelistet.",

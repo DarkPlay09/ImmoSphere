@@ -183,6 +183,31 @@ public sealed class AnnoncesAgenceRepositoryTest
         Assert.IsTrue(page.Annonces.All(a => a.EstAnnonceDuGestionnaire));
     }
 
+    [TestMethod]
+    public async Task DraftVisibilityShouldScopeToOwnDraftsForSimpleAgentAndWholeAgencyForManager()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var brouillonAgent = Bien(110, AgentId, StatutAnnonce.Brouillon, null);
+        brouillonAgent.Titre = "Brouillon de Claire";
+        var brouillonAutreAgence = Bien(111, AgentAutreAgenceId, StatutAnnonce.Brouillon, null);
+        brouillonAutreAgence.Titre = "Brouillon autre agence";
+        context.Biens.AddRange(brouillonAgent, brouillonAutreAgence);
+        await context.SaveChangesAsync();
+
+        var repository = new AnnoncesAgenceRepository(context);
+        var filtreBrouillons = SansFiltre with { Statut = StatutFiltreAnnonce.Brouillon };
+
+        var contexteAgent = new ContexteAnnoncesAgence(AgenceId, $"user-{AgentId}", DebutTrimestre, AgentId);
+        var pageAgent = await repository.ListAnnoncesAsync(contexteAgent, filtreBrouillons, CancellationToken.None);
+        CollectionAssert.AreEqual(new[] { 110 }, pageAgent.Annonces.Select(a => a.Id).ToArray());
+        Assert.AreEqual("Brouillon de Claire", pageAgent.Annonces[0].Titre);
+        Assert.AreEqual(StatutAnnonce.Brouillon, pageAgent.Annonces[0].StatutPublication);
+        Assert.IsTrue(pageAgent.Annonces[0].EstAnnonceDuGestionnaire);
+
+        var pageGestionnaire = await repository.ListAnnoncesAsync(Contexte, filtreBrouillons, CancellationToken.None);
+        CollectionAssert.AreEqual(new[] { 110, 101 }, pageGestionnaire.Annonces.Select(a => a.Id).ToArray());
+    }
+
     private static async Task<ApplicationDbContext> CreateSeededContextAsync()
     {
         var context = new ApplicationDbContext(new DbContextOptionsBuilder<ApplicationDbContext>()

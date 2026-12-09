@@ -716,6 +716,20 @@
         "languages": "Languages spoken"
       },
       "nativeLanguage": "{{language}} (native)",
+      "soldProperties": {
+        "eyebrow": "Recent track record",
+        "title": "Recently sold properties",
+        "subtitle": "Latest transactions completed by this agency.",
+        "soldBadge": "Sold",
+        "types": {
+          "house": "House",
+          "apartment": "Apartment",
+          "studio": "Studio",
+          "villa": "Villa",
+          "land": "Land",
+          "commercial": "Commercial / Office"
+        }
+      },
       "notFound": {
         "title": "Agency not found",
         "text": "This agency does not exist or is no longer listed on ImmoSphere.",

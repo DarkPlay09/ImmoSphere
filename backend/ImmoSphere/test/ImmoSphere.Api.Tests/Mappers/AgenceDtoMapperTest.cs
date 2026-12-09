@@ -28,5 +28,30 @@ public sealed class AgenceDtoMapperTest
         string json = JsonSerializer.Serialize(AgenceDtoMapper.ToDto(agence), Web);
 
         Assert.IsFalse(json.Contains("foundedYear"), json);
+        Assert.IsFalse(json.Contains("recentSoldProperties"), json);
+    }
+
+    [TestMethod]
+    public void RecentSoldPropertiesShouldExposeOnlyPhotoTitleTypeAndCityWithoutPriceOrAddress()
+    {
+        var agence = new Agence
+        {
+            Id = 1,
+            Nom = "Immo Meuse",
+            BiensVendusRecents =
+            [
+                new BienVenduAgence(42, "Maison de maître", "/images/maison.png", "Maison", "Liège"),
+            ],
+        };
+
+        string json = JsonSerializer.Serialize(AgenceDtoMapper.ToDto(agence), Web);
+
+        StringAssert.Contains(json, "\"recentSoldProperties\"");
+        StringAssert.Contains(json, "\"title\":\"Maison de ma");
+        StringAssert.Contains(json, "\"imageUrl\":\"/images/maison.png\"");
+        StringAssert.Contains(json, "\"propertyType\":\"Maison\"");
+        StringAssert.Contains(json, "\"city\":\"Li");
+        Assert.IsFalse(json.Contains("\"price\""), json);
+        Assert.IsFalse(json.Contains("\"street\""), json);
     }
 }

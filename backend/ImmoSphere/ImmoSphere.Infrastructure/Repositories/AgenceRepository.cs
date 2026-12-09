@@ -12,6 +12,7 @@ namespace ImmoSphere.Infrastructure.Repositories;
 
 public class AgenceRepository : IAgenceRepository
 {
+    private const int NombreMaxBiensVendusRecents = 6;
     private static readonly char[] SeparateursLocalisation = [' ', ','];
 
     private static readonly MethodInfo StringCompare =
@@ -49,7 +50,43 @@ public class AgenceRepository : IAgenceRepository
         var ligne = await Project(_context.Agences.AsNoTracking().Where(a => a.Id == id))
             .FirstOrDefaultAsync(cancellationToken);
 
-        return ligne is null ? null : AgenceMapper.AgenceToDomain(ligne);
+        if (ligne is null)
+        {
+            return null;
+        }
+
+        Agence agence = AgenceMapper.AgenceToDomain(ligne);
+        agence.BiensVendusRecents = await ListBiensVendusRecentsAsync(id, cancellationToken);
+        return agence;
+    }
+
+    private async Task<IReadOnlyList<BienVenduAgence>> ListBiensVendusRecentsAsync(
+        int agenceId,
+        CancellationToken cancellationToken)
+    {
+        return await _context.Biens
+            .AsNoTracking()
+            .Where(b =>
+                b.Annonceur.AgenceId == agenceId
+                && b.StatutPublication != StatutAnnonce.Brouillon
+                && b.EtatVente != null
+                && b.EtatVente.Libelle == EtatsCommerciauxBien.Vendu)
+            // PostgreSQL place les NULL en tête d'un tri décroissant : les biens datés passent d'abord.
+            .OrderBy(b => (b.EtatCommercialModifieLeUtc ?? b.DatePublication) == null)
+            .ThenByDescending(b => b.EtatCommercialModifieLeUtc ?? b.DatePublication)
+            .ThenByDescending(b => b.Id)
+            .Take(NombreMaxBiensVendusRecents)
+            .Select(b => new BienVenduAgence(
+                b.Id,
+                b.Titre ?? string.Empty,
+                b.Images
+                    .OrderBy(i => i.Ordre)
+                    .ThenBy(i => i.Id)
+                    .Select(i => i.Chemin)
+                    .FirstOrDefault(),
+                b.TypeBien != null ? b.TypeBien.Libelle : string.Empty,
+                b.Localite ?? string.Empty))
+            .ToListAsync(cancellationToken);
     }
 
     public Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default)
