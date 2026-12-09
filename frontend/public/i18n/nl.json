@@ -3981,5 +3981,12 @@
         "submitting": "Bezig met verwijderen..."
       }
     }
+  },
+  "propertyMap": {
+    "legendTitle": "Legenda",
+    "exact": "Exacte locatie",
+    "confidential": "Vertrouwelijk adres",
+    "approximate": "Geschatte locatie",
+    "legend": "Volle markering: exacte locatie · 🔒: vertrouwelijk adres · ≈: geschatte locatie"
   }
 }

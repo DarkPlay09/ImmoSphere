@@ -26,7 +26,6 @@
     margin: 0 auto;
   }
 
-  // En-tête
   &__header {
     display: flex;
     align-items: flex-end;
@@ -88,7 +87,6 @@
     }
   }
 
-  // Conteneur Leaflet
   &__map-wrapper {
     position: relative;
     width: 100%;
@@ -104,7 +102,6 @@
       0 4px 6px -4px rgba(0, 0, 0, 0.1);
   }
 
-  // Filtres superposés
   &__regions {
     position: absolute;
     top: 16px;
@@ -151,7 +148,6 @@
     }
   }
 
-  // Aperçu du bien
   &__preview {
     position: absolute;
     right: 24px;
@@ -251,6 +247,91 @@
     }
   }
 
+  &__legend {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 8px;
+    padding: 16px 18px;
+
+    border: 1px solid #e8e1ea;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 8px 18px rgba(82, 20, 83, 0.06);
+  }
+
+  &__legend-title {
+    margin: 0;
+    color: #521453;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+  }
+
+  &__legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  &__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  &__legend-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    width: 74px;
+    flex-shrink: 0;
+    min-height: 30px;
+    box-sizing: border-box;
+    padding: 5px 12px;
+
+    border: 1.5px solid #521453;
+    border-radius: 999px;
+
+    font: 700 11px/16px Manrope, Inter, sans-serif;
+    white-space: nowrap;
+
+    &--exact {
+      background: #521453;
+      color: #ffffff;
+      border-style: solid;
+    }
+
+    &--confidential,
+    &--approximate {
+      background: #ffffff;
+      color: #521453;
+      border-style: dashed;
+    }
+
+    &--confidential {
+      border-width: 2px;
+    }
+
+    .material-symbols-outlined {
+      font-size: 13px;
+      line-height: 1;
+    }
+  }
+
+  &__legend-label {
+    color: #4f434c;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+
   button:focus-visible {
     outline: 2px solid #521453;
     outline-offset: 3px;
@@ -297,9 +378,22 @@
       bottom: 16px;
       width: 320px;
     }
+
+    &__legend {
+      width: 100%;
+      padding: 14px 16px;
+    }
+
+    &__legend-items {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    &__legend-item {
+      width: 100%;
+    }
   }
 
-  // Évite que le zoom Leaflet chevauche les filtres
   .home-map__map-wrapper .leaflet-control-zoom {
     display: none;
   }
@@ -312,40 +406,5 @@
     &__regions {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-  }
-}
-
-
-.home-map {
-  &__location-note {
-    margin: 8px 0 0;
-    color: #786878;
-    font-size: 12px;
-    line-height: 18px;
-  }
-
-  &__feedback {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    z-index: 1050;
-
-    transform: translate(-50%, -50%);
-
-    max-width: calc(100% - 48px);
-    margin: 0;
-    padding: 14px 20px;
-
-    border: 1px solid #e7e2ea;
-    border-radius: 10px;
-
-    background: rgba(255, 255, 255, 0.96);
-    color: #521453;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-
-    font-size: 13px;
-    font-weight: 600;
-    text-align: center;
   }
 }
