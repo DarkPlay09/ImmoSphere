@@ -8,6 +8,8 @@ import type { NotaryCaseInformation } from './notary-case-information.model';
 
 export type NotaryCaseDetailTab = 'information' | 'parties' | 'documents';
 
+import type { NotaryCaseParties } from './notary-case-parties.model';
+
 // ==========================================
 // BIEN IMMOBILIER DU DOSSIER
 // ==========================================
@@ -30,7 +32,9 @@ export interface NotaryCaseDetailProperty extends NotaryCaseListProperty {
 // DÉTAIL DU DOSSIER
 // ==========================================
 
-export interface NotaryCaseDetail extends Omit<NotaryCaseListItem, 'property'> {
+export interface NotaryCaseDetail
+  extends Omit<NotaryCaseListItem, 'property'> {
+
   property: NotaryCaseDetailProperty;
 
   expectedAgreementDate: string | null;
@@ -38,6 +42,8 @@ export interface NotaryCaseDetail extends Omit<NotaryCaseListItem, 'property'> {
   partyCount: number | null;
 
   information?: NotaryCaseInformation | null;
+
+  parties?: NotaryCaseParties | null;
 }
 
 // ==========================================

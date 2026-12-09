@@ -1,0 +1,608 @@
+﻿:host {
+  display: block;
+
+  min-width: 0;
+
+  font-family: Manrope, Inter, sans-serif;
+
+  color: var(--management-text, #1b1b20);
+}
+
+.case-parties {
+  display: flex;
+
+  min-width: 0;
+
+  flex-direction: column;
+
+  gap: 24px;
+
+  &__heading {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    h2 {
+      margin: 0;
+
+      color: #521453;
+
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+    }
+
+    p {
+      max-width: 680px;
+
+      margin: 0;
+
+      color: #4f434c;
+
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 24px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+
+    min-width: 0;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 24px;
+  }
+
+  &__empty {
+    min-width: 0;
+
+    padding: 24px;
+
+    border-radius: 12px;
+
+    background: #ffffff;
+  }
+}
+
+.party-card {
+  --party-accent: #6c2d6b;
+  --party-role-background: #ffd6f7;
+  --party-role-color: #37003a;
+  --party-avatar-background: #fbacf4;
+  --party-avatar-color: #37003a;
+
+  display: flex;
+
+  min-width: 0;
+  min-height: 440px;
+
+  box-sizing: border-box;
+
+  flex-direction: column;
+  justify-content: space-between;
+
+  gap: 32px;
+
+  padding: 24px;
+
+  border-left: 6px solid var(--party-accent);
+  border-radius: 12px;
+
+  background: #ffffff;
+
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+
+  &[data-kind='owner'] {
+    --party-accent: #635f4b;
+    --party-role-background: #e9e3ca;
+    --party-role-color: #696551;
+    --party-avatar-background: #e9e3ca;
+    --party-avatar-color: #696551;
+  }
+
+  &[data-kind='agency'] {
+    --party-accent: #81737d;
+    --party-role-background: #e4e1e8;
+    --party-role-color: #1b1b20;
+    --party-avatar-background: #583d56;
+    --party-avatar-color: #ffffff;
+
+    min-height: 466px;
+  }
+
+  &__body {
+    display: flex;
+
+    min-width: 0;
+
+    flex-direction: column;
+
+    gap: 20px;
+  }
+
+  &__roles {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+  }
+
+  &__role {
+    display: inline-flex;
+
+    max-width: 100%;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 4px 10px;
+
+    border-radius: 4px;
+
+    background: var(--party-role-background);
+
+    color: var(--party-role-color);
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+
+    letter-spacing: 0.33px;
+
+    img {
+      display: block;
+
+      flex-shrink: 0;
+    }
+  }
+
+  &__relationship {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    padding: 2px 8px;
+
+    border-radius: 4px;
+
+    background: #f0edf4;
+
+    color: #4f434c;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #521453;
+  }
+
+  &__identity {
+    display: flex;
+
+    min-width: 0;
+
+    align-items: flex-start;
+
+    gap: 16px;
+  }
+
+  &__avatar {
+    flex-shrink: 0;
+
+    --avatar-background: var(--party-avatar-background);
+    --avatar-color: var(--party-avatar-color);
+    --avatar-size: 56px;
+    --avatar-font-size: 20px;
+  }
+
+  &__person {
+    display: flex;
+
+    min-width: 0;
+
+    flex: 1;
+    flex-direction: column;
+
+    gap: 2px;
+
+    h3 {
+      margin: 0;
+
+      color: #1b1b20;
+
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 26px;
+
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__subtitle {
+    margin: 0;
+
+    color: #4f434c;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+
+    overflow-wrap: anywhere;
+  }
+
+  &__verification {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    margin-top: 2px;
+
+    color: #81737d;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+
+    img {
+      display: block;
+
+      flex-shrink: 0;
+    }
+  }
+
+  &[data-kind='agency'] &__subtitle {
+    color: #1b1b20;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  &__actions {
+    display: flex;
+
+    min-width: 0;
+
+    flex-wrap: wrap;
+
+    align-items: stretch;
+
+    gap: 12px;
+
+    margin-top: auto;
+  }
+}
+
+.party-fields {
+  display: flex;
+
+  min-width: 0;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin: 0;
+  padding: 20px 16px 16px;
+
+  border-radius: 8px;
+
+  background: #f5f2f9;
+
+  &__row {
+    display: grid;
+
+    min-width: 0;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1.35fr);
+
+    align-items: start;
+
+    gap: 12px;
+
+    dt {
+      display: flex;
+
+      min-width: 0;
+
+      align-items: center;
+
+      gap: 8px;
+
+      color: #4f434c;
+
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+
+      img {
+        display: block;
+
+        flex-shrink: 0;
+      }
+
+      span {
+        overflow-wrap: anywhere;
+      }
+    }
+
+    dd {
+      min-width: 0;
+
+      margin: 0;
+
+      color: #1b1b20;
+
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+
+      text-align: right;
+
+      overflow-wrap: anywhere;
+
+      small {
+        display: block;
+
+        margin-top: 2px;
+
+        color: #81737d;
+
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 16px;
+      }
+    }
+  }
+
+  &__link {
+    color: inherit;
+
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &.is-email {
+      color: #521453;
+
+      font-weight: 600;
+    }
+  }
+
+  &__badge {
+    display: inline-block;
+
+    padding: 2px 8px;
+
+    border-radius: 4px;
+
+    background: #e4e1e8;
+
+    color: #4f434c;
+
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+  }
+}
+
+.party-action {
+  display: inline-flex;
+
+  min-width: 0;
+  min-height: 40px;
+
+  box-sizing: border-box;
+
+  flex: 1 1 145px;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 10px 16px;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: #eae7ee;
+
+  color: #1b1b20;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: background-color 150ms ease;
+
+  img {
+    display: block;
+
+    flex-shrink: 0;
+  }
+
+  &:hover:not(:disabled) {
+    background: #ddd9e2;
+  }
+
+  &--primary {
+    background: #e9e3ca;
+
+    color: #1e1c0d;
+
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      background: #ded7b8;
+    }
+  }
+
+  &:disabled {
+    color: #81737d;
+
+    cursor: not-allowed;
+
+    img {
+      opacity: 0.5;
+    }
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #521453;
+
+  outline-offset: 3px;
+}
+
+@media (max-width: 1400px) {
+  .party-card {
+    padding: 20px;
+  }
+
+  .party-fields {
+    &__row {
+      dt,
+      dd {
+        font-size: 12px;
+        line-height: 18px;
+      }
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  .case-parties__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .party-card,
+  .party-card[data-kind='agency'] {
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  .case-parties {
+    gap: 20px;
+
+    &__grid {
+      gap: 16px;
+    }
+
+    &__heading {
+      h2 {
+        font-size: 15px;
+        line-height: 22px;
+      }
+
+      p {
+        font-size: 13px;
+        line-height: 20px;
+      }
+    }
+  }
+
+  .party-card {
+    gap: 24px;
+
+    padding: 16px;
+
+    border-left-width: 4px;
+
+    &__body {
+      gap: 16px;
+    }
+
+    &__role,
+    &__relationship {
+      font-size: 10px;
+      line-height: 14px;
+    }
+
+    &__identity {
+      gap: 12px;
+    }
+
+    &__avatar {
+      --avatar-size: 48px;
+      --avatar-font-size: 18px;
+    }
+
+    &__person h3 {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    &__actions {
+      gap: 8px;
+    }
+  }
+
+  .party-fields {
+    gap: 10px;
+
+    padding: 14px 12px;
+
+    &__row {
+      gap: 8px;
+
+      dt,
+      dd {
+        font-size: 11px;
+        line-height: 17px;
+      }
+
+      dt {
+        gap: 6px;
+      }
+    }
+  }
+
+  .party-action {
+    flex-basis: 110px;
+
+    gap: 6px;
+
+    padding: 10px;
+
+    font-size: 11px;
+    line-height: 16px;
+  }
+}

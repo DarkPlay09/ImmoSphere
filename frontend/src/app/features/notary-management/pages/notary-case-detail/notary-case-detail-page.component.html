@@ -208,9 +208,12 @@
   <section
     class="case-detail__content"
     [class.case-detail__content--standalone]="
-      selectedTab() === 'information' &&
-      (isPreview || isLoaded())
-    "
+  (
+    selectedTab() === 'information' ||
+    selectedTab() === 'parties'
+  ) &&
+  (isPreview || isLoaded())
+"
     [attr.aria-label]="selectedTabLabelKey() | translate"
     [attr.aria-busy]="isLoading()"
   >
@@ -245,10 +248,9 @@
         }
 
         @case ('parties') {
-          <app-empty-state
-            [titleKey]="keys + '.tabs.parties'"
-            [descriptionKey]="keys + '.sectionUnavailable'"
-            [iconSrc]="icons + '/parties-active.svg'"
+          <app-notary-case-parties
+            [caseData]="caseData()"
+            [preview]="isPreview"
           />
         }
 

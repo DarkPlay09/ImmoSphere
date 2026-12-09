@@ -31,6 +31,8 @@ import { casePropertyLocation } from '../notary-cases/notary-cases-view';
 
 import { NotaryCaseInformationComponent } from '../../components/notary-case-information/notary-case-information.component';
 
+import { NotaryCasePartiesComponent } from '../../components/notary-case-parties/notary-case-parties.component';
+
 import {
   NOTARY_CASE_DETAIL_KEYS,
   NOTARY_CASE_DETAIL_ICONS,
@@ -53,6 +55,7 @@ import {
     ActionButtonComponent,
     PebBadgeComponent,
     NotaryCaseInformationComponent,
+    NotaryCasePartiesComponent,
   ],
 
   templateUrl: './notary-case-detail-page.component.html',
