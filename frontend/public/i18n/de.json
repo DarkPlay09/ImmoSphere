@@ -3515,6 +3515,17 @@
           "title": "Dokumente der Akte",
           "description": "Sehen Sie die zu dieser Akte gehörenden Nachweise und Bescheinigungen ein, wählen Sie diese aus und laden Sie sie herunter.",
           "sendEmail": "Per E-Mail senden",
+          "email": {
+            "title": "Dokumente per E-Mail senden",
+            "documents": "Ausgewählte Dokumente",
+            "recipients": "Empfänger",
+            "subject": "Betreff",
+            "message": "Nachricht",
+            "cancel": "Abbrechen",
+            "send": "Senden",
+            "success": "Dokumente per E-Mail versendet.",
+            "error": "Senden fehlgeschlagen. Prüfen Sie die Angaben und versuchen Sie es erneut (maximal 10 MB Anhänge)."
+          },
           "download": "Herunterladen",
           "downloadOne": "{{name}} herunterladen",
           "selectAll": "Alle Dokumente auswählen",

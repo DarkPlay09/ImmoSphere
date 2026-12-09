@@ -3519,6 +3519,17 @@
           "title": "Documents du dossier",
           "description": "Consultez, sélectionnez et téléchargez les pièces justificatives et attestations liées à ce dossier.",
           "sendEmail": "Envoyer par e-mail",
+          "email": {
+            "title": "Envoyer des documents par e-mail",
+            "documents": "Documents sélectionnés",
+            "recipients": "Destinataires",
+            "subject": "Objet",
+            "message": "Message",
+            "cancel": "Annuler",
+            "send": "Envoyer",
+            "success": "Documents envoyés par e-mail.",
+            "error": "L’envoi a échoué. Vérifiez les informations et réessayez (10 Mo maximum de pièces jointes)."
+          },
           "download": "Télécharger",
           "downloadOne": "Télécharger {{name}}",
           "selectAll": "Sélectionner tous les documents",

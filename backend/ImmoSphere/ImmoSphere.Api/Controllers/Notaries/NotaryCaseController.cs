@@ -1,5 +1,6 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.IO.Compression;
+using ImmoSphere.Api.Dtos.Notaries;
 using ImmoSphere.Api.Mappers;
 using ImmoSphere.Domain.Services.Interfaces;
 using ImmoSphere.Infrastructure.Identity;
@@ -55,6 +56,14 @@ public class NotaryCaseController(INotaryCaseService service, ILogger<NotaryCase
         return File(buffer.ToArray(), "application/zip", $"dossier-{caseId}.zip");
     });
 
+    [HttpPost("cases/{caseId:guid}/documents/email")]
+    public Task<IActionResult> SendDocumentsAsync(Guid caseId, [FromBody] NotaryDocumentEmailRequestDto request,
+        [FromServices] INotaryDocumentEmailService emailService) => ExecuteAsync(async id =>
+    {
+        await emailService.SendAsync(id, caseId, request.DocumentIds, request.Recipients, request.Subject, request.Message);
+        return NoContent();
+    });
+
     private async Task<IActionResult> ExecuteAsync(Func<string, Task<IActionResult>> action)
     {
         var id = User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
@@ -68,7 +77,7 @@ public class NotaryCaseController(INotaryCaseService service, ILogger<NotaryCase
         catch (KeyNotFoundException e) { return NotFound(new { message = e.Message }); }
         catch (Exception e)
         {
-            logger.LogError(e, "Erreur serveur lors de la consultation d'un dossier notaire");
+            logger.LogError(e, "Erreur serveur lors du traitement d'un dossier notaire");
             return Problem("Une erreur interne est survenue.");
         }
     }

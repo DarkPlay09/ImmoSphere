@@ -3515,6 +3515,17 @@
           "title": "Case documents",
           "description": "View, select and download supporting documents and certificates associated with this case.",
           "sendEmail": "Send by email",
+          "email": {
+            "title": "Send documents by email",
+            "documents": "Selected documents",
+            "recipients": "Recipients",
+            "subject": "Subject",
+            "message": "Message",
+            "cancel": "Cancel",
+            "send": "Send",
+            "success": "Documents sent by email.",
+            "error": "Sending failed. Check the information and try again (10 MB maximum attachments)."
+          },
           "download": "Download",
           "downloadOne": "Download {{name}}",
           "selectAll": "Select all documents",
