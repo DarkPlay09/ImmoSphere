@@ -502,7 +502,10 @@
       "backendPending": "The form is ready. Sign-in will be available once the API is connected.",
       "errors": {
         "required": "This field is required.",
-        "email": "Enter a valid email address."
+        "email": "Enter a valid email address.",
+        "invalidCredentials": "Invalid email address or password.",
+        "accountSuspendedTemporary": "Your account is temporarily suspended until {{date}}.",
+        "accountSuspendedPermanent": "Your account has been permanently suspended by moderation."
       }
     },
     "register": {
@@ -3277,7 +3280,9 @@
       "terms": "Draft and publish the terms of use displayed on the public site."
     },
     "actions": {
-      "retry": "Try again"
+      "retry": "Try again",
+      "cancel": "Cancel",
+      "close": "Close"
     },
     "errors": {
       "forbidden": "Administrator rights are required to perform this action.",
@@ -3381,6 +3386,282 @@
           "alreadyRevoked": "This administrator's rights were already revoked by another administrator.",
           "userNotFound": "This user could not be found."
         }
+      }
+    },
+    "moderation": {
+      "reportsCountSingle": "{{count}} report",
+      "reportsCountPlural": "{{count}} reports",
+      "reasonPrefix": "Reason:",
+      "priority": {
+        "normale": "Normal priority",
+        "haute": "High priority"
+      },
+      "reasons": {
+        "INAPPROPRIATE_BEHAVIOR": "Inappropriate behavior",
+        "SPAM": "Spam / solicitation",
+        "MISLEADING_INFORMATION": "Inaccurate information",
+        "MISLEADING_CONTENT": "Misleading content",
+        "SUSPICIOUS_INFORMATION": "Suspicious information",
+        "INAPPROPRIATE_PHOTOS": "Inappropriate photos",
+        "INAPPROPRIATE_LANGUAGE": "Inappropriate language",
+        "FALSE_INFORMATION": "False information",
+        "OFF_TOPIC": "Off topic",
+        "OTHER": "Other reason"
+      },
+      "errors": {
+        "reasonRequired": "Please provide a mandatory reason.",
+        "warningRequired": "Please write a warning message.",
+        "textTooLong": "The entered text exceeds the maximum allowed length (1,000 characters).",
+        "invalidSuspensionType": "The selected suspension type is invalid.",
+        "invalidSuspensionDuration": "Temporary suspension duration must be between 1 and 365 days.",
+        "cannotModerateAdmin": "Administrator accounts cannot be moderated from user management.",
+        "userAlreadySuspended": "This account is already suspended.",
+        "userNotSuspended": "This account is not currently suspended.",
+        "userNotFound": "This user could not be found.",
+        "listingNotFound": "This listing could not be found.",
+        "listingAlreadyRemoved": "This listing has already been removed by another administrator.",
+        "reviewNotFound": "This review could not be found.",
+        "reviewAlreadyDeleted": "This review has already been deleted by another administrator."
+      }
+    },
+    "users": {
+      "title": "User management",
+      "subtitle": "Browse user accounts, review reports and apply moderation actions.",
+      "filtersLabel": "User search filters",
+      "searchLabel": "Search users",
+      "searchPlaceholder": "Search by name or email address...",
+      "statusFilterLabel": "Filter by account status",
+      "statusTabs": {
+        "tous": "All",
+        "actifs": "Active",
+        "suspendus": "Suspended"
+      },
+      "reportsFilterLabel": "Filter by reports",
+      "reportsFilter": {
+        "tous": "Reports: All",
+        "signales": "Reports: Reported",
+        "haute_priorite": "Reports: High priority",
+        "aucun": "Reports: None"
+      },
+      "typeFilterLabel": "Filter by account type",
+      "typeFilter": {
+        "tous": "Account type: All",
+        "client": "Type: Client",
+        "proprietaire": "Type: Private owner",
+        "agent": "Type: Real estate agent",
+        "notaire": "Type: Notary",
+        "administrateur": "Type: Administrator"
+      },
+      "resetFilters": "Reset",
+      "sortLabel": "Sort:",
+      "sortOptions": {
+        "recents": "Most recent",
+        "anciens": "Oldest",
+        "signalements": "Most reported",
+        "nom": "Name (A-Z)"
+      },
+      "loading": "Loading users...",
+      "tableLabel": "Platform user accounts list",
+      "columns": {
+        "user": "User",
+        "accountType": "Account type",
+        "status": "Account status",
+        "reports": "Reports",
+        "registeredAt": "Registered",
+        "actions": "Actions"
+      },
+      "accountTypes": {
+        "client": "Client",
+        "proprietaire": "Private owner",
+        "agent": "Real estate agent",
+        "notaire": "Notary",
+        "administrateur": "Administrator"
+      },
+      "statuses": {
+        "actif": "Active",
+        "suspendu_temporairement": "Temporarily suspended",
+        "suspendu_definitivement": "Permanently suspended"
+      },
+      "actions": {
+        "examine": "Review",
+        "viewAccount": "View account"
+      },
+      "showingCount": "Showing {{shown}} of {{total}} users",
+      "empty": {
+        "title": "No users",
+        "description": "No user accounts are registered yet.",
+        "filteredTitle": "No results",
+        "filteredDescription": "No users match your search criteria."
+      },
+      "notices": {
+        "warned": "A warning has been sent to {{name}}.",
+        "suspended": "{{name}}’s account has been suspended.",
+        "reactivated": "{{name}}’s account has been reactivated."
+      },
+      "detail": {
+        "title": "User account — {{name}}",
+        "loading": "Loading user details...",
+        "registeredOn": "Registered on {{date}}",
+        "activeTemporarySuspension": "Temporarily suspended until {{date}}.",
+        "activePermanentSuspension": "Permanently suspended.",
+        "cannotModerateAdmin": "Administrator accounts cannot be warned or suspended from user moderation.",
+        "actionsLabel": "User moderation actions",
+        "warnAction": "Warn",
+        "suspendAction": "Suspend account",
+        "reactivateAction": "Reactivate account",
+        "warnTitle": "Send a warning",
+        "warnHint": "The account stays active. An official email will be sent to the user.",
+        "warnMessageLabel": "Warning message",
+        "warnMessagePlaceholder": "Explain the issue and expected conduct...",
+        "sendWarning": "Send warning",
+        "suspendTitle": "Suspend account",
+        "suspensionTypeLabel": "Suspension type",
+        "temporary": "Temporary suspension",
+        "permanent": "Permanent suspension",
+        "durationDaysLabel": "Duration (days)",
+        "suspendReasonLabel": "Suspension reason",
+        "suspendReasonPlaceholder": "Provide the reason that will be sent to the user...",
+        "confirmSuspendStep": "Continue to confirmation",
+        "reportsHeading": "Reports received",
+        "noReports": "No reports recorded for this user.",
+        "warningsHeading": "Warnings sent"
+      },
+      "suspendDialog": {
+        "title": "Confirm suspension",
+        "descriptionTemporary": "Are you sure you want to temporarily suspend {{name}}’s account for {{days}} day(s)? The user will be blocked from logging in and using the API and will be notified by email.",
+        "descriptionPermanent": "Are you sure you want to permanently suspend {{name}}’s account? Access will be blocked immediately and a notification email will be sent.",
+        "confirm": "Suspend account",
+        "submitting": "Suspending..."
+      },
+      "reactivateDialog": {
+        "title": "Confirm reactivation",
+        "description": "Reactivate {{name}}’s account? All account data is preserved and a confirmation email will be sent.",
+        "confirm": "Reactivate account",
+        "submitting": "Reactivating..."
+      }
+    },
+    "reportedListings": {
+      "title": "Reported listings",
+      "subtitle": "Review reported property listings and check compliance with platform terms of use.",
+      "filtersLabel": "Reported listings filters",
+      "searchLabel": "Search reported listings",
+      "searchPlaceholder": "Search a listing, advertiser or reference...",
+      "statusTabsLabel": "Listing moderation status",
+      "tabs": {
+        "a_examiner": "To review",
+        "retirees": "Removed"
+      },
+      "loading": "Loading reported listings...",
+      "tableLabel": "Reported listings table",
+      "columns": {
+        "listing": "Listing",
+        "advertiser": "Advertiser",
+        "reason": "Report reason",
+        "reports": "Reports",
+        "lastReport": "Last report",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "advertiserTypes": {
+        "particulier": "Private",
+        "agence": "Agency"
+      },
+      "statuses": {
+        "a_examiner": "To review",
+        "retiree": "Removed"
+      },
+      "actions": {
+        "examine": "Review"
+      },
+      "empty": {
+        "title": "No listings in this category",
+        "description": "There are currently no listings to display here.",
+        "searchTitle": "No results",
+        "searchDescription": "No reported listings match your search."
+      },
+      "notices": {
+        "removed": "Listing “{{title}}” has been removed and the advertiser has been notified."
+      },
+      "detail": {
+        "title": "Review listing {{ref}}",
+        "loading": "Loading listing details...",
+        "descriptionHeading": "Listing description",
+        "decisionHeading": "Recorded decision — Listing removed",
+        "reportsHeading": "Reports received",
+        "noReports": "No reports recorded.",
+        "removeHeading": "Remove listing",
+        "removeHint": "The listing will immediately disappear from search results and its public link. The advertiser will receive an email with the reason.",
+        "reasonLabel": "Removal reason",
+        "reasonPlaceholder": "Specify the reason for removing this listing...",
+        "leaveWithoutRemoving": "Leave without removing",
+        "removeButton": "Remove listing"
+      },
+      "removeDialog": {
+        "title": "Confirm listing removal",
+        "description": "Are you sure you want to remove “{{title}}” from the platform? This action is irreversible and the advertiser will be notified by email.",
+        "confirm": "Remove listing",
+        "submitting": "Removing..."
+      }
+    },
+    "reportedReviews": {
+      "title": "Reported reviews",
+      "subtitle": "Review reported reviews and verify compliance with ImmoSphere terms of use.",
+      "filtersLabel": "Reported reviews filters",
+      "searchLabel": "Search reported reviews",
+      "searchPlaceholder": "Search a review, author or profile…",
+      "statusTabsLabel": "Review moderation status",
+      "tabs": {
+        "a_examiner": "To review",
+        "supprimes": "Deleted"
+      },
+      "loading": "Loading reported reviews...",
+      "verifiedBuyer": "Verified buyer client",
+      "refPrefix": "Ref.",
+      "publishedOn": "Published on {{date}}",
+      "ratingOf5": "{{note}} out of 5",
+      "evaluates": "Reviews:",
+      "profileTypes": {
+        "agence": "Real estate agency",
+        "notaire": "Notary",
+        "agent": "Real estate agent",
+        "particulier": "Private"
+      },
+      "noComment": "No comment provided.",
+      "statuses": {
+        "a_examiner": "To review",
+        "supprime": "Deleted"
+      },
+      "actions": {
+        "examine": "Review"
+      },
+      "empty": {
+        "title": "No reviews in this category",
+        "description": "There are currently no reviews to display here.",
+        "searchTitle": "No results",
+        "searchDescription": "No reported reviews match your search."
+      },
+      "notices": {
+        "deleted": "The review for {{profile}} has been deleted and the author has been notified.",
+        "deletedWithAverage": "The review for {{profile}} has been deleted (new average rating: {{average}} / 5)."
+      },
+      "detail": {
+        "title": "Review inspection {{ref}}",
+        "loading": "Loading review details...",
+        "decisionHeading": "Recorded decision — Review deleted",
+        "reportsHeading": "Reports received",
+        "noReports": "No report details available for this archived decision.",
+        "deleteHeading": "Delete review",
+        "deleteHint": "The review will disappear from the profile, the average rating will be recalculated automatically, and the author will be notified by email.",
+        "reasonLabel": "Deletion reason",
+        "reasonPlaceholder": "Specify the reason for deleting this review...",
+        "leaveWithoutDeleting": "Leave without deleting",
+        "deleteButton": "Delete review"
+      },
+      "deleteDialog": {
+        "title": "Confirm review deletion",
+        "description": "Are you sure you want to delete {{author}}’s review of {{profile}}? The average rating will be recalculated and the author will be notified by email.",
+        "confirm": "Delete review",
+        "submitting": "Deleting..."
       }
     }
   }

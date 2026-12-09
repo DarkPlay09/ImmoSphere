@@ -502,7 +502,10 @@
       "backendPending": "Het formulier is klaar. Aanmelden is beschikbaar zodra de API is gekoppeld.",
       "errors": {
         "required": "Dit veld is verplicht.",
-        "email": "Voer een geldig e-mailadres in."
+        "email": "Voer een geldig e-mailadres in.",
+        "invalidCredentials": "Onjuist e-mailadres of wachtwoord.",
+        "accountSuspendedTemporary": "Uw account is tijdelijk geschorst tot {{date}}.",
+        "accountSuspendedPermanent": "Uw account is definitief geschorst door de moderatie."
       }
     },
     "register": {
@@ -3277,7 +3280,9 @@
       "terms": "Stel de gebruiksvoorwaarden op en publiceer ze op de openbare website."
     },
     "actions": {
-      "retry": "Opnieuw proberen"
+      "retry": "Opnieuw proberen",
+      "cancel": "Annuleren",
+      "close": "Sluiten"
     },
     "errors": {
       "forbidden": "Beheerdersrechten zijn vereist om deze actie uit te voeren.",
@@ -3381,6 +3386,282 @@
           "alreadyRevoked": "De rechten van deze beheerder zijn al door een andere beheerder ingetrokken.",
           "userNotFound": "Deze gebruiker is niet gevonden."
         }
+      }
+    },
+    "moderation": {
+      "reportsCountSingle": "{{count}} melding",
+      "reportsCountPlural": "{{count}} meldingen",
+      "reasonPrefix": "Reden:",
+      "priority": {
+        "normale": "Normale prioriteit",
+        "haute": "Hoge prioriteit"
+      },
+      "reasons": {
+        "INAPPROPRIATE_BEHAVIOR": "Ongepast gedrag",
+        "SPAM": "Spam / reclame",
+        "MISLEADING_INFORMATION": "Onjuiste informatie",
+        "MISLEADING_CONTENT": "Misleidende inhoud",
+        "SUSPICIOUS_INFORMATION": "Verdachte informatie",
+        "INAPPROPRIATE_PHOTOS": "Ongepaste foto’s",
+        "INAPPROPRIATE_LANGUAGE": "Ongepast taalgebruik",
+        "FALSE_INFORMATION": "Valse informatie",
+        "OFF_TOPIC": "Off-topic",
+        "OTHER": "Andere reden"
+      },
+      "errors": {
+        "reasonRequired": "Gelieve een verplichte reden op te geven.",
+        "warningRequired": "Gelieve een waarschuwingsbericht te schrijven.",
+        "textTooLong": "De ingevoerde tekst overschrijdt de maximale lengte (1.000 tekens).",
+        "invalidSuspensionType": "Het gekozen type schorsing is ongeldig.",
+        "invalidSuspensionDuration": "De duur van een tijdelijke schorsing moet tussen 1 en 365 dagen liggen.",
+        "cannotModerateAdmin": "Beheerdersaccounts kunnen niet vanuit dit overzicht worden gemodereerd.",
+        "userAlreadySuspended": "Dit account is al geschorst.",
+        "userNotSuspended": "Dit account is momenteel niet geschorst.",
+        "userNotFound": "Deze gebruiker werd niet gevonden.",
+        "listingNotFound": "Deze advertentie werd niet gevonden.",
+        "listingAlreadyRemoved": "Deze advertentie werd al door een andere beheerder verwijderd.",
+        "reviewNotFound": "Deze beoordeling werd niet gevonden.",
+        "reviewAlreadyDeleted": "Deze beoordeling werd al door een andere beheerder verwijderd."
+      }
+    },
+    "users": {
+      "title": "Gebruikersbeheer",
+      "subtitle": "Raadpleeg gebruikersaccounts, onderzoek meldingen en pas de nodige maatregelen toe.",
+      "filtersLabel": "Zoekfilters voor gebruikers",
+      "searchLabel": "Gebruiker zoeken",
+      "searchPlaceholder": "Zoeken op naam of e-mailadres...",
+      "statusFilterLabel": "Filteren op accountstatus",
+      "statusTabs": {
+        "tous": "Alle",
+        "actifs": "Actief",
+        "suspendus": "Geschorst"
+      },
+      "reportsFilterLabel": "Filteren op meldingen",
+      "reportsFilter": {
+        "tous": "Meldingen: Alle",
+        "signales": "Meldingen: Gemeld",
+        "haute_priorite": "Meldingen: Hoge prioriteit",
+        "aucun": "Meldingen: Geen"
+      },
+      "typeFilterLabel": "Filteren op accounttype",
+      "typeFilter": {
+        "tous": "Accounttype: Alle",
+        "client": "Type: Klant",
+        "proprietaire": "Type: Particuliere eigenaar",
+        "agent": "Type: Vastgoedmakelaar",
+        "notaire": "Type: Notaris",
+        "administrateur": "Type: Beheerder"
+      },
+      "resetFilters": "Resetten",
+      "sortLabel": "Sorteren:",
+      "sortOptions": {
+        "recents": "Meest recent",
+        "anciens": "Oudste",
+        "signalements": "Meeste meldingen",
+        "nom": "Naam (A-Z)"
+      },
+      "loading": "Gebruikers laden...",
+      "tableLabel": "Overzicht van gebruikersaccounts",
+      "columns": {
+        "user": "Gebruiker",
+        "accountType": "Accounttype",
+        "status": "Accountstatus",
+        "reports": "Meldingen",
+        "registeredAt": "Registratie",
+        "actions": "Acties"
+      },
+      "accountTypes": {
+        "client": "Klant",
+        "proprietaire": "Particuliere eigenaar",
+        "agent": "Vastgoedmakelaar",
+        "notaire": "Notaris",
+        "administrateur": "Beheerder"
+      },
+      "statuses": {
+        "actif": "Actief",
+        "suspendu_temporairement": "Tijdelijk geschorst",
+        "suspendu_definitivement": "Definitief geschorst"
+      },
+      "actions": {
+        "examine": "Onderzoeken",
+        "viewAccount": "Account bekijken"
+      },
+      "showingCount": "{{shown}} van {{total}} gebruikers weergegeven",
+      "empty": {
+        "title": "Geen gebruikers",
+        "description": "Er zijn nog geen gebruikersaccounts geregistreerd.",
+        "filteredTitle": "Geen resultaten",
+        "filteredDescription": "Geen enkele gebruiker voldoet aan uw zoekcriteria."
+      },
+      "notices": {
+        "warned": "Er is een waarschuwing verstuurd naar {{name}}.",
+        "suspended": "Het account van {{name}} is geschorst.",
+        "reactivated": "Het account van {{name}} is opnieuw geactiveerd."
+      },
+      "detail": {
+        "title": "Gebruikersaccount — {{name}}",
+        "loading": "Gebruikersgegevens laden...",
+        "registeredOn": "Geregistreerd op {{date}}",
+        "activeTemporarySuspension": "Tijdelijk geschorst tot {{date}}.",
+        "activePermanentSuspension": "Definitief geschorst.",
+        "cannotModerateAdmin": "Beheerdersaccounts kunnen niet worden gewaarschuwd of geschorst vanuit gebruikersmoderatie.",
+        "actionsLabel": "Moderatieacties voor gebruiker",
+        "warnAction": "Waarschuwen",
+        "suspendAction": "Account schorsen",
+        "reactivateAction": "Account heractiveren",
+        "warnTitle": "Waarschuwing sturen",
+        "warnHint": "Het account blijft actief. De gebruiker ontvangt een officiële e-mail.",
+        "warnMessageLabel": "Waarschuwingsbericht",
+        "warnMessagePlaceholder": "Leg de vastgestelde overtreding en het verwachte gedrag uit...",
+        "sendWarning": "Waarschuwing sturen",
+        "suspendTitle": "Account schorsen",
+        "suspensionTypeLabel": "Type schorsing",
+        "temporary": "Tijdelijke schorsing",
+        "permanent": "Definitieve schorsing",
+        "durationDaysLabel": "Duur (in dagen)",
+        "suspendReasonLabel": "Reden van schorsing",
+        "suspendReasonPlaceholder": "Geef de precieze reden op die naar de gebruiker wordt gestuurd...",
+        "confirmSuspendStep": "Doorgaan naar bevestiging",
+        "reportsHeading": "Ontvangen meldingen",
+        "noReports": "Geen meldingen geregistreerd voor deze gebruiker.",
+        "warningsHeading": "Verzonden waarschuwingen"
+      },
+      "suspendDialog": {
+        "title": "Schorsing bevestigen",
+        "descriptionTemporary": "Weet u zeker dat u het account van {{name}} tijdelijk wilt schorsen voor {{days}} dag(en)? De gebruiker kan niet meer inloggen of de API gebruiken en wordt per e-mail op de hoogte gebracht.",
+        "descriptionPermanent": "Weet u zeker dat u het account van {{name}} definitief wilt schorsen? De toegang wordt onmiddellijk geblokkeerd en een e-mail wordt verzonden.",
+        "confirm": "Account schorsen",
+        "submitting": "Bezig met schorsen..."
+      },
+      "reactivateDialog": {
+        "title": "Heractivatie bevestigen",
+        "description": "Wilt u het account van {{name}} opnieuw activeren? Alle gegevens blijven bewaard en een bevestigingsmail wordt verzonden.",
+        "confirm": "Account heractiveren",
+        "submitting": "Bezig met heractiveren..."
+      }
+    },
+    "reportedListings": {
+      "title": "Gemelde advertenties",
+      "subtitle": "Onderzoek gemelde vastgoedadvertenties en controleer of ze voldoen aan de gebruiksvoorwaarden.",
+      "filtersLabel": "Filters voor gemelde advertenties",
+      "searchLabel": "Gemelde advertentie zoeken",
+      "searchPlaceholder": "Zoek een advertentie, adverteerder of referentie...",
+      "statusTabsLabel": "Moderatiestatus van advertenties",
+      "tabs": {
+        "a_examiner": "Te onderzoeken",
+        "retirees": "Verwijderd"
+      },
+      "loading": "Gemelde advertenties laden...",
+      "tableLabel": "Lijst van gemelde advertenties",
+      "columns": {
+        "listing": "Advertentie",
+        "advertiser": "Adverteerder",
+        "reason": "Reden van melding",
+        "reports": "Meldingen",
+        "lastReport": "Laatste melding",
+        "status": "Status",
+        "actions": "Acties"
+      },
+      "advertiserTypes": {
+        "particulier": "Particulier",
+        "agence": "Makelaarskantoor"
+      },
+      "statuses": {
+        "a_examiner": "Te onderzoeken",
+        "retiree": "Verwijderd"
+      },
+      "actions": {
+        "examine": "Onderzoeken"
+      },
+      "empty": {
+        "title": "Geen advertenties in deze categorie",
+        "description": "Er zijn momenteel geen advertenties om hier weer te geven.",
+        "searchTitle": "Geen resultaten",
+        "searchDescription": "Geen gemelde advertenties komen overeen met uw zoekopdracht."
+      },
+      "notices": {
+        "removed": "De advertentie “{{title}}” is verwijderd en de adverteerder is op de hoogte gebracht."
+      },
+      "detail": {
+        "title": "Onderzoek van advertentie {{ref}}",
+        "loading": "Details van de advertentie laden...",
+        "descriptionHeading": "Beschrijving van de advertentie",
+        "decisionHeading": "Opgeslagen beslissing — Advertentie verwijderd",
+        "reportsHeading": "Ontvangen meldingen",
+        "noReports": "Geen meldingen geregistreerd.",
+        "removeHeading": "Advertentie verwijderen",
+        "removeHint": "De advertentie verdwijnt onmiddellijk uit zoekresultaten en via de publieke link. De adverteerder ontvangt een e-mail met de reden.",
+        "reasonLabel": "Reden van verwijdering",
+        "reasonPlaceholder": "Geef de reden voor het verwijderen van deze advertentie op...",
+        "leaveWithoutRemoving": "Sluiten zonder verwijderen",
+        "removeButton": "Advertentie verwijderen"
+      },
+      "removeDialog": {
+        "title": "Verwijdering van advertentie bevestigen",
+        "description": "Weet u zeker dat u de advertentie “{{title}}” van het platform wilt verwijderen? Deze actie is onomkeerbaar en de adverteerder wordt per e-mail geïnformeerd.",
+        "confirm": "Advertentie verwijderen",
+        "submitting": "Bezig met verwijderen..."
+      }
+    },
+    "reportedReviews": {
+      "title": "Gemelde beoordelingen",
+      "subtitle": "Raadpleeg gemelde beoordelingen en controleer of ze voldoen aan de gebruiksvoorwaarden van ImmoSphere.",
+      "filtersLabel": "Filters voor gemelde beoordelingen",
+      "searchLabel": "Gemelde beoordeling zoeken",
+      "searchPlaceholder": "Zoek een beoordeling, auteur of profiel…",
+      "statusTabsLabel": "Moderatiestatus van beoordelingen",
+      "tabs": {
+        "a_examiner": "Te onderzoeken",
+        "supprimes": "Verwijderd"
+      },
+      "loading": "Gemelde beoordelingen laden...",
+      "verifiedBuyer": "Geverifieerde koper",
+      "refPrefix": "Ref.",
+      "publishedOn": "Gepubliceerd op {{date}}",
+      "ratingOf5": "{{note}} op 5",
+      "evaluates": "Beoordeelt:",
+      "profileTypes": {
+        "agence": "Vastgoedkantoor",
+        "notaire": "Notaris",
+        "agent": "Vastgoedmakelaar",
+        "particulier": "Particulier"
+      },
+      "noComment": "Geen opmerking opgegeven.",
+      "statuses": {
+        "a_examiner": "Te onderzoeken",
+        "supprime": "Verwijderd"
+      },
+      "actions": {
+        "examine": "Onderzoeken"
+      },
+      "empty": {
+        "title": "Geen beoordelingen in deze categorie",
+        "description": "Er zijn momenteel geen beoordelingen om hier weer te geven.",
+        "searchTitle": "Geen resultaten",
+        "searchDescription": "Geen gemelde beoordelingen komen overeen met uw zoekopdracht."
+      },
+      "notices": {
+        "deleted": "De beoordeling over {{profile}} is verwijderd en de auteur is geïnformeerd.",
+        "deletedWithAverage": "De beoordeling over {{profile}} is verwijderd (nieuwe gemiddelde score: {{average}} / 5)."
+      },
+      "detail": {
+        "title": "Onderzoek van beoordeling {{ref}}",
+        "loading": "Details van de beoordeling laden...",
+        "decisionHeading": "Opgeslagen beslissing — Beoordeling verwijderd",
+        "reportsHeading": "Ontvangen meldingen",
+        "noReports": "Geen meldingsdetails beschikbaar voor dit archief.",
+        "deleteHeading": "Beoordeling verwijderen",
+        "deleteHint": "De beoordeling verdwijnt van het profiel, het gemiddelde wordt automatisch herberekend en de auteur wordt per e-mail geïnformeerd.",
+        "reasonLabel": "Reden van verwijdering",
+        "reasonPlaceholder": "Geef de reden voor het verwijderen van deze beoordeling op...",
+        "leaveWithoutDeleting": "Sluiten zonder verwijderen",
+        "deleteButton": "Beoordeling verwijderen"
+      },
+      "deleteDialog": {
+        "title": "Verwijdering van beoordeling bevestigen",
+        "description": "Weet u zeker dat u de beoordeling van {{author}} over {{profile}} wilt verwijderen? Het gemiddelde wordt herberekend en de auteur wordt per e-mail geïnformeerd.",
+        "confirm": "Beoordeling verwijderen",
+        "submitting": "Bezig met verwijderen..."
       }
     }
   }

@@ -1,0 +1,321 @@
+<div class="admin-users">
+  <header class="admin-users__header">
+    <div class="admin-users__intro">
+      <h1>{{ 'admin.users.title' | translate }}</h1>
+      <p>{{ 'admin.users.subtitle' | translate }}</p>
+    </div>
+  </header>
+
+  <section class="admin-users__console" [attr.aria-label]="'admin.users.filtersLabel' | translate">
+    <div class="admin-users__console-top">
+      <div class="admin-users__search-box">
+        <img src="icons/admin/search.svg" alt="" width="15" height="15" aria-hidden="true" />
+        <label class="admin-users__sr-only" for="admin-users-search">
+          {{ 'admin.users.searchLabel' | translate }}
+        </label>
+        <input
+          id="admin-users-search"
+          type="search"
+          class="admin-users__search-input"
+          [value]="queryText()"
+          [placeholder]="'admin.users.searchPlaceholder' | translate"
+          (input)="onSearchInput($event)"
+        />
+      </div>
+
+      <div class="admin-users__tabs" role="tablist" [attr.aria-label]="'admin.users.statusFilterLabel' | translate">
+        @for (tab of statusTabs; track tab) {
+          <button
+            type="button"
+            role="tab"
+            class="admin-users__tab"
+            [class.admin-users__tab--active]="filters().statut === tab"
+            [attr.aria-selected]="filters().statut === tab"
+            (click)="setStatusFilter(tab)"
+          >
+            {{ 'admin.users.statusTabs.' + tab | translate }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="admin-users__console-bottom">
+      <div class="admin-users__dropdowns">
+        <div class="admin-users__select-wrap">
+          <label class="admin-users__sr-only" for="admin-users-reports">
+            {{ 'admin.users.reportsFilterLabel' | translate }}
+          </label>
+          <select
+            id="admin-users-reports"
+            class="admin-users__select"
+            [value]="filters().signalements"
+            (change)="onReportsFilterChange($event)"
+          >
+            <option value="tous">{{ 'admin.users.reportsFilter.tous' | translate }}</option>
+            <option value="signales">{{ 'admin.users.reportsFilter.signales' | translate }}</option>
+            <option value="haute_priorite">{{ 'admin.users.reportsFilter.haute_priorite' | translate }}</option>
+            <option value="aucun">{{ 'admin.users.reportsFilter.aucun' | translate }}</option>
+          </select>
+          <img
+            class="admin-users__select-chevron"
+            src="icons/admin/chevron-down.svg"
+            alt=""
+            width="9"
+            height="6"
+            aria-hidden="true"
+          />
+        </div>
+
+        <div class="admin-users__select-wrap">
+          <label class="admin-users__sr-only" for="admin-users-type">
+            {{ 'admin.users.typeFilterLabel' | translate }}
+          </label>
+          <select
+            id="admin-users-type"
+            class="admin-users__select"
+            [value]="filters().typeCompte"
+            (change)="onAccountTypeChange($event)"
+          >
+            <option value="tous">{{ 'admin.users.typeFilter.tous' | translate }}</option>
+            <option value="client">{{ 'admin.users.typeFilter.client' | translate }}</option>
+            <option value="proprietaire">{{ 'admin.users.typeFilter.proprietaire' | translate }}</option>
+            <option value="agent">{{ 'admin.users.typeFilter.agent' | translate }}</option>
+            <option value="notaire">{{ 'admin.users.typeFilter.notaire' | translate }}</option>
+            <option value="administrateur">{{ 'admin.users.typeFilter.administrateur' | translate }}</option>
+          </select>
+          <img
+            class="admin-users__select-chevron"
+            src="icons/admin/chevron-down.svg"
+            alt=""
+            width="9"
+            height="6"
+            aria-hidden="true"
+          />
+        </div>
+
+        <button
+          type="button"
+          class="admin-users__reset-btn"
+          [disabled]="!hasActiveFilters()"
+          (click)="resetFilters()"
+        >
+          <img src="icons/admin/reset.svg" alt="" width="11" height="11" aria-hidden="true" />
+          <span>{{ 'admin.users.resetFilters' | translate }}</span>
+        </button>
+      </div>
+
+      <div class="admin-users__sort">
+        <label class="admin-users__sort-label" for="admin-users-sort">
+          {{ 'admin.users.sortLabel' | translate }}
+        </label>
+        <div class="admin-users__sort-wrap">
+          <select
+            id="admin-users-sort"
+            class="admin-users__sort-select"
+            [value]="filters().tri"
+            (change)="onSortChange($event)"
+          >
+            <option value="recents">{{ 'admin.users.sortOptions.recents' | translate }}</option>
+            <option value="anciens">{{ 'admin.users.sortOptions.anciens' | translate }}</option>
+            <option value="signalements">{{ 'admin.users.sortOptions.signalements' | translate }}</option>
+            <option value="nom">{{ 'admin.users.sortOptions.nom' | translate }}</option>
+          </select>
+          <img
+            class="admin-users__select-chevron"
+            src="icons/admin/chevron-down-primary.svg"
+            alt=""
+            width="9"
+            height="6"
+            aria-hidden="true"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  @if (announcement(); as notice) {
+    <app-alert
+      [titleKey]="notice.key"
+      [titleParams]="notice.params"
+      tone="success"
+      [dismissible]="true"
+      (dismissed)="announcement.set(null)"
+    />
+  }
+
+  <section class="admin-users__table-card" aria-live="polite" [attr.aria-busy]="loading()">
+    @if (loading()) {
+      <app-loading-state labelKey="admin.users.loading" [compact]="true" />
+    } @else if (errorKey(); as key) {
+      <div class="admin-users__error">
+        <app-alert [titleKey]="key" tone="danger" />
+        <button type="button" class="admin-users__retry-btn" (click)="retry()">
+          {{ 'admin.actions.retry' | translate }}
+        </button>
+      </div>
+    } @else if (users().length === 0) {
+      <app-empty-state
+        [titleKey]="hasActiveFilters() ? 'admin.users.empty.filteredTitle' : 'admin.users.empty.title'"
+        [descriptionKey]="hasActiveFilters() ? 'admin.users.empty.filteredDescription' : 'admin.users.empty.description'"
+        [compact]="true"
+      />
+    } @else {
+      <div
+        class="admin-users__scroll"
+        role="region"
+        tabindex="0"
+        [attr.aria-label]="'admin.users.tableLabel' | translate"
+      >
+        <table class="admin-users__table">
+          <caption class="admin-users__sr-only">{{ 'admin.users.tableLabel' | translate }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'admin.users.columns.user' | translate }}</th>
+              <th scope="col" class="admin-users__th--center">{{ 'admin.users.columns.accountType' | translate }}</th>
+              <th scope="col" class="admin-users__th--center">{{ 'admin.users.columns.status' | translate }}</th>
+              <th scope="col" class="admin-users__th--center">{{ 'admin.users.columns.reports' | translate }}</th>
+              <th scope="col">{{ 'admin.users.columns.registeredAt' | translate }}</th>
+              <th scope="col" class="admin-users__th--end">{{ 'admin.users.columns.actions' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users(); track user.id) {
+              <tr class="admin-users__row">
+                <th scope="row" class="admin-users__cell admin-users__cell--user">
+                  <div class="admin-users__identity">
+                    <app-avatar
+                      class="admin-users__avatar"
+                      [class]="'admin-users__avatar admin-users__avatar--' + avatarTone(user)"
+                      [name]="fullName(user)"
+                      [initials]="initials(user)"
+                    />
+                    <div class="admin-users__identity-text">
+                      <div class="admin-users__name-line">
+                        <span class="admin-users__name">{{ fullName(user) }}</span>
+                        @if (user.estVerifie) {
+                          <img
+                            src="icons/admin/verified.svg"
+                            alt=""
+                            width="15"
+                            height="14"
+                            aria-hidden="true"
+                          />
+                        }
+                      </div>
+                      <span class="admin-users__email">{{ user.email }}</span>
+                    </div>
+                  </div>
+                </th>
+
+                <td class="admin-users__cell admin-users__cell--center">
+                  <span
+                    class="admin-users__type-pill"
+                    [class.admin-users__type-pill--pro]="user.typeCompte === 'agent' || user.typeCompte === 'notaire' || user.typeCompte === 'administrateur'"
+                  >
+                    {{ 'admin.users.accountTypes.' + user.typeCompte | translate }}
+                  </span>
+                </td>
+
+                <td class="admin-users__cell admin-users__cell--center">
+                  <span
+                    class="admin-users__status-pill"
+                    [class.admin-users__status-pill--temp]="user.statutCompte === 'suspendu_temporairement'"
+                    [class.admin-users__status-pill--perm]="user.statutCompte === 'suspendu_definitivement'"
+                  >
+                    @if (user.statutCompte === 'suspendu_definitivement') {
+                      <img src="icons/admin/ban.svg" alt="" width="12" height="12" aria-hidden="true" />
+                    } @else {
+                      <span class="admin-users__status-dot" aria-hidden="true"></span>
+                    }
+                    <span>{{ 'admin.users.statuses.' + user.statutCompte | translate }}</span>
+                  </span>
+                </td>
+
+                <td class="admin-users__cell admin-users__cell--center">
+                  @if (user.nombreSignalementsEnAttente > 0) {
+                    <span
+                      class="admin-users__reports-pill admin-users__reports-pill--alert"
+                      [class.admin-users__reports-pill--high]="user.priorite === 'haute'"
+                    >
+                      <img src="icons/admin/warning.svg" alt="" width="13" height="11" aria-hidden="true" />
+                      <span>
+                        {{
+                          (user.nombreSignalementsEnAttente === 1
+                            ? 'admin.moderation.reportsCountSingle'
+                            : 'admin.moderation.reportsCountPlural')
+                            | translate : { count: user.nombreSignalementsEnAttente }
+                        }}
+                      </span>
+                    </span>
+                  } @else {
+                    <span class="admin-users__reports-pill">
+                      {{
+                        (user.nombreSignalementsTotal === 1
+                          ? 'admin.moderation.reportsCountSingle'
+                          : 'admin.moderation.reportsCountPlural')
+                          | translate : { count: user.nombreSignalementsTotal }
+                      }}
+                    </span>
+                  }
+                </td>
+
+                <td class="admin-users__cell admin-users__cell--date">
+                  {{ joinedDate(user) ?? ('admin.administrators.dateUnknown' | translate) }}
+                </td>
+
+                <td class="admin-users__cell admin-users__cell--actions">
+                  @if (user.nombreSignalementsEnAttente > 0 && user.statutCompte === 'actif') {
+                    <button
+                      type="button"
+                      class="admin-users__action-btn admin-users__action-btn--primary"
+                      (click)="openUser(user.id)"
+                    >
+                      <img src="icons/admin/inspect-white.svg" alt="" width="14" height="14" aria-hidden="true" />
+                      <span>{{ 'admin.users.actions.examine' | translate }}</span>
+                    </button>
+                  } @else {
+                    <button
+                      type="button"
+                      class="admin-users__action-btn admin-users__action-btn--neutral"
+                      (click)="openUser(user.id)"
+                    >
+                      <span>{{ 'admin.users.actions.viewAccount' | translate }}</span>
+                    </button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="admin-users__floor">
+        <p class="admin-users__count">
+          {{
+            'admin.users.showingCount'
+              | translate : { shown: users().length, total: pageData().totalCount }
+          }}
+        </p>
+
+        @if (pageData().totalPages > 1) {
+          <app-pagination
+            [page]="pageData().page"
+            [pageSize]="pageData().pageSize"
+            [totalItems]="pageData().totalCount"
+            [pageSizeOptions]="[10, 20, 50]"
+            [loading]="loading()"
+            (paginationChange)="onPaginationChange($event)"
+          />
+        }
+      </div>
+    }
+  </section>
+</div>
+
+@if (selectedUserId(); as userId) {
+  <app-admin-user-detail-dialog
+    [userId]="userId"
+    (closed)="closeUser()"
+    (moderated)="onUserModerated($event)"
+  />
+}

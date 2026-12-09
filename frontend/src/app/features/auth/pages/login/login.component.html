@@ -147,6 +147,12 @@
         <span aria-hidden="true">→</span>
       </button>
 
+      @if (serverErrorKey(); as errKey) {
+        <p class="login__error" role="alert">
+          {{ errKey | translate : serverErrorParams() }}
+        </p>
+      }
+
       @if (integrationNoticeVisible()) {
         <p class="login__notice" role="status">
           {{ 'auth.login.backendPending' | translate }}

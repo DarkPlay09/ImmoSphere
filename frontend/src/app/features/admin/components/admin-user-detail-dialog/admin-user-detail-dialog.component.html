@@ -1,0 +1,310 @@
+<app-modal
+  [open]="true"
+  size="lg"
+  [fullscreenOnMobile]="true"
+  titleKey="admin.users.detail.title"
+  [titleParams]="{ name: fullName() }"
+  [closeDisabled]="submitting()"
+  (closeRequested)="requestClose()"
+>
+  <div class="user-detail" aria-live="polite">
+    @if (loading()) {
+      <app-loading-state labelKey="admin.users.detail.loading" [compact]="true" />
+    } @else if (loadErrorKey(); as key) {
+      <div class="user-detail__error">
+        <app-alert [titleKey]="key" tone="danger" role="alert" />
+        <button type="button" class="user-detail__btn user-detail__btn--ghost" (click)="loadDetail()">
+          {{ 'admin.actions.retry' | translate }}
+        </button>
+      </div>
+    } @else if (detail(); as user) {
+      <section class="user-detail__summary">
+        <div class="user-detail__identity">
+          <app-avatar
+            class="user-detail__avatar"
+            [name]="fullName()"
+            [initials]="initials()"
+          />
+          <div class="user-detail__meta">
+            <div class="user-detail__name-row">
+              <h3>{{ fullName() }}</h3>
+              <span class="user-detail__type-badge">
+                {{ 'admin.users.accountTypes.' + user.typeCompte | translate }}
+              </span>
+              <span
+                class="user-detail__status-pill"
+                [class.user-detail__status-pill--temp]="user.statutCompte === 'suspendu_temporairement'"
+                [class.user-detail__status-pill--perm]="user.statutCompte === 'suspendu_definitivement'"
+              >
+                <span class="user-detail__status-dot" aria-hidden="true"></span>
+                {{ 'admin.users.statuses.' + user.statutCompte | translate }}
+              </span>
+            </div>
+            <p class="user-detail__contact">
+              <span>{{ user.email }}</span>
+              @if (user.telephone) {
+                <span>· {{ user.telephone }}</span>
+              }
+              @if (user.agenceNom) {
+                <span>· {{ user.agenceNom }}</span>
+              }
+            </p>
+            @if (shortDate(user.dateInscriptionUtc); as date) {
+              <p class="user-detail__joined">
+                {{ 'admin.users.detail.registeredOn' | translate : { date } }}
+              </p>
+            }
+          </div>
+        </div>
+
+        @if (user.suspensionActive; as susp) {
+          <div class="user-detail__suspension-box" role="status">
+            <strong>
+              {{
+                (susp.type === 'DEFINITIVE'
+                  ? 'admin.users.detail.activePermanentSuspension'
+                  : 'admin.users.detail.activeTemporarySuspension')
+                  | translate : { date: dateTime(susp.dateFinUtc) ?? '' }
+              }}
+            </strong>
+            <p>{{ 'admin.moderation.reasonPrefix' | translate }} {{ susp.motif }}</p>
+          </div>
+        }
+      </section>
+
+      @if (actionErrorKey(); as errKey) {
+        <app-alert [titleKey]="errKey" tone="danger" role="alert" />
+      }
+
+      @if (!user.peutModerer) {
+        <app-alert titleKey="admin.users.detail.cannotModerateAdmin" tone="warning" />
+      } @else {
+        <section class="user-detail__actions-bar" [attr.aria-label]="'admin.users.detail.actionsLabel' | translate">
+          <button
+            type="button"
+            class="user-detail__btn user-detail__btn--secondary"
+            data-modal-initial-focus
+            [attr.aria-expanded]="activePanel() === 'warn'"
+            (click)="togglePanel('warn')"
+          >
+            {{ 'admin.users.detail.warnAction' | translate }}
+          </button>
+
+          @if (!isSuspended()) {
+            <button
+              type="button"
+              class="user-detail__btn user-detail__btn--danger"
+              [attr.aria-expanded]="activePanel() === 'suspend'"
+              (click)="togglePanel('suspend')"
+            >
+              {{ 'admin.users.detail.suspendAction' | translate }}
+            </button>
+          } @else {
+            <button
+              type="button"
+              class="user-detail__btn user-detail__btn--primary"
+              [disabled]="submitting()"
+              (click)="askReactivateConfirmation()"
+            >
+              {{ 'admin.users.detail.reactivateAction' | translate }}
+            </button>
+          }
+        </section>
+
+        @if (activePanel() === 'warn') {
+          <section class="user-detail__form-panel">
+            <h4>{{ 'admin.users.detail.warnTitle' | translate }}</h4>
+            <p class="user-detail__hint">{{ 'admin.users.detail.warnHint' | translate }}</p>
+            <label class="user-detail__label" for="admin-warn-message">
+              {{ 'admin.users.detail.warnMessageLabel' | translate }} *
+            </label>
+            <textarea
+              id="admin-warn-message"
+              class="user-detail__textarea"
+              rows="3"
+              [value]="warningMessage()"
+              [placeholder]="'admin.users.detail.warnMessagePlaceholder' | translate"
+              (input)="onWarningInput($event)"
+            ></textarea>
+            <div class="user-detail__form-footer">
+              <button
+                type="button"
+                class="user-detail__btn user-detail__btn--ghost"
+                [disabled]="submitting()"
+                (click)="togglePanel('none')"
+              >
+                {{ 'admin.actions.cancel' | translate }}
+              </button>
+              <button
+                type="button"
+                class="user-detail__btn user-detail__btn--primary"
+                [disabled]="submitting()"
+                (click)="submitWarning()"
+              >
+                {{ 'admin.users.detail.sendWarning' | translate }}
+              </button>
+            </div>
+          </section>
+        }
+
+        @if (activePanel() === 'suspend' && !isSuspended()) {
+          <section class="user-detail__form-panel user-detail__form-panel--danger">
+            <h4>{{ 'admin.users.detail.suspendTitle' | translate }}</h4>
+            <div class="user-detail__radio-row" role="radiogroup" [attr.aria-label]="'admin.users.detail.suspensionTypeLabel' | translate">
+              <label class="user-detail__radio">
+                <input
+                  type="radio"
+                  name="suspensionType"
+                  [checked]="suspensionType() === 'TEMPORAIRE'"
+                  (change)="onSuspensionTypeChange('TEMPORAIRE')"
+                />
+                <span>{{ 'admin.users.detail.temporary' | translate }}</span>
+              </label>
+              <label class="user-detail__radio">
+                <input
+                  type="radio"
+                  name="suspensionType"
+                  [checked]="suspensionType() === 'DEFINITIVE'"
+                  (change)="onSuspensionTypeChange('DEFINITIVE')"
+                />
+                <span>{{ 'admin.users.detail.permanent' | translate }}</span>
+              </label>
+            </div>
+
+            @if (suspensionType() === 'TEMPORAIRE') {
+              <div class="user-detail__field">
+                <label class="user-detail__label" for="admin-suspend-days">
+                  {{ 'admin.users.detail.durationDaysLabel' | translate }} *
+                </label>
+                <input
+                  id="admin-suspend-days"
+                  type="number"
+                  min="1"
+                  max="365"
+                  class="user-detail__number"
+                  [value]="suspensionDays()"
+                  (input)="onSuspensionDaysInput($event)"
+                />
+              </div>
+            }
+
+            <div class="user-detail__field">
+              <label class="user-detail__label" for="admin-suspend-reason">
+                {{ 'admin.users.detail.suspendReasonLabel' | translate }} *
+              </label>
+              <textarea
+                id="admin-suspend-reason"
+                class="user-detail__textarea"
+                rows="3"
+                [value]="suspensionReason()"
+                [placeholder]="'admin.users.detail.suspendReasonPlaceholder' | translate"
+                (input)="onSuspensionReasonInput($event)"
+              ></textarea>
+            </div>
+
+            <div class="user-detail__form-footer">
+              <button
+                type="button"
+                class="user-detail__btn user-detail__btn--ghost"
+                [disabled]="submitting()"
+                (click)="togglePanel('none')"
+              >
+                {{ 'admin.actions.cancel' | translate }}
+              </button>
+              <button
+                type="button"
+                class="user-detail__btn user-detail__btn--danger"
+                [disabled]="submitting()"
+                (click)="askSuspendConfirmation()"
+              >
+                {{ 'admin.users.detail.confirmSuspendStep' | translate }}
+              </button>
+            </div>
+          </section>
+        }
+      }
+
+      <section class="user-detail__section">
+        <h4>
+          {{ 'admin.users.detail.reportsHeading' | translate }} ({{ user.signalements.length }})
+        </h4>
+        @if (user.signalements.length === 0) {
+          <p class="user-detail__empty">{{ 'admin.users.detail.noReports' | translate }}</p>
+        } @else {
+          <ul class="user-detail__list">
+            @for (report of user.signalements; track report.id) {
+              <li class="user-detail__item">
+                <div class="user-detail__item-top">
+                  <span class="user-detail__reason-pill">{{ reasonKey(report.motif) | translate }}</span>
+                  <span class="user-detail__item-date">{{ dateTime(report.dateSignalementUtc) }}</span>
+                </div>
+                @if (report.commentaire) {
+                  <p class="user-detail__item-body">{{ report.commentaire }}</p>
+                }
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      @if (user.avertissements.length > 0) {
+        <section class="user-detail__section">
+          <h4>
+            {{ 'admin.users.detail.warningsHeading' | translate }} ({{ user.avertissements.length }})
+          </h4>
+          <ul class="user-detail__list">
+            @for (warn of user.avertissements; track warn.id) {
+              <li class="user-detail__item">
+                <div class="user-detail__item-top">
+                  <span class="user-detail__item-date">{{ dateTime(warn.dateEnvoiUtc) }}</span>
+                </div>
+                <p class="user-detail__item-body">{{ warn.message }}</p>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    }
+  </div>
+
+  <div modalFooter class="user-detail__modal-footer">
+    <button
+      type="button"
+      class="user-detail__btn user-detail__btn--ghost"
+      [disabled]="submitting()"
+      (click)="requestClose()"
+    >
+      {{ 'admin.actions.close' | translate }}
+    </button>
+  </div>
+</app-modal>
+
+<app-confirm-dialog
+  variant="danger"
+  titleKey="admin.users.suspendDialog.title"
+  [descriptionKey]="
+    suspensionType() === 'DEFINITIVE'
+      ? 'admin.users.suspendDialog.descriptionPermanent'
+      : 'admin.users.suspendDialog.descriptionTemporary'
+  "
+  [descriptionParams]="{ name: fullName(), days: suspensionDays() }"
+  confirmLabelKey="admin.users.suspendDialog.confirm"
+  loadingLabelKey="admin.users.suspendDialog.submitting"
+  [open]="confirmSuspendOpen()"
+  [loading]="submitting()"
+  (confirmed)="confirmSuspend()"
+  (cancelled)="confirmSuspendOpen.set(false)"
+/>
+
+<app-confirm-dialog
+  variant="primary"
+  titleKey="admin.users.reactivateDialog.title"
+  descriptionKey="admin.users.reactivateDialog.description"
+  [descriptionParams]="confirmParams()"
+  confirmLabelKey="admin.users.reactivateDialog.confirm"
+  loadingLabelKey="admin.users.reactivateDialog.submitting"
+  [open]="confirmReactivateOpen()"
+  [loading]="submitting()"
+  (confirmed)="confirmReactivate()"
+  (cancelled)="confirmReactivateOpen.set(false)"
+/>

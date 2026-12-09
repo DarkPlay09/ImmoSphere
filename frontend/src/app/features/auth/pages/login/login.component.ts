@@ -1,4 +1,5 @@
-﻿import { ChangeDetectionStrategy, Component, inject, output, signal } from '@angular/core';
+﻿import { HttpErrorResponse } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component, inject, output, signal } from '@angular/core';
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -38,6 +39,8 @@ export class LoginComponent {
   readonly attemptedSubmit = signal(false);
   readonly isPasswordVisible = signal(false);
   readonly integrationNoticeVisible = signal(false);
+  readonly serverErrorKey = signal<string | null>(null);
+  readonly serverErrorParams = signal<Record<string, string>>({});
 
   readonly apiService = inject(AuthApiService);
   private readonly router = inject(Router);
@@ -64,6 +67,7 @@ export class LoginComponent {
   constructor() {
     this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
       this.integrationNoticeVisible.set(false);
+      this.serverErrorKey.set(null);
     });
   }
 
@@ -102,6 +106,8 @@ export class LoginComponent {
     // À conserver seulement si un parent écoute cet événement.
     this.loginRequested.emit(data);
 
+    this.serverErrorKey.set(null);
+    this.serverErrorParams.set({});
     this.apiService.postLoginForm(data).subscribe({
       next: (response) => {
         // Enregistrer le JWT en production,
@@ -113,10 +119,32 @@ export class LoginComponent {
         this.postLoginRedirect.resolve(returnUrl).subscribe((url) => void this.router.navigateByUrl(url));
       },
 
-      error: (error) => {
-        // TODO : afficher un message d'erreur de connexion.
-        console.error('Échec de connexion :', error.status);
+      error: (error: unknown) => {
+        this.handleLoginError(error);
       },
     });
+  }
+
+  private handleLoginError(error: unknown): void {
+    if (error instanceof HttpErrorResponse && error.error && typeof error.error === 'object') {
+      const payload = error.error as {
+        code?: unknown;
+        suspensionType?: unknown;
+        dateFinUtc?: unknown;
+      };
+      if (payload.code === 'ACCOUNT_SUSPENDED') {
+        if (payload.suspensionType === 'TEMPORAIRE' && typeof payload.dateFinUtc === 'string') {
+          const parsed = new Date(payload.dateFinUtc);
+          const date = Number.isNaN(parsed.getTime()) ? payload.dateFinUtc : parsed.toLocaleDateString();
+          this.serverErrorParams.set({ date });
+          this.serverErrorKey.set('auth.login.errors.accountSuspendedTemporary');
+        } else {
+          this.serverErrorKey.set('auth.login.errors.accountSuspendedPermanent');
+        }
+        return;
+      }
+    }
+
+    this.serverErrorKey.set('auth.login.errors.invalidCredentials');
   }
 }
