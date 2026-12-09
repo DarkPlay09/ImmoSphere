@@ -88,6 +88,45 @@ public sealed class NotaryAssociationServiceTest
         Assert.AreEqual(0, repository.CallCount);
     }
 
+    [TestMethod]
+    [DataRow("accept", NotaryAssociationStatuses.Accepted)]
+    [DataRow("refuse", NotaryAssociationStatuses.Refused)]
+    public async Task DecisionUpdatesExpectedStatusAndReturnsCounts(string action, int statusId)
+    {
+        var repository = new StubRepository();
+        var requestId = Guid.NewGuid();
+        var result = await new NotaryAssociationService(repository).UpdateStatusAsync("notary", requestId, action);
+        Assert.AreEqual(statusId, repository.StatusId);
+        Assert.AreEqual(requestId, repository.RequestId);
+        Assert.AreEqual("notary", repository.UserId);
+        Assert.AreEqual(2, repository.CallCount);
+        Assert.AreEqual(0, result.Counts.Pending);
+    }
+
+    [TestMethod]
+    [DataRow("pending")]
+    [DataRow("expired")]
+    [DataRow("")]
+    public async Task DecisionRejectsInvalidAction(string action)
+    {
+        var repository = new StubRepository();
+        await Assert.ThrowsExactlyAsync<ArgumentException>(() => new NotaryAssociationService(repository)
+            .UpdateStatusAsync("notary", Guid.NewGuid(), action));
+        Assert.AreEqual(0, repository.CallCount);
+    }
+
+    [TestMethod]
+    public async Task DetailAndDecisionRejectMissingSessionOrInvalidId()
+    {
+        var repository = new StubRepository();
+        var service = new NotaryAssociationService(repository);
+        await Assert.ThrowsExactlyAsync<UnauthorizedAccessException>(() => service.GetRequestDetailAsync("", Guid.NewGuid()));
+        await Assert.ThrowsExactlyAsync<UnauthorizedAccessException>(() => service.UpdateStatusAsync("", Guid.NewGuid(), "accept"));
+        await Assert.ThrowsExactlyAsync<ArgumentException>(() => service.GetRequestDetailAsync("notary", Guid.Empty));
+        await Assert.ThrowsExactlyAsync<ArgumentException>(() => service.UpdateStatusAsync("notary", Guid.Empty, "accept"));
+        Assert.AreEqual(0, repository.CallCount);
+    }
+
     private static NotaryAssociationRequestSummary Summary(string status) => new(
         Guid.NewGuid(), "reference", status, "purchase", new DateTime(2026, 12, 8, 10, 0, 0, DateTimeKind.Utc),
         new NotaryAssociationClient("client", "Loick", "Carlier", null),
@@ -95,6 +134,8 @@ public sealed class NotaryAssociationServiceTest
 
     private sealed class StubRepository : INotaryAssociationRepository
     {
+        public int StatusId { get; private set; }
+        public Guid RequestId { get; private set; }
         public string? Message { get; private set; }
         public int CallCount { get; private set; }
         public string? UserId { get; private set; }
@@ -105,6 +146,18 @@ public sealed class NotaryAssociationServiceTest
             CallCount++;
             UserId = identityUserId;
             return Task.FromResult(Requests);
+        }
+
+        public Task<NotaryAssociationRequestDetail> GetRequestDetailAsync(string identityUserId, Guid requestId)
+            => throw new NotImplementedException();
+
+        public Task UpdateStatusAsync(string identityUserId, Guid requestId, int statusId)
+        {
+            CallCount++;
+            UserId = identityUserId;
+            RequestId = requestId;
+            StatusId = statusId;
+            return Task.CompletedTask;
         }
 
         public Task<NotaryAssociationReceipt> CreateAsync(string identityUserId, string notaryId,

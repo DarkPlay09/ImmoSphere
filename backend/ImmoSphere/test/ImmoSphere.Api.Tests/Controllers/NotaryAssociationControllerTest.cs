@@ -97,6 +97,70 @@ public sealed class NotaryAssociationControllerTest
         Assert.AreEqual(0, post.GetCustomAttributes(typeof(AuthorizeAttribute), false).Length);
     }
 
+    [TestMethod]
+    public async Task DetailUsesAuthenticatedNotaryAndRequestId()
+    {
+        var service = new StubService();
+        var id = Guid.NewGuid();
+        var result = await CreateController(service, "notary").GetRequestDetailAsync(id);
+        Assert.IsInstanceOfType<OkObjectResult>(result);
+        Assert.AreEqual(id, ((NotaryAssociationRequestDetail)((OkObjectResult)result).Value!).Id);
+        Assert.AreEqual("notary", service.UserId);
+    }
+
+    [TestMethod]
+    public async Task DecisionUsesAuthenticatedNotaryAndReturnsUpdatedList()
+    {
+        var service = new StubService();
+        var id = Guid.NewGuid();
+        var result = await CreateController(service, "notary").UpdateStatusAsync(id, new("accept"));
+        Assert.IsInstanceOfType<OkObjectResult>(result);
+        Assert.AreEqual("notary", service.UserId);
+        Assert.AreEqual(id, service.RequestId);
+        Assert.AreEqual("accept", service.Action);
+    }
+
+    [TestMethod]
+    [DataRow(400)]
+    [DataRow(403)]
+    [DataRow(404)]
+    [DataRow(409)]
+    [DataRow(500)]
+    public async Task DecisionReturnsExpectedError(int code)
+    {
+        Exception failure = code switch
+        {
+            400 => new ArgumentException(),
+            403 => new UnauthorizedAccessException(),
+            404 => new KeyNotFoundException(),
+            409 => new NotaryAssociationAlreadyProcessedException(),
+            _ => new InvalidOperationException()
+        };
+        var result = await CreateController(new StubService(failure), "notary")
+            .UpdateStatusAsync(Guid.NewGuid(), new("refuse"));
+        Assert.AreEqual<int?>(code, ((ObjectResult)result).StatusCode);
+    }
+
+    [TestMethod]
+    public async Task DetailAndDecisionRequireSession()
+    {
+        var service = new StubService();
+        var controller = CreateController(service, null);
+        Assert.IsInstanceOfType<UnauthorizedObjectResult>(await controller.GetRequestDetailAsync(Guid.NewGuid()));
+        Assert.IsInstanceOfType<UnauthorizedObjectResult>(await controller.UpdateStatusAsync(Guid.NewGuid(), new("accept")));
+        Assert.IsNull(service.UserId);
+    }
+
+    [TestMethod]
+    [DataRow(nameof(NotaryAssociationController.GetRequestDetailAsync))]
+    [DataRow(nameof(NotaryAssociationController.UpdateStatusAsync))]
+    public void DetailAndDecisionRequireNotaryRole(string method)
+    {
+        var action = typeof(NotaryAssociationController).GetMethod(method)!;
+        Assert.AreEqual("Notaire", action.GetCustomAttributes(typeof(AuthorizeAttribute), false)
+            .Cast<AuthorizeAttribute>().Single().Roles);
+    }
+
     private static NotaryAssociationController CreateController(StubService service, string? userId)
     {
         var identity = new ClaimsIdentity("test");
@@ -114,6 +178,8 @@ public sealed class NotaryAssociationControllerTest
     private sealed class StubService(Exception? failure = null) : INotaryAssociationService
     {
         public string? UserId { get; private set; }
+        public Guid RequestId { get; private set; }
+        public string? Action { get; private set; }
 
         public Task<NotaryAssociationRequests> GetReceivedRequestsAsync(string identityUserId)
         {
@@ -121,6 +187,26 @@ public sealed class NotaryAssociationControllerTest
             if (failure is not null)
                 return Task.FromException<NotaryAssociationRequests>(failure);
             return Task.FromResult(new NotaryAssociationRequests(new NotaryAssociationRequestCounts(0, 0, 0), []));
+        }
+
+        public Task<NotaryAssociationRequestDetail> GetRequestDetailAsync(string identityUserId, Guid requestId)
+        {
+            UserId = identityUserId;
+            if (failure is not null)
+                return Task.FromException<NotaryAssociationRequestDetail>(failure);
+            return Task.FromResult(new NotaryAssociationRequestDetail(requestId, requestId.ToString(), "pending",
+                "purchase", DateTime.UtcNow, new("client", "Jean", "Dupont", null, null, null, null),
+                new("18", "Maison", "Liège", "4000", null, null, null, "18", null, null, null, null, null), null, null));
+        }
+
+        public Task<NotaryAssociationRequests> UpdateStatusAsync(string identityUserId, Guid requestId, string? action)
+        {
+            UserId = identityUserId;
+            RequestId = requestId;
+            Action = action;
+            if (failure is not null)
+                return Task.FromException<NotaryAssociationRequests>(failure);
+            return Task.FromResult(new NotaryAssociationRequests(new NotaryAssociationRequestCounts(0, 1, 0), []));
         }
 
         public Task<NotaryAssociationReceipt> CreateAsync(string identityUserId, string notaryId,
