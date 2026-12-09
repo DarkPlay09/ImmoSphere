@@ -97,6 +97,12 @@ export class PropertiesSearchComponent implements OnInit {
   readonly results = signal<PropertySearchResult[]>([]);
   readonly total = signal(0);
 
+  // ==========================================
+  // CRITÈRES EFFECTIVEMENT APPLIQUÉS
+  // ==========================================
+
+  readonly appliedSearchQuery = signal<Readonly<PropertySearchQuery>>({});
+
   readonly selectedSort = signal<SearchSort>('id-desc');
   readonly currentPage = signal(1);
   readonly totalPages = signal(0);
@@ -444,12 +450,21 @@ export class PropertiesSearchComponent implements OnInit {
         switchMap((options) => {
           this.filterOptions.set(options);
 
-          return this.searchService.search(this.buildSearchQuery(options));
+          const query = this.buildSearchQuery(options);
+
+          return this.searchService.search(query).pipe(
+            map((response) => ({
+              response,
+
+              query,
+            })),
+          );
         }),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: (response) => {
+        next: ({ response, query }) => {
+          this.appliedSearchQuery.set(query);
           this.results.set(response.biens.map(mapPropertySearchResult));
 
           this.total.set(response.total);
@@ -470,6 +485,7 @@ export class PropertiesSearchComponent implements OnInit {
           this.total.set(0);
           this.totalPages.set(0);
           this.selectedPropertyId.set(null);
+          this.appliedSearchQuery.set({});
           this.error.set('Impossible de charger les biens immobiliers. Veuillez réessayer.');
 
           this.loading.set(false);

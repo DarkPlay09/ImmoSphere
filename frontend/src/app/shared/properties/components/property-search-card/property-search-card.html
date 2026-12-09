@@ -94,35 +94,30 @@
         </p>
       }
 
-      <div class="search-card__features">
-        <span class="search-card__feature">
-          <span class="material-symbols-outlined" aria-hidden="true">bed</span>
-          {{ property().bedrooms }} ch.
+      @if (features().length > 0) {
+        <div class="search-card__features">
+          @for (feature of features(); track feature.id) {
+            <span
+              class="search-card__feature"
+              [class.search-card__feature--highlighted]="
+          feature.highlighted
+        "
+            >
+        <span
+          class="material-symbols-outlined"
+          aria-hidden="true"
+        >
+          {{ feature.icon }}
         </span>
 
-        <span class="search-card__dot">•</span>
-
-        <span class="search-card__feature">
-          <span class="material-symbols-outlined" aria-hidden="true">bathtub</span>
-          {{ property().bathrooms }} sdb.
-        </span>
-
-        <span class="search-card__dot">•</span>
-
-        <span class="search-card__feature">
-          <span class="material-symbols-outlined" aria-hidden="true">
-            square_foot
-          </span>
-          {{ property().areaM2 }} m²
-        </span>
-
-        @for (feature of property().extraFeatures ?? []; track $index) {
-          <span class="search-card__dot">•</span>
-          <span class="search-card__feature search-card__feature--extra">
-            {{ feature }}
-          </span>
-        }
-      </div>
+              {{
+                feature.labelKey
+                  | translate: feature.params
+              }}
+      </span>
+          }
+        </div>
+      }
     </div>
 
     <!-- BAS DE LA CARTE -->

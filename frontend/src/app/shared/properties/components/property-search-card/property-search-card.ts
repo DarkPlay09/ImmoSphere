@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 
 import { Router } from '@angular/router';
 
@@ -14,12 +14,19 @@ import { PropertyCommercialStatusBadgeComponent } from '../property-commercial-s
 
 import { PropertyAdvertiserComponent } from '../property-advertiser/property-advertiser.component';
 
+import { TranslatePipe } from '@ngx-translate/core';
+
+import type { PropertySearchQuery } from '../../models/property-search-api.model';
+
+import { buildPropertySearchFeatures } from '../../utils/property-search-features';
+
 @Component({
   selector: 'app-property-search-card',
 
   standalone: true,
 
   imports: [
+    TranslatePipe,
     PropertyFavoriteButtonComponent,
     PebBadgeComponent,
     PropertyCommercialStatusBadgeComponent,
@@ -40,6 +47,24 @@ export class PropertySearchCardComponent {
   // ==========================================
 
   readonly property = input.required<PropertySearchResult>();
+
+  // ==========================================
+  // CRITÈRES DE RECHERCHE
+  // ==========================================
+
+  readonly searchQuery = input<Readonly<PropertySearchQuery>>({});
+
+  // ==========================================
+  // CARACTÉRISTIQUES PERSONNALISÉES
+  // ==========================================
+
+  readonly features = computed(() =>
+    buildPropertySearchFeatures(
+      this.property(),
+
+      this.searchQuery(),
+    ),
+  );
 
   readonly advertiser = input<PropertyAdvertiser | null>(null);
 
