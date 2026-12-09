@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using ImmoSphere.Domain.Core.Agence;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -102,13 +103,18 @@ public static class DatabaseSeeder
         foreach (var spec in specsDemo)
             if (!await db.Specifications.AnyAsync(x => x.Titre == spec.Titre)) db.Specifications.Add(spec);
 
-        var abonnementsDemo = new[]
+        // Formule unique « Premium » (10 € / mois) ; aucune ancienne formule existante n'est supprimée.
+        var formulePremium = await db.Abonnements
+            .FirstOrDefaultAsync(x => x.Nom == RegleAbonnementAgence.NomFormulePremium);
+        if (formulePremium is null)
         {
-            new AbonnementEntity { Nom = "Découverte (démo)", Prix = 0m, Duree = 30 },
-            new AbonnementEntity { Nom = "Premium (démo)", Prix = 19.99m, Duree = 30 }
-        };
-        foreach (var abo in abonnementsDemo)
-            if (!await db.Abonnements.AnyAsync(x => x.Nom == abo.Nom)) db.Abonnements.Add(abo);
+            db.Abonnements.Add(new AbonnementEntity
+            {
+                Nom = RegleAbonnementAgence.NomFormulePremium,
+                Prix = RegleAbonnementAgence.PrixFormulePremium,
+                Duree = RegleAbonnementAgence.DureeJoursFormulePremium,
+            });
+        }
 
         await db.SaveChangesAsync();
 
@@ -135,7 +141,7 @@ public static class DatabaseSeeder
         // Abonnement de l'agence de démonstration (UC26, US 26.7) : souscription active du gestionnaire.
         if (!await db.Souscriptions.AnyAsync(s => s.UtilisateurId == agentDemo.Id))
         {
-            var premium = await db.Abonnements.SingleAsync(a => a.Nom == "Premium (démo)");
+            var premium = await db.Abonnements.SingleAsync(a => a.Nom == RegleAbonnementAgence.NomFormulePremium);
             var (debut, fin) = SouscriptionDemoSeed.Periode(DateOnly.FromDateTime(DateTime.UtcNow), premium.Duree!.Value);
             db.Souscriptions.Add(new SouscriptionEntity
             {

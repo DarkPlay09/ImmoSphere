@@ -47,6 +47,11 @@ public sealed class SouscriptionAgenceService : ISouscriptionAgenceService
         int agenceId = await AccesGestionnaireAgence.GetAgenceIdAsync(_gestionRepository, identityUserId, cancellationToken);
         var formule = await _abonnementRepository.FindFormuleAsync(formuleId, cancellationToken)
             ?? throw new FormuleIntrouvableException();
+        if (!RegleAbonnementAgence.EstFormuleProposee(formule.Nom))
+        {
+            throw new FormuleNonSouscriptibleException();
+        }
+
         var (prix, dureeJours) = PeriodeFacturable(formule);
         var aujourdHui = AujourdHui();
 
@@ -58,7 +63,8 @@ public sealed class SouscriptionAgenceService : ISouscriptionAgenceService
 
         await PayerAsync(agenceId, formule.Id, prix, OperationSouscription, simulation, cancellationToken);
 
-        var souscription = new NouvelleSouscription(agenceId, identityUserId, formule.Id, aujourdHui, aujourdHui.AddDays(dureeJours));
+        var dateFin = RegleAbonnementAgence.AjouterPeriode(aujourdHui, dureeJours);
+        var souscription = new NouvelleSouscription(agenceId, identityUserId, formule.Id, aujourdHui, dateFin);
         if (!await _abonnementRepository.CreerSouscriptionSiAucuneActiveAsync(souscription, cancellationToken))
         {
             throw new AbonnementDejaActifException();
@@ -78,23 +84,21 @@ public sealed class SouscriptionAgenceService : ISouscriptionAgenceService
 
         await PayerAsync(agenceId, souscription.Formule.Id, prix, OperationRenouvellement, simulation, cancellationToken);
 
-        // Le renouvellement prolonge la période en cours : les jours restants ne sont pas perdus.
-        if (!await _abonnementRepository.ProlongerSouscriptionAsync(souscription.Id, dateFin, dateFin.AddDays(dureeJours), cancellationToken))
+        // Le renouvellement prolonge la période en cours d'un mois (sans perdre les jours restants).
+        var nouvelleDateFin = RegleAbonnementAgence.AjouterPeriode(dateFin, dureeJours);
+        if (!await _abonnementRepository.ProlongerSouscriptionAsync(souscription.Id, dateFin, nouvelleDateFin, cancellationToken))
         {
             throw new SouscriptionModifieeException();
         }
     }
 
-    /// <summary>Prix et durée nécessaires pour facturer une période ; refuse une formule incomplète.</summary>
+    /// <summary>Prix strictement positif et durée nécessaires pour facturer une période payante (formule unique Premium).</summary>
     private static (decimal Prix, int DureeJours) PeriodeFacturable(FormuleAbonnement formule) =>
-        formule is { Prix: { } prix, DureeJours: { } duree } && prix >= 0 && duree > 0
+        formule is { Prix: { } prix, DureeJours: { } duree } && prix > 0 && duree > 0
             ? (prix, duree)
             : throw new FormuleNonSouscriptibleException();
 
-    /// <summary>
-    /// Demande le paiement et journalise son issue (agence, formule, opération), sans aucune donnée personnelle.
-    /// Une formule gratuite n'a rien à payer : la passerelle n'est pas appelée, un refus simulé est donc ignoré (I3).
-    /// </summary>
+    /// <summary>Demande le paiement et journalise son issue (agence, formule, opération), sans aucune donnée personnelle.</summary>
     private async Task PayerAsync(
         int agenceId,
         int formuleId,
@@ -103,16 +107,6 @@ public sealed class SouscriptionAgenceService : ISouscriptionAgenceService
         SimulationPaiement simulation,
         CancellationToken cancellationToken)
     {
-        if (prix == 0)
-        {
-            _logger.LogInformation(
-                "Abonnement gratuit {Operation} sans paiement : agence {AgenceId}, formule {FormuleId}",
-                operation,
-                agenceId,
-                formuleId);
-            return;
-        }
-
         string reference = $"{operation}-AGENCE-{agenceId}-FORMULE-{formuleId}-{AujourdHui():yyyyMMdd}";
         var resultat = await _passerelle.DemanderPaiementAsync(new DemandePaiement(prix, reference, simulation), cancellationToken);
 

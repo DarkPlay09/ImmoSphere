@@ -23,9 +23,7 @@ public partial class BienRepository
             return null;
         }
 
-        var published = _context.Biens
-            .AsNoTracking()
-            .Where(b => b.StatutPublication == StatutAnnonce.Publiee);
+        var published = AnnoncesActivesQuotaQuery.AnnoncesPublieesActives(_context.Biens.AsNoTracking());
         published = profile.AgenceId is int agencyId
             ? published.Where(b => b.Annonceur.AgenceId == agencyId)
             : published.Where(b => b.AnnonceurId == profile.Id);

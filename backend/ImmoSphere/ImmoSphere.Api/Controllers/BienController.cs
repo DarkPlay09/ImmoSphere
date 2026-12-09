@@ -309,11 +309,12 @@ public class BienController : ControllerBase
                     code = "invalid_advertisement_state",
                     message = "L’annonce ne peut pas être publiée dans cet état."
                 }),
-                // Même code que le quota de création : le front affiche la limite de la formule.
+                // Même code que le quota de création : le front affiche la limite et le nombre actuel.
                 StatutPublicationAnnonce.QuotaAtteint => Conflict(new
                 {
                     code = "advertisement_quota_reached",
-                    limite = result.Limite
+                    limite = result.Limite,
+                    actuel = result.NombreActuel
                 }),
                 _ => throw new InvalidOperationException(
                     "Résultat de publication inattendu.")
@@ -527,7 +528,8 @@ public class BienController : ControllerBase
                 {
                     code = "advertisement_quota_reached",
                     message = "La limite d’annonces actives est atteinte.",
-                    limite = result.Limite
+                    limite = result.Limite,
+                    actuel = result.NombreActuel
                 }),
 
             StatutCreationBrouillonBien.UtilisateurIntrouvable =>
