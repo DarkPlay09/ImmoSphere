@@ -20,7 +20,8 @@ public interface IBienRepository
 
     Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
         string identityUserId,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken,
+        bool withoutActiveNotaryAssociation = false);
 
     /// <summary>
     /// Annonces publiées de l'agence de l'utilisateur (ou les siennes s'il est particulier) et formule active de

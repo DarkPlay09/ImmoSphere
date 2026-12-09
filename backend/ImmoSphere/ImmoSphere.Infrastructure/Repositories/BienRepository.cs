@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Core.Notaries;
 using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Domain.Services.Interfaces;
@@ -682,7 +683,8 @@ public partial class BienRepository : IBienRepository
 
     public async Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
         string identityUserId,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        bool withoutActiveNotaryAssociation = false)
     {
         int? utilisateurId = await _context.Utilisateurs
             .AsNoTracking()
@@ -700,10 +702,21 @@ public partial class BienRepository : IBienRepository
             .Where(f => f.UtilisateurId == utilisateurId.Value)
             .Select(f => f.BienId);
 
-        return await _context.Biens
+        var query = _context.Biens
             .AsNoTracking()
             .Where(b => b.StatutPublication == StatutAnnonce.Publiee
-                && favoriIds.Contains(b.Id))
+                && favoriIds.Contains(b.Id));
+
+        if (withoutActiveNotaryAssociation)
+        {
+            // Une association en attente ou acceptée bloque une nouvelle demande pour ce client.
+            query = query.Where(b => !_context.NotaryAssociations.Any(a =>
+                a.UtilisateurId == utilisateurId.Value && a.BienId == b.Id &&
+                (a.StatusId == NotaryAssociationStatuses.Pending ||
+                 a.StatusId == NotaryAssociationStatuses.Accepted)));
+        }
+
+        return await query
             .OrderBy(b => b.Id)
             .Select(ToSearchResume)
             .ToListAsync(cancellationToken);
