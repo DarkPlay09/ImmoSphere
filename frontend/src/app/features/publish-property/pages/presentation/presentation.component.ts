@@ -15,7 +15,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { catchError, concatMap, finalize, forkJoin, from, of, toArray } from 'rxjs';
 
-import { AuthSessionService } from '../../../auth/data-access/auth-session.service';
+import { AccountSubscriptionStatus } from '../../../agency-management/models/agency-subscription.model';
 import { PersonalSubscriptionService } from '../../../profile/data-access/personal-subscription.service';
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 import { aiLockGuidanceForRole } from '../../data-access/advertisement-quota';
@@ -49,7 +49,6 @@ export class PresentationComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly subscriptionStatusApi = inject(PersonalSubscriptionService, { optional: true });
-  private readonly session = inject(AuthSessionService, { optional: true });
 
   readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
   readonly maxPhotos = MAX_PHOTOS;
@@ -75,7 +74,17 @@ export class PresentationComponent implements OnInit {
   /** Vrai si le compte dispose d'un abonnement Premium actif autorisant la retouche IA (A4). */
   readonly aiPhotoEditingAllowed = signal(true);
   readonly aiLockBannerVisible = signal(false);
-  readonly aiLockGuidance = computed(() => aiLockGuidanceForRole(this.session?.user()?.role));
+  private readonly subscriptionStatus = signal<AccountSubscriptionStatus | null>(null);
+  readonly aiLockGuidance = computed(() => {
+    const status = this.subscriptionStatus();
+    if (status?.isAgencyManager) {
+      return aiLockGuidanceForRole('Agent gestionnaire');
+    }
+    if (status?.isAgencyMember) {
+      return aiLockGuidanceForRole('Agent immobilier');
+    }
+    return aiLockGuidanceForRole('Client');
+  });
   readonly photoEditor = signal<{
     bienId: number;
     photo: PropertyDraftPhoto;
@@ -103,34 +112,46 @@ export class PresentationComponent implements OnInit {
     this.loading.set(true);
     this.loadError.set(false);
 
-    const subscriptionStatus$ = this.subscriptionStatusApi
-      ? this.subscriptionStatusApi.getAccountStatus().pipe(catchError(() => of(null)))
-      : of(null);
+    this.loadSubscriptionStatus();
 
     forkJoin({
       draft: this.publishApi.getDraft(id),
       photos: this.publishApi.getPhotos(id),
       tours: this.publishApi.getTours(id),
-      subscriptionStatus: subscriptionStatus$,
     })
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.loading.set(false)),
       )
       .subscribe({
-        next: ({ draft, photos, tours, subscriptionStatus }) => {
+        next: ({ draft, photos, tours }) => {
           this.draft.set(draft);
           this.photos.set(this.sortByOrder(photos));
           this.tours.set(this.sortByOrder(tours));
-          if (subscriptionStatus !== null) {
-            this.aiPhotoEditingAllowed.set(subscriptionStatus.features.aiImageEditing);
-          }
           this.form.patchValue({
             titre: draft.titre ?? '',
             description: draft.description ?? '',
           });
         },
         error: () => this.loadError.set(true),
+      });
+  }
+
+  private loadSubscriptionStatus(): void {
+    if (!this.subscriptionStatusApi) {
+      return;
+    }
+    this.subscriptionStatusApi
+      .getAccountStatus()
+      .pipe(
+        catchError(() => of(null)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe((status) => {
+        if (status !== null) {
+          this.subscriptionStatus.set(status);
+          this.aiPhotoEditingAllowed.set(status.features.aiImageEditing);
+        }
       });
   }
 
