@@ -525,7 +525,10 @@
       "backendPending": "Das Formular ist bereit. Die Anmeldung wird nach der API-Anbindung verfügbar sein.",
       "errors": {
         "required": "Dieses Feld ist erforderlich.",
-        "email": "Geben Sie eine gültige E-Mail-Adresse ein."
+        "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "invalidCredentials": "Ungültige E-Mail-Adresse oder falsches Passwort.",
+        "accountSuspendedTemporary": "Ihr Konto ist vorübergehend bis zum {{date}} gesperrt.",
+        "accountSuspendedPermanent": "Ihr Konto wurde durch die Moderation dauerhaft gesperrt."
       }
     },
     "register": {
@@ -3219,6 +3222,7 @@
         "preview": "Vorschaumodus",
         "unavailable": "Weitere Informationen sind noch nicht verfügbar.",
         "errorTitle": "Die Anfrage konnte nicht geladen werden",
+        "errorDescription": "Schließen und öffnen Sie die Anfrage erneut.",
         "client": {
           "title": "Abschnitt 01 · Antragsteller",
           "email": "E-Mail",
@@ -3259,7 +3263,9 @@
         "processing": "Wird verarbeitet...",
         "unavailableTitle": "Aktion nicht verfügbar",
         "unavailableDescription": "Der Dienst zur Bearbeitung von Anfragen ist noch nicht verfügbar.",
-        "errorTitle": "Die Anfrage konnte nicht bearbeitet werden"
+        "errorTitle": "Die Anfrage konnte nicht bearbeitet werden",
+        "errorDescription": "Versuchen Sie es nach dem Aktualisieren der Anfragen erneut.",
+        "conflictDescription": "Diese Anfrage wurde bereits bearbeitet. Die Liste wurde aktualisiert."
       }
     },
     "clients": {
@@ -3348,6 +3354,7 @@
       }
     },
     "cases": {
+      "downloadError": "Der Download ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
       "description": "Sehen Sie die Immobilienakten Ihrer Mandanten ein und greifen Sie auf vertrauliche Dokumente zu bestätigten Mandaten zu.",
       "unavailableTitle": "Daten nicht verfügbar",
       "unavailableDescription": "Akten werden angezeigt, sobald der Dienst verfügbar ist.",
@@ -3436,6 +3443,7 @@
             "propertyType": "Immobilientyp",
             "actNature": "Art der Urkunde",
             "price": "Vereinbarter Preis",
+            "listedPrice": "Angebotspreis",
             "livingArea": "Wohnfläche",
             "bedrooms": "Schlafzimmer",
             "bathrooms": "Sanitäreinrichtungen",
@@ -3507,6 +3515,17 @@
           "title": "Dokumente der Akte",
           "description": "Sehen Sie die zu dieser Akte gehörenden Nachweise und Bescheinigungen ein, wählen Sie diese aus und laden Sie sie herunter.",
           "sendEmail": "Per E-Mail senden",
+          "email": {
+            "title": "Dokumente per E-Mail senden",
+            "documents": "Ausgewählte Dokumente",
+            "recipients": "Empfänger",
+            "subject": "Betreff",
+            "message": "Nachricht",
+            "cancel": "Abbrechen",
+            "send": "Senden",
+            "success": "Dokumente per E-Mail versendet.",
+            "error": "Senden fehlgeschlagen. Prüfen Sie die Angaben und versuchen Sie es erneut (maximal 10 MB Anhänge)."
+          },
           "download": "Herunterladen",
           "downloadOne": "{{name}} herunterladen",
           "selectAll": "Alle Dokumente auswählen",
@@ -3553,5 +3572,426 @@
     "private": "Privater Anbieter",
     "agency": "Immobilienagentur",
     "unknown": "Anbieter nicht angegeben"
+  },
+  "admin": {
+    "navigation": {
+      "overview": "Übersicht",
+      "dashboard": "Dashboard",
+      "validation": "Prüfung",
+      "proRequests": "Profi-Anfragen",
+      "moderation": "Moderation",
+      "users": "Benutzer",
+      "reportedListings": "Gemeldete Inserate",
+      "reportedReviews": "Gemeldete Bewertungen",
+      "platform": "Plattformverwaltung",
+      "administrators": "Administratoren",
+      "faq": "FAQ",
+      "terms": "Nutzungsbedingungen",
+      "account": "Konto",
+      "profile": "Mein Profil"
+    },
+    "accessDenied": {
+      "title": "Zugriff verweigert",
+      "forbidden": "Sie verfügen nicht über die erforderlichen Administratorrechte für diesen Bereich.",
+      "error": "Ihre Administratorrechte konnten derzeit nicht überprüft werden. Bitte versuchen Sie es später erneut."
+    },
+    "comingSoon": {
+      "title": "Demnächst verfügbar",
+      "description": "Dieser Bereich der Verwaltung wird in einem kommenden Schritt freigeschaltet.",
+      "backToDashboard": "Zurück zum Dashboard"
+    },
+    "placeholders": {
+      "proRequests": "Prüfen Sie Anträge auf Agenturerstellung und Notarverifizierung.",
+      "users": "Durchsuchen und moderieren Sie Benutzerkonten der Plattform.",
+      "reportedListings": "Prüfen Sie von Benutzern gemeldete Immobilieninserate.",
+      "reportedReviews": "Moderieren Sie gemeldete Bewertungen zu Agenturen und Notaren.",
+      "faq": "Verwalten Sie häufig gestellte Fragen in allen vier Sprachen der Plattform.",
+      "terms": "Verfassen und veröffentlichen Sie die Nutzungsbedingungen der öffentlichen Website."
+    },
+    "actions": {
+      "retry": "Erneut versuchen",
+      "cancel": "Abbrechen",
+      "close": "Schließen"
+    },
+    "errors": {
+      "forbidden": "Für diese Aktion sind Administratorrechte erforderlich.",
+      "searchTooLong": "Ihre Suchanfrage ist zu lang (maximal 100 Zeichen).",
+      "loadFailed": "Die Daten konnten derzeit nicht geladen werden.",
+      "actionFailed": "Der Vorgang ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Überwachen Sie Prüfungsanfragen, Meldungen und Moderationsaktivitäten auf ImmoSphere.",
+      "metricsLabel": "Kennzahlen der Verwaltung",
+      "pendingCounter": "Zähler demnächst verfügbar",
+      "stubTitle": "Verwaltungsgrundlage aktiv",
+      "stubDescription": "Echtzeitzähler und Moderationslisten werden in Kürze aktiviert. Sie können bereits Administratoren und Ihr Profil verwalten.",
+      "metrics": {
+        "proRequests": "Profi-Anfragen",
+        "reportedUsers": "Gemeldete Benutzer",
+        "reportedListings": "Gemeldete Inserate",
+        "reportedReviews": "Gemeldete Bewertungen"
+      },
+      "links": {
+        "proRequests": "Anfragen ansehen",
+        "reportedUsers": "Benutzer moderieren",
+        "reportedListings": "Inserate prüfen",
+        "reportedReviews": "Bewertungen prüfen"
+      },
+      "shortcuts": {
+        "administratorsDescription": "Zugriffe und Administratorrollen verwalten",
+        "faqDescription": "Fragen und Antworten aktualisieren",
+        "termsDescription": "Nutzungsbedingungen einsehen und veröffentlichen",
+        "open": "Zugriff →",
+        "manage": "Verwalten →",
+        "edit": "Bearbeiten →"
+      }
+    },
+    "administrators": {
+      "title": "Administratoren",
+      "subtitle": "Verwalten Sie Benutzer, die zur Verwaltung der ImmoSphere-Plattform berechtigt sind.",
+      "addButton": "+ Administrator hinzufügen",
+      "searchLabel": "Administrator suchen",
+      "searchPlaceholder": "Nach Name oder E-Mail-Adresse suchen...",
+      "loading": "Administratoren werden geladen...",
+      "tableLabel": "Liste der Plattform-Administratoren",
+      "youBadge": "Sie",
+      "dateUnknown": "—",
+      "columns": {
+        "administrator": "Administrator",
+        "email": "E-Mail-Adresse",
+        "grantedAt": "Zuweisungsdatum",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "status": {
+        "active": "Aktiv",
+        "pending": "Ausstehend"
+      },
+      "actions": {
+        "view": "Ansehen",
+        "revoke": "Rechte entziehen"
+      },
+      "empty": {
+        "title": "Keine Administratoren",
+        "description": "Es wurden keine Administratorkonten gefunden.",
+        "searchTitle": "Keine Ergebnisse",
+        "searchDescription": "Kein Administrator entspricht Ihrer Suche."
+      },
+      "addDialog": {
+        "title": "Administrator hinzufügen",
+        "description": "Suchen Sie ein Benutzerkonto nach Name oder E-Mail-Adresse, um Administratorrechte zu vergeben.",
+        "searchLabel": "Benutzer suchen",
+        "searchPlaceholder": "Vorname, Nachname oder E-Mail-Adresse...",
+        "eligibilityHint": "Nur Konten ohne berufliche Rolle (Kunde oder Privatperson) können Administratorrechte erhalten.",
+        "minCharsHint": "Geben Sie mindestens 2 Zeichen ein, um die Suche zu starten.",
+        "searching": "Suche läuft...",
+        "noResults": "Keine Benutzer für diese Suche gefunden.",
+        "resultsLabel": "Gefundene Benutzer",
+        "continue": "Weiter",
+        "back": "Zurück",
+        "confirmMessage": "Bestätigen Sie die Vergabe der Administratorrechte an {{name}} ({{email}})? Eine Benachrichtigungs-E-Mail wird gesendet.",
+        "confirmAction": "Vergabe bestätigen",
+        "granting": "Wird vergeben...",
+        "success": "{{name}} verfügt nun über Administratorrechte.",
+        "ineligible": {
+          "alreadyAdmin": "Bereits Administrator",
+          "professionalRole": "Vorhandene berufliche Rolle"
+        },
+        "errors": {
+          "accountAlreadyHasRole": "Dieses Konto hat bereits eine berufliche Rolle und kann kein Administrator werden.",
+          "alreadyAdmin": "Dieser Benutzer verfügt bereits über Administratorrechte.",
+          "userNotFound": "Dieser Benutzer wurde nicht gefunden."
+        }
+      },
+      "revokeDialog": {
+        "title": "Administratorrechte entziehen",
+        "description": "Möchten Sie {{name}} die Administratorrechte wirklich entziehen? Das Benutzerkonto bleibt erhalten und eine Benachrichtigungs-E-Mail wird gesendet.",
+        "confirm": "Rechte entziehen",
+        "revoking": "Wird entzogen...",
+        "success": "Die Administratorrechte von {{name}} wurden entzogen.",
+        "errors": {
+          "lastAdmin": "Die Rechte des letzten Administrators der Plattform können nicht entzogen werden.",
+          "alreadyRevoked": "Die Rechte dieses Administrators wurden bereits von einem anderen Administrator entzogen.",
+          "userNotFound": "Dieser Benutzer wurde nicht gefunden."
+        }
+      }
+    },
+    "moderation": {
+      "reportsCountSingle": "{{count}} Meldung",
+      "reportsCountPlural": "{{count}} Meldungen",
+      "reasonPrefix": "Grund:",
+      "priority": {
+        "normale": "Normale Priorität",
+        "haute": "Hohe Priorität"
+      },
+      "reasons": {
+        "INAPPROPRIATE_BEHAVIOR": "Unangemessenes Verhalten",
+        "SPAM": "Spam / Werbung",
+        "MISLEADING_INFORMATION": "Unrichtige Angaben",
+        "MISLEADING_CONTENT": "Irreführender Inhalt",
+        "SUSPICIOUS_INFORMATION": "Verdächtige Angaben",
+        "INAPPROPRIATE_PHOTOS": "Unangemessene Fotos",
+        "INAPPROPRIATE_LANGUAGE": "Unangemessene Sprache",
+        "FALSE_INFORMATION": "Falschangaben",
+        "OFF_TOPIC": "Themenfremd",
+        "OTHER": "Sonstiger Grund"
+      },
+      "errors": {
+        "reasonRequired": "Bitte geben Sie einen verbindlichen Grund an.",
+        "warningRequired": "Bitte verfassen Sie eine Verwarnungsnachricht.",
+        "textTooLong": "Der eingegebene Text überschreitet die zulässige Länge (1.000 Zeichen).",
+        "invalidSuspensionType": "Die gewählte Sperrart ist ungültig.",
+        "invalidSuspensionDuration": "Die Dauer einer vorübergehenden Sperre muss zwischen 1 und 365 Tagen liegen.",
+        "cannotModerateAdmin": "Administratorkonten können in diesem Bereich nicht moderiert werden.",
+        "userAlreadySuspended": "Dieses Konto ist bereits gesperrt.",
+        "userNotSuspended": "Dieses Konto ist derzeit nicht gesperrt.",
+        "userNotFound": "Dieser Benutzer wurde nicht gefunden.",
+        "listingNotFound": "Diese Anzeige wurde nicht gefunden.",
+        "listingAlreadyRemoved": "Diese Anzeige wurde bereits von einem anderen Administrator entfernt.",
+        "reviewNotFound": "Diese Bewertung wurde nicht gefunden.",
+        "reviewAlreadyDeleted": "Diese Bewertung wurde bereits von einem anderen Administrator gelöscht."
+      }
+    },
+    "users": {
+      "title": "Benutzerverwaltung",
+      "subtitle": "Prüfen Sie Benutzerkonten, untersuchen Sie Meldungen und ergreifen Sie erforderliche Maßnahmen.",
+      "filtersLabel": "Benutzerfilter",
+      "searchLabel": "Benutzer suchen",
+      "searchPlaceholder": "Nach Name oder E-Mail-Adresse suchen...",
+      "statusFilterLabel": "Nach Kontostatus filtern",
+      "statusTabs": {
+        "tous": "Alle",
+        "actifs": "Aktiv",
+        "suspendus": "Gesperrt"
+      },
+      "reportsFilterLabel": "Nach Meldungen filtern",
+      "reportsFilter": {
+        "tous": "Meldungen: Alle",
+        "signales": "Meldungen: Gemeldet",
+        "haute_priorite": "Meldungen: Hohe Priorität",
+        "aucun": "Meldungen: Keine"
+      },
+      "typeFilterLabel": "Nach Kontotyp filtern",
+      "typeFilter": {
+        "tous": "Kontotyp: Alle",
+        "client": "Typ: Kunde",
+        "proprietaire": "Typ: Privatverkäufer",
+        "agent": "Typ: Immobilienmakler",
+        "notaire": "Typ: Notar",
+        "administrateur": "Typ: Administrator"
+      },
+      "resetFilters": "Zurücksetzen",
+      "sortLabel": "Sortieren:",
+      "sortOptions": {
+        "recents": "Neueste",
+        "anciens": "Älteste",
+        "signalements": "Meiste Meldungen",
+        "nom": "Name (A-Z)"
+      },
+      "loading": "Benutzer werden geladen...",
+      "tableLabel": "Liste der Plattformbenutzer",
+      "columns": {
+        "user": "Benutzer",
+        "accountType": "Kontotyp",
+        "status": "Kontostatus",
+        "reports": "Meldungen",
+        "registeredAt": "Registrierung",
+        "actions": "Aktionen"
+      },
+      "accountTypes": {
+        "client": "Kunde",
+        "proprietaire": "Privatverkäufer",
+        "agent": "Immobilienmakler",
+        "notaire": "Notar",
+        "administrateur": "Administrator"
+      },
+      "statuses": {
+        "actif": "Aktiv",
+        "suspendu_temporairement": "Vorübergehend gesperrt",
+        "suspendu_definitivement": "Dauerhaft gesperrt"
+      },
+      "actions": {
+        "examine": "Prüfen",
+        "viewAccount": "Konto ansehen"
+      },
+      "showingCount": "{{shown}} von {{total}} Benutzern angezeigt",
+      "empty": {
+        "title": "Keine Benutzer",
+        "description": "Derzeit sind keine Benutzerkonten vorhanden.",
+        "filteredTitle": "Keine Ergebnisse",
+        "filteredDescription": "Keine Benutzer entsprechen Ihren Filterkriterien."
+      },
+      "notices": {
+        "warned": "Eine Verwarnung wurde an {{name}} gesendet.",
+        "suspended": "Das Konto von {{name}} wurde gesperrt.",
+        "reactivated": "Das Konto von {{name}} wurde reaktiviert."
+      },
+      "detail": {
+        "title": "Benutzerkonto — {{name}}",
+        "loading": "Benutzerdetails werden geladen...",
+        "registeredOn": "Registriert am {{date}}",
+        "activeTemporarySuspension": "Vorübergehend gesperrt bis {{date}}.",
+        "activePermanentSuspension": "Dauerhaft gesperrt.",
+        "cannotModerateAdmin": "Administratorkonten können in der Benutzerverwaltung weder verwarnt noch gesperrt werden.",
+        "actionsLabel": "Moderationsaktionen für Benutzer",
+        "warnAction": "Verwarnen",
+        "suspendAction": "Konto sperren",
+        "reactivateAction": "Konto reaktivieren",
+        "warnTitle": "Verwarnung senden",
+        "warnHint": "Das Konto bleibt aktiv. Der Benutzer erhält eine offizielle E-Mail.",
+        "warnMessageLabel": "Verwarnungsnachricht",
+        "warnMessagePlaceholder": "Beschreiben Sie den Verstoß und das erwartete Verhalten...",
+        "sendWarning": "Verwarnung senden",
+        "suspendTitle": "Konto sperren",
+        "suspensionTypeLabel": "Art der Sperre",
+        "temporary": "Vorübergehende Sperre",
+        "permanent": "Dauerhafte Sperre",
+        "durationDaysLabel": "Dauer (in Tagen)",
+        "suspendReasonLabel": "Grund der Sperre",
+        "suspendReasonPlaceholder": "Geben Sie den Grund an, der dem Benutzer mitgeteilt wird...",
+        "confirmSuspendStep": "Weiter zur Bestätigung",
+        "reportsHeading": "Erhaltene Meldungen",
+        "noReports": "Keine Meldungen für diesen Benutzer vorhanden.",
+        "warningsHeading": "Gesendete Verwarnungen"
+      },
+      "suspendDialog": {
+        "title": "Sperre bestätigen",
+        "descriptionTemporary": "Möchten Sie das Konto von {{name}} wirklich für {{days}} Tag(e) vorübergehend sperren? Anmeldung und API-Zugriff werden blockiert und der Benutzer wird per E-Mail benachrichtigt.",
+        "descriptionPermanent": "Möchten Sie das Konto von {{name}} wirklich dauerhaft sperren? Der Zugriff wird sofort gesperrt und eine E-Mail wird versendet.",
+        "confirm": "Konto sperren",
+        "submitting": "Wird gesperrt..."
+      },
+      "reactivateDialog": {
+        "title": "Reaktivierung bestätigen",
+        "description": "Möchten Sie das Konto von {{name}} reaktivieren? Alle Kontodaten bleiben erhalten und eine Bestätigungs-E-Mail wird gesendet.",
+        "confirm": "Konto reaktivieren",
+        "submitting": "Wird reaktiviert..."
+      }
+    },
+    "reportedListings": {
+      "title": "Gemeldete Anzeigen",
+      "subtitle": "Prüfen Sie gemeldete Immobilienanzeigen auf Einhaltung der Nutzungsbedingungen.",
+      "filtersLabel": "Filter für gemeldete Anzeigen",
+      "searchLabel": "Gemeldete Anzeige suchen",
+      "searchPlaceholder": "Anzeige, Anbieter oder Referenz suchen...",
+      "statusTabsLabel": "Moderationsstatus der Anzeigen",
+      "tabs": {
+        "a_examiner": "Zu prüfen",
+        "retirees": "Entfernt"
+      },
+      "loading": "Gemeldete Anzeigen werden geladen...",
+      "tableLabel": "Liste gemeldeter Anzeigen",
+      "columns": {
+        "listing": "Anzeige",
+        "advertiser": "Anbieter",
+        "reason": "Meldegrund",
+        "reports": "Meldungen",
+        "lastReport": "Letzte Meldung",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "advertiserTypes": {
+        "particulier": "Privat",
+        "agence": "Agentur"
+      },
+      "statuses": {
+        "a_examiner": "Zu prüfen",
+        "retiree": "Entfernt"
+      },
+      "actions": {
+        "examine": "Prüfen"
+      },
+      "empty": {
+        "title": "Keine Anzeigen in dieser Kategorie",
+        "description": "Derzeit sind hier keine Anzeigen vorhanden.",
+        "searchTitle": "Keine Ergebnisse",
+        "searchDescription": "Keine gemeldete Anzeige entspricht Ihrer Suche."
+      },
+      "notices": {
+        "removed": "Die Anzeige „{{title}}“ wurde entfernt und der Anbieter benachrichtigt."
+      },
+      "detail": {
+        "title": "Prüfung der Anzeige {{ref}}",
+        "loading": "Anzeigendetails werden geladen...",
+        "descriptionHeading": "Beschreibung der Anzeige",
+        "decisionHeading": "Gespeicherte Entscheidung — Anzeige entfernt",
+        "reportsHeading": "Erhaltene Meldungen",
+        "noReports": "Keine Meldungen gespeichert.",
+        "removeHeading": "Anzeige entfernen",
+        "removeHint": "Die Anzeige verschwindet sofort aus der Suche und ist über ihren öffentlichen Link nicht mehr erreichbar. Der Anbieter wird per E-Mail informiert.",
+        "reasonLabel": "Grund für die Entfernung",
+        "reasonPlaceholder": "Geben Sie den Grund für die Entfernung an...",
+        "leaveWithoutRemoving": "Ohne Entfernen schließen",
+        "removeButton": "Anzeige entfernen"
+      },
+      "removeDialog": {
+        "title": "Entfernung der Anzeige bestätigen",
+        "description": "Möchten Sie die Anzeige „{{title}}“ wirklich entfernen? Diese Aktion ist unwiderruflich und der Anbieter wird per E-Mail informiert.",
+        "confirm": "Anzeige entfernen",
+        "submitting": "Wird entfernt..."
+      }
+    },
+    "reportedReviews": {
+      "title": "Gemeldete Bewertungen",
+      "subtitle": "Prüfen Sie gemeldete Bewertungen auf Einhaltung der Nutzungsbedingungen von ImmoSphere.",
+      "filtersLabel": "Filter für gemeldete Bewertungen",
+      "searchLabel": "Gemeldete Bewertung suchen",
+      "searchPlaceholder": "Bewertung, Autor oder Profil suchen…",
+      "statusTabsLabel": "Moderationsstatus der Bewertungen",
+      "tabs": {
+        "a_examiner": "Zu prüfen",
+        "supprimes": "Gelöscht"
+      },
+      "loading": "Gemeldete Bewertungen werden geladen...",
+      "verifiedBuyer": "Verifizierter Käufer",
+      "refPrefix": "Ref.",
+      "publishedOn": "Veröffentlicht am {{date}}",
+      "ratingOf5": "{{note}} von 5",
+      "evaluates": "Bewertet:",
+      "profileTypes": {
+        "agence": "Immobilienagentur",
+        "notaire": "Notar",
+        "agent": "Immobilienmakler",
+        "particulier": "Privat"
+      },
+      "noComment": "Kein Kommentar angegeben.",
+      "statuses": {
+        "a_examiner": "Zu prüfen",
+        "supprime": "Gelöscht"
+      },
+      "actions": {
+        "examine": "Prüfen"
+      },
+      "empty": {
+        "title": "Keine Bewertungen in dieser Kategorie",
+        "description": "Derzeit sind hier keine Bewertungen vorhanden.",
+        "searchTitle": "Keine Ergebnisse",
+        "searchDescription": "Keine gemeldete Bewertung entspricht Ihrer Suche."
+      },
+      "notices": {
+        "deleted": "Die Bewertung für {{profile}} wurde gelöscht und der Autor informiert.",
+        "deletedWithAverage": "Die Bewertung für {{profile}} wurde gelöscht (neuer Durchschnitt: {{average}} / 5)."
+      },
+      "detail": {
+        "title": "Prüfung der Bewertung {{ref}}",
+        "loading": "Bewertungsdetails werden geladen...",
+        "decisionHeading": "Gespeicherte Entscheidung — Bewertung gelöscht",
+        "reportsHeading": "Erhaltene Meldungen",
+        "noReports": "Für dieses Archiv sind keine Meldedetails verfügbar.",
+        "deleteHeading": "Bewertung löschen",
+        "deleteHint": "Die Bewertung wird vom Profil entfernt, der Durchschnittswert wird automatisch neu berechnet und der Autor wird per E-Mail informiert.",
+        "reasonLabel": "Grund für die Löschung",
+        "reasonPlaceholder": "Geben Sie den Grund für die Löschung dieser Bewertung an...",
+        "leaveWithoutDeleting": "Ohne Löschen schließen",
+        "deleteButton": "Bewertung löschen"
+      },
+      "deleteDialog": {
+        "title": "Löschung der Bewertung bestätigen",
+        "description": "Möchten Sie die Bewertung von {{author}} über {{profile}} wirklich löschen? Der Durchschnitt wird neu berechnet und der Autor wird per E-Mail informiert.",
+        "confirm": "Bewertung löschen",
+        "submitting": "Wird gelöscht..."
+      }
+    }
   }
 }

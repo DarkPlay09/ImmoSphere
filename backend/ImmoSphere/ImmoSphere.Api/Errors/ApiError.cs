@@ -68,4 +68,24 @@ public static class ApiErrorCodes
     public const string PaymentDeclined = "PAYMENT_DECLINED";
     public const string PremiumRequired = "PREMIUM_REQUIRED";
     public const string PersonalSubscriptionOnly = "PERSONAL_SUBSCRIPTION_ONLY";
+    public const string AdminRequired = "ADMIN_REQUIRED";
+    public const string AdminUserNotFound = "ADMIN_USER_NOT_FOUND";
+    public const string AdminAlreadyExists = "ADMIN_ALREADY_EXISTS";
+    public const string AccountAlreadyHasRole = "ACCOUNT_ALREADY_HAS_ROLE";
+    public const string LastAdminCannotBeRemoved = "LAST_ADMIN_CANNOT_BE_REMOVED";
+    public const string AdminAlreadyRevoked = "ADMIN_ALREADY_REVOKED";
+    public const string AccountSuspended = "ACCOUNT_SUSPENDED";
+    public const string CannotModerateAdmin = "CANNOT_MODERATE_ADMIN";
+    public const string UserAlreadySuspended = "USER_ALREADY_SUSPENDED";
+    public const string UserNotSuspended = "USER_NOT_SUSPENDED";
+    public const string ListingNotFound = "LISTING_NOT_FOUND";
+    public const string ListingAlreadyRemoved = "LISTING_ALREADY_REMOVED";
+    public const string ReviewNotFound = "REVIEW_NOT_FOUND";
+    public const string ReviewAlreadyDeleted = "REVIEW_ALREADY_DELETED";
+    public const string ModerationReasonRequired = "MODERATION_REASON_REQUIRED";
+    public const string WarningMessageRequired = "WARNING_MESSAGE_REQUIRED";
+    public const string ModerationTextTooLong = "MODERATION_TEXT_TOO_LONG";
+    public const string InvalidSuspensionType = "INVALID_SUSPENSION_TYPE";
+    public const string InvalidSuspensionDuration = "INVALID_SUSPENSION_DURATION";
+    public const string InvalidModerationFilter = "INVALID_MODERATION_FILTER";
 }

@@ -1,6 +1,6 @@
 namespace ImmoSphere.Infrastructure.Persistence.Entities;
 
-public class NotaryAssociationRequestEntity
+public class NotaryAssociationEntity
 {
     public Guid Id { get; set; }
     public int UtilisateurId { get; set; }
@@ -10,6 +10,7 @@ public class NotaryAssociationRequestEntity
     public int BienId { get; set; }
     public BienEntity Bien { get; set; } = null!;
     public string? Message { get; set; }
-    public string Status { get; set; } = "pending";
+    public int StatusId { get; set; }
+    public NotaryAssociationStatusEntity Status { get; set; } = null!;
     public DateTime SubmittedAtUtc { get; set; }
 }

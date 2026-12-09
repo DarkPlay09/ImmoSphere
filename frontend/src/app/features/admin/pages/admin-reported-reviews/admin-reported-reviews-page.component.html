@@ -1,0 +1,238 @@
+<div class="admin-reviews">
+  <header class="admin-reviews__header">
+    <h1>{{ 'admin.reportedReviews.title' | translate }}</h1>
+    <p>{{ 'admin.reportedReviews.subtitle' | translate }}</p>
+  </header>
+
+  <section class="admin-reviews__controls" [attr.aria-label]="'admin.reportedReviews.filtersLabel' | translate">
+    <div class="admin-reviews__search-box">
+      <img src="icons/admin/search.svg" alt="" width="15" height="15" aria-hidden="true" />
+      <label class="admin-reviews__sr-only" for="admin-reviews-search">
+        {{ 'admin.reportedReviews.searchLabel' | translate }}
+      </label>
+      <input
+        id="admin-reviews-search"
+        type="search"
+        class="admin-reviews__search-input"
+        [value]="queryText()"
+        [placeholder]="'admin.reportedReviews.searchPlaceholder' | translate"
+        (input)="onSearchInput($event)"
+      />
+    </div>
+
+    <div class="admin-reviews__tabs" role="tablist" [attr.aria-label]="'admin.reportedReviews.statusTabsLabel' | translate">
+      <button
+        type="button"
+        role="tab"
+        class="admin-reviews__tab"
+        [class.admin-reviews__tab--active]="filters().statut === 'a_examiner'"
+        [attr.aria-selected]="filters().statut === 'a_examiner'"
+        (click)="setTab('a_examiner')"
+      >
+        <span>{{ 'admin.reportedReviews.tabs.a_examiner' | translate }}</span>
+        <span
+          class="admin-reviews__tab-count"
+          [class.admin-reviews__tab-count--active]="filters().statut === 'a_examiner'"
+        >
+          {{ counters().aExaminer }}
+        </span>
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        class="admin-reviews__tab"
+        [class.admin-reviews__tab--active]="filters().statut === 'supprimes'"
+        [attr.aria-selected]="filters().statut === 'supprimes'"
+        (click)="setTab('supprimes')"
+      >
+        <span>{{ 'admin.reportedReviews.tabs.supprimes' | translate }}</span>
+        <span
+          class="admin-reviews__tab-count"
+          [class.admin-reviews__tab-count--active]="filters().statut === 'supprimes'"
+        >
+          {{ counters().supprimes }}
+        </span>
+      </button>
+    </div>
+  </section>
+
+  @if (announcement(); as notice) {
+    <app-alert
+      [titleKey]="notice.key"
+      [titleParams]="notice.params"
+      tone="success"
+      [dismissible]="true"
+      (dismissed)="announcement.set(null)"
+    />
+  }
+
+  <section class="admin-reviews__content" aria-live="polite" [attr.aria-busy]="loading()">
+    @if (loading()) {
+      <div class="admin-reviews__state-card">
+        <app-loading-state labelKey="admin.reportedReviews.loading" [compact]="true" />
+      </div>
+    } @else if (errorKey(); as key) {
+      <div class="admin-reviews__state-card admin-reviews__error">
+        <app-alert [titleKey]="key" tone="danger" />
+        <button type="button" class="admin-reviews__retry-btn" (click)="retry()">
+          {{ 'admin.actions.retry' | translate }}
+        </button>
+      </div>
+    } @else if (reviews().length === 0) {
+      <div class="admin-reviews__state-card">
+        <app-empty-state
+          [titleKey]="
+            filters().query.length > 0
+              ? 'admin.reportedReviews.empty.searchTitle'
+              : 'admin.reportedReviews.empty.title'
+          "
+          [descriptionKey]="
+            filters().query.length > 0
+              ? 'admin.reportedReviews.empty.searchDescription'
+              : 'admin.reportedReviews.empty.description'
+          "
+          [compact]="true"
+        />
+      </div>
+    } @else {
+      <div class="admin-reviews__stack">
+        @for (item of reviews(); track item.avisId) {
+          <article class="admin-reviews__card">
+            <div class="admin-reviews__card-top">
+              <div class="admin-reviews__author">
+                <app-avatar
+                  class="admin-reviews__avatar"
+                  [class.admin-reviews__avatar--alt]="!item.estAcheteurVerifie"
+                  [name]="authorName(item)"
+                  [initials]="authorInitials(item)"
+                />
+                <div class="admin-reviews__author-info">
+                  <div class="admin-reviews__name-row">
+                    <h2 class="admin-reviews__author-name">{{ authorName(item) }}</h2>
+                    @if (item.estAcheteurVerifie) {
+                      <span class="admin-reviews__verified-pill">
+                        <img src="icons/admin/verified-buyer.svg" alt="" width="12" height="11" aria-hidden="true" />
+                        <span>{{ 'admin.reportedReviews.verifiedBuyer' | translate }}</span>
+                      </span>
+                    }
+                  </div>
+                  <p class="admin-reviews__ref-line">
+                    <span>• {{ 'admin.reportedReviews.refPrefix' | translate }} {{ item.reference }}</span>
+                  </p>
+                  <p class="admin-reviews__published">
+                    {{ 'admin.reportedReviews.publishedOn' | translate : { date: dateTime(item.datePublicationUtc) ?? '' } }}
+                  </p>
+                </div>
+              </div>
+
+              <div class="admin-reviews__right-meta">
+                <div
+                  class="admin-reviews__stars"
+                  [attr.aria-label]="'admin.reportedReviews.ratingOf5' | translate : { note: item.note }"
+                >
+                  @for (filled of stars(item.note); track $index) {
+                    <img
+                      [src]="filled ? 'icons/admin/star-filled.svg' : 'icons/admin/star-empty.svg'"
+                      alt=""
+                      width="15"
+                      height="14"
+                      [class.admin-reviews__star--empty]="!filled"
+                      aria-hidden="true"
+                    />
+                  }
+                  <span class="admin-reviews__rating-text">
+                    {{ 'admin.reportedReviews.ratingOf5' | translate : { note: item.note } }}
+                  </span>
+                </div>
+
+                <div class="admin-reviews__target">
+                  <img src="icons/admin/building.svg" alt="" width="14" height="14" aria-hidden="true" />
+                  <span>
+                    {{ 'admin.reportedReviews.evaluates' | translate }}
+                    <strong>{{ item.profilEvalueNom }}</strong>
+                  </span>
+                  <span class="admin-reviews__target-type">
+                    {{ 'admin.reportedReviews.profileTypes.' + item.profilEvalueType | translate }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <blockquote class="admin-reviews__quote">
+              <img src="icons/admin/quote.svg" alt="" width="17" height="12" aria-hidden="true" />
+              <p>{{ item.commentaire || ('admin.reportedReviews.noComment' | translate) }}</p>
+            </blockquote>
+
+            <div class="admin-reviews__card-footer">
+              <div class="admin-reviews__badges">
+                <span
+                  class="admin-reviews__reports-pill"
+                  [class.admin-reviews__reports-pill--high]="item.priorite === 'haute'"
+                >
+                  <img
+                    [src]="item.priorite === 'haute' ? 'icons/admin/flag-danger.svg' : 'icons/admin/flag-dark.svg'"
+                    alt=""
+                    width="9"
+                    height="11"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {{
+                      (item.nombreSignalements === 1
+                        ? 'admin.moderation.reportsCountSingle'
+                        : 'admin.moderation.reportsCountPlural')
+                        | translate : { count: item.nombreSignalements }
+                    }}
+                  </span>
+                </span>
+
+                <span class="admin-reviews__reason-pill">
+                  {{ 'admin.moderation.reasonPrefix' | translate }} {{ reasonKey(item.motifPrincipal) | translate }}
+                </span>
+
+                <span
+                  class="admin-reviews__status-pill"
+                  [class.admin-reviews__status-pill--deleted]="item.statut === 'supprime'"
+                >
+                  <span class="admin-reviews__status-dot" aria-hidden="true"></span>
+                  <span>{{ 'admin.reportedReviews.statuses.' + item.statut | translate }}</span>
+                </span>
+              </div>
+
+              <button
+                type="button"
+                class="admin-reviews__examine-btn"
+                (click)="openReview(item.avisId)"
+              >
+                <img src="icons/admin/view.svg" alt="" width="16" height="11" aria-hidden="true" />
+                <span>{{ 'admin.reportedReviews.actions.examine' | translate }}</span>
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+
+      @if (pageData().totalPages > 1) {
+        <div class="admin-reviews__pagination">
+          <app-pagination
+            [page]="pageData().page"
+            [pageSize]="pageData().pageSize"
+            [totalItems]="pageData().totalCount"
+            [pageSizeOptions]="[10, 20, 50]"
+            [loading]="loading()"
+            (paginationChange)="onPaginationChange($event)"
+          />
+        </div>
+      }
+    }
+  </section>
+</div>
+
+@if (selectedAvisId(); as avisId) {
+  <app-admin-review-detail-dialog
+    [avisId]="avisId"
+    (closed)="closeReview()"
+    (deleted)="onReviewDeleted($event)"
+  />
+}

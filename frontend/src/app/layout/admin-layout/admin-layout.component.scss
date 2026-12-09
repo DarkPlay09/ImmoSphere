@@ -1,0 +1,15 @@
+// Maquette 326:11166 : avatar rond violet dans la carte profil de la barre latérale admin.
+.admin-layout {
+  &__alert {
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  ::ng-deep .management-sidebar-profile__avatar {
+    --avatar-background: #6c2d6b;
+    --avatar-color: #ffffff;
+    --avatar-radius: 9999px;
+
+    border-radius: 9999px;
+  }
+}

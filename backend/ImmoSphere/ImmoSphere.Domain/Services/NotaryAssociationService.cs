@@ -14,6 +14,48 @@ public class NotaryAssociationService : INotaryAssociationService
         _repository = repository;
     }
 
+    public async Task<NotaryAssociationRequests> GetReceivedRequestsAsync(string identityUserId)
+    {
+        if (string.IsNullOrWhiteSpace(identityUserId))
+            throw new UnauthorizedAccessException("Session invalide.");
+
+        var requests = await _repository.GetReceivedRequestsAsync(identityUserId);
+        var counts = new NotaryAssociationRequestCounts(
+            requests.Count(r => r.Status == "pending"),
+            requests.Count(r => r.Status == "accepted"),
+            requests.Count(r => r.Status == "refused"));
+
+        return new NotaryAssociationRequests(counts, requests);
+    }
+
+    public async Task<NotaryAssociationRequestDetail> GetRequestDetailAsync(string identityUserId, Guid requestId)
+    {
+        if (string.IsNullOrWhiteSpace(identityUserId))
+            throw new UnauthorizedAccessException("Session invalide.");
+        if (requestId == Guid.Empty)
+            throw new ArgumentException("Identifiant de demande invalide.");
+
+        return await _repository.GetRequestDetailAsync(identityUserId, requestId);
+    }
+
+    public async Task<NotaryAssociationRequests> UpdateStatusAsync(string identityUserId, Guid requestId, string? action)
+    {
+        if (string.IsNullOrWhiteSpace(identityUserId))
+            throw new UnauthorizedAccessException("Session invalide.");
+        if (requestId == Guid.Empty)
+            throw new ArgumentException("Identifiant de demande invalide.");
+
+        var statusId = action switch
+        {
+            "accept" => NotaryAssociationStatuses.Accepted,
+            "refuse" => NotaryAssociationStatuses.Refused,
+            _ => throw new ArgumentException("Décision invalide.")
+        };
+
+        await _repository.UpdateStatusAsync(identityUserId, requestId, statusId);
+        return await GetReceivedRequestsAsync(identityUserId);
+    }
+
     public async Task<NotaryAssociationReceipt> CreateAsync(string identityUserId, string notaryId,
         int bienId, string? message)
     {

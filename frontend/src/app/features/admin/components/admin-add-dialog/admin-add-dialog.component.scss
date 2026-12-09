@@ -1,0 +1,245 @@
+.add-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: Manrope, Inter, sans-serif;
+
+  &__search {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__label {
+    color: #1b1b20;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+
+  &__input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    img {
+      position: absolute;
+      left: 12px;
+      pointer-events: none;
+    }
+  }
+
+  &__input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px 10px 38px;
+    border: 1px solid #d3c2cd;
+    border-radius: 8px;
+    background: #f5f2f9;
+    color: #1b1b20;
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 1px;
+      border-color: #521453;
+      background: #ffffff;
+    }
+  }
+
+  &__hint {
+    margin: 0;
+    color: #4f434c;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  &__results {
+    min-height: 84px;
+  }
+
+  &__status {
+    margin: 0;
+    padding: 16px 12px;
+    border-radius: 8px;
+    background: #f5f2f9;
+    color: #4f434c;
+    font-size: 13px;
+    line-height: 18px;
+    text-align: center;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 260px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  &__candidate {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #eae7ee;
+    border-radius: 10px;
+    background: #ffffff;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+
+    &:hover:not(:disabled) {
+      border-color: #6c2d6b;
+      background: #faf7fc;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 1px;
+    }
+
+    &--selected {
+      border-color: #521453;
+      background: #f5f2f9;
+    }
+
+    &--disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      background: #faf9fb;
+    }
+  }
+
+  &__avatar {
+    --avatar-size: 36px;
+    --avatar-font-size: 12px;
+    --avatar-background: #583d56;
+    --avatar-color: #cca9c8;
+
+    flex-shrink: 0;
+  }
+
+  &__candidate-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+
+    strong {
+      color: #1b1b20;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    span {
+      color: #4f434c;
+      font-size: 13px;
+      line-height: 18px;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__candidate-meta {
+    flex-shrink: 0;
+  }
+
+  &__badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    white-space: nowrap;
+
+    &--eligible {
+      background: #e9e3ca;
+      color: #521453;
+    }
+
+    &--blocked {
+      background: #ffdad6;
+      color: #93000a;
+    }
+  }
+
+  &__confirm-box {
+    padding: 14px 16px;
+    border: 1px solid #e9e3ca;
+    border-radius: 10px;
+    background: #fcfaf2;
+  }
+
+  &__confirm-text {
+    margin: 0;
+    color: #1b1b20;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  &__btn {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    &--primary {
+      background: #521453;
+      color: #ffffff;
+
+      &:hover:not(:disabled) {
+        background: #6c2d6b;
+      }
+    }
+
+    &--secondary {
+      background: #f0edf4;
+      color: #1b1b20;
+
+      &:hover:not(:disabled) {
+        background: #e4dfeb;
+      }
+    }
+  }
+}
+
+@media (max-width: 520px) {
+  .add-admin__candidate {
+    flex-wrap: wrap;
+  }
+}

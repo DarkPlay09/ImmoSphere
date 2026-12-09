@@ -75,6 +75,7 @@ builder.Services.AddAntiforgery(options =>
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<IEmailService, SmtpEmailService>();
+builder.Services.AddScoped<IEmailWithAttachmentsService, SmtpEmailService>();
 builder.Services.AddScoped<ITokenService, JwtTokenService>();
 
 // ==========================================
@@ -160,7 +161,11 @@ builder.Services
 builder.Services.AddScoped<UtilisateurRegistrationService>();
 
 // Autorisation des accès
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(AdminPolicies.Administrateur, policy =>
+        policy.RequireAuthenticatedUser().RequireRole(RoleNames.Administrateur));
+});
 
 // ==========================================
 // LIMITATION DES REQUÊTES
@@ -239,6 +244,7 @@ builder.Services.AddScoped<IPasswordResetRepository, PasswordResetRepository>();
 builder.Services.AddScoped<IFaqRepository, FaqRepository>();
 builder.Services.AddScoped<INotariesRepository, NotariesRepository>();
 builder.Services.AddScoped<INotaryAssociationRepository, NotaryAssociationRepository>();
+builder.Services.AddScoped<INotaryCaseRepository, NotaryCaseRepository>();
 builder.Services.AddScoped<INotaryProfileRepository, NotaryProfileRepository>();
 builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
 builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
@@ -277,6 +283,12 @@ builder.Services.AddHostedService<NotificationRendezVousBackgroundService>();
 builder.Services.AddSingleton<VerificationCouvertureApresPublication>();
 builder.Services.AddHostedService(provider => provider.GetRequiredService<VerificationCouvertureApresPublication>());
 builder.Services.AddScoped<IGestionDisponibilitesRepository, GestionDisponibilitesRepository>();
+builder.Services.AddScoped<IAdminAccesRepository, AdminAccesRepository>();
+builder.Services.AddScoped<IAdministrateurRepository, AdministrateurRepository>();
+builder.Services.AddScoped<IVerificationSuspensionRepository, VerificationSuspensionRepository>();
+builder.Services.AddScoped<IModerationUtilisateursRepository, ModerationUtilisateursRepository>();
+builder.Services.AddScoped<IModerationAnnoncesRepository, ModerationAnnoncesRepository>();
+builder.Services.AddScoped<IModerationAvisRepository, ModerationAvisRepository>();
 
 // ==========================================
 // Inscription des services
@@ -299,6 +311,8 @@ builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IFaqService, FaqService>();
 builder.Services.AddScoped<INotariesService, NotariesService>();
 builder.Services.AddScoped<INotaryAssociationService, NotaryAssociationService>();
+builder.Services.AddScoped<INotaryCaseService, NotaryCaseService>();
+builder.Services.AddScoped<INotaryDocumentEmailService, NotaryDocumentEmailService>();
 builder.Services.AddScoped<INotaryProfileService, NotaryProfileService>();
 builder.Services.AddScoped<IFavoriService, FavoriService>();
 builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
@@ -321,6 +335,13 @@ builder.Services.AddScoped<IRendezVousAgenceService, RendezVousAgenceService>();
 builder.Services.AddScoped<ITableauDeBordAgenceService, TableauDeBordAgenceService>();
 builder.Services.AddScoped<IProfilAgentService, ProfilAgentService>();
 builder.Services.AddScoped<IChangementMotDePasseService, ChangementMotDePasseService>();
+builder.Services.AddScoped<IAdminAccesService, AdminAccesService>();
+builder.Services.AddScoped<IAdministrateurService, AdministrateurService>();
+builder.Services.AddScoped<INotificationAdminService, NotificationAdminService>();
+builder.Services.AddScoped<INotificationModerationService, NotificationModerationService>();
+builder.Services.AddScoped<IModerationUtilisateursService, ModerationUtilisateursService>();
+builder.Services.AddScoped<IModerationAnnoncesService, ModerationAnnoncesService>();
+builder.Services.AddScoped<IModerationAvisService, ModerationAvisService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION
@@ -381,6 +402,7 @@ await using (var scope = app.Services.CreateAsyncScope())
     await IdentitySeeder.SeedRolesAsync(roleManager);
     app.Logger.LogInformation("Rôles Identity initialisés.");
     await DatabaseSeeder.SeedProvincesAsync(db);
+    await DatabaseSeeder.SeedNotaryAssociationStatusesAsync(db);
 
     // 2. Comptes de démonstration, créés avant les annonces qui les référencent.
     if (seedDemoUsers)
@@ -411,6 +433,7 @@ await using (var scope = app.Services.CreateAsyncScope())
             await AvisSeeder.SeedDemoAvisAsync(db);
             await VenteSeeder.SeedDemoVentesAsync(db);
             await RendezVousSeeder.SeedDemoRendezVousAsync(db);
+            await ModerationSeeder.SeedDemoModerationAsync(db);
         }
     }
 }
@@ -449,6 +472,7 @@ app.UseStaticFiles();
 
 // Authentification
 app.UseAuthentication();
+app.UseMiddleware<VerificationSuspensionMiddleware>();
 app.UseRateLimiter();
 
 // Autorisation

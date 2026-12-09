@@ -37,7 +37,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<StatutSouscriptionEntity> StatutsSouscription => Set<StatutSouscriptionEntity>();
     public DbSet<ProvinceEntity> Provinces => Set<ProvinceEntity>();
     public DbSet<NotaryEntity> Notaries => Set<NotaryEntity>();
-    public DbSet<NotaryAssociationRequestEntity> NotaryAssociationRequests => Set<NotaryAssociationRequestEntity>();
+    public DbSet<NotaryAssociationEntity> NotaryAssociations => Set<NotaryAssociationEntity>();
+    public DbSet<NotaryAssociationStatusEntity> NotaryAssociationStatuses => Set<NotaryAssociationStatusEntity>();
     public DbSet<NotaryLanguageEntity> NotaryLanguages => Set<NotaryLanguageEntity>();
     public DbSet<TypeChauffageEntity> TypesChauffage => Set<TypeChauffageEntity>();
     public DbSet<TypeConfigurationEntity> TypesConfiguration => Set<TypeConfigurationEntity>();
@@ -58,6 +59,16 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<HistoriqueEtatCommercialBienEntity>
         HistoriquesEtatsCommerciauxBiens
         => Set<HistoriqueEtatCommercialBienEntity>();
+    public DbSet<SuspensionUtilisateurEntity> SuspensionsUtilisateurs
+        => Set<SuspensionUtilisateurEntity>();
+    public DbSet<AvertissementUtilisateurEntity> AvertissementsUtilisateurs
+        => Set<AvertissementUtilisateurEntity>();
+    public DbSet<SignalementUtilisateurEntity> SignalementsUtilisateurs
+        => Set<SignalementUtilisateurEntity>();
+    public DbSet<SignalementBienEntity> SignalementsBiens
+        => Set<SignalementBienEntity>();
+    public DbSet<DecisionModerationAvisEntity> DecisionsModerationAvis
+        => Set<DecisionModerationAvisEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

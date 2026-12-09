@@ -1,4 +1,5 @@
 using ImmoSphere.Api.Dtos.auth;
+using ImmoSphere.Api.Errors;
 using ImmoSphere.Api.Security;
 using ImmoSphere.Domain.Exceptions.Auth;
 using ImmoSphere.Domain.Services.Interfaces;
@@ -326,6 +327,18 @@ public class AuthController : ControllerBase
             return Unauthorized(new
             {
                 message = "E-mail ou mot de passe incorrect."
+            });
+        }
+        catch (LoginException.AccountSuspended e)
+        {
+            _logger.LogWarning("Connexion refusée : compte suspendu ({Type})", e.SuspensionType);
+
+            return StatusCode(StatusCodes.Status403Forbidden, new
+            {
+                code = ApiErrorCodes.AccountSuspended,
+                message = e.Message,
+                suspensionType = e.SuspensionType,
+                dateFinUtc = e.DateFinUtc
             });
         }
         catch (ArgumentException e)

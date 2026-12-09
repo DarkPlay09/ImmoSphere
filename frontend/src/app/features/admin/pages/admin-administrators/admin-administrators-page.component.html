@@ -1,0 +1,166 @@
+<div class="admin-list">
+  <header class="admin-list__header">
+    <div class="admin-list__intro">
+      <h1>{{ 'admin.administrators.title' | translate }}</h1>
+      <p>{{ 'admin.administrators.subtitle' | translate }}</p>
+    </div>
+    <button #addButton type="button" class="admin-list__add-btn" (click)="openAddDialog()">
+      <img src="icons/admin/add-admin.svg" alt="" width="17" height="12" aria-hidden="true" />
+      <span>{{ 'admin.administrators.addButton' | translate }}</span>
+    </button>
+  </header>
+
+  <section class="admin-list__search-card" [attr.aria-label]="'admin.administrators.searchLabel' | translate">
+    <div class="admin-list__search-box">
+      <img src="icons/admin/search.svg" alt="" width="15" height="15" aria-hidden="true" />
+      <label class="admin-list__sr-only" for="admin-search-input">
+        {{ 'admin.administrators.searchLabel' | translate }}
+      </label>
+      <input
+        id="admin-search-input"
+        type="search"
+        class="admin-list__search-input"
+        [value]="queryText()"
+        [placeholder]="'admin.administrators.searchPlaceholder' | translate"
+        (input)="onSearchInput($event)"
+      />
+    </div>
+  </section>
+
+  @if (announcement(); as notice) {
+    <app-alert
+      [titleKey]="notice.key"
+      [titleParams]="notice.params"
+      tone="success"
+      [dismissible]="true"
+      (dismissed)="announcement.set(null)"
+    />
+  }
+
+  <section class="admin-list__table-card" aria-live="polite" [attr.aria-busy]="loading()">
+    @if (loading()) {
+      <app-loading-state labelKey="admin.administrators.loading" [compact]="true" />
+    } @else if (errorKey(); as key) {
+      <div class="admin-list__error">
+        <app-alert [titleKey]="key" tone="danger" />
+        <button type="button" class="admin-list__retry-btn" (click)="retry()">
+          {{ 'admin.actions.retry' | translate }}
+        </button>
+      </div>
+    } @else if (administrators().length === 0) {
+      <app-empty-state
+        [titleKey]="emptyKeys().title"
+        [descriptionKey]="emptyKeys().description"
+        [compact]="true"
+      />
+    } @else {
+      <div
+        class="admin-list__scroll"
+        role="region"
+        tabindex="0"
+        [attr.aria-label]="'admin.administrators.tableLabel' | translate"
+      >
+        <table class="admin-list__table">
+          <caption class="admin-list__sr-only">{{ 'admin.administrators.tableLabel' | translate }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'admin.administrators.columns.administrator' | translate }}</th>
+              <th scope="col">{{ 'admin.administrators.columns.email' | translate }}</th>
+              <th scope="col">{{ 'admin.administrators.columns.grantedAt' | translate }}</th>
+              <th scope="col">{{ 'admin.administrators.columns.status' | translate }}</th>
+              <th scope="col" class="admin-list__th--end">{{ 'admin.administrators.columns.actions' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (admin of administrators(); track admin.id) {
+              <tr class="admin-list__row">
+                <th scope="row" class="admin-list__cell admin-list__cell--name">
+                  <div class="admin-list__identity">
+                    <app-avatar
+                      class="admin-list__avatar"
+                      [class.admin-list__avatar--self]="admin.estUtilisateurCourant"
+                      [name]="fullName(admin)"
+                      [initials]="initials(admin)"
+                    />
+                    <div class="admin-list__name-wrap">
+                      <span class="admin-list__name">{{ fullName(admin) }}</span>
+                      @if (admin.estUtilisateurCourant) {
+                        <span class="admin-list__you-badge">
+                          {{ 'admin.administrators.youBadge' | translate }}
+                        </span>
+                      }
+                    </div>
+                  </div>
+                </th>
+                <td class="admin-list__cell admin-list__cell--email">{{ admin.email }}</td>
+                <td class="admin-list__cell admin-list__cell--date">
+                  {{ formattedDate(admin) ?? ('admin.administrators.dateUnknown' | translate) }}
+                </td>
+                <td class="admin-list__cell admin-list__cell--status">
+                  <span
+                    class="admin-list__status"
+                    [class.admin-list__status--pending]="!isActive(admin)"
+                  >
+                    <span class="admin-list__status-dot" aria-hidden="true"></span>
+                    {{ 'admin.administrators.status.' + admin.statut | translate }}
+                  </span>
+                </td>
+                <td class="admin-list__cell admin-list__cell--actions">
+                  @if (admin.estUtilisateurCourant) {
+                    <a class="admin-list__view-btn" routerLink="/admin/profile">
+                      <img src="icons/admin/view.svg" alt="" width="15" height="10" aria-hidden="true" />
+                      <span>{{ 'admin.administrators.actions.view' | translate }}</span>
+                    </a>
+                  } @else {
+                    <button
+                      type="button"
+                      class="admin-list__revoke-btn"
+                      (click)="askRevoke(admin)"
+                    >
+                      <img src="icons/admin/revoke-admin.svg" alt="" width="14" height="11" aria-hidden="true" />
+                      <span>{{ 'admin.administrators.actions.revoke' | translate }}</span>
+                    </button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (pageData().totalPages > 1) {
+        <div class="admin-list__pagination">
+          <app-pagination
+            [page]="pageData().page"
+            [pageSize]="pageData().pageSize"
+            [totalItems]="pageData().totalCount"
+            [pageSizeOptions]="[10, 20, 50]"
+            [loading]="loading()"
+            (paginationChange)="onPaginationChange($event)"
+          />
+        </div>
+      }
+    }
+  </section>
+</div>
+
+@if (addDialogOpen()) {
+  <app-admin-add-dialog (closed)="closeAddDialog()" (added)="onAdminAdded($event)" />
+}
+
+<app-confirm-dialog
+  variant="danger"
+  titleKey="admin.administrators.revokeDialog.title"
+  descriptionKey="admin.administrators.revokeDialog.description"
+  confirmLabelKey="admin.administrators.revokeDialog.confirm"
+  loadingLabelKey="admin.administrators.revokeDialog.revoking"
+  [open]="adminToRevoke() !== null"
+  [descriptionParams]="revokeParams()"
+  [loading]="revoking()"
+  (confirmed)="confirmRevoke()"
+  (cancelled)="cancelRevoke()"
+>
+  @if (revokeErrorKey(); as key) {
+    <app-alert [titleKey]="key" tone="danger" role="alert" />
+  }
+</app-confirm-dialog>

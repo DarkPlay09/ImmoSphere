@@ -1,7 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, of } from 'rxjs';
 
+import { AdminApiService } from '../../admin/data-access/admin-api.service';
 import { AgencyMemberService } from '../../agency-management/data-access/agency-member.service';
+import { ADMIN_ROOT } from '../../../layout/admin-layout/admin-navigation';
 import { AGENCY_MANAGEMENT_ROOT } from '../../../layout/agency-management-layout/agency-management-navigation';
 
 /** Page ouverte après la connexion quand aucune autre règle ne s'applique (comportement d'origine). */
@@ -22,12 +24,15 @@ export function safeReturnUrl(value: string | null): string | null {
 }
 
 /**
- * Destination après une connexion réussie (US 26.9 et 26.11) : l'adresse de retour explicite d'abord,
- * sinon le tableau de bord de l'espace agence pour tout agent rattaché à une agence (gestionnaire ou simple),
- * sinon l'accueil comme avant.
+ * Destination après une connexion réussie :
+ * 1) l'adresse de retour explicite,
+ * 2) le tableau de bord administrateur pour un administrateur (Lot C),
+ * 3) le tableau de bord agence pour un agent rattaché à une agence (US 26.9 et 26.11),
+ * 4) sinon l'accueil.
  */
 @Injectable({ providedIn: 'root' })
 export class PostLoginRedirectService {
+  private readonly adminApi = inject(AdminApiService);
   private readonly agencyMemberApi = inject(AgencyMemberService);
 
   resolve(returnUrl: string | null): Observable<string> {
@@ -36,9 +41,14 @@ export class PostLoginRedirectService {
       return of(explicitUrl);
     }
 
-    return this.agencyMemberApi.getProfile().pipe(
-      map(() => AGENCY_MANAGEMENT_ROOT),
-      catchError(() => of(DEFAULT_POST_LOGIN_URL)),
+    return this.adminApi.getAccess().pipe(
+      map(() => ADMIN_ROOT),
+      catchError(() =>
+        this.agencyMemberApi.getProfile().pipe(
+          map(() => AGENCY_MANAGEMENT_ROOT),
+          catchError(() => of(DEFAULT_POST_LOGIN_URL)),
+        ),
+      ),
     );
   }
 }

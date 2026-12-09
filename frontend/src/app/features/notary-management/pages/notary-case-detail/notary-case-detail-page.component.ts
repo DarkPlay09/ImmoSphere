@@ -1,16 +1,19 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
 
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-import { map } from 'rxjs';
+import { combineLatest, distinctUntilChanged, finalize, map, of, startWith, Subject, switchMap } from 'rxjs';
+import { NotaryCasesService } from '../../data-access/notary-cases.service';
 
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
 
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
+
+import { ModalComponent } from '../../../../shared/ui/modal/modal.component';
 
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 
@@ -49,6 +52,7 @@ import {
   selector: 'app-notary-case-detail-page',
 
   standalone: true,
+  providers: [NotaryCasesService],
 
   imports: [
     RouterLink,
@@ -56,6 +60,7 @@ import {
     EmptyStateComponent,
     LoadingStateComponent,
     AlertComponent,
+    ModalComponent,
     ActionButtonComponent,
     PebBadgeComponent,
     NotaryCaseInformationComponent,
@@ -70,6 +75,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotaryCaseDetailPageComponent {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly route = inject(ActivatedRoute);
 
   private readonly translate = inject(TranslateService);
@@ -152,9 +158,11 @@ export class NotaryCaseDetailPageComponent {
   // ÉTAT DU DOSSIER
   // ==========================================
 
-  readonly state = input<NotaryCaseDetailState>({
-    status: 'unavailable',
-  });
+  private readonly caseService = inject(NotaryCasesService);
+  private readonly reload = new Subject<void>();
+  readonly state = toSignal(combineLatest([this.route.queryParamMap.pipe(map(params => params.get('case')?.trim() || null), distinctUntilChanged()), this.reload.pipe(startWith(undefined))]).pipe(
+      switchMap(([id]) => this.isPreview ? of<NotaryCaseDetailState>({ status: 'unavailable' }) : this.caseService.getCase(id)),
+    ), { initialValue: { status: 'unavailable' } as NotaryCaseDetailState });
 
   readonly effectiveState = computed(() =>
     resolveNotaryCaseDetailState(
@@ -228,9 +236,8 @@ export class NotaryCaseDetailPageComponent {
   // NOUVELLE TENTATIVE DE CHARGEMENT
   // ==========================================
 
-  readonly retryAvailable = input(false);
+  readonly retryAvailable = computed(() => !this.isPreview);
 
-  readonly retryRequested = output<string>();
 
   retry(): void {
     const caseId = this.caseId();
@@ -245,20 +252,74 @@ export class NotaryCaseDetailPageComponent {
       return;
     }
 
-    this.retryRequested.emit(caseId);
+    this.reload.next();
   }
 
   // ==========================================
   // ACTIONS SUR LES DOCUMENTS
   // ==========================================
 
-  readonly documentDownloadsAvailable = input(false);
+  readonly documentDownloadsAvailable = computed(() => !this.isPreview && this.isLoaded());
+  readonly downloadError = this.caseService.downloadError;
 
-  readonly documentEmailAvailable = input(false);
+  readonly emailKeys = `${this.keys}.documents.email`;
+  readonly emailCommand = signal<NotaryCaseDocumentCommand | null>(null);
+  readonly emailRecipients = signal<readonly string[]>([]);
+  readonly emailSubject = signal('');
+  readonly emailMessage = signal('');
+  readonly emailPending = signal(false);
+  readonly emailError = signal(false);
+  readonly emailSuccessCase = signal<string | null>(null);
 
-  readonly documentActionPending = input(false);
+  readonly availableRecipients = computed(() => {
+    const parties = this.caseData()?.parties;
+    return ([ 'client', 'owner', 'agency' ] as const).flatMap(id => {
+      const party = parties?.[id];
+      return party?.email?.trim() ? [{ id, name: party.name, email: party.email }] : [];
+    });
+  });
+  readonly documentEmailAvailable = computed(() => !this.isPreview && this.isLoaded()
+    && this.availableRecipients().length > 0);
+  readonly documentActionPending = computed(() => this.caseService.downloadPending() || this.emailPending());
+  readonly emailOpen = computed(() => this.emailCommand() !== null
+    && this.emailCommand()?.caseId === this.caseId() && this.isLoaded() && this.selectedTab() === 'documents');
+  readonly emailDocuments = computed(() => (this.caseData()?.documents ?? [])
+    .filter(document => this.emailCommand()?.documentIds.includes(document.id)));
+  readonly canSendEmail = computed(() => this.emailOpen() && !this.emailPending()
+    && this.emailDocuments().length > 0 && this.emailDocuments().length <= 20
+    && this.emailDocuments().length === this.emailCommand()?.documentIds.length
+    && this.emailRecipients().length > 0
+    && this.emailRecipients().every(id => this.availableRecipients().some(party => party.id === id))
+    && !!this.emailSubject().trim() && this.emailSubject().length <= 200
+    && !!this.emailMessage().trim() && this.emailMessage().length <= 10000);
 
-  readonly documentActionRequested = output<NotaryCaseDocumentCommand>();
+  toggleRecipient(id: string, checked: boolean): void {
+    if (this.emailPending()) return;
+    this.emailRecipients.update(current => checked ? [...new Set([...current, id])] : current.filter(item => item !== id));
+  }
+
+  closeEmail(): void {
+    if (!this.emailPending()) this.emailCommand.set(null);
+  }
+
+  sendEmail(): void {
+    const command = this.emailCommand();
+    if (!command || !this.canSendEmail()) return;
+    this.emailPending.set(true);
+    this.emailError.set(false);
+    this.caseService.sendDocuments(command.caseId, command.documentIds, this.emailRecipients(),
+      this.emailSubject(), this.emailMessage()).pipe(
+      takeUntilDestroyed(this.destroyRef),
+      finalize(() => this.emailPending.set(false)),
+    ).subscribe({
+      next: () => {
+        this.emailSuccessCase.set(command.caseId);
+        this.emailCommand.set(null);
+      },
+      error: () => this.emailError.set(true),
+    });
+  }
+
 
   forwardDocumentAction(command: NotaryCaseDocumentCommand): void {
     if (
@@ -288,6 +349,16 @@ export class NotaryCaseDetailPageComponent {
       return;
     }
 
-    this.documentActionRequested.emit(command);
+    if (command.action === 'download') {
+      this.caseService.download(command.caseId, command.documentIds);
+      return;
+    }
+
+    this.emailRecipients.set([]);
+    this.emailSubject.set('');
+    this.emailMessage.set('');
+    this.emailError.set(false);
+    this.emailSuccessCase.set(null);
+    this.emailCommand.set(command);
   }
 }

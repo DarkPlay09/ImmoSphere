@@ -251,6 +251,12 @@
         }
 
         @case ('documents') {
+          @if (!isPreview && emailSuccessCase() && emailSuccessCase() === caseId()) {
+            <app-alert [titleKey]="emailKeys + '.success'" tone="success" />
+          }
+          @if (downloadError()) {
+            <app-alert [titleKey]="'notaryManagement.cases.downloadError'" tone="danger" />
+          }
           <app-notary-case-documents
             [caseData]="caseData()"
             [preview]="isPreview"
@@ -274,3 +280,48 @@
     }
   </section>
 </div>
+
+<app-modal
+  [open]="emailOpen()"
+  [titleKey]="emailKeys + '.title'"
+  [closeDisabled]="emailPending()"
+  (closeRequested)="closeEmail()"
+>
+  <div class="case-email">
+    <strong>{{ emailKeys + '.documents' | translate }}</strong>
+    <ul>
+      @for (document of emailDocuments(); track document.id) {
+        <li>{{ document.name }}</li>
+      }
+    </ul>
+    <fieldset [disabled]="emailPending()">
+      <legend>{{ emailKeys + '.recipients' | translate }}</legend>
+      @for (party of availableRecipients(); track party.id) {
+        <label class="case-email__recipient">
+          <input #recipient type="checkbox" [checked]="emailRecipients().includes(party.id)"
+                 (change)="toggleRecipient(party.id, recipient.checked)" />
+          <span>{{ keys + '.parties.' + party.id | translate }} — {{ party.name }} ({{ party.email }})</span>
+        </label>
+      }
+    </fieldset>
+    <label>
+      {{ emailKeys + '.subject' | translate }}
+      <input #subject type="text" maxlength="200" required [disabled]="emailPending()"
+             [value]="emailSubject()" (input)="emailSubject.set(subject.value)" />
+    </label>
+    <label>
+      {{ emailKeys + '.message' | translate }}
+      <textarea #message rows="5" maxlength="10000" required [disabled]="emailPending()"
+                [value]="emailMessage()" (input)="emailMessage.set(message.value)"></textarea>
+    </label>
+    @if (emailError()) {
+      <app-alert [titleKey]="emailKeys + '.error'" tone="danger" />
+    }
+  </div>
+  <div modal-footer class="case-email__actions">
+    <app-action-button [labelKey]="emailKeys + '.cancel'" variant="secondary"
+                       [disabled]="emailPending()" (actionRequested)="closeEmail()" />
+    <app-action-button [labelKey]="emailKeys + '.send'" [loading]="emailPending()"
+                       [disabled]="!canSendEmail()" (actionRequested)="sendEmail()" />
+  </div>
+</app-modal>

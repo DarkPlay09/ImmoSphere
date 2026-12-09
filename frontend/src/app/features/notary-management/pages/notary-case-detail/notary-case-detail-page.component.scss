@@ -640,3 +640,25 @@ a:focus-visible {
 
   box-shadow: none;
 }
+
+.case-email {
+  display: grid;
+  gap: 16px;
+
+  ul { margin: 0; padding-inline-start: 24px; }
+  fieldset { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { font-weight: 600; margin-bottom: 8px; }
+  label { display: grid; gap: 6px; }
+  .case-email__recipient { display: flex; align-items: flex-start; overflow-wrap: anywhere; }
+  input:not([type='checkbox']), textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #c9c4ce;
+    border-radius: 6px;
+    font: inherit;
+  }
+  textarea { resize: vertical; }
+}
+
+.case-email__actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }

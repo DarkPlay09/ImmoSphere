@@ -1,0 +1,235 @@
+<div class="admin-listings">
+  <header class="admin-listings__header">
+    <h1>{{ 'admin.reportedListings.title' | translate }}</h1>
+    <p>{{ 'admin.reportedListings.subtitle' | translate }}</p>
+  </header>
+
+  <section class="admin-listings__controls" [attr.aria-label]="'admin.reportedListings.filtersLabel' | translate">
+    <div class="admin-listings__search-box">
+      <img src="icons/admin/search.svg" alt="" width="15" height="15" aria-hidden="true" />
+      <label class="admin-listings__sr-only" for="admin-listings-search">
+        {{ 'admin.reportedListings.searchLabel' | translate }}
+      </label>
+      <input
+        id="admin-listings-search"
+        type="search"
+        class="admin-listings__search-input"
+        [value]="queryText()"
+        [placeholder]="'admin.reportedListings.searchPlaceholder' | translate"
+        (input)="onSearchInput($event)"
+      />
+    </div>
+
+    <div class="admin-listings__tabs" role="tablist" [attr.aria-label]="'admin.reportedListings.statusTabsLabel' | translate">
+      <button
+        type="button"
+        role="tab"
+        class="admin-listings__tab"
+        [class.admin-listings__tab--active]="filters().statut === 'a_examiner'"
+        [attr.aria-selected]="filters().statut === 'a_examiner'"
+        (click)="setTab('a_examiner')"
+      >
+        <span>{{ 'admin.reportedListings.tabs.a_examiner' | translate }}</span>
+        <span
+          class="admin-listings__tab-count"
+          [class.admin-listings__tab-count--active]="filters().statut === 'a_examiner'"
+        >
+          {{ counters().aExaminer }}
+        </span>
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        class="admin-listings__tab"
+        [class.admin-listings__tab--active]="filters().statut === 'retirees'"
+        [attr.aria-selected]="filters().statut === 'retirees'"
+        (click)="setTab('retirees')"
+      >
+        <span>{{ 'admin.reportedListings.tabs.retirees' | translate }}</span>
+        <span
+          class="admin-listings__tab-count"
+          [class.admin-listings__tab-count--active]="filters().statut === 'retirees'"
+        >
+          {{ counters().retirees }}
+        </span>
+      </button>
+    </div>
+  </section>
+
+  @if (announcement(); as notice) {
+    <app-alert
+      [titleKey]="notice.key"
+      [titleParams]="notice.params"
+      tone="success"
+      [dismissible]="true"
+      (dismissed)="announcement.set(null)"
+    />
+  }
+
+  <section class="admin-listings__table-card" aria-live="polite" [attr.aria-busy]="loading()">
+    @if (loading()) {
+      <app-loading-state labelKey="admin.reportedListings.loading" [compact]="true" />
+    } @else if (errorKey(); as key) {
+      <div class="admin-listings__error">
+        <app-alert [titleKey]="key" tone="danger" />
+        <button type="button" class="admin-listings__retry-btn" (click)="retry()">
+          {{ 'admin.actions.retry' | translate }}
+        </button>
+      </div>
+    } @else if (listings().length === 0) {
+      <app-empty-state
+        [titleKey]="
+          filters().query.length > 0
+            ? 'admin.reportedListings.empty.searchTitle'
+            : 'admin.reportedListings.empty.title'
+        "
+        [descriptionKey]="
+          filters().query.length > 0
+            ? 'admin.reportedListings.empty.searchDescription'
+            : 'admin.reportedListings.empty.description'
+        "
+        [compact]="true"
+      />
+    } @else {
+      <div
+        class="admin-listings__scroll"
+        role="region"
+        tabindex="0"
+        [attr.aria-label]="'admin.reportedListings.tableLabel' | translate"
+      >
+        <table class="admin-listings__table">
+          <caption class="admin-listings__sr-only">{{ 'admin.reportedListings.tableLabel' | translate }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'admin.reportedListings.columns.listing' | translate }}</th>
+              <th scope="col" class="admin-listings__th--center">{{ 'admin.reportedListings.columns.advertiser' | translate }}</th>
+              <th scope="col" class="admin-listings__th--center">{{ 'admin.reportedListings.columns.reason' | translate }}</th>
+              <th scope="col" class="admin-listings__th--center">{{ 'admin.reportedListings.columns.reports' | translate }}</th>
+              <th scope="col">{{ 'admin.reportedListings.columns.lastReport' | translate }}</th>
+              <th scope="col" class="admin-listings__th--center">{{ 'admin.reportedListings.columns.status' | translate }}</th>
+              <th scope="col" class="admin-listings__th--end">{{ 'admin.reportedListings.columns.actions' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of listings(); track item.bienId) {
+              <tr class="admin-listings__row">
+                <th scope="row" class="admin-listings__cell admin-listings__cell--listing">
+                  <div class="admin-listings__listing">
+                    <div class="admin-listings__thumb-wrap">
+                      @if (item.imageUrl) {
+                        <img [src]="item.imageUrl" [alt]="item.titre" class="admin-listings__thumb" />
+                      } @else {
+                        <img src="icons/admin/building.svg" alt="" width="20" height="20" aria-hidden="true" />
+                      }
+                    </div>
+                    <div class="admin-listings__listing-text">
+                      <span class="admin-listings__title">{{ item.titre }}</span>
+                      <div class="admin-listings__meta-line">
+                        @if (locationText(item); as loc) {
+                          <span class="admin-listings__loc">
+                            <img src="icons/admin/pin.svg" alt="" width="8" height="10" aria-hidden="true" />
+                            <span>{{ loc }}</span>
+                          </span>
+                        }
+                        <span class="admin-listings__ref">{{ item.reference }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </th>
+
+                <td class="admin-listings__cell admin-listings__cell--center">
+                  <div class="admin-listings__advertiser">
+                    <span class="admin-listings__advertiser-name">{{ item.annonceurNom }}</span>
+                    <span
+                      class="admin-listings__advertiser-badge"
+                      [class.admin-listings__advertiser-badge--agency]="item.typeAnnonceur === 'agence'"
+                    >
+                      {{ 'admin.reportedListings.advertiserTypes.' + item.typeAnnonceur | translate }}
+                    </span>
+                  </div>
+                </td>
+
+                <td class="admin-listings__cell admin-listings__cell--center">
+                  <span class="admin-listings__reason-pill">
+                    <img src="icons/admin/reason-info.svg" alt="" width="12" height="12" aria-hidden="true" />
+                    <span>{{ reasonKey(item.motifPrincipal) | translate }}</span>
+                  </span>
+                </td>
+
+                <td class="admin-listings__cell admin-listings__cell--center">
+                  <span
+                    class="admin-listings__count-pill"
+                    [class.admin-listings__count-pill--high]="item.priorite === 'haute'"
+                  >
+                    <img
+                      [src]="item.priorite === 'haute' ? 'icons/admin/flag-danger.svg' : 'icons/admin/flag-dark.svg'"
+                      alt=""
+                      width="9"
+                      height="10"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {{
+                        (item.nombreSignalements === 1
+                          ? 'admin.moderation.reportsCountSingle'
+                          : 'admin.moderation.reportsCountPlural')
+                          | translate : { count: item.nombreSignalements }
+                      }}
+                    </span>
+                  </span>
+                </td>
+
+                <td class="admin-listings__cell admin-listings__cell--date">
+                  {{ dateTime(item.dernierSignalementUtc) }}
+                </td>
+
+                <td class="admin-listings__cell admin-listings__cell--center">
+                  <span
+                    class="admin-listings__status-pill"
+                    [class.admin-listings__status-pill--removed]="item.statut === 'retiree'"
+                  >
+                    <span class="admin-listings__status-dot" aria-hidden="true"></span>
+                    <span>{{ 'admin.reportedListings.statuses.' + item.statut | translate }}</span>
+                  </span>
+                </td>
+
+                <td class="admin-listings__cell admin-listings__cell--actions">
+                  <button
+                    type="button"
+                    class="admin-listings__examine-btn"
+                    (click)="openListing(item.bienId)"
+                  >
+                    <img src="icons/admin/view.svg" alt="" width="15" height="10" aria-hidden="true" />
+                    <span>{{ 'admin.reportedListings.actions.examine' | translate }}</span>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (pageData().totalPages > 1) {
+        <div class="admin-listings__pagination">
+          <app-pagination
+            [page]="pageData().page"
+            [pageSize]="pageData().pageSize"
+            [totalItems]="pageData().totalCount"
+            [pageSizeOptions]="[10, 20, 50]"
+            [loading]="loading()"
+            (paginationChange)="onPaginationChange($event)"
+          />
+        </div>
+      }
+    }
+  </section>
+</div>
+
+@if (selectedBienId(); as bienId) {
+  <app-admin-listing-detail-dialog
+    [bienId]="bienId"
+    (closed)="closeListing()"
+    (removed)="onListingRemoved($event)"
+  />
+}
