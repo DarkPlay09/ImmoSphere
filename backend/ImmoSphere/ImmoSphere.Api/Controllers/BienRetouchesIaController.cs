@@ -2,7 +2,9 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Text.Json;
 using ImmoSphere.Api.Dtos.Biens;
+using ImmoSphere.Api.Errors;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Services.Interfaces;
 using ImmoSphere.Infrastructure.Cloudinary;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -16,7 +18,9 @@ namespace ImmoSphere.Api.Controllers;
 [Route("api/biens/{bienId:int:min(1)}/brouillon/photos/{photoId:int:min(1)}/retouches-ia")]
 [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public sealed class BienRetouchesIaController(RetouchePhotoIaService service) : ControllerBase
+public sealed class BienRetouchesIaController(
+    RetouchePhotoIaService service,
+    IVerificationAccesPremiumService accesPremium) : ControllerBase
 {
     private const string SuiviRoute = "SuiviRetouchePhotoIa";
     private const string ApercuRoute = "ApercuRetouchePhotoIa";
@@ -76,6 +80,13 @@ public sealed class BienRetouchesIaController(RetouchePhotoIaService service) : 
         if (string.IsNullOrWhiteSpace(identity))
         {
             return Unauthorized(new { code = "authentication_required", message = "Session invalide." });
+        }
+
+        if (!await accesPremium.PeutModifierLesImagesParIaAsync(identity, cancellationToken))
+        {
+            return StatusCode(StatusCodes.Status403Forbidden, new ApiError(
+                ApiErrorCodes.PremiumRequired,
+                "Un abonnement Premium actif est requis pour modifier les photos par IA."));
         }
 
         try

@@ -66,4 +66,6 @@ public static class ApiErrorCodes
     public const string SubscriptionAlreadyActive = "SUBSCRIPTION_ALREADY_ACTIVE";
     public const string SubscriptionChanged = "SUBSCRIPTION_CHANGED";
     public const string PaymentDeclined = "PAYMENT_DECLINED";
+    public const string PremiumRequired = "PREMIUM_REQUIRED";
+    public const string PersonalSubscriptionOnly = "PERSONAL_SUBSCRIPTION_ONLY";
 }
