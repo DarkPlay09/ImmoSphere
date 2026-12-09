@@ -3256,6 +3256,278 @@
         "errorTitle": "Die Anfrage konnte nicht bearbeitet werden"
       }
     },
+    "clients": {
+      "description": "Sehen Sie die Ihrer Kanzlei zugeordneten Mandanten ein und greifen Sie unter Einhaltung der Berufsethik auf deren Immobilienakten zu.",
+      "unavailableTitle": "Daten nicht verfügbar",
+      "unavailableDescription": "Mandanten werden angezeigt, sobald der Dienst verfügbar ist.",
+      "errorTitle": "Mandanten konnten nicht geladen werden",
+      "stats": {
+        "associatedClients": "Zugeordnete Mandanten",
+        "associatedClientsDescription": "aktiv",
+        "accessibleCases": "Zugängliche Akten",
+        "accessibleCasesDescription": "laufende Akten",
+        "pendingRequests": "Offene Anfragen",
+        "pendingRequestsDescription": "zu prüfen"
+      },
+      "search": {
+        "placeholder": "Mandanten nach Name, E-Mail oder Gemeinde suchen...",
+        "label": "Mandanten suchen",
+        "reset": "Filter zurücksetzen"
+      },
+      "sort": {
+        "label": "Sortieren nach:",
+        "recent": "Neueste Zuordnung",
+        "oldest": "Älteste Zuordnung",
+        "nameAscending": "Name (A-Z)",
+        "nameDescending": "Name (Z-A)"
+      },
+      "table": {
+        "title": "Liste der zugeordneten Mandanten",
+        "client": "Mandant",
+        "contact": "Kontaktdaten",
+        "cases": "Zugeordnete Akten",
+        "associatedAt": "Zuordnungsdatum",
+        "actions": "Aktionen",
+        "caseCountSingle": "{{count}} zugeordnete Akte",
+        "caseCountMultiple": "{{count}} zugeordnete Akten",
+        "viewClient": "Mandant ansehen"
+      },
+      "empty": {
+        "title": "Keine zugeordneten Mandanten",
+        "description": "Ihrer Kanzlei sind derzeit keine Mandanten zugeordnet.",
+        "noResults": "Keine passenden Mandanten",
+        "noResultsDescription": "Ändern Sie Ihre Suchkriterien."
+      },
+      "pagination": {
+        "summary": "Anzeige von {{first}} bis {{last}} von {{total}} zugeordneten Mandanten"
+      },
+      "detail": {
+        "title": "Mandantenprofil",
+        "back": "Zurück zur Mandantenliste",
+        "unavailableTitle": "Daten nicht verfügbar",
+        "unavailableDescription": "Die Informationen werden angezeigt, sobald der Dienst verfügbar ist.",
+        "errorTitle": "Das Mandantenprofil konnte nicht geladen werden",
+        "associationConfirmed": "Zuordnung bestätigt am {{date}}",
+        "email": "E-Mail-Adresse",
+        "phone": "Mobiltelefon",
+        "address": "Offizieller Wohnsitz",
+        "openCurrentCase": "Aktuelle Akte öffnen",
+        "contactEmail": "Per E-Mail kontaktieren",
+        "cases": {
+          "title": "Zugeordnete Immobilienakten",
+          "description": "Sehen Sie die Akten ein, für die Ihre notarielle Zuordnung offiziell angenommen und bestätigt wurde.",
+          "legalReference": "Rechtliche Ref.: Akte {{reference}}",
+          "reference": "Akte Nr. {{reference}}",
+          "accepted": "Notarielle Zuordnung angenommen",
+          "received": "Erhalten am {{date}}",
+          "validated": "Bestätigt am {{date}}",
+          "empty": "Keine zugänglichen Immobilienakten"
+        },
+        "property": {
+          "floor": "Etage {{floor}} von {{total}}",
+          "area": "{{value}} m² Wohnfläche",
+          "bedrooms": "Schlafzimmer: {{value}}",
+          "terrace": "Terrasse: {{value}} m²",
+          "cadastralIncome": "Netto-Katastereinkommen: {{value}}",
+          "agency": "Immobilienagentur",
+          "contactAgency": "Agentur kontaktieren"
+        },
+        "documents": {
+          "title": "Verfügbare Nachweise in dieser Akte",
+          "downloadAll": "Alle Dokumente herunterladen",
+          "download": "{{name}} herunterladen",
+          "addNote": "Eine notarielle Notiz zur Akte hinzufügen",
+          "empty": "Keine Nachweise verfügbar"
+        }
+      }
+    },
+    "cases": {
+      "description": "Sehen Sie die Immobilienakten Ihrer Mandanten ein und greifen Sie auf vertrauliche Dokumente zu bestätigten Mandaten zu.",
+      "unavailableTitle": "Daten nicht verfügbar",
+      "unavailableDescription": "Akten werden angezeigt, sobald der Dienst verfügbar ist.",
+      "errorTitle": "Akten konnten nicht geladen werden",
+      "retry": "Erneut versuchen",
+      "stats": {
+        "accessibleCases": "Zugängliche Akten",
+        "associatedClients": "Zugeordnete Mandanten",
+        "availableDocuments": "Verfügbare Dokumente"
+      },
+      "search": {
+        "placeholder": "Nach Referenz, Mandantenname oder Gemeinde suchen...",
+        "label": "Eine Akte suchen",
+        "reset": "Filter zurücksetzen"
+      },
+      "transaction": {
+        "label": "Transaktion:",
+        "all": "Alle",
+        "purchase": "Kauf",
+        "rental": "Miete",
+        "other": "Sonstige"
+      },
+      "documentFilter": {
+        "label": "Dokumente:",
+        "all": "Alle",
+        "available": "Mit Dokumenten",
+        "empty": "Ohne Dokumente"
+      },
+      "sort": {
+        "label": "Sortieren nach:",
+        "recent": "Neueste",
+        "oldest": "Älteste",
+        "reference-asc": "Referenz (A-Z)",
+        "reference-desc": "Referenz (Z-A)"
+      },
+      "table": {
+        "title": "Liste der Immobilienakten",
+        "reference": "Akte",
+        "client": "Mandant",
+        "property": "Immobilie",
+        "transaction": "Transaktion",
+        "documents": "Dokumente",
+        "actions": "Aktionen",
+        "documentSingle": "{{count}} Datei",
+        "documentMultiple": "{{count}} Dateien",
+        "noDocuments": "Keine Dokumente",
+        "open": "Öffnen"
+      },
+      "empty": {
+        "title": "Keine zugänglichen Akten",
+        "description": "Ihrer Kanzlei sind derzeit keine Immobilienakten zugeordnet.",
+        "noResults": "Keine passenden Akten",
+        "noResultsDescription": "Ändern Sie Ihre Suchkriterien oder Filter."
+      },
+      "pagination": {
+        "summary": "Anzeige von {{first}} bis {{last}} von {{total}} Akten"
+      },
+      "detail": {
+        "title": "Akte {{reference}}",
+        "breadcrumb": "Navigationspfad der Akte",
+        "back": "Zurück zu den Akten",
+        "unavailableTitle": "Daten nicht verfügbar",
+        "unavailableDescription": "Die Akteninformationen werden angezeigt, sobald der Dienst verfügbar ist.",
+        "missingIdentifier": "Wählen Sie eine Akte aus der Liste der zugänglichen Akten aus.",
+        "errorTitle": "Die Akte konnte nicht geladen werden",
+        "sectionUnavailable": "Dieser Abschnitt ist noch nicht verfügbar.",
+        "summary": {
+          "title": "Zusammenfassung der Immobilienakte",
+          "accepted": "Zuordnung angenommen",
+          "client": "Mandant:",
+          "floor": "Etage {{floor}}",
+          "agreementDate": "Angestrebtes Vertragsdatum",
+          "documentSingle": "{{count}} verfügbares Dokument",
+          "documentMultiple": "{{count}} verfügbare Dokumente",
+          "documentsUnavailable": "Dokumente: —"
+        },
+        "tabs": {
+          "label": "Aktenabschnitte",
+          "information": "Immobilieninformationen",
+          "parties": "Beteiligte Parteien",
+          "documents": "Dokumente"
+        },
+        "information": {
+          "generalTitle": "Allgemeine Informationen",
+          "features": {
+            "propertyType": "Immobilientyp",
+            "actNature": "Art der Urkunde",
+            "price": "Vereinbarter Preis",
+            "livingArea": "Wohnfläche",
+            "bedrooms": "Schlafzimmer",
+            "bathrooms": "Sanitäreinrichtungen",
+            "floor": "Ebene & Etage",
+            "terrace": "Private Terrasse",
+            "constructionYear": "Baujahr",
+            "availability": "Verfügbarkeit",
+            "parking": "Parkmöglichkeiten",
+            "condition": "Zustand der Immobilie"
+          },
+          "values": {
+            "text": "{{value}}",
+            "area": "{{value}} m²",
+            "bedroomSingle": "{{value}} Schlafzimmer",
+            "bedroomMultiple": "{{value}} Schlafzimmer",
+            "bathrooms": "{{bathrooms}} Bad/Bäder + {{toilets}} WC",
+            "floor": "Etage {{floor}} / {{total}}"
+          },
+          "description": {
+            "title": "Beschreibung der Immobilie",
+            "publicListing": "Öffentliches ImmoSphere-Inserat ansehen",
+            "equipmentUnavailable": "Ausstattung: Daten nicht verfügbar",
+            "noEquipment": "Keine Ausstattung angegeben"
+          },
+          "legal": {
+            "title": "Notarielle Akte",
+            "reference": "Interne Referenz",
+            "openedAt": "Eröffnung der Akte",
+            "actingNotary": "Beurkundender Notar",
+            "partnerAgency": "Partner-Immobilienagentur",
+            "agent": "Ansprechpartner: {{name}}",
+            "status": "Status",
+            "openDocuments": "Dokumente aufrufen",
+            "progress": "Fortschritt der Beurkundung",
+            "progressUnavailable": "Fortschritt nicht verfügbar",
+            "nextStep": "Nächster Schritt: {{step}}"
+          }
+        },
+        "parties": {
+          "title": "Beteiligte Parteien der Akte",
+          "description": "Sehen Sie die Kontaktdaten der Personen sowie der für diese Transaktion beauftragten Rechts- und Immobilienfachleute ein.",
+          "unavailable": "Daten nicht verfügbar",
+          "empty": "Für diese Akte sind keine Parteien angegeben.",
+          "client": "Mandant",
+          "owner": "Eigentümer",
+          "agency": "Partner-Immobilienagentur",
+          "clientBuyer": "Mandant · Hauptkäufer",
+          "ownerSeller": "Eigentümer · Verkäufer",
+          "mandant": "Ihr Mandant",
+          "sellerParty": "Übertragende Partei",
+          "verified": "Nationalregister überprüft",
+          "represented": "Durch ein Notariat vertreten",
+          "ipi": "IPI-zugelassener Makler Nr. {{number}}",
+          "email": "E-Mail:",
+          "phone": "Telefon:",
+          "directPhone": "Direktwahl:",
+          "address": "Gesetzlicher Wohnsitz:",
+          "language": "Rechtssprache:",
+          "sellerNotary": "Notar des Eigentümers:",
+          "coordination": "Koordination:",
+          "mandate": "Auftrag:",
+          "exclusiveMandate": "Exklusivauftrag:",
+          "agencyAddress": "Agentursitz:",
+          "viewClient": "Mandantenprofil ansehen",
+          "viewAgency": "Agentur ansehen",
+          "contact": "Per E-Mail kontaktieren"
+        },
+        "documents": {
+          "title": "Dokumente der Akte",
+          "description": "Sehen Sie die zu dieser Akte gehörenden Nachweise und Bescheinigungen ein, wählen Sie diese aus und laden Sie sie herunter.",
+          "sendEmail": "Per E-Mail senden",
+          "download": "Herunterladen",
+          "downloadOne": "{{name}} herunterladen",
+          "selectAll": "Alle Dokumente auswählen",
+          "selectOne": "{{name}} auswählen",
+          "selection": "Ausgewählte Dokumente: {{count}}",
+          "unavailable": "Daten nicht verfügbar",
+          "unavailableDescription": "Dokumente werden angezeigt, sobald der Dienst verfügbar ist.",
+          "empty": "Keine Dokumente verfügbar",
+          "emptyDescription": "Dieser Akte sind keine Nachweise zugeordnet.",
+          "table": {
+            "document": "Dokument",
+            "type": "Typ",
+            "addedAt": "Hinzugefügt am",
+            "formatSize": "Format / Größe",
+            "actions": "Aktionen"
+          },
+          "categories": {
+            "energy": "Energie",
+            "technical": "Technisch",
+            "plan": "Plan",
+            "administrative": "Administrativ",
+            "legal": "Rechtlich",
+            "other": "Sonstige"
+          }
+        }
+      }
+    },
     "accessDenied": {
       "title": "Zugriff verweigert",
       "forbidden": "Sie verfügen nicht über die erforderlichen Berechtigungen für den Notarbereich.",

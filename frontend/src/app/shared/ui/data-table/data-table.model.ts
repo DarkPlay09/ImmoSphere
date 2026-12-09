@@ -34,6 +34,8 @@ export interface DataTableColumn<T> {
 
   value?: (row: T) => string | number | null | undefined;
 
+  headerTemplate?: TemplateRef<unknown> | null;
+
   template?: TemplateRef<DataTableCellContext<T>> | null;
 }
 

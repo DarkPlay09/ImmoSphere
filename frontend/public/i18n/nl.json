@@ -3256,6 +3256,278 @@
         "errorTitle": "De aanvraag kan niet worden verwerkt"
       }
     },
+    "clients": {
+      "description": "Bekijk de cliënten die aan uw kantoor zijn gekoppeld en raadpleeg hun vastgoeddossiers met inachtneming van de beroepsethiek.",
+      "unavailableTitle": "Gegevens niet beschikbaar",
+      "unavailableDescription": "Cliënten worden weergegeven zodra de dienst beschikbaar is.",
+      "errorTitle": "Cliënten kunnen niet worden geladen",
+      "stats": {
+        "associatedClients": "Gekoppelde cliënten",
+        "associatedClientsDescription": "actief",
+        "accessibleCases": "Toegankelijke dossiers",
+        "accessibleCasesDescription": "lopende dossiers",
+        "pendingRequests": "Openstaande aanvragen",
+        "pendingRequestsDescription": "te beoordelen"
+      },
+      "search": {
+        "placeholder": "Zoek een cliënt op naam, e-mail of gemeente...",
+        "label": "Een cliënt zoeken",
+        "reset": "Filters wissen"
+      },
+      "sort": {
+        "label": "Sorteren op:",
+        "recent": "Recentste koppeling",
+        "oldest": "Oudste koppeling",
+        "nameAscending": "Naam (A-Z)",
+        "nameDescending": "Naam (Z-A)"
+      },
+      "table": {
+        "title": "Lijst met gekoppelde cliënten",
+        "client": "Cliënt",
+        "contact": "Contactgegevens",
+        "cases": "Gekoppelde dossiers",
+        "associatedAt": "Datum van koppeling",
+        "actions": "Acties",
+        "caseCountSingle": "{{count}} gekoppeld dossier",
+        "caseCountMultiple": "{{count}} gekoppelde dossiers",
+        "viewClient": "Cliënt bekijken"
+      },
+      "empty": {
+        "title": "Geen gekoppelde cliënten",
+        "description": "Er zijn momenteel geen cliënten aan uw kantoor gekoppeld.",
+        "noResults": "Geen overeenkomende cliënten",
+        "noResultsDescription": "Wijzig uw zoekcriteria."
+      },
+      "pagination": {
+        "summary": "Weergave van {{first}} tot {{last}} van {{total}} gekoppelde cliënten"
+      },
+      "detail": {
+        "title": "Cliëntfiche",
+        "back": "Terug naar de cliëntenlijst",
+        "unavailableTitle": "Gegevens niet beschikbaar",
+        "unavailableDescription": "Informatie wordt weergegeven zodra de dienst beschikbaar is.",
+        "errorTitle": "De cliëntfiche kan niet worden geladen",
+        "associationConfirmed": "Koppeling bevestigd op {{date}}",
+        "email": "E-mailadres",
+        "phone": "Mobiele telefoon",
+        "address": "Officiële woonplaats",
+        "openCurrentCase": "Huidig dossier openen",
+        "contactEmail": "Contact opnemen via e-mail",
+        "cases": {
+          "title": "Gekoppelde vastgoeddossiers",
+          "description": "Bekijk de dossiers waarvoor uw notariële koppeling formeel werd aanvaard en gevalideerd.",
+          "legalReference": "Juridische ref.: Dossier {{reference}}",
+          "reference": "Dossier nr. {{reference}}",
+          "accepted": "Notariële koppeling aanvaard",
+          "received": "Ontvangen op {{date}}",
+          "validated": "Gevalideerd op {{date}}",
+          "empty": "Geen toegankelijke vastgoeddossiers"
+        },
+        "property": {
+          "floor": "Verdieping {{floor}} van {{total}}",
+          "area": "{{value}} m² woonoppervlakte",
+          "bedrooms": "Slaapkamers: {{value}}",
+          "terrace": "Terras: {{value}} m²",
+          "cadastralIncome": "Netto kadastraal inkomen: {{value}}",
+          "agency": "Vastgoedkantoor",
+          "contactAgency": "Contact opnemen met het kantoor"
+        },
+        "documents": {
+          "title": "Beschikbare bewijsstukken in dit dossier",
+          "downloadAll": "Alle documenten downloaden",
+          "download": "{{name}} downloaden",
+          "addNote": "Een notariële notitie toevoegen",
+          "empty": "Geen bewijsstukken beschikbaar"
+        }
+      }
+    },
+    "cases": {
+      "description": "Bekijk de vastgoeddossiers van uw cliënten en raadpleeg vertrouwelijke documenten die aan gevalideerde mandaten zijn gekoppeld.",
+      "unavailableTitle": "Gegevens niet beschikbaar",
+      "unavailableDescription": "Dossiers worden weergegeven zodra de dienst beschikbaar is.",
+      "errorTitle": "Dossiers kunnen niet worden geladen",
+      "retry": "Opnieuw proberen",
+      "stats": {
+        "accessibleCases": "Toegankelijke dossiers",
+        "associatedClients": "Gekoppelde cliënten",
+        "availableDocuments": "Beschikbare documenten"
+      },
+      "search": {
+        "placeholder": "Zoek op referentie, cliëntnaam of gemeente...",
+        "label": "Een dossier zoeken",
+        "reset": "Filters wissen"
+      },
+      "transaction": {
+        "label": "Transactie:",
+        "all": "Alle",
+        "purchase": "Aankoop",
+        "rental": "Huur",
+        "other": "Andere"
+      },
+      "documentFilter": {
+        "label": "Documenten:",
+        "all": "Alle",
+        "available": "Met documenten",
+        "empty": "Zonder documenten"
+      },
+      "sort": {
+        "label": "Sorteren op:",
+        "recent": "Meest recente",
+        "oldest": "Oudste",
+        "reference-asc": "Referentie (A-Z)",
+        "reference-desc": "Referentie (Z-A)"
+      },
+      "table": {
+        "title": "Lijst met vastgoeddossiers",
+        "reference": "Dossier",
+        "client": "Cliënt",
+        "property": "Vastgoed",
+        "transaction": "Transactie",
+        "documents": "Documenten",
+        "actions": "Acties",
+        "documentSingle": "{{count}} bestand",
+        "documentMultiple": "{{count}} bestanden",
+        "noDocuments": "Geen documenten",
+        "open": "Openen"
+      },
+      "empty": {
+        "title": "Geen toegankelijke dossiers",
+        "description": "Er zijn momenteel geen vastgoeddossiers aan uw kantoor gekoppeld.",
+        "noResults": "Geen overeenkomende dossiers",
+        "noResultsDescription": "Wijzig uw zoekcriteria of filters."
+      },
+      "pagination": {
+        "summary": "Weergave van {{first}} tot {{last}} van {{total}} dossiers"
+      },
+      "detail": {
+        "title": "Dossier {{reference}}",
+        "breadcrumb": "Broodkruimelpad van het dossier",
+        "back": "Terug naar dossiers",
+        "unavailableTitle": "Gegevens niet beschikbaar",
+        "unavailableDescription": "De dossierinformatie wordt weergegeven zodra de dienst beschikbaar is.",
+        "missingIdentifier": "Selecteer een dossier uit de lijst met toegankelijke dossiers.",
+        "errorTitle": "Het dossier kan niet worden geladen",
+        "sectionUnavailable": "Deze sectie is nog niet beschikbaar.",
+        "summary": {
+          "title": "Samenvatting van het vastgoeddossier",
+          "accepted": "Koppeling aanvaard",
+          "client": "Cliënt:",
+          "floor": "Verdieping {{floor}}",
+          "agreementDate": "Beoogde datum overeenkomst",
+          "documentSingle": "{{count}} beschikbaar document",
+          "documentMultiple": "{{count}} beschikbare documenten",
+          "documentsUnavailable": "Documenten: —"
+        },
+        "tabs": {
+          "label": "Dossieronderdelen",
+          "information": "Vastgoedinformatie",
+          "parties": "Betrokken partijen",
+          "documents": "Documenten"
+        },
+        "information": {
+          "generalTitle": "Algemene informatie",
+          "features": {
+            "propertyType": "Type vastgoed",
+            "actNature": "Aard van de akte",
+            "price": "Overeengekomen prijs",
+            "livingArea": "Bewoonbare oppervlakte",
+            "bedrooms": "Slaapkamers",
+            "bathrooms": "Sanitaire voorzieningen",
+            "floor": "Niveau & Verdieping",
+            "terrace": "Privéterras",
+            "constructionYear": "Bouwjaar",
+            "availability": "Beschikbaarheid",
+            "parking": "Parkeergelegenheid",
+            "condition": "Staat van het vastgoed"
+          },
+          "values": {
+            "text": "{{value}}",
+            "area": "{{value}} m²",
+            "bedroomSingle": "{{value}} slaapkamer",
+            "bedroomMultiple": "{{value}} slaapkamers",
+            "bathrooms": "{{bathrooms}} badkamer(s) + {{toilets}} WC",
+            "floor": "Verdieping {{floor}} / {{total}}"
+          },
+          "description": {
+            "title": "Beschrijving van het vastgoed",
+            "publicListing": "Bekijk de openbare ImmoSphere-advertentie",
+            "equipmentUnavailable": "Uitrusting: gegevens niet beschikbaar",
+            "noEquipment": "Geen uitrusting opgegeven"
+          },
+          "legal": {
+            "title": "Notarieel dossier",
+            "reference": "Interne referentie",
+            "openedAt": "Opening van het dossier",
+            "actingNotary": "Instrumenterende notaris",
+            "partnerAgency": "Partner-vastgoedkantoor",
+            "agent": "Contactpersoon: {{name}}",
+            "status": "Status",
+            "openDocuments": "Documenten raadplegen",
+            "progress": "Voortgang van de akte",
+            "progressUnavailable": "Voortgang niet beschikbaar",
+            "nextStep": "Volgende stap: {{step}}"
+          }
+        },
+        "parties": {
+          "title": "Betrokken partijen in het dossier",
+          "description": "Bekijk de contactgegevens van de personen en de juridische of vastgoedprofessionals die voor deze transactie zijn aangesteld.",
+          "unavailable": "Gegevens niet beschikbaar",
+          "empty": "Er zijn geen partijen opgegeven voor dit dossier.",
+          "client": "Cliënt",
+          "owner": "Eigenaar",
+          "agency": "Partner-vastgoedkantoor",
+          "clientBuyer": "Cliënt · Hoofdkoper",
+          "ownerSeller": "Eigenaar · Verkoper",
+          "mandant": "Uw cliënt",
+          "sellerParty": "Overdragende partij",
+          "verified": "Rijksregister geverifieerd",
+          "represented": "Vertegenwoordigd door een notariskantoor",
+          "ipi": "BIV-erkend makelaar nr. {{number}}",
+          "email": "E-mail:",
+          "phone": "Telefoon:",
+          "directPhone": "Rechtstreeks nummer:",
+          "address": "Wettelijke woonplaats:",
+          "language": "Juridische taal:",
+          "sellerNotary": "Notaris van de eigenaar:",
+          "coordination": "Coördinatie:",
+          "mandate": "Mandaat:",
+          "exclusiveMandate": "Exclusief mandaat:",
+          "agencyAddress": "Vestiging kantoor:",
+          "viewClient": "Cliëntfiche bekijken",
+          "viewAgency": "Kantoor bekijken",
+          "contact": "Contact opnemen via e-mail"
+        },
+        "documents": {
+          "title": "Dossierdocumenten",
+          "description": "Bekijk, selecteer en download bewijsstukken en attesten die aan dit dossier zijn gekoppeld.",
+          "sendEmail": "Versturen via e-mail",
+          "download": "Downloaden",
+          "downloadOne": "{{name}} downloaden",
+          "selectAll": "Alle documenten selecteren",
+          "selectOne": "{{name}} selecteren",
+          "selection": "Geselecteerde documenten: {{count}}",
+          "unavailable": "Gegevens niet beschikbaar",
+          "unavailableDescription": "Documenten worden weergegeven zodra de dienst beschikbaar is.",
+          "empty": "Geen documenten beschikbaar",
+          "emptyDescription": "Er zijn geen bewijsstukken aan dit dossier gekoppeld.",
+          "table": {
+            "document": "Document",
+            "type": "Type",
+            "addedAt": "Datum toegevoegd",
+            "formatSize": "Formaat / Grootte",
+            "actions": "Acties"
+          },
+          "categories": {
+            "energy": "Energie",
+            "technical": "Technisch",
+            "plan": "Plan",
+            "administrative": "Administratief",
+            "legal": "Juridisch",
+            "other": "Andere"
+          }
+        }
+      }
+    },
     "accessDenied": {
       "title": "Toegang geweigerd",
       "forbidden": "U beschikt niet over de vereiste rechten om toegang te krijgen tot de notarissenomgeving.",

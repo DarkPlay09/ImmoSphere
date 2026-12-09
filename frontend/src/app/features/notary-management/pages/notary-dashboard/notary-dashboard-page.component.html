@@ -1,4 +1,4 @@
-﻿<div class="notary-dashboard">
+<div class="notary-dashboard">
   <app-management-page-header
     titleKey="notaryManagement.navigation.dashboard"
     [descriptionKey]="keys + '.description'"
@@ -21,11 +21,13 @@
         [iconTone]="card.tone"
         [actionLabelKey]="card.actionLabelKey"
         [actionRoute]="
-    card.id === 'pendingRequests'
-      ? requestsRoute
-      : null
-  "
-        [actionDisabled]="card.id !== 'pendingRequests'"
+          card.id === 'pendingRequests'
+            ? requestsRoute
+            : card.id === 'clients'
+              ? clientsRoute
+              : null
+        "
+        [actionDisabled]="card.id !== 'pendingRequests' && card.id !== 'clients'"
       />
     }
   </div>
@@ -206,18 +208,17 @@
         [descriptionKey]="keys + '.clients.description'"
         padding="compact"
       >
-        <button
+        <a
           section-card-actions
-          type="button"
           class="dashboard-link"
-          disabled
+          [routerLink]="clientsRoute"
         >
           {{ keys + '.clients.viewAll' | translate }}
 
           @if (dashboard(); as data) {
             ({{ data.counts.clients }})
           }
-        </button>
+        </a>
 
         <div class="dashboard-clients__list">
           @for (client of recentClients(); track client.id) {
@@ -249,13 +250,13 @@
                 </span>
               </div>
 
-              <button
-                type="button"
+              <a
                 class="dashboard-button dashboard-button--small"
-                disabled
+                [routerLink]="clientsRoute + '/detail'"
+                [queryParams]="{ client: client.id }"
               >
                 {{ keys + '.clients.view' | translate }}
-              </button>
+              </a>
             </article>
           } @empty {
             <ng-container
@@ -386,15 +387,14 @@
           </p>
         </div>
 
-        <button
-          type="button"
+        <a
           class="dashboard-link"
-          disabled
+          [routerLink]="casesRoute"
         >
           {{ keys + '.cases.viewAll' | translate }}
 
           <span aria-hidden="true">›</span>
-        </button>
+        </a>
       </header>
 
       <div class="dashboard-cases__table">
@@ -488,11 +488,24 @@
 </ng-template>
 
 <ng-template #actionsCell let-item>
-  <button
-    type="button"
-    class="dashboard-button dashboard-button--small"
-    disabled
-  >
-    {{ keys + '.cases.open' | translate }}
-  </button>
+  @if (
+    item.associationStatus === 'accepted' &&
+    !isPreview
+    ) {
+    <a
+      class="dashboard-button dashboard-button--small"
+      [routerLink]="casesRoute + '/detail'"
+      [queryParams]="{ case: item.id }"
+    >
+      {{ keys + '.cases.open' | translate }}
+    </a>
+  } @else {
+    <button
+      type="button"
+      class="dashboard-button dashboard-button--small"
+      disabled
+    >
+      {{ keys + '.cases.open' | translate }}
+    </button>
+  }
 </ng-template>

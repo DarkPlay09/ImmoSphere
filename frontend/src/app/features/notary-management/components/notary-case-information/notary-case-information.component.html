@@ -1,0 +1,319 @@
+﻿<div class="case-information">
+  <div class="case-information__main">
+    <app-section-card class="information-card">
+      <header class="information-heading">
+        <span class="information-heading__icon">
+          <img
+            [src]="icons + '/information.svg'"
+            alt=""
+          />
+        </span>
+
+        <h2>
+          {{ keys + '.generalTitle' | translate }}
+        </h2>
+      </header>
+
+      <dl class="information-features">
+        @for (feature of features(); track feature.id) {
+          <div
+            class="information-feature"
+            [attr.data-feature]="feature.id"
+            [class.is-wide]="feature.wide"
+            [class.is-accent]="feature.accent"
+            [class.is-large]="feature.large"
+          >
+            <dt>{{ feature.labelKey | translate }}</dt>
+
+            <dd>
+              @if (feature.iconSrc) {
+                <img
+                  [src]="feature.iconSrc"
+                  alt=""
+                />
+              }
+
+              @if (feature.dot) {
+                <span
+                  class="information-feature__dot"
+                  aria-hidden="true"
+                ></span>
+              }
+
+              <span>
+                @if (feature.valueKey; as key) {
+                  {{
+                    key
+                      | translate: feature.valueParams
+                  }}
+                } @else {
+                  {{ feature.value }}
+                }
+              </span>
+            </dd>
+          </div>
+        }
+      </dl>
+    </app-section-card>
+
+    <app-section-card class="information-card">
+      <header
+        class="information-heading information-heading--description"
+      >
+        <div class="information-heading__identity">
+          <span class="information-heading__icon">
+            <img
+              [src]="icons + '/description.svg'"
+              alt=""
+            />
+          </span>
+
+          <h2>
+            {{ keys + '.description.title' | translate }}
+          </h2>
+        </div>
+
+        @if (publicListingId(); as listingId) {
+          <a
+            class="information-public-link"
+            [routerLink]="['/properties', listingId]"
+          >
+            {{ keys + '.description.publicListing' | translate }}
+
+            <img
+              [src]="icons + '/external-link.svg'"
+              alt=""
+            />
+          </a>
+        } @else {
+          <span
+            class="information-public-link is-disabled"
+            aria-disabled="true"
+          >
+            {{ keys + '.description.publicListing' | translate }}
+
+            <img
+              [src]="icons + '/external-link.svg'"
+              alt=""
+            />
+          </span>
+        }
+      </header>
+
+      <div class="information-description">
+        <div class="information-description__text">
+          <p>
+            {{
+              property()?.description ||
+              (
+                'notaryManagement.cases.detail.unavailableTitle'
+                  | translate
+              )
+            }}
+          </p>
+
+          @if (equipment(); as items) {
+            <ul class="information-equipment">
+              @for (item of items; track $index) {
+                <li>
+                  <img
+                    [src]="icons + '/check.svg'"
+                    alt=""
+                  />
+
+                  {{ item }}
+                </li>
+              } @empty {
+                <li class="information-equipment__empty">
+                  {{ keys + '.description.noEquipment' | translate }}
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="information-description__unavailable">
+              {{ keys + '.description.equipmentUnavailable' | translate }}
+            </p>
+          }
+        </div>
+
+        @if (property()?.secondaryImageUrl || preview()) {
+          <figure class="information-description__photo">
+            @if (property()?.secondaryImageUrl; as image) {
+              <img
+                [src]="image"
+                [alt]="property()?.secondaryImageCaption || ''"
+                loading="lazy"
+              />
+            }
+
+            @if (property()?.secondaryImageCaption; as caption) {
+              <figcaption>{{ caption }}</figcaption>
+            }
+          </figure>
+        }
+      </div>
+    </app-section-card>
+  </div>
+
+  <aside class="case-information__sidebar">
+    <app-section-card class="information-card">
+      <header class="information-heading">
+        <span
+          class="information-heading__icon information-heading__icon--primary"
+        >
+          <img
+            [src]="icons + '/notarial-case.svg'"
+            alt=""
+          />
+        </span>
+
+        <h2>{{ keys + '.legal.title' | translate }}</h2>
+      </header>
+
+      <dl class="legal-information">
+        <div class="legal-information__row">
+          <dt>
+            {{ keys + '.legal.reference' | translate }}
+          </dt>
+
+          <dd>
+            <span class="legal-information__reference">
+              {{ reference() }}
+            </span>
+          </dd>
+        </div>
+
+        <div class="legal-information__row">
+          <dt>
+            {{ keys + '.legal.openedAt' | translate }}
+          </dt>
+
+          <dd>{{ openedAt() }}</dd>
+        </div>
+
+        <div class="legal-information__row is-vertical">
+          <dt>
+            {{ keys + '.legal.actingNotary' | translate }}
+          </dt>
+
+          <dd class="legal-information__notary">
+            <app-avatar
+              class="legal-information__avatar"
+              [name]="legal()?.actingNotary?.name || ''"
+              [imageSrc]="legal()?.actingNotary?.avatarUrl ?? null"
+              [initials]="legal()?.actingNotary?.name ? null : ''"
+              size="sm"
+            />
+
+            <span>
+              {{ legal()?.actingNotary?.name || '—' }}
+            </span>
+          </dd>
+        </div>
+
+        <div class="legal-information__row is-vertical">
+          <dt>
+            {{ keys + '.legal.partnerAgency' | translate }}
+          </dt>
+
+          <dd>
+            <strong>
+              {{ legal()?.partnerAgency?.name || '—' }}
+            </strong>
+
+            <small>
+              {{
+                keys + '.legal.agent'
+                  | translate: {
+                  name:
+                    legal()?.partnerAgency?.agentName ||
+                    '—'
+                }
+              }}
+            </small>
+          </dd>
+        </div>
+
+        <div class="legal-information__row">
+          <dt>
+            {{ keys + '.legal.status' | translate }}
+          </dt>
+
+          <dd>
+            @if (legal()?.status; as status) {
+              <app-status-badge
+                [labelKey]="keys + '.values.text'"
+                [labelParams]="{ value: status.label }"
+                [tone]="status.tone"
+              />
+            } @else {
+              —
+            }
+          </dd>
+        </div>
+      </dl>
+
+      <a
+        class="legal-documents-link"
+        [routerLink]="detailRoute()"
+        [queryParams]="documentsQueryParams()"
+      >
+        <span>
+          {{ keys + '.legal.openDocuments' | translate }}
+
+          @if (documentCount() !== null) {
+            ({{ documentCount() }})
+          }
+        </span>
+
+        <img
+          [src]="icons + '/arrow.svg'"
+          alt=""
+        />
+      </a>
+
+      <section
+        class="legal-progress"
+        [attr.aria-label]="keys + '.legal.progress' | translate"
+      >
+        <div class="legal-progress__heading">
+          <span>
+            {{ keys + '.legal.progress' | translate }}
+          </span>
+
+          <strong>
+            @if (progress() !== null) {
+              {{ number(progress()) }} %
+            } @else {
+              —
+            }
+          </strong>
+        </div>
+
+        @let percentage = progress();
+
+        @if (percentage !== null) {
+          <progress
+            class="legal-progress__bar"
+            [value]="percentage"
+            max="100"
+            [attr.aria-label]="keys + '.legal.progress' | translate"
+          ></progress>
+        } @else {
+          <p class="legal-progress__unavailable">
+            {{ keys + '.legal.progressUnavailable' | translate }}
+          </p>
+        }
+
+        @if (nextStep(); as step) {
+          <p>
+            {{
+              keys + '.legal.nextStep'
+                | translate: { step: step }
+            }}
+          </p>
+        }
+      </section>
+    </app-section-card>
+  </aside>
+</div>

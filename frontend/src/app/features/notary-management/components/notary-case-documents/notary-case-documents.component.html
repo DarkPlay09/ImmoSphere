@@ -1,0 +1,156 @@
+﻿<div class="case-documents">
+  <app-section-card
+    class="case-documents__card"
+    [titleKey]="keys + '.title'"
+    [descriptionKey]="keys + '.description'"
+  >
+    <div
+      section-card-actions
+      class="case-documents__actions"
+    >
+      <app-action-button
+        [labelKey]="keys + '.sendEmail'"
+        [iconSrc]="icons + '/mail.svg'"
+        variant="secondary"
+        size="sm"
+        [disabled]="!canEmailSelection()"
+        (actionRequested)="emailSelection()"
+      />
+
+      <app-action-button
+        [labelKey]="keys + '.download'"
+        [iconSrc]="icons + '/download.svg'"
+        variant="secondary"
+        size="sm"
+        [disabled]="!canDownloadSelection()"
+        (actionRequested)="downloadSelection()"
+      />
+    </div>
+
+    @if (selectedCount() > 0) {
+      <p
+        class="case-documents__selection"
+        role="status"
+        aria-live="polite"
+      >
+        {{
+          keys + '.selection'
+            | translate: {
+            count: selectedCount()
+          }
+        }}
+      </p>
+    }
+
+    <app-data-table
+      class="case-documents__table"
+      [rows]="rows()"
+      [columns]="columns()"
+      [rowKey]="rowKey"
+      [labelKey]="keys + '.title'"
+      [emptyTitleKey]="emptyTitleKey()"
+      [emptyDescriptionKey]="emptyDescriptionKey()"
+    />
+  </app-section-card>
+</div>
+
+<ng-template #selectionHeader>
+  <input
+    #allCheckbox
+    class="document-checkbox"
+    type="checkbox"
+    [checked]="allSelected()"
+    [indeterminate]="partiallySelected()"
+    [disabled]="!hasDocuments() || pending()"
+    [attr.aria-label]="keys + '.selectAll' | translate"
+    (change)="toggleAll(allCheckbox.checked)"
+  />
+</ng-template>
+
+<ng-template #selectionCell let-document>
+  <input
+    #rowCheckbox
+    class="document-checkbox"
+    type="checkbox"
+    [checked]="isSelected(document.id)"
+    [disabled]="pending()"
+    [attr.aria-label]="
+      keys + '.selectOne'
+        | translate: {
+          name: document.name
+        }
+    "
+    (change)="
+      toggleDocument(
+        document.id,
+        rowCheckbox.checked
+      )
+    "
+  />
+</ng-template>
+
+<ng-template #documentCell let-document>
+  <div class="document-identity">
+    <span class="document-identity__icon">
+      <img
+        [src]="icons + '/document.svg'"
+        alt=""
+      />
+    </span>
+
+    <div class="document-identity__information">
+      <strong>
+        {{ document.name || '—' }}
+      </strong>
+
+      @if (document.description; as description) {
+        <span>{{ description }}</span>
+      }
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #categoryCell let-document>
+  <app-status-badge
+    class="document-category"
+    [labelKey]="categoryKey(document.category)"
+    [tone]="categoryTone(document.category)"
+    [showDot]="false"
+  />
+</ng-template>
+
+<ng-template #dateCell let-document>
+  <span class="document-date">
+    {{ documentDate(document.addedAt) }}
+  </span>
+</ng-template>
+
+<ng-template #formatCell let-document>
+  <span class="document-format">
+    {{ documentType(document.mimeType) }}
+
+    <span aria-hidden="true">·</span>
+
+    {{ documentSize(document.sizeInBytes) }}
+  </span>
+</ng-template>
+
+<ng-template #actionsCell let-document>
+  <button
+    type="button"
+    class="document-download"
+    [disabled]="!canDownload()"
+    [attr.aria-label]="
+      keys + '.downloadOne'
+        | translate: {
+          name: document.name
+        }
+    "
+    (click)="downloadDocument(document.id)"
+  >
+    <img
+      [src]="icons + '/download-single.svg'"
+      alt=""
+    />
+  </button>
+</ng-template>

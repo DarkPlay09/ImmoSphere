@@ -3260,6 +3260,278 @@
         "errorTitle": "Impossible de traiter la demande"
       }
     },
+    "clients": {
+      "description": "Consultez les clients associés à votre étude et accédez à leurs dossiers immobiliers en toute conformité déontologique.",
+      "unavailableTitle": "Données indisponibles",
+      "unavailableDescription": "Les clients seront affichés lorsque le service sera disponible.",
+      "errorTitle": "Impossible de charger les clients",
+      "stats": {
+        "associatedClients": "Clients associés",
+        "associatedClientsDescription": "actifs",
+        "accessibleCases": "Dossiers accessibles",
+        "accessibleCasesDescription": "dossiers en cours",
+        "pendingRequests": "Demandes en attente",
+        "pendingRequestsDescription": "à examiner"
+      },
+      "search": {
+        "placeholder": "Rechercher un client par nom, e-mail ou commune...",
+        "label": "Rechercher un client",
+        "reset": "Réinitialiser les filtres"
+      },
+      "sort": {
+        "label": "Trier par :",
+        "recent": "Association récente",
+        "oldest": "Association ancienne",
+        "nameAscending": "Nom (A-Z)",
+        "nameDescending": "Nom (Z-A)"
+      },
+      "table": {
+        "title": "Liste des clients associés",
+        "client": "Client",
+        "contact": "Coordonnées",
+        "cases": "Dossiers associés",
+        "associatedAt": "Date d'association",
+        "actions": "Actions",
+        "caseCountSingle": "{{count}} dossier associé",
+        "caseCountMultiple": "{{count}} dossiers associés",
+        "viewClient": "Voir le client"
+      },
+      "empty": {
+        "title": "Aucun client associé",
+        "description": "Aucun client n'est actuellement rattaché à votre étude.",
+        "noResults": "Aucun client correspondant",
+        "noResultsDescription": "Modifiez vos critères de recherche."
+      },
+      "pagination": {
+        "summary": "Affichage de {{first}} à {{last}} sur {{total}} clients rattachés"
+      },
+      "detail": {
+        "title": "Fiche client",
+        "back": "Retour à la liste des clients",
+        "unavailableTitle": "Données indisponibles",
+        "unavailableDescription": "Les informations seront affichées lorsque le service sera disponible.",
+        "errorTitle": "Impossible de charger la fiche client",
+        "associationConfirmed": "Association confirmée le {{date}}",
+        "email": "Adresse e-mail",
+        "phone": "Téléphone mobile",
+        "address": "Domicile officiel",
+        "openCurrentCase": "Ouvrir le dossier en cours",
+        "contactEmail": "Contacter par e-mail",
+        "cases": {
+          "title": "Dossiers immobiliers associés",
+          "description": "Consultez les dossiers pour lesquels votre association notariée a été formellement acceptée et validée.",
+          "legalReference": "Réf. légale : Dossier {{reference}}",
+          "reference": "Dossier N° {{reference}}",
+          "accepted": "Association notariée acceptée",
+          "received": "Reçu le {{date}}",
+          "validated": "Validé le {{date}}",
+          "empty": "Aucun dossier immobilier accessible"
+        },
+        "property": {
+          "floor": "Étage {{floor}} sur {{total}}",
+          "area": "{{value}} m² habitables",
+          "bedrooms": "Chambres : {{value}}",
+          "terrace": "Terrasse : {{value}} m²",
+          "cadastralIncome": "R.C. net : {{value}}",
+          "agency": "Agence immobilière",
+          "contactAgency": "Contacter l'agence"
+        },
+        "documents": {
+          "title": "Pièces justificatives disponibles dans ce dossier",
+          "downloadAll": "Télécharger toutes les pièces",
+          "download": "Télécharger {{name}}",
+          "addNote": "Ajouter une note d'étude au dossier",
+          "empty": "Aucune pièce justificative disponible"
+        }
+      }
+    },
+    "cases": {
+      "description": "Consultez les dossiers immobiliers de vos clients et accédez aux pièces confidentielles associées aux mandats validés.",
+      "unavailableTitle": "Données indisponibles",
+      "unavailableDescription": "Les dossiers seront affichés lorsque le service sera disponible.",
+      "errorTitle": "Impossible de charger les dossiers",
+      "retry": "Réessayer",
+      "stats": {
+        "accessibleCases": "Dossiers accessibles",
+        "associatedClients": "Clients associés",
+        "availableDocuments": "Documents disponibles"
+      },
+      "search": {
+        "placeholder": "Rechercher par référence, nom du client, commune...",
+        "label": "Rechercher un dossier",
+        "reset": "Réinitialiser les filtres"
+      },
+      "transaction": {
+        "label": "Transaction :",
+        "all": "Toutes",
+        "purchase": "Achat",
+        "rental": "Location",
+        "other": "Autre"
+      },
+      "documentFilter": {
+        "label": "Documents :",
+        "all": "Tous",
+        "available": "Avec documents",
+        "empty": "Sans document"
+      },
+      "sort": {
+        "label": "Trier par :",
+        "recent": "Plus récents",
+        "oldest": "Plus anciens",
+        "reference-asc": "Référence (A-Z)",
+        "reference-desc": "Référence (Z-A)"
+      },
+      "table": {
+        "title": "Liste des dossiers immobiliers",
+        "reference": "Dossier",
+        "client": "Client",
+        "property": "Bien immobilier",
+        "transaction": "Transaction",
+        "documents": "Documents",
+        "actions": "Actions",
+        "documentSingle": "{{count}} fichier",
+        "documentMultiple": "{{count}} fichiers",
+        "noDocuments": "Aucun document",
+        "open": "Ouvrir"
+      },
+      "empty": {
+        "title": "Aucun dossier accessible",
+        "description": "Aucun dossier immobilier n'est actuellement associé à votre étude.",
+        "noResults": "Aucun dossier correspondant",
+        "noResultsDescription": "Modifiez vos critères de recherche ou vos filtres."
+      },
+      "pagination": {
+        "summary": "Affichage de {{first}} à {{last}} sur {{total}} dossiers"
+      },
+      "detail": {
+        "title": "Dossier {{reference}}",
+        "breadcrumb": "Fil d'Ariane du dossier",
+        "back": "Retour aux dossiers",
+        "unavailableTitle": "Données indisponibles",
+        "unavailableDescription": "Les informations du dossier seront affichées lorsque le service sera disponible.",
+        "missingIdentifier": "Sélectionnez un dossier depuis la liste des dossiers accessibles.",
+        "errorTitle": "Impossible de charger le dossier",
+        "sectionUnavailable": "Cette section n'est pas encore disponible.",
+        "summary": {
+          "title": "Résumé du dossier immobilier",
+          "accepted": "Association acceptée",
+          "client": "Client :",
+          "floor": "Étage {{floor}}",
+          "agreementDate": "Date compromis visée",
+          "documentSingle": "{{count}} document disponible",
+          "documentMultiple": "{{count}} documents disponibles",
+          "documentsUnavailable": "Documents : —"
+        },
+        "tabs": {
+          "label": "Sections du dossier",
+          "information": "Informations du bien",
+          "parties": "Parties impliquées",
+          "documents": "Documents"
+        },
+        "information": {
+          "generalTitle": "Informations générales",
+          "features": {
+            "propertyType": "Type de bien",
+            "actNature": "Nature de l'acte",
+            "price": "Prix convenu",
+            "livingArea": "Surface habitable",
+            "bedrooms": "Chambres",
+            "bathrooms": "Sanitaires",
+            "floor": "Niveau & Étage",
+            "terrace": "Terrasse privative",
+            "constructionYear": "Année de constr.",
+            "availability": "Disponibilité du bien",
+            "parking": "Stationnement",
+            "condition": "État du bien"
+          },
+          "values": {
+            "text": "{{value}}",
+            "area": "{{value}} m²",
+            "bedroomSingle": "{{value}} chambre",
+            "bedroomMultiple": "{{value}} chambres",
+            "bathrooms": "{{bathrooms}} SDB + {{toilets}} WC",
+            "floor": "Étage {{floor}} / {{total}}"
+          },
+          "description": {
+            "title": "Description du bien",
+            "publicListing": "Voir l'annonce publique ImmoSphere",
+            "equipmentUnavailable": "Équipements : données indisponibles",
+            "noEquipment": "Aucun équipement renseigné"
+          },
+          "legal": {
+            "title": "Dossier notarial",
+            "reference": "Référence interne",
+            "openedAt": "Ouverture du dossier",
+            "actingNotary": "Notaire instrumentant",
+            "partnerAgency": "Agence immobilière partenaire",
+            "agent": "Référent : {{name}}",
+            "status": "Statut",
+            "openDocuments": "Accéder aux documents",
+            "progress": "Progression de l'acte",
+            "progressUnavailable": "Progression indisponible",
+            "nextStep": "Étape suivante : {{step}}"
+          }
+        },
+        "parties": {
+          "title": "Parties impliquées dans le dossier",
+          "description": "Consultez les coordonnées des personnes et des professionnels du droit ou du secteur immobilier mandatés sur cette transaction.",
+          "unavailable": "Données indisponibles",
+          "empty": "Aucune partie renseignée dans ce dossier.",
+          "client": "Client",
+          "owner": "Propriétaire",
+          "agency": "Agence immobilière partenaire",
+          "clientBuyer": "Client · Acquéreur principal",
+          "ownerSeller": "Propriétaire · Vendeur",
+          "mandant": "Votre mandant",
+          "sellerParty": "Partie cédante",
+          "verified": "Registre national vérifié",
+          "represented": "Représenté par une étude notariale",
+          "ipi": "Agent agréé IPI n° {{number}}",
+          "email": "E-mail :",
+          "phone": "Téléphone :",
+          "directPhone": "Téléphone direct :",
+          "address": "Domicile légal :",
+          "language": "Langue légale :",
+          "sellerNotary": "Notaire du propriétaire :",
+          "coordination": "Coordination :",
+          "mandate": "Mandat :",
+          "exclusiveMandate": "Mandat exclusif :",
+          "agencyAddress": "Siège agence :",
+          "viewClient": "Voir la fiche client",
+          "viewAgency": "Voir l’agence",
+          "contact": "Contacter par e-mail"
+        },
+        "documents": {
+          "title": "Documents du dossier",
+          "description": "Consultez, sélectionnez et téléchargez les pièces justificatives et attestations liées à ce dossier.",
+          "sendEmail": "Envoyer par e-mail",
+          "download": "Télécharger",
+          "downloadOne": "Télécharger {{name}}",
+          "selectAll": "Sélectionner tous les documents",
+          "selectOne": "Sélectionner {{name}}",
+          "selection": "Documents sélectionnés : {{count}}",
+          "unavailable": "Données indisponibles",
+          "unavailableDescription": "Les documents seront affichés lorsque le service sera disponible.",
+          "empty": "Aucun document disponible",
+          "emptyDescription": "Aucune pièce justificative n’est associée à ce dossier.",
+          "table": {
+            "document": "Document",
+            "type": "Type",
+            "addedAt": "Date d’ajout",
+            "formatSize": "Format / Taille",
+            "actions": "Actions"
+          },
+          "categories": {
+            "energy": "Énergie",
+            "technical": "Technique",
+            "plan": "Plan",
+            "administrative": "Administratif",
+            "legal": "Juridique",
+            "other": "Autre"
+          }
+        }
+      }
+    },
     "accessDenied": {
       "title": "Accès refusé",
       "forbidden": "Vous ne disposez pas des autorisations nécessaires pour accéder à l'espace notaire.",

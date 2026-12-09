@@ -3256,6 +3256,278 @@
         "errorTitle": "Unable to process the request"
       }
     },
+    "clients": {
+      "description": "View the clients associated with your office and access their property cases in compliance with professional ethics.",
+      "unavailableTitle": "Data unavailable",
+      "unavailableDescription": "Clients will be displayed when the service becomes available.",
+      "errorTitle": "Unable to load clients",
+      "stats": {
+        "associatedClients": "Associated clients",
+        "associatedClientsDescription": "active",
+        "accessibleCases": "Accessible cases",
+        "accessibleCasesDescription": "ongoing cases",
+        "pendingRequests": "Pending requests",
+        "pendingRequestsDescription": "to review"
+      },
+      "search": {
+        "placeholder": "Search for a client by name, email or municipality...",
+        "label": "Search for a client",
+        "reset": "Reset filters"
+      },
+      "sort": {
+        "label": "Sort by:",
+        "recent": "Recent association",
+        "oldest": "Oldest association",
+        "nameAscending": "Name (A-Z)",
+        "nameDescending": "Name (Z-A)"
+      },
+      "table": {
+        "title": "Associated clients list",
+        "client": "Client",
+        "contact": "Contact details",
+        "cases": "Associated cases",
+        "associatedAt": "Association date",
+        "actions": "Actions",
+        "caseCountSingle": "{{count}} associated case",
+        "caseCountMultiple": "{{count}} associated cases",
+        "viewClient": "View client"
+      },
+      "empty": {
+        "title": "No associated clients",
+        "description": "No clients are currently associated with your office.",
+        "noResults": "No matching clients",
+        "noResultsDescription": "Change your search criteria."
+      },
+      "pagination": {
+        "summary": "Showing {{first}} to {{last}} of {{total}} associated clients"
+      },
+      "detail": {
+        "title": "Client profile",
+        "back": "Back to the client list",
+        "unavailableTitle": "Data unavailable",
+        "unavailableDescription": "Information will be displayed when the service becomes available.",
+        "errorTitle": "Unable to load the client profile",
+        "associationConfirmed": "Association confirmed on {{date}}",
+        "email": "Email address",
+        "phone": "Mobile phone",
+        "address": "Official address",
+        "openCurrentCase": "Open current case",
+        "contactEmail": "Contact by email",
+        "cases": {
+          "title": "Associated property cases",
+          "description": "View the cases for which your notarial association has been formally accepted and validated.",
+          "legalReference": "Legal ref.: Case {{reference}}",
+          "reference": "Case no. {{reference}}",
+          "accepted": "Notarial association accepted",
+          "received": "Received on {{date}}",
+          "validated": "Validated on {{date}}",
+          "empty": "No accessible property cases"
+        },
+        "property": {
+          "floor": "Floor {{floor}} of {{total}}",
+          "area": "{{value}} m² living area",
+          "bedrooms": "Bedrooms: {{value}}",
+          "terrace": "Terrace: {{value}} m²",
+          "cadastralIncome": "Net cadastral income: {{value}}",
+          "agency": "Real estate agency",
+          "contactAgency": "Contact the agency"
+        },
+        "documents": {
+          "title": "Supporting documents available in this case",
+          "downloadAll": "Download all documents",
+          "download": "Download {{name}}",
+          "addNote": "Add a notarial note to the case",
+          "empty": "No supporting documents available"
+        }
+      }
+    },
+    "cases": {
+      "description": "View your clients' property cases and access confidential documents associated with validated mandates.",
+      "unavailableTitle": "Data unavailable",
+      "unavailableDescription": "Cases will be displayed when the service becomes available.",
+      "errorTitle": "Unable to load cases",
+      "retry": "Try again",
+      "stats": {
+        "accessibleCases": "Accessible cases",
+        "associatedClients": "Associated clients",
+        "availableDocuments": "Available documents"
+      },
+      "search": {
+        "placeholder": "Search by reference, client name or municipality...",
+        "label": "Search for a case",
+        "reset": "Reset filters"
+      },
+      "transaction": {
+        "label": "Transaction:",
+        "all": "All",
+        "purchase": "Purchase",
+        "rental": "Rental",
+        "other": "Other"
+      },
+      "documentFilter": {
+        "label": "Documents:",
+        "all": "All",
+        "available": "With documents",
+        "empty": "Without documents"
+      },
+      "sort": {
+        "label": "Sort by:",
+        "recent": "Most recent",
+        "oldest": "Oldest",
+        "reference-asc": "Reference (A-Z)",
+        "reference-desc": "Reference (Z-A)"
+      },
+      "table": {
+        "title": "Property cases list",
+        "reference": "Case",
+        "client": "Client",
+        "property": "Property",
+        "transaction": "Transaction",
+        "documents": "Documents",
+        "actions": "Actions",
+        "documentSingle": "{{count}} file",
+        "documentMultiple": "{{count}} files",
+        "noDocuments": "No documents",
+        "open": "Open"
+      },
+      "empty": {
+        "title": "No accessible cases",
+        "description": "No property cases are currently associated with your office.",
+        "noResults": "No matching cases",
+        "noResultsDescription": "Change your search criteria or filters."
+      },
+      "pagination": {
+        "summary": "Showing {{first}} to {{last}} of {{total}} cases"
+      },
+      "detail": {
+        "title": "Case {{reference}}",
+        "breadcrumb": "Case breadcrumb",
+        "back": "Back to cases",
+        "unavailableTitle": "Data unavailable",
+        "unavailableDescription": "Case information will be displayed when the service becomes available.",
+        "missingIdentifier": "Select a case from the list of accessible cases.",
+        "errorTitle": "Unable to load the case",
+        "sectionUnavailable": "This section is not yet available.",
+        "summary": {
+          "title": "Property case summary",
+          "accepted": "Association accepted",
+          "client": "Client:",
+          "floor": "Floor {{floor}}",
+          "agreementDate": "Target agreement date",
+          "documentSingle": "{{count}} available document",
+          "documentMultiple": "{{count}} available documents",
+          "documentsUnavailable": "Documents: —"
+        },
+        "tabs": {
+          "label": "Case sections",
+          "information": "Property information",
+          "parties": "Parties involved",
+          "documents": "Documents"
+        },
+        "information": {
+          "generalTitle": "General information",
+          "features": {
+            "propertyType": "Property type",
+            "actNature": "Type of deed",
+            "price": "Agreed price",
+            "livingArea": "Living area",
+            "bedrooms": "Bedrooms",
+            "bathrooms": "Sanitary facilities",
+            "floor": "Level & Floor",
+            "terrace": "Private terrace",
+            "constructionYear": "Year built",
+            "availability": "Property availability",
+            "parking": "Parking",
+            "condition": "Property condition"
+          },
+          "values": {
+            "text": "{{value}}",
+            "area": "{{value}} m²",
+            "bedroomSingle": "{{value}} bedroom",
+            "bedroomMultiple": "{{value}} bedrooms",
+            "bathrooms": "{{bathrooms}} bathroom(s) + {{toilets}} WC",
+            "floor": "Floor {{floor}} / {{total}}"
+          },
+          "description": {
+            "title": "Property description",
+            "publicListing": "View the public ImmoSphere listing",
+            "equipmentUnavailable": "Equipment: data unavailable",
+            "noEquipment": "No equipment specified"
+          },
+          "legal": {
+            "title": "Notarial case",
+            "reference": "Internal reference",
+            "openedAt": "Case opening date",
+            "actingNotary": "Acting notary",
+            "partnerAgency": "Partner real estate agency",
+            "agent": "Contact person: {{name}}",
+            "status": "Status",
+            "openDocuments": "Access documents",
+            "progress": "Deed progress",
+            "progressUnavailable": "Progress unavailable",
+            "nextStep": "Next step: {{step}}"
+          }
+        },
+        "parties": {
+          "title": "Parties involved in the case",
+          "description": "View the contact details of the individuals and legal or real estate professionals appointed for this transaction.",
+          "unavailable": "Data unavailable",
+          "empty": "No parties have been specified for this case.",
+          "client": "Client",
+          "owner": "Owner",
+          "agency": "Partner real estate agency",
+          "clientBuyer": "Client · Main buyer",
+          "ownerSeller": "Owner · Seller",
+          "mandant": "Your client",
+          "sellerParty": "Transferring party",
+          "verified": "National Register verified",
+          "represented": "Represented by a notary office",
+          "ipi": "Licensed real estate agent (IPI) no. {{number}}",
+          "email": "Email:",
+          "phone": "Phone:",
+          "directPhone": "Direct phone:",
+          "address": "Legal residence:",
+          "language": "Legal language:",
+          "sellerNotary": "Owner’s notary:",
+          "coordination": "Coordination:",
+          "mandate": "Mandate:",
+          "exclusiveMandate": "Exclusive mandate:",
+          "agencyAddress": "Agency office:",
+          "viewClient": "View client profile",
+          "viewAgency": "View agency",
+          "contact": "Contact by email"
+        },
+        "documents": {
+          "title": "Case documents",
+          "description": "View, select and download supporting documents and certificates associated with this case.",
+          "sendEmail": "Send by email",
+          "download": "Download",
+          "downloadOne": "Download {{name}}",
+          "selectAll": "Select all documents",
+          "selectOne": "Select {{name}}",
+          "selection": "Selected documents: {{count}}",
+          "unavailable": "Data unavailable",
+          "unavailableDescription": "Documents will be displayed when the service becomes available.",
+          "empty": "No documents available",
+          "emptyDescription": "No supporting documents are associated with this case.",
+          "table": {
+            "document": "Document",
+            "type": "Type",
+            "addedAt": "Date added",
+            "formatSize": "Format / Size",
+            "actions": "Actions"
+          },
+          "categories": {
+            "energy": "Energy",
+            "technical": "Technical",
+            "plan": "Plan",
+            "administrative": "Administrative",
+            "legal": "Legal",
+            "other": "Other"
+          }
+        }
+      }
+    },
     "accessDenied": {
       "title": "Access denied",
       "forbidden": "You do not have the required permissions to access the notary area.",

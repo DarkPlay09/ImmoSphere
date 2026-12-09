@@ -1,0 +1,490 @@
+﻿<div class="client-detail">
+  <nav class="client-detail__breadcrumb">
+    <a
+      class="client-detail__back"
+      [routerLink]="clientsRoute"
+    >
+      <img [src]="icons + '/back.svg'" alt="" />
+
+      {{ keys + '.back' | translate }}
+    </a>
+
+    <span aria-hidden="true">/</span>
+
+    <a [routerLink]="clientsRoute">
+      {{ 'notaryManagement.navigation.clients' | translate }}
+    </a>
+
+    <span aria-hidden="true">/</span>
+
+    <strong>
+      {{ clientName() || (keys + '.title' | translate) }}
+    </strong>
+  </nav>
+
+  @if (isLoading()) {
+    <app-loading-state />
+  }
+
+  @if (errorKey(); as error) {
+    <app-alert
+      [titleKey]="keys + '.errorTitle'"
+      [messageKey]="error"
+      tone="danger"
+    />
+  }
+
+  <section class="client-header">
+    <div class="client-header__identity">
+      <app-avatar
+        class="client-header__avatar"
+        [name]="clientName()"
+        [imageSrc]="client()?.avatarUrl ?? null"
+        [initials]="clientName() ? null : ''"
+        shape="square"
+        size="xl"
+      />
+
+      <div class="client-header__information">
+        <div class="client-header__heading">
+          <h1>{{ clientName() || '—' }}</h1>
+
+          @if (client()?.associatedAt; as associatedAt) {
+            <app-status-badge
+              [labelKey]="keys + '.associationConfirmed'"
+              [labelParams]="{ date: date(associatedAt) }"
+              tone="success"
+            />
+          }
+        </div>
+
+        <p class="client-header__description">
+          @if (client(); as data) {
+            {{ data.roleLabel || '' }}
+
+            @if (data.roleLabel && data.description) {
+              ·
+            }
+
+            {{ data.description || '' }}
+          } @else {
+            {{ keys + '.unavailableTitle' | translate }}
+          }
+        </p>
+
+        <dl class="client-header__contacts">
+          <div>
+            <dt>{{ keys + '.email' | translate }}</dt>
+
+            <dd>{{ client()?.email || '—' }}</dd>
+          </div>
+
+          <div>
+            <dt>{{ keys + '.phone' | translate }}</dt>
+
+            <dd>{{ client()?.phone || '—' }}</dd>
+          </div>
+
+          <div>
+            <dt>{{ keys + '.address' | translate }}</dt>
+
+            <dd>{{ client()?.officialAddress || '—' }}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="client-header__actions">
+      <app-action-button
+        [labelKey]="keys + '.openCurrentCase'"
+        [iconSrc]="icons + '/open-case.svg'"
+        [fullWidth]="true"
+        [disabled]="
+          !currentCase() || !caseNavigationAvailable()
+        "
+        (actionRequested)="openCurrentCase()"
+      />
+
+      @if (client()?.email; as email) {
+        <a
+          class="client-detail__contact-button"
+          [href]="'mailto:' + email"
+        >
+          <img [src]="icons + '/mail.svg'" alt="" />
+
+          {{ keys + '.contactEmail' | translate }}
+        </a>
+      } @else {
+        <app-action-button
+          class="client-header__mail"
+          [labelKey]="keys + '.contactEmail'"
+          [iconSrc]="icons + '/mail.svg'"
+          variant="secondary"
+          [fullWidth]="true"
+          [disabled]="true"
+        />
+      }
+    </div>
+  </section>
+
+  <section class="client-cases">
+    <header class="client-cases__heading">
+      <div>
+        <h2>{{ keys + '.cases.title' | translate }}</h2>
+
+        <p>{{ keys + '.cases.description' | translate }}</p>
+      </div>
+
+      @if (currentCase(); as item) {
+        <span class="client-cases__reference">
+          {{
+            keys + '.cases.legalReference'
+              | translate: { reference: item.reference }
+          }}
+        </span>
+      }
+    </header>
+
+    @if (isPreview) {
+      <ng-container
+        *ngTemplateOutlet="
+          caseCard;
+          context: { $implicit: null }
+        "
+      />
+    } @else {
+      @for (item of cases(); track item.id) {
+        <ng-container
+          *ngTemplateOutlet="
+            caseCard;
+            context: { $implicit: item }
+          "
+        />
+      } @empty {
+        @if (!isLoading() && !errorKey()) {
+          <div class="client-detail__empty">
+            <app-empty-state
+              [titleKey]="
+                client()
+                  ? keys + '.cases.empty'
+                  : keys + '.unavailableTitle'
+              "
+              [descriptionKey]="
+                client()
+                  ? null
+                  : keys + '.unavailableDescription'
+              "
+            />
+          </div>
+        }
+      }
+    }
+  </section>
+</div>
+
+<ng-template #caseCard let-item>
+  @let property = item?.property;
+
+  <article class="client-case">
+    <header class="client-case__header">
+      <div class="client-case__metadata">
+        <button
+          type="button"
+          class="client-case__reference"
+          [disabled]="!item || !caseNavigationAvailable()"
+          (click)="openCase(item.id)"
+        >
+          {{
+            keys + '.cases.reference'
+              | translate: {
+              reference: item?.reference ?? '—'
+            }
+          }}
+        </button>
+
+        @if (item) {
+          <app-status-badge
+            [labelKey]="keys + '.cases.accepted'"
+            tone="success"
+          />
+
+          <app-status-badge
+            [labelKey]="
+              'notaryManagement.dashboard.transactions.' +
+              item.transactionType
+            "
+            tone="neutral"
+            [showDot]="false"
+          />
+        }
+      </div>
+
+      <div class="client-case__dates">
+        <span>
+          {{
+            keys + '.cases.received'
+              | translate: {
+              date: dateTime(item?.receivedAt ?? null)
+            }
+          }}
+        </span>
+
+        <span aria-hidden="true">·</span>
+
+        <span>
+          {{
+            keys + '.cases.validated'
+              | translate: {
+              date: date(item?.validatedAt ?? null)
+            }
+          }}
+        </span>
+      </div>
+    </header>
+
+    <div class="client-case__body">
+      <div class="client-case__photo">
+        @if (property?.imageUrl; as image) {
+          <img
+            class="client-case__property-image"
+            [src]="image"
+            alt=""
+            loading="lazy"
+          />
+        }
+
+        @if (property?.peb; as peb) {
+          <app-peb-badge
+            class="client-case__peb"
+            [rating]="peb"
+            size="small"
+          />
+        }
+      </div>
+
+      <div class="client-case__information">
+        <div class="client-case__title">
+          <h3>{{ property?.title || '—' }}</h3>
+
+          <strong>{{ price(property?.price ?? null) }}</strong>
+        </div>
+
+        <div class="client-case__location">
+          <img [src]="icons + '/location.svg'" alt="" />
+
+          <span>{{ property?.address || '—' }}</span>
+
+          @if (property?.floor != null) {
+            <span aria-hidden="true">·</span>
+
+            <span>
+              {{
+                keys + '.property.floor'
+                  | translate: {
+                  floor: property.floor,
+                  total: property.totalFloors ?? '—'
+                }
+              }}
+            </span>
+          }
+        </div>
+
+        <div class="client-case__features">
+          <span>
+            <img [src]="icons + '/area.svg'" alt="" />
+
+            {{
+              keys + '.property.area'
+                | translate: {
+                value: number(property?.livingArea ?? null)
+              }
+            }}
+          </span>
+
+          <span>
+            <img [src]="icons + '/bedroom.svg'" alt="" />
+
+            {{
+              keys + '.property.bedrooms'
+                | translate: {
+                value: number(property?.bedrooms ?? null)
+              }
+            }}
+          </span>
+
+          <span>
+            <img [src]="icons + '/terrace.svg'" alt="" />
+
+            {{
+              keys + '.property.terrace'
+                | translate: {
+                value: number(property?.terraceArea ?? null)
+              }
+            }}
+          </span>
+
+          <span>
+            <img
+              [src]="icons + '/cadastral-income.svg'"
+              alt=""
+            />
+
+            {{
+              keys + '.property.cadastralIncome'
+                | translate: {
+                value: price(property?.cadastralIncome ?? null)
+              }
+            }}
+          </span>
+        </div>
+
+        @if (property?.agency || isPreview) {
+          <div class="client-case__agency">
+            <app-avatar
+              class="client-case__agency-avatar"
+              [name]="property?.agency?.name || ''"
+              [imageSrc]="property?.agency?.logoUrl ?? null"
+              [initials]="property?.agency?.name ? null : ''"
+              size="md"
+            />
+
+            <div class="client-case__agency-identity">
+              <strong>
+                {{
+                  property?.agency?.name ||
+                  (keys + '.property.agency' | translate)
+                }}
+              </strong>
+
+              @if (property?.agency?.agentName; as agent) {
+                <span>{{ agent }}</span>
+              }
+
+              <span>
+                IPI {{ property?.agency?.ipiNumber || '—' }}
+              </span>
+            </div>
+
+            @if (property?.agency?.phone; as phone) {
+              <a
+                class="client-detail__link"
+                [href]="'tel:' + phone"
+              >
+                <img [src]="icons + '/phone.svg'" alt="" />
+
+                {{ keys + '.property.contactAgency' | translate }}
+              </a>
+            } @else {
+              <button
+                type="button"
+                class="client-detail__link"
+                disabled
+              >
+                <img [src]="icons + '/phone.svg'" alt="" />
+
+                {{ keys + '.property.contactAgency' | translate }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <section class="client-case__documents">
+      <header class="client-case__documents-header">
+        <h4>
+          <img [src]="icons + '/documents.svg'" alt="" />
+
+          {{ keys + '.documents.title' | translate }}
+
+          @if (item?.documents; as documents) {
+            ({{ documents.length }})
+          }
+        </h4>
+
+        <button
+          type="button"
+          class="client-detail__link"
+          [disabled]="
+            !item?.documents?.length ||
+            !downloadsAvailable()
+          "
+          (click)="downloadArchive(item.id)"
+        >
+          <img [src]="icons + '/archive.svg'" alt="" />
+
+          {{ keys + '.documents.downloadAll' | translate }}
+
+          @if (item?.archiveSizeInBytes != null) {
+            (ZIP · {{ documentSize(item.archiveSizeInBytes) }})
+          }
+        </button>
+      </header>
+
+      <div class="client-case__document-grid">
+        @if (item?.documents; as documents) {
+          @for (document of documents; track document.id) {
+            <article class="client-document">
+              <div
+                class="client-document__icon"
+                [attr.data-category]="document.category"
+              >
+                <img
+                  [src]="documentIcon(document.category)"
+                  alt=""
+                />
+              </div>
+
+              <div class="client-document__identity">
+                <strong>{{ document.name }}</strong>
+
+                @if (document.description) {
+                  <span>{{ document.description }}</span>
+                }
+
+                <small>
+                  {{ documentType(document.mimeType) }}
+
+                  ·
+
+                  {{ documentSize(document.sizeInBytes) }}
+                </small>
+              </div>
+
+              <button
+                type="button"
+                class="client-document__download"
+                [disabled]="!downloadsAvailable()"
+                [attr.aria-label]="
+                  keys + '.documents.download'
+                    | translate: { name: document.name }
+                "
+                (click)="downloadDocument(item.id, document.id)"
+              >
+                <img [src]="icons + '/download.svg'" alt="" />
+              </button>
+            </article>
+          } @empty {
+            <p class="client-case__document-empty">
+              {{ keys + '.documents.empty' | translate }}
+            </p>
+          }
+        } @else {
+          <p class="client-case__document-empty">
+            {{ keys + '.unavailableTitle' | translate }}
+          </p>
+        }
+
+        <button
+          type="button"
+          class="client-case__note"
+          disabled
+        >
+          <img [src]="icons + '/note.svg'" alt="" />
+
+          {{ keys + '.documents.addNote' | translate }}
+        </button>
+      </div>
+    </section>
+  </article>
+</ng-template>
