@@ -61,17 +61,26 @@ describe('PropertiesSearchComponent', () => {
     fixture.detectChanges();
 
     const selects = [...element.querySelectorAll('select')];
-    expect(selects).toHaveLength(6);
+    expect(selects).toHaveLength(5);
     for (const select of selects) {
       expect(select.parentElement?.matches('.ui-select')).toBe(true);
       expect(select.parentElement?.querySelector('.ui-select__chevron')).not.toBeNull();
     }
 
+    const province = element.querySelector<HTMLInputElement>(
+      '.advanced-filters__province input[value="1"]',
+    );
+
+    expect(province).not.toBeNull();
+
+    province!.click();
+
+    fixture.detectChanges();
+
     const values = {
       propertyType: 'house',
       budgetMax: '250000',
       bedrooms: '3',
-      provinceId: '1',
       etatId: '2',
     };
     for (const [name, value] of Object.entries(values)) {
@@ -92,7 +101,7 @@ describe('PropertiesSearchComponent', () => {
       expect.objectContaining({
         queryParams: expect.objectContaining({
           ...values,
-          provinceId: 1,
+          provinceId: [1],
           etatId: 2,
           debitInternetMinMbps: 30.5,
           page: null,

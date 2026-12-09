@@ -4005,5 +4005,12 @@
     "balcony": "Balkon",
     "elevator": "Lift",
     "pool": "Zwembad"
+  },
+  "propertyProvinceFilter": {
+    "title": "Provincies en Brussel",
+    "selected": "Geselecteerd: {{count}}",
+    "clear": "Selectie wissen",
+    "all": "Alle provincies",
+    "done": "Klaar"
   }
 }

@@ -5,6 +5,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 
 import { PropertySearchOptionsResponse } from '../../models/property-search-options.model';
 
+import { readProvinceIds } from '../../utils/property-province-search';
+
 type FilterKey =
   | 'transactionType'
   | 'location'
@@ -27,6 +29,7 @@ type FilterKey =
 interface SearchFilterChip {
   key: FilterKey;
   label: string;
+  provinceId?: number;
 }
 
 @Component({
@@ -77,8 +80,6 @@ export class PropertySearchActiveFiltersComponent {
 
     const chips: SearchFilterChip[] = [];
 
-
-
     const transaction = params.get('transactionType');
 
     if (transaction === 'sale') {
@@ -93,8 +94,6 @@ export class PropertySearchActiveFiltersComponent {
       });
     }
 
-
-
     const location = params.get('location')?.trim();
 
     if (location) {
@@ -103,8 +102,6 @@ export class PropertySearchActiveFiltersComponent {
         label: `Localité : ${location}`,
       });
     }
-
-
 
     const propertyType = params.get('propertyType');
 
@@ -121,8 +118,6 @@ export class PropertySearchActiveFiltersComponent {
       });
     }
 
-
-
     const budgetMax = this.readNumber(params.get('budgetMax'));
 
     if (budgetMax !== null) {
@@ -131,8 +126,6 @@ export class PropertySearchActiveFiltersComponent {
         label: `Max. ${budgetMax.toLocaleString('fr-BE')} €`,
       });
     }
-
-
 
     const bedrooms = this.readNumber(params.get('bedrooms'));
 
@@ -143,8 +136,6 @@ export class PropertySearchActiveFiltersComponent {
       });
     }
 
-
-
     const minArea = this.readNumber(params.get('minArea'));
 
     if (minArea !== null) {
@@ -153,8 +144,6 @@ export class PropertySearchActiveFiltersComponent {
         label: `Surface min. ${minArea} m²`,
       });
     }
-
-
 
     const peb = params.get('peb');
 
@@ -165,20 +154,23 @@ export class PropertySearchActiveFiltersComponent {
       });
     }
 
+    const provinceIds = readProvinceIds(params.getAll('provinceId'));
 
-
-    const provinceId = this.readId(params.get('provinceId'));
-
-    if (provinceId !== null) {
+    for (const provinceId of provinceIds) {
       const province = this.options()?.provinces.find((option) => option.id === provinceId);
+
+      if (!province) {
+        continue;
+      }
 
       chips.push({
         key: 'provinceId',
-        label: `Province : ${province?.libelle ?? provinceId}`,
+
+        label: province.libelle,
+
+        provinceId,
       });
     }
-
-
 
     const etatId = this.readId(params.get('etatId'));
 
@@ -189,7 +181,6 @@ export class PropertySearchActiveFiltersComponent {
         key: 'etatId',
         label: `État : ${etat?.libelle ?? etatId}`,
       });
-
     }
 
     const debitInternetMinMbps = this.readNumber(params.get('debitInternetMinMbps'));
@@ -219,12 +210,41 @@ export class PropertySearchActiveFiltersComponent {
     return chips;
   });
 
-  removeFilter(key: FilterKey): void {
+  // ==========================================
+  // SUPPRESSION D'UN FILTRE
+  // ==========================================
+
+  removeFilter(
+    key: FilterKey,
+
+    provinceId?: number,
+  ): void {
+    if (key === 'provinceId' && provinceId !== undefined) {
+      const remaining = readProvinceIds(this.queryParams().getAll('provinceId')).filter(
+        (id) => id !== provinceId,
+      );
+
+      void this.router.navigate([], {
+        relativeTo: this.route,
+
+        queryParams: {
+          provinceId: remaining.length > 0 ? remaining : null,
+
+          page: null,
+        },
+
+        queryParamsHandling: 'merge',
+      });
+
+      return;
+    }
+
     void this.router.navigate([], {
       relativeTo: this.route,
 
       queryParams: {
         [key]: null,
+
         page: null,
       },
 

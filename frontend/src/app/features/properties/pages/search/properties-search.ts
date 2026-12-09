@@ -53,6 +53,11 @@ import { mapPropertyAdvertiser } from '../../../../shared/properties/mappers/pro
 import type { PropertyAdvertiser } from '../../../../shared/properties/models/property-advertiser.model';
 
 import {
+  readProvinceIds,
+  searchByProvinces,
+} from '../../../../shared/properties/utils/property-province-search';
+
+import {
   PropertySearchOption,
   PropertySearchOptionsResponse,
 } from '../../../../shared/properties/models/property-search-options.model';
@@ -150,7 +155,7 @@ export class PropertiesSearchComponent implements OnInit {
 
   readonly filterOptions = signal<PropertySearchOptionsResponse | null>(null);
 
-  readonly selectedProvinceId = signal<number | null>(null);
+  readonly selectedProvinceIds = signal<readonly number[]>([]);
   readonly selectedEtatId = signal<number | null>(null);
   readonly selectedDebitInternetMinMbps = signal<number | null>(null);
 
@@ -165,7 +170,7 @@ export class PropertiesSearchComponent implements OnInit {
   readonly advancedFilterCount = computed(
     () =>
       [
-        this.selectedProvinceId() !== null,
+        this.selectedProvinceIds().length > 0,
         this.selectedEtatId() !== null,
         this.selectedDebitInternetMinMbps() !== null,
         this.selectedGarage(),
@@ -234,7 +239,7 @@ export class PropertiesSearchComponent implements OnInit {
 
       this.selectedSort.set(this.isSort(sort) ? sort : 'id-desc');
 
-      this.selectedProvinceId.set(this.readId(params.get('provinceId')));
+      this.selectedProvinceIds.set(readProvinceIds(params.getAll('provinceId')));
 
       this.selectedEtatId.set(this.readId(params.get('etatId')));
       this.selectedDebitInternetMinMbps.set(
@@ -390,12 +395,6 @@ export class PropertiesSearchComponent implements OnInit {
       query.pebBienId = this.findOptionId(options.pebs, peb);
     }
 
-    const provinceId = this.readId(params.get('provinceId'));
-
-    if (provinceId !== null) {
-      query.provinceId = provinceId;
-    }
-
     const etatId = this.readId(params.get('etatId'));
 
     if (etatId !== null) {
@@ -452,7 +451,17 @@ export class PropertiesSearchComponent implements OnInit {
 
           const query = this.buildSearchQuery(options);
 
-          return this.searchService.search(query).pipe(
+          const provinceIds = this.selectedProvinceIds();
+
+          return searchByProvinces(
+            query,
+
+            provinceIds,
+
+            options.provinces,
+
+            (request) => this.searchService.search(request),
+          ).pipe(
             map((response) => ({
               response,
 
@@ -504,7 +513,7 @@ export class PropertiesSearchComponent implements OnInit {
     const filters = this.advancedFilters?.getFilters();
     const advancedParams: Params = filters
       ? {
-          provinceId: filters.provinceId,
+          provinceId: filters.provinceIds.length > 0 ? filters.provinceIds : null,
           etatId: filters.etatId,
           debitInternetMinMbps: filters.debitInternetMinMbps,
           garage: filters.garage ? 'true' : null,
