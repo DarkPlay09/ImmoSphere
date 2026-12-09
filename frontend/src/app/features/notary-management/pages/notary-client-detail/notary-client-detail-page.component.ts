@@ -4,7 +4,7 @@ import { NgTemplateOutlet } from '@angular/common';
 
 import { toSignal } from '@angular/core/rxjs-interop';
 
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
@@ -66,6 +66,8 @@ import { formatClientAssociationDate } from '../notary-clients/notary-clients-vi
 })
 export class NotaryClientDetailPageComponent {
   private readonly route = inject(ActivatedRoute);
+
+  private readonly router = inject(Router);
 
   private readonly translate = inject(TranslateService);
 
@@ -215,20 +217,18 @@ export class NotaryClientDetailPageComponent {
   // NAVIGATION VERS UN DOSSIER
   // ==========================================
 
-  readonly caseNavigationAvailable = input(false);
-
-  readonly caseRequested = output<string>();
+  readonly caseNavigationAvailable = computed(() => !this.isPreview);
 
   openCase(caseId: string): void {
-    if (
-      this.isPreview ||
-      !this.caseNavigationAvailable() ||
-      !this.cases().some((item) => item.id === caseId)
-    ) {
+    if (!this.caseNavigationAvailable() || !this.cases().some((item) => item.id === caseId)) {
       return;
     }
 
-    this.caseRequested.emit(caseId);
+    void this.router.navigate(['/notary/cases/detail'], {
+      queryParams: {
+        case: caseId,
+      },
+    });
   }
 
   openCurrentCase(): void {

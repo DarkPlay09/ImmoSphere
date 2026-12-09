@@ -1,0 +1,268 @@
+﻿<div class="case-detail">
+  <header class="case-detail__header">
+    <div class="case-detail__heading">
+      <nav
+        class="case-detail__breadcrumb"
+        [attr.aria-label]="keys + '.breadcrumb' | translate"
+      >
+        <a [routerLink]="casesRoute">
+          <img
+            [src]="icons + '/folder.svg'"
+            alt=""
+          />
+
+          {{
+            'notaryManagement.navigation.cases'
+              | translate
+          }}
+        </a>
+
+        <span aria-hidden="true">/</span>
+
+        <strong aria-current="page">
+          {{ reference() }}
+        </strong>
+      </nav>
+
+      <h1>
+        {{
+          keys + '.title'
+            | translate: {
+            reference: reference()
+          }
+        }}
+      </h1>
+    </div>
+
+    <a
+      class="case-detail__back"
+      [routerLink]="casesRoute"
+    >
+      <img
+        [src]="icons + '/back.svg'"
+        alt=""
+      />
+
+      {{ keys + '.back' | translate }}
+    </a>
+  </header>
+
+  @if (isPreview || isLoaded()) {
+    <section
+      class="case-summary"
+      [attr.aria-label]="keys + '.summary.title' | translate"
+    >
+      <div class="case-summary__identity">
+        <div class="case-summary__photo">
+          @if (property()?.imageUrl; as image) {
+            <img
+              class="case-summary__property-image"
+              [src]="image"
+              alt=""
+            />
+          }
+
+          @if (property()?.peb; as peb) {
+            <app-peb-badge
+              class="case-summary__peb"
+              [rating]="peb"
+              size="small"
+            />
+          }
+        </div>
+
+        <div class="case-summary__information">
+          <div class="case-summary__heading">
+            <h2>
+              {{ property()?.title || '—' }}
+            </h2>
+
+            @if (isLoaded()) {
+              <span class="case-summary__accepted">
+                <img
+                  [src]="icons + '/accepted.svg'"
+                  alt=""
+                />
+
+                {{ keys + '.summary.accepted' | translate }}
+              </span>
+            }
+          </div>
+
+          <div class="case-summary__location">
+            <img
+              [src]="icons + '/location.svg'"
+              alt=""
+            />
+
+            <span>{{ propertyAddress() }}</span>
+
+            @if (property()?.floor != null) {
+              <span aria-hidden="true">·</span>
+
+              <span>
+                {{
+                  keys + '.summary.floor'
+                    | translate: {
+                    floor: property()?.floor
+                  }
+                }}
+              </span>
+            }
+          </div>
+
+          <div class="case-summary__metadata">
+            <strong class="case-summary__price">
+              {{ price(property()?.price ?? null) }}
+            </strong>
+
+            <span
+              class="case-summary__separator"
+              aria-hidden="true"
+            >
+              ·
+            </span>
+
+            <span class="case-summary__client">
+              {{ keys + '.summary.client' | translate }}
+
+              <strong>{{ clientName() }}</strong>
+            </span>
+
+            <span
+              class="case-summary__separator"
+              aria-hidden="true"
+            >
+              ·
+            </span>
+
+            <span class="case-summary__documents">
+              <img
+                [src]="icons + '/document.svg'"
+                alt=""
+              />
+
+              @if (caseData()?.documentCount == null) {
+                {{ keys + '.summary.documentsUnavailable' | translate }}
+              } @else {
+                {{
+                  (
+                    caseData()?.documentCount === 1
+                      ? keys + '.summary.documentSingle'
+                      : keys + '.summary.documentMultiple'
+                  )
+                    | translate: {
+                    count: caseData()?.documentCount
+                  }
+                }}
+              }
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-summary__agreement">
+        <span>
+          {{ keys + '.summary.agreementDate' | translate }}
+        </span>
+
+        <strong>{{ agreementDate() }}</strong>
+      </div>
+    </section>
+  }
+
+  <nav
+    class="case-tabs"
+    [attr.aria-label]="keys + '.tabs.label' | translate"
+  >
+    @for (tab of tabs(); track tab.id) {
+      <a
+        class="case-tabs__item"
+        [class.is-active]="selectedTab() === tab.id"
+        [attr.aria-current]="
+          selectedTab() === tab.id ? 'page' : null
+        "
+        [routerLink]="detailRoute"
+        [queryParams]="tabQueryParams(tab.id)"
+      >
+        <img
+          [src]="
+            selectedTab() === tab.id
+              ? tab.activeIconSrc
+              : tab.iconSrc
+          "
+          alt=""
+        />
+
+        <span>{{ tab.labelKey | translate }}</span>
+
+        @if (tab.count !== null) {
+          <span class="case-tabs__count">
+            {{ tab.count }}
+          </span>
+        }
+      </a>
+    }
+  </nav>
+
+  <section
+    class="case-detail__content"
+    [attr.aria-label]="selectedTabLabelKey() | translate"
+    [attr.aria-busy]="isLoading()"
+  >
+    @if (isLoading()) {
+      <app-loading-state />
+    } @else if (errorKey(); as error) {
+      <app-alert
+        [titleKey]="keys + '.errorTitle'"
+        [messageKey]="error"
+        tone="danger"
+      />
+
+      @if (retryAvailable() && !isPreview) {
+        <div class="case-detail__retry">
+          <app-action-button
+            labelKey="notaryManagement.cases.retry"
+            variant="secondary"
+            (actionRequested)="retry()"
+          />
+        </div>
+      }
+    } @else if (isPreview || isLoaded()) {
+      @switch (selectedTab()) {
+        @case ('information') {
+          <app-empty-state
+            [titleKey]="keys + '.tabs.information'"
+            [descriptionKey]="keys + '.sectionUnavailable'"
+            [iconSrc]="icons + '/information-active.svg'"
+          />
+        }
+
+        @case ('parties') {
+          <app-empty-state
+            [titleKey]="keys + '.tabs.parties'"
+            [descriptionKey]="keys + '.sectionUnavailable'"
+            [iconSrc]="icons + '/parties-active.svg'"
+          />
+        }
+
+        @case ('documents') {
+          <app-empty-state
+            [titleKey]="keys + '.tabs.documents'"
+            [descriptionKey]="keys + '.sectionUnavailable'"
+            [iconSrc]="icons + '/documents-active.svg'"
+          />
+        }
+      }
+    } @else {
+      <app-empty-state
+        [titleKey]="keys + '.unavailableTitle'"
+        [descriptionKey]="
+          caseId()
+            ? keys + '.unavailableDescription'
+            : keys + '.missingIdentifier'
+        "
+      />
+    }
+  </section>
+</div>

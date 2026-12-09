@@ -2993,6 +2993,32 @@
         "summary": "Affichage de {{first}} à {{last}} sur {{total}} dossiers"
       }
     },
+    "detail": {
+      "title": "Dossier {{reference}}",
+      "breadcrumb": "Fil d'Ariane du dossier",
+      "back": "Retour aux dossiers",
+      "unavailableTitle": "Données indisponibles",
+      "unavailableDescription": "Les informations du dossier seront affichées lorsque le service sera disponible.",
+      "missingIdentifier": "Sélectionnez un dossier depuis la liste des dossiers accessibles.",
+      "errorTitle": "Impossible de charger le dossier",
+      "sectionUnavailable": "Cette section n'est pas encore disponible.",
+      "summary": {
+        "title": "Résumé du dossier immobilier",
+        "accepted": "Association acceptée",
+        "client": "Client :",
+        "floor": "Étage {{floor}}",
+        "agreementDate": "Date compromis visée",
+        "documentSingle": "{{count}} document disponible",
+        "documentMultiple": "{{count}} documents disponibles",
+        "documentsUnavailable": "Documents : —"
+      },
+      "tabs": {
+        "label": "Sections du dossier",
+        "information": "Informations du bien",
+        "parties": "Parties impliquées",
+        "documents": "Documents"
+      }
+    },
     "accessDenied": {
       "title": "Accès refusé",
       "forbidden": "Vous ne disposez pas des autorisations nécessaires pour accéder à l'espace notaire.",

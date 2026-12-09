@@ -1,0 +1,63 @@
+﻿import type { NotaryCaseListItem, NotaryCaseListProperty } from './notary-cases.model';
+
+// ==========================================
+// ONGLETS DU DOSSIER
+// ==========================================
+
+export type NotaryCaseDetailTab = 'information' | 'parties' | 'documents';
+
+// ==========================================
+// BIEN IMMOBILIER DU DOSSIER
+// ==========================================
+
+export interface NotaryCaseDetailProperty extends NotaryCaseListProperty {
+  id: string;
+
+  address: string | null;
+
+  imageUrl: string | null;
+
+  price: number | null;
+
+  peb: string | null;
+
+  floor: number | null;
+}
+
+// ==========================================
+// DÉTAIL DU DOSSIER
+// ==========================================
+
+export interface NotaryCaseDetail extends Omit<NotaryCaseListItem, 'property'> {
+  property: NotaryCaseDetailProperty;
+
+  expectedAgreementDate: string | null;
+
+  partyCount: number | null;
+}
+
+// ==========================================
+// ÉTAT DU DOSSIER
+// ==========================================
+
+export type NotaryCaseDetailState =
+  | {
+      status: 'unavailable';
+    }
+  | {
+      status: 'loading';
+
+      caseId: string;
+    }
+  | {
+      status: 'error';
+
+      caseId: string;
+
+      errorKey: string;
+    }
+  | {
+      status: 'loaded';
+
+      data: NotaryCaseDetail;
+    };

@@ -12,7 +12,7 @@
 
 import { toSignal } from '@angular/core/rxjs-interop';
 
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
@@ -99,6 +99,8 @@ import {
 })
 export class NotaryCasesPageComponent {
   private readonly route = inject(ActivatedRoute);
+
+  private readonly router = inject(Router);
 
   private readonly translate = inject(TranslateService);
 
@@ -450,5 +452,21 @@ export class NotaryCasesPageComponent {
     if (!this.isPreview && this.retryAvailable() && !this.isLoading()) {
       this.retryRequested.emit();
     }
+  }
+
+  // ==========================================
+  // NAVIGATION VERS LE DÉTAIL DU DOSSIER
+  // ==========================================
+
+  openCase(caseId: string): void {
+    if (this.isPreview || !this.cases().some((item) => item.id === caseId)) {
+      return;
+    }
+
+    void this.router.navigate(['/notary/cases/detail'], {
+      queryParams: {
+        case: caseId,
+      },
+    });
   }
 }

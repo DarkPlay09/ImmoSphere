@@ -280,6 +280,7 @@
     [iconSrc]="icons + '/arrow.svg'"
     iconPosition="end"
     size="sm"
-    [disabled]="true"
+    [disabled]="isPreview"
+    (actionRequested)="openCase(item.id)"
   />
 </ng-template>

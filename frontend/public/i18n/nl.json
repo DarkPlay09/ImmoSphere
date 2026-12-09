@@ -2989,6 +2989,32 @@
         "summary": "Weergave van {{first}} tot {{last}} van {{total}} dossiers"
       }
     },
+    "detail": {
+      "title": "Dossier {{reference}}",
+      "breadcrumb": "Broodkruimelpad van het dossier",
+      "back": "Terug naar dossiers",
+      "unavailableTitle": "Gegevens niet beschikbaar",
+      "unavailableDescription": "De dossierinformatie wordt weergegeven zodra de dienst beschikbaar is.",
+      "missingIdentifier": "Selecteer een dossier uit de lijst met toegankelijke dossiers.",
+      "errorTitle": "Het dossier kan niet worden geladen",
+      "sectionUnavailable": "Deze sectie is nog niet beschikbaar.",
+      "summary": {
+        "title": "Samenvatting van het vastgoeddossier",
+        "accepted": "Koppeling aanvaard",
+        "client": "Cliënt:",
+        "floor": "Verdieping {{floor}}",
+        "agreementDate": "Beoogde datum overeenkomst",
+        "documentSingle": "{{count}} beschikbaar document",
+        "documentMultiple": "{{count}} beschikbare documenten",
+        "documentsUnavailable": "Documenten: —"
+      },
+      "tabs": {
+        "label": "Dossieronderdelen",
+        "information": "Vastgoedinformatie",
+        "parties": "Betrokken partijen",
+        "documents": "Documenten"
+      }
+    },
     "accessDenied": {
       "title": "Toegang geweigerd",
       "forbidden": "U beschikt niet over de vereiste rechten om toegang te krijgen tot de notarissenomgeving.",

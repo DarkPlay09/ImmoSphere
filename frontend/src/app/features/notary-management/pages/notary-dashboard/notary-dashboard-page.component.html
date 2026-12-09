@@ -488,11 +488,24 @@
 </ng-template>
 
 <ng-template #actionsCell let-item>
-  <button
-    type="button"
-    class="dashboard-button dashboard-button--small"
-    disabled
-  >
-    {{ keys + '.cases.open' | translate }}
-  </button>
+  @if (
+    item.associationStatus === 'accepted' &&
+    !isPreview
+    ) {
+    <a
+      class="dashboard-button dashboard-button--small"
+      [routerLink]="casesRoute + '/detail'"
+      [queryParams]="{ case: item.id }"
+    >
+      {{ keys + '.cases.open' | translate }}
+    </a>
+  } @else {
+    <button
+      type="button"
+      class="dashboard-button dashboard-button--small"
+      disabled
+    >
+      {{ keys + '.cases.open' | translate }}
+    </button>
+  }
 </ng-template>
