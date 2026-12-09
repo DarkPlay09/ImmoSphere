@@ -89,6 +89,10 @@
     &--danger {
       background: #ffdad6;
     }
+
+    &--muted {
+      background: #eae7ee;
+    }
   }
 
   &__metric-value {
@@ -297,10 +301,13 @@
 
   &__shortcut-action {
     flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: #ffffff;
     color: #521453;
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 600;
-    line-height: 18px;
+    line-height: 16px;
     white-space: nowrap;
   }
 }

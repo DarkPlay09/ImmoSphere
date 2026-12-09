@@ -4175,6 +4175,8 @@
       "statusLabel": "État des conditions",
       "published": "Version publiée",
       "notPublished": "Aucune version publiée",
+      "viewPublicPage": "Voir la page publique",
+      "publishedPreviewTitle": "Texte actuellement publié",
       "draft": "Brouillon",
       "draftSavedAt": "Enregistré le {{date}}",
       "noDraft": "Aucun brouillon",
@@ -4182,10 +4184,12 @@
       "textLabel": "Texte des conditions",
       "textHint": "Le brouillon n’est pas public tant qu’il n’est pas publié. Séparez les paragraphes par une ligne vide.",
       "actions": {
+        "edit": "Modifier",
         "saveDraft": "Enregistrer le brouillon",
         "publish": "Publier la nouvelle version"
       },
       "publishHint": "Enregistrez d’abord un brouillon avec le texte français.",
+      "unsavedHint": "Enregistrez vos modifications en brouillon avant de publier.",
       "publishDialog": {
         "title": "Publier la nouvelle version ?",
         "description": "Le brouillon remplacera les conditions affichées sur la page publique, avec la date du jour.",

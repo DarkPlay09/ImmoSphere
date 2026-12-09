@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { TranslatePipe } from '@ngx-translate/core';
+import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable, Subject, catchError, debounceTime, distinctUntilChanged, map, of, switchMap, tap } from 'rxjs';
+
+import type { LanguageCode } from '../../../../core/i18n/language.model';
 
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/confirm-dialog.component';
@@ -46,7 +48,12 @@ interface FormState {
 })
 export class AdminFaqPageComponent {
   private readonly api = inject(AdminContentApiService);
+  private readonly translate = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
+
+  readonly currentLang = toSignal(this.translate.onLangChange.pipe(map((event) => event.lang)), {
+    initialValue: this.translate.getCurrentLang() || 'fr',
+  });
 
   readonly queryText = signal('');
   readonly filters = signal<AdminFaqFilters>({ query: '', categorie: '', page: 1, pageSize: ADMIN_FAQ_PAGE_SIZE });
@@ -68,7 +75,10 @@ export class AdminFaqPageComponent {
   readonly deleteErrorKey = signal<string | null>(null);
 
   readonly questions = computed(() => this.pageData().elements);
-  readonly deleteQuestionText = computed(() => this.toDelete()?.textes.fr?.question ?? '');
+  readonly deleteQuestionText = computed(() => {
+    const question = this.toDelete();
+    return question ? this.questionText(question) : '';
+  });
 
   private readonly typedQueries = new Subject<string>();
   private readonly reloadCounter = signal(0);
@@ -152,7 +162,16 @@ export class AdminFaqPageComponent {
   }
 
   questionText(question: AdminFaqQuestion): string {
-    return question.textes.fr?.question ?? '';
+    return this.localizedText(question)?.question ?? '';
+  }
+
+  answerText(question: AdminFaqQuestion): string {
+    return this.localizedText(question)?.reponse ?? '';
+  }
+
+  private localizedText(question: AdminFaqQuestion) {
+    const lang = this.currentLang() as LanguageCode;
+    return question.textes[lang] ?? question.textes.fr;
   }
 
   categoryKey(code: string | null): string {

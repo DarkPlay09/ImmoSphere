@@ -35,7 +35,9 @@ public sealed class FaqAdminRepository : IFaqAdminRepository
         {
             string motif = recherche.Texte.ToLower();
             source = source.Where(f => f.Titre.ToLower().Contains(motif)
-                || f.Traductions.Any(t => t.Titre.ToLower().Contains(motif)));
+                || (f.Libelle != null && f.Libelle.ToLower().Contains(motif))
+                || f.Traductions.Any(t => t.Titre.ToLower().Contains(motif)
+                    || (t.Libelle != null && t.Libelle.ToLower().Contains(motif))));
         }
 
         int total = await source.CountAsync(cancellationToken);

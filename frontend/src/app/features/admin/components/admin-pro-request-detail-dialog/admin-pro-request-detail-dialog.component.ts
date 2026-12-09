@@ -62,6 +62,7 @@ export class AdminProRequestDetailDialogComponent implements OnInit {
   readonly reference = input.required<string>();
   readonly closed = output<void>();
   readonly decided = output<ProRequestStatus>();
+  readonly refreshed = output<void>();
 
   private readonly api = inject(AdminContentApiService);
   private readonly translate = inject(TranslateService);
@@ -137,7 +138,11 @@ export class AdminProRequestDetailDialogComponent implements OnInit {
           this.submitting.set(false);
           this.pendingAction.set(null);
           this.actionErrorKey.set(adminContentErrorKey(error));
-          this.conflictDecision.set(extractProRequestDecision(error));
+          const recorded = extractProRequestDecision(error);
+          this.conflictDecision.set(recorded);
+          if (recorded) {
+            this.refreshed.emit();
+          }
         },
       });
   }

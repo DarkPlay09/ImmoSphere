@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs';
 
@@ -28,7 +29,7 @@ export const TERMS_MAX_LENGTH = 50000;
 @Component({
   selector: 'app-admin-terms-page',
   standalone: true,
-  imports: [TranslatePipe, AlertComponent, ConfirmDialogComponent, LoadingStateComponent],
+  imports: [RouterLink, TranslatePipe, AlertComponent, ConfirmDialogComponent, LoadingStateComponent],
   templateUrl: './admin-terms-page.component.html',
   styleUrl: './admin-terms-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -45,6 +46,8 @@ export class AdminTermsPageComponent implements OnInit {
   readonly state = signal<TermsState>({ publiee: null, brouillon: null });
   readonly form = signal<TermsFormValue>(termsFormFrom(null));
   readonly activeLanguage = signal<LanguageCode>('fr');
+  readonly editing = signal(false);
+  readonly dirty = signal(false);
   readonly saving = signal(false);
   readonly publishing = signal(false);
   readonly confirmPublishOpen = signal(false);
@@ -57,8 +60,16 @@ export class AdminTermsPageComponent implements OnInit {
 
   readonly busy = computed(() => this.saving() || this.publishing());
   readonly canSave = computed(() => isTermsFormPublishable(this.form()) && !this.busy());
-  readonly canPublish = computed(() => this.state().brouillon !== null && !this.busy());
+  readonly canPublish = computed(() => this.state().brouillon !== null && !this.dirty() && !this.busy());
   readonly activeText = computed(() => this.form()[this.activeLanguage()]);
+  readonly publishedPreviewText = computed(() => {
+    const published = this.state().publiee?.contenus;
+    if (!published) {
+      return '';
+    }
+    const lang = this.activeLanguage();
+    return published[lang] ?? published.fr ?? '';
+  });
 
   ngOnInit(): void {
     this.load();
@@ -86,6 +97,12 @@ export class AdminTermsPageComponent implements OnInit {
     this.activeLanguage.set(language);
   }
 
+  startEditing(): void {
+    this.editing.set(true);
+    this.errorKey.set(null);
+    this.noticeKey.set(null);
+  }
+
   isFilled(language: LanguageCode): boolean {
     return this.form()[language].trim().length > 0;
   }
@@ -94,6 +111,7 @@ export class AdminTermsPageComponent implements OnInit {
     const text = (event.target as HTMLTextAreaElement).value;
     const language = this.activeLanguage();
     this.form.update((current) => ({ ...current, [language]: text }));
+    this.dirty.set(true);
     this.errorKey.set(null);
     this.noticeKey.set(null);
   }
@@ -113,6 +131,7 @@ export class AdminTermsPageComponent implements OnInit {
       .subscribe({
         next: (brouillon) => {
           this.saving.set(false);
+          this.dirty.set(false);
           this.state.update((current) => ({ ...current, brouillon }));
           this.noticeKey.set('admin.terms.notices.draftSaved');
         },
@@ -146,6 +165,8 @@ export class AdminTermsPageComponent implements OnInit {
   private applyState(state: TermsState): void {
     this.state.set(state);
     this.form.set(termsFormFrom(state.brouillon?.contenus ?? state.publiee?.contenus));
+    this.dirty.set(false);
+    this.editing.set(state.brouillon !== null || state.publiee === null);
   }
 
   private fail(error: unknown): void {

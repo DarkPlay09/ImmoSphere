@@ -4171,6 +4171,8 @@
       "statusLabel": "Terms status",
       "published": "Published version",
       "notPublished": "No published version",
+      "viewPublicPage": "View public page",
+      "publishedPreviewTitle": "Currently published text",
       "draft": "Draft",
       "draftSavedAt": "Saved on {{date}}",
       "noDraft": "No draft",
@@ -4178,10 +4180,12 @@
       "textLabel": "Terms text",
       "textHint": "The draft is not public until it is published. Separate paragraphs with a blank line.",
       "actions": {
+        "edit": "Edit",
         "saveDraft": "Save draft",
         "publish": "Publish the new version"
       },
       "publishHint": "First save a draft with the French text.",
+      "unsavedHint": "Save your changes as a draft before publishing.",
       "publishDialog": {
         "title": "Publish the new version?",
         "description": "The draft will replace the terms shown on the public page, with today’s date.",

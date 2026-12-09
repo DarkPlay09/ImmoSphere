@@ -4171,6 +4171,8 @@
       "statusLabel": "Status van de voorwaarden",
       "published": "Gepubliceerde versie",
       "notPublished": "Geen gepubliceerde versie",
+      "viewPublicPage": "Openbare pagina bekijken",
+      "publishedPreviewTitle": "Huidig gepubliceerde tekst",
       "draft": "Ontwerp",
       "draftSavedAt": "Opgeslagen op {{date}}",
       "noDraft": "Geen ontwerp",
@@ -4178,10 +4180,12 @@
       "textLabel": "Tekst van de voorwaarden",
       "textHint": "Het ontwerp is pas openbaar na publicatie. Scheid alinea’s met een lege regel.",
       "actions": {
+        "edit": "Bewerken",
         "saveDraft": "Ontwerp opslaan",
         "publish": "De nieuwe versie publiceren"
       },
       "publishHint": "Sla eerst een ontwerp op met de Franse tekst.",
+      "unsavedHint": "Sla eerst uw wijzigingen op als ontwerp voordat u publiceert.",
       "publishDialog": {
         "title": "De nieuwe versie publiceren?",
         "description": "Het ontwerp vervangt de voorwaarden op de openbare pagina, met de datum van vandaag.",

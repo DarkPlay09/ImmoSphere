@@ -149,6 +149,11 @@ export class AdminProRequestsPageComponent {
     this.retry();
   }
 
+  onRefreshed(): void {
+    this.countersStore.refresh();
+    this.retry();
+  }
+
   reference(request: ProRequestSummary): string {
     return proRequestDisplayReference(request);
   }

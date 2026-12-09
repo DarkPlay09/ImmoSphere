@@ -114,7 +114,7 @@
     font-weight: 700;
 
     &--notary {
-      background: #4f434c;
+      background: #583d56;
     }
   }
 
@@ -142,21 +142,36 @@
   }
 
   &__type {
-    padding: 1px 8px;
+    padding: 2px 8px;
     border-radius: 4px;
-    background: #e9e3ca;
+    background: #eae7ee;
     color: #521453;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
+
+    &--notary {
+      background: #e9e3ca;
+      color: #1e1c0d;
+    }
   }
 
   &__status {
-    padding: 1px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
     border-radius: 9999px;
     background: #e9e3ca;
     color: #1e1c0d;
-    font-size: 10px;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  &__status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #4a4735;
   }
 
   &__meta {

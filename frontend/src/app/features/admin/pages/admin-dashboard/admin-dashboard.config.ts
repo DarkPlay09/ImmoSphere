@@ -7,7 +7,7 @@ export interface DashboardIcon {
   readonly height: number;
 }
 
-export type DashboardTone = 'lavender' | 'sand' | 'danger';
+export type DashboardTone = 'lavender' | 'sand' | 'danger' | 'muted';
 
 export interface DashboardMetricCard {
   readonly id: string;
@@ -81,7 +81,7 @@ export const DASHBOARD_METRICS: readonly DashboardMetricCard[] = [
     linkLabelKey: 'admin.dashboard.links.reportedReviews',
     route: '/admin/reported-reviews',
     icon: ICONS.reportedReviews,
-    tone: 'lavender',
+    tone: 'muted',
   },
 ];
 

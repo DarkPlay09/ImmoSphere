@@ -29,9 +29,15 @@
           <div class="dashboard-requests__body">
             <p class="dashboard-requests__title">
               <strong>{{ fullName(request) }}</strong>
-              <span class="dashboard-requests__type">{{ 'admin.dashboard.requests.types.' + request.type | translate }}</span>
+              <span
+                class="dashboard-requests__type"
+                [class.dashboard-requests__type--notary]="request.type === 'notaire'"
+              >{{ 'admin.dashboard.requests.types.' + request.type | translate }}</span>
             </p>
-            <span class="dashboard-requests__status">{{ 'admin.dashboard.requests.underReview' | translate }}</span>
+            <span class="dashboard-requests__status">
+              <span class="dashboard-requests__status-dot" aria-hidden="true"></span>
+              {{ 'admin.dashboard.requests.underReview' | translate }}
+            </span>
             <p class="dashboard-requests__meta">
               <span>
                 @if (request.type === 'notaire') {

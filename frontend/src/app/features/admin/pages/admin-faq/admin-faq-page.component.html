@@ -60,7 +60,7 @@
             <div class="admin-faq__item-text">
               <span class="admin-faq__category-pill">{{ categoryKey(question.categorie) | translate }}</span>
               <h2>{{ questionText(question) }}</h2>
-              <p class="admin-faq__answer">{{ question.textes.fr?.reponse }}</p>
+              <p class="admin-faq__answer">{{ answerText(question) }}</p>
               <p class="admin-faq__languages">
                 <span class="admin-faq__sr-only">{{ 'admin.faq.languagesLabel' | translate }}</span>
                 @for (language of languages(question); track language) {

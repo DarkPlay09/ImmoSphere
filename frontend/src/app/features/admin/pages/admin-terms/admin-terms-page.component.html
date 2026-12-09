@@ -19,6 +19,9 @@
         <span class="admin-terms__status-label">{{ 'admin.terms.published' | translate }}</span>
         @if (state().publiee; as published) {
           <strong>{{ dateTime(published.datePublicationUtc) }}</strong>
+          <a class="admin-terms__public-link" routerLink="/conditions-utilisation">
+            {{ 'admin.terms.viewPublicPage' | translate }}
+          </a>
         } @else {
           <strong>{{ 'admin.terms.notPublished' | translate }}</strong>
         }
@@ -33,81 +36,121 @@
       </div>
     </section>
 
-    <section class="admin-terms__editor" [attr.aria-label]="'admin.terms.editorLabel' | translate">
-      <div class="admin-terms__tabs" role="tablist" [attr.aria-label]="'admin.content.languagesLabel' | translate">
-        @for (language of languages; track language) {
+    <div aria-live="polite">
+      @if (noticeKey(); as key) {
+        <app-alert [titleKey]="key" tone="success" [dismissible]="true" (dismissed)="noticeKey.set(null)" />
+      }
+    </div>
+
+    @if (!editing() && state().publiee) {
+      <section class="admin-terms__editor" [attr.aria-label]="'admin.terms.publishedPreviewTitle' | translate">
+        <div class="admin-terms__preview-header">
+          <h2>{{ 'admin.terms.publishedPreviewTitle' | translate }}</h2>
+          <button type="button" class="admin-terms__btn admin-terms__btn--primary" (click)="startEditing()">
+            {{ 'admin.terms.actions.edit' | translate }}
+          </button>
+        </div>
+
+        <div class="admin-terms__tabs" role="tablist" [attr.aria-label]="'admin.content.languagesLabel' | translate">
+          @for (language of languages; track language) {
+            <button
+              type="button"
+              role="tab"
+              class="admin-terms__tab"
+              [class.admin-terms__tab--active]="activeLanguage() === language"
+              [attr.aria-selected]="activeLanguage() === language"
+              (click)="selectLanguage(language)"
+            >
+              {{ 'admin.content.languages.' + language | translate }}
+            </button>
+          }
+        </div>
+
+        <div class="admin-terms__preview-body">{{ publishedPreviewText() }}</div>
+      </section>
+    } @else {
+      @if (state().publiee) {
+        <details class="admin-terms__published-details">
+          <summary>{{ 'admin.terms.publishedPreviewTitle' | translate }}</summary>
+          <div class="admin-terms__preview-body">{{ publishedPreviewText() }}</div>
+        </details>
+      }
+
+      <section class="admin-terms__editor" [attr.aria-label]="'admin.terms.editorLabel' | translate">
+        <div class="admin-terms__tabs" role="tablist" [attr.aria-label]="'admin.content.languagesLabel' | translate">
+          @for (language of languages; track language) {
+            <button
+              type="button"
+              role="tab"
+              class="admin-terms__tab"
+              [id]="'admin-terms-tab-' + language"
+              [class.admin-terms__tab--active]="activeLanguage() === language"
+              [attr.aria-selected]="activeLanguage() === language"
+              aria-controls="admin-terms-panel"
+              (click)="selectLanguage(language)"
+            >
+              {{ 'admin.content.languages.' + language | translate }}
+              @if (language === 'fr') {
+                <span aria-hidden="true">*</span>
+              }
+              @if (isFilled(language)) {
+                <span class="admin-terms__filled">{{ 'admin.content.filled' | translate }}</span>
+              }
+            </button>
+          }
+        </div>
+
+        <div
+          id="admin-terms-panel"
+          class="admin-terms__panel"
+          role="tabpanel"
+          [attr.aria-labelledby]="'admin-terms-tab-' + activeLanguage()"
+        >
+          <label class="admin-terms__label" for="admin-terms-text">{{ 'admin.terms.textLabel' | translate }}</label>
+          <p class="admin-terms__hint" id="admin-terms-hint">{{ 'admin.terms.textHint' | translate }}</p>
+          <textarea
+            id="admin-terms-text"
+            class="admin-terms__textarea"
+            rows="18"
+            aria-describedby="admin-terms-hint"
+            [maxLength]="maxLength"
+            [value]="activeText()"
+            (input)="onTextInput($event)"
+          ></textarea>
+        </div>
+
+        <div aria-live="polite">
+          @if (errorKey(); as key) {
+            <app-alert [titleKey]="key" tone="danger" role="alert" />
+          }
+        </div>
+
+        <div class="admin-terms__actions">
           <button
             type="button"
-            role="tab"
-            class="admin-terms__tab"
-            [id]="'admin-terms-tab-' + language"
-            [class.admin-terms__tab--active]="activeLanguage() === language"
-            [attr.aria-selected]="activeLanguage() === language"
-            aria-controls="admin-terms-panel"
-            (click)="selectLanguage(language)"
+            class="admin-terms__btn admin-terms__btn--ghost"
+            [disabled]="busy()"
+            [attr.aria-disabled]="!canSave()"
+            (click)="saveDraft()"
           >
-            {{ 'admin.content.languages.' + language | translate }}
-            @if (language === 'fr') {
-              <span aria-hidden="true">*</span>
-            }
-            @if (isFilled(language)) {
-              <span class="admin-terms__filled">{{ 'admin.content.filled' | translate }}</span>
-            }
+            {{ 'admin.terms.actions.saveDraft' | translate }}
           </button>
+          <button
+            type="button"
+            class="admin-terms__btn admin-terms__btn--primary"
+            [disabled]="!canPublish()"
+            (click)="confirmPublishOpen.set(true)"
+          >
+            {{ 'admin.terms.actions.publish' | translate }}
+          </button>
+        </div>
+        @if (dirty()) {
+          <p class="admin-terms__hint">{{ 'admin.terms.unsavedHint' | translate }}</p>
+        } @else if (!state().brouillon) {
+          <p class="admin-terms__hint">{{ 'admin.terms.publishHint' | translate }}</p>
         }
-      </div>
-
-      <div
-        id="admin-terms-panel"
-        class="admin-terms__panel"
-        role="tabpanel"
-        [attr.aria-labelledby]="'admin-terms-tab-' + activeLanguage()"
-      >
-        <label class="admin-terms__label" for="admin-terms-text">{{ 'admin.terms.textLabel' | translate }}</label>
-        <p class="admin-terms__hint" id="admin-terms-hint">{{ 'admin.terms.textHint' | translate }}</p>
-        <textarea
-          id="admin-terms-text"
-          class="admin-terms__textarea"
-          rows="18"
-          aria-describedby="admin-terms-hint"
-          [maxLength]="maxLength"
-          [value]="activeText()"
-          (input)="onTextInput($event)"
-        ></textarea>
-      </div>
-
-      <div aria-live="polite">
-        @if (errorKey(); as key) {
-          <app-alert [titleKey]="key" tone="danger" role="alert" />
-        }
-        @if (noticeKey(); as key) {
-          <app-alert [titleKey]="key" tone="success" />
-        }
-      </div>
-
-      <div class="admin-terms__actions">
-        <button
-          type="button"
-          class="admin-terms__btn admin-terms__btn--ghost"
-          [disabled]="busy()"
-          [attr.aria-disabled]="!canSave()"
-          (click)="saveDraft()"
-        >
-          {{ 'admin.terms.actions.saveDraft' | translate }}
-        </button>
-        <button
-          type="button"
-          class="admin-terms__btn admin-terms__btn--primary"
-          [disabled]="!canPublish()"
-          (click)="confirmPublishOpen.set(true)"
-        >
-          {{ 'admin.terms.actions.publish' | translate }}
-        </button>
-      </div>
-      @if (!state().brouillon) {
-        <p class="admin-terms__hint">{{ 'admin.terms.publishHint' | translate }}</p>
-      }
-    </section>
+      </section>
+    }
   }
 </div>
 

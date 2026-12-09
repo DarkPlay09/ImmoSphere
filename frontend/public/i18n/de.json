@@ -4171,6 +4171,8 @@
       "statusLabel": "Status der Bedingungen",
       "published": "Veröffentlichte Fassung",
       "notPublished": "Keine veröffentlichte Fassung",
+      "viewPublicPage": "Öffentliche Seite ansehen",
+      "publishedPreviewTitle": "Aktuell veröffentlichter Text",
       "draft": "Entwurf",
       "draftSavedAt": "Gespeichert am {{date}}",
       "noDraft": "Kein Entwurf",
@@ -4178,10 +4180,12 @@
       "textLabel": "Text der Bedingungen",
       "textHint": "Der Entwurf ist erst nach der Veröffentlichung öffentlich. Trennen Sie Absätze durch eine Leerzeile.",
       "actions": {
+        "edit": "Bearbeiten",
         "saveDraft": "Entwurf speichern",
         "publish": "Neue Fassung veröffentlichen"
       },
       "publishHint": "Speichern Sie zuerst einen Entwurf mit dem französischen Text.",
+      "unsavedHint": "Speichern Sie Ihre Änderungen als Entwurf, bevor Sie veröffentlichen.",
       "publishDialog": {
         "title": "Neue Fassung veröffentlichen?",
         "description": "Der Entwurf ersetzt die auf der öffentlichen Seite angezeigten Bedingungen, mit dem heutigen Datum.",
