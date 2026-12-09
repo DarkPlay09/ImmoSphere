@@ -2987,32 +2987,32 @@
       },
       "pagination": {
         "summary": "Showing {{first}} to {{last}} of {{total}} cases"
-      }
-    },
-    "detail": {
-      "title": "Case {{reference}}",
-      "breadcrumb": "Case breadcrumb",
-      "back": "Back to cases",
-      "unavailableTitle": "Data unavailable",
-      "unavailableDescription": "Case information will be displayed when the service becomes available.",
-      "missingIdentifier": "Select a case from the list of accessible cases.",
-      "errorTitle": "Unable to load the case",
-      "sectionUnavailable": "This section is not yet available.",
-      "summary": {
-        "title": "Property case summary",
-        "accepted": "Association accepted",
-        "client": "Client:",
-        "floor": "Floor {{floor}}",
-        "agreementDate": "Target agreement date",
-        "documentSingle": "{{count}} available document",
-        "documentMultiple": "{{count}} available documents",
-        "documentsUnavailable": "Documents: —"
       },
-      "tabs": {
-        "label": "Case sections",
-        "information": "Property information",
-        "parties": "Parties involved",
-        "documents": "Documents"
+      "detail": {
+        "title": "Case {{reference}}",
+        "breadcrumb": "Case breadcrumb",
+        "back": "Back to cases",
+        "unavailableTitle": "Data unavailable",
+        "unavailableDescription": "Case information will be displayed when the service becomes available.",
+        "missingIdentifier": "Select a case from the list of accessible cases.",
+        "errorTitle": "Unable to load the case",
+        "sectionUnavailable": "This section is not yet available.",
+        "summary": {
+          "title": "Property case summary",
+          "accepted": "Association accepted",
+          "client": "Client:",
+          "floor": "Floor {{floor}}",
+          "agreementDate": "Target agreement date",
+          "documentSingle": "{{count}} available document",
+          "documentMultiple": "{{count}} available documents",
+          "documentsUnavailable": "Documents: —"
+        },
+        "tabs": {
+          "label": "Case sections",
+          "information": "Property information",
+          "parties": "Parties involved",
+          "documents": "Documents"
+        }
       }
     },
     "accessDenied": {

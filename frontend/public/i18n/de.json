@@ -2987,32 +2987,32 @@
       },
       "pagination": {
         "summary": "Anzeige von {{first}} bis {{last}} von {{total}} Akten"
-      }
-    },
-    "detail": {
-      "title": "Akte {{reference}}",
-      "breadcrumb": "Navigationspfad der Akte",
-      "back": "Zurück zu den Akten",
-      "unavailableTitle": "Daten nicht verfügbar",
-      "unavailableDescription": "Die Akteninformationen werden angezeigt, sobald der Dienst verfügbar ist.",
-      "missingIdentifier": "Wählen Sie eine Akte aus der Liste der zugänglichen Akten aus.",
-      "errorTitle": "Die Akte konnte nicht geladen werden",
-      "sectionUnavailable": "Dieser Abschnitt ist noch nicht verfügbar.",
-      "summary": {
-        "title": "Zusammenfassung der Immobilienakte",
-        "accepted": "Zuordnung angenommen",
-        "client": "Mandant:",
-        "floor": "Etage {{floor}}",
-        "agreementDate": "Angestrebtes Vertragsdatum",
-        "documentSingle": "{{count}} verfügbares Dokument",
-        "documentMultiple": "{{count}} verfügbare Dokumente",
-        "documentsUnavailable": "Dokumente: —"
       },
-      "tabs": {
-        "label": "Aktenabschnitte",
-        "information": "Immobilieninformationen",
-        "parties": "Beteiligte Parteien",
-        "documents": "Dokumente"
+      "detail": {
+        "title": "Akte {{reference}}",
+        "breadcrumb": "Navigationspfad der Akte",
+        "back": "Zurück zu den Akten",
+        "unavailableTitle": "Daten nicht verfügbar",
+        "unavailableDescription": "Die Akteninformationen werden angezeigt, sobald der Dienst verfügbar ist.",
+        "missingIdentifier": "Wählen Sie eine Akte aus der Liste der zugänglichen Akten aus.",
+        "errorTitle": "Die Akte konnte nicht geladen werden",
+        "sectionUnavailable": "Dieser Abschnitt ist noch nicht verfügbar.",
+        "summary": {
+          "title": "Zusammenfassung der Immobilienakte",
+          "accepted": "Zuordnung angenommen",
+          "client": "Mandant:",
+          "floor": "Etage {{floor}}",
+          "agreementDate": "Angestrebtes Vertragsdatum",
+          "documentSingle": "{{count}} verfügbares Dokument",
+          "documentMultiple": "{{count}} verfügbare Dokumente",
+          "documentsUnavailable": "Dokumente: —"
+        },
+        "tabs": {
+          "label": "Aktenabschnitte",
+          "information": "Immobilieninformationen",
+          "parties": "Beteiligte Parteien",
+          "documents": "Dokumente"
+        }
       }
     },
     "accessDenied": {
