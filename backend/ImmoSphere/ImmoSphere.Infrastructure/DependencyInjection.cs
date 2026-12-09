@@ -17,6 +17,7 @@ public static class DependencyInjection
     {
         services.AddPersistence(configuration);
         services.AddCouvertureInternet();
+        services.AddScoped<AdresseBienRepository>();
 
         // Data Protection
         services.AddDataProtection();
@@ -68,6 +69,7 @@ public static class DependencyInjection
             })
             .RemoveAllLoggers();
 
+        services.AddMemoryCache();
         services.AddHttpClient<BestAddressGeocoder>(client =>
             {
                 client.BaseAddress = new Uri("https://best.pr.fedservices.be/api/opendata/best/v1/belgianAddress/v2/");

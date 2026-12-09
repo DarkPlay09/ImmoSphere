@@ -47,6 +47,9 @@ public class BienConfiguration : IEntityTypeConfiguration<BienEntity>
             .HasMaxLength(150);
         builder.Property(e => e.Description).HasColumnName("description");
         builder.Property(e => e.Rue).HasColumnName("rue");
+        builder.Property(e => e.IdentifiantAdresseBest).HasColumnName("identifiant_adresse_best");
+        builder.Property(e => e.AdresseLatitude).HasColumnName("adresse_latitude");
+        builder.Property(e => e.AdresseLongitude).HasColumnName("adresse_longitude");
         builder.Property(e => e.Numero).HasColumnName("numero");
         builder.Property(e => e.CodePostal).HasColumnName("code_postal");
         builder.Property(e => e.Localite).HasColumnName("localite");

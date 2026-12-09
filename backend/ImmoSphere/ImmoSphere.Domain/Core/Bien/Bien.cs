@@ -37,6 +37,7 @@ public class Bien
     public StatutAnnonce StatutPublication { get; set; }
     public DateTime? DatePublication { get; set; }
     public bool AdresseConfidentielle { get; set; }
+    public PositionBien? Position { get; set; }
     public string TypeBien { get; set; }
     public string Peb { get; set; }
     public string TypeTransaction { get; set; }
@@ -83,6 +84,6 @@ public class Bien
             CodePostal: CodePostal,
             Localite: Localite,
             Province: Province
-        );
+        ) { Position = Position };
     }
 }

@@ -17,7 +17,10 @@ namespace ImmoSphere.Infrastructure.Tests.Repositories;
 public sealed class BienRepositoryTest
 {
     [TestMethod]
-    public async Task RattrapageCouvertureInternetEstRelancableEtAlimenteLaFicheEtLaRecherche()
+    [DataRow(false, 4)]
+    [DataRow(true, 3)]
+    public async Task RattrapageCouvertureInternetEstRelancableEtAlimenteLaFicheEtLaRecherche(
+        bool avecCoordonnees, int nombreAppelsAttendu)
     {
         await using var context = CreateContext();
         await SeedDraftDependenciesAsync(context);
@@ -26,6 +29,12 @@ public sealed class BienRepositoryTest
         publie.Rue = "Rue des Prés";
         publie.Numero = "10";
         publie.CodePostal = "5380";
+        if (avecCoordonnees)
+        {
+            publie.IdentifiantAdresseBest = "best/adresse/11";
+            publie.AdresseLatitude = 50.53674;
+            publie.AdresseLongitude = 4.96914;
+        }
         var brouillon = DraftEntity(12, 7, StatutAnnonce.Brouillon);
         context.Biens.AddRange(introuvable, publie, brouillon);
         await context.SaveChangesAsync();
@@ -45,11 +54,11 @@ public sealed class BienRepositoryTest
         Assert.AreEqual(1, await rattrapage.ExecuterAsync(true, 1, 0, sortie, token));
         StringAssert.Contains(sortie.ToString(), "Bien 10 : adresse introuvable");
         Assert.AreEqual(0, await rattrapage.ExecuterAsync(true, 2, 10, sortie, token));
-        Assert.AreEqual(4, handler.NombreAppels);
+        Assert.AreEqual(nombreAppelsAttendu, handler.NombreAppels);
         Assert.AreEqual(3, await context.CouverturesInternetBiens.CountAsync(token));
         Assert.AreEqual(2, await context.CouverturesInternetBiens.CountAsync(c => c.Statut == "aucun_resultat", token));
         Assert.AreEqual(0, await rattrapage.ExecuterAsync(true, 2, 10, sortie, token));
-        Assert.AreEqual(4, handler.NombreAppels);
+        Assert.AreEqual(nombreAppelsAttendu, handler.NombreAppels);
 
         var repository = CreateRepository(context);
         Bien fiche = await repository.GetPublishedBienByIdAsync(11, token);
@@ -238,11 +247,15 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
-    public async Task GetDraftShouldReturnOwnedPublishedListingForEditing()
+    [DataRow(StatutAnnonce.Brouillon, "geodata.wallonie.be/id/Address/123/1")]
+    [DataRow(StatutAnnonce.Publiee, null)]
+    public async Task GetDraftShouldReturnOwnedListingAndBestAddressForEditing(StatutAnnonce statut, string? identifiantBest)
     {
         await using var context = CreateContext();
         await SeedDraftDependenciesAsync(context);
-        context.Biens.Add(DraftEntity(12, 7, StatutAnnonce.Publiee));
+        var entity = DraftEntity(12, 7, statut);
+        entity.IdentifiantAdresseBest = identifiantBest;
+        context.Biens.Add(entity);
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
 
@@ -252,7 +265,8 @@ public sealed class BienRepositoryTest
             CancellationToken.None);
 
         Assert.IsNotNull(listing);
-        Assert.AreEqual(StatutAnnonce.Publiee, listing.StatutPublication);
+        Assert.AreEqual(statut, listing.StatutPublication);
+        Assert.AreEqual(identifiantBest, listing.IdentifiantAdresseBest);
     }
 
     [TestMethod]
@@ -415,7 +429,9 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
-    public async Task UpdatePublishedListingShouldPreservePublicationStateAndDate()
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task UpdatePublishedListingShouldPreservePublicationStateAndDate(bool adresseModifiee)
     {
         await using var context = CreateContext();
         await SeedDraftDependenciesAsync(context);
@@ -434,12 +450,15 @@ public sealed class BienRepositoryTest
                 new ModificationBrouillonBien
                 {
                     Titre = "Maison publiée modifiée",
+                    Rue = adresseModifiee ? "Nouvelle rue" : listing.Rue,
                     TypeBienId = 1,
                     TypeTransactionId = 1
                 },
                 CancellationToken.None);
 
-        Assert.AreEqual(StatutModificationBrouillonBien.Modifie, result);
+        Assert.AreEqual(adresseModifiee
+            ? StatutModificationBrouillonBien.AdressePublieeModifiee
+            : StatutModificationBrouillonBien.Modifie, result);
         BienEntity updated = await context.Biens.SingleAsync(b => b.Id == 12);
         Assert.AreEqual("Maison publiée modifiée", updated.Titre);
         Assert.AreEqual(StatutAnnonce.Publiee, updated.StatutPublication);
@@ -665,6 +684,7 @@ public sealed class BienRepositoryTest
     public async Task UnrestrictedQueryShouldReturnDraftBien()
     {
         await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
         context.Biens.Add(BienEntityWithStatus(3, StatutAnnonce.Brouillon));
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
@@ -741,6 +761,7 @@ public sealed class BienRepositoryTest
     public async Task DefaultSearchShouldOrderByPublicationDateThenId()
     {
         await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
 
         var ancienneDate =
             new DateTime(2026, 11, 10, 10, 0, 0, DateTimeKind.Utc);
@@ -762,6 +783,32 @@ public sealed class BienRepositoryTest
         CollectionAssert.AreEqual(
             new[] { 5, 2, 99 },
             resultat.Biens.Select(b => b.Id).ToArray());
+    }
+
+    [TestMethod]
+    [DataRow(false, 50.63, 5.57, true)]
+    [DataRow(true, 50.63, 5.57, false)]
+    [DataRow(false, null, null, false)]
+    [DataRow(false, 50.63, null, false)]
+    public async Task ExposeLaPositionPubliqueDansLaRechercheEtLeDetail(
+        bool confidentielle, double? latitude, double? longitude, bool positionVisible)
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        var entity = BienEntityWithStatus(17, StatutAnnonce.Publiee);
+        entity.EstAdresseConfidentielle = confidentielle;
+        entity.AdresseLatitude = latitude;
+        entity.AdresseLongitude = longitude;
+        context.Biens.Add(entity);
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        Bien bien = await repository.GetPublishedBienByIdAsync(entity.Id, CancellationToken.None);
+        ResultatRechercheBiens recherche = await repository.SearchAsync(new CriteresRechercheBiens(), CancellationToken.None);
+        PositionBien? attendue = positionVisible ? new(50.63, 5.57) : null;
+
+        Assert.AreEqual(attendue, bien.ObtenirAdressePublique().Position);
+        Assert.AreEqual(attendue, recherche.Biens.Single().Position);
     }
 
     [TestMethod]
@@ -950,7 +997,7 @@ public sealed class BienRepositoryTest
         {
             Id = id,
             Titre = $"Bien {id}",
-            AnnonceurId = 1,
+            AnnonceurId = 7,
             TypeBienId = 1,
             TypeTransactionId = 1,
             StatutPublication = statut,

@@ -167,6 +167,25 @@
       "saveError": "Het concept kon niet worden opgeslagen. Controleer uw verbinding en sessie."
     },
     "locationStep": {
+      "addressConfirmation": {
+        "enregistree": "Geverifieerd adres opgeslagen",
+        "saveError": "Het concept is opgeslagen. Het geverifieerde adres kon niet worden opgeslagen. Probeer het opnieuw.",
+        "verify": "Adres verifiëren",
+        "verification": "Adres wordt geverifieerd…",
+        "confirmee": "Adres geverifieerd",
+        "ambigue": "Meerdere adressen komen overeen. Kies het juiste adres.",
+        "choices": "Overeenkomende adressen",
+        "introuvable": "Adres niet gevonden. Controleer de straat, het huisnummer en de postcode.",
+        "coordonneesIndisponibles": "De coördinaten van dit adres zijn niet beschikbaar. Controleer de gegevens of probeer het later opnieuw.",
+        "indisponible": "De adresdienst is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
+        "saisieIncomplete": "Vul een geldige straat, huisnummer en postcode in."
+      },
+      "streetSuggestions": {
+        "label": "Straatsuggesties",
+        "chargement": "Straten zoeken…",
+        "resultats": "Geen straten gevonden.",
+        "indisponible": "Straatsuggesties zijn tijdelijk niet beschikbaar."
+      },
       "eyebrow": "STAP 02 · LOCATIE & GEOLOCATIE",
       "title": "Waar bevindt uw pand zich?",
       "subtitle": "Vul het adres van het pand in om het nauwkeurig te lokaliseren en de Belgische kadastrale referenties te synchroniseren.",
@@ -177,6 +196,10 @@
         "number": "Nummer",
         "box": "Bus / aanvulling (optioneel)",
         "boxPlaceholder": "Bijv. B12 (optioneel)",
+        "streetPlaceholder": "Bijv. Rue de Fer",
+        "numberPlaceholder": "Bijv. 24",
+        "postcodePlaceholder": "Bijv. 5000",
+        "cityPlaceholder": "Bijv. Namen",
         "postcode": "Postcode",
         "city": "Stad / gemeente",
         "province": "Provincie",
