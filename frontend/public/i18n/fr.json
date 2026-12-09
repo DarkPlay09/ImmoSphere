@@ -3349,6 +3349,7 @@
       }
     },
     "cases": {
+      "downloadError": "Le téléchargement a échoué. Réessayez.",
       "description": "Consultez les dossiers immobiliers de vos clients et accédez aux pièces confidentielles associées aux mandats validés.",
       "unavailableTitle": "Données indisponibles",
       "unavailableDescription": "Les dossiers seront affichés lorsque le service sera disponible.",
@@ -3437,6 +3438,7 @@
             "propertyType": "Type de bien",
             "actNature": "Nature de l'acte",
             "price": "Prix convenu",
+            "listedPrice": "Prix affiché",
             "livingArea": "Surface habitable",
             "bedrooms": "Chambres",
             "bathrooms": "Sanitaires",
