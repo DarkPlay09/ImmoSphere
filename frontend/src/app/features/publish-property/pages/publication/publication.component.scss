@@ -322,6 +322,21 @@
   color: #6d5627;
 }
 
+.feedback--quota {
+  flex-direction: column;
+  gap: 8px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.feedback__action {
+  color: #521453;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .readiness--complete,
 .feedback--success {
   border-color: #b9e6d3;

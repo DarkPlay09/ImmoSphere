@@ -53,6 +53,7 @@ export class AgencyAppointmentsFiltersComponent {
   readonly query = input.required<string>();
   readonly counts = input.required<AgencyAppointmentsCounts>();
   readonly agents = input.required<readonly AgencyAppointmentsOption[]>();
+  readonly showAgentFilter = input(true);
   readonly properties = input.required<readonly AgencyAppointmentPropertyOption[]>();
 
   readonly tabChange = output<AgencyAppointmentTab>();

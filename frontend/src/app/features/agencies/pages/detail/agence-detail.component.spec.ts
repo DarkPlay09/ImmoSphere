@@ -368,4 +368,33 @@ describe('AgenceDetailComponent — avis de l’agence (UC9)', () => {
     expect(requestedAgenceIds).toEqual([]);
     expect((fixture.nativeElement as HTMLElement).querySelector('app-agence-avis')).toBeNull();
   });
+
+  it('masque la section des biens vendus lorsqu’il n’y en a aucun', async () => {
+    const element = await render({ ...MOCK_AGENCES[0]!, recentSoldProperties: [] }, fromMock);
+
+    expect(element.querySelector('app-agence-sold-properties')).toBeNull();
+  });
+
+  it('affiche la section « Biens vendus récemment » lorsque l’agence a des biens vendus', async () => {
+    const element = await render(
+      {
+        ...MOCK_AGENCES[0]!,
+        recentSoldProperties: [
+          {
+            id: 50,
+            title: 'Maison de maître à Cointe',
+            imageUrl: '/images/properties/demo/maison.png',
+            propertyType: 'Maison',
+            city: 'Liège',
+          },
+        ],
+      },
+      fromMock,
+    );
+
+    const section = element.querySelector('app-agence-sold-properties');
+    expect(section).not.toBeNull();
+    expect(section?.textContent).toContain('Maison de maître à Cointe');
+    expect(section?.textContent).toContain('Liège');
+  });
 });

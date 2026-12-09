@@ -47,13 +47,31 @@
               </div>
               <div class="plans-dialog__fact">
                 <dt>{{ 'agencyManagement.subscription.plansDialog.limitLabel' | translate }}</dt>
-                <dd>{{ plan.limitKey | translate: { count: plan.listingLimit } }}</dd>
+                <dd>{{ plan.limitKey | translate: { count: plan.listingLimit ?? 0 } }}</dd>
               </div>
               <div class="plans-dialog__fact">
                 <dt>{{ 'agencyManagement.subscription.plansDialog.priceLabel' | translate }}</dt>
                 <dd>{{ plan.price ?? ('agencyManagement.subscription.plansDialog.noPrice' | translate) }}</dd>
               </div>
             </dl>
+            <ul class="plans-dialog__features" [attr.aria-label]="'agencyManagement.subscription.plansDialog.includedLabel' | translate">
+              <li class="plans-dialog__feature">
+                <span class="material-symbols-outlined plans-dialog__feature-icon" aria-hidden="true">check_circle</span>
+                {{ 'agencyManagement.subscription.plansDialog.features.unlimitedListings' | translate }}
+              </li>
+              @if (plan.aiImageEditing) {
+                <li class="plans-dialog__feature">
+                  <span class="material-symbols-outlined plans-dialog__feature-icon" aria-hidden="true">auto_fix_high</span>
+                  {{ 'agencyManagement.subscription.plansDialog.features.aiImageEditing' | translate }}
+                </li>
+              }
+              @if (plan.virtualTour360) {
+                <li class="plans-dialog__feature">
+                  <span class="material-symbols-outlined plans-dialog__feature-icon" aria-hidden="true">360</span>
+                  {{ 'agencyManagement.subscription.plansDialog.features.virtualTour360Free' | translate }}
+                </li>
+              }
+            </ul>
             @if (plan.canSubscribe) {
               <button
                 type="button"
@@ -67,6 +85,10 @@
           </li>
         }
       </ul>
+      <p class="plans-dialog__note">
+        <img src="icons/agency-subscription/info.svg" alt="" width="11.6667" height="11.6667" />
+        {{ 'agencyManagement.subscription.plansDialog.freeTierSummary' | translate }}
+      </p>
       <p class="plans-dialog__note">
         <img src="icons/agency-subscription/info.svg" alt="" width="11.6667" height="11.6667" />
         {{

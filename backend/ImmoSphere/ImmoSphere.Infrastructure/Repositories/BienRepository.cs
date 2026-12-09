@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Domain.Services.Interfaces;
 using ImmoSphere.Infrastructure.Mappers;
@@ -191,6 +192,9 @@ public partial class BienRepository : IBienRepository
                 Boite = b.Boite,
                 CodePostal = b.CodePostal,
                 Localite = b.Localite,
+                IdentifiantAdresseBest = b.IdentifiantAdresseBest,
+                AdresseLatitude = b.AdresseLatitude,
+                AdresseLongitude = b.AdresseLongitude,
                 AnneeConstruction = b.AnneeConstr,
                 ConsommationEnergie = b.ConsEnergie,
                 NumeroPeb = b.NumPeb,
@@ -234,12 +238,17 @@ public partial class BienRepository : IBienRepository
         ModificationBrouillonBien modification,
         CancellationToken cancellationToken)
     {
-        BienEntity? entity = await OwnedEditableListings(identityUserId)
+        BienEntity? entity = await _context.Biens
             .SingleOrDefaultAsync(b => b.Id == bienId, cancellationToken);
 
         if (entity is null)
         {
             return StatutModificationBrouillonBien.Introuvable;
+        }
+
+        if (!await DroitsBienQuery.PeutGererBienAsync(_context, identityUserId, entity.AnnonceurId, cancellationToken))
+        {
+            return StatutModificationBrouillonBien.Interdit;
         }
 
         if (!await _context.TypesBien.AnyAsync(
@@ -306,6 +315,21 @@ public partial class BienRepository : IBienRepository
 
         bool adresseModifiee = (entity.Rue, entity.Numero, entity.Boite, entity.CodePostal, entity.Localite)
             != (modification.Rue, modification.Numero, modification.Boite, modification.CodePostal, modification.Localite);
+        if (adresseModifiee)
+        {
+            entity.IdentifiantAdresseBest = null;
+            entity.AdresseLatitude = null;
+            entity.AdresseLongitude = null;
+            var entree = _context.Entry(entity);
+            entree.Property(b => b.Rue).IsModified = true;
+            entree.Property(b => b.Numero).IsModified = true;
+            entree.Property(b => b.Boite).IsModified = true;
+            entree.Property(b => b.CodePostal).IsModified = true;
+            entree.Property(b => b.Localite).IsModified = true;
+            entree.Property(b => b.IdentifiantAdresseBest).IsModified = true;
+            entree.Property(b => b.AdresseLatitude).IsModified = true;
+            entree.Property(b => b.AdresseLongitude).IsModified = true;
+        }
 
         entity.Titre = modification.Titre;
         entity.Description = modification.Description;
@@ -347,12 +371,15 @@ public partial class BienRepository : IBienRepository
         entity.ProvinceId = modification.ProvinceId;
         entity.TypeChauffageId = modification.TypeChauffageId;
 
+        StatutAnnonce statutPublication = entity.StatutPublication;
         if (adresseModifiee && _context.Database.IsRelational())
         {
             // L’UPDATE verrouille le bien avant de retirer les résultats de l’adresse précédente.
             await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
             await _context.SaveChangesAsync(cancellationToken);
             await _context.CouverturesInternetBiens.Where(c => c.BienId == bienId).ExecuteDeleteAsync(cancellationToken);
+            statutPublication = await _context.Biens.Where(b => b.Id == bienId)
+                .Select(b => b.StatutPublication).SingleAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
         }
         else
@@ -367,7 +394,9 @@ public partial class BienRepository : IBienRepository
             await _context.SaveChangesAsync(cancellationToken);
         }
 
-        return StatutModificationBrouillonBien.Modifie;
+        return adresseModifiee && statutPublication == StatutAnnonce.Publiee
+            ? StatutModificationBrouillonBien.AdressePublieeModifiee
+            : StatutModificationBrouillonBien.Modifie;
     }
 
     public async Task<bool> DeleteDraftAsync(
@@ -375,7 +404,7 @@ public partial class BienRepository : IBienRepository
         int bienId,
         CancellationToken cancellationToken)
     {
-        BienEntity? entity = await OwnedDrafts(identityUserId)
+        BienEntity? entity = await _context.Biens
             .Include(b => b.Images)
             .Include(b => b.Vues360)
             .Include(b => b.RendezVous)
@@ -385,6 +414,16 @@ public partial class BienRepository : IBienRepository
             .SingleOrDefaultAsync(b => b.Id == bienId, cancellationToken);
 
         if (entity is null)
+        {
+            return false;
+        }
+
+        if (!await DroitsBienQuery.PeutGererBienAsync(_context, identityUserId, entity.AnnonceurId, cancellationToken))
+        {
+            throw new BienNonPossedeException();
+        }
+
+        if (entity.StatutPublication != StatutAnnonce.Brouillon)
         {
             return false;
         }
@@ -483,10 +522,9 @@ public partial class BienRepository : IBienRepository
             int bienId,
             CancellationToken cancellationToken)
     {
-        return _context.Biens
+        return OwnedEditableListings(identityUserId)
             .AsNoTracking()
             .Where(b => b.Id == bienId
-                && b.Annonceur.IdentityUserId == identityUserId
                 && (b.StatutPublication == StatutAnnonce.Brouillon
                     || b.StatutPublication == StatutAnnonce.Retiree))
             .Select(b => new DonneesCompletudeBrouillon
@@ -516,13 +554,17 @@ public partial class BienRepository : IBienRepository
         CancellationToken cancellationToken)
     {
         BienEntity? entity = await _context.Biens
-            .Where(b => b.Id == bienId
-                && b.Annonceur.IdentityUserId == identityUserId)
+            .Where(b => b.Id == bienId)
             .SingleOrDefaultAsync(cancellationToken);
 
         if (entity is null)
         {
             return StatutPublicationAnnonce.Introuvable;
+        }
+
+        if (!await DroitsBienQuery.PeutGererBienAsync(_context, identityUserId, entity.AnnonceurId, cancellationToken))
+        {
+            return StatutPublicationAnnonce.Interdit;
         }
 
         if (entity.StatutPublication == StatutAnnonce.RetireeParModeration)
@@ -548,13 +590,17 @@ public partial class BienRepository : IBienRepository
         CancellationToken cancellationToken)
     {
         BienEntity? entity = await _context.Biens
-            .Where(b => b.Id == bienId
-                && b.Annonceur.IdentityUserId == identityUserId)
+            .Where(b => b.Id == bienId)
             .SingleOrDefaultAsync(cancellationToken);
 
         if (entity is null)
         {
             return StatutRetraitAnnonce.Introuvable;
+        }
+
+        if (!await DroitsBienQuery.PeutGererBienAsync(_context, identityUserId, entity.AnnonceurId, cancellationToken))
+        {
+            return StatutRetraitAnnonce.Interdit;
         }
 
         if (entity.StatutPublication != StatutAnnonce.Publiee)
@@ -574,11 +620,8 @@ public partial class BienRepository : IBienRepository
             && b.Annonceur.IdentityUserId == identityUserId);
     }
 
-    private IQueryable<BienEntity> OwnedEditableListings(string identityUserId)
-    {
-        return _context.Biens.Where(b =>
-            b.Annonceur.IdentityUserId == identityUserId);
-    }
+    private IQueryable<BienEntity> OwnedEditableListings(string identityUserId) =>
+        DroitsBienQuery.BiensGerables(_context, identityUserId);
 
     private static Task<bool> OptionalReferenceExistsAsync<TEntity>(
         DbSet<TEntity> set,
@@ -672,11 +715,12 @@ public partial class BienRepository : IBienRepository
     {
         ArgumentNullException.ThrowIfNull(criteres);
 
-        // On ne recherche que les annonces publiées.
+        // On ne recherche que les annonces publiées et non vendues.
         IQueryable<BienEntity> query = _context.Biens
             .AsNoTracking()
             .Where(b =>
-                b.StatutPublication == StatutAnnonce.Publiee);
+                b.StatutPublication == StatutAnnonce.Publiee
+                && (b.EtatVente == null || b.EtatVente.Libelle != EtatsCommerciauxBien.Vendu));
 
         // Application des filtres
         query = ApplyFilters(query, criteres);
@@ -735,6 +779,9 @@ public partial class BienRepository : IBienRepository
 
             AdresseConfidentielle =
                 b.EstAdresseConfidentielle == true,
+            Position = PositionBien.DepuisCoordonnees(
+                b.EstAdresseConfidentielle == true ? null : b.AdresseLatitude,
+                b.EstAdresseConfidentielle == true ? null : b.AdresseLongitude),
 
             TypeBien = b.TypeBien != null
                 ? b.TypeBien.Libelle

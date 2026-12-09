@@ -4,6 +4,7 @@ public enum StatutPublicationAnnonce
 {
     Publiee,
     Introuvable,
+    Interdit,
     Incomplete,
     EtatInvalide,
     RetireeParModeration,

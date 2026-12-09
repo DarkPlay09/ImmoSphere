@@ -32,6 +32,7 @@ export class AgencyListingsFiltersComponent {
   readonly query = input('');
   readonly counts = input.required<AgencyListingsCounts>();
   readonly agents = input<AgencyListingsOption[]>([]);
+  readonly showAgentFilter = input(true);
   readonly transactionTypes = input<AgencyListingsOption[]>([]);
   readonly propertyTypes = input<AgencyListingsOption[]>([]);
 

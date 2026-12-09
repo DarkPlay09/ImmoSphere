@@ -42,13 +42,15 @@ public sealed class AbonnementAgenceService : IAbonnementAgenceService
         var formules = await _abonnementRepository.GetFormulesAsync(cancellationToken);
 
         return formules
+            .Where(formule => RegleAbonnementAgence.EstFormuleProposee(formule.Nom))
             .Select(formule => new FormuleAbonnementDisponible(
                 formule.Id,
                 formule.Nom,
                 formule.DureeJours,
                 RegleAbonnementAgence.LimiteAnnonces(_configuration, formule.Nom),
                 EstFormuleActuelle(formule, souscriptionActive),
-                formule.Prix))
+                formule.Prix,
+                RegleAbonnementAgence.Fonctionnalites(_configuration, formule.Nom)))
             .ToList();
     }
 
@@ -83,7 +85,8 @@ public sealed class AbonnementAgenceService : IAbonnementAgenceService
         return new AbonnementAgence(
             souscription,
             RegleAbonnementAgence.LimiteAnnonces(_configuration, formuleActive),
-            capacites);
+            capacites,
+            RegleAbonnementAgence.Fonctionnalites(_configuration, formuleActive));
     }
 
     private DateOnly AujourdHui() => DateOnly.FromDateTime(_timeProvider.GetUtcNow().UtcDateTime);
@@ -93,6 +96,12 @@ public sealed class AbonnementAgenceService : IAbonnementAgenceService
         if (souscriptionActive is not { EstActive: true })
         {
             return false;
+        }
+
+        if (RegleAbonnementAgence.EstFormulePremium(formule.Nom)
+            && RegleAbonnementAgence.EstFormulePremium(souscriptionActive.NomFormule))
+        {
+            return true;
         }
 
         return souscriptionActive.FormuleId.HasValue

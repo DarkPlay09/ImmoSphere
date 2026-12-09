@@ -83,7 +83,13 @@
         "minimaliste": "Minimaliste",
         "classique": "Classique",
         "contemporain": "Contemporain"
-      }
+      },
+      "lockedLabel": "Retouche photo IA réservée à l’abonnement Premium",
+      "premiumRequired": "Un abonnement Premium actif est requis pour utiliser la retouche photo par IA.",
+      "premiumLockedTitle": "Fonctionnalité réservée à l’abonnement Premium",
+      "premiumLockedManager": "Passez à la formule Premium (10 € / mois) pour modifier les photos par IA et publier des annonces illimitées.",
+      "premiumLockedAgent": "La retouche photo par IA est réservée aux agences abonnées à Premium. Contactez le gestionnaire de votre agence.",
+      "premiumLockedOwner": "Passez à la formule Premium (10 € / mois) pour modifier vos photos par IA et publier des annonces illimitées."
     },
     "progress": {
       "label": "Étapes de publication",
@@ -171,6 +177,25 @@
       "saveError": "Impossible d'enregistrer le brouillon. Vérifiez votre connexion et votre session."
     },
     "locationStep": {
+      "addressConfirmation": {
+        "enregistree": "Adresse confirmée et enregistrée",
+        "saveError": "Le brouillon est enregistré. L’adresse confirmée n’a pas pu être enregistrée. Réessayez.",
+        "verify": "Vérifier l’adresse",
+        "verification": "Vérification en cours…",
+        "confirmee": "Adresse vérifiée",
+        "ambigue": "Plusieurs adresses correspondent. Choisissez la bonne.",
+        "choices": "Adresses correspondantes",
+        "introuvable": "Adresse introuvable. Vérifiez la rue, le numéro et le code postal.",
+        "coordonneesIndisponibles": "Les coordonnées de cette adresse sont indisponibles. Vérifiez la saisie ou réessayez plus tard.",
+        "indisponible": "Le service d’adresses est temporairement indisponible. Réessayez plus tard.",
+        "saisieIncomplete": "Renseignez une rue, un numéro et un code postal valides."
+      },
+      "streetSuggestions": {
+        "label": "Suggestions de rues",
+        "chargement": "Recherche de rues en cours…",
+        "resultats": "Aucune rue trouvée.",
+        "indisponible": "Les suggestions sont temporairement indisponibles."
+      },
       "eyebrow": "ÉTAPE 02 · LOCALISATION & GÉOLOCALISATION",
       "title": "Où se situe votre bien ?",
       "subtitle": "Renseignez l'adresse du bien afin de le localiser précisément et de synchroniser les référentiels cadastraux belges.",
@@ -181,6 +206,10 @@
         "number": "Numéro",
         "box": "Boîte / complément (optionnel)",
         "boxPlaceholder": "Ex. B12 (optionnel)",
+        "streetPlaceholder": "Ex. Rue de Fer",
+        "numberPlaceholder": "Ex. 24",
+        "postcodePlaceholder": "Ex. 5000",
+        "cityPlaceholder": "Ex. Namur",
         "postcode": "Code postal",
         "city": "Ville / commune",
         "province": "Province",
@@ -421,14 +450,19 @@
         "publish": "Publier l'annonce",
         "publishing": "Publication...",
         "saveChanges": "Enregistrer les modifications",
-        "savingChanges": "Enregistrement..."
+        "savingChanges": "Enregistrement...",
+        "manageSubscription": "Gérer l’abonnement de l’agence",
+        "upgradePremium": "Passer à l’abonnement Premium"
       },
       "states": {
         "loading": "Chargement de la publication...",
         "loadError": "Impossible de charger les informations de publication.",
         "saved": "Le prix du bien a bien été enregistré.",
         "publishError": "L'annonce ne peut pas encore être publiée. Vérifiez les informations manquantes.",
-        "quotaReached": "La limite de {{limit}} annonces publiées de votre formule est atteinte. Retirez une annonce ou choisissez une formule plus grande pour publier celle-ci ; elle reste enregistrée en brouillon."
+        "quotaReached": "La limite de {{limit}} annonces publiées de votre formule est atteinte. Retirez une annonce ou choisissez une formule plus grande pour publier celle-ci ; elle reste enregistrée en brouillon.",
+        "quotaReachedManager": "Votre agence a atteint la limite gratuite de {{limit}} annonces publiées actives ({{current}} / {{limit}}). Passez à la formule Premium (10 € / mois) pour publier sans limite ; cette annonce reste enregistrée en brouillon.",
+        "quotaReachedAgent": "Votre agence a atteint la limite gratuite de {{limit}} annonces publiées actives ({{current}} / {{limit}}). Contactez le gestionnaire de votre agence pour passer à Premium ; cette annonce reste enregistrée en brouillon.",
+        "quotaReachedOwner": "Vous avez atteint la limite gratuite de {{limit}} annonces publiées actives ({{current}} / {{limit}}). Passez à la formule Premium (10 € / mois) pour publier sans limite ; cette annonce reste enregistrée en brouillon."
       }
     }
   },
@@ -720,6 +754,20 @@
         "languages": "Langues véhiculées"
       },
       "nativeLanguage": "{{language}} (maternelle)",
+      "soldProperties": {
+        "eyebrow": "Réalisations récentes",
+        "title": "Biens vendus récemment",
+        "subtitle": "Dernières transactions concrétisées par l’agence.",
+        "soldBadge": "Vendu",
+        "types": {
+          "house": "Maison",
+          "apartment": "Appartement",
+          "studio": "Studio",
+          "villa": "Villa",
+          "land": "Terrain",
+          "commercial": "Commerce / Bureau"
+        }
+      },
       "notFound": {
         "title": "Agence introuvable",
         "text": "Cette agence n’existe pas ou n’est plus référencée sur ImmoSphere.",
@@ -2371,7 +2419,7 @@
       "plan": {
         "status": "Statut de l’abonnement : Actif",
         "statusCancelled": "Statut de l’abonnement : Résilié",
-        "cancelledDescription": "Votre abonnement a été résilié avec effet immédiat : la limite d’annonces par défaut des agences s’applique, sans supprimer vos annonces existantes.",
+        "cancelledDescription": "Votre abonnement a été résilié avec effet immédiat : la limite gratuite de 2 annonces publiées actives s’applique pour les nouvelles publications, sans supprimer vos annonces existantes.",
         "commitment": "Engagement",
         "renewal": "Renouvellement",
         "duration": "Formule de {{count}} jours",
@@ -2383,12 +2431,14 @@
         "endsOn": "Échéance le {{date}}",
         "noEnd": "Sans échéance",
         "cancelledEndsOn": "Résilié (échéance initiale le {{date}})",
-        "cancelledNoEnd": "Résilié"
+        "cancelledNoEnd": "Résilié",
+        "monthly": "Formule mensuelle (1 mois)",
+        "monthlySince": "Formule mensuelle (1 mois), depuis le {{date}}"
       },
       "plansDialog": {
         "eyebrow": "Abonnement professionnel",
         "title": "Formules disponibles",
-        "description": "Comparez les formules proposées aux agences et leurs capacités de diffusion.",
+        "description": "Découvrez la formule unique Premium à 10 € par mois et comparez-la au compte gratuit.",
         "loading": "Chargement des formules...",
         "currentBadge": "Formule actuelle",
         "durationLabel": "Durée",
@@ -2409,12 +2459,20 @@
         "subscribe": "Souscrire",
         "subscribeLabel": "Souscrire à la formule « {{plan}} »",
         "noteSubscribe": "Prix par période, en euros. Le paiement est simulé : aucune donnée bancaire n’est demandée.",
-        "noteActive": "Votre agence a déjà un abonnement actif : renouvelez-le depuis « Gérer mon abonnement ». Le changement de formule n’est pas disponible en ligne."
+        "noteActive": "Votre agence a déjà un abonnement actif : renouvelez-le depuis « Gérer mon abonnement ». Le changement de formule n’est pas disponible en ligne.",
+        "listingLimitUnlimited": "Annonces publiées illimitées",
+        "includedLabel": "Services inclus dans la formule",
+        "features": {
+          "unlimitedListings": "Annonces publiées illimitées",
+          "aiImageEditing": "Modification d’images par IA incluse",
+          "virtualTour360Free": "Visites virtuelles à 360° incluses (gratuites pour tous)"
+        },
+        "freeTierSummary": "Sans abonnement actif (gratuit) : jusqu’à 2 annonces publiées actives et visites virtuelles à 360° gratuites pour tous."
       },
       "cancelDialog": {
         "title": "Résilier l’abonnement ?",
         "description": "Vous êtes sur le point de résilier la formule « {{planName}} » de votre agence.",
-        "consequence": "La résiliation prend effet immédiatement : le quota d’annonces revient à la limite par défaut des agences. Aucune annonce publiée n’est supprimée ni dépubliée.",
+        "consequence": "La résiliation prend effet immédiatement : la limite gratuite de 2 annonces publiées actives s’applique pour les nouvelles publications. Aucune annonce publiée n’est supprimée ni dépubliée.",
         "confirm": "Résilier l’abonnement",
         "cancel": "Conserver ma formule",
         "cancelling": "Résiliation...",
@@ -2427,12 +2485,12 @@
       },
       "cancelSuccess": {
         "title": "Abonnement résilié",
-        "description": "La formule a été résiliée. Vos annonces existantes restent en ligne et la limite par défaut des agences s’applique.",
+        "description": "La formule a été résiliée. Vos annonces existantes restent en ligne et la limite gratuite de 2 annonces actives s’applique pour les nouvelles publications.",
         "announcement": "L’abonnement de votre agence a été résilié."
       },
       "noPlan": {
         "title": "Aucun abonnement actif",
-        "description": "Votre agence n’a pas de formule active : la limite d’annonces par défaut des agences s’applique."
+        "description": "Compte gratuit : jusqu’à 2 annonces publiées actives (hors brouillons, biens vendus et archivés) et visites virtuelles 360° incluses."
       },
       "capacities": {
         "title": "Capacités de publication & Portefeuille actif",
@@ -2447,7 +2505,8 @@
         "progressLabel": "Annonces publiées par rapport à la limite de la formule",
         "usage": "{{count}} sur {{limit}} annonces de votre formule",
         "full": "Limite atteinte : vous ne pouvez plus publier de nouvelle annonce avec cette formule.",
-        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais votre formule n’en autorise que {{limit}}. Aucune nouvelle annonce ne peut être publiée tant que vous n’êtes pas repassé sous la limite ou n’avez pas choisi une formule plus grande."
+        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais votre formule n’en autorise que {{limit}}. Aucune nouvelle annonce ne peut être publiée tant que vous n’êtes pas repassé sous la limite ou n’avez pas choisi une formule plus grande.",
+        "unlimited": "Annonces publiées illimitées (formule Premium)"
       },
       "team": {
         "label": "Équipe",
@@ -2523,6 +2582,13 @@
           "message": "Vous avez {{count}} annonces publiées et « {{plan}} » en autorise {{limit}}. Elles resteront en ligne, mais vous ne pourrez plus publier de nouvelle annonce tant que vous dépasserez cette limite."
         },
         "freeDescription": "Cette formule est gratuite : aucun paiement n’est demandé. Vérifiez le récapitulatif puis confirmez."
+      },
+      "personalDescription": "Consultez votre formule Premium (10 € / mois), vos capacités de diffusion et les services inclus.",
+      "services": {
+        "label": "Services inclus",
+        "aiIncluded": "Modification d’images par IA incluse",
+        "aiLocked": "Modification d’images par IA réservée au Premium",
+        "virtualTourFree": "Visites virtuelles à 360° gratuites pour tous"
       }
     },
     "addAgent": {
@@ -2603,6 +2669,7 @@
     "listings": {
       "title": "Mes annonces",
       "description": "Consultez, publiez et gérez les annonces immobilières de votre agence.",
+      "descriptionAgent": "Consultez, publiez et gérez vos annonces immobilières.",
       "create": "Créer une annonce",
       "stats": {
         "active": "Annonces actives",
@@ -2680,6 +2747,10 @@
         "title": "Aucune annonce dans l’agence",
         "description": "Les annonces des agents de votre agence apparaîtront ici."
       },
+      "emptyAgent": {
+        "title": "Aucune annonce pour le moment",
+        "description": "Vos annonces immobilières apparaîtront ici."
+      },
       "noResult": {
         "title": "Aucun résultat",
         "description": "Aucune annonce ne correspond à votre recherche ou aux filtres choisis."
@@ -2692,6 +2763,7 @@
     "appointments": {
       "title": "Rendez-vous",
       "description": "Consultez les demandes de visite et organisez les rendez-vous de votre agence.",
+      "descriptionAgent": "Consultez les demandes de visite et organisez vos rendez-vous.",
       "untitledProperty": "Bien sans titre",
       "pebPrefix": "PEB",
       "assignedAgent": "Agent assigné",
@@ -2814,9 +2886,17 @@
         "title": "Aucun rendez-vous dans l’agence",
         "description": "Les demandes de visite et rendez-vous des agents de votre agence apparaîtront ici."
       },
+      "emptyAgent": {
+        "title": "Aucun rendez-vous pour le moment",
+        "description": "Les demandes de visite et rendez-vous de vos biens apparaîtront ici."
+      },
       "emptyPending": {
         "title": "Aucune demande en attente",
         "description": "Toutes les demandes de visite à venir de votre agence ont été traitées."
+      },
+      "emptyPendingAgent": {
+        "title": "Aucune demande en attente",
+        "description": "Toutes les demandes de visite à venir pour vos biens ont été traitées."
       },
       "emptyTable": {
         "title": "Aucun rendez-vous dans cet onglet",
@@ -2846,6 +2926,8 @@
       "title": "Tableau de bord",
       "welcome": "Bienvenue dans l’espace de gestion de {{name}}. Retrouvez vos annonces, les demandes de visite et les activités de votre agence.",
       "welcomeGeneric": "Bienvenue dans l’espace de gestion de votre agence. Retrouvez vos annonces, les demandes de visite et les activités de votre agence.",
+      "welcomeAgent": "Bienvenue dans l’espace de {{name}}. Retrouvez vos annonces et vos demandes de visite.",
+      "welcomeAgentGeneric": "Bienvenue dans votre espace agence. Retrouvez vos annonces et vos demandes de visite.",
       "create": "Créer une annonce",
       "loading": "Chargement du tableau de bord…",
       "retry": "Réessayer",
@@ -2884,6 +2966,7 @@
       "listings": {
         "title": "Mes annonces",
         "description": "Consultez et gérez les biens gérés par votre agence.",
+        "descriptionAgent": "Consultez et gérez vos annonces.",
         "manageAll": "Gérer toutes les annonces",
         "tableLabel": "Dernières annonces de l’agence",
         "columns": {
@@ -2896,7 +2979,8 @@
         "moreUnavailable": "Bientôt disponible",
         "empty": {
           "title": "Aucune annonce pour le moment",
-          "description": "Les annonces créées par les agents de votre agence apparaîtront ici."
+          "description": "Les annonces créées par les agents de votre agence apparaîtront ici.",
+          "descriptionAgent": "Les annonces que vous créez apparaîtront ici."
         },
         "more": "Autres actions pour « {{title}} »"
       }
@@ -3177,6 +3261,278 @@
         "errorTitle": "Impossible de traiter la demande",
         "errorDescription": "Veuillez réessayer après actualisation des demandes.",
         "conflictDescription": "Cette demande a déjà été traitée. La liste a été actualisée."
+      }
+    },
+    "clients": {
+      "description": "Consultez les clients associés à votre étude et accédez à leurs dossiers immobiliers en toute conformité déontologique.",
+      "unavailableTitle": "Données indisponibles",
+      "unavailableDescription": "Les clients seront affichés lorsque le service sera disponible.",
+      "errorTitle": "Impossible de charger les clients",
+      "stats": {
+        "associatedClients": "Clients associés",
+        "associatedClientsDescription": "actifs",
+        "accessibleCases": "Dossiers accessibles",
+        "accessibleCasesDescription": "dossiers en cours",
+        "pendingRequests": "Demandes en attente",
+        "pendingRequestsDescription": "à examiner"
+      },
+      "search": {
+        "placeholder": "Rechercher un client par nom, e-mail ou commune...",
+        "label": "Rechercher un client",
+        "reset": "Réinitialiser les filtres"
+      },
+      "sort": {
+        "label": "Trier par :",
+        "recent": "Association récente",
+        "oldest": "Association ancienne",
+        "nameAscending": "Nom (A-Z)",
+        "nameDescending": "Nom (Z-A)"
+      },
+      "table": {
+        "title": "Liste des clients associés",
+        "client": "Client",
+        "contact": "Coordonnées",
+        "cases": "Dossiers associés",
+        "associatedAt": "Date d'association",
+        "actions": "Actions",
+        "caseCountSingle": "{{count}} dossier associé",
+        "caseCountMultiple": "{{count}} dossiers associés",
+        "viewClient": "Voir le client"
+      },
+      "empty": {
+        "title": "Aucun client associé",
+        "description": "Aucun client n'est actuellement rattaché à votre étude.",
+        "noResults": "Aucun client correspondant",
+        "noResultsDescription": "Modifiez vos critères de recherche."
+      },
+      "pagination": {
+        "summary": "Affichage de {{first}} à {{last}} sur {{total}} clients rattachés"
+      },
+      "detail": {
+        "title": "Fiche client",
+        "back": "Retour à la liste des clients",
+        "unavailableTitle": "Données indisponibles",
+        "unavailableDescription": "Les informations seront affichées lorsque le service sera disponible.",
+        "errorTitle": "Impossible de charger la fiche client",
+        "associationConfirmed": "Association confirmée le {{date}}",
+        "email": "Adresse e-mail",
+        "phone": "Téléphone mobile",
+        "address": "Domicile officiel",
+        "openCurrentCase": "Ouvrir le dossier en cours",
+        "contactEmail": "Contacter par e-mail",
+        "cases": {
+          "title": "Dossiers immobiliers associés",
+          "description": "Consultez les dossiers pour lesquels votre association notariée a été formellement acceptée et validée.",
+          "legalReference": "Réf. légale : Dossier {{reference}}",
+          "reference": "Dossier N° {{reference}}",
+          "accepted": "Association notariée acceptée",
+          "received": "Reçu le {{date}}",
+          "validated": "Validé le {{date}}",
+          "empty": "Aucun dossier immobilier accessible"
+        },
+        "property": {
+          "floor": "Étage {{floor}} sur {{total}}",
+          "area": "{{value}} m² habitables",
+          "bedrooms": "Chambres : {{value}}",
+          "terrace": "Terrasse : {{value}} m²",
+          "cadastralIncome": "R.C. net : {{value}}",
+          "agency": "Agence immobilière",
+          "contactAgency": "Contacter l'agence"
+        },
+        "documents": {
+          "title": "Pièces justificatives disponibles dans ce dossier",
+          "downloadAll": "Télécharger toutes les pièces",
+          "download": "Télécharger {{name}}",
+          "addNote": "Ajouter une note d'étude au dossier",
+          "empty": "Aucune pièce justificative disponible"
+        }
+      }
+    },
+    "cases": {
+      "description": "Consultez les dossiers immobiliers de vos clients et accédez aux pièces confidentielles associées aux mandats validés.",
+      "unavailableTitle": "Données indisponibles",
+      "unavailableDescription": "Les dossiers seront affichés lorsque le service sera disponible.",
+      "errorTitle": "Impossible de charger les dossiers",
+      "retry": "Réessayer",
+      "stats": {
+        "accessibleCases": "Dossiers accessibles",
+        "associatedClients": "Clients associés",
+        "availableDocuments": "Documents disponibles"
+      },
+      "search": {
+        "placeholder": "Rechercher par référence, nom du client, commune...",
+        "label": "Rechercher un dossier",
+        "reset": "Réinitialiser les filtres"
+      },
+      "transaction": {
+        "label": "Transaction :",
+        "all": "Toutes",
+        "purchase": "Achat",
+        "rental": "Location",
+        "other": "Autre"
+      },
+      "documentFilter": {
+        "label": "Documents :",
+        "all": "Tous",
+        "available": "Avec documents",
+        "empty": "Sans document"
+      },
+      "sort": {
+        "label": "Trier par :",
+        "recent": "Plus récents",
+        "oldest": "Plus anciens",
+        "reference-asc": "Référence (A-Z)",
+        "reference-desc": "Référence (Z-A)"
+      },
+      "table": {
+        "title": "Liste des dossiers immobiliers",
+        "reference": "Dossier",
+        "client": "Client",
+        "property": "Bien immobilier",
+        "transaction": "Transaction",
+        "documents": "Documents",
+        "actions": "Actions",
+        "documentSingle": "{{count}} fichier",
+        "documentMultiple": "{{count}} fichiers",
+        "noDocuments": "Aucun document",
+        "open": "Ouvrir"
+      },
+      "empty": {
+        "title": "Aucun dossier accessible",
+        "description": "Aucun dossier immobilier n'est actuellement associé à votre étude.",
+        "noResults": "Aucun dossier correspondant",
+        "noResultsDescription": "Modifiez vos critères de recherche ou vos filtres."
+      },
+      "pagination": {
+        "summary": "Affichage de {{first}} à {{last}} sur {{total}} dossiers"
+      },
+      "detail": {
+        "title": "Dossier {{reference}}",
+        "breadcrumb": "Fil d'Ariane du dossier",
+        "back": "Retour aux dossiers",
+        "unavailableTitle": "Données indisponibles",
+        "unavailableDescription": "Les informations du dossier seront affichées lorsque le service sera disponible.",
+        "missingIdentifier": "Sélectionnez un dossier depuis la liste des dossiers accessibles.",
+        "errorTitle": "Impossible de charger le dossier",
+        "sectionUnavailable": "Cette section n'est pas encore disponible.",
+        "summary": {
+          "title": "Résumé du dossier immobilier",
+          "accepted": "Association acceptée",
+          "client": "Client :",
+          "floor": "Étage {{floor}}",
+          "agreementDate": "Date compromis visée",
+          "documentSingle": "{{count}} document disponible",
+          "documentMultiple": "{{count}} documents disponibles",
+          "documentsUnavailable": "Documents : —"
+        },
+        "tabs": {
+          "label": "Sections du dossier",
+          "information": "Informations du bien",
+          "parties": "Parties impliquées",
+          "documents": "Documents"
+        },
+        "information": {
+          "generalTitle": "Informations générales",
+          "features": {
+            "propertyType": "Type de bien",
+            "actNature": "Nature de l'acte",
+            "price": "Prix convenu",
+            "livingArea": "Surface habitable",
+            "bedrooms": "Chambres",
+            "bathrooms": "Sanitaires",
+            "floor": "Niveau & Étage",
+            "terrace": "Terrasse privative",
+            "constructionYear": "Année de constr.",
+            "availability": "Disponibilité du bien",
+            "parking": "Stationnement",
+            "condition": "État du bien"
+          },
+          "values": {
+            "text": "{{value}}",
+            "area": "{{value}} m²",
+            "bedroomSingle": "{{value}} chambre",
+            "bedroomMultiple": "{{value}} chambres",
+            "bathrooms": "{{bathrooms}} SDB + {{toilets}} WC",
+            "floor": "Étage {{floor}} / {{total}}"
+          },
+          "description": {
+            "title": "Description du bien",
+            "publicListing": "Voir l'annonce publique ImmoSphere",
+            "equipmentUnavailable": "Équipements : données indisponibles",
+            "noEquipment": "Aucun équipement renseigné"
+          },
+          "legal": {
+            "title": "Dossier notarial",
+            "reference": "Référence interne",
+            "openedAt": "Ouverture du dossier",
+            "actingNotary": "Notaire instrumentant",
+            "partnerAgency": "Agence immobilière partenaire",
+            "agent": "Référent : {{name}}",
+            "status": "Statut",
+            "openDocuments": "Accéder aux documents",
+            "progress": "Progression de l'acte",
+            "progressUnavailable": "Progression indisponible",
+            "nextStep": "Étape suivante : {{step}}"
+          }
+        },
+        "parties": {
+          "title": "Parties impliquées dans le dossier",
+          "description": "Consultez les coordonnées des personnes et des professionnels du droit ou du secteur immobilier mandatés sur cette transaction.",
+          "unavailable": "Données indisponibles",
+          "empty": "Aucune partie renseignée dans ce dossier.",
+          "client": "Client",
+          "owner": "Propriétaire",
+          "agency": "Agence immobilière partenaire",
+          "clientBuyer": "Client · Acquéreur principal",
+          "ownerSeller": "Propriétaire · Vendeur",
+          "mandant": "Votre mandant",
+          "sellerParty": "Partie cédante",
+          "verified": "Registre national vérifié",
+          "represented": "Représenté par une étude notariale",
+          "ipi": "Agent agréé IPI n° {{number}}",
+          "email": "E-mail :",
+          "phone": "Téléphone :",
+          "directPhone": "Téléphone direct :",
+          "address": "Domicile légal :",
+          "language": "Langue légale :",
+          "sellerNotary": "Notaire du propriétaire :",
+          "coordination": "Coordination :",
+          "mandate": "Mandat :",
+          "exclusiveMandate": "Mandat exclusif :",
+          "agencyAddress": "Siège agence :",
+          "viewClient": "Voir la fiche client",
+          "viewAgency": "Voir l’agence",
+          "contact": "Contacter par e-mail"
+        },
+        "documents": {
+          "title": "Documents du dossier",
+          "description": "Consultez, sélectionnez et téléchargez les pièces justificatives et attestations liées à ce dossier.",
+          "sendEmail": "Envoyer par e-mail",
+          "download": "Télécharger",
+          "downloadOne": "Télécharger {{name}}",
+          "selectAll": "Sélectionner tous les documents",
+          "selectOne": "Sélectionner {{name}}",
+          "selection": "Documents sélectionnés : {{count}}",
+          "unavailable": "Données indisponibles",
+          "unavailableDescription": "Les documents seront affichés lorsque le service sera disponible.",
+          "empty": "Aucun document disponible",
+          "emptyDescription": "Aucune pièce justificative n’est associée à ce dossier.",
+          "table": {
+            "document": "Document",
+            "type": "Type",
+            "addedAt": "Date d’ajout",
+            "formatSize": "Format / Taille",
+            "actions": "Actions"
+          },
+          "categories": {
+            "energy": "Énergie",
+            "technical": "Technique",
+            "plan": "Plan",
+            "administrative": "Administratif",
+            "legal": "Juridique",
+            "other": "Autre"
+          }
+        }
       }
     },
     "accessDenied": {

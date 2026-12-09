@@ -5,8 +5,10 @@ using System.Security.Claims;
 using System.Text;
 using ImmoSphere.Api.Controllers;
 using ImmoSphere.Api.Dtos.Biens;
+using ImmoSphere.Api.Errors;
 using ImmoSphere.Api.Services;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Domain.Services.Interfaces;
 using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Repositories;
@@ -120,11 +122,11 @@ public sealed class BienControllerTest
 
     // I2 : publication refusée au-delà de la limite de la formule, avec un code stable et la limite.
     [TestMethod]
-    public async Task PublishOverTheQuotaShouldReturnConflictWithStableCodeAndLimit()
+    public async Task PublishOverTheQuotaShouldReturnConflictWithStableCodeLimitAndCurrentCount()
     {
         var service = new StubBienService(new Bien())
         {
-            PublishResult = new ResultatPublicationAnnonce(StatutPublicationAnnonce.QuotaAtteint, Limite: 5),
+            PublishResult = new ResultatPublicationAnnonce(StatutPublicationAnnonce.QuotaAtteint, Limite: 2, NombreActuel: 2),
         };
         var controller = ControllerWithIdentity(service, "identity-user-42");
         using var provider = new ServiceCollection().BuildServiceProvider();
@@ -137,7 +139,8 @@ public sealed class BienControllerTest
         Assert.IsNotNull(conflict);
         string json = System.Text.Json.JsonSerializer.Serialize(conflict.Value);
         StringAssert.Contains(json, "\"code\":\"advertisement_quota_reached\"");
-        StringAssert.Contains(json, "\"limite\":5");
+        StringAssert.Contains(json, "\"limite\":2");
+        StringAssert.Contains(json, "\"actuel\":2");
     }
 
     [TestMethod]
@@ -245,9 +248,14 @@ public sealed class BienControllerTest
     }
 
     [TestMethod]
-    public async Task GetDraftShouldPreserveNullableValues()
+    [DataRow(null)]
+    [DataRow("geodata.wallonie.be/id/Address/123/1")]
+    public async Task GetDraftShouldPreserveNullableValuesAndBestAddress(string? identifiantBest)
     {
-        var service = new StubBienService(new Bien());
+        var service = new StubBienService(new Bien())
+        {
+            DraftResult = id => new BrouillonBienDetail { Id = id, IdentifiantAdresseBest = identifiantBest }
+        };
         var controller = ControllerWithIdentity(service, "identity-user-42");
 
         IActionResult action = await controller.GetDraftAsync(
@@ -261,15 +269,21 @@ public sealed class BienControllerTest
         Assert.AreEqual(12, draft.Id);
         Assert.IsNull(draft.Titre);
         Assert.IsNull(draft.Prix);
+        Assert.AreEqual(identifiantBest, draft.IdentifiantAdresseBest);
     }
 
     [TestMethod]
-    [DataRow(true, true)]
-    [DataRow(false, true)]
-    [DataRow(true, false)]
-    public async Task VerifieLaCouvertureAvecLAdresseEnregistree(bool couvertureDetectee, bool enregistrementValide)
+    [DataRow(true, true, false)]
+    [DataRow(false, true, false)]
+    [DataRow(true, false, false)]
+    [DataRow(true, true, true)]
+    public async Task VerifieLaCouvertureAvecLAdresseEnregistree(
+        bool couvertureDetectee, bool enregistrementValide, bool coordonneesEnregistrees)
     {
-        var service = new StubBienService(new Bien()) { DraftResult = id => BrouillonPourLaCouverture(id) };
+        var service = new StubBienService(new Bien())
+        {
+            DraftResult = id => BrouillonPourLaCouverture(id, coordonneesEnregistrees)
+        };
         var controller = ControllerWithIdentity(service, "identity-user-42");
         int appelsGeocodeur = 0;
         using var geocodage = new HttpClient(new CoverageHttpHandler(requete =>
@@ -288,7 +302,7 @@ public sealed class BienControllerTest
         })) { BaseAddress = new Uri("https://geocodeur.example/") };
         using var ibpt = new HttpClient(new CoverageHttpHandler(requete =>
         {
-            Assert.AreEqual(1, appelsGeocodeur);
+            Assert.AreEqual(coordonneesEnregistrees ? 0 : 1, appelsGeocodeur);
             var wms = QueryHelpers.ParseQuery(requete.Query);
             return couvertureDetectee && wms["LAYERS"] == "dp_landline_details:Proximus"
                 ? JsonResponse("""
@@ -307,7 +321,7 @@ public sealed class BienControllerTest
 
         Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
         Assert.AreEqual(12, service.ReceivedId);
-        Assert.AreEqual(1, appelsGeocodeur);
+        Assert.AreEqual(coordonneesEnregistrees ? 0 : 1, appelsGeocodeur);
         Assert.HasCount(couvertureDetectee ? 1 : 0, sauvegarde.Couverture!);
         if (!enregistrementValide)
         {
@@ -394,7 +408,7 @@ public sealed class BienControllerTest
         Assert.IsNull(sauvegarde.Couverture);
     }
 
-    private static BrouillonBienDetail BrouillonPourLaCouverture(int id) => new()
+    private static BrouillonBienDetail BrouillonPourLaCouverture(int id, bool avecCoordonnees = false) => new()
     {
         Id = id,
         StatutPublication = StatutAnnonce.Brouillon,
@@ -402,7 +416,9 @@ public sealed class BienControllerTest
         Rue = "Rue du Trou du Sart",
         Numero = "10",
         CodePostal = "5380",
-        Boite = "2A"
+        Boite = "2A",
+        AdresseLatitude = avecCoordonnees ? 50.5367437 : null,
+        AdresseLongitude = avecCoordonnees ? 4.9691449 : null
     };
 
     private static HttpResponseMessage JsonResponse(string json, HttpStatusCode status = HttpStatusCode.OK) =>
@@ -460,6 +476,9 @@ public sealed class BienControllerTest
     {
         var service = new StubBienService(new Bien());
         var controller = ControllerWithIdentity(service, "identity-user-42");
+        using var provider = new ServiceCollection().BuildServiceProvider();
+        using var verification = new VerificationCouvertureApresPublication(
+            provider.GetRequiredService<IServiceScopeFactory>(), NullLogger<VerificationCouvertureApresPublication>.Instance);
 
         IActionResult action = await controller.UpdateDraftAsync(
             12,
@@ -469,6 +488,7 @@ public sealed class BienControllerTest
                 TypeTransactionId = 1,
                 Titre = "Maison familiale"
             },
+            verification,
             CancellationToken.None);
 
         Assert.IsInstanceOfType<NoContentResult>(action);
@@ -489,6 +509,40 @@ public sealed class BienControllerTest
         Assert.IsInstanceOfType<NoContentResult>(action);
         Assert.AreEqual(12, service.ReceivedId);
         Assert.AreEqual("identity-user-42", service.ReceivedIdentityUserId);
+    }
+
+    [TestMethod]
+    public async Task ActionsOnColleagueListingShouldReturnForbiddenWithStableCode()
+    {
+        var service = new StubBienService(new Bien())
+        {
+            UpdateResult = StatutModificationBrouillonBien.Interdit,
+            DeleteThrowsForbidden = true,
+            PublishResult = new ResultatPublicationAnnonce(StatutPublicationAnnonce.Interdit),
+            WithdrawResult = StatutRetraitAnnonce.Interdit,
+        };
+        var controller = ControllerWithIdentity(service, "identity-simple-agent");
+        using var provider = new ServiceCollection().BuildServiceProvider();
+        using var verification = new VerificationCouvertureApresPublication(
+            provider.GetRequiredService<IServiceScopeFactory>(), NullLogger<VerificationCouvertureApresPublication>.Instance);
+
+        var update = await controller.UpdateDraftAsync(
+            12,
+            new ModificationBrouillonBienRequestDto { TypeBienId = 1, TypeTransactionId = 1 },
+            verification,
+            CancellationToken.None);
+        var delete = await controller.DeleteDraftAsync(12, CancellationToken.None);
+        var publish = await controller.PublishAsync(12, verification, CancellationToken.None);
+        var withdraw = await controller.WithdrawAsync(12, CancellationToken.None);
+
+        foreach (var action in new[] { update, delete, publish, withdraw })
+        {
+            var forbidden = action as ObjectResult;
+            Assert.IsNotNull(forbidden);
+            Assert.AreEqual(StatusCodes.Status403Forbidden, forbidden.StatusCode);
+            string json = System.Text.Json.JsonSerializer.Serialize(forbidden.Value);
+            StringAssert.Contains(json, $"\"code\":\"{ApiErrorCodes.PropertyNotOwned}\"");
+        }
     }
 
     [TestMethod]
@@ -695,6 +749,11 @@ public sealed class BienControllerTest
             return Task.FromResult(DraftResult(bienId));
         }
 
+        public StatutModificationBrouillonBien UpdateResult { get; set; } =
+            StatutModificationBrouillonBien.Modifie;
+
+        public bool DeleteThrowsForbidden { get; set; }
+
         public Task<StatutModificationBrouillonBien> UpdateDraftAsync(
             string identityUserId,
             int bienId,
@@ -704,8 +763,7 @@ public sealed class BienControllerTest
             ReceivedIdentityUserId = identityUserId;
             ReceivedId = bienId;
             ReceivedToken = cancellationToken;
-            return Task.FromResult(
-                StatutModificationBrouillonBien.Modifie);
+            return Task.FromResult(UpdateResult);
         }
 
         public Task<bool> DeleteDraftAsync(
@@ -716,6 +774,11 @@ public sealed class BienControllerTest
             ReceivedIdentityUserId = identityUserId;
             ReceivedId = bienId;
             ReceivedToken = cancellationToken;
+            if (DeleteThrowsForbidden)
+            {
+                return Task.FromException<bool>(new BienNonPossedeException());
+            }
+
             return Task.FromResult(true);
         }
 
@@ -749,6 +812,9 @@ public sealed class BienControllerTest
         public ResultatPublicationAnnonce PublishResult { get; set; } =
             new(StatutPublicationAnnonce.Publiee);
 
+        public StatutRetraitAnnonce WithdrawResult { get; set; } =
+            StatutRetraitAnnonce.Retiree;
+
         public Task<StatutRetraitAnnonce> WithdrawAsync(
             string identityUserId,
             int bienId,
@@ -757,7 +823,7 @@ public sealed class BienControllerTest
             ReceivedIdentityUserId = identityUserId;
             ReceivedId = bienId;
             ReceivedToken = cancellationToken;
-            return Task.FromResult(StatutRetraitAnnonce.Retiree);
+            return Task.FromResult(WithdrawResult);
         }
 
         public Task<Bien> GetBienByIdAsync(

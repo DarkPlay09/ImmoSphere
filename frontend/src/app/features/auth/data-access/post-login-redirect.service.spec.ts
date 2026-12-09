@@ -2,36 +2,41 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, of, throwError } from 'rxjs';
 
-import { AgencyManagementService } from '../../agency-management/data-access/agency-management.service';
+import { AgencyMemberService } from '../../agency-management/data-access/agency-member.service';
 import { PostLoginRedirectService, safeReturnUrl } from './post-login-redirect.service';
 
 describe('PostLoginRedirectService', () => {
-  let agencyApi: { getProfile: ReturnType<typeof vi.fn> };
+  let agencyMemberApi: { getProfile: ReturnType<typeof vi.fn> };
   let service: PostLoginRedirectService;
 
   beforeEach(() => {
-    agencyApi = { getProfile: vi.fn(() => of({ name: 'Immo Meuse (démo)' })) };
+    agencyMemberApi = { getProfile: vi.fn(() => of({ isManager: true, agency: { id: 1, name: 'Immo Meuse (démo)' } })) };
     TestBed.configureTestingModule({
-      providers: [{ provide: AgencyManagementService, useValue: agencyApi }],
+      providers: [{ provide: AgencyMemberService, useValue: agencyMemberApi }],
     });
     service = TestBed.inject(PostLoginRedirectService);
   });
 
-  it('envoie l’agent gestionnaire sur son tableau de bord', async () => {
+  it('envoie l’agent gestionnaire et l’agent simple sur le tableau de bord de l’espace agence', async () => {
+    expect(await firstValueFrom(service.resolve(null))).toBe('/agency');
+
+    agencyMemberApi.getProfile.mockReturnValueOnce(
+      of({ isManager: false, agency: { id: 1, name: 'Immo Meuse (démo)' } }),
+    );
     expect(await firstValueFrom(service.resolve(null))).toBe('/agency');
   });
 
   it('garde l’accueil pour les autres rôles (403) et un agent sans agence (404)', async () => {
-    agencyApi.getProfile.mockReturnValueOnce(throwError(() => new HttpErrorResponse({ status: 403 })));
+    agencyMemberApi.getProfile.mockReturnValueOnce(throwError(() => new HttpErrorResponse({ status: 403 })));
     expect(await firstValueFrom(service.resolve(null))).toBe('/');
 
-    agencyApi.getProfile.mockReturnValueOnce(throwError(() => new HttpErrorResponse({ status: 404 })));
+    agencyMemberApi.getProfile.mockReturnValueOnce(throwError(() => new HttpErrorResponse({ status: 404 })));
     expect(await firstValueFrom(service.resolve(null))).toBe('/');
   });
 
   it('donne la priorité à un returnUrl explicite sans interroger l’API', async () => {
     expect(await firstValueFrom(service.resolve('/account/profile'))).toBe('/account/profile');
-    expect(agencyApi.getProfile).not.toHaveBeenCalled();
+    expect(agencyMemberApi.getProfile).not.toHaveBeenCalled();
   });
 
   it('refuse une adresse de retour qui sortirait du site', () => {

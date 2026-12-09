@@ -4,5 +4,6 @@ public enum StatutRetraitAnnonce
 {
     Retiree,
     Introuvable,
+    Interdit,
     EtatInvalide
 }

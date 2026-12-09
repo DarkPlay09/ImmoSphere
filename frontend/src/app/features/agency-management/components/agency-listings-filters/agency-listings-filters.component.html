@@ -56,16 +56,18 @@
         <img class="listings-filters__chevron" src="icons/agency-listings/chevron-down.svg" alt="" width="9" height="6" />
       </div>
 
-      <div class="listings-filters__select-field">
-        <label class="listings-filters__sr-only" for="agency-listings-agent">{{ 'agencyManagement.listings.agentFilter.label' | translate }}</label>
-        <select id="agency-listings-agent" class="listings-filters__select" (change)="onAgentChange($event)">
-          <option value="" [selected]="filters().agentId === null">{{ 'agencyManagement.listings.agentFilter.all' | translate }}</option>
-          @for (option of agents(); track option.id) {
-            <option [value]="option.id" [selected]="filters().agentId === option.id">{{ option.label }}</option>
-          }
-        </select>
-        <img class="listings-filters__chevron" src="icons/agency-listings/chevron-down.svg" alt="" width="9" height="6" />
-      </div>
+      @if (showAgentFilter()) {
+        <div class="listings-filters__select-field">
+          <label class="listings-filters__sr-only" for="agency-listings-agent">{{ 'agencyManagement.listings.agentFilter.label' | translate }}</label>
+          <select id="agency-listings-agent" class="listings-filters__select" (change)="onAgentChange($event)">
+            <option value="" [selected]="filters().agentId === null">{{ 'agencyManagement.listings.agentFilter.all' | translate }}</option>
+            @for (option of agents(); track option.id) {
+              <option [value]="option.id" [selected]="filters().agentId === option.id">{{ option.label }}</option>
+            }
+          </select>
+          <img class="listings-filters__chevron" src="icons/agency-listings/chevron-down.svg" alt="" width="9" height="6" />
+        </div>
+      }
 
       <div class="listings-filters__select-field">
         <label class="listings-filters__sr-only" for="agency-listings-sort">{{ 'agencyManagement.listings.sort.label' | translate }}</label>

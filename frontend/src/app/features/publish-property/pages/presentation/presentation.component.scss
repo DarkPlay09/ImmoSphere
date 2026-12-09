@@ -394,6 +394,45 @@ textarea:focus {
   right: 48px;
   color: #702865;
 }
+.icon-action.icon-action--locked {
+  background: #f5f2f9;
+  color: #4f434c;
+}
+.premium-lock-notice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #d9c8df;
+  border-radius: 10px;
+  background: #f5f2f9;
+  color: #1b1b20;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.premium-lock-notice > .material-symbols-outlined {
+  color: #521453;
+  font-size: 1.25rem;
+  margin-top: 2px;
+}
+.premium-lock-notice__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.premium-lock-notice__body p {
+  margin: 0;
+  color: #4f434c;
+}
+.premium-lock-notice__link {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 4px;
+  color: #521453;
+  font-weight: 600;
+  text-decoration: underline;
+}
 .media-card img {
   position: absolute;
   inset: 0;

@@ -1,0 +1,52 @@
+<section class="agence-sold" aria-labelledby="agence-sold-title">
+  <div class="agence-sold__heading">
+    <span class="agence-sold__eyebrow">
+      <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+      {{ 'agences.detail.soldProperties.eyebrow' | translate }}
+    </span>
+    <h2 id="agence-sold-title" class="agence-sold__title">
+      {{ 'agences.detail.soldProperties.title' | translate }}
+    </h2>
+    <p class="agence-sold__subtitle">
+      {{ 'agences.detail.soldProperties.subtitle' | translate }}
+    </p>
+  </div>
+
+  <ul class="agence-sold__grid">
+    @for (card of cards(); track card.id) {
+      <li class="agence-sold__item">
+        <article class="agence-sold__card">
+          <div class="agence-sold__media">
+            @if (card.imageSrc; as src) {
+              <img class="agence-sold__image" [src]="src" [alt]="card.title" loading="lazy" />
+            } @else {
+              <div class="agence-sold__placeholder" aria-hidden="true">
+                <span class="material-symbols-outlined">home</span>
+              </div>
+            }
+            <span class="agence-sold__badge">
+              {{ 'agences.detail.soldProperties.soldBadge' | translate }}
+            </span>
+          </div>
+
+          <div class="agence-sold__body">
+            @if (card.typeKey || card.propertyType) {
+              <span class="agence-sold__type">
+                {{ card.typeKey ? (card.typeKey | translate) : card.propertyType }}
+              </span>
+            }
+
+            <h3 class="agence-sold__card-title">{{ card.title }}</h3>
+
+            @if (card.city) {
+              <p class="agence-sold__city">
+                <span class="material-symbols-outlined agence-sold__city-icon" aria-hidden="true">location_on</span>
+                <span>{{ card.city }}</span>
+              </p>
+            }
+          </div>
+        </article>
+      </li>
+    }
+  </ul>
+</section>

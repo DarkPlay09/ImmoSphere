@@ -19,7 +19,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
 import { ModalComponent } from '../../../../shared/ui/modal/modal.component';
-import { AgencySubscriptionService } from '../../data-access/agency-subscription.service';
+import { SUBSCRIPTION_API } from '../../data-access/agency-subscription.service';
 import {
   AgencyAvailablePlan,
   AgencyPlansCatalogue,
@@ -60,7 +60,7 @@ let nextCheckoutId = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
-  private readonly api = inject(AgencySubscriptionService);
+  private readonly api = inject(SUBSCRIPTION_API);
   private readonly translate = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
@@ -103,21 +103,16 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
     return current && plan ? renewOffer(current, plan) : null;
   });
 
-  /** Formule à 0 € (I3) : aucune étape de paiement, la souscription se confirme depuis le récapitulatif. */
-  readonly isFree = computed(() => this.offer()?.price === 0);
-
-  readonly descriptionKey = computed(() =>
-    this.isFree() ? `${CHECKOUT_KEYS}.freeDescription` : `${this.keys()}.description`,
-  );
+  readonly descriptionKey = computed(() => `${this.keys()}.description`);
 
   /**
-   * Avertissement sans blocage : la formule choisie compte moins d'annonces que l'agence n'en a en ligne. Les
-   * annonces restent publiées, mais aucune nouvelle ne pourra l'être. `null` si la formule suffit.
+   * Avertissement sans blocage : si une formule plafonnée compte moins d'annonces que le compte n'en a en ligne.
+   * Pour Premium illimité (`listingLimit === null`), vaut toujours `null`.
    */
   readonly overLimitParams = computed(() => {
     const plan = this.mode() === 'subscribe' ? this.plan() : null;
     const count = this.publishedListingsCount();
-    return plan && listingQuotaState(count, plan.listingLimit) === 'over'
+    return plan && plan.listingLimit !== null && listingQuotaState(count, plan.listingLimit) === 'over'
       ? { count, limit: plan.listingLimit, plan: plan.name }
       : null;
   });
@@ -141,16 +136,12 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
     }
   }
 
-  /** Action principale du récapitulatif : paiement simulé, ou confirmation directe d'une formule gratuite. */
+  /** Action principale du récapitulatif : passage à l'étape de paiement simulé. */
   continueFromSummary(): void {
     if (this.processing() || this.step() !== 'summary') {
       return;
     }
-    if (this.isFree()) {
-      this.submit(false);
-    } else {
-      this.goToPayment();
-    }
+    this.goToPayment();
   }
 
   goToPayment(): void {

@@ -16,45 +16,81 @@
       </div>
       <p class="subscription-capacities__card-value">{{ listingsKey() | translate: { count: subscription().publishedListingsCount } }}</p>
       <p class="subscription-capacities__card-caption">{{ 'agencyManagement.subscription.listings.caption' | translate }}</p>
-      <div
-        class="subscription-capacities__progress"
-        role="progressbar"
-        aria-valuemin="0"
-        [attr.aria-valuemax]="subscription().listingLimit"
-        [attr.aria-valuenow]="progressValue()"
-        [attr.aria-valuetext]="'agencyManagement.subscription.listings.usage' | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit }"
-        [attr.aria-label]="'agencyManagement.subscription.listings.progressLabel' | translate"
-      >
-        <span
-          class="subscription-capacities__progress-fill"
-          [class.subscription-capacities__progress-fill--over]="quotaState() === 'over'"
-          [style.width.%]="usagePercent()"
-        ></span>
-      </div>
-      <p class="subscription-capacities__usage">
-        <img src="icons/agency-subscription/info.svg" alt="" width="11.6667" height="11.6667" />
-        {{ 'agencyManagement.subscription.listings.usage' | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit } }}
-      </p>
-      @if (quotaMessageKey(); as messageKey) {
-        <p
-          class="subscription-capacities__quota-message"
-          [class.subscription-capacities__quota-message--over]="quotaState() === 'over'"
-          role="status"
-        >
-          {{ messageKey | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit } }}
+      @if (isUnlimited()) {
+        <p class="subscription-capacities__unlimited">
+          <img src="icons/agency-subscription/info.svg" alt="" width="11.6667" height="11.6667" />
+          {{ 'agencyManagement.subscription.listings.unlimited' | translate }}
         </p>
+      } @else {
+        <div
+          class="subscription-capacities__progress"
+          role="progressbar"
+          aria-valuemin="0"
+          [attr.aria-valuemax]="subscription().listingLimit"
+          [attr.aria-valuenow]="progressValue()"
+          [attr.aria-valuetext]="'agencyManagement.subscription.listings.usage' | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit }"
+          [attr.aria-label]="'agencyManagement.subscription.listings.progressLabel' | translate"
+        >
+          <span
+            class="subscription-capacities__progress-fill"
+            [class.subscription-capacities__progress-fill--over]="quotaState() === 'over'"
+            [style.width.%]="usagePercent()"
+          ></span>
+        </div>
+        <p class="subscription-capacities__usage">
+          <img src="icons/agency-subscription/info.svg" alt="" width="11.6667" height="11.6667" />
+          {{ 'agencyManagement.subscription.listings.usage' | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit } }}
+        </p>
+        @if (quotaMessageKey(); as messageKey) {
+          <p
+            class="subscription-capacities__quota-message"
+            [class.subscription-capacities__quota-message--over]="quotaState() === 'over'"
+            role="status"
+          >
+            {{ messageKey | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit } }}
+          </p>
+        }
       }
     </article>
 
+    @if (showTeamCard()) {
+      <article class="subscription-capacities__card">
+        <div class="subscription-capacities__card-header">
+          <span class="subscription-capacities__card-icon subscription-capacities__card-icon--team" aria-hidden="true">
+            <img src="icons/agency-subscription/team.svg" alt="" width="18.3333" height="18.3333" />
+          </span>
+          <h3 class="subscription-capacities__card-label">{{ 'agencyManagement.subscription.team.label' | translate }}</h3>
+        </div>
+        <p class="subscription-capacities__card-value">{{ agentsKey() | translate: { count: subscription().agentsCount } }}</p>
+        <p class="subscription-capacities__card-caption">{{ 'agencyManagement.subscription.team.caption' | translate }}</p>
+      </article>
+    }
+
     <article class="subscription-capacities__card">
       <div class="subscription-capacities__card-header">
-        <span class="subscription-capacities__card-icon subscription-capacities__card-icon--team" aria-hidden="true">
-          <img src="icons/agency-subscription/team.svg" alt="" width="18.3333" height="18.3333" />
+        <span class="subscription-capacities__card-icon" aria-hidden="true">
+          <span class="material-symbols-outlined subscription-capacities__card-symbol">auto_fix_high</span>
         </span>
-        <h3 class="subscription-capacities__card-label">{{ 'agencyManagement.subscription.team.label' | translate }}</h3>
+        <h3 class="subscription-capacities__card-label">{{ 'agencyManagement.subscription.services.label' | translate }}</h3>
       </div>
-      <p class="subscription-capacities__card-value">{{ agentsKey() | translate: { count: subscription().agentsCount } }}</p>
-      <p class="subscription-capacities__card-caption">{{ 'agencyManagement.subscription.team.caption' | translate }}</p>
+      <ul class="subscription-capacities__services">
+        <li>
+          <span class="material-symbols-outlined subscription-capacities__service-icon" aria-hidden="true">
+            {{ aiImageEditingIncluded() ? 'check_circle' : 'lock' }}
+          </span>
+          <span>
+            {{
+              (aiImageEditingIncluded()
+                ? 'agencyManagement.subscription.services.aiIncluded'
+                : 'agencyManagement.subscription.services.aiLocked') | translate
+            }}
+          </span>
+        </li>
+        <li>
+          <span class="material-symbols-outlined subscription-capacities__service-icon" aria-hidden="true">360</span>
+          <span>{{ 'agencyManagement.subscription.services.virtualTourFree' | translate }}</span>
+        </li>
+      </ul>
     </article>
   </div>
 

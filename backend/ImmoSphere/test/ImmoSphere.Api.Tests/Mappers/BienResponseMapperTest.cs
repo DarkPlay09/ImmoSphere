@@ -110,6 +110,27 @@ public sealed class BienResponseMapperTest
     }
 
     [TestMethod]
+    [DataRow(false, true, true)]
+    [DataRow(true, true, false)]
+    [DataRow(false, false, false)]
+    public void ExposeLaPositionUniquementPourUneAdressePubliqueAvecCoordonnees(
+        bool confidentielle, bool avecCoordonnees, bool positionVisible)
+    {
+        PositionBien? position = avecCoordonnees ? new(50.63, 5.57) : null;
+        PositionBienResponseDto? attendue = positionVisible ? new(50.63, 5.57) : null;
+        var bien = CompleteBien();
+        bien.AdresseConfidentielle = confidentielle;
+        bien.Position = position;
+        var recherche = new ResultatRechercheBiens
+        {
+            Biens = [new BienRechercheResume { AdresseConfidentielle = confidentielle, Position = position }]
+        };
+
+        Assert.AreEqual(attendue, BienResponseMapper.ToDetailResponseDto(bien).Position);
+        Assert.AreEqual(attendue, BienResponseMapper.ToSearchResponseDto(recherche).Biens.Single().Position);
+    }
+
+    [TestMethod]
     public void NullBienShouldBeRejected()
     {
         Assert.ThrowsExactly<ArgumentNullException>(

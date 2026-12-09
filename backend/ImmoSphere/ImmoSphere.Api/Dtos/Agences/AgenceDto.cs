@@ -60,6 +60,23 @@ public class AgenceDto
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public int? PropertyCount { get; init; }
+
+    /// <summary>Six derniers biens vendus récemment par l'agence (sans prix ni adresse exacte).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<AgenceSoldPropertyDto>? RecentSoldProperties { get; init; }
+}
+
+/// <summary>Aperçu public d'un bien vendu par une agence : photo, titre, type et commune uniquement.</summary>
+public class AgenceSoldPropertyDto
+{
+    public int Id { get; init; }
+    public string Title { get; init; } = string.Empty;
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ImageUrl { get; init; }
+
+    public string PropertyType { get; init; } = string.Empty;
+    public string City { get; init; } = string.Empty;
 }
 
 public class AgenceSpecificationsDto

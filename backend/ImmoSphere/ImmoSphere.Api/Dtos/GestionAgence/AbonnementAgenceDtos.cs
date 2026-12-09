@@ -2,6 +2,12 @@ using ImmoSphere.Domain.Core.Agence;
 
 namespace ImmoSphere.Api.Dtos.GestionAgence;
 
+/// <summary>Fonctionnalités incluses dans le compte ou la formule (A1, A3, A4).</summary>
+public sealed record FonctionnalitesAbonnementResponseDto(
+    bool UnlimitedListings,
+    bool AiImageEditing,
+    bool VirtualTour360);
+
 /// <summary>
 /// Abonnement de l'agence (<c>GET /api/gestion/agence/abonnement</c>, <c>POST /api/gestion/agence/abonnement/resiliation</c>).
 /// Aucune donnée de facturation ni de paiement.
@@ -11,12 +17,14 @@ public sealed class AbonnementAgenceResponseDto
     /// <summary>Souscription active ou résiliée en cours de l'agence ; <c>null</c> s'il n'y en a aucune.</summary>
     public SouscriptionAgenceResponseDto? Subscription { get; init; }
 
-    /// <summary>Nombre maximal d'annonces de l'agence (formule active, sinon limite par défaut des agences).</summary>
-    public int ListingLimit { get; init; }
+    /// <summary>Nombre maximal d'annonces publiées actives ; <c>null</c> lorsque les annonces sont illimitées (Premium).</summary>
+    public int? ListingLimit { get; init; }
 
     public int PublishedListingsCount { get; init; }
 
     public int AgentsCount { get; init; }
+
+    public FonctionnalitesAbonnementResponseDto Features { get; init; } = new(false, false, true);
 }
 
 public sealed class SouscriptionAgenceResponseDto
@@ -44,12 +52,15 @@ public sealed class FormuleAbonnementResponseDto
 
     public int? DurationDays { get; init; }
 
-    public int ListingLimit { get; init; }
+    /// <summary>Limite d'annonces ; <c>null</c> si illimitée.</summary>
+    public int? ListingLimit { get; init; }
 
     public bool IsCurrent { get; init; }
 
     /// <summary>Prix de la période en euros ; <c>null</c> s'il n'est pas renseigné.</summary>
     public decimal? Price { get; init; }
+
+    public FonctionnalitesAbonnementResponseDto Features { get; init; } = new(false, false, true);
 }
 
 public static class AbonnementAgenceDtoMapper
@@ -57,21 +68,31 @@ public static class AbonnementAgenceDtoMapper
     public const string StatutActif = "ACTIVE";
     public const string StatutResilie = "CANCELLED";
 
-    public static AbonnementAgenceResponseDto ToDto(AbonnementAgence abonnement) => new()
-    {
-        Subscription = abonnement.Souscription is { } souscription
-            ? new SouscriptionAgenceResponseDto
+    public static FonctionnalitesAbonnementResponseDto ToDto(FonctionnalitesAbonnement fonctionnalites) =>
+        new(
+            fonctionnalites.AnnoncesIllimitees,
+            fonctionnalites.RetouchePhotoIa,
+            fonctionnalites.Visites360);
+
+    public static SouscriptionAgenceResponseDto? ToDto(SouscriptionAgence? souscription) =>
+        souscription is null
+            ? null
+            : new SouscriptionAgenceResponseDto
             {
                 Status = souscription.Statut == StatutSouscriptionAgence.Resilie ? StatutResilie : StatutActif,
                 PlanName = souscription.NomFormule,
                 DurationDays = souscription.DureeJours,
                 StartDate = souscription.DateDebut,
                 EndDate = souscription.DateFin,
-            }
-            : null,
+            };
+
+    public static AbonnementAgenceResponseDto ToDto(AbonnementAgence abonnement) => new()
+    {
+        Subscription = ToDto(abonnement.Souscription),
         ListingLimit = abonnement.LimiteAnnonces,
         PublishedListingsCount = abonnement.Capacites.AnnoncesPubliees,
         AgentsCount = abonnement.Capacites.Agents,
+        Features = ToDto(abonnement.FonctionnalitesEffectives),
     };
 
     public static IReadOnlyList<FormuleAbonnementResponseDto> ToDtos(
@@ -85,6 +106,7 @@ public static class AbonnementAgenceDtoMapper
                 ListingLimit = formule.LimiteAnnonces,
                 IsCurrent = formule.EstActuelle,
                 Price = formule.Prix,
+                Features = ToDto(formule.FonctionnalitesEffectives),
             })
             .ToList();
 }

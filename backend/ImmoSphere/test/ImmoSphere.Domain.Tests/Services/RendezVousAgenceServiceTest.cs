@@ -10,7 +10,9 @@ public sealed class RendezVousAgenceServiceTest
 {
     private const string Gestionnaire = "identity-gestionnaire";
     private const string AgentSimple = "identity-agent";
+    private const string Client = "identity-client";
     private const string GestionnaireSansAgence = "identity-sans-agence";
+    private const string AgentSansAgence = "identity-agent-sans-agence";
     private const int AgenceId = 1;
     private const int AgentDeLAgence = 11;
     private const int AgentAutreAgence = 20;
@@ -27,9 +29,11 @@ public sealed class RendezVousAgenceServiceTest
     public void Initialize()
     {
         _gestion = new FakeGestionAgenceRepository();
-        _gestion.Gestionnaires[Gestionnaire] = new GestionnaireAgence(true, AgenceId);
-        _gestion.Gestionnaires[AgentSimple] = new GestionnaireAgence(false, AgenceId);
-        _gestion.Gestionnaires[GestionnaireSansAgence] = new GestionnaireAgence(true, null);
+        _gestion.Gestionnaires[Gestionnaire] = new GestionnaireAgence(true, AgenceId, true, 10);
+        _gestion.Gestionnaires[AgentSimple] = new GestionnaireAgence(false, AgenceId, true, AgentDeLAgence);
+        _gestion.Gestionnaires[Client] = new GestionnaireAgence(false, AgenceId, false, 13);
+        _gestion.Gestionnaires[GestionnaireSansAgence] = new GestionnaireAgence(true, null, true, 14);
+        _gestion.Gestionnaires[AgentSansAgence] = new GestionnaireAgence(false, null, true, 15);
 
         _rendezVous = new FakeRendezVousAgenceRepository();
         _rendezVous.AgentsParAgence[(AgenceId, AgentDeLAgence)] = true;
@@ -100,18 +104,31 @@ public sealed class RendezVousAgenceServiceTest
     }
 
     [TestMethod]
-    public async Task NonManagerShouldBeRefusedBeforeAnyRead()
+    public async Task SimpleAgentShouldOnlyReadOwnAppointmentsAndIgnoreOtherAgentFilter()
+    {
+        await _service.ListRendezVousAsync(AgentSimple, new FiltresRendezVousAgence(AgentId: AgentAutreAgence), CancellationToken.None);
+
+        Assert.AreEqual(AgenceId, _rendezVous.Contexte!.AgenceId);
+        Assert.AreEqual(AgentDeLAgence, _rendezVous.Contexte.AgentId);
+        Assert.IsNull(_rendezVous.Recherche!.AgentId);
+        Assert.IsNull(_rendezVous.AgentVerifie);
+    }
+
+    [TestMethod]
+    public async Task NonAgentShouldBeRefusedBeforeAnyRead()
     {
         await Assert.ThrowsExactlyAsync<AgenceManagerRequiredException>(
-            () => _service.ListRendezVousAsync(AgentSimple, SansFiltre, CancellationToken.None));
+            () => _service.ListRendezVousAsync(Client, SansFiltre, CancellationToken.None));
         Assert.IsNull(_rendezVous.Contexte);
     }
 
     [TestMethod]
-    public async Task ManagerWithoutAgencyShouldGetNotFound()
+    public async Task AgentWithoutAgencyShouldGetNotFound()
     {
         await Assert.ThrowsExactlyAsync<AgenceNonRattacheeException>(
             () => _service.ListRendezVousAsync(GestionnaireSansAgence, SansFiltre, CancellationToken.None));
+        await Assert.ThrowsExactlyAsync<AgenceNonRattacheeException>(
+            () => _service.ListRendezVousAsync(AgentSansAgence, SansFiltre, CancellationToken.None));
     }
 
     [TestMethod]
@@ -122,14 +139,25 @@ public sealed class RendezVousAgenceServiceTest
         int total = await _service.CompterModificationsEnAttenteAsync(Gestionnaire, CancellationToken.None);
 
         Assert.AreEqual(2, total);
-        Assert.AreEqual((AgenceId, new DateTime(2026, 10, 14, 10, 0, 0, DateTimeKind.Utc)), _rendezVous.ModificationsDemandees);
+        Assert.AreEqual((AgenceId, new DateTime(2026, 10, 14, 10, 0, 0, DateTimeKind.Utc), (int?)null), _rendezVous.ModificationsDemandees);
     }
 
     [TestMethod]
-    public async Task CountPendingModificationsShouldRefuseNonManager()
+    public async Task CountPendingModificationsForSimpleAgentShouldScopeToThatAgent()
+    {
+        _rendezVous.ModificationsEnAttente = 1;
+
+        int total = await _service.CompterModificationsEnAttenteAsync(AgentSimple, CancellationToken.None);
+
+        Assert.AreEqual(1, total);
+        Assert.AreEqual((AgenceId, new DateTime(2026, 10, 14, 10, 0, 0, DateTimeKind.Utc), (int?)AgentDeLAgence), _rendezVous.ModificationsDemandees);
+    }
+
+    [TestMethod]
+    public async Task CountPendingModificationsShouldRefuseNonAgent()
     {
         await Assert.ThrowsExactlyAsync<AgenceManagerRequiredException>(
-            () => _service.CompterModificationsEnAttenteAsync(AgentSimple, CancellationToken.None));
+            () => _service.CompterModificationsEnAttenteAsync(Client, CancellationToken.None));
         Assert.IsNull(_rendezVous.ModificationsDemandees);
     }
 
@@ -146,7 +174,7 @@ public sealed class RendezVousAgenceServiceTest
         public ContexteRendezVousAgence? Contexte { get; private set; }
         public RechercheRendezVousAgence? Recherche { get; private set; }
         public int ModificationsEnAttente { get; set; }
-        public (int AgenceId, DateTime MaintenantUtc)? ModificationsDemandees { get; private set; }
+        public (int AgenceId, DateTime MaintenantUtc, int? AgentId)? ModificationsDemandees { get; private set; }
 
         public Task<bool> IsAgentOfAgenceAsync(int agenceId, int agentId, CancellationToken cancellationToken)
         {
@@ -165,9 +193,10 @@ public sealed class RendezVousAgenceServiceTest
                 [], 0, recherche.Page, recherche.TaillePage, CompteursRendezVousAgence.Aucun, []));
         }
 
-        public Task<int> CompterModificationsEnAttenteAsync(int agenceId, DateTime maintenantUtc, CancellationToken cancellationToken)
+        public Task<int> CompterModificationsEnAttenteAsync(
+            int agenceId, DateTime maintenantUtc, CancellationToken cancellationToken, int? agentId = null)
         {
-            ModificationsDemandees = (agenceId, maintenantUtc);
+            ModificationsDemandees = (agenceId, maintenantUtc, agentId);
             return Task.FromResult(ModificationsEnAttente);
         }
     }

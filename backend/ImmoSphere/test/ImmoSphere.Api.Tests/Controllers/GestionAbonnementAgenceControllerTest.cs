@@ -58,52 +58,69 @@ public sealed class GestionAbonnementAgenceControllerTest
     }
 
     [TestMethod]
-    public async Task GetAbonnementShouldReturnThePlanAndTheCapacities()
+    public async Task GetAbonnementShouldReturnThePlanCapacitiesAndFeatures()
     {
         var result = await CreateController(UserId).GetAbonnement(CancellationToken.None);
 
         var json = JsonSerializer.SerializeToElement(((OkObjectResult)result).Value, WebJson);
         var souscription = json.GetProperty("subscription");
         Assert.AreEqual("ACTIVE", souscription.GetProperty("status").GetString());
-        Assert.AreEqual("Premium (démo)", souscription.GetProperty("planName").GetString());
+        Assert.AreEqual("Premium", souscription.GetProperty("planName").GetString());
         Assert.AreEqual(30, souscription.GetProperty("durationDays").GetInt32());
         Assert.AreEqual("2027-11-04", souscription.GetProperty("endDate").GetString());
-        Assert.AreEqual(50, json.GetProperty("listingLimit").GetInt32());
+        Assert.AreEqual(JsonValueKind.Null, json.GetProperty("listingLimit").ValueKind);
         Assert.AreEqual(6, json.GetProperty("publishedListingsCount").GetInt32());
         Assert.AreEqual(3, json.GetProperty("agentsCount").GetInt32());
+        var features = json.GetProperty("features");
+        Assert.IsTrue(features.GetProperty("unlimitedListings").GetBoolean());
+        Assert.IsTrue(features.GetProperty("aiImageEditing").GetBoolean());
+        Assert.IsTrue(features.GetProperty("virtualTour360").GetBoolean());
         Assert.AreEqual(UserId, _service.ReceivedUserId);
     }
 
     [TestMethod]
-    public async Task AgencyWithoutSubscriptionShouldGetANullSubscription()
+    public async Task AgencyWithoutSubscriptionShouldGetFreeLimitOfTwoAndLockedAi()
     {
-        _service.Abonnement = new AbonnementAgence(null, 20, new CapacitesAgence(0, 1));
+        _service.Abonnement = new AbonnementAgence(
+            null,
+            2,
+            new CapacitesAgence(0, 1),
+            new FonctionnalitesAbonnement(false, false, true));
 
         var result = await CreateController(UserId).GetAbonnement(CancellationToken.None);
 
         var json = JsonSerializer.SerializeToElement(((OkObjectResult)result).Value, WebJson);
         Assert.AreEqual(JsonValueKind.Null, json.GetProperty("subscription").ValueKind);
-        Assert.AreEqual(20, json.GetProperty("listingLimit").GetInt32());
+        Assert.AreEqual(2, json.GetProperty("listingLimit").GetInt32());
+        Assert.IsFalse(json.GetProperty("features").GetProperty("aiImageEditing").GetBoolean());
+        Assert.IsTrue(json.GetProperty("features").GetProperty("virtualTour360").GetBoolean());
     }
 
     [TestMethod]
-    public async Task GetFormulesShouldReturnAvailablePlans()
+    public async Task GetFormulesShouldReturnTheSinglePremiumPlan()
     {
         _service.Formules =
         [
-            new FormuleAbonnementDisponible(1, "Découverte (démo)", 30, 5, false),
-            new FormuleAbonnementDisponible(2, "Premium (démo)", 30, 50, true, 19.99m),
+            new FormuleAbonnementDisponible(
+                2,
+                "Premium",
+                30,
+                null,
+                true,
+                10m,
+                new FonctionnalitesAbonnement(true, true, true)),
         ];
 
         var result = await CreateController(UserId).GetFormules(CancellationToken.None);
 
         var json = JsonSerializer.SerializeToElement(((OkObjectResult)result).Value, WebJson);
         var plans = json.GetProperty("plans");
-        Assert.AreEqual(2, plans.GetArrayLength());
-        Assert.AreEqual("Premium (démo)", plans[1].GetProperty("name").GetString());
-        Assert.AreEqual(50, plans[1].GetProperty("listingLimit").GetInt32());
-        Assert.IsTrue(plans[1].GetProperty("isCurrent").GetBoolean());
-        Assert.AreEqual(19.99m, plans[1].GetProperty("price").GetDecimal());
+        Assert.AreEqual(1, plans.GetArrayLength());
+        Assert.AreEqual("Premium", plans[0].GetProperty("name").GetString());
+        Assert.AreEqual(JsonValueKind.Null, plans[0].GetProperty("listingLimit").ValueKind);
+        Assert.IsTrue(plans[0].GetProperty("isCurrent").GetBoolean());
+        Assert.AreEqual(10m, plans[0].GetProperty("price").GetDecimal());
+        Assert.IsTrue(plans[0].GetProperty("features").GetProperty("aiImageEditing").GetBoolean());
         Assert.IsFalse(json.GetProperty("paymentSimulationEnabled").GetBoolean());
     }
 
@@ -111,15 +128,16 @@ public sealed class GestionAbonnementAgenceControllerTest
     public async Task ResilierAbonnementShouldReturnUpdatedCancelledSubscription()
     {
         _service.Abonnement = new AbonnementAgence(
-            new SouscriptionAgence("Premium (démo)", 30, new DateOnly(2026, 11, 4), new DateOnly(2027, 11, 4), StatutSouscriptionAgence.Resilie, 2),
-            20,
-            new CapacitesAgence(6, 3));
+            new SouscriptionAgence("Premium", 30, new DateOnly(2026, 11, 4), new DateOnly(2027, 11, 4), StatutSouscriptionAgence.Resilie, 2),
+            2,
+            new CapacitesAgence(6, 3),
+            new FonctionnalitesAbonnement(false, false, true));
 
         var result = await CreateController(UserId).ResilierAbonnement(CancellationToken.None);
 
         var json = JsonSerializer.SerializeToElement(((OkObjectResult)result).Value, WebJson);
         Assert.AreEqual("CANCELLED", json.GetProperty("subscription").GetProperty("status").GetString());
-        Assert.AreEqual(20, json.GetProperty("listingLimit").GetInt32());
+        Assert.AreEqual(2, json.GetProperty("listingLimit").GetInt32());
     }
 
     [TestMethod]
@@ -186,9 +204,10 @@ public sealed class GestionAbonnementAgenceControllerTest
         public string? ReceivedUserId { get; private set; }
 
         public AbonnementAgence Abonnement { get; set; } = new(
-            new SouscriptionAgence("Premium (démo)", 30, new DateOnly(2026, 11, 4), new DateOnly(2027, 11, 4)),
-            50,
-            new CapacitesAgence(6, 3));
+            new SouscriptionAgence("Premium", 30, new DateOnly(2026, 11, 4), new DateOnly(2027, 11, 4)),
+            null,
+            new CapacitesAgence(6, 3),
+            new FonctionnalitesAbonnement(true, true, true));
 
         public IReadOnlyList<FormuleAbonnementDisponible> Formules { get; set; } = [];
 

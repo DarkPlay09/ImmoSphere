@@ -13,7 +13,7 @@
     <app-management-sidebar
       management-sidebar
       [profile]="profile()"
-      [sections]="sections"
+      [sections]="sections()"
       [logoutPending]="logoutPending()"
       (linkSelected)="closeSidebar()"
       (logoutRequested)="logout()"

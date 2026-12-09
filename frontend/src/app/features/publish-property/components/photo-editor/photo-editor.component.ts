@@ -30,6 +30,7 @@ import {
 } from 'rxjs';
 
 import { ModalComponent } from '../../../../shared/ui/modal/modal.component';
+import { isPremiumRequiredError } from '../../data-access/advertisement-quota';
 import type {
   PhotoEditAction,
   PhotoEditRequest,
@@ -266,7 +267,9 @@ export class PhotoEditorComponent {
   }
 
   private reportError(error: unknown, fallback: string): void {
-    if (error instanceof HttpErrorResponse && error.status === 410) {
+    if (isPremiumRequiredError(error)) {
+      this.error.set('premiumRequired');
+    } else if (error instanceof HttpErrorResponse && error.status === 410) {
       this.expired.set(true);
       this.error.set('expired');
     } else if (error instanceof HttpErrorResponse && error.status === 429) {

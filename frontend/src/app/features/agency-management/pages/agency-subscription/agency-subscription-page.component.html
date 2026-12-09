@@ -2,7 +2,13 @@
   <header class="agency-subscription__header">
     <div class="agency-subscription__intro">
       <h1>{{ 'agencyManagement.subscription.title' | translate }}</h1>
-      <p>{{ 'agencyManagement.subscription.description' | translate }}</p>
+      <p>
+        {{
+          (isAgencyScope()
+            ? 'agencyManagement.subscription.description'
+            : 'agencyManagement.subscription.personalDescription') | translate
+        }}
+      </p>
     </div>
     <div class="agency-subscription__actions">
       <button #plansButton type="button" class="agency-subscription__button" (click)="openPlansDialog()">
@@ -104,7 +110,7 @@
         }
       </section>
 
-      <app-agency-subscription-capacities [subscription]="subscription" />
+      <app-agency-subscription-capacities [subscription]="subscription" [showTeamCard]="isAgencyScope()" />
     }
   </div>
 </div>

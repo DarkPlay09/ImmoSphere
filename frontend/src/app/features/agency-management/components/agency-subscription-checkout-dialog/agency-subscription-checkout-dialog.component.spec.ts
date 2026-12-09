@@ -22,26 +22,28 @@ import { AgencySubscriptionCheckoutDialogComponent, CheckoutCloseResult } from '
 
 const PREMIUM: AgencyAvailablePlan = {
   id: 2,
-  name: 'Premium (démo)',
+  name: 'Premium',
   durationDays: 30,
-  listingLimit: 50,
+  listingLimit: null,
   isCurrent: true,
-  price: 19.99,
+  price: 10,
+  features: { unlimitedListings: true, aiImageEditing: true, virtualTour360: true },
 };
 
 const CURRENT: AgencySubscriptionPlan = {
   status: 'ACTIVE',
-  planName: 'Premium (démo)',
+  planName: 'Premium',
   durationDays: 30,
   startDate: '2026-11-05',
   endDate: '2027-11-05',
 };
 
 const UPDATED: AgencySubscription = {
-  subscription: { ...CURRENT, startDate: '2026-12-04', endDate: '2027-01-03' },
-  listingLimit: 50,
+  subscription: { ...CURRENT, startDate: '2026-12-04', endDate: '2027-01-04' },
+  listingLimit: null,
   publishedListingsCount: 6,
   agentsCount: 3,
+  features: { unlimitedListings: true, aiImageEditing: true, virtualTour360: true },
 };
 
 const httpError = (status: number, code?: string): HttpErrorResponse =>
@@ -55,19 +57,19 @@ describe('agency-subscription-checkout (fonctions pures)', () => {
     expect(todayIso(new Date(Date.UTC(2026, 11, 4, 23, 30)))).toBe('2026-12-04');
   });
 
-  it('calcule l’offre de souscription du jour à la fin de la durée et refuse une formule incomplète', () => {
+  it('calcule l’offre de souscription d’un mois et refuse une formule gratuite ou incomplète', () => {
     expect(subscribeOffer(PREMIUM, '2026-12-04')).toEqual({
-      planName: 'Premium (démo)',
+      planName: 'Premium',
       durationDays: 30,
-      price: 19.99,
-      period: { startDate: '2026-12-04', endDate: '2027-01-03', previousEndDate: null },
+      price: 10,
+      period: { startDate: '2026-12-04', endDate: '2027-01-04', previousEndDate: null },
     });
     expect(subscribeOffer({ ...PREMIUM, price: null }, '2026-12-04')).toBeNull();
     expect(isPlanSubscribable({ ...PREMIUM, durationDays: 0 })).toBe(false);
-    expect(isPlanSubscribable({ ...PREMIUM, price: 0 })).toBe(true);
+    expect(isPlanSubscribable({ ...PREMIUM, price: 0 })).toBe(false);
   });
 
-  it('prolonge le renouvellement à partir de l’échéance actuelle, pour la durée de la formule', () => {
+  it('prolonge le renouvellement d’un mois à partir de l’échéance actuelle', () => {
     expect(renewOffer(CURRENT, PREMIUM)?.period).toEqual({
       startDate: '2027-11-05',
       endDate: '2027-12-05',
@@ -148,7 +150,7 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
   it('affiche le récapitulatif puis l’encart de paiement simulé sans aucun champ bancaire', async () => {
     await create({ mode: 'subscribe', plan: { ...PREMIUM, isCurrent: false }, paymentSimulationEnabled: true });
 
-    expect(element().querySelector('.subscription-summary')?.textContent).toContain('Premium (démo)');
+    expect(element().querySelector('.subscription-summary')?.textContent).toContain('Premium');
     expect(element().querySelector('.checkout-dialog__simulation')).toBeNull();
 
     component().goToPayment();
@@ -179,20 +181,11 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
     expect(component().step()).toBe('payment');
   });
 
-  it('confirme une formule gratuite depuis le récapitulatif, sans étape de paiement (I3)', async () => {
+  it('refuse l’ouverture d’une formule à 0 € (le gratuit n’est pas une souscription)', async () => {
     await create({ mode: 'subscribe', plan: { ...PREMIUM, price: 0 }, paymentSimulationEnabled: true });
 
-    expect(element().textContent).toContain('agencyManagement.subscription.checkout.freeDescription');
-    expect(element().querySelector('.checkout-dialog__button--primary')?.textContent).toContain(
-      'agencyManagement.subscription.checkout.actions.confirmFree',
-    );
-
-    component().continueFromSummary();
-    await render();
-
-    expect(api.subscribe).toHaveBeenCalledWith(2, false);
-    expect(element().querySelector('.checkout-dialog__simulation')).toBeNull();
-    expect(component().step()).toBe('success');
+    expect(component().step()).toBe('conflict');
+    expect(api.subscribe).not.toHaveBeenCalled();
   });
 
   it('garde l’étape de paiement simulé pour une formule payante', async () => {

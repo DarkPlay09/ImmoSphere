@@ -42,8 +42,20 @@ public static class AgenceDtoMapper
             Rating = aDesAvis ? agence.Note : null,
             ReviewCount = aDesAvis ? agence.NombreAvis : null,
             PropertyCount = agence.NombreBiens,
+            RecentSoldProperties = agence.BiensVendusRecents.Count > 0
+                ? agence.BiensVendusRecents.Select(ToSoldPropertyDto).ToList()
+                : null,
         };
     }
+
+    private static AgenceSoldPropertyDto ToSoldPropertyDto(BienVenduAgence bien) => new()
+    {
+        Id = bien.Id,
+        Title = bien.Titre,
+        ImageUrl = bien.ImagePrincipale,
+        PropertyType = bien.TypeBien,
+        City = bien.Localite,
+    };
 
     public static AgenceSearchResultDto ToDto(AgencePage page) => new()
     {

@@ -96,10 +96,8 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         int photoId,
         CancellationToken cancellationToken)
     {
-        ImageEntity? entity = await _context.Images
-            .Where(i => i.Id == photoId
-                && i.BienId == bienId
-                && i.Bien.Annonceur.IdentityUserId == identityUserId)
+        ImageEntity? entity = await OwnedImages(identityUserId, bienId)
+            .Where(i => i.Id == photoId)
             .SingleOrDefaultAsync(cancellationToken);
         if (entity is null)
         {
@@ -166,19 +164,17 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         return true;
     }
 
-    private IQueryable<BienEntity> OwnedEditableListings(string identityUserId)
-    {
-        return _context.Biens.Where(b =>
-            b.Annonceur.IdentityUserId == identityUserId);
-    }
+    private IQueryable<BienEntity> OwnedEditableListings(string identityUserId) =>
+        DroitsBienQuery.BiensGerables(_context, identityUserId);
 
     private IQueryable<ImageEntity> OwnedImages(
         string identityUserId,
         int bienId)
     {
+        var biensGerables = DroitsBienQuery.BiensGerables(_context, identityUserId).Select(b => b.Id);
         return _context.Images.Where(i =>
             i.BienId == bienId
-            && i.Bien.Annonceur.IdentityUserId == identityUserId);
+            && biensGerables.Contains(bienId));
     }
 
     private async Task NormalizeOrderAsync(

@@ -7,6 +7,7 @@ import {
   afterNextRender,
   computed,
   inject,
+  input,
   signal,
   viewChild,
 } from '@angular/core';
@@ -28,7 +29,7 @@ import {
   AgencySubscriptionPlansDialogComponent,
   PlanSubscriptionRequest,
 } from '../../components/agency-subscription-plans-dialog/agency-subscription-plans-dialog.component';
-import { AgencySubscriptionService } from '../../data-access/agency-subscription.service';
+import { SUBSCRIPTION_API } from '../../data-access/agency-subscription.service';
 import { loadErrorKey } from '../../forms/agency-api-errors';
 import { AgencySubscription, AgencySubscriptionStatus } from '../../models/agency-subscription.model';
 import {
@@ -68,10 +69,14 @@ type CheckoutRequest = ({ mode: 'subscribe' } & PlanSubscriptionRequest) | { mod
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AgencySubscriptionPageComponent {
-  private readonly api = inject(AgencySubscriptionService);
+  private readonly api = inject(SUBSCRIPTION_API);
   private readonly translate = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
+
+  /** Contexte d'affichage : agence (par défaut) ou propriétaire particulier (A5). */
+  readonly scope = input<'agency' | 'personal'>('agency');
+  readonly isAgencyScope = computed(() => this.scope() === 'agency');
 
   private readonly plansButton = viewChild<ElementRef<HTMLButtonElement>>('plansButton');
   /** Bouton qui a ouvert la fenêtre en cours : il retrouve le focus à la fermeture. */

@@ -83,7 +83,13 @@
         "minimaliste": "Minimalistisch",
         "classique": "Klassisch",
         "contemporain": "Zeitgenössisch"
-      }
+      },
+      "lockedLabel": "KI-Fotobearbeitung ist dem Premium-Abonnement vorbehalten",
+      "premiumRequired": "Für die KI-Fotobearbeitung ist ein aktives Premium-Abonnement erforderlich.",
+      "premiumLockedTitle": "Premium-Funktion",
+      "premiumLockedManager": "Wechseln Sie zum Premium-Tarif (10 € / Monat), um Fotos mit KI zu bearbeiten und unbegrenzt Anzeigen zu veröffentlichen.",
+      "premiumLockedAgent": "Die KI-Fotobearbeitung ist Agenturen mit Premium-Abonnement vorbehalten. Kontaktieren Sie den Leiter Ihrer Agentur.",
+      "premiumLockedOwner": "Wechseln Sie zum Premium-Tarif (10 € / Monat), um Ihre Fotos mit KI zu bearbeiten und unbegrenzt Anzeigen zu veröffentlichen."
     },
     "progress": {
       "label": "Veröffentlichungsschritte",
@@ -167,6 +173,25 @@
       "saveError": "Der Entwurf konnte nicht gespeichert werden. Prüfen Sie Verbindung und Sitzung."
     },
     "locationStep": {
+      "addressConfirmation": {
+        "enregistree": "Bestätigte Adresse gespeichert",
+        "saveError": "Der Entwurf wurde gespeichert. Die bestätigte Adresse konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+        "verify": "Adresse prüfen",
+        "verification": "Adresse wird geprüft…",
+        "confirmee": "Adresse bestätigt",
+        "ambigue": "Mehrere Adressen stimmen überein. Wählen Sie die richtige aus.",
+        "choices": "Passende Adressen",
+        "introuvable": "Adresse nicht gefunden. Prüfen Sie Straße, Hausnummer und Postleitzahl.",
+        "coordonneesIndisponibles": "Für diese Adresse sind keine Koordinaten verfügbar. Prüfen Sie die Eingabe oder versuchen Sie es später erneut.",
+        "indisponible": "Der Adressdienst ist vorübergehend nicht verfügbar. Versuchen Sie es später erneut.",
+        "saisieIncomplete": "Geben Sie eine gültige Straße, Hausnummer und Postleitzahl ein."
+      },
+      "streetSuggestions": {
+        "label": "Straßenvorschläge",
+        "chargement": "Straßen werden gesucht…",
+        "resultats": "Keine Straße gefunden.",
+        "indisponible": "Straßenvorschläge sind vorübergehend nicht verfügbar."
+      },
       "eyebrow": "SCHRITT 02 · STANDORT & GEOLOKALISIERUNG",
       "title": "Wo befindet sich Ihre Immobilie?",
       "subtitle": "Geben Sie die Adresse ein, um die Immobilie genau zu lokalisieren und belgische Katasterdaten abzugleichen.",
@@ -177,6 +202,10 @@
         "number": "Nummer",
         "box": "Zusatz / Briefkasten (optional)",
         "boxPlaceholder": "Z. B. B12 (optional)",
+        "streetPlaceholder": "Z. B. Rue de Fer",
+        "numberPlaceholder": "Z. B. 24",
+        "postcodePlaceholder": "Z. B. 5000",
+        "cityPlaceholder": "Z. B. Namur",
         "postcode": "Postleitzahl",
         "city": "Stadt / Gemeinde",
         "province": "Provinz",
@@ -417,14 +446,19 @@
         "publish": "Anzeige veröffentlichen",
         "publishing": "Wird veröffentlicht...",
         "saveChanges": "Änderungen speichern",
-        "savingChanges": "Wird gespeichert..."
+        "savingChanges": "Wird gespeichert...",
+        "manageSubscription": "Agentur-Abonnement verwalten",
+        "upgradePremium": "Auf Premium upgraden"
       },
       "states": {
         "loading": "Veröffentlichungsdaten werden geladen...",
         "loadError": "Die Veröffentlichungsdaten konnten nicht geladen werden.",
         "saved": "Der Immobilienpreis wurde gespeichert.",
         "publishError": "Die Anzeige kann noch nicht veröffentlicht werden. Prüfen Sie die fehlenden Angaben.",
-        "quotaReached": "Das Limit Ihres Tarifs von {{limit}} veröffentlichten Anzeigen ist erreicht. Ziehen Sie eine Anzeige zurück oder wählen Sie einen größeren Tarif, um diese zu veröffentlichen; sie bleibt als Entwurf gespeichert."
+        "quotaReached": "Das Limit Ihres Tarifs von {{limit}} veröffentlichten Anzeigen ist erreicht. Ziehen Sie eine Anzeige zurück oder wählen Sie einen größeren Tarif, um diese zu veröffentlichen; sie bleibt als Entwurf gespeichert.",
+        "quotaReachedManager": "Ihre Agentur hat das kostenlose Limit von {{limit}} aktiven veröffentlichten Anzeigen erreicht ({{current}} / {{limit}}). Wechseln Sie zu Premium (10 € / Monat) für unbegrenzte Anzeigen; diese Anzeige bleibt als Entwurf gespeichert.",
+        "quotaReachedAgent": "Ihre Agentur hat das kostenlose Limit von {{limit}} aktiven veröffentlichten Anzeigen erreicht ({{current}} / {{limit}}). Kontaktieren Sie den Leiter Ihrer Agentur für Premium; diese Anzeige bleibt als Entwurf gespeichert.",
+        "quotaReachedOwner": "Sie haben das kostenlose Limit von {{limit}} aktiven veröffentlichten Anzeigen erreicht ({{current}} / {{limit}}). Wechseln Sie zu Premium (10 € / Monat) für unbegrenzte Anzeigen; diese Anzeige bleibt als Entwurf gespeichert."
       }
     }
   },
@@ -716,6 +750,20 @@
         "languages": "Gesprochene Sprachen"
       },
       "nativeLanguage": "{{language}} (Muttersprache)",
+      "soldProperties": {
+        "eyebrow": "Aktuelle Referenzen",
+        "title": "Kürzlich verkaufte Immobilien",
+        "subtitle": "Die letzten erfolgreich abgeschlossenen Verkäufe dieser Agentur.",
+        "soldBadge": "Verkauft",
+        "types": {
+          "house": "Haus",
+          "apartment": "Wohnung",
+          "studio": "Studio",
+          "villa": "Villa",
+          "land": "Grundstück",
+          "commercial": "Gewerbe / Büro"
+        }
+      },
       "notFound": {
         "title": "Agentur nicht gefunden",
         "text": "Diese Agentur existiert nicht oder ist nicht mehr auf ImmoSphere gelistet.",
@@ -2367,7 +2415,7 @@
       "plan": {
         "status": "Status des Abonnements: Aktiv",
         "statusCancelled": "Status des Abonnements: Gekündigt",
-        "cancelledDescription": "Ihr Abonnement wurde mit sofortiger Wirkung gekündigt: Es gilt die Standardgrenze für Agenturen, ohne Ihre bestehenden Inserate zu löschen.",
+        "cancelledDescription": "Ihr Abonnement wurde mit sofortiger Wirkung gekündigt: Für neue Veröffentlichungen gilt das kostenlose Limit von 2 aktiven Anzeigen, bestehende Anzeigen bleiben online.",
         "commitment": "Laufzeit",
         "renewal": "Verlängerung",
         "duration": "Tarif über {{count}} Tage",
@@ -2379,12 +2427,14 @@
         "endsOn": "Endet am {{date}}",
         "noEnd": "Ohne Enddatum",
         "cancelledEndsOn": "Gekündigt (ursprüngliches Enddatum: {{date}})",
-        "cancelledNoEnd": "Gekündigt"
+        "cancelledNoEnd": "Gekündigt",
+        "monthly": "Monatstarif (1 Monat)",
+        "monthlySince": "Monatstarif (1 Monat), seit {{date}}"
       },
       "plansDialog": {
         "eyebrow": "Professionelles Abonnement",
         "title": "Verfügbare Tarife",
-        "description": "Vergleichen Sie die Tarife für Agenturen und ihre Veröffentlichungskapazitäten.",
+        "description": "Entdecken Sie den einzigen Premium-Tarif für 10 € pro Monat und seine Leistungen.",
         "loading": "Tarife werden geladen...",
         "currentBadge": "Aktueller Tarif",
         "durationLabel": "Laufzeit",
@@ -2405,12 +2455,20 @@
         "subscribe": "Abonnieren",
         "subscribeLabel": "Tarif „{{plan}}“ abonnieren",
         "noteSubscribe": "Preis pro Zeitraum, in Euro. Die Zahlung wird simuliert: Es werden keine Bankdaten abgefragt.",
-        "noteActive": "Ihre Agentur hat bereits ein aktives Abonnement: Verlängern Sie es über „Mein Abonnement verwalten“. Ein Tarifwechsel ist online nicht möglich."
+        "noteActive": "Ihre Agentur hat bereits ein aktives Abonnement: Verlängern Sie es über „Mein Abonnement verwalten“. Ein Tarifwechsel ist online nicht möglich.",
+        "listingLimitUnlimited": "Unbegrenzte veröffentlichte Anzeigen",
+        "includedLabel": "Enthaltene Leistungen",
+        "features": {
+          "unlimitedListings": "Unbegrenzte veröffentlichte Anzeigen",
+          "aiImageEditing": "KI-Bildbearbeitung inklusive",
+          "virtualTour360Free": "360°-Rundgänge inklusive (kostenlos für alle)"
+        },
+        "freeTierSummary": "Ohne aktives Abonnement (kostenlos): bis zu 2 aktive veröffentlichte Anzeigen und kostenlose 360°-Rundgänge für alle."
       },
       "cancelDialog": {
         "title": "Abonnement kündigen?",
         "description": "Sie sind dabei, den Tarif „{{planName}}“ Ihrer Agentur zu kündigen.",
-        "consequence": "Die Kündigung wirkt sofort: Das Inseratskontingent fällt auf die Standardgrenze für Agenturen zurück. Keine veröffentlichten Inserate werden gelöscht oder zurückgezogen.",
+        "consequence": "Die Kündigung gilt sofort: Für neue Veröffentlichungen gilt das kostenlose Limit von 2 aktiven Anzeigen. Keine veröffentlichte Anzeige wird gelöscht oder zurückgezogen.",
         "confirm": "Abonnement kündigen",
         "cancel": "Tarif behalten",
         "cancelling": "Kündigung läuft...",
@@ -2423,12 +2481,12 @@
       },
       "cancelSuccess": {
         "title": "Abonnement gekündigt",
-        "description": "Der Tarif wurde gekündigt. Bestehende Inserate bleiben online und es gilt die Standardgrenze für Agenturen.",
+        "description": "Der Tarif wurde gekündigt. Ihre bestehenden Anzeigen bleiben online und das kostenlose Limit von 2 aktiven Anzeigen gilt für neue Veröffentlichungen.",
         "announcement": "Das Abonnement Ihrer Agentur wurde gekündigt."
       },
       "noPlan": {
         "title": "Kein aktives Abonnement",
-        "description": "Ihre Agentur hat keinen aktiven Tarif: Es gilt die Standardgrenze für Agenturen."
+        "description": "Kostenloses Konto: bis zu 2 aktive veröffentlichte Anzeigen (ohne Entwürfe, verkaufte und archivierte Immobilien) und kostenlose 360°-Rundgänge."
       },
       "capacities": {
         "title": "Veröffentlichungskapazität & aktives Portfolio",
@@ -2443,7 +2501,8 @@
         "progressLabel": "Veröffentlichte Inserate im Verhältnis zur Tarifgrenze",
         "usage": "{{count}} von {{limit}} Inseraten Ihres Tarifs",
         "full": "Limit erreicht: Mit diesem Tarif können Sie keine neue Anzeige mehr veröffentlichen.",
-        "over": "Limit überschritten: Ihre {{count}} veröffentlichten Anzeigen bleiben online, Ihr Tarif erlaubt jedoch nur {{limit}}. Neue Anzeigen können erst wieder veröffentlicht werden, wenn Sie unter dem Limit liegen oder einen größeren Tarif wählen."
+        "over": "Limit überschritten: Ihre {{count}} veröffentlichten Anzeigen bleiben online, Ihr Tarif erlaubt jedoch nur {{limit}}. Neue Anzeigen können erst wieder veröffentlicht werden, wenn Sie unter dem Limit liegen oder einen größeren Tarif wählen.",
+        "unlimited": "Unbegrenzte veröffentlichte Anzeigen (Premium-Tarif)"
       },
       "team": {
         "label": "Team",
@@ -2519,6 +2578,13 @@
           "message": "Sie haben {{count}} veröffentlichte Anzeigen und „{{plan}}“ erlaubt {{limit}}. Sie bleiben online, aber solange Sie dieses Limit überschreiten, können Sie keine neue Anzeige veröffentlichen."
         },
         "freeDescription": "Dieser Tarif ist kostenlos: Es ist keine Zahlung erforderlich. Prüfen Sie die Zusammenfassung und bestätigen Sie."
+      },
+      "personalDescription": "Verwalten Sie Ihren Premium-Tarif (10 € / Monat), Ihre Veröffentlichungskapazität und die enthaltenen Leistungen.",
+      "services": {
+        "label": "Enthaltene Leistungen",
+        "aiIncluded": "KI-Bildbearbeitung inklusive",
+        "aiLocked": "KI-Bildbearbeitung nur mit Premium",
+        "virtualTourFree": "360°-Rundgänge kostenlos für alle"
       }
     },
     "addAgent": {
@@ -2599,6 +2665,7 @@
     "listings": {
       "title": "Meine Inserate",
       "description": "Sehen, veröffentlichen und verwalten Sie die Immobilieninserate Ihrer Agentur.",
+      "descriptionAgent": "Sehen, veröffentlichen und verwalten Sie Ihre Immobilieninserate.",
       "create": "Inserat erstellen",
       "stats": {
         "active": "Aktive Inserate",
@@ -2676,6 +2743,10 @@
         "title": "Keine Inserate in der Agentur",
         "description": "Die Inserate der Makler Ihrer Agentur erscheinen hier."
       },
+      "emptyAgent": {
+        "title": "Noch keine Inserate",
+        "description": "Ihre Immobilieninserate erscheinen hier."
+      },
       "noResult": {
         "title": "Keine Ergebnisse",
         "description": "Kein Inserat entspricht Ihrer Suche oder den gewählten Filtern."
@@ -2688,6 +2759,7 @@
     "appointments": {
       "title": "Termine",
       "description": "Prüfen Sie Besichtigungsanfragen und organisieren Sie die Termine Ihrer Agentur.",
+      "descriptionAgent": "Prüfen Sie Besichtigungsanfragen und organisieren Sie Ihre Termine.",
       "untitledProperty": "Immobilie ohne Titel",
       "pebPrefix": "EPB",
       "assignedAgent": "Zuständiger Makler",
@@ -2810,9 +2882,17 @@
         "title": "Keine Termine in der Agentur",
         "description": "Besichtigungsanfragen und Termine der Makler Ihrer Agentur erscheinen hier."
       },
+      "emptyAgent": {
+        "title": "Noch keine Termine",
+        "description": "Besichtigungsanfragen und Termine für Ihre Immobilien erscheinen hier."
+      },
       "emptyPending": {
         "title": "Keine offenen Anfragen",
         "description": "Alle anstehenden Besichtigungsanfragen Ihrer Agentur wurden bearbeitet."
+      },
+      "emptyPendingAgent": {
+        "title": "Keine offenen Anfragen",
+        "description": "Alle anstehenden Besichtigungsanfragen für Ihre Immobilien wurden bearbeitet."
       },
       "emptyTable": {
         "title": "Keine Termine in diesem Reiter",
@@ -2842,6 +2922,8 @@
       "title": "Dashboard",
       "welcome": "Willkommen im Verwaltungsbereich von {{name}}. Hier finden Sie Ihre Anzeigen, die Besichtigungsanfragen und die Aktivitäten Ihrer Agentur.",
       "welcomeGeneric": "Willkommen im Verwaltungsbereich Ihrer Agentur. Hier finden Sie Ihre Anzeigen, die Besichtigungsanfragen und die Aktivitäten Ihrer Agentur.",
+      "welcomeAgent": "Willkommen im Bereich von {{name}}. Hier finden Sie Ihre Anzeigen und Besichtigungsanfragen.",
+      "welcomeAgentGeneric": "Willkommen in Ihrem Agenturbereich. Hier finden Sie Ihre Anzeigen und Besichtigungsanfragen.",
       "create": "Anzeige erstellen",
       "loading": "Dashboard wird geladen…",
       "retry": "Erneut versuchen",
@@ -2880,6 +2962,7 @@
       "listings": {
         "title": "Meine Anzeigen",
         "description": "Sehen und verwalten Sie die Immobilien Ihrer Agentur.",
+        "descriptionAgent": "Sehen und verwalten Sie Ihre Anzeigen.",
         "manageAll": "Alle Anzeigen verwalten",
         "tableLabel": "Neueste Anzeigen der Agentur",
         "columns": {
@@ -2892,7 +2975,8 @@
         "moreUnavailable": "Demnächst verfügbar",
         "empty": {
           "title": "Noch keine Anzeigen",
-          "description": "Von den Maklern Ihrer Agentur erstellte Anzeigen erscheinen hier."
+          "description": "Von den Maklern Ihrer Agentur erstellte Anzeigen erscheinen hier.",
+          "descriptionAgent": "Anzeigen, die Sie erstellen, erscheinen hier."
         },
         "more": "Weitere Aktionen für „{{title}}“"
       }
@@ -3173,6 +3257,278 @@
         "errorTitle": "Die Anfrage konnte nicht bearbeitet werden",
         "errorDescription": "Versuchen Sie es nach dem Aktualisieren der Anfragen erneut.",
         "conflictDescription": "Diese Anfrage wurde bereits bearbeitet. Die Liste wurde aktualisiert."
+      }
+    },
+    "clients": {
+      "description": "Sehen Sie die Ihrer Kanzlei zugeordneten Mandanten ein und greifen Sie unter Einhaltung der Berufsethik auf deren Immobilienakten zu.",
+      "unavailableTitle": "Daten nicht verfügbar",
+      "unavailableDescription": "Mandanten werden angezeigt, sobald der Dienst verfügbar ist.",
+      "errorTitle": "Mandanten konnten nicht geladen werden",
+      "stats": {
+        "associatedClients": "Zugeordnete Mandanten",
+        "associatedClientsDescription": "aktiv",
+        "accessibleCases": "Zugängliche Akten",
+        "accessibleCasesDescription": "laufende Akten",
+        "pendingRequests": "Offene Anfragen",
+        "pendingRequestsDescription": "zu prüfen"
+      },
+      "search": {
+        "placeholder": "Mandanten nach Name, E-Mail oder Gemeinde suchen...",
+        "label": "Mandanten suchen",
+        "reset": "Filter zurücksetzen"
+      },
+      "sort": {
+        "label": "Sortieren nach:",
+        "recent": "Neueste Zuordnung",
+        "oldest": "Älteste Zuordnung",
+        "nameAscending": "Name (A-Z)",
+        "nameDescending": "Name (Z-A)"
+      },
+      "table": {
+        "title": "Liste der zugeordneten Mandanten",
+        "client": "Mandant",
+        "contact": "Kontaktdaten",
+        "cases": "Zugeordnete Akten",
+        "associatedAt": "Zuordnungsdatum",
+        "actions": "Aktionen",
+        "caseCountSingle": "{{count}} zugeordnete Akte",
+        "caseCountMultiple": "{{count}} zugeordnete Akten",
+        "viewClient": "Mandant ansehen"
+      },
+      "empty": {
+        "title": "Keine zugeordneten Mandanten",
+        "description": "Ihrer Kanzlei sind derzeit keine Mandanten zugeordnet.",
+        "noResults": "Keine passenden Mandanten",
+        "noResultsDescription": "Ändern Sie Ihre Suchkriterien."
+      },
+      "pagination": {
+        "summary": "Anzeige von {{first}} bis {{last}} von {{total}} zugeordneten Mandanten"
+      },
+      "detail": {
+        "title": "Mandantenprofil",
+        "back": "Zurück zur Mandantenliste",
+        "unavailableTitle": "Daten nicht verfügbar",
+        "unavailableDescription": "Die Informationen werden angezeigt, sobald der Dienst verfügbar ist.",
+        "errorTitle": "Das Mandantenprofil konnte nicht geladen werden",
+        "associationConfirmed": "Zuordnung bestätigt am {{date}}",
+        "email": "E-Mail-Adresse",
+        "phone": "Mobiltelefon",
+        "address": "Offizieller Wohnsitz",
+        "openCurrentCase": "Aktuelle Akte öffnen",
+        "contactEmail": "Per E-Mail kontaktieren",
+        "cases": {
+          "title": "Zugeordnete Immobilienakten",
+          "description": "Sehen Sie die Akten ein, für die Ihre notarielle Zuordnung offiziell angenommen und bestätigt wurde.",
+          "legalReference": "Rechtliche Ref.: Akte {{reference}}",
+          "reference": "Akte Nr. {{reference}}",
+          "accepted": "Notarielle Zuordnung angenommen",
+          "received": "Erhalten am {{date}}",
+          "validated": "Bestätigt am {{date}}",
+          "empty": "Keine zugänglichen Immobilienakten"
+        },
+        "property": {
+          "floor": "Etage {{floor}} von {{total}}",
+          "area": "{{value}} m² Wohnfläche",
+          "bedrooms": "Schlafzimmer: {{value}}",
+          "terrace": "Terrasse: {{value}} m²",
+          "cadastralIncome": "Netto-Katastereinkommen: {{value}}",
+          "agency": "Immobilienagentur",
+          "contactAgency": "Agentur kontaktieren"
+        },
+        "documents": {
+          "title": "Verfügbare Nachweise in dieser Akte",
+          "downloadAll": "Alle Dokumente herunterladen",
+          "download": "{{name}} herunterladen",
+          "addNote": "Eine notarielle Notiz zur Akte hinzufügen",
+          "empty": "Keine Nachweise verfügbar"
+        }
+      }
+    },
+    "cases": {
+      "description": "Sehen Sie die Immobilienakten Ihrer Mandanten ein und greifen Sie auf vertrauliche Dokumente zu bestätigten Mandaten zu.",
+      "unavailableTitle": "Daten nicht verfügbar",
+      "unavailableDescription": "Akten werden angezeigt, sobald der Dienst verfügbar ist.",
+      "errorTitle": "Akten konnten nicht geladen werden",
+      "retry": "Erneut versuchen",
+      "stats": {
+        "accessibleCases": "Zugängliche Akten",
+        "associatedClients": "Zugeordnete Mandanten",
+        "availableDocuments": "Verfügbare Dokumente"
+      },
+      "search": {
+        "placeholder": "Nach Referenz, Mandantenname oder Gemeinde suchen...",
+        "label": "Eine Akte suchen",
+        "reset": "Filter zurücksetzen"
+      },
+      "transaction": {
+        "label": "Transaktion:",
+        "all": "Alle",
+        "purchase": "Kauf",
+        "rental": "Miete",
+        "other": "Sonstige"
+      },
+      "documentFilter": {
+        "label": "Dokumente:",
+        "all": "Alle",
+        "available": "Mit Dokumenten",
+        "empty": "Ohne Dokumente"
+      },
+      "sort": {
+        "label": "Sortieren nach:",
+        "recent": "Neueste",
+        "oldest": "Älteste",
+        "reference-asc": "Referenz (A-Z)",
+        "reference-desc": "Referenz (Z-A)"
+      },
+      "table": {
+        "title": "Liste der Immobilienakten",
+        "reference": "Akte",
+        "client": "Mandant",
+        "property": "Immobilie",
+        "transaction": "Transaktion",
+        "documents": "Dokumente",
+        "actions": "Aktionen",
+        "documentSingle": "{{count}} Datei",
+        "documentMultiple": "{{count}} Dateien",
+        "noDocuments": "Keine Dokumente",
+        "open": "Öffnen"
+      },
+      "empty": {
+        "title": "Keine zugänglichen Akten",
+        "description": "Ihrer Kanzlei sind derzeit keine Immobilienakten zugeordnet.",
+        "noResults": "Keine passenden Akten",
+        "noResultsDescription": "Ändern Sie Ihre Suchkriterien oder Filter."
+      },
+      "pagination": {
+        "summary": "Anzeige von {{first}} bis {{last}} von {{total}} Akten"
+      },
+      "detail": {
+        "title": "Akte {{reference}}",
+        "breadcrumb": "Navigationspfad der Akte",
+        "back": "Zurück zu den Akten",
+        "unavailableTitle": "Daten nicht verfügbar",
+        "unavailableDescription": "Die Akteninformationen werden angezeigt, sobald der Dienst verfügbar ist.",
+        "missingIdentifier": "Wählen Sie eine Akte aus der Liste der zugänglichen Akten aus.",
+        "errorTitle": "Die Akte konnte nicht geladen werden",
+        "sectionUnavailable": "Dieser Abschnitt ist noch nicht verfügbar.",
+        "summary": {
+          "title": "Zusammenfassung der Immobilienakte",
+          "accepted": "Zuordnung angenommen",
+          "client": "Mandant:",
+          "floor": "Etage {{floor}}",
+          "agreementDate": "Angestrebtes Vertragsdatum",
+          "documentSingle": "{{count}} verfügbares Dokument",
+          "documentMultiple": "{{count}} verfügbare Dokumente",
+          "documentsUnavailable": "Dokumente: —"
+        },
+        "tabs": {
+          "label": "Aktenabschnitte",
+          "information": "Immobilieninformationen",
+          "parties": "Beteiligte Parteien",
+          "documents": "Dokumente"
+        },
+        "information": {
+          "generalTitle": "Allgemeine Informationen",
+          "features": {
+            "propertyType": "Immobilientyp",
+            "actNature": "Art der Urkunde",
+            "price": "Vereinbarter Preis",
+            "livingArea": "Wohnfläche",
+            "bedrooms": "Schlafzimmer",
+            "bathrooms": "Sanitäreinrichtungen",
+            "floor": "Ebene & Etage",
+            "terrace": "Private Terrasse",
+            "constructionYear": "Baujahr",
+            "availability": "Verfügbarkeit",
+            "parking": "Parkmöglichkeiten",
+            "condition": "Zustand der Immobilie"
+          },
+          "values": {
+            "text": "{{value}}",
+            "area": "{{value}} m²",
+            "bedroomSingle": "{{value}} Schlafzimmer",
+            "bedroomMultiple": "{{value}} Schlafzimmer",
+            "bathrooms": "{{bathrooms}} Bad/Bäder + {{toilets}} WC",
+            "floor": "Etage {{floor}} / {{total}}"
+          },
+          "description": {
+            "title": "Beschreibung der Immobilie",
+            "publicListing": "Öffentliches ImmoSphere-Inserat ansehen",
+            "equipmentUnavailable": "Ausstattung: Daten nicht verfügbar",
+            "noEquipment": "Keine Ausstattung angegeben"
+          },
+          "legal": {
+            "title": "Notarielle Akte",
+            "reference": "Interne Referenz",
+            "openedAt": "Eröffnung der Akte",
+            "actingNotary": "Beurkundender Notar",
+            "partnerAgency": "Partner-Immobilienagentur",
+            "agent": "Ansprechpartner: {{name}}",
+            "status": "Status",
+            "openDocuments": "Dokumente aufrufen",
+            "progress": "Fortschritt der Beurkundung",
+            "progressUnavailable": "Fortschritt nicht verfügbar",
+            "nextStep": "Nächster Schritt: {{step}}"
+          }
+        },
+        "parties": {
+          "title": "Beteiligte Parteien der Akte",
+          "description": "Sehen Sie die Kontaktdaten der Personen sowie der für diese Transaktion beauftragten Rechts- und Immobilienfachleute ein.",
+          "unavailable": "Daten nicht verfügbar",
+          "empty": "Für diese Akte sind keine Parteien angegeben.",
+          "client": "Mandant",
+          "owner": "Eigentümer",
+          "agency": "Partner-Immobilienagentur",
+          "clientBuyer": "Mandant · Hauptkäufer",
+          "ownerSeller": "Eigentümer · Verkäufer",
+          "mandant": "Ihr Mandant",
+          "sellerParty": "Übertragende Partei",
+          "verified": "Nationalregister überprüft",
+          "represented": "Durch ein Notariat vertreten",
+          "ipi": "IPI-zugelassener Makler Nr. {{number}}",
+          "email": "E-Mail:",
+          "phone": "Telefon:",
+          "directPhone": "Direktwahl:",
+          "address": "Gesetzlicher Wohnsitz:",
+          "language": "Rechtssprache:",
+          "sellerNotary": "Notar des Eigentümers:",
+          "coordination": "Koordination:",
+          "mandate": "Auftrag:",
+          "exclusiveMandate": "Exklusivauftrag:",
+          "agencyAddress": "Agentursitz:",
+          "viewClient": "Mandantenprofil ansehen",
+          "viewAgency": "Agentur ansehen",
+          "contact": "Per E-Mail kontaktieren"
+        },
+        "documents": {
+          "title": "Dokumente der Akte",
+          "description": "Sehen Sie die zu dieser Akte gehörenden Nachweise und Bescheinigungen ein, wählen Sie diese aus und laden Sie sie herunter.",
+          "sendEmail": "Per E-Mail senden",
+          "download": "Herunterladen",
+          "downloadOne": "{{name}} herunterladen",
+          "selectAll": "Alle Dokumente auswählen",
+          "selectOne": "{{name}} auswählen",
+          "selection": "Ausgewählte Dokumente: {{count}}",
+          "unavailable": "Daten nicht verfügbar",
+          "unavailableDescription": "Dokumente werden angezeigt, sobald der Dienst verfügbar ist.",
+          "empty": "Keine Dokumente verfügbar",
+          "emptyDescription": "Dieser Akte sind keine Nachweise zugeordnet.",
+          "table": {
+            "document": "Dokument",
+            "type": "Typ",
+            "addedAt": "Hinzugefügt am",
+            "formatSize": "Format / Größe",
+            "actions": "Aktionen"
+          },
+          "categories": {
+            "energy": "Energie",
+            "technical": "Technisch",
+            "plan": "Plan",
+            "administrative": "Administrativ",
+            "legal": "Rechtlich",
+            "other": "Sonstige"
+          }
+        }
       }
     },
     "accessDenied": {

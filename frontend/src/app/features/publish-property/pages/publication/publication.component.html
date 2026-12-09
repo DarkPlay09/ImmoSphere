@@ -157,9 +157,19 @@
           </p>
         }
         @if (quotaLimit(); as limit) {
-          <p class="feedback feedback--error" role="alert">
-            {{ 'publishProperty.publicationStep.states.quotaReached' | translate: { limit } }}
-          </p>
+          <div class="feedback feedback--error feedback--quota" role="alert">
+            <p>
+              {{
+                quotaGuidance().messageKey
+                  | translate: { limit, current: quotaCurrent() ?? limit }
+              }}
+            </p>
+            @if (quotaGuidance().actionRoute; as route) {
+              <a class="feedback__action" [routerLink]="route">
+                {{ quotaGuidance().actionLabelKey! | translate }}
+              </a>
+            }
+          </div>
         }
         @if (publicationError()) {
           <p class="feedback feedback--error" role="alert">

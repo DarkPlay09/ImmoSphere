@@ -100,8 +100,9 @@ public sealed class AbonnementAgenceRepositoryTest
         Assert.AreEqual(ResultatResiliationSouscription.Resiliee, resultat);
         Assert.AreEqual(StatutAnnuleId, (await context.Souscriptions.FindAsync(1))!.StatutSouscriptionId);
         Assert.AreEqual(StatutActifId, (await context.Souscriptions.FindAsync(5))!.StatutSouscriptionId);
-        // Aucune annonce publiée n'est supprimée ni dépubliée.
-        Assert.AreEqual(2, await context.Biens.CountAsync(b => b.StatutPublication == StatutAnnonce.Publiee && b.Annonceur.AgenceId == AgenceId));
+        // Aucune annonce publiée n'est supprimée ni dépubliée (4 publiées au total dont 2 actives, 1 vendue et 1 archivée).
+        Assert.AreEqual(4, await context.Biens.CountAsync(b => b.StatutPublication == StatutAnnonce.Publiee && b.Annonceur.AgenceId == AgenceId));
+        Assert.AreEqual(2, (await repo.GetCapacitesAsync(AgenceId, CancellationToken.None)).AnnoncesPubliees);
     }
 
     [TestMethod]
@@ -249,12 +250,18 @@ public sealed class AbonnementAgenceRepositoryTest
             Souscription(4, GestionnaireId, 1, StatutActifId, new DateOnly(2026, 1, 1), new DateOnly(2026, 12, 3)),
             Souscription(5, AgentAutreAgenceId, 1, StatutActifId, null, new DateOnly(2031, 1, 1)));
 
+        context.EtatsVente.AddRange(
+            new EtatVenteEntity { Id = 1, Libelle = EtatsCommerciauxBien.Disponible },
+            new EtatVenteEntity { Id = 2, Libelle = EtatsCommerciauxBien.Vendu },
+            new EtatVenteEntity { Id = 3, Libelle = RegleAbonnementAgence.EtatVenteArchive });
         context.Biens.AddRange(
-            Bien(100, GestionnaireId, StatutAnnonce.Publiee),
-            Bien(101, AgentId, StatutAnnonce.Publiee),
-            Bien(102, AgentId, StatutAnnonce.Brouillon),
-            Bien(103, GestionnaireId, StatutAnnonce.Retiree),
-            Bien(104, AgentAutreAgenceId, StatutAnnonce.Publiee));
+            Bien(100, GestionnaireId, StatutAnnonce.Publiee, etatVenteId: 1),
+            Bien(101, AgentId, StatutAnnonce.Publiee, etatVenteId: 1),
+            Bien(102, AgentId, StatutAnnonce.Brouillon, etatVenteId: 1),
+            Bien(103, GestionnaireId, StatutAnnonce.Retiree, etatVenteId: 1),
+            Bien(104, AgentAutreAgenceId, StatutAnnonce.Publiee, etatVenteId: 1),
+            Bien(105, GestionnaireId, StatutAnnonce.Publiee, etatVenteId: 2),
+            Bien(106, AgentId, StatutAnnonce.Publiee, etatVenteId: 3));
 
         await context.SaveChangesAsync();
         return context;
@@ -285,11 +292,12 @@ public sealed class AbonnementAgenceRepositoryTest
         DateFin = fin,
     };
 
-    private static BienEntity Bien(int id, int annonceurId, StatutAnnonce statut) => new()
+    private static BienEntity Bien(int id, int annonceurId, StatutAnnonce statut, int? etatVenteId = null) => new()
     {
         Id = id,
         Titre = $"Bien {id}",
         AnnonceurId = annonceurId,
         StatutPublication = statut,
+        EtatVenteId = etatVenteId,
     };
 }

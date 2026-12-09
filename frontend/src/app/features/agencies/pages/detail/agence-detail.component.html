@@ -43,6 +43,10 @@
           <app-agence-specs [specifications]="agence.specifications" />
         </div>
 
+        @if (soldProperties().length > 0) {
+          <app-agence-sold-properties class="agence-detail__sold" [properties]="soldProperties()" />
+        }
+
         <app-agence-avis class="agence-detail__avis" />
       }
     }

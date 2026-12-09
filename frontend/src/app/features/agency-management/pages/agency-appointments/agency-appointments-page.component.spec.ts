@@ -1,4 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
@@ -8,12 +9,14 @@ import { of, throwError } from 'rxjs';
 
 import { AgencyRefuseAppointmentDialogComponent } from '../../components/agency-refuse-appointment-dialog/agency-refuse-appointment-dialog.component';
 import { AgencyAppointmentsService } from '../../data-access/agency-appointments.service';
+import { AgencyMemberStore } from '../../data-access/agency-member.store';
 import { AgencyTeamService } from '../../data-access/agency-team.service';
 import {
   AgencyAppointmentItem,
   AgencyAppointmentsCounts,
   AgencyAppointmentsPage,
 } from '../../models/agency-appointments.model';
+import { AgencyMemberProfile } from '../../models/agency-member-profile.model';
 import { AgencyAppointmentsPageComponent } from './agency-appointments-page.component';
 import {
   APPOINTMENT_STATUS,
@@ -344,6 +347,34 @@ describe('AgencyAppointmentsPageComponent', () => {
     harness.detectChanges();
 
     expect(element().querySelectorAll('tbody tr').length).toBe(1);
+  });
+
+  it('adapte le texte et n’appelle pas l’API équipe pour un agent simple', async () => {
+    const team = { getTeam: vi.fn(() => of([])) };
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideTranslateService(),
+        provideRouter([{ path: 'agency/appointments', component: AgencyAppointmentsPageComponent }]),
+        { provide: AgencyAppointmentsService, useValue: api },
+        { provide: AgencyTeamService, useValue: team },
+        {
+          provide: AgencyMemberStore,
+          useValue: {
+            member: signal({ isManager: false, agency: { id: 1, name: 'Immo Meuse' } } as AgencyMemberProfile),
+            isManager: signal(false),
+          },
+        },
+      ],
+    });
+
+    await open();
+
+    expect(team.getTeam).not.toHaveBeenCalled();
+    expect(element().querySelector('.agency-appointments__intro p')?.textContent).toContain(
+      'agencyManagement.appointments.descriptionAgent',
+    );
+    expect(element().querySelector('#agency-appointments-agent')).toBeNull();
   });
 });
 

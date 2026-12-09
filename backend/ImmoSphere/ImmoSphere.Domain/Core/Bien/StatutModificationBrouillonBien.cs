@@ -4,6 +4,7 @@ public enum StatutModificationBrouillonBien
 {
     Modifie,
     Introuvable,
+    Interdit,
     TypeBienIntrouvable,
     TypeTransactionIntrouvable,
     PebIntrouvable,
@@ -11,5 +12,6 @@ public enum StatutModificationBrouillonBien
     EtatVenteIntrouvable,
     TypeConfigurationIntrouvable,
     ProvinceIntrouvable,
-    TypeChauffageIntrouvable
+    TypeChauffageIntrouvable,
+    AdressePublieeModifiee
 }

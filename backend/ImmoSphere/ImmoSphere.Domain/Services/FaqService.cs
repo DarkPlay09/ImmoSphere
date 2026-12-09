@@ -17,6 +17,7 @@ public class FaqService : IFaqService
     public async Task<ResultatFaq> SearchAsync(
         string? recherche,
         string? codeCategorie,
+        string? langue = null,
         CancellationToken cancellationToken = default)
     {
         // Une recherche ou une catégorie vide (ou faite d'espaces) affiche toute la FAQ.
@@ -27,7 +28,8 @@ public class FaqService : IFaqService
         }
 
         string? categorie = SansEspaces(codeCategorie);
-        var resultat = await _repository.SearchAsync(terme, categorie, cancellationToken);
+        string langueNormalisee = LanguesFaq.Normaliser(langue);
+        var resultat = await _repository.SearchAsync(terme, categorie, langueNormalisee, cancellationToken);
 
         // Le résultat contient toujours toutes les catégories : inutile d'interroger la base une
         // seconde fois pour vérifier que le code existe.

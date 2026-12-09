@@ -7,7 +7,9 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { Subject, of, throwError } from 'rxjs';
 
 import { AgencyDashboardService } from '../../data-access/agency-dashboard.service';
+import { AgencyMemberStore } from '../../data-access/agency-member.store';
 import { AgencyProfileStore } from '../../data-access/agency-profile.store';
+import { AgencyMemberProfile } from '../../models/agency-member-profile.model';
 import { AgencyAppointmentItem } from '../../models/agency-appointments.model';
 import { AgencyDashboard } from '../../models/agency-dashboard.model';
 import { AgencyListing } from '../../models/agency-listings.model';
@@ -189,6 +191,32 @@ describe('AgencyDashboardPageComponent', () => {
     expect(api.getDashboard).toHaveBeenCalledTimes(2);
     expect(element().querySelector('app-alert')).toBeNull();
     expect(element().querySelectorAll('app-agency-dashboard-stat-card').length).toBe(4);
+  });
+
+  it('adapte les textes et reprend le nom d’agence du membre pour un agent simple', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideTranslateService(),
+        provideRouter([{ path: 'agency', component: AgencyDashboardPageComponent }]),
+        { provide: AgencyDashboardService, useValue: api },
+        { provide: AgencyProfileStore, useValue: { profile: signal(null) } },
+        {
+          provide: AgencyMemberStore,
+          useValue: {
+            member: signal({ isManager: false, agency: { id: 1, name: 'Immo Meuse (démo)' } } as AgencyMemberProfile),
+            isManager: signal(false),
+          },
+        },
+      ],
+    });
+
+    await open();
+
+    expect(element().querySelector('.agency-dashboard__intro p')?.textContent).toContain(
+      'agencyManagement.dashboard.welcomeAgent',
+    );
+    expect(element().textContent).toContain('agencyManagement.dashboard.listings.descriptionAgent');
   });
 });
 

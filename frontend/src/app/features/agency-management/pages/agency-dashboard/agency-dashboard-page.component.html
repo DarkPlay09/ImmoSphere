@@ -4,9 +4,9 @@
       <h1>{{ 'agencyManagement.dashboard.title' | translate }}</h1>
       <p>
         @if (agencyName(); as name) {
-          {{ 'agencyManagement.dashboard.welcome' | translate: { name } }}
+          {{ welcomeKey() | translate: { name } }}
         } @else {
-          {{ 'agencyManagement.dashboard.welcomeGeneric' | translate }}
+          {{ welcomeKey() | translate }}
         }
       </p>
     </div>
@@ -77,7 +77,7 @@
           <div class="agency-dashboard__section-header">
             <div>
               <h2 id="dashboard-listings-title">{{ 'agencyManagement.dashboard.listings.title' | translate }}</h2>
-              <p>{{ 'agencyManagement.dashboard.listings.description' | translate }}</p>
+              <p>{{ listingsDescriptionKey() | translate }}</p>
             </div>
             <a class="agency-dashboard__more" routerLink="/agency/properties">
               {{ 'agencyManagement.dashboard.listings.manageAll' | translate }}
@@ -91,7 +91,7 @@
             } @else {
               <app-empty-state
                 titleKey="agencyManagement.dashboard.listings.empty.title"
-                descriptionKey="agencyManagement.dashboard.listings.empty.description"
+                [descriptionKey]="listingsEmptyDescriptionKey()"
                 [compact]="true"
               />
             }

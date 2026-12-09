@@ -1,9 +1,11 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Text.Json;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using ImmoSphere.Api.Dtos.Biens;
+using ImmoSphere.Api.Errors;
 using ImmoSphere.Api.Mappers;
 using ImmoSphere.Api.Services;
 using ImmoSphere.Infrastructure.Connectivity;
@@ -214,7 +216,8 @@ public class BienController : ControllerBase
         {
             DateTimeOffset verifieLeUtc = DateTimeOffset.UtcNow;
             IReadOnlyList<FixedInternetCoverage>? couverture = await verification.VerifierAsync(
-                brouillon.Rue, brouillon.Numero, brouillon.CodePostal, brouillon.Boite, cancellationToken);
+                brouillon.Rue, brouillon.Numero, brouillon.CodePostal, brouillon.Boite,
+                brouillon.AdresseLatitude, brouillon.AdresseLongitude, cancellationToken);
             if (couverture is null)
             {
                 return UnprocessableEntity(new
@@ -289,6 +292,7 @@ public class BienController : ControllerBase
                     statutPublication = nameof(StatutAnnonce.Publiee)
                 }),
                 StatutPublicationAnnonce.Introuvable => DraftNotFound(),
+                StatutPublicationAnnonce.Interdit => PropertyNotOwned(),
                 StatutPublicationAnnonce.Incomplete => Conflict(new
                 {
                     code = "incomplete_advertisement",
@@ -306,11 +310,12 @@ public class BienController : ControllerBase
                     code = "invalid_advertisement_state",
                     message = "L’annonce ne peut pas être publiée dans cet état."
                 }),
-                // Même code que le quota de création : le front affiche la limite de la formule.
+                // Même code que le quota de création : le front affiche la limite et le nombre actuel.
                 StatutPublicationAnnonce.QuotaAtteint => Conflict(new
                 {
                     code = "advertisement_quota_reached",
-                    limite = result.Limite
+                    limite = result.Limite,
+                    actuel = result.NombreActuel
                 }),
                 _ => throw new InvalidOperationException(
                     "Résultat de publication inattendu.")
@@ -346,6 +351,7 @@ public class BienController : ControllerBase
             {
                 StatutRetraitAnnonce.Retiree => NoContent(),
                 StatutRetraitAnnonce.Introuvable => DraftNotFound(),
+                StatutRetraitAnnonce.Interdit => PropertyNotOwned(),
                 StatutRetraitAnnonce.EtatInvalide => Conflict(new
                 {
                     code = "invalid_advertisement_state",
@@ -367,6 +373,7 @@ public class BienController : ControllerBase
     public async Task<IActionResult> UpdateDraftAsync(
         int id,
         [FromBody] ModificationBrouillonBienRequestDto request,
+        [FromServices] VerificationCouvertureApresPublication verificationCouverture,
         CancellationToken cancellationToken)
     {
         string? identityUserId = GetIdentityUserId();
@@ -383,6 +390,9 @@ public class BienController : ControllerBase
                     id,
                     ToDraftModification(request),
                     cancellationToken);
+
+            if (result == StatutModificationBrouillonBien.AdressePublieeModifiee)
+                verificationCouverture.Planifier(id);
 
             return MapDraftUpdateResult(result);
         }
@@ -413,6 +423,10 @@ public class BienController : ControllerBase
                 cancellationToken);
 
             return deleted ? NoContent() : DraftNotFound();
+        }
+        catch (BienNonPossedeException)
+        {
+            return PropertyNotOwned();
         }
         catch (ArgumentOutOfRangeException exception)
         {
@@ -519,7 +533,8 @@ public class BienController : ControllerBase
                 {
                     code = "advertisement_quota_reached",
                     message = "La limite d’annonces actives est atteinte.",
-                    limite = result.Limite
+                    limite = result.Limite,
+                    actuel = result.NombreActuel
                 }),
 
             StatutCreationBrouillonBien.UtilisateurIntrouvable =>
@@ -578,6 +593,15 @@ public class BienController : ControllerBase
         });
     }
 
+    private IActionResult PropertyNotOwned()
+    {
+        return StatusCode(StatusCodes.Status403Forbidden, new
+        {
+            code = ApiErrorCodes.PropertyNotOwned,
+            message = "Vous n'êtes pas autorisé à agir sur cette annonce."
+        });
+    }
+
     private IActionResult InvalidDraftRequest(Exception exception)
     {
         return BadRequest(new
@@ -592,8 +616,9 @@ public class BienController : ControllerBase
     {
         return result switch
         {
-            StatutModificationBrouillonBien.Modifie => NoContent(),
+            StatutModificationBrouillonBien.Modifie or StatutModificationBrouillonBien.AdressePublieeModifiee => NoContent(),
             StatutModificationBrouillonBien.Introuvable => DraftNotFound(),
+            StatutModificationBrouillonBien.Interdit => PropertyNotOwned(),
             StatutModificationBrouillonBien.TypeBienIntrouvable =>
                 ReferenceNotFound("property_type_not_found", "type de bien"),
             StatutModificationBrouillonBien.TypeTransactionIntrouvable =>
@@ -644,6 +669,7 @@ public class BienController : ControllerBase
             Boite = draft.Boite,
             CodePostal = draft.CodePostal,
             Localite = draft.Localite,
+            IdentifiantAdresseBest = draft.IdentifiantAdresseBest,
             AnneeConstruction = draft.AnneeConstruction,
             ConsommationEnergie = draft.ConsommationEnergie,
             NumeroPeb = draft.NumeroPeb,

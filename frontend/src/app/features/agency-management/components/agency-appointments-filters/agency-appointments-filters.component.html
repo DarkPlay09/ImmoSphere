@@ -43,23 +43,25 @@
         <img class="appointments-filters__chevron" src="icons/agency-appointments/chevron-down.svg" alt="" width="9" height="6" />
       </div>
 
-      <div class="appointments-filters__select-field appointments-filters__select-field--agent">
-        <label class="appointments-filters__sr-only" for="agency-appointments-agent">
-          {{ 'agencyManagement.appointments.filters.agentLabel' | translate }}
-        </label>
-        <select
-          id="agency-appointments-agent"
-          class="appointments-filters__select"
-          [value]="filters().agentId ?? ''"
-          (change)="onAgentSelect($event)"
-        >
-          <option value="">{{ 'agencyManagement.appointments.filters.allAgents' | translate }}</option>
-          @for (agent of agents(); track agent.id) {
-            <option [value]="agent.id">{{ agent.label }}</option>
-          }
-        </select>
-        <img class="appointments-filters__chevron" src="icons/agency-appointments/chevron-down.svg" alt="" width="9" height="6" />
-      </div>
+      @if (showAgentFilter()) {
+        <div class="appointments-filters__select-field appointments-filters__select-field--agent">
+          <label class="appointments-filters__sr-only" for="agency-appointments-agent">
+            {{ 'agencyManagement.appointments.filters.agentLabel' | translate }}
+          </label>
+          <select
+            id="agency-appointments-agent"
+            class="appointments-filters__select"
+            [value]="filters().agentId ?? ''"
+            (change)="onAgentSelect($event)"
+          >
+            <option value="">{{ 'agencyManagement.appointments.filters.allAgents' | translate }}</option>
+            @for (agent of agents(); track agent.id) {
+              <option [value]="agent.id">{{ agent.label }}</option>
+            }
+          </select>
+          <img class="appointments-filters__chevron" src="icons/agency-appointments/chevron-down.svg" alt="" width="9" height="6" />
+        </div>
+      }
 
       <div class="appointments-filters__select-field appointments-filters__select-field--period">
         <label class="appointments-filters__sr-only" for="agency-appointments-period">

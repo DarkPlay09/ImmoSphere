@@ -1,16 +1,25 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { Injectable, InjectionToken, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../../../environments/environments';
 import { AgencyPlansCatalogue, AgencySubscription } from '../models/agency-subscription.model';
+
+/** Contrat commun aux espaces d'abonnement (agence et propriétaire particulier). */
+export interface SubscriptionApi {
+  getSubscription(): Observable<AgencySubscription>;
+  getPlans(): Observable<AgencyPlansCatalogue>;
+  cancelSubscription(): Observable<AgencySubscription>;
+  subscribe(planId: number, simulateDecline: boolean): Observable<AgencySubscription>;
+  renew(simulateDecline: boolean): Observable<AgencySubscription>;
+}
 
 /**
  * Abonnement de l'agence du gestionnaire connecté (UC26, US 26.7 + UC24) : consultation, formules, résiliation,
  * souscription et renouvellement. Le paiement est simulé : aucune donnée bancaire n'est envoyée.
  */
 @Injectable({ providedIn: 'root' })
-export class AgencySubscriptionService {
+export class AgencySubscriptionService implements SubscriptionApi {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = `${environment.apiUrl}/api/gestion/agence/abonnement`;
   private readonly options = { withCredentials: environment.authSessionCookiesEnabled };
@@ -35,3 +44,9 @@ export class AgencySubscriptionService {
     return this.http.post<AgencySubscription>(`${this.apiUrl}/renouvellement`, { simulateDecline }, this.options);
   }
 }
+
+/** Source d'API d'abonnement réutilisée par les modales et la page ; par défaut celle de l'agence. */
+export const SUBSCRIPTION_API = new InjectionToken<SubscriptionApi>('SUBSCRIPTION_API', {
+  providedIn: 'root',
+  factory: () => inject(AgencySubscriptionService),
+});

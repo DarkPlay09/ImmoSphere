@@ -208,12 +208,25 @@
                       #editPhotoButton
                       type="button"
                       class="icon-action icon-action--edit"
-                      aria-haspopup="dialog"
-                      [attr.aria-label]="'publishProperty.photoEditor.open' | translate"
-                      [title]="'publishProperty.photoEditor.open' | translate"
+                      [class.icon-action--locked]="!aiPhotoEditingAllowed()"
+                      [attr.aria-haspopup]="aiPhotoEditingAllowed() ? 'dialog' : null"
+                      [attr.aria-label]="
+                        (aiPhotoEditingAllowed()
+                          ? 'publishProperty.photoEditor.open'
+                          : 'publishProperty.photoEditor.lockedLabel'
+                        ) | translate
+                      "
+                      [title]="
+                        (aiPhotoEditingAllowed()
+                          ? 'publishProperty.photoEditor.open'
+                          : 'publishProperty.photoEditor.lockedLabel'
+                        ) | translate
+                      "
                       (click)="openPhotoEditor(photo, editPhotoButton)"
                     >
-                      <span class="material-symbols-outlined" aria-hidden="true">auto_fix_high</span>
+                      <span class="material-symbols-outlined" aria-hidden="true">{{
+                        aiPhotoEditingAllowed() ? 'auto_fix_high' : 'lock'
+                      }}</span>
                     </button>
                   }
                   <button
@@ -227,6 +240,20 @@
                   </button>
                 </article>
               }
+            </div>
+          }
+          @if (aiLockBannerVisible()) {
+            <div class="premium-lock-notice" role="status">
+              <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+              <div class="premium-lock-notice__body">
+                <strong>{{ 'publishProperty.photoEditor.premiumLockedTitle' | translate }}</strong>
+                <p>{{ aiLockGuidance().messageKey | translate }}</p>
+                @if (aiLockGuidance().actionRoute; as route) {
+                  <a class="premium-lock-notice__link" [routerLink]="route">
+                    {{ aiLockGuidance().actionLabelKey! | translate }}
+                  </a>
+                }
+              </div>
             </div>
           }
         </section>
@@ -306,6 +333,20 @@
                   </button>
                 </article>
               }
+            </div>
+          }
+          @if (aiLockBannerVisible()) {
+            <div class="premium-lock-notice" role="status">
+              <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+              <div class="premium-lock-notice__body">
+                <strong>{{ 'publishProperty.photoEditor.premiumLockedTitle' | translate }}</strong>
+                <p>{{ aiLockGuidance().messageKey | translate }}</p>
+                @if (aiLockGuidance().actionRoute; as route) {
+                  <a class="premium-lock-notice__link" [routerLink]="route">
+                    {{ aiLockGuidance().actionLabelKey! | translate }}
+                  </a>
+                }
+              </div>
             </div>
           }
         </section>

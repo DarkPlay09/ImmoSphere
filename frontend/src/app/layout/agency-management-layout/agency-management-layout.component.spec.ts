@@ -34,26 +34,46 @@ describe('AgencyManagementLayoutComponent', () => {
       ],
     });
     TestBed.inject(AgencyMemberStore).load().subscribe();
-    return TestBed.createComponent(AgencyManagementLayoutComponent).componentInstance;
+    const fixture = TestBed.createComponent(AgencyManagementLayoutComponent);
+    fixture.detectChanges();
+    return fixture;
   };
 
-  it('présente l’agent simple avec son rôle, son agence et un menu réduit à « Mon profil »', () => {
-    const layout = create(AGENT);
+  it('présente l’agent simple avec le badge « Agent » dans la barre latérale et l’en-tête, sans les pages gestionnaire', () => {
+    const fixture = create(AGENT);
+    const layout = fixture.componentInstance;
+    const host = fixture.nativeElement as HTMLElement;
 
     expect(layout.agencyCard().name).toBe('Horizon Immo Liège');
     expect(layout.agencyCard().roleKey).toBe('management.roles.agencyAgent');
+    expect(layout.roleKey()).toBe('management.roles.agencyAgent');
+    expect(host.querySelector('.management-header__profile-role')?.textContent?.trim()).toBe(
+      'management.roles.agencyAgent',
+    );
+    expect(host.querySelector('.management-sidebar-profile__role')?.textContent?.trim()).toBe(
+      'management.roles.agencyAgent',
+    );
     expect(layout.sections().flatMap((section) => section.links.map((link) => link.id))).toEqual([
+      'dashboard',
+      'listings',
+      'appointments',
       'profile',
     ]);
   });
 
   it('reprend le nom modifié par le gestionnaire, jamais celui d’une autre agence', () => {
-    const layout = create({ ...AGENT, isManager: true });
+    const fixture = create({ ...AGENT, isManager: true });
+    const layout = fixture.componentInstance;
+    const host = fixture.nativeElement as HTMLElement;
     const store = TestBed.inject(AgencyProfileStore);
 
     store.set({ id: 3, name: 'Horizon Immo', logoUrl: null } as AgencyProfile);
+    fixture.detectChanges();
     expect(layout.agencyCard().name).toBe('Horizon Immo');
     expect(layout.agencyCard().roleKey).toBe('management.roles.agencyManager');
+    expect(host.querySelector('.management-header__profile-role')?.textContent?.trim()).toBe(
+      'management.roles.agencyManager',
+    );
 
     store.set({ id: 9, name: 'Autre agence', logoUrl: null } as AgencyProfile);
     expect(layout.agencyCard().name).toBe('Horizon Immo Liège');

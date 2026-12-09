@@ -57,11 +57,12 @@ public sealed record BornesTemporellesRendezVous(
     DateTime? DebutPeriodeUtc,
     DateTime? FinPeriodeUtc);
 
-/// <summary>Contexte de lecture : l'agence et le gestionnaire viennent de la session, la date du serveur.</summary>
+/// <summary>Contexte de lecture : l'agence et le périmètre viennent de la session, la date du serveur.</summary>
 public sealed record ContexteRendezVousAgence(
     int AgenceId,
     string IdentityUserId,
-    BornesTemporellesRendezVous Bornes);
+    BornesTemporellesRendezVous Bornes,
+    int? AgentId = null);
 
 /// <summary>Bien concerné par le rendez-vous (la rue et le numéro restent masqués si l'adresse est confidentielle).</summary>
 public sealed record BienRendezVousAgence(

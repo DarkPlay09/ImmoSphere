@@ -10,6 +10,7 @@ import { AgencyDashboardListingsTableComponent } from '../../components/agency-d
 import { AgencyDashboardRequestCardComponent } from '../../components/agency-dashboard-request-card/agency-dashboard-request-card.component';
 import { AgencyDashboardStatCardComponent } from '../../components/agency-dashboard-stat-card/agency-dashboard-stat-card.component';
 import { AgencyDashboardService } from '../../data-access/agency-dashboard.service';
+import { AgencyMemberStore } from '../../data-access/agency-member.store';
 import { AgencyProfileStore } from '../../data-access/agency-profile.store';
 import { AgencyDashboard, AgencyDashboardCounts } from '../../models/agency-dashboard.model';
 import { dashboardStatCards, loadErrorKey, newRequestsBadgeKey } from './agency-dashboard-view';
@@ -52,12 +53,35 @@ const SKELETON_CARDS = [1, 2, 3, 4] as const;
 })
 export class AgencyDashboardPageComponent {
   private readonly api = inject(AgencyDashboardService);
-  private readonly profile = inject(AgencyProfileStore).profile;
+  private readonly profileStore = inject(AgencyProfileStore);
+  private readonly memberStore = inject(AgencyMemberStore);
 
   readonly skeletonCards = SKELETON_CARDS;
   readonly state = signal<DashboardState>({ status: 'loading' });
 
-  readonly agencyName = computed(() => this.profile()?.name ?? '');
+  readonly isSimpleAgent = computed(() => this.memberStore.member() !== null && !this.memberStore.isManager());
+  readonly agencyName = computed(() => {
+    const memberAgency = this.memberStore.member()?.agency;
+    const profile = this.profileStore.profile();
+    return (profile && (!memberAgency || profile.id === memberAgency.id) ? profile.name : memberAgency?.name) ?? '';
+  });
+  readonly welcomeKey = computed(() => {
+    const hasName = this.agencyName().length > 0;
+    if (this.isSimpleAgent()) {
+      return hasName ? 'agencyManagement.dashboard.welcomeAgent' : 'agencyManagement.dashboard.welcomeAgentGeneric';
+    }
+    return hasName ? 'agencyManagement.dashboard.welcome' : 'agencyManagement.dashboard.welcomeGeneric';
+  });
+  readonly listingsDescriptionKey = computed(() =>
+    this.isSimpleAgent()
+      ? 'agencyManagement.dashboard.listings.descriptionAgent'
+      : 'agencyManagement.dashboard.listings.description',
+  );
+  readonly listingsEmptyDescriptionKey = computed(() =>
+    this.isSimpleAgent()
+      ? 'agencyManagement.dashboard.listings.empty.descriptionAgent'
+      : 'agencyManagement.dashboard.listings.empty.description',
+  );
   readonly dashboard = computed(() => {
     const state = this.state();
     return state.status === 'loaded' ? state.dashboard : null;

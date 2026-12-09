@@ -46,10 +46,11 @@ describe('FaqService', () => {
     expect(categoryOnly.keys()).toEqual(['category']);
     expect(categoryOnly.get('category')).toBe('account');
 
-    service.search({ term: 'mot de passe', category: 'account' }).subscribe();
+    service.search({ term: 'mot de passe', category: 'account', lang: 'nl' }).subscribe();
     const both = http.expectOne((req) => req.url === url).request.params;
     expect(both.get('search')).toBe('mot de passe');
     expect(both.get('category')).toBe('account');
+    expect(both.get('lang')).toBe('nl');
   });
 
   it('renvoie les compteurs même quand aucune question ne correspond', async () => {

@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { EMPTY, finalize, forkJoin, of, switchMap, tap } from 'rxjs';
 
@@ -25,12 +25,15 @@ import {
   PublishPropertyApiService,
   UpdatePropertyDraftRequest,
 } from '../../data-access/publish-property-api.service';
-import { advertisementQuotaLimit } from '../../data-access/advertisement-quota';
+import {
+  advertisementQuotaInfo,
+  quotaFeedbackForRole,
+} from '../../data-access/advertisement-quota';
 
 @Component({
   selector: 'app-publish-property-publication',
   standalone: true,
-  imports: [ReactiveFormsModule, TranslatePipe],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
   templateUrl: './publication.component.html',
   styleUrl: './publication.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -52,8 +55,10 @@ export class PublicationComponent implements OnInit {
   readonly saveSucceeded = signal(false);
   readonly submitError = signal(false);
   readonly publicationError = signal(false);
-  /** Limite de la formule atteinte à la publication (I2) ; `null` sinon. */
+  /** Limite atteinte à la publication (A2) ; `null` sinon. */
   readonly quotaLimit = signal<number | null>(null);
+  readonly quotaCurrent = signal<number | null>(null);
+  readonly quotaGuidance = computed(() => quotaFeedbackForRole(this.session.user()?.role));
   readonly published = signal(false);
   readonly completeness = signal<PropertyDraftCompleteness | null>(null);
 
@@ -193,6 +198,7 @@ export class PublicationComponent implements OnInit {
     this.submitError.set(false);
     this.publicationError.set(false);
     this.quotaLimit.set(null);
+    this.quotaCurrent.set(null);
 
     this.publishApi
       .updateDraft(id, request)
@@ -228,9 +234,10 @@ export class PublicationComponent implements OnInit {
         },
         error: (error: HttpErrorResponse) => {
           const missing = error.error?.champsManquants;
-          const limit = advertisementQuotaLimit(error);
-          if (limit !== null) {
-            this.quotaLimit.set(limit);
+          const quota = advertisementQuotaInfo(error);
+          if (quota !== null) {
+            this.quotaLimit.set(quota.limit);
+            this.quotaCurrent.set(quota.current);
           } else if (Array.isArray(missing)) {
             this.completeness.set({ estComplet: false, champsManquants: missing });
             this.publicationError.set(true);

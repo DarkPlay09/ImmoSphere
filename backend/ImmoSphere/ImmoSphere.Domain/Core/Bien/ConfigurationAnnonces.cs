@@ -1,9 +1,12 @@
+using ImmoSphere.Domain.Core.Agence;
+
 namespace ImmoSphere.Domain.Core.Bien;
 
 public sealed class ConfigurationAnnonces
 {
-    public int LimiteParticulier { get; set; } = 3;
-    public int LimiteAgenceParDefaut { get; set; } = 20;
+    public int LimiteParticulier { get; set; } = RegleAbonnementAgence.LimiteGratuiteParDefaut;
+    public int LimiteAgenceParDefaut { get; set; } = RegleAbonnementAgence.LimiteGratuiteParDefaut;
+    public int? PlafondAnnoncesPremium { get; set; } = RegleAbonnementAgence.PlafondPremiumParDefaut;
     public int NombrePhotosMaximum { get; set; } = 20;
     public long TaillePhotoMaximumOctets { get; set; } = 10 * 1024 * 1024;
     public string RepertoirePhotos { get; set; } = "uploads/biens";

@@ -156,16 +156,16 @@ public sealed class BienServiceTest
     }
 
     [TestMethod]
-    public async Task CreateDraftShouldRejectWhenParticularQuotaIsReached()
+    public async Task CreateDraftShouldRejectWhenParticularFreeQuotaOfTwoIsReached()
     {
         var repository = new StubBienRepository(new Bien())
         {
-            QuotaData = new DonneesQuotaCreationAnnonce(false, 3, null)
+            QuotaData = new DonneesQuotaCreationAnnonce(false, 2, null)
         };
         var service = new BienService(
             repository,
             TimeProvider.System,
-            new ConfigurationAnnonces { LimiteParticulier = 3 });
+            new ConfigurationAnnonces());
 
         ResultatCreationBrouillonBien result = await service.CreateDraftAsync(
             "identity-user-42",
@@ -174,7 +174,8 @@ public sealed class BienServiceTest
             CancellationToken.None);
 
         Assert.AreEqual(StatutCreationBrouillonBien.QuotaAtteint, result.Statut);
-        Assert.AreEqual(3, result.Limite);
+        Assert.AreEqual(2, result.Limite);
+        Assert.AreEqual(2, result.NombreActuel);
         Assert.AreEqual(0, repository.CreateDraftCallCount);
     }
 
@@ -215,35 +216,42 @@ public sealed class BienServiceTest
         Assert.AreEqual(1, repository.PublishCallCount);
     }
 
-    // I2 : règle centrale de l'abonnement, une agence ne publie plus au-delà de la limite de sa formule.
     [TestMethod]
-    [DataRow(5, DisplayName = "limite atteinte")]
-    [DataRow(7, DisplayName = "limite dépassée après un changement de formule")]
-    public async Task PublishShouldBeRefusedWhenTheAgencyPlanLimitIsReachedOrExceeded(int publiees)
+    [DataRow(true, 2, DisplayName = "agence gratuite à la limite de 2")]
+    [DataRow(true, 5, DisplayName = "agence gratuite dépassant la limite après résiliation")]
+    [DataRow(false, 2, DisplayName = "particulier gratuit à la limite de 2")]
+    public async Task PublishShouldBeRefusedAtThirdListingWithoutActivePremium(bool estMembreAgence, int publiees)
     {
         var repository = new StubBienRepository(new Bien())
         {
             CompletenessData = CompleteDraftData(),
-            PublicationQuotaData = new DonneesQuotaPublicationAnnonce(true, publiees, "Découverte (démo)"),
+            PublicationQuotaData = new DonneesQuotaPublicationAnnonce(estMembreAgence, publiees, null),
         };
-        var service = new BienService(repository, TimeProvider.System, ConfigurationAvecFormules());
+        var service = new BienService(repository, TimeProvider.System, new ConfigurationAnnonces());
 
         ResultatPublicationAnnonce result = await service.PublishAsync("identity-user-42", 7, CancellationToken.None);
 
         Assert.AreEqual(StatutPublicationAnnonce.QuotaAtteint, result.Statut);
-        Assert.AreEqual(5, result.Limite);
+        Assert.AreEqual(2, result.Limite);
+        Assert.AreEqual(publiees, result.NombreActuel);
         Assert.AreEqual(0, repository.PublishCallCount);
     }
 
     [TestMethod]
-    public async Task PublishShouldBeAllowedJustBelowTheAgencyPlanLimit()
+    [DataRow(true, "Premium", 25, DisplayName = "agence Premium illimitée")]
+    [DataRow(true, "Premium (démo)", 25, DisplayName = "agence Premium démo conservée valide")]
+    [DataRow(false, "Premium", 10, DisplayName = "particulier Premium illimité")]
+    public async Task PublishShouldBeUnlimitedWithActivePremiumForAgencyAndParticular(
+        bool estMembreAgence,
+        string nomFormule,
+        int publiees)
     {
         var repository = new StubBienRepository(new Bien())
         {
             CompletenessData = CompleteDraftData(),
-            PublicationQuotaData = new DonneesQuotaPublicationAnnonce(true, 4, "Découverte (démo)"),
+            PublicationQuotaData = new DonneesQuotaPublicationAnnonce(estMembreAgence, publiees, nomFormule),
         };
-        var service = new BienService(repository, TimeProvider.System, ConfigurationAvecFormules());
+        var service = new BienService(repository, TimeProvider.System, new ConfigurationAnnonces());
 
         ResultatPublicationAnnonce result = await service.PublishAsync("identity-user-42", 7, CancellationToken.None);
 
@@ -252,28 +260,19 @@ public sealed class BienServiceTest
     }
 
     [TestMethod]
-    public async Task PublishShouldUseTheDefaultAgencyLimitWithoutActivePlanAndTheParticularLimitOtherwise()
+    public async Task PublishShouldBeAllowedBelowFreeLimitOfTwo()
     {
-        var configuration = ConfigurationAvecFormules();
-        var agence = new StubBienRepository(new Bien())
+        var repository = new StubBienRepository(new Bien())
         {
             CompletenessData = CompleteDraftData(),
-            PublicationQuotaData = new DonneesQuotaPublicationAnnonce(true, configuration.LimiteAgenceParDefaut, null),
+            PublicationQuotaData = new DonneesQuotaPublicationAnnonce(true, 1, null),
         };
-        var particulier = new StubBienRepository(new Bien())
-        {
-            CompletenessData = CompleteDraftData(),
-            PublicationQuotaData = new DonneesQuotaPublicationAnnonce(false, configuration.LimiteParticulier, null),
-        };
+        var service = new BienService(repository, TimeProvider.System, new ConfigurationAnnonces());
 
-        var resultatAgence = await new BienService(agence, TimeProvider.System, configuration)
-            .PublishAsync("identity-user-42", 7, CancellationToken.None);
-        var resultatParticulier = await new BienService(particulier, TimeProvider.System, configuration)
-            .PublishAsync("identity-user-42", 7, CancellationToken.None);
+        ResultatPublicationAnnonce result = await service.PublishAsync("identity-user-42", 7, CancellationToken.None);
 
-        Assert.AreEqual(configuration.LimiteAgenceParDefaut, resultatAgence.Limite);
-        Assert.AreEqual(configuration.LimiteParticulier, resultatParticulier.Limite);
-        Assert.AreEqual(0, agence.PublishCallCount + particulier.PublishCallCount);
+        Assert.AreEqual(StatutPublicationAnnonce.Publiee, result.Statut);
+        Assert.AreEqual(1, repository.PublishCallCount);
     }
 
     [TestMethod]
@@ -282,19 +281,14 @@ public sealed class BienServiceTest
         var repository = new StubBienRepository(new Bien())
         {
             CompletenessData = new DonneesCompletudeBrouillon(),
-            PublicationQuotaData = new DonneesQuotaPublicationAnnonce(true, 99, "Découverte (démo)"),
+            PublicationQuotaData = new DonneesQuotaPublicationAnnonce(true, 99, null),
         };
-        var service = new BienService(repository, TimeProvider.System, ConfigurationAvecFormules());
+        var service = new BienService(repository, TimeProvider.System, new ConfigurationAnnonces());
 
         ResultatPublicationAnnonce result = await service.PublishAsync("identity-user-42", 7, CancellationToken.None);
 
         Assert.AreEqual(StatutPublicationAnnonce.Incomplete, result.Statut);
     }
-
-    private static ConfigurationAnnonces ConfigurationAvecFormules() => new()
-    {
-        LimitesParAbonnement = new(StringComparer.OrdinalIgnoreCase) { ["Découverte (démo)"] = 5 },
-    };
 
     private static DonneesCompletudeBrouillon CompleteDraftData()
     {

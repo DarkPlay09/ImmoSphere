@@ -1,10 +1,13 @@
 using System.Net;
 using System.Text;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Infrastructure.Connectivity;
+using ImmoSphere.Infrastructure.Identity;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using ImmoSphere.Infrastructure.Repositories;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -14,7 +17,10 @@ namespace ImmoSphere.Infrastructure.Tests.Repositories;
 public sealed class BienRepositoryTest
 {
     [TestMethod]
-    public async Task RattrapageCouvertureInternetEstRelancableEtAlimenteLaFicheEtLaRecherche()
+    [DataRow(false, 4)]
+    [DataRow(true, 3)]
+    public async Task RattrapageCouvertureInternetEstRelancableEtAlimenteLaFicheEtLaRecherche(
+        bool avecCoordonnees, int nombreAppelsAttendu)
     {
         await using var context = CreateContext();
         await SeedDraftDependenciesAsync(context);
@@ -23,6 +29,12 @@ public sealed class BienRepositoryTest
         publie.Rue = "Rue des Prés";
         publie.Numero = "10";
         publie.CodePostal = "5380";
+        if (avecCoordonnees)
+        {
+            publie.IdentifiantAdresseBest = "best/adresse/11";
+            publie.AdresseLatitude = 50.53674;
+            publie.AdresseLongitude = 4.96914;
+        }
         var brouillon = DraftEntity(12, 7, StatutAnnonce.Brouillon);
         context.Biens.AddRange(introuvable, publie, brouillon);
         await context.SaveChangesAsync();
@@ -42,11 +54,11 @@ public sealed class BienRepositoryTest
         Assert.AreEqual(1, await rattrapage.ExecuterAsync(true, 1, 0, sortie, token));
         StringAssert.Contains(sortie.ToString(), "Bien 10 : adresse introuvable");
         Assert.AreEqual(0, await rattrapage.ExecuterAsync(true, 2, 10, sortie, token));
-        Assert.AreEqual(4, handler.NombreAppels);
+        Assert.AreEqual(nombreAppelsAttendu, handler.NombreAppels);
         Assert.AreEqual(3, await context.CouverturesInternetBiens.CountAsync(token));
         Assert.AreEqual(2, await context.CouverturesInternetBiens.CountAsync(c => c.Statut == "aucun_resultat", token));
         Assert.AreEqual(0, await rattrapage.ExecuterAsync(true, 2, 10, sortie, token));
-        Assert.AreEqual(4, handler.NombreAppels);
+        Assert.AreEqual(nombreAppelsAttendu, handler.NombreAppels);
 
         var repository = CreateRepository(context);
         Bien fiche = await repository.GetPublishedBienByIdAsync(11, token);
@@ -235,11 +247,15 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
-    public async Task GetDraftShouldReturnOwnedPublishedListingForEditing()
+    [DataRow(StatutAnnonce.Brouillon, "geodata.wallonie.be/id/Address/123/1")]
+    [DataRow(StatutAnnonce.Publiee, null)]
+    public async Task GetDraftShouldReturnOwnedListingAndBestAddressForEditing(StatutAnnonce statut, string? identifiantBest)
     {
         await using var context = CreateContext();
         await SeedDraftDependenciesAsync(context);
-        context.Biens.Add(DraftEntity(12, 7, StatutAnnonce.Publiee));
+        var entity = DraftEntity(12, 7, statut);
+        entity.IdentifiantAdresseBest = identifiantBest;
+        context.Biens.Add(entity);
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
 
@@ -249,7 +265,8 @@ public sealed class BienRepositoryTest
             CancellationToken.None);
 
         Assert.IsNotNull(listing);
-        Assert.AreEqual(StatutAnnonce.Publiee, listing.StatutPublication);
+        Assert.AreEqual(statut, listing.StatutPublication);
+        Assert.AreEqual(identifiantBest, listing.IdentifiantAdresseBest);
     }
 
     [TestMethod]
@@ -412,7 +429,9 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
-    public async Task UpdatePublishedListingShouldPreservePublicationStateAndDate()
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task UpdatePublishedListingShouldPreservePublicationStateAndDate(bool adresseModifiee)
     {
         await using var context = CreateContext();
         await SeedDraftDependenciesAsync(context);
@@ -431,12 +450,15 @@ public sealed class BienRepositoryTest
                 new ModificationBrouillonBien
                 {
                     Titre = "Maison publiée modifiée",
+                    Rue = adresseModifiee ? "Nouvelle rue" : listing.Rue,
                     TypeBienId = 1,
                     TypeTransactionId = 1
                 },
                 CancellationToken.None);
 
-        Assert.AreEqual(StatutModificationBrouillonBien.Modifie, result);
+        Assert.AreEqual(adresseModifiee
+            ? StatutModificationBrouillonBien.AdressePublieeModifiee
+            : StatutModificationBrouillonBien.Modifie, result);
         BienEntity updated = await context.Biens.SingleAsync(b => b.Id == 12);
         Assert.AreEqual("Maison publiée modifiée", updated.Titre);
         Assert.AreEqual(StatutAnnonce.Publiee, updated.StatutPublication);
@@ -459,21 +481,77 @@ public sealed class BienRepositoryTest
             "identity-owner",
             12,
             CancellationToken.None);
-        bool otherDeleted = await repository.DeleteDraftAsync(
+        await Assert.ThrowsExactlyAsync<BienNonPossedeException>(() => repository.DeleteDraftAsync(
             "identity-owner",
             13,
-            CancellationToken.None);
+            CancellationToken.None));
         bool ownDeleted = await repository.DeleteDraftAsync(
             "identity-owner",
             11,
             CancellationToken.None);
 
         Assert.IsFalse(publishedDeleted);
-        Assert.IsFalse(otherDeleted);
         Assert.IsTrue(ownDeleted);
         CollectionAssert.AreEquivalent(
             new[] { 12, 13 },
             await context.Biens.Select(b => b.Id).ToArrayAsync());
+    }
+
+    [TestMethod]
+    public async Task SimpleAgentShouldBeForbiddenFromActingOnColleagueListing()
+    {
+        await using var context = CreateContext();
+        await SeedAgencyAgentsAsync(context);
+        context.Biens.AddRange(
+            DraftEntity(21, 102, StatutAnnonce.Brouillon),
+            DraftEntity(22, 102, StatutAnnonce.Publiee));
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+        var modification = new ModificationBrouillonBien { TypeBienId = 1, TypeTransactionId = 1, Titre = "Modifié" };
+
+        Assert.AreEqual(
+            StatutModificationBrouillonBien.Interdit,
+            await repository.UpdateDraftAsync("identity-agent-1", 21, modification, CancellationToken.None));
+        await Assert.ThrowsExactlyAsync<BienNonPossedeException>(
+            () => repository.DeleteDraftAsync("identity-agent-1", 21, CancellationToken.None));
+        Assert.AreEqual(
+            StatutPublicationAnnonce.Interdit,
+            await repository.PublishAsync("identity-agent-1", 21, DateTime.UtcNow, CancellationToken.None));
+        Assert.AreEqual(
+            StatutRetraitAnnonce.Interdit,
+            await repository.WithdrawAsync("identity-agent-1", 22, CancellationToken.None));
+    }
+
+    [TestMethod]
+    public async Task AgencyManagerShouldManageColleagueListingsInSameAgencyOnly()
+    {
+        await using var context = CreateContext();
+        await SeedAgencyAgentsAsync(context);
+        context.Biens.AddRange(
+            DraftEntity(31, 102, StatutAnnonce.Brouillon),
+            DraftEntity(32, 102, StatutAnnonce.Brouillon),
+            DraftEntity(33, 201, StatutAnnonce.Brouillon));
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+        var modification = new ModificationBrouillonBien { TypeBienId = 1, TypeTransactionId = 1, Titre = "Par gestionnaire" };
+
+        Assert.AreEqual(
+            StatutModificationBrouillonBien.Modifie,
+            await repository.UpdateDraftAsync("identity-manager-1", 31, modification, CancellationToken.None));
+        Assert.AreEqual(
+            StatutPublicationAnnonce.Publiee,
+            await repository.PublishAsync("identity-manager-1", 31, DateTime.UtcNow, CancellationToken.None));
+        Assert.AreEqual(
+            StatutRetraitAnnonce.Retiree,
+            await repository.WithdrawAsync("identity-manager-1", 31, CancellationToken.None));
+        Assert.IsTrue(await repository.DeleteDraftAsync("identity-manager-1", 32, CancellationToken.None));
+
+        // Un gestionnaire ne peut jamais agir sur l'annonce d'une autre agence.
+        Assert.AreEqual(
+            StatutModificationBrouillonBien.Interdit,
+            await repository.UpdateDraftAsync("identity-manager-1", 33, modification, CancellationToken.None));
+        await Assert.ThrowsExactlyAsync<BienNonPossedeException>(
+            () => repository.DeleteDraftAsync("identity-manager-1", 33, CancellationToken.None));
     }
 
     [TestMethod]
@@ -606,6 +684,7 @@ public sealed class BienRepositoryTest
     public async Task UnrestrictedQueryShouldReturnDraftBien()
     {
         await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
         context.Biens.Add(BienEntityWithStatus(3, StatutAnnonce.Brouillon));
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
@@ -682,6 +761,7 @@ public sealed class BienRepositoryTest
     public async Task DefaultSearchShouldOrderByPublicationDateThenId()
     {
         await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
 
         var ancienneDate =
             new DateTime(2026, 11, 10, 10, 0, 0, DateTimeKind.Utc);
@@ -703,6 +783,32 @@ public sealed class BienRepositoryTest
         CollectionAssert.AreEqual(
             new[] { 5, 2, 99 },
             resultat.Biens.Select(b => b.Id).ToArray());
+    }
+
+    [TestMethod]
+    [DataRow(false, 50.63, 5.57, true)]
+    [DataRow(true, 50.63, 5.57, false)]
+    [DataRow(false, null, null, false)]
+    [DataRow(false, 50.63, null, false)]
+    public async Task ExposeLaPositionPubliqueDansLaRechercheEtLeDetail(
+        bool confidentielle, double? latitude, double? longitude, bool positionVisible)
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        var entity = BienEntityWithStatus(17, StatutAnnonce.Publiee);
+        entity.EstAdresseConfidentielle = confidentielle;
+        entity.AdresseLatitude = latitude;
+        entity.AdresseLongitude = longitude;
+        context.Biens.Add(entity);
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        Bien bien = await repository.GetPublishedBienByIdAsync(entity.Id, CancellationToken.None);
+        ResultatRechercheBiens recherche = await repository.SearchAsync(new CriteresRechercheBiens(), CancellationToken.None);
+        PositionBien? attendue = positionVisible ? new(50.63, 5.57) : null;
+
+        Assert.AreEqual(attendue, bien.ObtenirAdressePublique().Position);
+        Assert.AreEqual(attendue, recherche.Biens.Single().Position);
     }
 
     [TestMethod]
@@ -761,6 +867,34 @@ public sealed class BienRepositoryTest
                 DescendantMaxMbps = max,
                 VerifieLeUtc = date
             };
+    }
+
+    [TestMethod]
+    public async Task SearchShouldExcludeSoldProperties()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.EtatsVente.AddRange(
+            new EtatVenteEntity { Id = 1, Libelle = EtatsCommerciauxBien.Disponible },
+            new EtatVenteEntity { Id = 2, Libelle = EtatsCommerciauxBien.SousOption },
+            new EtatVenteEntity { Id = 3, Libelle = EtatsCommerciauxBien.Vendu });
+
+        var disponible = DraftEntity(21, 7, StatutAnnonce.Publiee);
+        disponible.EtatVenteId = 1;
+        var sousOption = DraftEntity(22, 7, StatutAnnonce.Publiee);
+        sousOption.EtatVenteId = 2;
+        var vendu = DraftEntity(23, 7, StatutAnnonce.Publiee);
+        vendu.EtatVenteId = 3;
+
+        context.Biens.AddRange(disponible, sousOption, vendu);
+        await context.SaveChangesAsync();
+
+        var resultat = await CreateRepository(context).SearchAsync(
+            new CriteresRechercheBiens(),
+            CancellationToken.None);
+
+        Assert.AreEqual(2, resultat.Total);
+        CollectionAssert.AreEquivalent(new[] { 21, 22 }, resultat.Biens.Select(b => b.Id).ToArray());
     }
 
     [TestMethod]
@@ -863,7 +997,7 @@ public sealed class BienRepositoryTest
         {
             Id = id,
             Titre = $"Bien {id}",
-            AnnonceurId = 1,
+            AnnonceurId = 7,
             TypeBienId = 1,
             TypeTransactionId = 1,
             StatutPublication = statut,
@@ -914,6 +1048,31 @@ public sealed class BienRepositoryTest
             Id = 1,
             Libelle = "Vente"
         });
+        await context.SaveChangesAsync();
+    }
+
+    private static async Task SeedAgencyAgentsAsync(ApplicationDbContext context)
+    {
+        context.Roles.AddRange(
+            new IdentityRole(RoleNames.AgentGestionnaire) { Id = "role-manager" },
+            new IdentityRole(RoleNames.AgentImmobilier) { Id = "role-agent" });
+        context.Users.AddRange(
+            new ApplicationUser { Id = "identity-manager-1", Email = "manager1@example.test" },
+            new ApplicationUser { Id = "identity-agent-1", Email = "agent1@example.test" },
+            new ApplicationUser { Id = "identity-agent-2", Email = "agent2@example.test" },
+            new ApplicationUser { Id = "identity-other-agency", Email = "other@example.test" });
+        context.Utilisateurs.AddRange(
+            new UtilisateurEntity { Id = 100, IdentityUserId = "identity-manager-1", AgenceId = 1, Prenom = "Noah", Nom = "Lambert" },
+            new UtilisateurEntity { Id = 101, IdentityUserId = "identity-agent-1", AgenceId = 1, Prenom = "Julien", Nom = "Masset" },
+            new UtilisateurEntity { Id = 102, IdentityUserId = "identity-agent-2", AgenceId = 1, Prenom = "Claire", Nom = "Renard" },
+            new UtilisateurEntity { Id = 201, IdentityUserId = "identity-other-agency", AgenceId = 2, Prenom = "Paul", Nom = "Martin" });
+        context.UserRoles.AddRange(
+            new IdentityUserRole<string> { UserId = "identity-manager-1", RoleId = "role-manager" },
+            new IdentityUserRole<string> { UserId = "identity-agent-1", RoleId = "role-agent" },
+            new IdentityUserRole<string> { UserId = "identity-agent-2", RoleId = "role-agent" },
+            new IdentityUserRole<string> { UserId = "identity-other-agency", RoleId = "role-agent" });
+        context.TypesBien.Add(new TypeBienEntity { Id = 1, Libelle = "Maison" });
+        context.TypesTransaction.Add(new TypeTransactionEntity { Id = 1, Libelle = "Vente" });
         await context.SaveChangesAsync();
     }
 

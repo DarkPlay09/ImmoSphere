@@ -16,16 +16,16 @@ public sealed class AbonnementAgenceServiceTest
     private const int AgenceId = 1;
     private const int AutreAgenceId = 2;
     private const string FormuleDecouverte = "Découverte (démo)";
-    private const string FormulePremium = "Premium (démo)";
+    private const string FormulePremium = "Premium";
+    private const string FormulePremiumLegacy = "Premium (démo)";
     private static readonly DateTimeOffset Maintenant = new(2026, 12, 4, 23, 30, 0, TimeSpan.Zero);
 
     private readonly ConfigurationAnnonces _configuration = new()
     {
-        LimiteAgenceParDefaut = 20,
+        LimiteAgenceParDefaut = RegleAbonnementAgence.LimiteGratuiteParDefaut,
+        LimiteParticulier = RegleAbonnementAgence.LimiteGratuiteParDefaut,
         LimitesParAbonnement = new(StringComparer.OrdinalIgnoreCase)
         {
-            [FormuleDecouverte] = 5,
-            [FormulePremium] = 50,
             ["Vide"] = 0,
         },
     };
@@ -56,33 +56,45 @@ public sealed class AbonnementAgenceServiceTest
         Assert.AreEqual(new DateOnly(2026, 12, 4), _abonnements.Date);
         Assert.AreSame(_abonnements.Souscription, abonnement.Souscription);
         Assert.AreEqual(new CapacitesAgence(6, 3), abonnement.Capacites);
+        Assert.AreEqual(new FonctionnalitesAbonnement(true, true, true), abonnement.Fonctionnalites);
     }
 
     [TestMethod]
-    public async Task LimitShouldComeFromThePlanLikeTheCreationQuota()
+    public async Task PremiumShouldGrantUnlimitedListingsAndAiPhotoEditing()
     {
         _abonnements.Souscription = new SouscriptionAgence(FormulePremium, 30, null, null);
 
         var abonnement = await _service.GetAbonnementAsync(Gestionnaire, CancellationToken.None);
 
-        Assert.AreEqual(50, abonnement.LimiteAnnonces);
+        Assert.IsNull(abonnement.LimiteAnnonces);
+        Assert.IsTrue(abonnement.FonctionnalitesEffectives.AnnoncesIllimitees);
+        Assert.IsTrue(abonnement.FonctionnalitesEffectives.RetouchePhotoIa);
+        Assert.IsTrue(abonnement.FonctionnalitesEffectives.Visites360);
     }
 
     [TestMethod]
-    public async Task AgencyWithoutActiveSubscriptionShouldGetTheDefaultAgencyLimit()
+    public async Task AgencyWithoutActiveSubscriptionShouldGetTheFreeLimitOfTwoAndFree360()
     {
         var abonnement = await _service.GetAbonnementAsync(Gestionnaire, CancellationToken.None);
 
         Assert.IsNull(abonnement.Souscription);
-        Assert.AreEqual(20, abonnement.LimiteAnnonces);
+        Assert.AreEqual(2, abonnement.LimiteAnnonces);
+        Assert.IsFalse(abonnement.FonctionnalitesEffectives.AnnoncesIllimitees);
+        Assert.IsFalse(abonnement.FonctionnalitesEffectives.RetouchePhotoIa);
+        Assert.IsTrue(abonnement.FonctionnalitesEffectives.Visites360);
     }
 
     [TestMethod]
-    public void LimitShouldNeverBeLowerThanOneAndUnknownPlanShouldUseTheDefault()
+    public void LimitShouldEnforceFreeDefaultOfTwoAndUnlimitedForPremiumAndLegacyPremium()
     {
         Assert.AreEqual(1, RegleAbonnementAgence.LimiteAnnonces(_configuration, "Vide"));
-        Assert.AreEqual(20, RegleAbonnementAgence.LimiteAnnonces(_configuration, "Formule inconnue"));
-        Assert.AreEqual(50, RegleAbonnementAgence.LimiteAnnonces(_configuration, "premium (DÉMO)"));
+        Assert.AreEqual(2, RegleAbonnementAgence.LimiteAnnonces(_configuration, "Formule inconnue"));
+        Assert.IsNull(RegleAbonnementAgence.LimiteAnnonces(_configuration, "PREMIUM"));
+        Assert.IsNull(RegleAbonnementAgence.LimiteAnnonces(_configuration, "premium (DÉMO)"));
+        Assert.IsTrue(RegleAbonnementAgence.PeutModifierLesImagesParIa(FormulePremium));
+        Assert.IsTrue(RegleAbonnementAgence.PeutModifierLesImagesParIa(FormulePremiumLegacy));
+        Assert.IsFalse(RegleAbonnementAgence.PeutModifierLesImagesParIa(null));
+        Assert.IsFalse(RegleAbonnementAgence.PeutModifierLesImagesParIa(FormuleDecouverte));
     }
 
     [TestMethod]
@@ -103,24 +115,30 @@ public sealed class AbonnementAgenceServiceTest
     }
 
     [TestMethod]
-    public async Task GetFormulesShouldListPlansWithLimitsAndMarkCurrentActivePlan()
+    public async Task GetFormulesShouldExposeOnlyTheSinglePremiumPlanAndMarkCurrentEvenForLegacyDemo()
     {
-        _abonnements.Souscription = new SouscriptionAgence(FormulePremium, 30, new DateOnly(2026, 11, 4), new DateOnly(2027, 11, 4), StatutSouscriptionAgence.Actif, FormuleId: 2);
+        _abonnements.Souscription = new SouscriptionAgence(FormulePremiumLegacy, 30, new DateOnly(2026, 11, 4), new DateOnly(2027, 11, 4), StatutSouscriptionAgence.Actif, FormuleId: 2);
         _abonnements.Formules =
         [
-            new FormuleAbonnement(1, FormuleDecouverte, 30),
-            new FormuleAbonnement(2, FormulePremium, 30, 19.99m),
+            new FormuleAbonnement(1, FormuleDecouverte, 30, 0m),
+            new FormuleAbonnement(2, FormulePremiumLegacy, 30, 19.99m),
+            new FormuleAbonnement(3, FormulePremium, 30, 10m),
         ];
 
         var formules = await _service.GetFormulesAsync(Gestionnaire, CancellationToken.None);
 
-        Assert.AreEqual(2, formules.Count);
-        Assert.AreEqual(new FormuleAbonnementDisponible(1, FormuleDecouverte, 30, 5, false), formules[0]);
-        Assert.AreEqual(new FormuleAbonnementDisponible(2, FormulePremium, 30, 50, true, 19.99m), formules[1]);
+        Assert.AreEqual(1, formules.Count);
+        Assert.AreEqual(3, formules[0].Id);
+        Assert.AreEqual(FormulePremium, formules[0].Nom);
+        Assert.AreEqual(10m, formules[0].Prix);
+        Assert.AreEqual(30, formules[0].DureeJours);
+        Assert.IsNull(formules[0].LimiteAnnonces);
+        Assert.IsTrue(formules[0].EstActuelle);
+        Assert.AreEqual(new FonctionnalitesAbonnement(true, true, true), formules[0].Fonctionnalites);
     }
 
     [TestMethod]
-    public async Task CancelShouldCancelManagersOwnAgencyOnlyAndRevertLimitToDefault()
+    public async Task CancelShouldCancelManagersOwnAgencyOnlyAndRevertLimitToFreeLimitOfTwo()
     {
         _abonnements.SouscriptionResiliee = new SouscriptionAgence(
             FormulePremium,
@@ -128,7 +146,7 @@ public sealed class AbonnementAgenceServiceTest
             new DateOnly(2026, 11, 4),
             new DateOnly(2027, 11, 4),
             StatutSouscriptionAgence.Resilie,
-            FormuleId: 2);
+            FormuleId: 3);
         _abonnements.ResultatResiliation = ResultatResiliationSouscription.Resiliee;
 
         var abonnement = await _service.ResilierAbonnementAsync(Gestionnaire, CancellationToken.None);
@@ -136,7 +154,8 @@ public sealed class AbonnementAgenceServiceTest
         Assert.AreEqual(AgenceId, _abonnements.AgenceIdResiliation);
         Assert.AreEqual(new DateOnly(2026, 12, 4), _abonnements.DateResiliation);
         Assert.AreEqual(StatutSouscriptionAgence.Resilie, abonnement.Souscription?.Statut);
-        Assert.AreEqual(20, abonnement.LimiteAnnonces);
+        Assert.AreEqual(2, abonnement.LimiteAnnonces);
+        Assert.IsFalse(abonnement.FonctionnalitesEffectives.RetouchePhotoIa);
     }
 
     [TestMethod]

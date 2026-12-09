@@ -39,4 +39,7 @@ public class Agence
 
     /// <summary>Nombre de biens visibles (hors brouillons) publiés par les membres de l'agence.</summary>
     public int NombreBiens { get; set; }
+
+    /// <summary>Six derniers biens vendus par l'agence, du plus récent au plus ancien (sans prix ni adresse exacte).</summary>
+    public IReadOnlyList<BienVenduAgence> BiensVendusRecents { get; set; } = [];
 }

@@ -18,6 +18,7 @@ export class ManagementHeaderComponent {
   readonly spaceLabelKey = input.required<string>();
   readonly homeRoute = input('/');
   readonly profileName = input.required<string>();
+  readonly roleKey = input<string | null>(null);
   readonly menuExpanded = input(false);
 
   readonly menuToggleRequested = output<void>();

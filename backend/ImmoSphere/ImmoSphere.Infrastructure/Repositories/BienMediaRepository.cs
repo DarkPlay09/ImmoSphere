@@ -72,8 +72,14 @@ public sealed class BienMediaRepository : IBienMediaRepository
         return (true, previous);
     }
 
-    private IQueryable<BienEntity> OwnedEditableListings(string identityUserId) => _context.Biens.Where(b => b.Annonceur.IdentityUserId == identityUserId);
-    private IQueryable<Vue360Entity> OwnedVues(string identityUserId, int bienId) => _context.Vues360.Where(v => v.BienId == bienId && v.Bien.Annonceur.IdentityUserId == identityUserId);
+    private IQueryable<BienEntity> OwnedEditableListings(string identityUserId) =>
+        DroitsBienQuery.BiensGerables(_context, identityUserId);
+
+    private IQueryable<Vue360Entity> OwnedVues(string identityUserId, int bienId)
+    {
+        var biensGerables = DroitsBienQuery.BiensGerables(_context, identityUserId).Select(b => b.Id);
+        return _context.Vues360.Where(v => v.BienId == bienId && biensGerables.Contains(bienId));
+    }
     private async Task NormalizeOrderAsync(int bienId, CancellationToken cancellationToken)
     {
         List<Vue360Entity> vues = await _context.Vues360.Where(v => v.BienId == bienId).OrderBy(v => v.Ordre).ToListAsync(cancellationToken);

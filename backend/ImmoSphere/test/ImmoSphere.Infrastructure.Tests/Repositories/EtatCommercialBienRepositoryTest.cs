@@ -1,7 +1,9 @@
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Infrastructure.Identity;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using ImmoSphere.Infrastructure.Repositories;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace ImmoSphere.Infrastructure.Tests.Repositories;
@@ -46,6 +48,37 @@ public sealed class EtatCommercialBienRepositoryTest
         CollectionAssert.AreEquivalent(
             new[] { 11, 12, 13, 14 },
             listings.Select(listing => listing.Id).ToArray());
+    }
+
+    [TestMethod]
+    public async Task ConsulterShouldForbidSimpleAgentOnColleagueListingButAllowAgencyManager()
+    {
+        await using var context = CreateContext();
+        context.Roles.AddRange(
+            new IdentityRole(RoleNames.AgentGestionnaire) { Id = "role-manager" },
+            new IdentityRole(RoleNames.AgentImmobilier) { Id = "role-agent" });
+        context.Utilisateurs.AddRange(
+            new UtilisateurEntity { Id = 10, IdentityUserId = "id-manager", AgenceId = 1 },
+            new UtilisateurEntity { Id = 11, IdentityUserId = "id-agent-1", AgenceId = 1 },
+            new UtilisateurEntity { Id = 12, IdentityUserId = "id-agent-2", AgenceId = 1 },
+            new UtilisateurEntity { Id = 20, IdentityUserId = "id-other-manager", AgenceId = 2 });
+        context.UserRoles.AddRange(
+            new IdentityUserRole<string> { UserId = "id-manager", RoleId = "role-manager" },
+            new IdentityUserRole<string> { UserId = "id-agent-1", RoleId = "role-agent" },
+            new IdentityUserRole<string> { UserId = "id-agent-2", RoleId = "role-agent" },
+            new IdentityUserRole<string> { UserId = "id-other-manager", RoleId = "role-manager" });
+        context.TypesTransaction.Add(new TypeTransactionEntity { Id = 1, Libelle = "Vente" });
+        context.Biens.Add(Listing(50, 12, StatutAnnonce.Publiee));
+        await context.SaveChangesAsync();
+        var repository = new EtatCommercialBienRepository(context, TimeProvider.System);
+
+        var agentResult = await repository.ConsulterAsync("id-agent-1", 50);
+        var managerResult = await repository.ConsulterAsync("id-manager", 50);
+        var otherAgencyResult = await repository.ConsulterAsync("id-other-manager", 50);
+
+        Assert.AreEqual(StatutChangementEtatBien.Interdit, agentResult.Statut);
+        Assert.AreEqual(StatutChangementEtatBien.Consulte, managerResult.Statut);
+        Assert.AreEqual(StatutChangementEtatBien.Interdit, otherAgencyResult.Statut);
     }
 
     private static ApplicationDbContext CreateContext()

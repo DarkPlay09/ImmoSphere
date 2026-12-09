@@ -83,7 +83,13 @@
         "minimaliste": "Minimalistisch",
         "classique": "Klassiek",
         "contemporain": "Hedendaags"
-      }
+      },
+      "lockedLabel": "AI-fotobewerking is voorbehouden aan het Premium-abonnement",
+      "premiumRequired": "Een actief Premium-abonnement is vereist om AI-fotobewerking te gebruiken.",
+      "premiumLockedTitle": "Functie voorbehouden aan Premium",
+      "premiumLockedManager": "Schakel over naar de Premium-formule (€ 10 / maand) om foto’s met AI te bewerken en onbeperkt advertenties te publiceren.",
+      "premiumLockedAgent": "AI-fotobewerking is voorbehouden aan makelaarskantoren met een Premium-abonnement. Neem contact op met de beheerder van uw kantoor.",
+      "premiumLockedOwner": "Schakel over naar de Premium-formule (€ 10 / maand) om uw foto’s met AI te bewerken en onbeperkt advertenties te publiceren."
     },
     "progress": {
       "label": "Publicatiestappen",
@@ -167,6 +173,25 @@
       "saveError": "Het concept kon niet worden opgeslagen. Controleer uw verbinding en sessie."
     },
     "locationStep": {
+      "addressConfirmation": {
+        "enregistree": "Geverifieerd adres opgeslagen",
+        "saveError": "Het concept is opgeslagen. Het geverifieerde adres kon niet worden opgeslagen. Probeer het opnieuw.",
+        "verify": "Adres verifiëren",
+        "verification": "Adres wordt geverifieerd…",
+        "confirmee": "Adres geverifieerd",
+        "ambigue": "Meerdere adressen komen overeen. Kies het juiste adres.",
+        "choices": "Overeenkomende adressen",
+        "introuvable": "Adres niet gevonden. Controleer de straat, het huisnummer en de postcode.",
+        "coordonneesIndisponibles": "De coördinaten van dit adres zijn niet beschikbaar. Controleer de gegevens of probeer het later opnieuw.",
+        "indisponible": "De adresdienst is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
+        "saisieIncomplete": "Vul een geldige straat, huisnummer en postcode in."
+      },
+      "streetSuggestions": {
+        "label": "Straatsuggesties",
+        "chargement": "Straten zoeken…",
+        "resultats": "Geen straten gevonden.",
+        "indisponible": "Straatsuggesties zijn tijdelijk niet beschikbaar."
+      },
       "eyebrow": "STAP 02 · LOCATIE & GEOLOCATIE",
       "title": "Waar bevindt uw pand zich?",
       "subtitle": "Vul het adres van het pand in om het nauwkeurig te lokaliseren en de Belgische kadastrale referenties te synchroniseren.",
@@ -177,6 +202,10 @@
         "number": "Nummer",
         "box": "Bus / aanvulling (optioneel)",
         "boxPlaceholder": "Bijv. B12 (optioneel)",
+        "streetPlaceholder": "Bijv. Rue de Fer",
+        "numberPlaceholder": "Bijv. 24",
+        "postcodePlaceholder": "Bijv. 5000",
+        "cityPlaceholder": "Bijv. Namen",
         "postcode": "Postcode",
         "city": "Stad / gemeente",
         "province": "Provincie",
@@ -417,14 +446,19 @@
         "publish": "Advertentie publiceren",
         "publishing": "Publiceren...",
         "saveChanges": "Wijzigingen opslaan",
-        "savingChanges": "Opslaan..."
+        "savingChanges": "Opslaan...",
+        "manageSubscription": "Abonnement van het kantoor beheren",
+        "upgradePremium": "Overstappen naar Premium"
       },
       "states": {
         "loading": "Publicatiegegevens laden...",
         "loadError": "De publicatiegegevens konden niet worden geladen.",
         "saved": "De prijs van het pand is opgeslagen.",
         "publishError": "De advertentie kan nog niet worden gepubliceerd. Controleer de ontbrekende gegevens.",
-        "quotaReached": "De limiet van {{limit}} gepubliceerde advertenties van uw formule is bereikt. Trek een advertentie in of kies een grotere formule om deze te publiceren; ze blijft bewaard als concept."
+        "quotaReached": "De limiet van {{limit}} gepubliceerde advertenties van uw formule is bereikt. Trek een advertentie in of kies een grotere formule om deze te publiceren; ze blijft bewaard als concept.",
+        "quotaReachedManager": "Uw kantoor heeft de gratis limiet van {{limit}} actieve gepubliceerde advertenties bereikt ({{current}} / {{limit}}). Stap over naar Premium (€ 10 / maand) om onbeperkt te publiceren; deze advertentie blijft bewaard als concept.",
+        "quotaReachedAgent": "Uw kantoor heeft de gratis limiet van {{limit}} actieve gepubliceerde advertenties bereikt ({{current}} / {{limit}}). Neem contact op met de beheerder van uw kantoor voor Premium; deze advertentie blijft bewaard als concept.",
+        "quotaReachedOwner": "U heeft de gratis limiet van {{limit}} actieve gepubliceerde advertenties bereikt ({{current}} / {{limit}}). Stap over naar Premium (€ 10 / maand) om onbeperkt te publiceren; deze advertentie blijft bewaard als concept."
       }
     }
   },
@@ -715,6 +749,20 @@
         "languages": "Gesproken talen"
       },
       "nativeLanguage": "{{language}} (moedertaal)",
+      "soldProperties": {
+        "eyebrow": "Recente realisaties",
+        "title": "Recent verkochte panden",
+        "subtitle": "Laatste transacties die door dit kantoor zijn afgerond.",
+        "soldBadge": "Verkocht",
+        "types": {
+          "house": "Huis",
+          "apartment": "Appartement",
+          "studio": "Studio",
+          "villa": "Villa",
+          "land": "Grond",
+          "commercial": "Handelspand / Kantoor"
+        }
+      },
       "notFound": {
         "title": "Kantoor niet gevonden",
         "text": "Dit kantoor bestaat niet of staat niet meer op ImmoSphere.",
@@ -2367,7 +2415,7 @@
       "plan": {
         "status": "Status van het abonnement: Actief",
         "statusCancelled": "Status van het abonnement: Opgezegd",
-        "cancelledDescription": "Uw abonnement is met onmiddellijke ingang opgezegd: de standaardlimiet voor kantoren is van toepassing, zonder uw bestaande zoekertjes te verwijderen.",
+        "cancelledDescription": "Uw abonnement is met onmiddellijke ingang opgezegd: de gratis limiet van 2 actieve gepubliceerde advertenties geldt voor nieuwe publicaties, zonder bestaande advertenties te verwijderen.",
         "commitment": "Verbintenis",
         "renewal": "Verlenging",
         "duration": "Formule van {{count}} dagen",
@@ -2379,12 +2427,14 @@
         "endsOn": "Vervalt op {{date}}",
         "noEnd": "Geen vervaldatum",
         "cancelledEndsOn": "Opgezegd (oorspronkelijke vervaldatum: {{date}})",
-        "cancelledNoEnd": "Opgezegd"
+        "cancelledNoEnd": "Opgezegd",
+        "monthly": "Maandformule (1 maand)",
+        "monthlySince": "Maandformule (1 maand), sinds {{date}}"
       },
       "plansDialog": {
         "eyebrow": "Professioneel abonnement",
         "title": "Beschikbare formules",
-        "description": "Vergelijk de formules voor kantoren en hun publicatiecapaciteit.",
+        "description": "Ontdek de enige Premium-formule aan € 10 per maand en de inbegrepen diensten.",
         "loading": "Formules laden...",
         "currentBadge": "Huidige formule",
         "durationLabel": "Duur",
@@ -2405,12 +2455,20 @@
         "subscribe": "Afsluiten",
         "subscribeLabel": "Formule “{{plan}}” afsluiten",
         "noteSubscribe": "Prijs per periode, in euro. De betaling is gesimuleerd: er worden geen bankgegevens gevraagd.",
-        "noteActive": "Uw kantoor heeft al een actief abonnement: verleng het via “Mijn abonnement beheren”. Van formule veranderen is niet online mogelijk."
+        "noteActive": "Uw kantoor heeft al een actief abonnement: verleng het via “Mijn abonnement beheren”. Van formule veranderen is niet online mogelijk.",
+        "listingLimitUnlimited": "Onbeperkt aantal gepubliceerde advertenties",
+        "includedLabel": "Inbegrepen diensten",
+        "features": {
+          "unlimitedListings": "Onbeperkt aantal gepubliceerde advertenties",
+          "aiImageEditing": "AI-beeldbewerking inbegrepen",
+          "virtualTour360Free": "360°-virtuele bezoeken inbegrepen (gratis voor iedereen)"
+        },
+        "freeTierSummary": "Zonder actief abonnement (gratis): tot 2 actieve gepubliceerde advertenties en 360°-virtuele bezoeken gratis voor iedereen."
       },
       "cancelDialog": {
         "title": "Abonnement opzeggen?",
         "description": "U staat op het punt de formule “{{planName}}” van uw kantoor op te zeggen.",
-        "consequence": "De opzegging gaat onmiddellijk in: uw limiet valt terug op de standaardlimiet voor kantoren. Geen enkel gepubliceerd zoekertje wordt verwijderd of offline gehaald.",
+        "consequence": "De opzegging gaat onmiddellijk in: de gratis limiet van 2 actieve gepubliceerde advertenties geldt voor nieuwe publicaties. Geen enkele gepubliceerde advertentie wordt verwijderd of offline gehaald.",
         "confirm": "Abonnement opzeggen",
         "cancel": "Mijn formule behouden",
         "cancelling": "Opzeggen...",
@@ -2423,12 +2481,12 @@
       },
       "cancelSuccess": {
         "title": "Abonnement opgezegd",
-        "description": "De formule is opgezegd. Uw bestaande zoekertjes blijven online en de standaardlimiet voor kantoren is nu van toepassing.",
+        "description": "De formule is opgezegd. Uw bestaande advertenties blijven online en de gratis limiet van 2 actieve advertenties geldt voor nieuwe publicaties.",
         "announcement": "Het abonnement van uw kantoor is opgezegd."
       },
       "noPlan": {
         "title": "Geen actief abonnement",
-        "description": "Uw kantoor heeft geen actieve formule: de standaardlimiet voor kantoren is van toepassing."
+        "description": "Gratis account: tot 2 actieve gepubliceerde advertenties (exclusief concepten, verkochte en gearchiveerde panden) en gratis 360°-virtuele bezoeken."
       },
       "capacities": {
         "title": "Publicatiecapaciteit & actieve portefeuille",
@@ -2443,7 +2501,8 @@
         "progressLabel": "Gepubliceerde zoekertjes ten opzichte van de limiet van de formule",
         "usage": "{{count}} van de {{limit}} zoekertjes van uw formule",
         "full": "Limiet bereikt: met deze formule kunt u geen nieuwe advertentie meer publiceren.",
-        "over": "Limiet overschreden: uw {{count}} gepubliceerde advertenties blijven online, maar uw formule staat er slechts {{limit}} toe. Er kan geen nieuwe advertentie worden gepubliceerd zolang u niet onder de limiet zit of geen grotere formule kiest."
+        "over": "Limiet overschreden: uw {{count}} gepubliceerde advertenties blijven online, maar uw formule staat er slechts {{limit}} toe. Er kan geen nieuwe advertentie worden gepubliceerd zolang u niet onder de limiet zit of geen grotere formule kiest.",
+        "unlimited": "Onbeperkt aantal gepubliceerde advertenties (Premium-formule)"
       },
       "team": {
         "label": "Team",
@@ -2519,6 +2578,13 @@
           "message": "U hebt {{count}} gepubliceerde advertenties en \"{{plan}}\" staat er {{limit}} toe. Ze blijven online, maar zolang u deze limiet overschrijdt, kunt u geen nieuwe advertentie publiceren."
         },
         "freeDescription": "Deze formule is gratis: er is geen betaling nodig. Controleer het overzicht en bevestig."
+      },
+      "personalDescription": "Raadpleeg uw Premium-formule (€ 10 / maand), uw publicatiecapaciteit en de inbegrepen diensten.",
+      "services": {
+        "label": "Inbegrepen diensten",
+        "aiIncluded": "AI-beeldbewerking inbegrepen",
+        "aiLocked": "AI-beeldbewerking voorbehouden aan Premium",
+        "virtualTourFree": "360°-virtuele bezoeken gratis voor iedereen"
       }
     },
     "addAgent": {
@@ -2599,6 +2665,7 @@
     "listings": {
       "title": "Mijn advertenties",
       "description": "Bekijk, publiceer en beheer de vastgoedadvertenties van uw agentschap.",
+      "descriptionAgent": "Bekijk, publiceer en beheer uw vastgoedadvertenties.",
       "create": "Advertentie aanmaken",
       "stats": {
         "active": "Actieve advertenties",
@@ -2676,6 +2743,10 @@
         "title": "Geen advertenties in het agentschap",
         "description": "De advertenties van de makelaars van uw agentschap verschijnen hier."
       },
+      "emptyAgent": {
+        "title": "Nog geen advertenties",
+        "description": "Uw vastgoedadvertenties verschijnen hier."
+      },
       "noResult": {
         "title": "Geen resultaten",
         "description": "Geen enkele advertentie komt overeen met uw zoekopdracht of de gekozen filters."
@@ -2688,6 +2759,7 @@
     "appointments": {
       "title": "Afspraken",
       "description": "Bekijk bezoekaanvragen en organiseer de afspraken van uw kantoor.",
+      "descriptionAgent": "Bekijk bezoekaanvragen en organiseer uw afspraken.",
       "untitledProperty": "Pand zonder titel",
       "pebPrefix": "EPC",
       "assignedAgent": "Toegewezen makelaar",
@@ -2810,9 +2882,17 @@
         "title": "Geen afspraken in het kantoor",
         "description": "Bezoekaanvragen en afspraken van de makelaars van uw kantoor verschijnen hier."
       },
+      "emptyAgent": {
+        "title": "Nog geen afspraken",
+        "description": "Bezoekaanvragen en afspraken voor uw panden verschijnen hier."
+      },
       "emptyPending": {
         "title": "Geen openstaande aanvragen",
         "description": "Alle aankomende bezoekaanvragen van uw kantoor zijn behandeld."
+      },
+      "emptyPendingAgent": {
+        "title": "Geen openstaande aanvragen",
+        "description": "Alle aankomende bezoekaanvragen voor uw panden zijn behandeld."
       },
       "emptyTable": {
         "title": "Geen afspraken in dit tabblad",
@@ -2842,6 +2922,8 @@
       "title": "Dashboard",
       "welcome": "Welkom in de beheeromgeving van {{name}}. Vind hier uw advertenties, de bezoekaanvragen en de activiteiten van uw kantoor.",
       "welcomeGeneric": "Welkom in de beheeromgeving van uw kantoor. Vind hier uw advertenties, de bezoekaanvragen en de activiteiten van uw kantoor.",
+      "welcomeAgent": "Welkom in de ruimte van {{name}}. Vind hier uw advertenties en bezoekaanvragen.",
+      "welcomeAgentGeneric": "Welkom in uw kantoorruimte. Vind hier uw advertenties en bezoekaanvragen.",
       "create": "Advertentie aanmaken",
       "loading": "Dashboard wordt geladen…",
       "retry": "Opnieuw proberen",
@@ -2880,6 +2962,7 @@
       "listings": {
         "title": "Mijn advertenties",
         "description": "Bekijk en beheer de panden van uw kantoor.",
+        "descriptionAgent": "Bekijk en beheer uw advertenties.",
         "manageAll": "Alle advertenties beheren",
         "tableLabel": "Laatste advertenties van het kantoor",
         "columns": {
@@ -2892,7 +2975,8 @@
         "moreUnavailable": "Binnenkort beschikbaar",
         "empty": {
           "title": "Nog geen advertenties",
-          "description": "Advertenties van de makelaars van uw kantoor verschijnen hier."
+          "description": "Advertenties van de makelaars van uw kantoor verschijnen hier.",
+          "descriptionAgent": "Advertenties die u aanmaakt verschijnen hier."
         },
         "more": "Meer acties voor \"{{title}}\""
       }
@@ -3173,6 +3257,278 @@
         "errorTitle": "De aanvraag kan niet worden verwerkt",
         "errorDescription": "Probeer het opnieuw nadat de aanvragen zijn vernieuwd.",
         "conflictDescription": "Deze aanvraag is al verwerkt. De lijst is vernieuwd."
+      }
+    },
+    "clients": {
+      "description": "Bekijk de cliënten die aan uw kantoor zijn gekoppeld en raadpleeg hun vastgoeddossiers met inachtneming van de beroepsethiek.",
+      "unavailableTitle": "Gegevens niet beschikbaar",
+      "unavailableDescription": "Cliënten worden weergegeven zodra de dienst beschikbaar is.",
+      "errorTitle": "Cliënten kunnen niet worden geladen",
+      "stats": {
+        "associatedClients": "Gekoppelde cliënten",
+        "associatedClientsDescription": "actief",
+        "accessibleCases": "Toegankelijke dossiers",
+        "accessibleCasesDescription": "lopende dossiers",
+        "pendingRequests": "Openstaande aanvragen",
+        "pendingRequestsDescription": "te beoordelen"
+      },
+      "search": {
+        "placeholder": "Zoek een cliënt op naam, e-mail of gemeente...",
+        "label": "Een cliënt zoeken",
+        "reset": "Filters wissen"
+      },
+      "sort": {
+        "label": "Sorteren op:",
+        "recent": "Recentste koppeling",
+        "oldest": "Oudste koppeling",
+        "nameAscending": "Naam (A-Z)",
+        "nameDescending": "Naam (Z-A)"
+      },
+      "table": {
+        "title": "Lijst met gekoppelde cliënten",
+        "client": "Cliënt",
+        "contact": "Contactgegevens",
+        "cases": "Gekoppelde dossiers",
+        "associatedAt": "Datum van koppeling",
+        "actions": "Acties",
+        "caseCountSingle": "{{count}} gekoppeld dossier",
+        "caseCountMultiple": "{{count}} gekoppelde dossiers",
+        "viewClient": "Cliënt bekijken"
+      },
+      "empty": {
+        "title": "Geen gekoppelde cliënten",
+        "description": "Er zijn momenteel geen cliënten aan uw kantoor gekoppeld.",
+        "noResults": "Geen overeenkomende cliënten",
+        "noResultsDescription": "Wijzig uw zoekcriteria."
+      },
+      "pagination": {
+        "summary": "Weergave van {{first}} tot {{last}} van {{total}} gekoppelde cliënten"
+      },
+      "detail": {
+        "title": "Cliëntfiche",
+        "back": "Terug naar de cliëntenlijst",
+        "unavailableTitle": "Gegevens niet beschikbaar",
+        "unavailableDescription": "Informatie wordt weergegeven zodra de dienst beschikbaar is.",
+        "errorTitle": "De cliëntfiche kan niet worden geladen",
+        "associationConfirmed": "Koppeling bevestigd op {{date}}",
+        "email": "E-mailadres",
+        "phone": "Mobiele telefoon",
+        "address": "Officiële woonplaats",
+        "openCurrentCase": "Huidig dossier openen",
+        "contactEmail": "Contact opnemen via e-mail",
+        "cases": {
+          "title": "Gekoppelde vastgoeddossiers",
+          "description": "Bekijk de dossiers waarvoor uw notariële koppeling formeel werd aanvaard en gevalideerd.",
+          "legalReference": "Juridische ref.: Dossier {{reference}}",
+          "reference": "Dossier nr. {{reference}}",
+          "accepted": "Notariële koppeling aanvaard",
+          "received": "Ontvangen op {{date}}",
+          "validated": "Gevalideerd op {{date}}",
+          "empty": "Geen toegankelijke vastgoeddossiers"
+        },
+        "property": {
+          "floor": "Verdieping {{floor}} van {{total}}",
+          "area": "{{value}} m² woonoppervlakte",
+          "bedrooms": "Slaapkamers: {{value}}",
+          "terrace": "Terras: {{value}} m²",
+          "cadastralIncome": "Netto kadastraal inkomen: {{value}}",
+          "agency": "Vastgoedkantoor",
+          "contactAgency": "Contact opnemen met het kantoor"
+        },
+        "documents": {
+          "title": "Beschikbare bewijsstukken in dit dossier",
+          "downloadAll": "Alle documenten downloaden",
+          "download": "{{name}} downloaden",
+          "addNote": "Een notariële notitie toevoegen",
+          "empty": "Geen bewijsstukken beschikbaar"
+        }
+      }
+    },
+    "cases": {
+      "description": "Bekijk de vastgoeddossiers van uw cliënten en raadpleeg vertrouwelijke documenten die aan gevalideerde mandaten zijn gekoppeld.",
+      "unavailableTitle": "Gegevens niet beschikbaar",
+      "unavailableDescription": "Dossiers worden weergegeven zodra de dienst beschikbaar is.",
+      "errorTitle": "Dossiers kunnen niet worden geladen",
+      "retry": "Opnieuw proberen",
+      "stats": {
+        "accessibleCases": "Toegankelijke dossiers",
+        "associatedClients": "Gekoppelde cliënten",
+        "availableDocuments": "Beschikbare documenten"
+      },
+      "search": {
+        "placeholder": "Zoek op referentie, cliëntnaam of gemeente...",
+        "label": "Een dossier zoeken",
+        "reset": "Filters wissen"
+      },
+      "transaction": {
+        "label": "Transactie:",
+        "all": "Alle",
+        "purchase": "Aankoop",
+        "rental": "Huur",
+        "other": "Andere"
+      },
+      "documentFilter": {
+        "label": "Documenten:",
+        "all": "Alle",
+        "available": "Met documenten",
+        "empty": "Zonder documenten"
+      },
+      "sort": {
+        "label": "Sorteren op:",
+        "recent": "Meest recente",
+        "oldest": "Oudste",
+        "reference-asc": "Referentie (A-Z)",
+        "reference-desc": "Referentie (Z-A)"
+      },
+      "table": {
+        "title": "Lijst met vastgoeddossiers",
+        "reference": "Dossier",
+        "client": "Cliënt",
+        "property": "Vastgoed",
+        "transaction": "Transactie",
+        "documents": "Documenten",
+        "actions": "Acties",
+        "documentSingle": "{{count}} bestand",
+        "documentMultiple": "{{count}} bestanden",
+        "noDocuments": "Geen documenten",
+        "open": "Openen"
+      },
+      "empty": {
+        "title": "Geen toegankelijke dossiers",
+        "description": "Er zijn momenteel geen vastgoeddossiers aan uw kantoor gekoppeld.",
+        "noResults": "Geen overeenkomende dossiers",
+        "noResultsDescription": "Wijzig uw zoekcriteria of filters."
+      },
+      "pagination": {
+        "summary": "Weergave van {{first}} tot {{last}} van {{total}} dossiers"
+      },
+      "detail": {
+        "title": "Dossier {{reference}}",
+        "breadcrumb": "Broodkruimelpad van het dossier",
+        "back": "Terug naar dossiers",
+        "unavailableTitle": "Gegevens niet beschikbaar",
+        "unavailableDescription": "De dossierinformatie wordt weergegeven zodra de dienst beschikbaar is.",
+        "missingIdentifier": "Selecteer een dossier uit de lijst met toegankelijke dossiers.",
+        "errorTitle": "Het dossier kan niet worden geladen",
+        "sectionUnavailable": "Deze sectie is nog niet beschikbaar.",
+        "summary": {
+          "title": "Samenvatting van het vastgoeddossier",
+          "accepted": "Koppeling aanvaard",
+          "client": "Cliënt:",
+          "floor": "Verdieping {{floor}}",
+          "agreementDate": "Beoogde datum overeenkomst",
+          "documentSingle": "{{count}} beschikbaar document",
+          "documentMultiple": "{{count}} beschikbare documenten",
+          "documentsUnavailable": "Documenten: —"
+        },
+        "tabs": {
+          "label": "Dossieronderdelen",
+          "information": "Vastgoedinformatie",
+          "parties": "Betrokken partijen",
+          "documents": "Documenten"
+        },
+        "information": {
+          "generalTitle": "Algemene informatie",
+          "features": {
+            "propertyType": "Type vastgoed",
+            "actNature": "Aard van de akte",
+            "price": "Overeengekomen prijs",
+            "livingArea": "Bewoonbare oppervlakte",
+            "bedrooms": "Slaapkamers",
+            "bathrooms": "Sanitaire voorzieningen",
+            "floor": "Niveau & Verdieping",
+            "terrace": "Privéterras",
+            "constructionYear": "Bouwjaar",
+            "availability": "Beschikbaarheid",
+            "parking": "Parkeergelegenheid",
+            "condition": "Staat van het vastgoed"
+          },
+          "values": {
+            "text": "{{value}}",
+            "area": "{{value}} m²",
+            "bedroomSingle": "{{value}} slaapkamer",
+            "bedroomMultiple": "{{value}} slaapkamers",
+            "bathrooms": "{{bathrooms}} badkamer(s) + {{toilets}} WC",
+            "floor": "Verdieping {{floor}} / {{total}}"
+          },
+          "description": {
+            "title": "Beschrijving van het vastgoed",
+            "publicListing": "Bekijk de openbare ImmoSphere-advertentie",
+            "equipmentUnavailable": "Uitrusting: gegevens niet beschikbaar",
+            "noEquipment": "Geen uitrusting opgegeven"
+          },
+          "legal": {
+            "title": "Notarieel dossier",
+            "reference": "Interne referentie",
+            "openedAt": "Opening van het dossier",
+            "actingNotary": "Instrumenterende notaris",
+            "partnerAgency": "Partner-vastgoedkantoor",
+            "agent": "Contactpersoon: {{name}}",
+            "status": "Status",
+            "openDocuments": "Documenten raadplegen",
+            "progress": "Voortgang van de akte",
+            "progressUnavailable": "Voortgang niet beschikbaar",
+            "nextStep": "Volgende stap: {{step}}"
+          }
+        },
+        "parties": {
+          "title": "Betrokken partijen in het dossier",
+          "description": "Bekijk de contactgegevens van de personen en de juridische of vastgoedprofessionals die voor deze transactie zijn aangesteld.",
+          "unavailable": "Gegevens niet beschikbaar",
+          "empty": "Er zijn geen partijen opgegeven voor dit dossier.",
+          "client": "Cliënt",
+          "owner": "Eigenaar",
+          "agency": "Partner-vastgoedkantoor",
+          "clientBuyer": "Cliënt · Hoofdkoper",
+          "ownerSeller": "Eigenaar · Verkoper",
+          "mandant": "Uw cliënt",
+          "sellerParty": "Overdragende partij",
+          "verified": "Rijksregister geverifieerd",
+          "represented": "Vertegenwoordigd door een notariskantoor",
+          "ipi": "BIV-erkend makelaar nr. {{number}}",
+          "email": "E-mail:",
+          "phone": "Telefoon:",
+          "directPhone": "Rechtstreeks nummer:",
+          "address": "Wettelijke woonplaats:",
+          "language": "Juridische taal:",
+          "sellerNotary": "Notaris van de eigenaar:",
+          "coordination": "Coördinatie:",
+          "mandate": "Mandaat:",
+          "exclusiveMandate": "Exclusief mandaat:",
+          "agencyAddress": "Vestiging kantoor:",
+          "viewClient": "Cliëntfiche bekijken",
+          "viewAgency": "Kantoor bekijken",
+          "contact": "Contact opnemen via e-mail"
+        },
+        "documents": {
+          "title": "Dossierdocumenten",
+          "description": "Bekijk, selecteer en download bewijsstukken en attesten die aan dit dossier zijn gekoppeld.",
+          "sendEmail": "Versturen via e-mail",
+          "download": "Downloaden",
+          "downloadOne": "{{name}} downloaden",
+          "selectAll": "Alle documenten selecteren",
+          "selectOne": "{{name}} selecteren",
+          "selection": "Geselecteerde documenten: {{count}}",
+          "unavailable": "Gegevens niet beschikbaar",
+          "unavailableDescription": "Documenten worden weergegeven zodra de dienst beschikbaar is.",
+          "empty": "Geen documenten beschikbaar",
+          "emptyDescription": "Er zijn geen bewijsstukken aan dit dossier gekoppeld.",
+          "table": {
+            "document": "Document",
+            "type": "Type",
+            "addedAt": "Datum toegevoegd",
+            "formatSize": "Formaat / Grootte",
+            "actions": "Acties"
+          },
+          "categories": {
+            "energy": "Energie",
+            "technical": "Technisch",
+            "plan": "Plan",
+            "administrative": "Administratief",
+            "legal": "Juridisch",
+            "other": "Andere"
+          }
+        }
       }
     },
     "accessDenied": {

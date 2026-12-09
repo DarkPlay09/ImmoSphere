@@ -42,5 +42,5 @@ public class ProfilGestionAgence : ModificationProfilAgence
     public string? Logo { get; set; }
 }
 
-/// <summary>Utilisateur connecté vu par l'espace de gestion : est-il gestionnaire, et de quelle agence ?</summary>
-public record GestionnaireAgence(bool EstGestionnaire, int? AgenceId);
+/// <summary>Utilisateur connecté vu par l'espace de gestion : gestionnaire, agent d'agence, agence et identifiant applicatif.</summary>
+public record GestionnaireAgence(bool EstGestionnaire, int? AgenceId, bool EstAgent = false, int? UtilisateurId = null);
