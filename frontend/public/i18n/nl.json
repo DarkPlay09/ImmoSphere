@@ -3056,6 +3056,64 @@
             "progressUnavailable": "Voortgang niet beschikbaar",
             "nextStep": "Volgende stap: {{step}}"
           }
+        },
+        "parties": {
+          "title": "Betrokken partijen in het dossier",
+          "description": "Bekijk de contactgegevens van de personen en de juridische of vastgoedprofessionals die voor deze transactie zijn aangesteld.",
+          "unavailable": "Gegevens niet beschikbaar",
+          "empty": "Er zijn geen partijen opgegeven voor dit dossier.",
+          "client": "Cliënt",
+          "owner": "Eigenaar",
+          "agency": "Partner-vastgoedkantoor",
+          "clientBuyer": "Cliënt · Hoofdkoper",
+          "ownerSeller": "Eigenaar · Verkoper",
+          "mandant": "Uw cliënt",
+          "sellerParty": "Overdragende partij",
+          "verified": "Rijksregister geverifieerd",
+          "represented": "Vertegenwoordigd door een notariskantoor",
+          "ipi": "BIV-erkend makelaar nr. {{number}}",
+          "email": "E-mail:",
+          "phone": "Telefoon:",
+          "directPhone": "Rechtstreeks nummer:",
+          "address": "Wettelijke woonplaats:",
+          "language": "Juridische taal:",
+          "sellerNotary": "Notaris van de eigenaar:",
+          "coordination": "Coördinatie:",
+          "mandate": "Mandaat:",
+          "exclusiveMandate": "Exclusief mandaat:",
+          "agencyAddress": "Vestiging kantoor:",
+          "viewClient": "Cliëntfiche bekijken",
+          "viewAgency": "Kantoor bekijken",
+          "contact": "Contact opnemen via e-mail"
+        },
+        "documents": {
+          "title": "Dossierdocumenten",
+          "description": "Bekijk, selecteer en download bewijsstukken en attesten die aan dit dossier zijn gekoppeld.",
+          "sendEmail": "Versturen via e-mail",
+          "download": "Downloaden",
+          "downloadOne": "{{name}} downloaden",
+          "selectAll": "Alle documenten selecteren",
+          "selectOne": "{{name}} selecteren",
+          "selection": "Geselecteerde documenten: {{count}}",
+          "unavailable": "Gegevens niet beschikbaar",
+          "unavailableDescription": "Documenten worden weergegeven zodra de dienst beschikbaar is.",
+          "empty": "Geen documenten beschikbaar",
+          "emptyDescription": "Er zijn geen bewijsstukken aan dit dossier gekoppeld.",
+          "table": {
+            "document": "Document",
+            "type": "Type",
+            "addedAt": "Datum toegevoegd",
+            "formatSize": "Formaat / Grootte",
+            "actions": "Acties"
+          },
+          "categories": {
+            "energy": "Energie",
+            "technical": "Technisch",
+            "plan": "Plan",
+            "administrative": "Administratief",
+            "legal": "Juridisch",
+            "other": "Andere"
+          }
         }
       }
     },

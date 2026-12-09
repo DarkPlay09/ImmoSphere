@@ -3056,6 +3056,64 @@
             "progressUnavailable": "Fortschritt nicht verfügbar",
             "nextStep": "Nächster Schritt: {{step}}"
           }
+        },
+        "parties": {
+          "title": "Beteiligte Parteien der Akte",
+          "description": "Sehen Sie die Kontaktdaten der Personen sowie der für diese Transaktion beauftragten Rechts- und Immobilienfachleute ein.",
+          "unavailable": "Daten nicht verfügbar",
+          "empty": "Für diese Akte sind keine Parteien angegeben.",
+          "client": "Mandant",
+          "owner": "Eigentümer",
+          "agency": "Partner-Immobilienagentur",
+          "clientBuyer": "Mandant · Hauptkäufer",
+          "ownerSeller": "Eigentümer · Verkäufer",
+          "mandant": "Ihr Mandant",
+          "sellerParty": "Übertragende Partei",
+          "verified": "Nationalregister überprüft",
+          "represented": "Durch ein Notariat vertreten",
+          "ipi": "IPI-zugelassener Makler Nr. {{number}}",
+          "email": "E-Mail:",
+          "phone": "Telefon:",
+          "directPhone": "Direktwahl:",
+          "address": "Gesetzlicher Wohnsitz:",
+          "language": "Rechtssprache:",
+          "sellerNotary": "Notar des Eigentümers:",
+          "coordination": "Koordination:",
+          "mandate": "Auftrag:",
+          "exclusiveMandate": "Exklusivauftrag:",
+          "agencyAddress": "Agentursitz:",
+          "viewClient": "Mandantenprofil ansehen",
+          "viewAgency": "Agentur ansehen",
+          "contact": "Per E-Mail kontaktieren"
+        },
+        "documents": {
+          "title": "Dokumente der Akte",
+          "description": "Sehen Sie die zu dieser Akte gehörenden Nachweise und Bescheinigungen ein, wählen Sie diese aus und laden Sie sie herunter.",
+          "sendEmail": "Per E-Mail senden",
+          "download": "Herunterladen",
+          "downloadOne": "{{name}} herunterladen",
+          "selectAll": "Alle Dokumente auswählen",
+          "selectOne": "{{name}} auswählen",
+          "selection": "Ausgewählte Dokumente: {{count}}",
+          "unavailable": "Daten nicht verfügbar",
+          "unavailableDescription": "Dokumente werden angezeigt, sobald der Dienst verfügbar ist.",
+          "empty": "Keine Dokumente verfügbar",
+          "emptyDescription": "Dieser Akte sind keine Nachweise zugeordnet.",
+          "table": {
+            "document": "Dokument",
+            "type": "Typ",
+            "addedAt": "Hinzugefügt am",
+            "formatSize": "Format / Größe",
+            "actions": "Aktionen"
+          },
+          "categories": {
+            "energy": "Energie",
+            "technical": "Technisch",
+            "plan": "Plan",
+            "administrative": "Administrativ",
+            "legal": "Rechtlich",
+            "other": "Sonstige"
+          }
         }
       }
     },

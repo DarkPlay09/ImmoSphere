@@ -3060,6 +3060,64 @@
             "progressUnavailable": "Progression indisponible",
             "nextStep": "Étape suivante : {{step}}"
           }
+        },
+        "parties": {
+          "title": "Parties impliquées dans le dossier",
+          "description": "Consultez les coordonnées des personnes et des professionnels du droit ou du secteur immobilier mandatés sur cette transaction.",
+          "unavailable": "Données indisponibles",
+          "empty": "Aucune partie renseignée dans ce dossier.",
+          "client": "Client",
+          "owner": "Propriétaire",
+          "agency": "Agence immobilière partenaire",
+          "clientBuyer": "Client · Acquéreur principal",
+          "ownerSeller": "Propriétaire · Vendeur",
+          "mandant": "Votre mandant",
+          "sellerParty": "Partie cédante",
+          "verified": "Registre national vérifié",
+          "represented": "Représenté par une étude notariale",
+          "ipi": "Agent agréé IPI n° {{number}}",
+          "email": "E-mail :",
+          "phone": "Téléphone :",
+          "directPhone": "Téléphone direct :",
+          "address": "Domicile légal :",
+          "language": "Langue légale :",
+          "sellerNotary": "Notaire du propriétaire :",
+          "coordination": "Coordination :",
+          "mandate": "Mandat :",
+          "exclusiveMandate": "Mandat exclusif :",
+          "agencyAddress": "Siège agence :",
+          "viewClient": "Voir la fiche client",
+          "viewAgency": "Voir l’agence",
+          "contact": "Contacter par e-mail"
+        },
+        "documents": {
+          "title": "Documents du dossier",
+          "description": "Consultez, sélectionnez et téléchargez les pièces justificatives et attestations liées à ce dossier.",
+          "sendEmail": "Envoyer par e-mail",
+          "download": "Télécharger",
+          "downloadOne": "Télécharger {{name}}",
+          "selectAll": "Sélectionner tous les documents",
+          "selectOne": "Sélectionner {{name}}",
+          "selection": "Documents sélectionnés : {{count}}",
+          "unavailable": "Données indisponibles",
+          "unavailableDescription": "Les documents seront affichés lorsque le service sera disponible.",
+          "empty": "Aucun document disponible",
+          "emptyDescription": "Aucune pièce justificative n’est associée à ce dossier.",
+          "table": {
+            "document": "Document",
+            "type": "Type",
+            "addedAt": "Date d’ajout",
+            "formatSize": "Format / Taille",
+            "actions": "Actions"
+          },
+          "categories": {
+            "energy": "Énergie",
+            "technical": "Technique",
+            "plan": "Plan",
+            "administrative": "Administratif",
+            "legal": "Juridique",
+            "other": "Autre"
+          }
         }
       }
     },

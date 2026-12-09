@@ -10,6 +10,8 @@ export type NotaryCaseDetailTab = 'information' | 'parties' | 'documents';
 
 import type { NotaryCaseParties } from './notary-case-parties.model';
 
+import type { NotaryCaseDocument } from './notary-case-documents.model';
+
 // ==========================================
 // BIEN IMMOBILIER DU DOSSIER
 // ==========================================
@@ -44,6 +46,8 @@ export interface NotaryCaseDetail
   information?: NotaryCaseInformation | null;
 
   parties?: NotaryCaseParties | null;
+
+  documents?: readonly NotaryCaseDocument[] | null;
 }
 
 // ==========================================

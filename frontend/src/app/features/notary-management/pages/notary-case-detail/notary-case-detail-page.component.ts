@@ -33,6 +33,10 @@ import { NotaryCaseInformationComponent } from '../../components/notary-case-inf
 
 import { NotaryCasePartiesComponent } from '../../components/notary-case-parties/notary-case-parties.component';
 
+import { NotaryCaseDocumentsComponent } from '../../components/notary-case-documents/notary-case-documents.component';
+
+import type { NotaryCaseDocumentCommand } from '../../models/notary-case-documents.model';
+
 import {
   NOTARY_CASE_DETAIL_KEYS,
   NOTARY_CASE_DETAIL_ICONS,
@@ -56,6 +60,7 @@ import {
     PebBadgeComponent,
     NotaryCaseInformationComponent,
     NotaryCasePartiesComponent,
+    NotaryCaseDocumentsComponent,
   ],
 
   templateUrl: './notary-case-detail-page.component.html',
@@ -241,5 +246,48 @@ export class NotaryCaseDetailPageComponent {
     }
 
     this.retryRequested.emit(caseId);
+  }
+
+  // ==========================================
+  // ACTIONS SUR LES DOCUMENTS
+  // ==========================================
+
+  readonly documentDownloadsAvailable = input(false);
+
+  readonly documentEmailAvailable = input(false);
+
+  readonly documentActionPending = input(false);
+
+  readonly documentActionRequested = output<NotaryCaseDocumentCommand>();
+
+  forwardDocumentAction(command: NotaryCaseDocumentCommand): void {
+    if (
+      this.isPreview ||
+      !this.isLoaded() ||
+      this.documentActionPending() ||
+      command.caseId !== this.caseId()
+    ) {
+      return;
+    }
+
+    const available =
+      command.action === 'download'
+        ? this.documentDownloadsAvailable()
+        : this.documentEmailAvailable();
+
+    if (!available) {
+      return;
+    }
+
+    const documents = this.caseData()?.documents ?? [];
+
+    if (
+      command.documentIds.length === 0 ||
+      !command.documentIds.every((id) => documents.some((document) => document.id === id))
+    ) {
+      return;
+    }
+
+    this.documentActionRequested.emit(command);
   }
 }

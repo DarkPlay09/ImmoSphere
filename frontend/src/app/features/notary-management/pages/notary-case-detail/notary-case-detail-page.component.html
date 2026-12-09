@@ -208,11 +208,7 @@
   <section
     class="case-detail__content"
     [class.case-detail__content--standalone]="
-  (
-    selectedTab() === 'information' ||
-    selectedTab() === 'parties'
-  ) &&
-  (isPreview || isLoaded())
+  isPreview || isLoaded()
 "
     [attr.aria-label]="selectedTabLabelKey() | translate"
     [attr.aria-busy]="isLoading()"
@@ -255,10 +251,14 @@
         }
 
         @case ('documents') {
-          <app-empty-state
-            [titleKey]="keys + '.tabs.documents'"
-            [descriptionKey]="keys + '.sectionUnavailable'"
-            [iconSrc]="icons + '/documents-active.svg'"
+          <app-notary-case-documents
+            [caseData]="caseData()"
+            [preview]="isPreview"
+            [locale]="locale()"
+            [downloadsAvailable]="documentDownloadsAvailable()"
+            [emailAvailable]="documentEmailAvailable()"
+            [pending]="documentActionPending()"
+            (actionRequested)="forwardDocumentAction($event)"
           />
         }
       }

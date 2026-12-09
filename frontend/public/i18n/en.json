@@ -3056,6 +3056,64 @@
             "progressUnavailable": "Progress unavailable",
             "nextStep": "Next step: {{step}}"
           }
+        },
+        "parties": {
+          "title": "Parties involved in the case",
+          "description": "View the contact details of the individuals and legal or real estate professionals appointed for this transaction.",
+          "unavailable": "Data unavailable",
+          "empty": "No parties have been specified for this case.",
+          "client": "Client",
+          "owner": "Owner",
+          "agency": "Partner real estate agency",
+          "clientBuyer": "Client · Main buyer",
+          "ownerSeller": "Owner · Seller",
+          "mandant": "Your client",
+          "sellerParty": "Transferring party",
+          "verified": "National Register verified",
+          "represented": "Represented by a notary office",
+          "ipi": "Licensed real estate agent (IPI) no. {{number}}",
+          "email": "Email:",
+          "phone": "Phone:",
+          "directPhone": "Direct phone:",
+          "address": "Legal residence:",
+          "language": "Legal language:",
+          "sellerNotary": "Owner’s notary:",
+          "coordination": "Coordination:",
+          "mandate": "Mandate:",
+          "exclusiveMandate": "Exclusive mandate:",
+          "agencyAddress": "Agency office:",
+          "viewClient": "View client profile",
+          "viewAgency": "View agency",
+          "contact": "Contact by email"
+        },
+        "documents": {
+          "title": "Case documents",
+          "description": "View, select and download supporting documents and certificates associated with this case.",
+          "sendEmail": "Send by email",
+          "download": "Download",
+          "downloadOne": "Download {{name}}",
+          "selectAll": "Select all documents",
+          "selectOne": "Select {{name}}",
+          "selection": "Selected documents: {{count}}",
+          "unavailable": "Data unavailable",
+          "unavailableDescription": "Documents will be displayed when the service becomes available.",
+          "empty": "No documents available",
+          "emptyDescription": "No supporting documents are associated with this case.",
+          "table": {
+            "document": "Document",
+            "type": "Type",
+            "addedAt": "Date added",
+            "formatSize": "Format / Size",
+            "actions": "Actions"
+          },
+          "categories": {
+            "energy": "Energy",
+            "technical": "Technical",
+            "plan": "Plan",
+            "administrative": "Administrative",
+            "legal": "Legal",
+            "other": "Other"
+          }
         }
       }
     },
