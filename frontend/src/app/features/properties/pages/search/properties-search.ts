@@ -38,17 +38,16 @@ import { MOCK_PROPERTIES } from '../../../../shared/properties/data/properties.m
 
 import { PropertySearchQuery } from '../../../../shared/properties/models/property-search-api.model';
 
+import { PropertyMapItem } from '../../../../shared/notaries/models/property-map-tiem.model';
+
+import { mapPropertyToMarker } from '../../../../shared/properties/mappers/property-map.mapper';
+
+import { TranslatePipe } from '@ngx-translate/core';
+
 import {
   PropertySearchOption,
   PropertySearchOptionsResponse,
 } from '../../../../shared/properties/models/property-search-options.model';
-
-import {
-  PropertyMapItem,
-  PropertyMapKind,
-} from '../../../../shared/notaries/models/property-map-tiem.model';
-
-import { getMapCityCenter, normalizeCity } from '../../../home/data-access/map-city-centers';
 
 type SearchSort = NonNullable<PropertySearchQuery['tri']>;
 
@@ -56,6 +55,7 @@ type SearchSort = NonNullable<PropertySearchQuery['tri']>;
   selector: 'app-properties-search',
   standalone: true,
   imports: [
+    TranslatePipe,
     PropertySearchCardComponent,
     PebBadgeComponent,
     PropertySearchAdvancedFiltersComponent,
@@ -145,66 +145,43 @@ export class PropertiesSearchComponent implements OnInit {
   readonly selectedAscenseur = signal(false);
   readonly selectedPiscine = signal(false);
 
-  readonly advancedFilterCount = computed(() => [
-    this.selectedProvinceId() !== null,
-    this.selectedEtatId() !== null,
-    this.selectedDebitInternetMinMbps() !== null,
-    this.selectedGarage(),
-    this.selectedParking(),
-    this.selectedJardin(),
-    this.selectedTerrasse(),
-    this.selectedBalcon(),
-    this.selectedAscenseur(),
-    this.selectedPiscine(),
-  ].filter(Boolean).length);
+  readonly advancedFilterCount = computed(
+    () =>
+      [
+        this.selectedProvinceId() !== null,
+        this.selectedEtatId() !== null,
+        this.selectedDebitInternetMinMbps() !== null,
+        this.selectedGarage(),
+        this.selectedParking(),
+        this.selectedJardin(),
+        this.selectedTerrasse(),
+        this.selectedBalcon(),
+        this.selectedAscenseur(),
+        this.selectedPiscine(),
+      ].filter(Boolean).length,
+  );
 
-  readonly mapProperties = computed<readonly PropertyMapItem[]>(() => {
-    const occurrences = new Map<string, number>();
+  // ==========================================
+  // MARQUEURS DES RÉSULTATS DE RECHERCHE
+  // ==========================================
 
-    return this.results().flatMap((property): PropertyMapItem[] => {
-      const location = getMapCityCenter(property.city);
+  readonly mapProperties = computed<readonly PropertyMapItem[]>(() =>
+    this.results().flatMap((property) => {
+      const marker = mapPropertyToMarker(
+        property,
 
-      if (!location) {
-        return [];
-      }
-
-      const cityKey = normalizeCity(property.city);
-      const occurrence = occurrences.get(cityKey) ?? 0;
-
-      occurrences.set(cityKey, occurrence + 1);
-
-      const angle = occurrence * 2.39996;
-
-      const radius = occurrence === 0 ? 0 : 0.006 * Math.sqrt(occurrence);
-
-      const title = property.title.toLowerCase();
-
-      let kind: PropertyMapKind = 'apartment';
-
-      if (title.includes('penthouse')) {
-        kind = 'penthouse';
-      } else if (title.includes('villa')) {
-        kind = 'villa';
-      } else if (title.includes('maison')) {
-        kind = 'house';
-      }
-
-      return [
         {
-          id: property.id,
-          price: property.price,
-          city: property.city,
-          postalCode: property.postalCode,
-          region: location.region,
-          latitude: location.latitude + Math.sin(angle) * radius,
-          longitude: location.longitude + Math.cos(angle) * radius,
-          kind,
-          imageUrl: property.imageUrl,
-          peb: property.peb,
+          province: property.province,
+
+          addressConfidential: property.addressConfidential,
+
+          position: property.position,
         },
-      ];
-    });
-  });
+      );
+
+      return marker ? [marker] : [];
+    }),
+  );
 
   readonly selectedMapProperty = computed<PropertySearchResult | null>(() => {
     const selectedId = this.selectedPropertyId();
@@ -235,7 +212,9 @@ export class PropertiesSearchComponent implements OnInit {
       this.selectedProvinceId.set(this.readId(params.get('provinceId')));
 
       this.selectedEtatId.set(this.readId(params.get('etatId')));
-      this.selectedDebitInternetMinMbps.set(this.readNumber(params.get('debitInternetMinMbps')) ?? null);
+      this.selectedDebitInternetMinMbps.set(
+        this.readNumber(params.get('debitInternetMinMbps')) ?? null,
+      );
 
       this.selectedGarage.set(params.get('garage') === 'true');
 
@@ -482,18 +461,20 @@ export class PropertiesSearchComponent implements OnInit {
     }
 
     const filters = this.advancedFilters?.getFilters();
-    const advancedParams: Params = filters ? {
-      provinceId: filters.provinceId,
-      etatId: filters.etatId,
-      debitInternetMinMbps: filters.debitInternetMinMbps,
-      garage: filters.garage ? 'true' : null,
-      parking: filters.parking ? 'true' : null,
-      jardin: filters.jardin ? 'true' : null,
-      terrasse: filters.terrasse ? 'true' : null,
-      balcon: filters.balcon ? 'true' : null,
-      ascenseur: filters.ascenseur ? 'true' : null,
-      piscine: filters.piscine ? 'true' : null,
-    } : {};
+    const advancedParams: Params = filters
+      ? {
+          provinceId: filters.provinceId,
+          etatId: filters.etatId,
+          debitInternetMinMbps: filters.debitInternetMinMbps,
+          garage: filters.garage ? 'true' : null,
+          parking: filters.parking ? 'true' : null,
+          jardin: filters.jardin ? 'true' : null,
+          terrasse: filters.terrasse ? 'true' : null,
+          balcon: filters.balcon ? 'true' : null,
+          ascenseur: filters.ascenseur ? 'true' : null,
+          piscine: filters.piscine ? 'true' : null,
+        }
+      : {};
 
     void this.router.navigate([], {
       relativeTo: this.route,

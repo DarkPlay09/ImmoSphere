@@ -1,4 +1,4 @@
-﻿import { BelgiumRegion } from '../../../shared/notaries/models/property-map-tiem.model';
+﻿import { BelgiumRegion } from '../../notaries/models/property-map-tiem.model';
 
 export interface MapCityCenter {
   latitude: number;

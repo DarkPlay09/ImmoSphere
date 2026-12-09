@@ -1,5 +1,7 @@
 ﻿import type { CommercialStatus } from './commercial-status.model';
 
+import type { PropertyPosition } from './property-position.model';
+
 /**
  * Critères de tri disponibles.
  */
@@ -56,6 +58,7 @@ export interface PropertySearchApiItem {
   localite: string;
   province: string | null;
   adresseConfidentielle: boolean;
+  position?: PropertyPosition | null;
 
   typeBien: string;
   typeTransaction: string;

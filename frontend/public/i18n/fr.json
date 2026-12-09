@@ -3985,5 +3985,12 @@
         "submitting": "Suppression en cours..."
       }
     }
+  },
+  "propertyMap": {
+    "legendTitle": "Légende",
+    "exact": "Position exacte",
+    "confidential": "Adresse confidentielle",
+    "approximate": "Position approximative",
+    "legend": "Marqueur plein : position exacte · 🔒 : adresse confidentielle · ≈ : position approximative"
   }
 }
