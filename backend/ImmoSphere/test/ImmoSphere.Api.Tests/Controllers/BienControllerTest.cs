@@ -525,7 +525,11 @@ public sealed class BienControllerTest
         using var verification = new VerificationCouvertureApresPublication(
             provider.GetRequiredService<IServiceScopeFactory>(), NullLogger<VerificationCouvertureApresPublication>.Instance);
 
-        var update = await controller.UpdateDraftAsync(12, new ModificationBrouillonBienRequestDto { TypeBienId = 1, TypeTransactionId = 1 }, CancellationToken.None);
+        var update = await controller.UpdateDraftAsync(
+            12,
+            new ModificationBrouillonBienRequestDto { TypeBienId = 1, TypeTransactionId = 1 },
+            verification,
+            CancellationToken.None);
         var delete = await controller.DeleteDraftAsync(12, CancellationToken.None);
         var publish = await controller.PublishAsync(12, verification, CancellationToken.None);
         var withdraw = await controller.WithdrawAsync(12, CancellationToken.None);
