@@ -39,10 +39,10 @@
               {{ keys + '.requests.title' | translate }}
             </h2>
 
-            @if (pendingRequestCount(); as count) {
+            @if (pendingRequestCount() !== null) {
               <app-status-badge
                 [labelKey]="keys + '.requests.count'"
-                [labelParams]="{ count: count }"
+                [labelParams]="{ count: pendingRequestCount() ?? 0 }"
                 tone="warning"
                 [showDot]="false"
               />
@@ -187,14 +187,23 @@
           </article>
         } @empty {
           <div class="dashboard-empty-card">
-            <ng-container
-              *ngTemplateOutlet="
-                sectionState;
-                context: {
-                  $implicit: keys + '.requests.empty'
-                }
-              "
-            />
+            @switch (requestsState().status) {
+              @case ('loading') {
+                <app-loading-state [compact]="true" />
+              }
+              @case ('loaded') {
+                <app-empty-state [titleKey]="keys + '.requests.empty'" [descriptionKey]="null" [compact]="true" />
+              }
+              @case ('error') {
+                <app-alert titleKey="notaryManagement.requests.errorTitle" tone="danger" />
+                <button type="button" class="dashboard-button" (click)="retryRequests()">
+                  {{ 'notaryManagement.requests.retry' | translate }}
+                </button>
+              }
+              @default {
+                <app-empty-state [titleKey]="keys + '.unavailableTitle'" [descriptionKey]="null" [compact]="true" />
+              }
+            }
           </div>
         }
       </div>

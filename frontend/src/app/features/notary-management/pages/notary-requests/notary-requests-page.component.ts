@@ -56,6 +56,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { NotaryRequestDrawerComponent } from '../../components/notary-request-drawer/notary-request-drawer.component';
 
+import { NotaryRequestsService } from '../../data-access/notary-requests.service';
+
 import type { NotaryRequestDetailState } from '../../models/notary-request-detail.model';
 
 import {
@@ -158,9 +160,11 @@ export class NotaryRequestsPageComponent {
   // ÉTAT DE LA PAGE
   // ==========================================
 
-  readonly state = input<NotaryRequestsState>({
-    status: 'unavailable',
-  });
+  private readonly requestsService = inject(NotaryRequestsService);
+
+  readonly previewState = input<NotaryRequestsState>({ status: 'unavailable' }, { alias: 'state' });
+
+  readonly state = computed(() => this.isPreview ? this.previewState() : this.requestsService.state());
 
   readonly data = computed(() => {
     const state = this.state();
@@ -192,7 +196,7 @@ export class NotaryRequestsPageComponent {
 
   readonly search = signal('');
 
-  readonly selectedFilter = signal<NotaryRequestFilter>('pending');
+  readonly selectedFilter = signal<NotaryRequestFilter>('all');
 
   readonly tabs = computed(() => notaryRequestTabs(this.counts()));
 
@@ -228,12 +232,13 @@ export class NotaryRequestsPageComponent {
   // CHARGEMENT ET ERREURS
   // ==========================================
 
-  readonly retryAvailable = input(false);
+  readonly retryAvailable = computed(() => !this.isPreview);
 
   readonly retryRequested = output<void>();
 
   retry(): void {
     if (this.retryAvailable() && !this.isLoading()) {
+      this.requestsService.load();
       this.retryRequested.emit();
     }
   }

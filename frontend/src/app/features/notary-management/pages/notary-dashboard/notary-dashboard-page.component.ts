@@ -41,6 +41,8 @@ import type {
   DataTableCellContext,
 } from '../../../../shared/ui/data-table/data-table.model';
 
+import { NotaryRequestsService } from '../../data-access/notary-requests.service';
+
 import type { NotaryDashboardState } from '../../models/notary-dashboard.model';
 
 import type { NotaryCaseSummary } from '../../models/notary-case.model';
@@ -87,6 +89,10 @@ export class NotaryDashboardPageComponent {
   private readonly translate = inject(TranslateService);
 
   private readonly route = inject(ActivatedRoute);
+
+  private readonly requestsService = inject(NotaryRequestsService);
+
+  readonly requestsState = this.requestsService.state;
 
   // ==========================================
   // NAVIGATION
@@ -168,15 +174,23 @@ export class NotaryDashboardPageComponent {
   // STATISTIQUES
   // ==========================================
 
-  readonly statCards = computed(() => notaryDashboardStatCards(this.dashboard()?.counts ?? null));
+  readonly statCards = computed(() => notaryDashboardStatCards(this.dashboard()?.counts ?? null)
+    .map((card) => card.id === 'pendingRequests'
+      ? { ...card, value: this.requestsService.pendingCount() }
+      : card));
 
   // ==========================================
   // DEMANDES D'ASSOCIATION
   // ==========================================
 
-  readonly pendingRequests = computed(() => this.dashboard()?.pendingRequests ?? []);
+  readonly pendingRequests = computed(() =>
+    (this.requestsService.data()?.requests ?? []).filter((request) => request.status === 'pending'));
 
-  readonly pendingRequestCount = computed(() => this.dashboard()?.counts.pendingRequests ?? null);
+  readonly pendingRequestCount = this.requestsService.pendingCount;
+
+  retryRequests(): void {
+    this.requestsService.load();
+  }
 
   // ==========================================
   // CLIENTS
