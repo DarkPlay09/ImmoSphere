@@ -25,7 +25,8 @@ public sealed partial class BienCouvertureInternetRepository(ApplicationDbContex
         ArgumentException.ThrowIfNullOrEmpty(identityUserId);
         return EnregistrerAsync(
             new AdresseCouvertureBien(brouillon.Id, brouillon.Rue, brouillon.Numero, brouillon.Boite,
-                brouillon.CodePostal, brouillon.Localite),
+                brouillon.CodePostal, brouillon.Localite, brouillon.IdentifiantAdresseBest,
+                brouillon.AdresseLatitude, brouillon.AdresseLongitude),
             identityUserId, couverture, verifieLeUtc, cancellationToken);
     }
 
@@ -34,7 +35,8 @@ public sealed partial class BienCouvertureInternetRepository(ApplicationDbContex
         .Where(b => b.Id > apresId && b.StatutPublication == StatutAnnonce.Publiee
             && !b.CouverturesInternet.Any())
         .OrderBy(b => b.Id)
-        .Select(b => new AdresseCouvertureBien(b.Id, b.Rue, b.Numero, b.Boite, b.CodePostal, b.Localite));
+        .Select(b => new AdresseCouvertureBien(b.Id, b.Rue, b.Numero, b.Boite, b.CodePostal, b.Localite,
+            b.IdentifiantAdresseBest, b.AdresseLatitude, b.AdresseLongitude));
 
     internal Task<bool> CompleterAnnoncePublieeAsync(
         AdresseCouvertureBien adresse, IReadOnlyList<FixedInternetCoverage> couverture,
@@ -62,6 +64,8 @@ public sealed partial class BienCouvertureInternetRepository(ApplicationDbContex
         if (bien is null || bien.StatutPublication != statutAttendu
             || (bien.Rue, bien.Numero, bien.Boite, bien.CodePostal, bien.Localite)
                 != (adresse.Rue, adresse.Numero, adresse.Boite, adresse.CodePostal, adresse.Localite)
+            || (bien.IdentifiantAdresseBest, bien.AdresseLatitude, bien.AdresseLongitude)
+                != (adresse.IdentifiantBest, adresse.Latitude, adresse.Longitude)
             || (identityUserId is not null && !await context.Utilisateurs.AnyAsync(
                 u => u.Id == bien.AnnonceurId && u.IdentityUserId == identityUserId, cancellationToken)))
         {
@@ -125,4 +129,5 @@ public sealed partial class BienCouvertureInternetRepository(ApplicationDbContex
 }
 
 internal sealed record AdresseCouvertureBien(
-    int Id, string? Rue, string? Numero, string? Boite, string? CodePostal, string? Localite);
+    int Id, string? Rue, string? Numero, string? Boite, string? CodePostal, string? Localite,
+    string? IdentifiantBest, double? Latitude, double? Longitude);

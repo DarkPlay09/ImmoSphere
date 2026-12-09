@@ -9,4 +9,7 @@ public sealed record AdressePublique(
     int CodePostal,
     string Localite,
     string Province
-);
+)
+{
+    public PositionBien? Position { get; init; }
+}

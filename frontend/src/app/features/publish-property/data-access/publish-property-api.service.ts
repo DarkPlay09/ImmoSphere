@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../../../environments/environments';
+import type { AdresseBest, LangueAdresse } from '../../../shared/adresses/data-access/adresse-api.service';
 import type { PhotoEditRequest, PhotoEditStatus } from './property-photo-edit.model';
 
 export interface CreatePropertyDraftRequest {
@@ -61,6 +62,7 @@ export interface PropertyDraftDetail extends UpdatePropertyDraftRequest {
   id: number;
   statutPublication: 'Brouillon' | 'Publiee' | 'Retiree' | 'RetireeParModeration';
   cheminPeb?: string | null;
+  identifiantAdresseBest?: string | null;
 }
 
 export interface PebUploadResponse {
@@ -111,6 +113,12 @@ export class PublishPropertyApiService {
 
   updateDraft(id: number, request: UpdatePropertyDraftRequest): Observable<void> {
     return this.http.put<void>(`${this.apiUrl}/${id}/brouillon`, request, {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  enregistrerAdresse(id: number, identifiantBest: string, langue: LangueAdresse): Observable<AdresseBest> {
+    return this.http.put<AdresseBest>(`${this.apiUrl}/${id}/adresse`, { identifiantBest, langue }, {
       withCredentials: environment.authSessionCookiesEnabled,
     });
   }

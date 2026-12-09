@@ -73,6 +73,9 @@ public static class BienMapper
         result.DatePublication = entity.DatePublication;
         result.AdresseConfidentielle =
             entity.EstAdresseConfidentielle ?? false;
+        result.Position = result.AdresseConfidentielle
+            ? null
+            : PositionBien.DepuisCoordonnees(entity.AdresseLatitude, entity.AdresseLongitude);
 
         // ==========================================
         // TABLES DE RÉFÉRENCE

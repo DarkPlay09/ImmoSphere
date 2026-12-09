@@ -419,6 +419,14 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("a_terrasse");
 
+                    b.Property<double?>("AdresseLatitude")
+                        .HasColumnType("double precision")
+                        .HasColumnName("adresse_latitude");
+
+                    b.Property<double?>("AdresseLongitude")
+                        .HasColumnType("double precision")
+                        .HasColumnName("adresse_longitude");
+
                     b.Property<int?>("AnneeConstr")
                         .HasColumnType("integer")
                         .HasColumnName("annee_constr");
@@ -475,6 +483,10 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Property<int?>("EtatVenteId")
                         .HasColumnType("integer")
                         .HasColumnName("id_etat_vente");
+
+                    b.Property<string>("IdentifiantAdresseBest")
+                        .HasColumnType("text")
+                        .HasColumnName("identifiant_adresse_best");
 
                     b.Property<string>("Localite")
                         .HasColumnType("text")
