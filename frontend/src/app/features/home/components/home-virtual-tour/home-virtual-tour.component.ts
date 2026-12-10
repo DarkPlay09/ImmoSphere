@@ -142,7 +142,8 @@ export class HomeVirtualTourComponent {
       return '';
     }
 
-    return [property.codePostal, property.localite].filter(Boolean).join(' ');
+    const { localite, codePostal } = property;
+    return localite && codePostal ? `${localite} (${codePostal})` : localite || String(codePostal || '');
   });
 
   readonly peb = computed(() => parsePebRating(this.property()?.peb));
