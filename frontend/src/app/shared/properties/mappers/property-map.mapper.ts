@@ -156,7 +156,7 @@ function mapPropertyKind(title: string): PropertyMapKind {
 // ==========================================
 
 export function mapPropertyToMarker(
-  property: Property,
+  property: Pick<Property, 'id' | 'title' | 'price' | 'city' | 'postalCode' | 'imageUrl' | 'peb'>,
 
   location: PropertyMapLocation,
 ): MappedProperty | null {

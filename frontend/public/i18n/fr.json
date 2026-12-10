@@ -971,8 +971,8 @@
     },
     "location": {
       "title": "Localisation & Quartier",
-      "description": "L’adresse et les points d’intérêt du quartier seront affichés ici.",
-      "mapPlaceholder": "Emplacement de la carte du quartier"
+      "mapLabel": "Carte interactive de la localisation du bien",
+      "unavailable": "La localisation de ce bien est indisponible."
     },
     "connectivity": {
       "title": "Connectivité et débits",

@@ -967,8 +967,8 @@
     },
     "location": {
       "title": "Ligging & Buurt",
-      "description": "Het adres en de nabijgelegen voorzieningen worden hier weergegeven.",
-      "mapPlaceholder": "Ruimte voor de buurtkaart"
+      "mapLabel": "Interactieve kaart van de ligging van het pand",
+      "unavailable": "De locatie van dit pand is niet beschikbaar."
     },
     "connectivity": {
       "title": "Internetverbinding en snelheden",

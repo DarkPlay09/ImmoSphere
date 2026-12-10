@@ -967,8 +967,8 @@
     },
     "location": {
       "title": "Location & Neighbourhood",
-      "description": "The address and nearby points of interest will be displayed here.",
-      "mapPlaceholder": "Neighbourhood map area"
+      "mapLabel": "Interactive map of the property location",
+      "unavailable": "The location of this property is unavailable."
     },
     "connectivity": {
       "title": "Internet connectivity and speeds",

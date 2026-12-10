@@ -967,8 +967,8 @@
     },
     "location": {
       "title": "Lage & Umgebung",
-      "description": "Die Adresse und nahegelegene Einrichtungen werden hier angezeigt.",
-      "mapPlaceholder": "Bereich für die Umgebungskarte"
+      "mapLabel": "Interaktive Karte zur Lage der Immobilie",
+      "unavailable": "Der Standort dieser Immobilie ist nicht verfügbar."
     },
     "connectivity": {
       "title": "Internetanschluss und Geschwindigkeit",

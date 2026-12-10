@@ -40,6 +40,7 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
   readonly selectedPropertyId = input<number | null>(null);
   readonly searchArea = input<PropertySearchArea | null>(null);
   readonly groupConfidentialProperties = input(false);
+  readonly maxMarkerZoom = input(11);
   readonly ariaLabel = input('Carte interactive des biens immobiliers');
 
   readonly propertySelected = output<number>();
@@ -93,7 +94,7 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
   ngOnChanges(changes: SimpleChanges): void {
     if (!this.map) return;
 
-    if (changes['properties'] || changes['searchArea'] || changes['groupConfidentialProperties']) {
+    if (changes['properties'] || changes['searchArea'] || changes['groupConfidentialProperties'] || changes['maxMarkerZoom']) {
       this.renderMarkers();
     } else if (changes['selectedPropertyId']) {
       this.updateSelectedMarker();
@@ -209,7 +210,7 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
 
       this.map.fitBounds(bounds, {
         padding: [65, 65],
-        maxZoom: 11,
+        maxZoom: this.maxMarkerZoom(),
         animate: false,
       });
     }
