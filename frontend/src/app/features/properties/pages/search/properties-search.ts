@@ -233,6 +233,7 @@ export class PropertiesSearchComponent implements OnInit {
           addressConfidential: property.addressConfidential,
 
           position: property.position,
+          positionApproximative: property.positionApproximative,
         },
       );
 

@@ -17,6 +17,20 @@ const LIEGE = getMapCityCenter('Liège')!;
 const NAMUR = getMapCityCenter('Namur')!;
 const SERAING = getMapCityCenter('Seraing')!;
 
+it('mesure la distance depuis le repère communal renvoyé pour un bien confidentiel', () => {
+  const repere = { latitude: 50.71535, longitude: 5.54627 };
+  const property = {
+    localite: 'Slins',
+    adresseConfidentielle: true,
+    position: NAMUR,
+    positionApproximative: repere,
+  };
+
+  expect(matchesSearchRadius(property, { center: repere, radiusKm: 5 })).toBe(true);
+  expect(matchesSearchRadius(property, { center: NAMUR, radiusKm: 5 })).toBe(false);
+  expect(resolveRadiusPosition({ ...property, localite: 'Namur', positionApproximative: null })).toBeNull();
+});
+
 describe('Property radius search', () => {
   it.each([5, 10, 15, 20, 25, 50, 100])('accepte un rayon de %s km', (radius) => {
     expect(readSearchRadius(String(radius))).toBe(radius);

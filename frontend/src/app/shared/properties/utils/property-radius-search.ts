@@ -28,6 +28,7 @@ export interface RadiusSearchProperty {
   readonly localite: string;
   readonly adresseConfidentielle: boolean;
   readonly position?: RadiusPosition | null;
+  readonly positionApproximative?: RadiusPosition | null;
 }
 
 // ==========================================
@@ -88,7 +89,9 @@ export function resolveRadiusPosition(property: RadiusSearchProperty): RadiusPos
     return property.position;
   }
 
-  const center = getMapCityCenter(property.localite);
+  const center = property.positionApproximative === undefined
+    ? getMapCityCenter(property.localite)
+    : property.positionApproximative;
 
   return isValidPosition(center) ? center : null;
 }

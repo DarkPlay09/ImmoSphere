@@ -40,6 +40,7 @@ public class BienRechercheItemResponseDto
     public bool AdresseConfidentielle { get; init; }
 
     public PositionBienResponseDto? Position { get; init; }
+    public PositionBienResponseDto? PositionApproximative { get; init; }
     
     
     // ========================================

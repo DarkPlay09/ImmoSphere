@@ -17,6 +17,7 @@ export interface BienDetailResponseDto {
   numero: number | null;
   boite: string | null;
   position?: PropertyPosition | null;
+  positionApproximative?: PropertyPosition | null;
 
   emailContact: string | null;
   telephoneContact: string | null;

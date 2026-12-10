@@ -23,6 +23,7 @@ public static class BienResponseMapper
             Province = adresse.Province,
             AdresseConfidentielle = adresse.EstConfidentielle,
             Position = ToPositionResponseDto(adresse.Position),
+            PositionApproximative = adresse.Position is null ? ToPositionResponseDto(bien.PositionApproximative) : null,
             Rue = adresse.Rue,
             Numero = adresse.Numero,
             Boite = adresse.Boite,
@@ -145,6 +146,9 @@ public static class BienResponseMapper
             Province = bien.Province,
             AdresseConfidentielle = bien.AdresseConfidentielle,
             Position = bien.AdresseConfidentielle ? null : ToPositionResponseDto(bien.Position),
+            PositionApproximative = bien.AdresseConfidentielle || bien.Position is null
+                ? ToPositionResponseDto(bien.PositionApproximative)
+                : null,
             TypeBien = bien.TypeBien,
             TypeTransaction = bien.TypeTransaction,
             EtatCommercial =

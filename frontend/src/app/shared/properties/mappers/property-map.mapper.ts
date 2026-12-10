@@ -22,6 +22,7 @@ export interface PropertyMapLocation {
   readonly addressConfidential?: boolean;
 
   readonly position?: PropertyPosition | null;
+  readonly positionApproximative?: PropertyPosition | null;
 }
 
 export type MappedProperty = PropertyMapItem & {
@@ -168,7 +169,10 @@ export function mapPropertyToMarker(
 
   const cityCenter = getMapCityCenter(property.city);
 
-  const position = exactPosition ?? cityCenter;
+  const approximatePosition = location.positionApproximative === undefined
+    ? cityCenter
+    : publicMapPosition(false, location.positionApproximative);
+  const position = exactPosition ?? approximatePosition;
 
   if (!position) {
     return null;

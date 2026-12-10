@@ -103,6 +103,24 @@ describe('Property map mapper', () => {
     expect(publicMapPosition(undefined, POSITION)).toBeNull();
   });
 
+  it('affiche le repère communal de l’API pour Slins', () => {
+    const positionApproximative = { latitude: 50.71535, longitude: 5.54627 };
+    const marker = mapPropertyToMarker({ ...PROPERTY, city: 'Slins' }, {
+      addressConfidential: true,
+      position: POSITION,
+      positionApproximative,
+    });
+
+    expect(marker).toMatchObject({ ...positionApproximative, locationPrecision: 'confidential' });
+  });
+
+  it('ne substitue pas un centre local si l’API indique que le repère est indisponible', () => {
+    expect(mapPropertyToMarker(PROPERTY, {
+      addressConfidential: true,
+      positionApproximative: null,
+    })).toBeNull();
+  });
+
   it('utilise le centre de la commune pour un bien confidentiel', () => {
     const marker = mapPropertyToMarker(
       PROPERTY,

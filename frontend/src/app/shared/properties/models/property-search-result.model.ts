@@ -20,4 +20,5 @@ export interface PropertySearchResult extends Property {
   addressConfidential?: boolean;
 
   position?: PropertyPosition | null;
+  positionApproximative?: PropertyPosition | null;
 }

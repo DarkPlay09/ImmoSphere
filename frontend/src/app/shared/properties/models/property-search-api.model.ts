@@ -59,6 +59,7 @@ export interface PropertySearchApiItem {
   province: string | null;
   adresseConfidentielle: boolean;
   position?: PropertyPosition | null;
+  positionApproximative?: PropertyPosition | null;
 
   typeBien: string;
   typeTransaction: string;

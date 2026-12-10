@@ -53,6 +53,7 @@ export function mapPropertySearchResult(item: PropertySearchApiItem): PropertySe
 
       item.position,
     ),
+    positionApproximative: item.positionApproximative,
 
     imageUrl: mapImageUrl(item.imagePrincipale),
 

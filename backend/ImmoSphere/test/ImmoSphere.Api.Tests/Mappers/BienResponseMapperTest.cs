@@ -118,16 +118,28 @@ public sealed class BienResponseMapperTest
     {
         PositionBien? position = avecCoordonnees ? new(50.63, 5.57) : null;
         PositionBienResponseDto? attendue = positionVisible ? new(50.63, 5.57) : null;
+        PositionBien repereCommunal = new(50.71535, 5.54627);
+        PositionBienResponseDto? repereAttendu = positionVisible ? null : new(50.71535, 5.54627);
         var bien = CompleteBien();
         bien.AdresseConfidentielle = confidentielle;
         bien.Position = position;
+        bien.PositionApproximative = repereCommunal;
         var recherche = new ResultatRechercheBiens
         {
-            Biens = [new BienRechercheResume { AdresseConfidentielle = confidentielle, Position = position }]
+            Biens = [new BienRechercheResume
+            {
+                AdresseConfidentielle = confidentielle,
+                Position = position,
+                PositionApproximative = repereCommunal
+            }]
         };
 
-        Assert.AreEqual(attendue, BienResponseMapper.ToDetailResponseDto(bien).Position);
-        Assert.AreEqual(attendue, BienResponseMapper.ToSearchResponseDto(recherche).Biens.Single().Position);
+        var detail = BienResponseMapper.ToDetailResponseDto(bien);
+        var resume = BienResponseMapper.ToSearchResponseDto(recherche).Biens.Single();
+        Assert.AreEqual(attendue, detail.Position);
+        Assert.AreEqual(attendue, resume.Position);
+        Assert.AreEqual(repereAttendu, detail.PositionApproximative);
+        Assert.AreEqual(repereAttendu, resume.PositionApproximative);
     }
 
     [TestMethod]

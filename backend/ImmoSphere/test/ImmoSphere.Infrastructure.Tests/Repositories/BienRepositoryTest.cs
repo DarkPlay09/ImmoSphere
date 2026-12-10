@@ -852,6 +852,8 @@ public sealed class BienRepositoryTest
         entity.EstAdresseConfidentielle = confidentielle;
         entity.AdresseLatitude = latitude;
         entity.AdresseLongitude = longitude;
+        entity.Localite = "Slins";
+        entity.CodePostal = "4450";
         context.Biens.Add(entity);
         await context.SaveChangesAsync();
         var repository = CreateRepository(context);
@@ -861,7 +863,12 @@ public sealed class BienRepositoryTest
         PositionBien? attendue = positionVisible ? new(50.63, 5.57) : null;
 
         Assert.AreEqual(attendue, bien.ObtenirAdressePublique().Position);
-        Assert.AreEqual(attendue, recherche.Biens.Single().Position);
+        var resume = recherche.Biens.Single();
+        Assert.AreEqual(attendue, resume.Position);
+        PositionBien repereDeJuprelle = new(50.71535, 5.54627);
+        Assert.AreEqual(positionVisible ? null : repereDeJuprelle, bien.PositionApproximative);
+        if (!positionVisible)
+            Assert.AreEqual(repereDeJuprelle, resume.PositionApproximative);
     }
 
     [TestMethod]

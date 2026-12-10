@@ -32,6 +32,7 @@ public sealed class BienRechercheResume
     public bool AdresseConfidentielle { get; init; }
 
     public PositionBien? Position { get; init; }
+    public PositionBien? PositionApproximative { get; init; }
 
     
     // ========================================

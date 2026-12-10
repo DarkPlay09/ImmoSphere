@@ -44,6 +44,7 @@ public sealed class AdresseBienRepositoryTest
 
         var enregistre = await repository.TrouverBienAsync("utilisateur-test", 10, CancellationToken.None);
         Assert.AreEqual(Adresse.IdentifiantBest, enregistre?.IdentifiantAdresseBest);
+        Assert.AreEqual("92138", enregistre?.CodeInsCommune);
         Assert.AreEqual("2A", enregistre?.Boite);
         Assert.AreEqual(50.53, enregistre?.AdresseLatitude);
         Assert.IsFalse(await db.CouverturesInternetBiens.AnyAsync());
