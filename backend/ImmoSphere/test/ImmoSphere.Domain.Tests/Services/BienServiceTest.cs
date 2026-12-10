@@ -349,15 +349,18 @@ public sealed class BienServiceTest
     }
 
     [TestMethod]
-    public async Task GetMyFavoritesShouldDelegateToRepository()
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task GetMyFavoritesShouldDelegateToRepository(bool withoutActiveNotaryAssociation)
     {
         var repository = new StubBienRepository(new Bien());
         var service = new BienService(repository);
         using var cancellation = new CancellationTokenSource();
 
-        var result = await service.GetMyFavoritesAsync("identity-user-42", cancellation.Token);
+        var result = await service.GetMyFavoritesAsync("identity-user-42", cancellation.Token, withoutActiveNotaryAssociation);
 
         Assert.AreEqual(18, result.Single().Id);
+        Assert.AreEqual(withoutActiveNotaryAssociation, repository.ReceivedWithoutActiveNotaryAssociation);
         Assert.AreEqual("identity-user-42", repository.ReceivedIdentityUserId);
         Assert.AreEqual(cancellation.Token, repository.ReceivedToken);
     }
@@ -551,12 +554,16 @@ public sealed class BienServiceTest
             return Task.FromResult(_bien);
         }
 
+        public bool ReceivedWithoutActiveNotaryAssociation { get; private set; }
+
         public Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
             string identityUserId,
-            CancellationToken cancellationToken)
+            CancellationToken cancellationToken,
+            bool withoutActiveNotaryAssociation = false)
         {
             ReceivedIdentityUserId = identityUserId;
             ReceivedToken = cancellationToken;
+            ReceivedWithoutActiveNotaryAssociation = withoutActiveNotaryAssociation;
             return Task.FromResult<IReadOnlyList<BienRechercheResume>>(
                 [new BienRechercheResume { Id = 18 }]);
         }

@@ -1,0 +1,122 @@
+<div class="admin-faq">
+  <header class="admin-faq__header">
+    <div>
+      <h1>{{ 'admin.faq.title' | translate }}</h1>
+      <p>{{ 'admin.faq.subtitle' | translate }}</p>
+    </div>
+    <button type="button" class="admin-faq__add-btn" (click)="openCreate()">
+      {{ 'admin.faq.actions.add' | translate }}
+    </button>
+  </header>
+
+  <section class="admin-faq__controls" [attr.aria-label]="'admin.faq.filtersLabel' | translate">
+    <div class="admin-faq__search-box">
+      <img src="icons/admin/search.svg" alt="" width="15" height="15" aria-hidden="true" />
+      <label class="admin-faq__sr-only" for="admin-faq-search">{{ 'admin.faq.searchLabel' | translate }}</label>
+      <input
+        id="admin-faq-search"
+        type="search"
+        class="admin-faq__search-input"
+        [value]="queryText()"
+        [placeholder]="'admin.faq.searchPlaceholder' | translate"
+        (input)="onSearchInput($event)"
+      />
+    </div>
+
+    <div class="admin-faq__category">
+      <label for="admin-faq-category">{{ 'admin.faq.categoryLabel' | translate }}</label>
+      <select id="admin-faq-category" [value]="filters().categorie" (change)="onCategoryChange($event)">
+        <option value="">{{ 'admin.faq.allCategories' | translate }}</option>
+        @for (code of pageData().categories; track code) {
+          <option [value]="code">{{ categoryKey(code) | translate }}</option>
+        }
+      </select>
+    </div>
+  </section>
+
+  @if (noticeKey(); as key) {
+    <app-alert [titleKey]="key" tone="success" [dismissible]="true" (dismissed)="noticeKey.set(null)" />
+  }
+  @if (deleteErrorKey(); as key) {
+    <app-alert [titleKey]="key" tone="danger" role="alert" [dismissible]="true" (dismissed)="deleteErrorKey.set(null)" />
+  }
+
+  <section class="admin-faq__list-card" aria-live="polite" [attr.aria-busy]="loading()">
+    @if (loading()) {
+      <app-loading-state labelKey="admin.faq.loading" [compact]="true" />
+    } @else if (errorKey(); as key) {
+      <div class="admin-faq__error">
+        <app-alert [titleKey]="key" tone="danger" />
+        <button type="button" class="admin-faq__ghost-btn" (click)="retry()">
+          {{ 'admin.actions.retry' | translate }}
+        </button>
+      </div>
+    } @else if (questions().length === 0) {
+      <app-empty-state titleKey="admin.faq.empty.title" descriptionKey="admin.faq.empty.description" [compact]="true" />
+    } @else {
+      <ul class="admin-faq__list">
+        @for (question of questions(); track question.id) {
+          <li class="admin-faq__item">
+            <div class="admin-faq__item-text">
+              <span class="admin-faq__category-pill">{{ categoryKey(question.categorie) | translate }}</span>
+              <h2>{{ questionText(question) }}</h2>
+              <p class="admin-faq__answer">{{ answerText(question) }}</p>
+              <p class="admin-faq__languages">
+                <span class="admin-faq__sr-only">{{ 'admin.faq.languagesLabel' | translate }}</span>
+                @for (language of languages(question); track language) {
+                  <span class="admin-faq__language">{{ language }}</span>
+                }
+              </p>
+            </div>
+            <div class="admin-faq__item-actions">
+              <button type="button" class="admin-faq__ghost-btn" (click)="openEdit(question)">
+                {{ 'admin.faq.actions.edit' | translate }}
+                <span class="admin-faq__sr-only">{{ questionText(question) }}</span>
+              </button>
+              <button type="button" class="admin-faq__danger-btn" (click)="askDelete(question)">
+                {{ 'admin.faq.actions.delete' | translate }}
+                <span class="admin-faq__sr-only">{{ questionText(question) }}</span>
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+
+      <div class="admin-faq__footer">
+        <p>{{ 'admin.faq.summary' | translate: { shown: questions().length, total: pageData().total } }}</p>
+        @if (pageData().totalPages > 1) {
+          <app-pagination
+            [page]="pageData().page"
+            [pageSize]="pageData().taillePage"
+            [totalItems]="pageData().total"
+            [pageSizeOptions]="[10, 20, 50]"
+            [loading]="loading()"
+            (paginationChange)="onPaginationChange($event)"
+          />
+        }
+      </div>
+    }
+  </section>
+</div>
+
+@if (form(); as state) {
+  <app-admin-faq-form-dialog
+    [question]="state.question"
+    [categories]="pageData().categories"
+    (closed)="form.set(null)"
+    (saved)="onSaved()"
+  />
+}
+
+<app-confirm-dialog
+  variant="danger"
+  titleKey="admin.faq.deleteDialog.title"
+  descriptionKey="admin.faq.deleteDialog.description"
+  [descriptionParams]="{ question: deleteQuestionText() }"
+  confirmLabelKey="admin.faq.deleteDialog.confirm"
+  loadingLabelKey="admin.faq.deleteDialog.submitting"
+  [open]="toDelete() !== null"
+  [loading]="deleting()"
+  (confirmed)="confirmDelete()"
+  (cancelled)="toDelete.set(null)"
+/>

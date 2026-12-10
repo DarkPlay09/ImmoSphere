@@ -9,7 +9,7 @@ import { PropertiesSearchComponent } from './properties-search';
 import { PropertyDetailApiService } from '../../data-access/property-detail-api.service';
 
 import { EMPTY } from 'rxjs';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 
 describe('PropertiesSearchComponent', () => {
   let component: PropertiesSearchComponent;
@@ -17,8 +17,9 @@ describe('PropertiesSearchComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PropertiesSearchComponent, TranslateModule.forRoot()],
+      imports: [PropertiesSearchComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         {
           provide: PropertySearchOptionsService,
@@ -36,6 +37,13 @@ describe('PropertiesSearchComponent', () => {
         {
           provide: PropertySearchService,
           useValue: { search: () => of({ biens: [], total: 0, page: 1, taillePage: 12, nombrePages: 0 }) },
+        },
+        {
+          provide: PropertyDetailApiService,
+
+          useValue: {
+            getById: () => EMPTY,
+          },
         },
         {
           provide: PropertyDetailApiService,

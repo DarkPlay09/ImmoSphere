@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Domain.Core.Notaries;
 using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Identity;
@@ -733,6 +734,58 @@ public sealed class BienRepositoryTest
         Assert.AreEqual("Maison 1", result[0].Titre);
         Assert.AreEqual("Maison", result[0].TypeBien);
         Assert.AreEqual("Vente", result[0].TypeTransaction);
+    }
+
+    [TestMethod]
+    public async Task GetMyFavoritesWithoutActiveNotaryAssociationShouldExcludeOnlyPendingAndAcceptedForCurrentUser()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.Users.Add(new ApplicationUser { Id = "identity-notary", Email = "notary@example.test" });
+        context.Utilisateurs.Add(new UtilisateurEntity
+        {
+            Id = 9, IdentityUserId = "identity-notary", Nom = "Notaire", Prenom = "Test"
+        });
+        context.Notaries.Add(new NotaryEntity { UserId = 9, IsVerified = true });
+        foreach (var status in new[] { NotaryAssociationStatuses.Pending, NotaryAssociationStatuses.Accepted,
+                     NotaryAssociationStatuses.Refused, NotaryAssociationStatuses.Expired })
+        {
+            context.NotaryAssociationStatuses.Add(new NotaryAssociationStatusEntity
+            {
+                Id = status, Libelle = status.ToString()
+            });
+        }
+
+        for (int id = 1; id <= 8; id++)
+        {
+            context.Biens.Add(DraftEntity(id, 8, id == 8 ? StatutAnnonce.Brouillon : StatutAnnonce.Publiee));
+            if (id != 7)
+                context.Favoris.Add(new FavoriEntity { UtilisateurId = 7, BienId = id });
+        }
+        context.Favoris.Add(new FavoriEntity { UtilisateurId = 8, BienId = 7 });
+        context.NotaryAssociations.AddRange(
+            Association(2, 7, NotaryAssociationStatuses.Pending),
+            Association(3, 7, NotaryAssociationStatuses.Accepted),
+            Association(4, 7, NotaryAssociationStatuses.Refused),
+            Association(5, 7, NotaryAssociationStatuses.Expired),
+            Association(6, 8, NotaryAssociationStatuses.Accepted),
+            Association(3, 7, NotaryAssociationStatuses.Refused));
+        await context.SaveChangesAsync();
+        context.ChangeTracker.Clear();
+
+        var repository = CreateRepository(context);
+        var eligible = await repository.GetMyFavoritesAsync("identity-owner", CancellationToken.None,
+            withoutActiveNotaryAssociation: true);
+        var all = await repository.GetMyFavoritesAsync("identity-owner", CancellationToken.None);
+
+        CollectionAssert.AreEqual(new[] { 1, 4, 5, 6 }, eligible.Select(b => b.Id).ToArray());
+        CollectionAssert.AreEqual(new[] { 1, 2, 3, 4, 5, 6 }, all.Select(b => b.Id).ToArray());
+
+        static NotaryAssociationEntity Association(int bienId, int utilisateurId, int statusId) => new()
+        {
+            Id = Guid.NewGuid(), BienId = bienId, UtilisateurId = utilisateurId,
+            NotaryId = 9, StatusId = statusId, SubmittedAtUtc = DateTime.UtcNow
+        };
     }
 
     [TestMethod]

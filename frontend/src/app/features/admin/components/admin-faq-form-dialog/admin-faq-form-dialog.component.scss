@@ -1,0 +1,139 @@
+.faq-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: Manrope, Inter, sans-serif;
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    label {
+      color: #1b1b20;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 12px;
+      border: 1px solid #d3c2cd;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #1b1b20;
+      font: inherit;
+      font-size: 14px;
+
+      &:focus-visible {
+        outline: 2px solid #521453;
+        outline-offset: 1px;
+      }
+    }
+
+    textarea {
+      resize: vertical;
+    }
+  }
+
+  &__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 8px;
+    background: #f5f2f9;
+  }
+
+  &__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #4f434c;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+
+    &--active {
+      background: #ffffff;
+      color: #521453;
+      font-weight: 600;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 1px;
+    }
+  }
+
+  &__filled {
+    padding: 0 6px;
+    border-radius: 9999px;
+    background: #d7f2df;
+    color: #135c2c;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__hint {
+    margin: 0;
+    color: #4f434c;
+    font-size: 12px;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  &__btn {
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+    }
+
+    &--ghost {
+      background: #f0edf4;
+      color: #1b1b20;
+    }
+
+    &--primary {
+      background: #521453;
+      color: #ffffff;
+
+      &:hover:not(:disabled) {
+        background: #6c2d6b;
+      }
+    }
+  }
+}

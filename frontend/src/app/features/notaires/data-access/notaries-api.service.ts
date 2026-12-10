@@ -60,9 +60,10 @@ export class NotariesApiService {
     }, { withCredentials: true });
   }
 
-  // Récupération des biens favoris de l'utilisateur connecté.
+  // Récupération des biens favoris sans association notariale active.
   getFavoriteProperty(): Observable<NotaryEligibleFile[]> {
     return this.http.get<PropertySearchApiItem[]>(`${environment.apiUrl}/api/biens/favoris`, {
+      params: { withoutActiveNotaryAssociation: true },
       withCredentials: true,
     }).pipe(
       map((properties) => properties.map((property): NotaryEligibleFile => {

@@ -69,6 +69,14 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         => Set<SignalementBienEntity>();
     public DbSet<DecisionModerationAvisEntity> DecisionsModerationAvis
         => Set<DecisionModerationAvisEntity>();
+    public DbSet<DecisionDemandeProEntity> DecisionsDemandesPro
+        => Set<DecisionDemandeProEntity>();
+    public DbSet<JustificatifDemandeProEntity> JustificatifsDemandesPro
+        => Set<JustificatifDemandeProEntity>();
+    public DbSet<VersionConditionsUtilisationEntity> VersionsConditionsUtilisation
+        => Set<VersionConditionsUtilisationEntity>();
+    public DbSet<TraductionConditionsUtilisationEntity> TraductionsConditionsUtilisation
+        => Set<TraductionConditionsUtilisationEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

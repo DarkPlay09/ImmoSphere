@@ -1,0 +1,32 @@
+<div class="terms-page">
+  <div class="terms-page__inner">
+    <nav class="terms-page__breadcrumb" [attr.aria-label]="'terms.breadcrumbLabel' | translate">
+      <a routerLink="/">{{ 'terms.home' | translate }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ 'terms.title' | translate }}</span>
+    </nav>
+
+    <h1>{{ 'terms.title' | translate }}</h1>
+
+    <div aria-live="polite">
+      @switch (view().status) {
+        @case ('loading') {
+          <app-loading-state labelKey="terms.loading" [compact]="true" />
+        }
+        @case ('ready') {
+          @if (publicationDate(); as date) {
+            <p class="terms-page__date">{{ 'terms.publishedOn' | translate: { date: date } }}</p>
+          }
+          <article class="terms-page__content">
+            @for (paragraph of paragraphs(); track $index) {
+              <p>{{ paragraph }}</p>
+            }
+          </article>
+        }
+        @case ('error') {
+          <p class="terms-page__message" role="status">{{ errorKey() | translate }}</p>
+        }
+      }
+    </div>
+  </div>
+</div>

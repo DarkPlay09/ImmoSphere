@@ -1,0 +1,257 @@
+// Maquette 323:2597, bloc « Demandes de validation à traiter ».
+.dashboard-requests {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px -2px rgba(42, 19, 42, 0.04);
+  font-family: Manrope, Inter, sans-serif;
+
+  &__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+
+    h2 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      color: #1b1b20;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 26px;
+    }
+
+    p {
+      margin: 4px 0 0;
+      max-width: 420px;
+      color: #4f434c;
+      font-size: 13px;
+      line-height: 19px;
+    }
+  }
+
+  &__count {
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: #e9e3ca;
+    color: #696551;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  &__see-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #521453;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    color: #81737d;
+    font-size: 13px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #f5f2f9;
+  }
+
+  &__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #6c2d6b;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+
+    &--notary {
+      background: #583d56;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+
+    strong {
+      color: #1b1b20;
+      font-size: 15px;
+      font-weight: 600;
+    }
+  }
+
+  &__type {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #eae7ee;
+    color: #521453;
+    font-size: 11px;
+    font-weight: 600;
+
+    &--notary {
+      background: #e9e3ca;
+      color: #1e1c0d;
+    }
+  }
+
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: #e9e3ca;
+    color: #1e1c0d;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  &__status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #4a4735;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin: 0;
+    color: #1b1b20;
+    font-size: 12px;
+  }
+
+  &__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #4f434c;
+  }
+
+  &__date {
+    margin: 0;
+    color: #81737d;
+    font-size: 12px;
+  }
+
+  &__examine {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    align-self: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #521453;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: #ece6f3;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+    }
+  }
+
+  &__notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #f5f2f9;
+    color: #4f434c;
+    font-size: 11px;
+    line-height: 16px;
+
+    img {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-requests {
+    padding: 16px;
+
+    &__item {
+      flex-wrap: wrap;
+    }
+
+    &__examine {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}

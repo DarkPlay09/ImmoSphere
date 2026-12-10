@@ -316,6 +316,11 @@ export const routes: Routes = [
           import('./features/faq/pages/faq/faq.component').then((m) => m.FaqComponent),
       },
       {
+        path: 'conditions-utilisation',
+        loadComponent: () =>
+          import('./features/terms/pages/terms/terms.component').then((m) => m.TermsComponent),
+      },
+      {
         path: 'notary-access-denied',
 
         loadComponent: () =>
@@ -361,13 +366,9 @@ export const routes: Routes = [
       },
       {
         path: 'pro-requests',
-        data: {
-          titleKey: 'admin.navigation.proRequests',
-          descriptionKey: 'admin.placeholders.proRequests',
-        },
         loadComponent: () =>
-          import('./features/admin/pages/admin-placeholder/admin-placeholder-page.component').then(
-            (m) => m.AdminPlaceholderPageComponent,
+          import('./features/admin/pages/admin-pro-requests/admin-pro-requests-page.component').then(
+            (m) => m.AdminProRequestsPageComponent,
           ),
       },
       {
@@ -393,24 +394,16 @@ export const routes: Routes = [
       },
       {
         path: 'faq',
-        data: {
-          titleKey: 'admin.navigation.faq',
-          descriptionKey: 'admin.placeholders.faq',
-        },
         loadComponent: () =>
-          import('./features/admin/pages/admin-placeholder/admin-placeholder-page.component').then(
-            (m) => m.AdminPlaceholderPageComponent,
+          import('./features/admin/pages/admin-faq/admin-faq-page.component').then(
+            (m) => m.AdminFaqPageComponent,
           ),
       },
       {
         path: 'terms',
-        data: {
-          titleKey: 'admin.navigation.terms',
-          descriptionKey: 'admin.placeholders.terms',
-        },
         loadComponent: () =>
-          import('./features/admin/pages/admin-placeholder/admin-placeholder-page.component').then(
-            (m) => m.AdminPlaceholderPageComponent,
+          import('./features/admin/pages/admin-terms/admin-terms-page.component').then(
+            (m) => m.AdminTermsPageComponent,
           ),
       },
     ],
