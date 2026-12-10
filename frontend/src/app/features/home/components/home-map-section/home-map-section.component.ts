@@ -154,7 +154,7 @@ export class HomeMapSectionComponent {
           map((items) =>
             items
               .sort((a, b) => a.index - b.index)
-              .flatMap(({ marker }) => (marker ? [marker] : [])),
+              .flatMap(({ marker }) => (marker?.locationPrecision === 'exact' ? [marker] : [])),
           ),
         ),
       ),

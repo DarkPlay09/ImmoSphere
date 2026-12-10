@@ -858,6 +858,7 @@
       "title": "Ontdek vastgoed bij u in de buurt",
       "description": "Filter panden op basis van de nabijheid van Belgische treinstations, scholen en bedrijventerreinen.",
       "searchOnMap": "Zoeken op de kaart",
+      "exactPositionsOnly": "Deze kaart toont alleen panden waarvan de exacte locatie openbaar is.",
       "regionsLabel": "Panden filteren per regio",
       "ariaLabel": "Interactieve vastgoedkaart",
       "allBelgium": "Heel België",

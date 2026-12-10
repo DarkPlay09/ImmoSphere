@@ -859,6 +859,7 @@
       "title": "Explore properties around you",
       "description": "Filter properties by proximity to Belgian train stations, schools and business districts.",
       "searchOnMap": "Search on the map",
+      "exactPositionsOnly": "This map only shows properties whose exact location is public.",
       "regionsLabel": "Filter properties by region",
       "ariaLabel": "Interactive property map",
       "allBelgium": "All Belgium",

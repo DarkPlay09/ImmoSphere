@@ -863,6 +863,7 @@
       "title": "Explorez les biens autour de vous",
       "description": "Filtrez géographiquement par proximité des gares, écoles et zones d'activité belges.",
       "searchOnMap": "Rechercher sur la carte",
+      "exactPositionsOnly": "Seuls les biens dont la position exacte est publique sont affichés sur cette carte.",
       "regionsLabel": "Filtrer les biens par région",
       "ariaLabel": "Carte interactive des biens immobiliers",
       "allBelgium": "Toute la Belgique",

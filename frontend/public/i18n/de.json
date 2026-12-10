@@ -859,6 +859,7 @@
       "title": "Entdecken Sie Immobilien in Ihrer Nähe",
       "description": "Filtern Sie Immobilien nach der Nähe zu belgischen Bahnhöfen, Schulen und Gewerbegebieten.",
       "searchOnMap": "Auf der Karte suchen",
+      "exactPositionsOnly": "Auf dieser Karte werden nur Immobilien mit öffentlich sichtbarem genauem Standort angezeigt.",
       "regionsLabel": "Immobilien nach Region filtern",
       "ariaLabel": "Interaktive Immobilienkarte",
       "allBelgium": "Ganz Belgien",
