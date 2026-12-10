@@ -95,14 +95,9 @@
               [advertiser]="property.advertiser ?? null"
             />
 
-            <button
-              type="button"
-              class="home-map__view-property"
-              disabled
-              [title]="'home.map.detailsUnavailable' | translate"
-            >
+            <a class="home-map__view-property" [routerLink]="['/properties', property.id]">
               {{ 'home.map.viewProperty' | translate }}
-            </button>
+            </a>
           </div>
         </article>
       }

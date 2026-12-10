@@ -235,16 +235,12 @@
     gap: 4px;
     align-self: flex-start;
 
-    padding: 0;
-    border: 0;
-    background: transparent;
     color: #6c2d6b;
-
     font: 700 11px/16px Manrope, Inter, sans-serif;
+    text-decoration: none;
 
-    &:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
+    &:hover {
+      text-decoration: underline;
     }
   }
 
@@ -268,7 +264,8 @@
     }
   }
 
-  button:focus-visible {
+  button:focus-visible,
+  &__view-property:focus-visible {
     outline: 2px solid #521453;
     outline-offset: 3px;
   }

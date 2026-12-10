@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 
 import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -38,7 +39,13 @@ type RegionFilter = BelgiumRegion | 'all';
 
   standalone: true,
 
-  imports: [TranslatePipe, PropertyMapComponent, PebBadgeComponent, PropertyAdvertiserComponent],
+  imports: [
+    TranslatePipe,
+    RouterLink,
+    PropertyMapComponent,
+    PebBadgeComponent,
+    PropertyAdvertiserComponent,
+  ],
 
   templateUrl: './home-map-section.component.html',
 
