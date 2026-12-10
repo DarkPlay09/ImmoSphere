@@ -3565,6 +3565,18 @@
       "retry": "Réessayer"
     }
   },
+  "propertyMap": {
+    "legendTitle": "Légende",
+    "exact": "Position exacte",
+    "confidential": "Adresse confidentielle",
+    "approximate": "Position approximative",
+    "legend": "Marqueur plein : position exacte · 🔒 : adresse confidentielle · ≈ : position approximative"
+  },
+  "propertyAdvertiser": {
+    "private": "Particulier",
+    "agency": "Agence immobilière",
+    "unknown": "Annonceur non renseigné"
+  },
   "admin": {
     "navigation": {
       "overview": "Vue d'ensemble",
@@ -4214,5 +4226,17 @@
     "publishedOn": "Version publiée le {{date}}",
     "notPublished": "Les conditions d’utilisation ne sont pas encore publiées.",
     "loadFailed": "Impossible de charger les conditions d’utilisation pour le moment."
+  },
+  "propertySearchFeatures": {
+    "bedrooms": "{{count}} ch.",
+    "bathrooms": "{{count}} sdb.",
+    "area": "{{count}} m²",
+    "garage": "Garage",
+    "parking": "Parking",
+    "garden": "Jardin",
+    "terrace": "Terrasse",
+    "balcony": "Balcon",
+    "elevator": "Ascenseur",
+    "pool": "Piscine"
   }
 }

@@ -223,6 +223,8 @@
             >
               <app-property-search-card
                 [property]="property"
+                [advertiser]="advertisers().get(property.id) ?? null"
+                [searchQuery]="appliedSearchQuery()"
                 [selected]="property.id === selectedPropertyId()"
                 (detailsRequested)="onDetailsRequested($event)"
               />
@@ -268,14 +270,6 @@
             (propertySelected)="selectPropertyFromMap($event)"
           />
 
-          <div class="search-results__location-note">
-            <span class="material-symbols-outlined" aria-hidden="true">
-              info
-            </span>
-
-            Positions indicatives par commune
-          </div>
-
           @if (!loading() && !error()) {
 
             @if (selectedMapProperty(); as property) {
@@ -317,6 +311,11 @@
                     }
                   </p>
 
+                  <app-property-advertiser
+                    class="search-results__preview-advertiser"
+                    [advertiser]="advertisers().get(property.id) ?? null"
+                  />
+
                   <a
                     class="search-results__preview-link"
                     [href]="'#property-result-' + property.id"
@@ -351,6 +350,51 @@
             }
           }
 
+        </div>
+
+        <div
+          class="search-results__location-note"
+          role="note"
+          [attr.aria-label]="'propertyMap.legendTitle' | translate"
+        >
+          <p class="search-results__location-note-title">
+            {{ 'propertyMap.legendTitle' | translate }}
+          </p>
+
+          <div class="search-results__location-note-items">
+            <div class="search-results__location-note-item">
+              <span class="search-results__location-badge search-results__location-badge--exact" aria-hidden="true">
+                €
+              </span>
+
+              <span>
+                {{ 'propertyMap.exact' | translate }}
+              </span>
+            </div>
+
+            <div class="search-results__location-note-item">
+              <span class="search-results__location-badge search-results__location-badge--confidential" aria-hidden="true">
+                <span class="material-symbols-outlined">
+                  lock
+                </span>
+                €
+              </span>
+
+              <span>
+                {{ 'propertyMap.confidential' | translate }}
+              </span>
+            </div>
+
+            <div class="search-results__location-note-item">
+              <span class="search-results__location-badge search-results__location-badge--approximate" aria-hidden="true">
+                ≈ €
+              </span>
+
+              <span>
+                {{ 'propertyMap.approximate' | translate }}
+              </span>
+            </div>
+          </div>
         </div>
 
         <a

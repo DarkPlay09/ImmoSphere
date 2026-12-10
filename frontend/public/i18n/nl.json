@@ -3561,6 +3561,18 @@
       "retry": "Opnieuw proberen"
     }
   },
+  "propertyMap": {
+    "legendTitle": "Legenda",
+    "exact": "Exacte locatie",
+    "confidential": "Vertrouwelijk adres",
+    "approximate": "Geschatte locatie",
+    "legend": "Volle markering: exacte locatie · 🔒: vertrouwelijk adres · ≈: geschatte locatie"
+  },
+  "propertyAdvertiser": {
+    "private": "Particuliere aanbieder",
+    "agency": "Vastgoedkantoor",
+    "unknown": "Aanbieder niet opgegeven"
+  },
   "admin": {
     "navigation": {
       "overview": "Overzicht",
@@ -4210,5 +4222,17 @@
     "publishedOn": "Versie gepubliceerd op {{date}}",
     "notPublished": "De gebruiksvoorwaarden zijn nog niet gepubliceerd.",
     "loadFailed": "De gebruiksvoorwaarden kunnen momenteel niet worden geladen."
+  },
+  "propertySearchFeatures": {
+    "bedrooms": "{{count}} slpk.",
+    "bathrooms": "{{count}} badk.",
+    "area": "{{count}} m²",
+    "garage": "Garage",
+    "parking": "Parkeerplaats",
+    "garden": "Tuin",
+    "terrace": "Terras",
+    "balcony": "Balkon",
+    "elevator": "Lift",
+    "pool": "Zwembad"
   }
 }

@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PropertySearchCardComponent } from './property-search-card';
 import { PropertyFavoriteButtonComponent } from '../property-favorite-button/property-favorite-button.component';
 import { PropertySearchResult } from '../../models/property-search-result.model';
+import { provideTranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-property-favorite-button',
@@ -41,7 +42,7 @@ describe('PropertySearchCardComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PropertySearchCardComponent],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideTranslateService()],
     })
       .overrideComponent(PropertySearchCardComponent, {
         remove: {
@@ -89,5 +90,105 @@ describe('PropertySearchCardComponent', () => {
     component.openDetails();
 
     expect(emit).toHaveBeenCalledWith(property.id);
+  });
+
+  // ==========================================
+  // IDENTIFICATION DE L'ANNONCEUR
+  // ==========================================
+
+  it('affiche le véritable nom de l’agence', () => {
+    fixture.componentRef.setInput('advertiser', {
+      kind: 'agency',
+
+      name: 'Agence Test',
+
+      agencyId: 12,
+    });
+
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    const advertiser = element.querySelector('.property-advertiser');
+
+    expect(advertiser?.getAttribute('data-kind')).toBe('agency');
+
+    expect(advertiser?.textContent).toContain('Agence Test');
+  });
+
+  it('affiche un vendeur particulier', () => {
+    fixture.componentRef.setInput('advertiser', {
+      kind: 'private',
+
+      name: 'Vendeur Test',
+
+      agencyId: null,
+    });
+
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('.property-advertiser')?.getAttribute('data-kind')).toBe(
+      'private',
+    );
+  });
+
+  it('ne suppose pas que le vendeur est un particulier', () => {
+    fixture.componentRef.setInput(
+      'advertiser',
+
+      null,
+    );
+
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('.property-advertiser')?.getAttribute('data-kind')).toBe(
+      'unknown',
+    );
+  });
+
+  // ==========================================
+  // CARACTÉRISTIQUES PERSONNALISÉES
+  // ==========================================
+
+  it('adapte les caractéristiques aux filtres appliqués', () => {
+    fixture.componentRef.setInput('searchQuery', {
+      jardin: true,
+
+      garage: true,
+    });
+
+    fixture.detectChanges();
+
+    expect(component.features().map((feature) => feature.id)).toEqual([
+      'garage',
+      'garden',
+      'bedrooms',
+    ]);
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelectorAll('.search-card__feature--highlighted')).toHaveLength(2);
+  });
+
+  it('restaure les caractéristiques après suppression des filtres', () => {
+    fixture.componentRef.setInput('searchQuery', {
+      jardin: true,
+    });
+
+    fixture.detectChanges();
+
+    fixture.componentRef.setInput('searchQuery', {});
+
+    fixture.detectChanges();
+
+    expect(component.features().map((feature) => feature.id)).toEqual([
+      'bedrooms',
+      'bathrooms',
+      'area',
+    ]);
   });
 });

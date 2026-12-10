@@ -1,5 +1,6 @@
 import type { Property360View } from '../../../shared/properties/models/property-360-view.model';
 import type { CommercialStatus } from '../../../shared/properties/models/commercial-status.model';
+import type { PropertyPosition } from '../../../shared/properties/models/property-position.model';
 
 export interface BienDetailResponseDto {
   id: number;
@@ -15,6 +16,7 @@ export interface BienDetailResponseDto {
   rue: string | null;
   numero: number | null;
   boite: string | null;
+  position?: PropertyPosition | null;
 
   emailContact: string | null;
   telephoneContact: string | null;

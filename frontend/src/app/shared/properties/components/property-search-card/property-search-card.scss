@@ -219,14 +219,18 @@
   // CARACTÉRISTIQUES
   &__features {
     display: flex;
-    align-items: center;
+
     flex-wrap: wrap;
-    gap: 4px 12px;
+
+    align-items: center;
+
+    gap: 4px 6px;
 
     margin-top: 4px;
-    padding: 6px 10px;
+    padding: 5px 6px;
 
     border-radius: 8px;
+
     background: #f7f5fa;
 
     font-size: 11px;
@@ -236,22 +240,39 @@
 
   &__feature {
     display: inline-flex;
+
     align-items: center;
-    gap: 6px;
+
+    gap: 5px;
+
+    padding: 3px 6px;
+
+    border-radius: 5px;
+
+    color: #4f434c;
+
     white-space: nowrap;
 
     .material-symbols-outlined {
+      flex-shrink: 0;
+
+      color: #81737d;
+
       font-size: 14px;
-      color: $muted;
+      line-height: 1;
     }
 
-    &--extra {
-      color: $muted;
-    }
-  }
+    &--highlighted {
+      background: #efe2f1;
 
-  &__dot {
-    color: #d3c2cd;
+      color: #521453;
+
+      font-weight: 700;
+
+      .material-symbols-outlined {
+        color: #521453;
+      }
+    }
   }
 
   // PRIX ET VENDEUR
@@ -294,21 +315,11 @@
   }
 
   &__advertiser {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+    display: block;
+
     min-width: 0;
 
-    color: $muted;
-    font-size: 10px;
-    font-weight: 600;
-    line-height: 15px;
-
-    span:last-child {
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
+    flex: 1;
   }
 
   &__avatar {

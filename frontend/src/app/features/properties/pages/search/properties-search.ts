@@ -11,7 +11,7 @@ import {
 
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Subscription, switchMap } from 'rxjs';
+import { Subscription, switchMap, from, mergeMap, map, catchError, of } from 'rxjs';
 
 import { PropertySearchCardComponent } from '../../../../shared/properties/components/property-search-card/property-search-card';
 import { PebBadgeComponent } from '../../../../shared/properties/components/peb-badge/peb-badge.component';
@@ -38,17 +38,24 @@ import { MOCK_PROPERTIES } from '../../../../shared/properties/data/properties.m
 
 import { PropertySearchQuery } from '../../../../shared/properties/models/property-search-api.model';
 
+import { PropertyMapItem } from '../../../../shared/notaries/models/property-map-tiem.model';
+
+import { mapPropertyToMarker } from '../../../../shared/properties/mappers/property-map.mapper';
+
+import { TranslatePipe } from '@ngx-translate/core';
+
+import { PropertyDetailApiService } from '../../data-access/property-detail-api.service';
+
+import { PropertyAdvertiserComponent } from '../../../../shared/properties/components/property-advertiser/property-advertiser.component';
+
+import { mapPropertyAdvertiser } from '../../../../shared/properties/mappers/property-advertiser.mapper';
+
+import type { PropertyAdvertiser } from '../../../../shared/properties/models/property-advertiser.model';
+
 import {
   PropertySearchOption,
   PropertySearchOptionsResponse,
 } from '../../../../shared/properties/models/property-search-options.model';
-
-import {
-  PropertyMapItem,
-  PropertyMapKind,
-} from '../../../../shared/notaries/models/property-map-tiem.model';
-
-import { getMapCityCenter, normalizeCity } from '../../../home/data-access/map-city-centers';
 
 type SearchSort = NonNullable<PropertySearchQuery['tri']>;
 
@@ -56,12 +63,14 @@ type SearchSort = NonNullable<PropertySearchQuery['tri']>;
   selector: 'app-properties-search',
   standalone: true,
   imports: [
+    TranslatePipe,
     PropertySearchCardComponent,
     PebBadgeComponent,
     PropertySearchAdvancedFiltersComponent,
     PropertySearchResultsToolbarComponent,
     PropertySearchActiveFiltersComponent,
     PropertyMapComponent,
+    PropertyAdvertiserComponent,
   ],
   templateUrl: './properties-search.html',
   styleUrl: './properties-search.scss',
@@ -83,8 +92,16 @@ export class PropertiesSearchComponent implements OnInit {
 
   private readonly pageSize = 12;
 
+  private readonly propertyDetailApi = inject(PropertyDetailApiService);
+
   readonly results = signal<PropertySearchResult[]>([]);
   readonly total = signal(0);
+
+  // ==========================================
+  // CRITÈRES EFFECTIVEMENT APPLIQUÉS
+  // ==========================================
+
+  readonly appliedSearchQuery = signal<Readonly<PropertySearchQuery>>({});
 
   readonly selectedSort = signal<SearchSort>('id-desc');
   readonly currentPage = signal(1);
@@ -145,66 +162,51 @@ export class PropertiesSearchComponent implements OnInit {
   readonly selectedAscenseur = signal(false);
   readonly selectedPiscine = signal(false);
 
-  readonly advancedFilterCount = computed(() => [
-    this.selectedProvinceId() !== null,
-    this.selectedEtatId() !== null,
-    this.selectedDebitInternetMinMbps() !== null,
-    this.selectedGarage(),
-    this.selectedParking(),
-    this.selectedJardin(),
-    this.selectedTerrasse(),
-    this.selectedBalcon(),
-    this.selectedAscenseur(),
-    this.selectedPiscine(),
-  ].filter(Boolean).length);
+  readonly advancedFilterCount = computed(
+    () =>
+      [
+        this.selectedProvinceId() !== null,
+        this.selectedEtatId() !== null,
+        this.selectedDebitInternetMinMbps() !== null,
+        this.selectedGarage(),
+        this.selectedParking(),
+        this.selectedJardin(),
+        this.selectedTerrasse(),
+        this.selectedBalcon(),
+        this.selectedAscenseur(),
+        this.selectedPiscine(),
+      ].filter(Boolean).length,
+  );
 
-  readonly mapProperties = computed<readonly PropertyMapItem[]>(() => {
-    const occurrences = new Map<string, number>();
+  // ==========================================
+  // IDENTIFICATION DES ANNONCEURS
+  // ==========================================
 
-    return this.results().flatMap((property): PropertyMapItem[] => {
-      const location = getMapCityCenter(property.city);
+  private advertiserRequest?: Subscription;
 
-      if (!location) {
-        return [];
-      }
+  readonly advertisers = signal<ReadonlyMap<number, PropertyAdvertiser>>(new Map());
 
-      const cityKey = normalizeCity(property.city);
-      const occurrence = occurrences.get(cityKey) ?? 0;
+  // ==========================================
+  // MARQUEURS DES RÉSULTATS DE RECHERCHE
+  // ==========================================
 
-      occurrences.set(cityKey, occurrence + 1);
+  readonly mapProperties = computed<readonly PropertyMapItem[]>(() =>
+    this.results().flatMap((property) => {
+      const marker = mapPropertyToMarker(
+        property,
 
-      const angle = occurrence * 2.39996;
-
-      const radius = occurrence === 0 ? 0 : 0.006 * Math.sqrt(occurrence);
-
-      const title = property.title.toLowerCase();
-
-      let kind: PropertyMapKind = 'apartment';
-
-      if (title.includes('penthouse')) {
-        kind = 'penthouse';
-      } else if (title.includes('villa')) {
-        kind = 'villa';
-      } else if (title.includes('maison')) {
-        kind = 'house';
-      }
-
-      return [
         {
-          id: property.id,
-          price: property.price,
-          city: property.city,
-          postalCode: property.postalCode,
-          region: location.region,
-          latitude: location.latitude + Math.sin(angle) * radius,
-          longitude: location.longitude + Math.cos(angle) * radius,
-          kind,
-          imageUrl: property.imageUrl,
-          peb: property.peb,
+          province: property.province,
+
+          addressConfidential: property.addressConfidential,
+
+          position: property.position,
         },
-      ];
-    });
-  });
+      );
+
+      return marker ? [marker] : [];
+    }),
+  );
 
   readonly selectedMapProperty = computed<PropertySearchResult | null>(() => {
     const selectedId = this.selectedPropertyId();
@@ -235,7 +237,9 @@ export class PropertiesSearchComponent implements OnInit {
       this.selectedProvinceId.set(this.readId(params.get('provinceId')));
 
       this.selectedEtatId.set(this.readId(params.get('etatId')));
-      this.selectedDebitInternetMinMbps.set(this.readNumber(params.get('debitInternetMinMbps')) ?? null);
+      this.selectedDebitInternetMinMbps.set(
+        this.readNumber(params.get('debitInternetMinMbps')) ?? null,
+      );
 
       this.selectedGarage.set(params.get('garage') === 'true');
 
@@ -432,7 +436,12 @@ export class PropertiesSearchComponent implements OnInit {
   loadResults(): void {
     this.currentRequest?.unsubscribe();
 
+    this.advertiserRequest?.unsubscribe();
+
+    this.advertisers.set(new Map());
+
     this.loading.set(true);
+
     this.error.set(null);
 
     this.currentRequest = this.optionsService
@@ -441,12 +450,21 @@ export class PropertiesSearchComponent implements OnInit {
         switchMap((options) => {
           this.filterOptions.set(options);
 
-          return this.searchService.search(this.buildSearchQuery(options));
+          const query = this.buildSearchQuery(options);
+
+          return this.searchService.search(query).pipe(
+            map((response) => ({
+              response,
+
+              query,
+            })),
+          );
         }),
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe({
-        next: (response) => {
+        next: ({ response, query }) => {
+          this.appliedSearchQuery.set(query);
           this.results.set(response.biens.map(mapPropertySearchResult));
 
           this.total.set(response.total);
@@ -457,6 +475,7 @@ export class PropertiesSearchComponent implements OnInit {
           this.selectedPropertyId.set(this.mapProperties()[0]?.id ?? null);
 
           this.loading.set(false);
+          this.loadAdvertisers(this.results());
         },
 
         error: (error) => {
@@ -466,6 +485,7 @@ export class PropertiesSearchComponent implements OnInit {
           this.total.set(0);
           this.totalPages.set(0);
           this.selectedPropertyId.set(null);
+          this.appliedSearchQuery.set({});
           this.error.set('Impossible de charger les biens immobiliers. Veuillez réessayer.');
 
           this.loading.set(false);
@@ -482,18 +502,20 @@ export class PropertiesSearchComponent implements OnInit {
     }
 
     const filters = this.advancedFilters?.getFilters();
-    const advancedParams: Params = filters ? {
-      provinceId: filters.provinceId,
-      etatId: filters.etatId,
-      debitInternetMinMbps: filters.debitInternetMinMbps,
-      garage: filters.garage ? 'true' : null,
-      parking: filters.parking ? 'true' : null,
-      jardin: filters.jardin ? 'true' : null,
-      terrasse: filters.terrasse ? 'true' : null,
-      balcon: filters.balcon ? 'true' : null,
-      ascenseur: filters.ascenseur ? 'true' : null,
-      piscine: filters.piscine ? 'true' : null,
-    } : {};
+    const advancedParams: Params = filters
+      ? {
+          provinceId: filters.provinceId,
+          etatId: filters.etatId,
+          debitInternetMinMbps: filters.debitInternetMinMbps,
+          garage: filters.garage ? 'true' : null,
+          parking: filters.parking ? 'true' : null,
+          jardin: filters.jardin ? 'true' : null,
+          terrasse: filters.terrasse ? 'true' : null,
+          balcon: filters.balcon ? 'true' : null,
+          ascenseur: filters.ascenseur ? 'true' : null,
+          piscine: filters.piscine ? 'true' : null,
+        }
+      : {};
 
     void this.router.navigate([], {
       relativeTo: this.route,
@@ -558,5 +580,55 @@ export class PropertiesSearchComponent implements OnInit {
 
   setViewMode(mode: 'list' | 'grid'): void {
     this.viewMode.set(mode);
+  }
+
+  // ==========================================
+  // CHARGEMENT DES ANNONCEURS
+  // ==========================================
+
+  private loadAdvertisers(properties: readonly PropertySearchResult[]): void {
+    this.advertiserRequest?.unsubscribe();
+
+    this.advertisers.set(new Map());
+
+    this.advertiserRequest = from(properties)
+      .pipe(
+        mergeMap(
+          (property) =>
+            this.propertyDetailApi.getById(property.id).pipe(
+              map((detail) => ({
+                propertyId: property.id,
+
+                advertiser:
+                  detail.id === property.id ? mapPropertyAdvertiser(detail.vendeur) : null,
+              })),
+
+              catchError(() =>
+                of({
+                  propertyId: property.id,
+
+                  advertiser: null,
+                }),
+              ),
+            ),
+
+          4,
+        ),
+
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(({ propertyId, advertiser }) => {
+        if (!advertiser) {
+          return;
+        }
+
+        this.advertisers.update((current) => {
+          const next = new Map(current);
+
+          next.set(propertyId, advertiser);
+
+          return next;
+        });
+      });
   }
 }
