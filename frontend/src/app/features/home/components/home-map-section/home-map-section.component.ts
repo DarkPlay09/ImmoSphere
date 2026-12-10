@@ -127,6 +127,7 @@ export class HomeMapSectionComponent {
                       ? {
                           ...marker,
 
+                          imageUrl: (validDetail && detail.images[0]?.url) || marker.imageUrl,
                           advertiser: validDetail ? mapPropertyAdvertiser(detail.vendeur) : null,
                         }
                       : null,
