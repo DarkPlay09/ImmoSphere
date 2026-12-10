@@ -7,6 +7,12 @@ public class DemandeCreationAgenceEntity
     public string Nom { get; set; } = string.Empty;
     public string? Description { get; set; }
 
+    // Colonnes additives nécessaires à l'examen des demandes par l'administrateur (UC 39).
+    public DateTime? DateDemandeUtc { get; set; }
+    public string? Localite { get; set; }
+    public string? CodePostal { get; set; }
+    public string? NumeroBce { get; set; }
+
     // Relations EF Core (choix à vérifier contre le MLD Looping)
     public int? UtilisateurId { get; set; }
     public UtilisateurEntity? Utilisateur { get; set; }

@@ -289,6 +289,10 @@ builder.Services.AddScoped<IVerificationSuspensionRepository, VerificationSuspen
 builder.Services.AddScoped<IModerationUtilisateursRepository, ModerationUtilisateursRepository>();
 builder.Services.AddScoped<IModerationAnnoncesRepository, ModerationAnnoncesRepository>();
 builder.Services.AddScoped<IModerationAvisRepository, ModerationAvisRepository>();
+builder.Services.AddScoped<IDemandesProRepository, DemandesProRepository>();
+builder.Services.AddScoped<IFaqAdminRepository, FaqAdminRepository>();
+builder.Services.AddScoped<IConditionsUtilisationRepository, ConditionsUtilisationRepository>();
+builder.Services.AddScoped<ITableauDeBordAdminRepository, TableauDeBordAdminRepository>();
 
 // ==========================================
 // Inscription des services
@@ -342,6 +346,11 @@ builder.Services.AddScoped<INotificationModerationService, NotificationModeratio
 builder.Services.AddScoped<IModerationUtilisateursService, ModerationUtilisateursService>();
 builder.Services.AddScoped<IModerationAnnoncesService, ModerationAnnoncesService>();
 builder.Services.AddScoped<IModerationAvisService, ModerationAvisService>();
+builder.Services.AddScoped<IDemandesProService, DemandesProService>();
+builder.Services.AddScoped<INotificationDemandesProService, NotificationDemandesProService>();
+builder.Services.AddScoped<IFaqAdminService, FaqAdminService>();
+builder.Services.AddScoped<IConditionsUtilisationService, ConditionsUtilisationService>();
+builder.Services.AddScoped<ITableauDeBordAdminService, TableauDeBordAdminService>();
 
 // ==========================================
 // CONSTRUCTION DE L'APPLICATION
@@ -426,6 +435,7 @@ await using (var scope = app.Services.CreateAsyncScope())
     {
         await DatabaseSeeder.SeedAsync(db);
         app.Logger.LogInformation("Données immobilières de démonstration initialisées.");
+        await ConditionsUtilisationSeeder.SeedAsync(db);
 
         // Avis de démonstration (UC9) : jamais hors Development.
         if (app.Environment.IsDevelopment())
@@ -434,6 +444,7 @@ await using (var scope = app.Services.CreateAsyncScope())
             await VenteSeeder.SeedDemoVentesAsync(db);
             await RendezVousSeeder.SeedDemoRendezVousAsync(db);
             await ModerationSeeder.SeedDemoModerationAsync(db);
+            await DemandesProSeeder.SeedDemoDemandesProAsync(db);
         }
     }
 }

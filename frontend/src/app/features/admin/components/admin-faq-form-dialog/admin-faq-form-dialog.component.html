@@ -1,0 +1,93 @@
+<app-modal
+  [open]="true"
+  size="lg"
+  [fullscreenOnMobile]="true"
+  [titleKey]="titleKey()"
+  descriptionKey="admin.faq.form.description"
+  [closeDisabled]="submitting()"
+  (closeRequested)="requestClose()"
+>
+  <form id="admin-faq-form" class="faq-form" novalidate (submit)="onSubmit($event)">
+    <div class="faq-form__field">
+      <label for="admin-faq-form-category">{{ 'admin.faq.form.category' | translate }}</label>
+      <select
+        id="admin-faq-form-category"
+        data-modal-initial-focus
+        [value]="value().categorie"
+        (change)="onCategoryChange($event)"
+      >
+        <option value="">{{ 'faq.otherCategory' | translate }}</option>
+        @for (code of categories(); track code) {
+          <option [value]="code">{{ categoryKey(code) | translate }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="faq-form__tabs" role="tablist" [attr.aria-label]="'admin.content.languagesLabel' | translate">
+      @for (language of languages; track language) {
+        <button
+          type="button"
+          role="tab"
+          class="faq-form__tab"
+          [id]="'admin-faq-tab-' + language"
+          [class.faq-form__tab--active]="activeLanguage() === language"
+          [attr.aria-selected]="activeLanguage() === language"
+          aria-controls="admin-faq-panel"
+          (click)="selectLanguage(language)"
+        >
+          {{ 'admin.content.languages.' + language | translate }}
+          @if (language === 'fr') {
+            <span aria-hidden="true">*</span>
+          }
+          @if (isFilled(language)) {
+            <span class="faq-form__filled">{{ 'admin.content.filled' | translate }}</span>
+          }
+        </button>
+      }
+    </div>
+
+    <div
+      id="admin-faq-panel"
+      class="faq-form__panel"
+      role="tabpanel"
+      [attr.aria-labelledby]="'admin-faq-tab-' + activeLanguage()"
+    >
+      <p class="faq-form__hint">
+        {{ hintKey() | translate }}
+      </p>
+      <div class="faq-form__field">
+        <label for="admin-faq-form-question">{{ 'admin.faq.form.question' | translate }}</label>
+        <input
+          id="admin-faq-form-question"
+          type="text"
+          [maxLength]="questionMaxLength"
+          [value]="activeTexts().question"
+          (input)="onTextInput('question', $event)"
+        />
+      </div>
+      <div class="faq-form__field">
+        <label for="admin-faq-form-answer">{{ 'admin.faq.form.answer' | translate }}</label>
+        <textarea
+          id="admin-faq-form-answer"
+          rows="6"
+          [maxLength]="answerMaxLength"
+          [value]="activeTexts().reponse"
+          (input)="onTextInput('reponse', $event)"
+        ></textarea>
+      </div>
+    </div>
+
+    @if (errorKey(); as key) {
+      <app-alert [titleKey]="key" tone="danger" role="alert" />
+    }
+  </form>
+
+  <div modalFooter class="faq-form__footer">
+    <button type="button" class="faq-form__btn faq-form__btn--ghost" [disabled]="submitting()" (click)="requestClose()">
+      {{ 'admin.actions.cancel' | translate }}
+    </button>
+    <button type="submit" form="admin-faq-form" class="faq-form__btn faq-form__btn--primary" [disabled]="submitting()">
+      {{ submitLabelKey() | translate }}
+    </button>
+  </div>
+</app-modal>

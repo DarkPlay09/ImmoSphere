@@ -724,6 +724,84 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.DecisionDemandeProEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_decision_demande_pro");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AdminId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_admin");
+
+                    b.Property<string>("CodePostal")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)")
+                        .HasColumnName("code_postal");
+
+                    b.Property<DateTime>("DateDecisionUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_decision_utc");
+
+                    b.Property<DateTime?>("DateDemandeUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_demande_utc");
+
+                    b.Property<int?>("DemandeurId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_demandeur");
+
+                    b.Property<string>("EntiteNom")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)")
+                        .HasColumnName("entite_nom");
+
+                    b.Property<string>("Localite")
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)")
+                        .HasColumnName("localite");
+
+                    b.Property<string>("Motif")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)")
+                        .HasColumnName("motif");
+
+                    b.Property<string>("Reference")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("reference");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("statut");
+
+                    b.Property<string>("TypeDemande")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("type_demande");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdminId");
+
+                    b.HasIndex("DemandeurId");
+
+                    b.HasIndex("Statut", "DateDecisionUtc");
+
+                    b.HasIndex("TypeDemande", "Reference")
+                        .IsUnique();
+
+                    b.ToTable("decision_demande_pro", (string)null);
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.DecisionModerationAvisEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -832,11 +910,23 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("CodePostal")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("DateDemandeUtc")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Localite")
                         .HasColumnType("text");
 
                     b.Property<string>("Nom")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroBce")
                         .HasColumnType("text");
 
                     b.Property<int?>("UtilisateurId")
@@ -1277,6 +1367,59 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("informations_annexes", (string)null);
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.JustificatifDemandeProEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_justificatif_demande_pro");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<byte[]>("Contenu")
+                        .IsRequired()
+                        .HasColumnType("bytea")
+                        .HasColumnName("contenu");
+
+                    b.Property<DateTime>("DateDepotUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_depot_utc");
+
+                    b.Property<string>("NomFichier")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnName("nom_fichier");
+
+                    b.Property<string>("Reference")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("reference");
+
+                    b.Property<long>("Taille")
+                        .HasColumnType("bigint")
+                        .HasColumnName("taille");
+
+                    b.Property<string>("TypeContenu")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("type_contenu");
+
+                    b.Property<string>("TypeDemande")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("type_demande");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TypeDemande", "Reference");
+
+                    b.ToTable("justificatif_demande_pro", (string)null);
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.NotaryAssociationEntity", b =>
@@ -2074,6 +2217,27 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.ToTable("suspension_utilisateur", (string)null);
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.TraductionConditionsUtilisationEntity", b =>
+                {
+                    b.Property<int>("VersionId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_version_conditions_utilisation");
+
+                    b.Property<string>("CodeLangue")
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)")
+                        .HasColumnName("code_langue");
+
+                    b.Property<string>("Contenu")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("contenu");
+
+                    b.HasKey("VersionId", "CodeLangue");
+
+                    b.ToTable("traduction_conditions_utilisation", (string)null);
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.TypeBienEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -2249,6 +2413,46 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.HasIndex("VendeurId");
 
                     b.ToTable("vente", (string)null);
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.VersionConditionsUtilisationEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("id_version_conditions_utilisation");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AuteurId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_auteur");
+
+                    b.Property<DateTime>("DateCreationUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_creation_utc");
+
+                    b.Property<DateTime>("DateModificationUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_modification_utc");
+
+                    b.Property<DateTime?>("DatePublicationUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_publication_utc");
+
+                    b.Property<int?>("PublieParId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_publie_par");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuteurId");
+
+                    b.HasIndex("DatePublicationUtc");
+
+                    b.HasIndex("PublieParId");
+
+                    b.ToTable("version_conditions_utilisation", (string)null);
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.Vue360Entity", b =>
@@ -2600,6 +2804,23 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Bien");
 
                     b.Navigation("InformationAnnexe");
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.DecisionDemandeProEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Admin")
+                        .WithMany()
+                        .HasForeignKey("AdminId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Demandeur")
+                        .WithMany()
+                        .HasForeignKey("DemandeurId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Admin");
+
+                    b.Navigation("Demandeur");
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.DecisionModerationAvisEntity", b =>
@@ -3023,6 +3244,17 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Utilisateur");
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.TraductionConditionsUtilisationEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.VersionConditionsUtilisationEntity", "Version")
+                        .WithMany("Traductions")
+                        .HasForeignKey("VersionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Version");
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", b =>
                 {
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.AgenceEntity", "Agence")
@@ -3070,6 +3302,23 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Bien");
 
                     b.Navigation("Vendeur");
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.VersionConditionsUtilisationEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Auteur")
+                        .WithMany()
+                        .HasForeignKey("AuteurId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "PubliePar")
+                        .WithMany()
+                        .HasForeignKey("PublieParId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Auteur");
+
+                    b.Navigation("PubliePar");
                 });
 
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.Vue360Entity", b =>
@@ -3286,6 +3535,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("RendezVousProposes");
 
                     b.Navigation("Souscriptions");
+                });
+
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.VersionConditionsUtilisationEntity", b =>
+                {
+                    b.Navigation("Traductions");
                 });
 #pragma warning restore 612, 618
         }
