@@ -3561,6 +3561,18 @@
       "retry": "Try again"
     }
   },
+  "propertyMap": {
+    "legendTitle": "Legend",
+    "exact": "Exact location",
+    "confidential": "Confidential address",
+    "approximate": "Approximate location",
+    "legend": "Solid marker: exact location · 🔒: confidential address · ≈: approximate location"
+  },
+  "propertyAdvertiser": {
+    "private": "Private advertiser",
+    "agency": "Real estate agency",
+    "unknown": "Advertiser not specified"
+  },
   "admin": {
     "navigation": {
       "overview": "Overview",
@@ -3982,16 +3994,16 @@
       }
     }
   },
-  "propertyMap": {
-    "legendTitle": "Legend",
-    "exact": "Exact location",
-    "confidential": "Confidential address",
-    "approximate": "Approximate location",
-    "legend": "Solid marker: exact location · 🔒: confidential address · ≈: approximate location"
-  },
-  "propertyAdvertiser": {
-    "private": "Private advertiser",
-    "agency": "Real estate agency",
-    "unknown": "Advertiser not specified"
+  "propertySearchFeatures": {
+    "bedrooms": "{{count}} bed.",
+    "bathrooms": "{{count}} bath.",
+    "area": "{{count}} m²",
+    "garage": "Garage",
+    "parking": "Parking",
+    "garden": "Garden",
+    "terrace": "Terrace",
+    "balcony": "Balcony",
+    "elevator": "Lift",
+    "pool": "Swimming pool"
   }
 }

@@ -224,6 +224,7 @@
               <app-property-search-card
                 [property]="property"
                 [advertiser]="advertisers().get(property.id) ?? null"
+                [searchQuery]="appliedSearchQuery()"
                 [selected]="property.id === selectedPropertyId()"
                 (detailsRequested)="onDetailsRequested($event)"
               />
