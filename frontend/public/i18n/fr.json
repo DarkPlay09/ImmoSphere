@@ -4238,5 +4238,12 @@
     "balcony": "Balcon",
     "elevator": "Ascenseur",
     "pool": "Piscine"
+  },
+  "propertyProvinceFilter": {
+    "title": "Provinces et Bruxelles",
+    "selected": "Sélection : {{count}}",
+    "clear": "Effacer la sélection",
+    "all": "Toutes les provinces",
+    "done": "Terminé"
   }
 }

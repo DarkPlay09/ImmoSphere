@@ -1,12 +1,28 @@
-import { ChangeDetectionStrategy, Component, effect, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  HostListener,
+  effect,
+  input,
+  viewChild,
+} from '@angular/core';
 
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
+import { TranslatePipe } from '@ngx-translate/core';
+
 import { PropertySearchOptionsResponse } from '../../models/property-search-options.model';
 
+// ==========================================
+// MODÈLE DES FILTRES AVANCÉS
+// ==========================================
+
 export interface PropertySearchAdvancedFilters {
-  provinceId: number | null;
+  provinceIds: number[];
+
   etatId: number | null;
+
   debitInternetMinMbps: number | null;
 
   garage: boolean;
@@ -21,33 +37,60 @@ export interface PropertySearchAdvancedFilters {
 
 @Component({
   selector: 'app-property-search-advanced-filters',
+
   standalone: true,
 
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
 
   templateUrl: './property-search-advanced-filters.component.html',
+
   styleUrl: './property-search-advanced-filters.component.scss',
 
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PropertySearchAdvancedFiltersComponent {
+  // ==========================================
+  // OPTIONS FOURNIES PAR LE BACKEND
+  // ==========================================
+
   readonly options = input.required<PropertySearchOptionsResponse>();
 
-  readonly initialProvinceId = input<number | null>(null);
+  // ==========================================
+  // VALEURS INITIALES
+  // ==========================================
+
+  readonly initialProvinceIds = input<readonly number[]>([]);
+
   readonly initialEtatId = input<number | null>(null);
+
   readonly initialDebitInternetMinMbps = input<number | null>(null);
 
   readonly initialGarage = input(false);
+
   readonly initialJardin = input(false);
+
   readonly initialTerrasse = input(false);
 
   readonly initialParking = input(false);
+
   readonly initialBalcon = input(false);
+
   readonly initialAscenseur = input(false);
+
   readonly initialPiscine = input(false);
 
+  // ==========================================
+  // MENU DÉROULANT DES PROVINCES
+  // ==========================================
+
+  private readonly provinceMenu = viewChild<ElementRef<HTMLDetailsElement>>('provinceMenu');
+
+  // ==========================================
+  // FORMULAIRE
+  // ==========================================
+
   readonly form = new FormGroup({
-    provinceId: new FormControl('', {
+    provinceIds: new FormControl<number[]>([], {
       nonNullable: true,
     }),
 
@@ -55,7 +98,11 @@ export class PropertySearchAdvancedFiltersComponent {
       nonNullable: true,
     }),
 
-    debitInternetMinMbps: new FormControl<number | null>(null, Validators.min(0)),
+    debitInternetMinMbps: new FormControl<number | null>(
+      null,
+
+      Validators.min(0),
+    ),
 
     garage: new FormControl(false, {
       nonNullable: true,
@@ -65,37 +112,125 @@ export class PropertySearchAdvancedFiltersComponent {
       nonNullable: true,
     }),
 
-    terrasse: new FormControl(false, { nonNullable: true }),
-    parking: new FormControl(false, { nonNullable: true }),
-    balcon: new FormControl(false, { nonNullable: true }),
-    ascenseur: new FormControl(false, { nonNullable: true }),
-    piscine: new FormControl(false, { nonNullable: true }),
+    terrasse: new FormControl(false, {
+      nonNullable: true,
+    }),
+
+    parking: new FormControl(false, {
+      nonNullable: true,
+    }),
+
+    balcon: new FormControl(false, {
+      nonNullable: true,
+    }),
+
+    ascenseur: new FormControl(false, {
+      nonNullable: true,
+    }),
+
+    piscine: new FormControl(false, {
+      nonNullable: true,
+    }),
   });
 
-  constructor() {
+  // ==========================================
+  // SYNCHRONISATION DES VALEURS INITIALES
+  // ==========================================
 
+  constructor() {
     effect(() => {
       this.form.patchValue(
         {
-          provinceId: this.initialProvinceId()?.toString() ?? '',
+          provinceIds: [...this.initialProvinceIds()],
+
           etatId: this.initialEtatId()?.toString() ?? '',
+
           debitInternetMinMbps: this.initialDebitInternetMinMbps(),
 
           garage: this.initialGarage(),
+
           jardin: this.initialJardin(),
+
           terrasse: this.initialTerrasse(),
 
           parking: this.initialParking(),
+
           balcon: this.initialBalcon(),
+
           ascenseur: this.initialAscenseur(),
+
           piscine: this.initialPiscine(),
         },
+
         {
           emitEvent: false,
         },
       );
     });
   }
+
+  // ==========================================
+  // SÉLECTION DES PROVINCES
+  // ==========================================
+
+  isProvinceSelected(provinceId: number): boolean {
+    return this.form.controls.provinceIds.value.includes(provinceId);
+  }
+
+  toggleProvince(provinceId: number): void {
+    const control = this.form.controls.provinceIds;
+
+    const current = control.value;
+
+    const next = current.includes(provinceId)
+      ? current.filter((id) => id !== provinceId)
+      : [...current, provinceId];
+
+    control.setValue(next);
+
+    control.markAsDirty();
+  }
+
+  clearProvinces(): void {
+    this.form.controls.provinceIds.setValue([]);
+
+    this.form.controls.provinceIds.markAsDirty();
+  }
+
+  // ==========================================
+  // INTERACTIONS DU MENU DÉROULANT
+  // ==========================================
+
+  closeProvinceMenu(restoreFocus = false): void {
+    const menu = this.provinceMenu()?.nativeElement;
+
+    if (!menu?.open) {
+      return;
+    }
+
+    menu.open = false;
+
+    if (restoreFocus) {
+      menu.querySelector('summary')?.focus();
+    }
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const menu = this.provinceMenu()?.nativeElement;
+
+    if (!menu?.open || !(event.target instanceof Node)) {
+      return;
+    }
+
+    if (!menu.contains(event.target)) {
+      this.closeProvinceMenu();
+    }
+  }
+
+  // ==========================================
+  // RÉCUPÉRATION DES FILTRES
+  // ==========================================
 
   private parseId(value: string): number | null {
     if (!value) {
@@ -116,10 +251,16 @@ export class PropertySearchAdvancedFiltersComponent {
 
     return {
       ...values,
-      provinceId: this.parseId(values.provinceId),
+
+      provinceIds: [...values.provinceIds],
+
       etatId: this.parseId(values.etatId),
     };
   }
+
+  // ==========================================
+  // RÉINITIALISATION
+  // ==========================================
 
   resetDraft(): void {
     this.form.reset();

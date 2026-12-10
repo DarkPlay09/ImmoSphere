@@ -4234,5 +4234,12 @@
     "balcony": "Balkon",
     "elevator": "Aufzug",
     "pool": "Schwimmbad"
+  },
+  "propertyProvinceFilter": {
+    "title": "Provinzen und Brüssel",
+    "selected": "Ausgewählt: {{count}}",
+    "clear": "Auswahl löschen",
+    "all": "Alle Provinzen",
+    "done": "Fertig "
   }
 }

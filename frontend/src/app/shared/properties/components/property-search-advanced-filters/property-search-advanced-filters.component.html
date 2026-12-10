@@ -15,23 +15,90 @@
     [formGroup]="form"
   >
 
-    <div class="advanced-filters__field">
+    <fieldset class="advanced-filters__provinces">
+      <legend>
+        {{ 'propertyProvinceFilter.title' | translate }}
+      </legend>
 
-      <label for="search-province">
-        Province
-      </label>
+      <details
+        #provinceMenu
+        class="advanced-filters__province-dropdown"
+        (keydown.escape)="closeProvinceMenu(true); $event.stopPropagation()"
+      >
+        <summary class="advanced-filters__province-trigger ui-select">
+          <span class="advanced-filters__province-trigger-label">
+            @if (form.controls.provinceIds.value.length > 0) {
+              {{
+                'propertyProvinceFilter.selected'
+                  | translate: {
+                    count: form.controls.provinceIds.value.length
+                  }
+              }}
+            } @else {
+              {{ 'propertyProvinceFilter.all' | translate }}
+            }
+          </span>
 
-      <span class="advanced-filters__select ui-select">
-        <select id="search-province" formControlName="provinceId">
-          <option value="">Toutes les provinces</option>
-          @for (province of options().provinces; track province.id) {
-            <option [value]="province.id">{{ province.libelle }}</option>
-          }
-        </select>
-        <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
-      </span>
+          <img
+            class="advanced-filters__province-chevron ui-select__chevron"
+            src="icons/chevron-down.svg"
+            alt=""
+          />
+        </summary>
 
-    </div>
+        <div class="advanced-filters__province-panel">
+          <div class="advanced-filters__province-header">
+        <span class="advanced-filters__province-title">
+          {{ 'propertyProvinceFilter.title' | translate }}
+        </span>
+
+            @if (form.controls.provinceIds.value.length > 0) {
+              <button
+                class="advanced-filters__province-clear"
+                type="button"
+                (click)="clearProvinces()"
+              >
+                {{ 'propertyProvinceFilter.clear' | translate }}
+              </button>
+            }
+          </div>
+
+          <div class="advanced-filters__province-list">
+            @for (province of options().provinces; track province.id) {
+              <label
+                class="advanced-filters__province"
+                [class.advanced-filters__province--selected]="
+              isProvinceSelected(province.id)
+            "
+              >
+                <input
+                  type="checkbox"
+                  [value]="province.id"
+                  [checked]="isProvinceSelected(province.id)"
+                  (change)="toggleProvince(province.id)"
+                />
+
+                <span>{{ province.libelle }}</span>
+              </label>
+            }
+          </div>
+
+          <div class="advanced-filters__province-footer">
+            <button
+              class="advanced-filters__province-done"
+              type="button"
+              (click)="closeProvinceMenu(true)"
+            >
+              {{ 'propertyProvinceFilter.done' | translate }}
+
+              @if (form.controls.provinceIds.value.length > 0) {
+                ({{ form.controls.provinceIds.value.length }})
+              }
+            </button>
+          </div>
+        </div>
+      </details>
+    </fieldset>
 
     <div class="advanced-filters__field">
 
