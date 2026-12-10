@@ -15,14 +15,24 @@ public static class ReferentielCommunes
 
     public static PositionBien? TrouverPosition(string? codeIns, string? localite, string? codePostal)
     {
-        var commune = codeIns is not null && Index.Value.ParCodeIns.TryGetValue(codeIns, out var correspondance)
-            ? correspondance
-            : TrouverCommune(localite, codePostal);
+        var commune = TrouverCommuneParCodeIns(codeIns) ?? TrouverCommune(localite, codePostal);
 
         return commune is null ? null : new PositionBien(commune.Latitude, commune.Longitude);
     }
 
+    public static string? TrouverRegion(string? codeIns, string? localite, string? codePostal) =>
+        (TrouverCommuneParCodeIns(codeIns) ?? ResoudreCommune(localite, codePostal))?.Region;
+
+    private static Commune? TrouverCommuneParCodeIns(string? codeIns) =>
+        codeIns is null ? null : Index.Value.ParCodeIns.GetValueOrDefault(codeIns);
+
     public static PositionBien? TrouverRepere(string? localite, string? codePostal)
+    {
+        var commune = ResoudreCommune(localite, codePostal);
+        return commune is null ? null : new PositionBien(commune.Latitude, commune.Longitude);
+    }
+
+    private static Commune? ResoudreCommune(string? localite, string? codePostal)
     {
         var index = Index.Value;
         Commune? commune;
@@ -48,7 +58,7 @@ public static class ReferentielCommunes
                 : CorrespondanceUnique(officielles);
         }
 
-        return commune is null ? null : new PositionBien(commune.Latitude, commune.Longitude);
+        return commune;
     }
 
     private static Commune? CorrespondanceUnique(IEnumerable<Commune> communes)
@@ -96,7 +106,8 @@ public static class ReferentielCommunes
         Dictionary<string, Commune> ParCodeIns, Dictionary<string, Commune[]> ParCodePostal);
 
     private sealed record Commune(
-        string CodeIns, string[] Noms, double Latitude, double Longitude, string[] CodesPostaux, string[] Localites)
+        string CodeIns, string[] Noms, double Latitude, double Longitude, string[] CodesPostaux, string[] Localites,
+        string Region)
     {
         public HashSet<string> NomsOfficielsNormalises { get; } = Noms.Select(Normaliser).ToHashSet();
         public HashSet<string> NomsNormalises { get; } = Noms.Concat(Localites).Select(Normaliser).ToHashSet();

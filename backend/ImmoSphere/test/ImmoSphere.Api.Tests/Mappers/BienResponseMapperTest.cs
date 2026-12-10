@@ -124,13 +124,15 @@ public sealed class BienResponseMapperTest
         bien.AdresseConfidentielle = confidentielle;
         bien.Position = position;
         bien.PositionApproximative = repereCommunal;
+        bien.Region = "wallonia";
         var recherche = new ResultatRechercheBiens
         {
             Biens = [new BienRechercheResume
             {
                 AdresseConfidentielle = confidentielle,
                 Position = position,
-                PositionApproximative = repereCommunal
+                PositionApproximative = repereCommunal,
+                Region = "wallonia"
             }]
         };
 
@@ -140,6 +142,8 @@ public sealed class BienResponseMapperTest
         Assert.AreEqual(attendue, resume.Position);
         Assert.AreEqual(repereAttendu, detail.PositionApproximative);
         Assert.AreEqual(repereAttendu, resume.PositionApproximative);
+        Assert.AreEqual("wallonia", detail.Region);
+        Assert.AreEqual("wallonia", resume.Region);
     }
 
     [TestMethod]

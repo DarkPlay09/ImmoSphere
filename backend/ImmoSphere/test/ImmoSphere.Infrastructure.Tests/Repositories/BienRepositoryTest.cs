@@ -865,10 +865,23 @@ public sealed class BienRepositoryTest
         Assert.AreEqual(attendue, bien.ObtenirAdressePublique().Position);
         var resume = recherche.Biens.Single();
         Assert.AreEqual(attendue, resume.Position);
+        Assert.AreEqual("wallonia", bien.Region);
+        Assert.AreEqual("wallonia", resume.Region);
         PositionBien repereDeJuprelle = new(50.71535, 5.54627);
         Assert.AreEqual(positionVisible ? null : repereDeJuprelle, bien.PositionApproximative);
         if (!positionVisible)
             Assert.AreEqual(repereDeJuprelle, resume.PositionApproximative);
+    }
+
+    [TestMethod]
+    [DataRow("Tervuren", "3080", null, "flanders")]
+    [DataRow("Ixelles", "1050", null, "brussels")]
+    [DataRow(null, null, "62060", "wallonia")]
+    [DataRow("Saint-Nicolas", null, null, null)]
+    public void AssocieLaRegionAuReferentielDesCommunes(
+        string? localite, string? codePostal, string? codeIns, string? region)
+    {
+        Assert.AreEqual(region, ReferentielCommunes.TrouverRegion(codeIns, localite, codePostal));
     }
 
     [TestMethod]

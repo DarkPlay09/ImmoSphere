@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { getMapCityCenter } from '../data-access/map-city-centers';
 import {
   createSearchArea,
   distanceInKilometers,
@@ -14,14 +13,13 @@ import {
 // DONNÉES EXCLUSIVEMENT RÉSERVÉES AUX TESTS
 // ==========================================
 
-const LIEGE = getMapCityCenter('Liège')!;
-const NAMUR = getMapCityCenter('Namur')!;
-const SERAING = getMapCityCenter('Seraing')!;
+const LIEGE = { latitude: 50.63178, longitude: 5.59047 };
+const NAMUR = { latitude: 50.47, longitude: 4.87 };
+const SERAING = { latitude: 50.60, longitude: 5.51 };
 
 it('mesure la distance depuis le repère communal renvoyé pour un bien confidentiel', () => {
   const repere = { latitude: 50.71535, longitude: 5.54627 };
   const property = {
-    localite: 'Slins',
     adresseConfidentielle: true,
     position: NAMUR,
     positionApproximative: repere,
@@ -29,7 +27,7 @@ it('mesure la distance depuis le repère communal renvoyé pour un bien confiden
 
   expect(matchesSearchRadius(property, { center: repere, radiusKm: 5 })).toBe(true);
   expect(matchesSearchRadius(property, { center: NAMUR, radiusKm: 5 })).toBe(false);
-  expect(resolveRadiusPosition({ ...property, localite: 'Namur', positionApproximative: null })).toBeNull();
+  expect(resolveRadiusPosition({ ...property, positionApproximative: null })).toBeNull();
 });
 
 describe('Property radius search', () => {
@@ -68,29 +66,33 @@ describe('Property radius search', () => {
   it('inclut les biens dans le rayon et exclut ceux hors du rayon', () => {
     const area = createSearchArea(LIEGE, 25)!;
 
-    expect(matchesSearchRadius({ localite: 'Seraing', adresseConfidentielle: false, position: SERAING }, area)).toBe(true);
-    expect(matchesSearchRadius({ localite: 'Namur', adresseConfidentielle: false, position: NAMUR }, area)).toBe(false);
+    expect(matchesSearchRadius({ adresseConfidentielle: false, position: SERAING }, area)).toBe(true);
+    expect(matchesSearchRadius({ adresseConfidentielle: false, position: NAMUR }, area)).toBe(false);
   });
 
   it('utilise les coordonnées exactes d’un bien public, même sans centre de commune', () => {
-    expect(resolveRadiusPosition({ localite: 'Localité inconnue', adresseConfidentielle: false, position: LIEGE }))
+    expect(resolveRadiusPosition({ adresseConfidentielle: false, position: LIEGE }))
       .toBe(LIEGE);
   });
 
   it('ignore les coordonnées exactes confidentielles', () => {
-    expect(resolveRadiusPosition({ localite: 'Namur', adresseConfidentielle: true, position: LIEGE }))
+    expect(resolveRadiusPosition({ adresseConfidentielle: true, position: LIEGE, positionApproximative: NAMUR }))
       .toMatchObject({ latitude: NAMUR.latitude, longitude: NAMUR.longitude });
   });
 
-  it('utilise le centre de la commune si les coordonnées manquent ou sont invalides', () => {
-    expect(resolveRadiusPosition({ localite: 'Liège', adresseConfidentielle: false, position: null }))
+  it('utilise le repère communal de l’API si les coordonnées manquent ou sont invalides', () => {
+    expect(resolveRadiusPosition({ adresseConfidentielle: false, position: null, positionApproximative: LIEGE }))
       .toMatchObject({ latitude: LIEGE.latitude, longitude: LIEGE.longitude });
-    expect(resolveRadiusPosition({ localite: 'Liège', adresseConfidentielle: false, position: { latitude: 95, longitude: 5 } }))
+    expect(resolveRadiusPosition({
+      adresseConfidentielle: false,
+      position: { latitude: 95, longitude: 5 },
+      positionApproximative: LIEGE,
+    }))
       .toMatchObject({ latitude: LIEGE.latitude, longitude: LIEGE.longitude });
   });
 
   it('exclut un bien sans localisation publique exploitable', () => {
-    expect(matchesSearchRadius({ localite: 'Localité inconnue', adresseConfidentielle: true, position: LIEGE }, createSearchArea(LIEGE, 25)!))
+    expect(matchesSearchRadius({ adresseConfidentielle: true, position: LIEGE }, createSearchArea(LIEGE, 25)!))
       .toBe(false);
   });
 });

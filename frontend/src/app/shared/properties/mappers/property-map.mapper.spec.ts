@@ -4,8 +4,6 @@ import type { Property } from '../models/property.model';
 
 import { mapPropertyToMarker, publicMapPosition } from './property-map.mapper';
 
-import { getMapCityCenter } from '../data-access/map-city-centers';
-
 // ==========================================
 // DONNÉES EXCLUSIVEMENT RÉSERVÉES AUX TESTS
 // ==========================================
@@ -65,6 +63,15 @@ describe('Property map mapper', () => {
     });
   });
 
+  it.each([undefined, 'Province inconnue'])('utilise la région de l’API sans province reconnue (%s)', (province) => {
+    expect(mapPropertyToMarker({ ...PROPERTY, city: 'Tervuren' }, {
+      province,
+      region: 'flanders',
+      addressConfidential: false,
+      position: POSITION,
+    })?.region).toBe('flanders');
+  });
+
   it('conserve les biens publics hors du référentiel des communes', () => {
     const marker = mapPropertyToMarker(
       {
@@ -75,6 +82,7 @@ describe('Property map mapper', () => {
 
       {
         province: 'Namur',
+        region: 'flanders',
 
         addressConfidential: false,
 
@@ -121,7 +129,7 @@ describe('Property map mapper', () => {
     })).toBeNull();
   });
 
-  it('utilise le centre de la commune pour un bien confidentiel', () => {
+  it('masque le marqueur confidentiel si l’API omet le repère communal', () => {
     const marker = mapPropertyToMarker(
       PROPERTY,
 
@@ -132,15 +140,7 @@ describe('Property map mapper', () => {
       },
     );
 
-    const center = getMapCityCenter('Namur');
-
-    expect(marker).toMatchObject({
-      latitude: center?.latitude,
-
-      longitude: center?.longitude,
-
-      locationPrecision: 'confidential',
-    });
+    expect(marker).toBeNull();
   });
 
   // ==========================================
@@ -155,6 +155,7 @@ describe('Property map mapper', () => {
         addressConfidential: false,
 
         position: null,
+        positionApproximative: POSITION,
       },
     );
 

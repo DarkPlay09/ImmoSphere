@@ -799,6 +799,7 @@ public partial class BienRepository : IBienRepository
                 b.EstAdresseConfidentielle == true ? null : b.AdresseLatitude,
                 b.EstAdresseConfidentielle == true ? null : b.AdresseLongitude),
             PositionApproximative = ReferentielCommunes.TrouverPosition(b.CodeInsCommune, b.Localite, b.CodePostal),
+            Region = ReferentielCommunes.TrouverRegion(b.CodeInsCommune, b.Localite, b.CodePostal),
 
             TypeBien = b.TypeBien != null
                 ? b.TypeBien.Libelle

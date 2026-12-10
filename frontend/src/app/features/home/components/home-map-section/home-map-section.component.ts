@@ -119,6 +119,7 @@ export class HomeMapSectionComponent {
                     validDetail
                       ? {
                           province: detail.province,
+                          region: detail.region,
 
                           addressConfidential: detail.adresseConfidentielle,
 

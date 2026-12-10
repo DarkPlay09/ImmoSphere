@@ -8,8 +8,6 @@ import type {
   PropertyMapKind,
 } from '../../notaries/models/property-map-tiem.model';
 
-import { getMapCityCenter, normalizeCity } from '../data-access/map-city-centers';
-
 import type { PropertyAdvertiser } from '../models/property-advertiser.model';
 
 // ==========================================
@@ -18,6 +16,7 @@ import type { PropertyAdvertiser } from '../models/property-advertiser.model';
 
 export interface PropertyMapLocation {
   readonly province?: string | null;
+  readonly region?: BelgiumRegion | null;
 
   readonly addressConfidential?: boolean;
 
@@ -95,7 +94,7 @@ export function publicMapPosition(
 // ==========================================
 
 export function mapProvinceRegion(province: string | null | undefined): BelgiumRegion | null {
-  const value = normalizeCity(province ?? '');
+  const value = (province ?? '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
   switch (value) {
     case 'brabant wallon':
@@ -167,18 +166,13 @@ export function mapPropertyToMarker(
     location.position,
   );
 
-  const cityCenter = getMapCityCenter(property.city);
-
-  const approximatePosition = location.positionApproximative === undefined
-    ? cityCenter
-    : publicMapPosition(false, location.positionApproximative);
-  const position = exactPosition ?? approximatePosition;
+  const position = exactPosition ?? publicMapPosition(false, location.positionApproximative);
 
   if (!position) {
     return null;
   }
 
-  const region = mapProvinceRegion(location.province) ?? cityCenter?.region ?? null;
+  const region = mapProvinceRegion(location.province) ?? location.region ?? null;
 
   return {
     id: property.id,

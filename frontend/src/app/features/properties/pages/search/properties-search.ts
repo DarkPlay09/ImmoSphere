@@ -223,6 +223,7 @@ export class PropertiesSearchComponent implements OnInit {
 
         {
           province: property.province,
+          region: property.region,
 
           addressConfidential: property.addressConfidential,
 

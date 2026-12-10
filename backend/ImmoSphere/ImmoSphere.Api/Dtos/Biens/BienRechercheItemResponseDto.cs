@@ -41,6 +41,7 @@ public class BienRechercheItemResponseDto
 
     public PositionBienResponseDto? Position { get; init; }
     public PositionBienResponseDto? PositionApproximative { get; init; }
+    public string? Region { get; init; }
     
     
     // ========================================

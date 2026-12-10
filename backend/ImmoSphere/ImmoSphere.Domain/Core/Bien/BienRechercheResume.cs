@@ -33,6 +33,7 @@ public sealed class BienRechercheResume
 
     public PositionBien? Position { get; init; }
     public PositionBien? PositionApproximative { get; init; }
+    public string? Region { get; init; }
 
     
     // ========================================
