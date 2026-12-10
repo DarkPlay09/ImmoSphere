@@ -1,12 +1,13 @@
 ﻿import { inject, Injectable } from '@angular/core';
 
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 
-import { Observable } from 'rxjs';
+import { catchError, Observable, of, throwError } from 'rxjs';
 
 import { environment } from '../../../../../environments/environments';
 
 import { PropertySearchApiResponse, PropertySearchQuery } from '../models/property-search-api.model';
+import type { PropertyPosition } from '../models/property-position.model';
 
 
 /**
@@ -19,6 +20,23 @@ export class PropertySearchService {
   private readonly http = inject(HttpClient);
 
   private readonly apiUrl = `${environment.apiUrl}/api/biens`;
+
+  findMunicipalityCenter(criteria: { localite?: string; codePostal?: string }): Observable<PropertyPosition | null> {
+    if (!criteria.localite && !criteria.codePostal) {
+      return of(null);
+    }
+
+    return this.http.get<PropertyPosition>(`${environment.apiUrl}/api/communes/repere`, {
+      params: {
+        ...(criteria.localite ? { localite: criteria.localite } : {}),
+        ...(criteria.codePostal ? { codePostal: criteria.codePostal } : {}),
+      },
+    }).pipe(
+      catchError((error: unknown) =>
+        error instanceof HttpErrorResponse && error.status === 404 ? of(null) : throwError(() => error),
+      ),
+    );
+  }
 
   /**
    * Recherche les biens immobiliers.

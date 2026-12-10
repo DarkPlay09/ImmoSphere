@@ -4248,7 +4248,7 @@
     "none": "No radius",
     "hint": "Straight-line distance around the municipality.",
     "chip": "Radius: {{radius}} km",
-    "invalidCenter": "Enter a supported locality name, such as Liège or Namur, to use the radius filter.",
+    "invalidCenter": "Enter a Belgian municipality to use the radius filter. If the name is ambiguous, add the postcode, for example Liège (4000).",
     "approximateNotice": "Distances for properties without public coordinates are estimated from their municipality centre. Properties with unavailable location data may be excluded.",
     "zone": "Search area",
     "removeFilter": "Remove filter {{label}}"

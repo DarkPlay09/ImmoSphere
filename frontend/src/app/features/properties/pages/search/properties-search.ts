@@ -11,7 +11,7 @@ import {
 
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Subscription, switchMap, from, mergeMap, map, catchError, of } from 'rxjs';
+import { Subscription, switchMap, from, mergeMap, map, catchError, forkJoin, of } from 'rxjs';
 
 import { PropertySearchCardComponent } from '../../../../shared/properties/components/property-search-card/property-search-card';
 import { PebBadgeComponent } from '../../../../shared/properties/components/peb-badge/peb-badge.component';
@@ -30,6 +30,7 @@ import {
 import {
   createSearchArea,
   matchesSearchRadius,
+  readSearchLocation,
   readSearchRadius,
 } from '../../../../shared/properties/utils/property-radius-search';
 
@@ -172,15 +173,8 @@ export class PropertiesSearchComponent implements OnInit {
 
   readonly radiusValidationError = signal(false);
 
-  readonly searchArea = computed<PropertySearchArea | null>(() => {
-    const radius = this.selectedRadiusKm();
-
-    return radius === null ? null : createSearchArea(this.appliedLocation(), radius);
-  });
-
-  readonly appliedRadiusInvalid = computed(() =>
-    this.selectedRadiusKm() !== null && this.searchArea() === null,
-  );
+  readonly searchArea = signal<PropertySearchArea | null>(null);
+  readonly appliedRadiusInvalid = signal(false);
 
   readonly selectedEtatId = signal<number | null>(null);
   readonly selectedDebitInternetMinMbps = signal<number | null>(null);
@@ -272,10 +266,6 @@ export class PropertiesSearchComponent implements OnInit {
       this.selectedRadiusKm.set(readSearchRadius(params.get('radiusKm')));
       this.radiusValidationError.set(false);
 
-      if (this.appliedRadiusInvalid()) {
-        this.filtersOpen.set(true);
-      }
-
       this.selectedEtatId.set(this.readId(params.get('etatId')));
       this.selectedDebitInternetMinMbps.set(
         this.readNumber(params.get('debitInternetMinMbps')) ?? null,
@@ -361,21 +351,12 @@ export class PropertiesSearchComponent implements OnInit {
       page: this.readPage(params.get('page')),
       taillePage: this.pageSize,
       tri: this.selectedSort(),
+      ...readSearchLocation(this.appliedLocation()),
     };
 
     const debitInternetMinMbps = this.selectedDebitInternetMinMbps();
     if (debitInternetMinMbps !== null) {
       query.debitInternetMinMbps = debitInternetMinMbps;
-    }
-
-    const location = params.get('location')?.trim() ?? '';
-
-    if (location) {
-      if (/^\d{4}$/.test(location)) {
-        query.codePostal = location;
-      } else {
-        query.localite = location;
-      }
     }
 
     const budgetMax = this.readNumber(params.get('budgetMax'));
@@ -478,18 +459,29 @@ export class PropertiesSearchComponent implements OnInit {
 
     this.error.set(null);
 
-    this.currentRequest = this.optionsService
-      .getOptions()
+    this.appliedRadiusInvalid.set(false);
+    this.searchArea.set(null);
+
+    const radius = this.selectedRadiusKm();
+    this.currentRequest = forkJoin({
+      options: this.optionsService.getOptions(),
+      center: radius === null
+        ? of(null)
+        : this.searchService.findMunicipalityCenter(readSearchLocation(this.appliedLocation())),
+    })
       .pipe(
-        switchMap((options) => {
+        switchMap(({ options, center }) => {
           this.filterOptions.set(options);
 
           const query = this.buildSearchQuery(options);
 
           const provinceIds = this.selectedProvinceIds();
-          const area = this.searchArea();
+          const area = radius === null ? null : createSearchArea(center, radius);
+          this.searchArea.set(area);
 
-          if (this.appliedRadiusInvalid()) {
+          if (radius !== null && area === null) {
+            this.appliedRadiusInvalid.set(true);
+            this.filtersOpen.set(true);
             return of({
               response: { biens: [], total: 0, page: 1, taillePage: this.pageSize, nombrePages: 0 },
               query: {},
@@ -566,7 +558,7 @@ export class PropertiesSearchComponent implements OnInit {
       ? params['location'].trim()
       : params['location'] === null ? '' : this.appliedLocation();
 
-    if (radiusKm !== null && !createSearchArea(location, radiusKm)) {
+    if (radiusKm !== null && location === '') {
       this.radiusValidationError.set(true);
       this.filtersOpen.set(true);
       return;

@@ -4248,7 +4248,7 @@
     "none": "Ohne Radius",
     "hint": "Luftlinienentfernung rund um die Gemeinde.",
     "chip": "Radius: {{radius}} km",
-    "invalidCenter": "Geben Sie einen unterstützten Ortsnamen ein, zum Beispiel Liège oder Namur, um den Suchradius zu verwenden.",
+    "invalidCenter": "Geben Sie eine belgische Gemeinde ein, um im Umkreis zu suchen. Ergänzen Sie bei Mehrdeutigkeit die Postleitzahl, zum Beispiel Lüttich (4000).",
     "approximateNotice": "Entfernungen für Immobilien ohne öffentliche Koordinaten werden anhand des Gemeindezentrums geschätzt. Immobilien ohne verfügbare Standortdaten können fehlen.",
     "zone": "Suchgebiet",
     "removeFilter": "Filter {{label}} entfernen"

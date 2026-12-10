@@ -47,17 +47,22 @@ function isValidPosition(position: RadiusPosition | null | undefined): position 
     Number.isFinite(position.longitude) && Math.abs(position.longitude) <= 180;
 }
 
-export function createSearchArea(location: string, radiusKm: SearchRadiusKm): PropertySearchArea | null {
-  const center = getMapCityCenter(location.trim());
-
-  if (!isValidPosition(center)) {
-    return null;
+export function readSearchLocation(value: string): { localite?: string; codePostal?: string } {
+  const location = value.trim();
+  const combined = /^(.+?)\s*\((\d{4})\)$/.exec(location);
+  if (combined) {
+    return { localite: combined[1].trim(), codePostal: combined[2] };
   }
 
-  return {
-    center: { latitude: center.latitude, longitude: center.longitude },
-    radiusKm,
-  };
+  if (/^\d{4}$/.test(location)) {
+    return { codePostal: location };
+  }
+
+  return location ? { localite: location } : {};
+}
+
+export function createSearchArea(center: RadiusPosition | null, radiusKm: SearchRadiusKm): PropertySearchArea | null {
+  return isValidPosition(center) ? { center, radiusKm } : null;
 }
 
 // ==========================================

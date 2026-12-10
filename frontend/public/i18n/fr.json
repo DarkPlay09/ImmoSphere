@@ -4252,7 +4252,7 @@
     "none": "Sans rayon",
     "hint": "Distance à vol d’oiseau autour de la commune.",
     "chip": "Rayon : {{radius}} km",
-    "invalidCenter": "Saisissez le nom d’une localité prise en charge (par exemple Liège ou Namur) pour utiliser le rayon.",
+    "invalidCenter": "Saisissez une commune belge pour utiliser le rayon. En cas d’ambiguïté, ajoutez le code postal, par exemple Liège (4000).",
     "approximateNotice": "Les distances des biens sans coordonnées publiques sont estimées depuis le centre de leur commune. Certains biens peuvent être absents si leur localisation est indisponible.",
     "zone": "Zone de recherche",
     "removeFilter": "Supprimer le filtre {{label}}"

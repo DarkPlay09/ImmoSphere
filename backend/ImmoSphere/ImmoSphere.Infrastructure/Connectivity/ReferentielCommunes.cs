@@ -5,7 +5,7 @@ using ImmoSphere.Domain.Core.Bien;
 
 namespace ImmoSphere.Infrastructure.Connectivity;
 
-internal static class ReferentielCommunes
+public static class ReferentielCommunes
 {
     private static readonly Lazy<IndexCommunes> Index = new(Charger);
 
@@ -22,6 +22,45 @@ internal static class ReferentielCommunes
         return commune is null ? null : new PositionBien(commune.Latitude, commune.Longitude);
     }
 
+    public static PositionBien? TrouverRepere(string? localite, string? codePostal)
+    {
+        var index = Index.Value;
+        Commune? commune;
+        if (!string.IsNullOrWhiteSpace(codePostal))
+        {
+            if (!index.ParCodePostal.TryGetValue(codePostal.Trim(), out var communes))
+                return null;
+
+            commune = string.IsNullOrWhiteSpace(localite)
+                ? CorrespondanceUnique(communes)
+                : TrouverCommune(localite, codePostal);
+        }
+        else
+        {
+            if (string.IsNullOrWhiteSpace(localite))
+                return null;
+
+            var nom = Normaliser(localite);
+            var communes = index.ParCodeIns.Values;
+            var officielles = communes.Where(c => c.NomsOfficielsNormalises.Contains(nom)).Take(2).ToArray();
+            commune = officielles.Length == 0
+                ? CorrespondanceUnique(communes.Where(c => c.NomsNormalises.Contains(nom)))
+                : CorrespondanceUnique(officielles);
+        }
+
+        return commune is null ? null : new PositionBien(commune.Latitude, commune.Longitude);
+    }
+
+    private static Commune? CorrespondanceUnique(IEnumerable<Commune> communes)
+    {
+        using var correspondances = communes.GetEnumerator();
+        if (!correspondances.MoveNext())
+            return null;
+
+        var commune = correspondances.Current;
+        return correspondances.MoveNext() ? null : commune;
+    }
+
     private static Commune? TrouverCommune(string? localite, string? codePostal)
     {
         if (string.IsNullOrWhiteSpace(localite) || string.IsNullOrWhiteSpace(codePostal)
@@ -31,10 +70,7 @@ internal static class ReferentielCommunes
         // BeSt peut renvoyer une section et sa commune dans le même libellé.
         var noms = localite.Split('/', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
             .Select(Normaliser);
-        var correspondances = communes.Where(commune => noms.Any(commune.NomsNormalises.Contains))
-            .Take(2).ToArray();
-
-        return correspondances.Length == 1 ? correspondances[0] : null;
+        return CorrespondanceUnique(communes.Where(commune => noms.Any(commune.NomsNormalises.Contains)));
     }
 
     private static string Normaliser(string nom) =>
@@ -62,6 +98,7 @@ internal static class ReferentielCommunes
     private sealed record Commune(
         string CodeIns, string[] Noms, double Latitude, double Longitude, string[] CodesPostaux, string[] Localites)
     {
+        public HashSet<string> NomsOfficielsNormalises { get; } = Noms.Select(Normaliser).ToHashSet();
         public HashSet<string> NomsNormalises { get; } = Noms.Concat(Localites).Select(Normaliser).ToHashSet();
     }
 }

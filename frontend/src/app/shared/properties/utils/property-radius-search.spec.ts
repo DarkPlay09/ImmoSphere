@@ -5,6 +5,7 @@ import {
   createSearchArea,
   distanceInKilometers,
   matchesSearchRadius,
+  readSearchLocation,
   readSearchRadius,
   resolveRadiusPosition,
 } from './property-radius-search';
@@ -40,13 +41,15 @@ describe('Property radius search', () => {
     expect(readSearchRadius(radius)).toBeNull();
   });
 
-  it('reconnaît une localité avec accents', () => {
-    expect(createSearchArea('Liège', 25)).not.toBeNull();
+  it('sépare le nom de commune et le code postal entre parenthèses', () => {
+    expect(readSearchLocation(' Liège (4000) ')).toEqual({ localite: 'Liège', codePostal: '4000' });
+    expect(readSearchLocation('Tervuren')).toEqual({ localite: 'Tervuren' });
+    expect(readSearchLocation('4000')).toEqual({ codePostal: '4000' });
   });
 
-  it('refuse une localité inconnue ou vide', () => {
-    expect(createSearchArea('Localité inconnue', 25)).toBeNull();
-    expect(createSearchArea('', 25)).toBeNull();
+  it('refuse un repère manquant ou invalide', () => {
+    expect(createSearchArea(null, 25)).toBeNull();
+    expect(createSearchArea({ latitude: 91, longitude: 5 }, 25)).toBeNull();
   });
 
   it('retourne zéro pour deux positions identiques', () => {
@@ -63,7 +66,7 @@ describe('Property radius search', () => {
   });
 
   it('inclut les biens dans le rayon et exclut ceux hors du rayon', () => {
-    const area = createSearchArea('Liège', 25)!;
+    const area = createSearchArea(LIEGE, 25)!;
 
     expect(matchesSearchRadius({ localite: 'Seraing', adresseConfidentielle: false, position: SERAING }, area)).toBe(true);
     expect(matchesSearchRadius({ localite: 'Namur', adresseConfidentielle: false, position: NAMUR }, area)).toBe(false);
@@ -87,7 +90,7 @@ describe('Property radius search', () => {
   });
 
   it('exclut un bien sans localisation publique exploitable', () => {
-    expect(matchesSearchRadius({ localite: 'Localité inconnue', adresseConfidentielle: true, position: LIEGE }, createSearchArea('Liège', 25)!))
+    expect(matchesSearchRadius({ localite: 'Localité inconnue', adresseConfidentielle: true, position: LIEGE }, createSearchArea(LIEGE, 25)!))
       .toBe(false);
   });
 });

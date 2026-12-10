@@ -36,7 +36,11 @@ describe('PropertiesSearchComponent', () => {
         },
         {
           provide: PropertySearchService,
-          useValue: { search: () => of({ biens: [], total: 0, page: 1, taillePage: 12, nombrePages: 0 }) },
+          useValue: {
+            search: () => of({ biens: [], total: 0, page: 1, taillePage: 12, nombrePages: 0 }),
+            findMunicipalityCenter: ({ localite }: { localite?: string }) =>
+              of(localite === 'Liège' ? { latitude: 50.63178, longitude: 5.59047 } : null),
+          },
         },
         {
           provide: PropertyDetailApiService,
@@ -245,6 +249,41 @@ describe('PropertiesSearchComponent', () => {
 
     expect(router.url).toBe('/?garage=true');
     expect(component.searchArea()).toBeNull();
+  });
+
+  it('utilise le repère du référentiel pour une commune saisie avec son code postal', async () => {
+    const service = TestBed.inject(PropertySearchService);
+    const findCenter = vi.spyOn(service, 'findMunicipalityCenter')
+      .mockReturnValue(of({ latitude: 50.82162, longitude: 4.52434 }));
+    const search = vi.spyOn(service, 'search');
+
+    await TestBed.inject(Router).navigateByUrl('/?location=Tervuren%20(3080)&radiusKm=25');
+    await fixture.whenStable();
+
+    expect(findCenter).toHaveBeenLastCalledWith({ localite: 'Tervuren', codePostal: '3080' });
+    expect(component.searchArea()).toEqual({
+      center: { latitude: 50.82162, longitude: 4.52434 },
+      radiusKm: 25,
+    });
+    expect(search.mock.lastCall?.[0]).not.toHaveProperty('codePostal');
+  });
+
+  it('accepte une recherche à 25 km de Liège (4000) depuis le formulaire', async () => {
+    const element: HTMLElement = fixture.nativeElement;
+    element.querySelector<HTMLButtonElement>('.search-results__filter-button')!.click();
+    fixture.detectChanges();
+
+    const location = element.querySelector<HTMLInputElement>('input[formControlName="location"]')!;
+    location.value = 'Liège (4000)';
+    location.dispatchEvent(new Event('input', { bubbles: true }));
+    const radius = element.querySelector<HTMLSelectElement>('#search-radius')!;
+    radius.value = [...radius.options].find((option) => option.textContent?.trim() === '+ 25 km')!.value;
+    radius.dispatchEvent(new Event('change', { bubbles: true }));
+    element.querySelector<HTMLButtonElement>('.search-results__submit-button')!.click();
+    await fixture.whenStable();
+
+    expect(component.searchArea()?.radiusKm).toBe(25);
+    expect(component.appliedRadiusInvalid()).toBe(false);
   });
 
   it('n’interroge pas les biens avec un rayon sans centre valide', async () => {
