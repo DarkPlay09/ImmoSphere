@@ -3567,6 +3567,9 @@
     "exact": "Genaue Position",
     "confidential": "Vertrauliche Adresse",
     "approximate": "Ungefähre Position",
+    "precisionHelp": "Erklärung der Kartenmarkierungen",
+    "confidentialHelp": "Der Anbieter hält die genaue Adresse geheim. Die Markierung zeigt die Gemeinde.",
+    "approximateHelp": "Die Adresse ist öffentlich. Da keine genauen Koordinaten vorliegen, zeigt die Markierung die Gemeinde.",
     "legend": "Ausgefüllte Markierung: genaue Position · 🔒: vertrauliche Adresse · ≈: ungefähre Position"
   },
   "propertyAdvertiser": {

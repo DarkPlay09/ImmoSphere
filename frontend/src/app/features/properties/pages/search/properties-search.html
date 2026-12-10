@@ -380,9 +380,24 @@
           role="note"
           [attr.aria-label]="'propertyMap.legendTitle' | translate"
         >
-          <p class="search-results__location-note-title">
-            {{ 'propertyMap.legendTitle' | translate }}
-          </p>
+          <div class="search-results__location-note-heading">
+            <p class="search-results__location-note-title">
+              {{ 'propertyMap.legendTitle' | translate }}
+            </p>
+            <span class="search-results__location-note-info">
+              <button
+                type="button"
+                [attr.aria-label]="'propertyMap.precisionHelp' | translate"
+                aria-describedby="property-map-precision-help"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">info</span>
+              </button>
+              <span id="property-map-precision-help" class="search-results__location-note-tooltip" role="tooltip">
+                <span><strong>{{ 'propertyMap.confidential' | translate }}</strong> {{ 'propertyMap.confidentialHelp' | translate }}</span>
+                <span><strong>{{ 'propertyMap.approximate' | translate }}</strong> {{ 'propertyMap.approximateHelp' | translate }}</span>
+              </span>
+            </span>
+          </div>
 
           <div class="search-results__location-note-items">
             @if (searchArea() && !loading() && !error()) {

@@ -3571,6 +3571,9 @@
     "exact": "Position exacte",
     "confidential": "Adresse confidentielle",
     "approximate": "Position approximative",
+    "precisionHelp": "Comprendre les repères de la carte",
+    "confidentialHelp": "L’annonceur masque l’adresse exacte du bien. Le repère indique la commune.",
+    "approximateHelp": "L’adresse est publique. Faute de coordonnées exactes, le repère indique la commune.",
     "legend": "Marqueur plein : position exacte · 🔒 : adresse confidentielle · ≈ : position approximative"
   },
   "propertyAdvertiser": {

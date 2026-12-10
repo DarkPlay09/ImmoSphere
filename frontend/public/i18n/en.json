@@ -3567,6 +3567,9 @@
     "exact": "Exact location",
     "confidential": "Confidential address",
     "approximate": "Approximate location",
+    "precisionHelp": "Understand the map markers",
+    "confidentialHelp": "The advertiser hides the exact address. The marker shows the municipality.",
+    "approximateHelp": "The address is public. Exact coordinates are unavailable, so the marker shows the municipality.",
     "legend": "Solid marker: exact location · 🔒: confidential address · ≈: approximate location"
   },
   "propertyAdvertiser": {

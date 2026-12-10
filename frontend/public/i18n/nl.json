@@ -3567,6 +3567,9 @@
     "exact": "Exacte locatie",
     "confidential": "Vertrouwelijk adres",
     "approximate": "Geschatte locatie",
+    "precisionHelp": "Uitleg bij de kaartmarkeringen",
+    "confidentialHelp": "De aanbieder verbergt het exacte adres. De markering geeft de gemeente aan.",
+    "approximateHelp": "Het adres is openbaar. De exacte coördinaten ontbreken, dus de markering geeft de gemeente aan.",
     "legend": "Volle markering: exacte locatie · 🔒: vertrouwelijk adres · ≈: geschatte locatie"
   },
   "propertyAdvertiser": {
