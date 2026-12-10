@@ -4241,5 +4241,15 @@
     "clear": "Clear selection",
     "all": "All provinces",
     "done": "Done"
+  },
+  "propertyRadiusFilter": {
+    "title": "Search radius",
+    "none": "No radius",
+    "hint": "Straight-line distance around the municipality.",
+    "chip": "Radius: {{radius}} km",
+    "invalidCenter": "Enter a supported locality name, such as Liège or Namur, to use the radius filter.",
+    "approximateNotice": "Distances for properties without public coordinates are estimated from their municipality centre. Properties with unavailable location data may be excluded.",
+    "zone": "Search area",
+    "removeFilter": "Remove filter {{label}}"
   }
 }

@@ -44,6 +44,7 @@
         <app-property-search-advanced-filters
           [options]="options"
           [initialProvinceIds]="selectedProvinceIds()"
+          [initialRadiusKm]="selectedRadiusKm()"
           [initialEtatId]="selectedEtatId()"
           [initialDebitInternetMinMbps]="selectedDebitInternetMinMbps()"
           [initialGarage]="selectedGarage()"
@@ -60,6 +61,13 @@
     </div>
 
   </div>
+
+  @if (radiusValidationError() || appliedRadiusInvalid()) {
+    <p class="search-results__radius-error" role="alert">
+      <span class="material-symbols-outlined" aria-hidden="true">error</span>
+      {{ 'propertyRadiusFilter.invalidCenter' | translate }}
+    </p>
+  }
 
   <div class="search-results__active-row">
     <app-property-search-active-filters [options]="filterOptions()" />
@@ -81,7 +89,7 @@
           <span class="search-results__location-badge">{{ location }}</span>
         }
       </div>
-      @if (!loading() && !error()) {
+      @if (!loading() && !error() && !appliedRadiusInvalid()) {
         <p>{{ total() }} {{ total() === 1 ? 'bien disponible' : 'biens disponibles' }}</p>
       }
     </div>
@@ -148,6 +156,13 @@
     </p>
   }
 
+  @if (searchArea() && !loading() && !error()) {
+    <p class="search-results__coverage-note">
+      <span class="material-symbols-outlined" aria-hidden="true">info</span>
+      {{ 'propertyRadiusFilter.approximateNotice' | translate }}
+    </p>
+  }
+
   @if (viewMode() === 'list') {
     <a
       class="search-results__map-jump"
@@ -182,6 +197,12 @@
           </span>
 
           <p>Chargement des biens immobiliers...</p>
+        </div>
+
+      } @else if (appliedRadiusInvalid()) {
+        <div class="search-results__state">
+          <span class="material-symbols-outlined" aria-hidden="true">location_off</span>
+          <p>{{ 'propertyRadiusFilter.invalidCenter' | translate }}</p>
         </div>
 
       } @else if (error()) {
@@ -264,13 +285,14 @@
         <div class="search-results__map-wrapper">
 
           <app-property-map
-            [properties]="mapProperties()"
+            [properties]="loading() || appliedRadiusInvalid() ? [] : mapProperties()"
+            [searchArea]="loading() || error() ? null : searchArea()"
             [selectedPropertyId]="selectedPropertyId()"
             [ariaLabel]="'Carte interactive des résultats immobiliers'"
             (propertySelected)="selectPropertyFromMap($event)"
           />
 
-          @if (!loading() && !error()) {
+          @if (!loading() && !error() && !appliedRadiusInvalid()) {
 
             @if (selectedMapProperty(); as property) {
 
@@ -334,7 +356,7 @@
 
               </article>
 
-            } @else if (mapProperties().length === 0) {
+            } @else if (mapProperties().length === 0 && !searchArea()) {
 
               <div class="search-results__map-empty">
                 <span
@@ -362,6 +384,12 @@
           </p>
 
           <div class="search-results__location-note-items">
+            @if (searchArea() && !loading() && !error()) {
+              <div class="search-results__location-note-item">
+                <span class="search-results__radius-legend" aria-hidden="true"></span>
+                <span>{{ 'propertyRadiusFilter.zone' | translate }}</span>
+              </div>
+            }
             <div class="search-results__location-note-item">
               <span class="search-results__location-badge search-results__location-badge--exact" aria-hidden="true">
                 €

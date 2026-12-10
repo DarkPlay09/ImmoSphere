@@ -9,7 +9,7 @@ import { PropertiesSearchComponent } from './properties-search';
 import { PropertyDetailApiService } from '../../data-access/property-detail-api.service';
 
 import { EMPTY } from 'rxjs';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 
 describe('PropertiesSearchComponent', () => {
   let component: PropertiesSearchComponent;
@@ -36,7 +36,14 @@ describe('PropertiesSearchComponent', () => {
         },
         {
           provide: PropertySearchService,
-          useValue: { search: () => of({ biens: [], total: 0, page: 1, nombrePages: 0 }) },
+          useValue: { search: () => of({ biens: [], total: 0, page: 1, taillePage: 12, nombrePages: 0 }) },
+        },
+        {
+          provide: PropertyDetailApiService,
+
+          useValue: {
+            getById: () => EMPTY,
+          },
         },
         {
           provide: PropertyDetailApiService,
@@ -47,6 +54,18 @@ describe('PropertiesSearchComponent', () => {
         },
       ],
     }).compileComponents();
+
+    const translate = TestBed.inject(TranslateService);
+    translate.setTranslation('fr', {
+      propertyRadiusFilter: {
+        chip: 'Rayon : {{radius}} km',
+        removeFilter: 'Supprimer le filtre {{label}}',
+        invalidCenter: 'Saisissez le nom d’une localité prise en charge',
+      },
+    });
+    await new Promise<void>((resolve, reject) => {
+      translate.use('fr').subscribe({ next: () => resolve(), error: reject });
+    });
 
     fixture = TestBed.createComponent(PropertiesSearchComponent);
     component = fixture.componentInstance;
@@ -63,7 +82,7 @@ describe('PropertiesSearchComponent', () => {
     fixture.detectChanges();
 
     const selects = [...element.querySelectorAll('select')];
-    expect(selects).toHaveLength(5);
+    expect(selects).toHaveLength(6);
     for (const select of selects) {
       expect(select.parentElement?.matches('.ui-select')).toBe(true);
       expect(select.parentElement?.querySelector('.ui-select__chevron')).not.toBeNull();
@@ -182,5 +201,73 @@ describe('PropertiesSearchComponent', () => {
         queryParams: { tri: 'prix-asc', page: null },
       }),
     );
+  });
+  it('restaure le rayon depuis l’URL et recherche au-delà de la commune', async () => {
+    const router = TestBed.inject(Router);
+    const search = vi.spyOn(TestBed.inject(PropertySearchService), 'search');
+    const element: HTMLElement = fixture.nativeElement;
+
+    await router.navigateByUrl('/?location=Li%C3%A8ge&radiusKm=25&garage=true');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(component.selectedRadiusKm()).toBe(25);
+    expect(component.searchArea()?.radiusKm).toBe(25);
+    expect(element.querySelector<HTMLSelectElement>('#search-radius')?.selectedOptions[0]?.textContent?.trim()).toBe('+ 25 km');
+    expect(search.mock.lastCall?.[0]).toMatchObject({ garage: true, taillePage: 50 });
+    expect(search.mock.lastCall?.[0]).not.toHaveProperty('localite');
+    expect(search.mock.lastCall?.[0]).not.toHaveProperty('codePostal');
+
+    const chip = element.querySelector<HTMLButtonElement>('[aria-label="Supprimer le filtre Rayon : 25 km"]')!;
+    expect(chip).not.toBeNull();
+    chip.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(component.selectedRadiusKm()).toBeNull();
+    expect(router.url).not.toContain('radiusKm');
+    expect(search.mock.lastCall?.[0]).toMatchObject({ localite: 'Liège', garage: true });
+  });
+
+  it('retire aussi le rayon quand la localité est supprimée', async () => {
+    const router = TestBed.inject(Router);
+    const element: HTMLElement = fixture.nativeElement;
+
+    await router.navigateByUrl('/?location=Li%C3%A8ge&radiusKm=25&garage=true');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    element.querySelector<HTMLButtonElement>('[aria-label="Supprimer le filtre Localité : Liège"]')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(router.url).toBe('/?garage=true');
+    expect(component.searchArea()).toBeNull();
+  });
+
+  it('n’interroge pas les biens avec un rayon sans centre valide', async () => {
+    const search = vi.spyOn(TestBed.inject(PropertySearchService), 'search');
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/?radiusKm=25');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(component.appliedRadiusInvalid()).toBe(true);
+    expect(search).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('.search-results__radius-error')).not.toBeNull();
+  });
+
+  it('restaure les provinces cochées après navigation', async () => {
+    await TestBed.inject(Router).navigateByUrl('/?provinceId=1');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const input = fixture.nativeElement.querySelector('.advanced-filters__province input[value="1"]') as HTMLInputElement;
+    expect(input.checked).toBe(true);
   });
 });

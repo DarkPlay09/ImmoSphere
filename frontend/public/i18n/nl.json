@@ -4241,5 +4241,15 @@
     "clear": "Selectie wissen",
     "all": "Alle provincies",
     "done": "Klaar"
+  },
+  "propertyRadiusFilter": {
+    "title": "Zoekradius",
+    "none": "Zonder radius",
+    "hint": "Afstand in vogelvlucht rond de gemeente.",
+    "chip": "Radius: {{radius}} km",
+    "invalidCenter": "Voer de naam van een ondersteunde plaats in, bijvoorbeeld Liège of Namur, om de radius te gebruiken.",
+    "approximateNotice": "Afstanden voor panden zonder openbare coördinaten worden geschat vanaf het centrum van hun gemeente. Panden zonder beschikbare locatiegegevens kunnen ontbreken.",
+    "zone": "Zoekgebied",
+    "removeFilter": "Filter {{label}} verwijderen"
   }
 }

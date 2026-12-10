@@ -6,10 +6,13 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { PropertySearchOptionsResponse } from '../../models/property-search-options.model';
 
 import { readProvinceIds } from '../../utils/property-province-search';
+import { readSearchRadius } from '../../utils/property-radius-search';
+import { TranslatePipe } from '@ngx-translate/core';
 
 type FilterKey =
   | 'transactionType'
   | 'location'
+  | 'radiusKm'
   | 'propertyType'
   | 'budgetMax'
   | 'bedrooms'
@@ -30,11 +33,15 @@ interface SearchFilterChip {
   key: FilterKey;
   label: string;
   provinceId?: number;
+  labelKey?: string;
+  labelParams?: Record<string, number>;
 }
 
 @Component({
   selector: 'app-property-search-active-filters',
   standalone: true,
+
+  imports: [TranslatePipe],
 
   templateUrl: './property-search-active-filters.component.html',
   styleUrl: './property-search-active-filters.component.scss',
@@ -100,6 +107,17 @@ export class PropertySearchActiveFiltersComponent {
       chips.push({
         key: 'location',
         label: `Localité : ${location}`,
+      });
+    }
+
+    const radiusKm = readSearchRadius(params.get('radiusKm'));
+
+    if (radiusKm !== null) {
+      chips.push({
+        key: 'radiusKm',
+        label: `${radiusKm} km`,
+        labelKey: 'propertyRadiusFilter.chip',
+        labelParams: { radius: radiusKm },
       });
     }
 
@@ -219,6 +237,16 @@ export class PropertySearchActiveFiltersComponent {
 
     provinceId?: number,
   ): void {
+    if (key === 'location') {
+      void this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { location: null, radiusKm: null, page: null },
+        queryParamsHandling: 'merge',
+      });
+
+      return;
+    }
+
     if (key === 'provinceId' && provinceId !== undefined) {
       const remaining = readProvinceIds(this.queryParams().getAll('provinceId')).filter(
         (id) => id !== provinceId,

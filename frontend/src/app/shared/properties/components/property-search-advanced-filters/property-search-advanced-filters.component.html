@@ -101,6 +101,26 @@
     </fieldset>
 
     <div class="advanced-filters__field">
+      <label for="search-radius">
+        {{ 'propertyRadiusFilter.title' | translate }}
+      </label>
+
+      <span class="advanced-filters__select ui-select">
+        <select id="search-radius" formControlName="radiusKm" aria-describedby="search-radius-hint">
+          <option [ngValue]="null">{{ 'propertyRadiusFilter.none' | translate }}</option>
+          @for (radius of radiusOptions; track radius) {
+            <option [ngValue]="radius">+ {{ radius }} km</option>
+          }
+        </select>
+        <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
+      </span>
+
+      <p class="advanced-filters__hint" id="search-radius-hint">
+        {{ 'propertyRadiusFilter.hint' | translate }}
+      </p>
+    </div>
+
+    <div class="advanced-filters__field">
 
       <label for="search-etat">
         État du bien
