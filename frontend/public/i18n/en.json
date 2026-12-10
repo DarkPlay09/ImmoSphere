@@ -3562,6 +3562,7 @@
     }
   },
   "propertyMap": {
+    "propertyCount": "{{count}} properties",
     "legendTitle": "Legend",
     "exact": "Exact location",
     "confidential": "Confidential address",

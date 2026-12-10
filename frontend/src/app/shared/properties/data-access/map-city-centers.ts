@@ -13,6 +13,7 @@ export interface MapCityCenter {
  * Ces coordonnées ne correspondent PAS aux adresses
  * exactes des annonces immobilières.
  */
+// TODO : ne pas coder en dur les centre des villes
 const CITY_CENTERS: Record<string, MapCityCenter> = {
   liege: {
     latitude: 50.6326,

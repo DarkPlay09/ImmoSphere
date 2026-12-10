@@ -286,6 +286,7 @@
 
           <app-property-map
             [properties]="loading() || appliedRadiusInvalid() ? [] : mapProperties()"
+            [groupConfidentialProperties]="true"
             [searchArea]="loading() || error() ? null : searchArea()"
             [selectedPropertyId]="selectedPropertyId()"
             [ariaLabel]="'Carte interactive des résultats immobiliers'"

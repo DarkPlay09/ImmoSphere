@@ -30,6 +30,33 @@ export type MappedProperty = PropertyMapItem & {
   advertiser?: PropertyAdvertiser | null;
 };
 
+export function groupConfidentialMapProperties(
+  properties: readonly PropertyMapItem[],
+): PropertyMapItem[][] {
+  const groups: PropertyMapItem[][] = [];
+  const groupsByCenter = new Map<string, PropertyMapItem[]>();
+
+  for (const property of properties) {
+    if (property.locationPrecision !== 'confidential') {
+      groups.push([property]);
+      continue;
+    }
+
+    // Les coordonnées d’un marqueur confidentiel proviennent déjà du repère public.
+    const center = `${property.latitude},${property.longitude}`;
+    const group = groupsByCenter.get(center);
+    if (group) {
+      group.push(property);
+    } else {
+      const newGroup = [property];
+      groupsByCenter.set(center, newGroup);
+      groups.push(newGroup);
+    }
+  }
+
+  return groups;
+}
+
 // ==========================================
 // VALIDATION DES COORDONNÉES
 // ==========================================

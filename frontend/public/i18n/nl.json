@@ -3562,6 +3562,7 @@
     }
   },
   "propertyMap": {
+    "propertyCount": "{{count}} panden",
     "legendTitle": "Legenda",
     "exact": "Exacte locatie",
     "confidential": "Vertrouwelijk adres",

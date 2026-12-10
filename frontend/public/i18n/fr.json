@@ -3566,6 +3566,7 @@
     }
   },
   "propertyMap": {
+    "propertyCount": "{{count}} biens",
     "legendTitle": "Légende",
     "exact": "Position exacte",
     "confidential": "Adresse confidentielle",

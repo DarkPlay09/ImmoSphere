@@ -125,6 +125,58 @@ app-property-map .property-map {
   border-radius: 999px;
 }
 
+.property-map__group-popup {
+  color: #372f36;
+  font-size: 13px;
+
+  ul {
+    display: grid;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  button {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 5px;
+    border: 0;
+    border-radius: 6px;
+    background: #f5f2f9;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: #eee5ef;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: -2px;
+    }
+  }
+
+  img {
+    width: 42px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    object-fit: cover;
+  }
+
+  button span {
+    display: grid;
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .property-map__price-marker {
     transition: none;

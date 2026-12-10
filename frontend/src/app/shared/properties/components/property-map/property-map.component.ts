@@ -17,6 +17,7 @@ import {
 
 import * as L from 'leaflet';
 import { PropertyMapItem } from '../../../notaries/models/property-map-tiem.model';
+import { groupConfidentialMapProperties } from '../../mappers/property-map.mapper';
 import type { PropertySearchArea } from '../../utils/property-radius-search';
 
 import { TranslateService } from '@ngx-translate/core';
@@ -38,6 +39,7 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
   readonly properties = input.required<readonly PropertyMapItem[]>();
   readonly selectedPropertyId = input<number | null>(null);
   readonly searchArea = input<PropertySearchArea | null>(null);
+  readonly groupConfidentialProperties = input(false);
   readonly ariaLabel = input('Carte interactive des biens immobiliers');
 
   readonly propertySelected = output<number>();
@@ -49,7 +51,7 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
   private map?: L.Map;
   private markerLayer?: L.LayerGroup;
   private radiusLayer?: L.Circle;
-  private readonly markers = new Map<number, L.Marker>();
+  private readonly markers = new Map<L.Marker, readonly PropertyMapItem[]>();
 
   constructor() {
     this.translate.onLangChange.pipe(takeUntilDestroyed()).subscribe(() => {
@@ -91,7 +93,7 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
   ngOnChanges(changes: SimpleChanges): void {
     if (!this.map) return;
 
-    if (changes['properties'] || changes['searchArea']) {
+    if (changes['properties'] || changes['searchArea'] || changes['groupConfidentialProperties']) {
       this.renderMarkers();
     } else if (changes['selectedPropertyId']) {
       this.updateSelectedMarker();
@@ -106,6 +108,7 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
     property: PropertyMapItem,
 
     selected: boolean,
+    count: number,
   ): L.DivIcon {
     const precision = property.locationPrecision ?? 'approximate';
 
@@ -146,7 +149,7 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
 
     const priceElement = document.createElement('span');
 
-    priceElement.textContent = price;
+    priceElement.textContent = count > 1 ? this.groupLabel(count) : price;
 
     element.appendChild(priceElement);
 
@@ -168,20 +171,27 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
     this.markers.clear();
 
     const properties = this.properties();
+    const groups = this.groupConfidentialProperties()
+      ? groupConfidentialMapProperties(properties)
+      : properties.map((property) => [property]);
 
-    for (const property of properties) {
+    for (const group of groups) {
+      const property = group[0];
+      const selected = group.some(({ id }) => id === this.selectedPropertyId());
       const marker = L.marker([property.latitude, property.longitude], {
-        icon: this.createPriceIcon(property, property.id === this.selectedPropertyId()),
+        icon: this.createPriceIcon(property, selected, group.length),
         keyboard: true,
-        title: this.markerTitle(property),
+        title: this.markerTitle(property, group.length),
       });
 
-      marker.on('click', () => {
-        this.propertySelected.emit(property.id);
-      });
+      if (group.length > 1) {
+        marker.bindPopup(() => this.createGroupPopup(group, marker), { maxHeight: 240 });
+      } else {
+        marker.on('click', () => this.propertySelected.emit(property.id));
+      }
 
       marker.addTo(this.markerLayer);
-      this.markers.set(property.id, marker);
+      this.markers.set(marker, group);
     }
 
     const searchBounds = this.renderSearchArea();
@@ -205,6 +215,45 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
     }
 
     this.updateSelectedMarker();
+  }
+
+  private createGroupPopup(properties: readonly PropertyMapItem[], marker: L.Marker): HTMLElement {
+    const popup = document.createElement('div');
+    popup.className = 'property-map__group-popup';
+
+    const heading = document.createElement('strong');
+    heading.textContent = `${properties[0].city} · ${this.groupLabel(properties.length)}`;
+    const list = document.createElement('ul');
+
+    for (const property of properties) {
+      const row = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+
+      const image = document.createElement('img');
+      image.src = property.imageUrl;
+      image.alt = '';
+
+      const details = document.createElement('span');
+      const title = document.createElement('span');
+      title.textContent = property.title || property.city;
+      const price = document.createElement('strong');
+      price.textContent = `${property.price.toLocaleString('fr-BE')} €`;
+
+      details.append(title, price);
+      button.append(image, details);
+      button.addEventListener('click', () => {
+        this.propertySelected.emit(property.id);
+        marker.closePopup();
+        marker.getElement()?.focus();
+      });
+
+      row.append(button);
+      list.append(row);
+    }
+
+    popup.append(heading, list);
+    return popup;
   }
 
   // ==========================================
@@ -246,16 +295,11 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
 
     const selectedId = this.selectedPropertyId();
 
-    for (const property of this.properties()) {
-      const marker = this.markers.get(property.id);
+    for (const [marker, group] of this.markers) {
+      const property = group[0];
+      const selected = group.some(({ id }) => id === selectedId);
 
-      if (!marker) {
-        continue;
-      }
-
-      const selected = property.id === selectedId;
-
-      const title = this.markerTitle(property);
+      const title = this.markerTitle(property, group.length);
 
       marker.options.title = title;
 
@@ -264,6 +308,7 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
           property,
 
           selected,
+          group.length,
         ),
       );
 
@@ -300,13 +345,17 @@ export class PropertyMapComponent implements AfterViewInit, OnChanges, OnDestroy
   // ACCESSIBILITÉ DES MARQUEURS
   // ==========================================
 
-  private markerTitle(property: PropertyMapItem): string {
+  private markerTitle(property: PropertyMapItem, count: number): string {
     const precision = property.locationPrecision ?? 'approximate';
 
     const label = this.translate.instant(`propertyMap.${precision}`);
 
-    const price = property.price.toLocaleString('fr-BE');
+    const value = count > 1 ? this.groupLabel(count) : `${property.price.toLocaleString('fr-BE')} €`;
 
-    return `${property.city} — ${price} € — ${label}`;
+    return `${property.city} — ${value} — ${label}`;
+  }
+
+  private groupLabel(count: number): string {
+    return this.translate.instant('propertyMap.propertyCount', { count });
   }
 }
