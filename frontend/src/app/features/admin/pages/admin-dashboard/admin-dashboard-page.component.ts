@@ -1,115 +1,99 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { map } from 'rxjs';
 
-interface DashboardMetricCard {
-  readonly id: string;
-  readonly labelKey: string;
-  readonly linkLabelKey: string;
-  readonly route: string;
-  readonly iconSrc: string;
-  readonly iconWidth: number;
-  readonly iconHeight: number;
-  readonly tone: 'lavender' | 'sand' | 'danger';
-}
+import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
+import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
+import { AdminDashboardReportsComponent } from '../../components/admin-dashboard-reports/admin-dashboard-reports.component';
+import { AdminDashboardRequestsComponent } from '../../components/admin-dashboard-requests/admin-dashboard-requests.component';
+import { AdminProRequestDetailDialogComponent } from '../../components/admin-pro-request-detail-dialog/admin-pro-request-detail-dialog.component';
+import { AdminContentApiService } from '../../data-access/admin-content-api.service';
+import { AdminCountersStore } from '../../data-access/admin-counters.store';
+import type { AdminCounters, AdminDashboard, ProRequestSummary } from '../../models/admin-content.model';
+import { adminContentErrorKey } from '../admin-content-view';
+import { DASHBOARD_METRICS, DASHBOARD_PRIORITY_ACTIONS, DASHBOARD_SHORTCUTS } from './admin-dashboard.config';
 
-interface DashboardShortcutCard {
-  readonly id: string;
-  readonly titleKey: string;
-  readonly descriptionKey: string;
-  readonly actionKey: string;
-  readonly route: string;
-  readonly iconSrc: string;
-  readonly iconWidth: number;
-  readonly iconHeight: number;
+/** Nombre total de signalements en attente (utilisateurs, annonces et avis). */
+export function totalReports(counters: AdminCounters): number {
+  return counters.utilisateursSignales + counters.annoncesSignalees + counters.avisSignales;
 }
 
 /**
- * Ébauche du tableau de bord administrateur (Lot C, maquettes 323:2597 et 377:3).
- * Aucun compteur réel n'est calculé dans ce lot : la version complète est livrée au lot E.
+ * Tableau de bord administrateur (maquettes 323:2597 et 377:3) : compteurs réels,
+ * demandes à traiter, signalements récents, actions prioritaires et gestion de la plateforme.
  */
 @Component({
   selector: 'app-admin-dashboard-page',
   standalone: true,
-  imports: [RouterLink, TranslatePipe],
+  imports: [
+    RouterLink,
+    TranslatePipe,
+    AlertComponent,
+    LoadingStateComponent,
+    AdminDashboardReportsComponent,
+    AdminDashboardRequestsComponent,
+    AdminProRequestDetailDialogComponent,
+  ],
   templateUrl: './admin-dashboard-page.component.html',
   styleUrl: './admin-dashboard-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AdminDashboardPageComponent {
-  readonly metrics: readonly DashboardMetricCard[] = [
-    {
-      id: 'pro-requests',
-      labelKey: 'admin.dashboard.metrics.proRequests',
-      linkLabelKey: 'admin.dashboard.links.proRequests',
-      route: '/admin/pro-requests',
-      iconSrc: 'icons/admin/stat-pro-requests.svg',
-      iconWidth: 12,
-      iconHeight: 15,
-      tone: 'lavender',
-    },
-    {
-      id: 'reported-users',
-      labelKey: 'admin.dashboard.metrics.reportedUsers',
-      linkLabelKey: 'admin.dashboard.links.reportedUsers',
-      route: '/admin/users',
-      iconSrc: 'icons/admin/stat-reported-users.svg',
-      iconWidth: 15,
-      iconHeight: 13,
-      tone: 'sand',
-    },
-    {
-      id: 'reported-listings',
-      labelKey: 'admin.dashboard.metrics.reportedListings',
-      linkLabelKey: 'admin.dashboard.links.reportedListings',
-      route: '/admin/reported-listings',
-      iconSrc: 'icons/admin/stat-reported-listings.svg',
-      iconWidth: 11,
-      iconHeight: 13,
-      tone: 'danger',
-    },
-    {
-      id: 'reported-reviews',
-      labelKey: 'admin.dashboard.metrics.reportedReviews',
-      linkLabelKey: 'admin.dashboard.links.reportedReviews',
-      route: '/admin/reported-reviews',
-      iconSrc: 'icons/admin/stat-reported-reviews.svg',
-      iconWidth: 15,
-      iconHeight: 15,
-      tone: 'lavender',
-    },
-  ];
+export class AdminDashboardPageComponent implements OnInit {
+  private readonly api = inject(AdminContentApiService);
+  private readonly countersStore = inject(AdminCountersStore);
+  private readonly translate = inject(TranslateService);
+  private readonly destroyRef = inject(DestroyRef);
 
-  readonly shortcuts: readonly DashboardShortcutCard[] = [
-    {
-      id: 'administrators',
-      titleKey: 'admin.navigation.administrators',
-      descriptionKey: 'admin.dashboard.shortcuts.administratorsDescription',
-      actionKey: 'admin.dashboard.shortcuts.open',
-      route: '/admin/administrators',
-      iconSrc: 'icons/admin/nav-administrators.svg',
-      iconWidth: 14,
-      iconHeight: 17,
-    },
-    {
-      id: 'faq',
-      titleKey: 'admin.navigation.faq',
-      descriptionKey: 'admin.dashboard.shortcuts.faqDescription',
-      actionKey: 'admin.dashboard.shortcuts.manage',
-      route: '/admin/faq',
-      iconSrc: 'icons/admin/nav-faq.svg',
-      iconWidth: 17,
-      iconHeight: 17,
-    },
-    {
-      id: 'terms',
-      titleKey: 'admin.navigation.terms',
-      descriptionKey: 'admin.dashboard.shortcuts.termsDescription',
-      actionKey: 'admin.dashboard.shortcuts.edit',
-      route: '/admin/terms',
-      iconSrc: 'icons/admin/nav-terms.svg',
-      iconWidth: 14,
-      iconHeight: 17,
-    },
-  ];
+  readonly metrics = DASHBOARD_METRICS;
+  readonly priorityActions = DASHBOARD_PRIORITY_ACTIONS;
+  readonly shortcuts = DASHBOARD_SHORTCUTS;
+
+  readonly loading = signal(true);
+  readonly errorKey = signal<string | null>(null);
+  readonly dashboard = signal<AdminDashboard | null>(null);
+  readonly selected = signal<ProRequestSummary | null>(null);
+
+  readonly currentLang = toSignal(this.translate.onLangChange.pipe(map((event) => event.lang)), {
+    initialValue: this.translate.getCurrentLang() || 'fr',
+  });
+
+  readonly counters = computed(() => this.dashboard()?.compteurs ?? null);
+  readonly reportsTotal = computed(() => {
+    const counters = this.counters();
+    return counters ? totalReports(counters) : 0;
+  });
+
+  ngOnInit(): void {
+    this.load();
+  }
+
+  load(): void {
+    this.loading.set(true);
+    this.errorKey.set(null);
+    this.api
+      .getDashboard()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (dashboard) => {
+          this.dashboard.set(dashboard);
+          this.countersStore.set(dashboard.compteurs);
+          this.loading.set(false);
+        },
+        error: (error: unknown) => {
+          this.loading.set(false);
+          this.errorKey.set(adminContentErrorKey(error));
+        },
+      });
+  }
+
+  counterValue(counter: keyof AdminCounters): number | null {
+    return this.counters()?.[counter] ?? null;
+  }
+
+  onDecided(): void {
+    this.selected.set(null);
+    this.load();
+  }
 }

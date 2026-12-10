@@ -3595,19 +3595,6 @@
       "forbidden": "U beschikt niet over de vereiste beheerdersrechten om deze omgeving te openen.",
       "error": "Uw beheerdersrechten kunnen momenteel niet worden gecontroleerd. Probeer het later opnieuw."
     },
-    "comingSoon": {
-      "title": "Binnenkort beschikbaar",
-      "description": "Dit onderdeel van het beheerpaneel wordt in een volgende stap geactiveerd.",
-      "backToDashboard": "Terug naar het dashboard"
-    },
-    "placeholders": {
-      "proRequests": "Beoordeel aanvragen voor het aanmaken van makelaarskantoren en notarisverificatie.",
-      "users": "Bekijk en modereer gebruikersaccounts van het platform.",
-      "reportedListings": "Controleer vastgoedadvertenties die door gebruikers zijn gemeld.",
-      "reportedReviews": "Modereer gemelde beoordelingen over makelaars en notarissen.",
-      "faq": "Beheer veelgestelde vragen in de vier talen van het platform.",
-      "terms": "Stel de gebruiksvoorwaarden op en publiceer ze op de openbare website."
-    },
     "actions": {
       "retry": "Opnieuw proberen",
       "cancel": "Annuleren",
@@ -3623,9 +3610,7 @@
       "title": "Dashboard",
       "subtitle": "Volg validatieaanvragen, meldingen en moderatieactiviteiten op ImmoSphere op.",
       "metricsLabel": "Indicatoren van het beheerpaneel",
-      "pendingCounter": "Teller binnenkort beschikbaar",
-      "stubTitle": "Beheerbasis actief",
-      "stubDescription": "Realtime tellers en moderatiewachtrijen worden binnenkort geactiveerd. U kunt nu al beheerders en uw profiel beheren.",
+      "pendingCounter": "te behandelen",
       "metrics": {
         "proRequests": "Professionele aanvragen",
         "reportedUsers": "Gemelde gebruikers",
@@ -3644,7 +3629,56 @@
         "termsDescription": "Gebruiksvoorwaarden bekijken en publiceren",
         "open": "Toegang →",
         "manage": "Beheren →",
-        "edit": "Bewerken →"
+        "edit": "Bewerken →",
+        "faqTitle": "FAQ"
+      },
+      "loading": "Dashboard laden…",
+      "receivedOn": "Ontvangen op {{date}}",
+      "requests": {
+        "title": "Validatieaanvragen",
+        "pendingCount": "{{count}} in behandeling",
+        "description": "De meest recente aanvragen om te onderzoeken.",
+        "seeAll": "Alle aanvragen bekijken",
+        "empty": "Geen openstaande aanvragen.",
+        "underReview": "Te onderzoeken",
+        "types": {
+          "agence": "Oprichting van een kantoor",
+          "notaire": "Verificatie notaris"
+        }
+      },
+      "reports": {
+        "title": "Recente meldingen",
+        "total": "{{count}} te behandelen",
+        "description": "Onlangs gemelde zoekertjes, beoordelingen en gebruikers.",
+        "seeAll": "Meldingen bekijken",
+        "empty": "Geen meldingen te behandelen.",
+        "types": {
+          "annonce": "Zoekertje",
+          "avis": "Beoordeling",
+          "utilisateur": "Gebruiker"
+        }
+      },
+      "priority": {
+        "title": "Prioritaire acties",
+        "demandesPro": {
+          "title": "Pro-aanvragen valideren",
+          "count": "{{count}} in behandeling"
+        },
+        "utilisateursSignales": {
+          "title": "Gemelde gebruikers onderzoeken",
+          "count": "{{count}} te behandelen"
+        },
+        "annoncesSignalees": {
+          "title": "Gemelde zoekertjes onderzoeken",
+          "count": "{{count}} te behandelen"
+        },
+        "avisSignales": {
+          "title": "Gemelde beoordelingen onderzoeken",
+          "count": "{{count}} te behandelen"
+        }
+      },
+      "platform": {
+        "title": "Platformbeheer"
       }
     },
     "administrators": {
@@ -3992,7 +4026,202 @@
         "confirm": "Beoordeling verwijderen",
         "submitting": "Bezig met verwijderen..."
       }
+    },
+    "content": {
+      "languagesLabel": "Invoertaal",
+      "languages": {
+        "fr": "Frans",
+        "nl": "Nederlands",
+        "de": "Duits",
+        "en": "Engels"
+      },
+      "filled": "ingevuld",
+      "errors": {
+        "textTooLong": "De ingevoerde tekst is te lang."
+      }
+    },
+    "proRequests": {
+      "title": "Professionele aanvragen",
+      "subtitle": "Onderzoek aanvragen voor de oprichting van een kantoor en de verificatie van notarissen.",
+      "filtersLabel": "Filters voor aanvragen",
+      "searchLabel": "Een aanvraag zoeken",
+      "searchPlaceholder": "Naam, entiteit of gemeente…",
+      "statusTabsLabel": "Status van de aanvragen",
+      "tabs": {
+        "toutes": "Alle",
+        "en_attente": "In behandeling",
+        "acceptees": "Aanvaard",
+        "refusees": "Geweigerd"
+      },
+      "statuses": {
+        "en_attente": "In behandeling",
+        "acceptee": "Aanvaard",
+        "refusee": "Geweigerd"
+      },
+      "types": {
+        "agence": "Oprichting van een kantoor",
+        "notaire": "Verificatie notaris"
+      },
+      "accreditationNotice": "Controleer de bewijsstukken voor u aanvaardt: een bevestigd kantoor of een geverifieerde notaris verschijnt als erkende professional op ImmoSphere.",
+      "loading": "Aanvragen laden…",
+      "empty": {
+        "title": "Geen aanvragen",
+        "description": "Geen enkele aanvraag voldoet aan deze criteria."
+      },
+      "tableLabel": "Lijst van professionele aanvragen",
+      "columns": {
+        "request": "Aanvraag",
+        "type": "Type",
+        "requester": "Aanvrager",
+        "date": "Datum",
+        "status": "Status",
+        "actions": "Acties"
+      },
+      "notaryOffice": "Kantoor {{name}}",
+      "dateUnknown": "Onbekende datum",
+      "summary": "{{shown}} van {{total}} aanvraag/aanvragen weergegeven",
+      "submitting": "Opslaan…",
+      "actions": {
+        "examine": "Onderzoeken",
+        "accept": "Aanvaarden",
+        "reject": "Weigeren"
+      },
+      "detail": {
+        "title": "Onderzoek van de aanvraag",
+        "loading": "Aanvraag laden…",
+        "requester": "Aanvrager",
+        "email": "E-mail",
+        "phone": "Telefoon",
+        "location": "Gemeente",
+        "bce": "KBO-nummer",
+        "submittedAt": "Datum van de aanvraag",
+        "descriptionHeading": "Voorstelling",
+        "documentsHeading": "Bewijsstukken",
+        "noDocuments": "Geen bewijsstuk bijgevoegd.",
+        "sizeKb": "{{size}} kB",
+        "download": "Openen",
+        "decisionHeading": "Geregistreerde beslissing",
+        "reasonLabel": "Reden van weigering",
+        "reasonHint": "Verplicht bij weigering: de reden wordt aan de aanvrager bezorgd.",
+        "reasonPlaceholder": "Leg uit waarom de aanvraag wordt geweigerd…"
+      },
+      "acceptDialog": {
+        "title": "De aanvraag aanvaarden?",
+        "description": "Aanvraag {{ref}} wordt aanvaard en de aanvrager wordt per e-mail verwittigd.",
+        "confirm": "Aanvaarden"
+      },
+      "rejectDialog": {
+        "title": "De aanvraag weigeren?",
+        "description": "Aanvraag {{ref}} wordt geweigerd en de reden wordt per e-mail aan de aanvrager bezorgd.",
+        "confirm": "Weigeren"
+      },
+      "notices": {
+        "accepted": "De aanvraag werd aanvaard.",
+        "rejected": "De aanvraag werd geweigerd."
+      },
+      "errors": {
+        "notFound": "Deze aanvraag werd niet gevonden.",
+        "alreadyProcessed": "Deze aanvraag werd al door een andere beheerder behandeld.",
+        "reasonRequired": "Een reden van weigering is verplicht.",
+        "documentNotFound": "Dit bewijsstuk werd niet gevonden."
+      }
+    },
+    "faq": {
+      "title": "FAQ",
+      "subtitle": "Voeg veelgestelde vragen toe in de vier talen van de site, of wijzig of verwijder ze.",
+      "actions": {
+        "add": "Een antwoord toevoegen",
+        "edit": "Wijzigen",
+        "delete": "Verwijderen"
+      },
+      "filtersLabel": "FAQ-filters",
+      "searchLabel": "Een vraag zoeken",
+      "searchPlaceholder": "Vraag of antwoord…",
+      "categoryLabel": "Categorie",
+      "allCategories": "Alle categorieën",
+      "loading": "FAQ laden…",
+      "empty": {
+        "title": "Geen vragen",
+        "description": "Geen enkele vraag voldoet aan deze criteria."
+      },
+      "languagesLabel": "Beschikbare talen",
+      "summary": "{{shown}} van {{total}} vraag/vragen weergegeven",
+      "form": {
+        "createTitle": "Een antwoord toevoegen",
+        "editTitle": "De vraag wijzigen",
+        "description": "Frans is verplicht; een begonnen vertaling moet volledig zijn.",
+        "category": "Categorie",
+        "question": "Vraag",
+        "answer": "Antwoord",
+        "frenchHint": "Franse versie verplicht, gebruikt als terugval voor de andere talen.",
+        "translationHint": "Optioneel: laat vraag en antwoord leeg om de Franse versie te tonen.",
+        "save": "Opslaan",
+        "saving": "Opslaan…"
+      },
+      "deleteDialog": {
+        "title": "Deze vraag verwijderen?",
+        "description": "“{{question}}” wordt niet meer getoond op de FAQ-pagina.",
+        "confirm": "Verwijderen",
+        "submitting": "Verwijderen…"
+      },
+      "notices": {
+        "created": "De vraag werd toegevoegd.",
+        "updated": "De vraag werd gewijzigd.",
+        "deleted": "De vraag werd verwijderd."
+      },
+      "errors": {
+        "notFound": "Deze vraag werd niet gevonden.",
+        "frenchRequired": "De vraag en het antwoord in het Frans zijn verplicht.",
+        "translationIncomplete": "Een begonnen vertaling moet de vraag en het antwoord bevatten.",
+        "categoryUnknown": "Deze categorie bestaat niet."
+      }
+    },
+    "terms": {
+      "title": "Gebruiksvoorwaarden",
+      "subtitle": "Bereid een ontwerp voor en publiceer daarna de nieuwe versie op de openbare pagina.",
+      "loading": "Voorwaarden laden…",
+      "statusLabel": "Status van de voorwaarden",
+      "published": "Gepubliceerde versie",
+      "notPublished": "Geen gepubliceerde versie",
+      "viewPublicPage": "Openbare pagina bekijken",
+      "publishedPreviewTitle": "Huidig gepubliceerde tekst",
+      "draft": "Ontwerp",
+      "draftSavedAt": "Opgeslagen op {{date}}",
+      "noDraft": "Geen ontwerp",
+      "editorLabel": "Bewerking van de voorwaarden",
+      "textLabel": "Tekst van de voorwaarden",
+      "textHint": "Het ontwerp is pas openbaar na publicatie. Scheid alinea’s met een lege regel.",
+      "actions": {
+        "edit": "Bewerken",
+        "saveDraft": "Ontwerp opslaan",
+        "publish": "De nieuwe versie publiceren"
+      },
+      "publishHint": "Sla eerst een ontwerp op met de Franse tekst.",
+      "unsavedHint": "Sla eerst uw wijzigingen op als ontwerp voordat u publiceert.",
+      "publishDialog": {
+        "title": "De nieuwe versie publiceren?",
+        "description": "Het ontwerp vervangt de voorwaarden op de openbare pagina, met de datum van vandaag.",
+        "confirm": "Publiceren",
+        "submitting": "Publiceren…"
+      },
+      "notices": {
+        "draftSaved": "Het ontwerp werd opgeslagen.",
+        "published": "De nieuwe versie werd gepubliceerd."
+      },
+      "errors": {
+        "frenchRequired": "De Franse tekst is verplicht.",
+        "noDraft": "Geen ontwerp om te publiceren."
+      }
     }
+  },
+  "terms": {
+    "breadcrumbLabel": "Kruimelpad",
+    "home": "Home",
+    "title": "Gebruiksvoorwaarden",
+    "loading": "Gebruiksvoorwaarden laden…",
+    "publishedOn": "Versie gepubliceerd op {{date}}",
+    "notPublished": "De gebruiksvoorwaarden zijn nog niet gepubliceerd.",
+    "loadFailed": "De gebruiksvoorwaarden kunnen momenteel niet worden geladen."
   },
   "propertySearchFeatures": {
     "bedrooms": "{{count}} slpk.",

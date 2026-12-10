@@ -104,10 +104,11 @@ public class BienService : IBienService
 
     public Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
         string identityUserId,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        bool withoutActiveNotaryAssociation = false)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(identityUserId);
-        return _repository.GetMyFavoritesAsync(identityUserId, cancellationToken);
+        return _repository.GetMyFavoritesAsync(identityUserId, cancellationToken, withoutActiveNotaryAssociation);
     }
 
     public Task<IReadOnlyList<BrouillonBienResume>> GetMyDraftsAsync(

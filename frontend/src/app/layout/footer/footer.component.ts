@@ -66,7 +66,7 @@ export class FooterComponent {
       links: [
         { labelKey: 'footer.help.center' },
         { labelKey: 'footer.help.contact' },
-        { labelKey: 'footer.help.terms' },
+        { labelKey: 'footer.help.terms', route: '/conditions-utilisation' },
         { labelKey: 'footer.help.privacy' },
         { labelKey: 'footer.help.cookies' },
         { labelKey: 'footer.help.accessibility' },

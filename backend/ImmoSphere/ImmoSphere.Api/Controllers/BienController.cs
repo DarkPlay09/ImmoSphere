@@ -74,7 +74,8 @@ public class BienController : ControllerBase
     [Authorize(
         AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public async Task<IActionResult> GetMyFavoritesAsync(
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        [FromQuery] bool withoutActiveNotaryAssociation = false)
     {
         string? identityUserId = GetIdentityUserId();
         if (identityUserId is null)
@@ -87,7 +88,8 @@ public class BienController : ControllerBase
             IReadOnlyList<BienRechercheResume> favoris =
                 await _bienService.GetMyFavoritesAsync(
                     identityUserId,
-                    cancellationToken);
+                    cancellationToken,
+                    withoutActiveNotaryAssociation);
 
             return Ok(favoris
                 .Select(BienResponseMapper.ToSearchItemResponseDto)

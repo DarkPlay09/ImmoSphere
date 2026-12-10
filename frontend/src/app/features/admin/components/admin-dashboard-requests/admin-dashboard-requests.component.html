@@ -1,0 +1,74 @@
+<section class="dashboard-requests" aria-labelledby="dashboard-requests-title">
+  <header class="dashboard-requests__header">
+    <div>
+      <h2 id="dashboard-requests-title">
+        {{ 'admin.dashboard.requests.title' | translate }}
+        <span class="dashboard-requests__count">
+          {{ 'admin.dashboard.requests.pendingCount' | translate: { count: pendingCount() } }}
+        </span>
+      </h2>
+      <p>{{ 'admin.dashboard.requests.description' | translate }}</p>
+    </div>
+    <a class="dashboard-requests__see-all" routerLink="/admin/pro-requests">
+      {{ 'admin.dashboard.requests.seeAll' | translate }}
+      <img src="icons/admin/arrow-right.svg" alt="" width="11" height="11" aria-hidden="true" />
+    </a>
+  </header>
+
+  @if (requests().length === 0) {
+    <p class="dashboard-requests__empty">{{ 'admin.dashboard.requests.empty' | translate }}</p>
+  } @else {
+    <ul class="dashboard-requests__list">
+      @for (request of requests(); track request.type + request.reference) {
+        <li class="dashboard-requests__item">
+          <span
+            class="dashboard-requests__avatar"
+            [class.dashboard-requests__avatar--notary]="request.type === 'notaire'"
+            aria-hidden="true"
+          >{{ initials(request) }}</span>
+          <div class="dashboard-requests__body">
+            <p class="dashboard-requests__title">
+              <strong>{{ fullName(request) }}</strong>
+              <span
+                class="dashboard-requests__type"
+                [class.dashboard-requests__type--notary]="request.type === 'notaire'"
+              >{{ 'admin.dashboard.requests.types.' + request.type | translate }}</span>
+            </p>
+            <span class="dashboard-requests__status">
+              <span class="dashboard-requests__status-dot" aria-hidden="true"></span>
+              {{ 'admin.dashboard.requests.underReview' | translate }}
+            </span>
+            <p class="dashboard-requests__meta">
+              <span>
+                @if (request.type === 'notaire') {
+                  {{ 'admin.proRequests.notaryOffice' | translate: { name: request.entiteNom } }}
+                } @else {
+                  {{ request.entiteNom }}
+                }
+              </span>
+              @if (location(request); as loc) {
+                <span class="dashboard-requests__location">
+                  <img src="icons/admin/pin.svg" alt="" width="8" height="10" aria-hidden="true" />
+                  {{ loc }}
+                </span>
+              }
+            </p>
+            @if (date(request); as received) {
+              <p class="dashboard-requests__date">{{ 'admin.dashboard.receivedOn' | translate: { date: received } }}</p>
+            }
+          </div>
+          <button type="button" class="dashboard-requests__examine" (click)="examine.emit(request)">
+            {{ 'admin.proRequests.actions.examine' | translate }}
+            <span class="dashboard-requests__sr-only">{{ fullName(request) }}</span>
+            <img src="icons/admin/request-eye.svg" alt="" width="16" height="11" aria-hidden="true" />
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
+  <p class="dashboard-requests__notice">
+    <img src="icons/admin/request-info.svg" alt="" width="15" height="15" aria-hidden="true" />
+    <span>{{ 'admin.proRequests.accreditationNotice' | translate }}</span>
+  </p>
+</section>

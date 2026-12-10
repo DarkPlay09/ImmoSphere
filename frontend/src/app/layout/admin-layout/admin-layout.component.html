@@ -15,7 +15,7 @@
   <app-management-sidebar
     management-sidebar
     [profile]="adminCard()"
-    [sections]="sections"
+    [sections]="sections()"
     [logoutPending]="logoutPending()"
     (linkSelected)="closeSidebar()"
     (logoutRequested)="logout()"

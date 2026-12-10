@@ -78,6 +78,26 @@ public abstract class AdminControllerBase : ControllerBase
 
             return Conflict(new ApiError(code, ex.Message));
         }
+        catch (ContenuAdminIntrouvableException ex)
+        {
+            return NotFound(new ApiError(CodesErreurContenusAdmin.Introuvable(ex.Ressource), ex.Message));
+        }
+        catch (ContenuAdminInvalideException ex)
+        {
+            return BadRequest(new ApiError(CodesErreurContenusAdmin.Invalide(ex.Regle), ex.Message));
+        }
+        catch (DemandeProDejaTraiteeException ex)
+        {
+            _logger.LogInformation("Demande professionnelle déjà traitée.");
+            return Conflict(new ApiDemandeProConflictError(
+                ApiErrorCodes.ProRequestAlreadyProcessed,
+                ex.Message,
+                ContenusAdminDtoMapper.ToDto(ex.DecisionEnregistree)));
+        }
+        catch (BrouillonConditionsAbsentException ex)
+        {
+            return Conflict(new ApiError(ApiErrorCodes.TermsNoDraft, ex.Message));
+        }
     }
 
     private static string CodeErreurNotFoundModeration(RessourceModeration ressource) => ressource switch

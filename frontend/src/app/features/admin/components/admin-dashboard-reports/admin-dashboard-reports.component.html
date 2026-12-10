@@ -1,0 +1,55 @@
+<section class="dashboard-reports" aria-labelledby="dashboard-reports-title">
+  <header class="dashboard-reports__header">
+    <div>
+      <h2 id="dashboard-reports-title">
+        {{ 'admin.dashboard.reports.title' | translate }}
+        <span class="dashboard-reports__count">
+          {{ 'admin.dashboard.reports.total' | translate: { count: total() } }}
+        </span>
+      </h2>
+      <p>{{ 'admin.dashboard.reports.description' | translate }}</p>
+    </div>
+    <a class="dashboard-reports__see-all" routerLink="/admin/reported-listings">
+      {{ 'admin.dashboard.reports.seeAll' | translate }}
+      <img src="icons/admin/arrow-right.svg" alt="" width="11" height="11" aria-hidden="true" />
+    </a>
+  </header>
+
+  @if (reports().length === 0) {
+    <p class="dashboard-reports__empty">{{ 'admin.dashboard.reports.empty' | translate }}</p>
+  } @else {
+    <ul class="dashboard-reports__list">
+      @for (report of reports(); track report.type + report.cibleId) {
+        <li class="dashboard-reports__item">
+          <span [class]="'dashboard-reports__icon dashboard-reports__icon--' + report.type" aria-hidden="true">
+            <img [src]="view(report).icon.src" alt="" [attr.width]="view(report).icon.width" [attr.height]="view(report).icon.height" />
+          </span>
+          <div class="dashboard-reports__body">
+            <p class="dashboard-reports__title">
+              <span [class]="'dashboard-reports__type dashboard-reports__type--' + report.type">
+                {{ 'admin.dashboard.reports.types.' + report.type | translate }}
+              </span>
+              <strong>{{ report.titre }}</strong>
+            </p>
+            <p class="dashboard-reports__reason">
+              <strong>{{ reasonKey(report) | translate }}</strong>
+              @if (report.commentaire) {
+                : {{ report.commentaire }}
+              }
+            </p>
+            <p class="dashboard-reports__meta">
+              @if (date(report); as received) {
+                <span>{{ 'admin.dashboard.receivedOn' | translate: { date: received } }}</span>
+              }
+              <span>{{ 'admin.moderation.priority.' + report.priorite | translate }}</span>
+            </p>
+          </div>
+          <a class="dashboard-reports__examine" [routerLink]="view(report).route">
+            {{ 'admin.proRequests.actions.examine' | translate }}
+            <span class="dashboard-reports__sr-only">{{ report.titre }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</section>

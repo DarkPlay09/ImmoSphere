@@ -9,6 +9,7 @@ import { PropertiesSearchComponent } from './properties-search';
 import { PropertyDetailApiService } from '../../data-access/property-detail-api.service';
 
 import { EMPTY } from 'rxjs';
+import { provideTranslateService } from '@ngx-translate/core';
 
 describe('PropertiesSearchComponent', () => {
   let component: PropertiesSearchComponent;
@@ -18,6 +19,7 @@ describe('PropertiesSearchComponent', () => {
     await TestBed.configureTestingModule({
       imports: [PropertiesSearchComponent],
       providers: [
+        provideTranslateService(),
         provideRouter([]),
         {
           provide: PropertySearchOptionsService,
