@@ -8,6 +8,7 @@ export type PropertyMapKind = 'penthouse' | 'apartment' | 'villa' | 'house';
 
 export interface PropertyMapItem {
   id: number;
+  title?: string;
   price: number;
 
   city: string;

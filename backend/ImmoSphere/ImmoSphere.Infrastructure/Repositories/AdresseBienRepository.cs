@@ -43,6 +43,7 @@ public sealed class AdresseBienRepository(ApplicationDbContext db)
         bien.CodePostal = adresse.CodePostal;
         bien.Localite = adresse.Localite;
         bien.IdentifiantAdresseBest = adresse.IdentifiantBest;
+        bien.CodeInsCommune = ReferentielCommunes.TrouverCodeIns(adresse);
         bien.AdresseLatitude = point.Latitude;
         bien.AdresseLongitude = point.Longitude;
         var entree = db.Entry(bien);
@@ -52,6 +53,7 @@ public sealed class AdresseBienRepository(ApplicationDbContext db)
         entree.Property(b => b.CodePostal).IsModified = true;
         entree.Property(b => b.Localite).IsModified = true;
         entree.Property(b => b.IdentifiantAdresseBest).IsModified = true;
+        entree.Property(b => b.CodeInsCommune).IsModified = true;
         entree.Property(b => b.AdresseLatitude).IsModified = true;
         entree.Property(b => b.AdresseLongitude).IsModified = true;
 

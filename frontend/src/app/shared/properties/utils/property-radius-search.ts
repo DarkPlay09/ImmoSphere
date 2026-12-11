@@ -1,5 +1,3 @@
-import { getMapCityCenter } from '../data-access/map-city-centers';
-
 // ==========================================
 // CONFIGURATION
 // ==========================================
@@ -25,9 +23,9 @@ export interface PropertySearchArea {
 }
 
 export interface RadiusSearchProperty {
-  readonly localite: string;
   readonly adresseConfidentielle: boolean;
   readonly position?: RadiusPosition | null;
+  readonly positionApproximative?: RadiusPosition | null;
 }
 
 // ==========================================
@@ -46,17 +44,22 @@ function isValidPosition(position: RadiusPosition | null | undefined): position 
     Number.isFinite(position.longitude) && Math.abs(position.longitude) <= 180;
 }
 
-export function createSearchArea(location: string, radiusKm: SearchRadiusKm): PropertySearchArea | null {
-  const center = getMapCityCenter(location.trim());
-
-  if (!isValidPosition(center)) {
-    return null;
+export function readSearchLocation(value: string): { localite?: string; codePostal?: string } {
+  const location = value.trim();
+  const combined = /^(.+?)\s*\((\d{4})\)$/.exec(location);
+  if (combined) {
+    return { localite: combined[1].trim(), codePostal: combined[2] };
   }
 
-  return {
-    center: { latitude: center.latitude, longitude: center.longitude },
-    radiusKm,
-  };
+  if (/^\d{4}$/.test(location)) {
+    return { codePostal: location };
+  }
+
+  return location ? { localite: location } : {};
+}
+
+export function createSearchArea(center: RadiusPosition | null, radiusKm: SearchRadiusKm): PropertySearchArea | null {
+  return isValidPosition(center) ? { center, radiusKm } : null;
 }
 
 // ==========================================
@@ -88,7 +91,7 @@ export function resolveRadiusPosition(property: RadiusSearchProperty): RadiusPos
     return property.position;
   }
 
-  const center = getMapCityCenter(property.localite);
+  const center = property.positionApproximative;
 
   return isValidPosition(center) ? center : null;
 }

@@ -21,8 +21,10 @@ public static class BienResponseMapper
             CodePostal = adresse.CodePostal,
             Localite = adresse.Localite,
             Province = adresse.Province,
+            Region = bien.Region,
             AdresseConfidentielle = adresse.EstConfidentielle,
             Position = ToPositionResponseDto(adresse.Position),
+            PositionApproximative = adresse.Position is null ? ToPositionResponseDto(bien.PositionApproximative) : null,
             Rue = adresse.Rue,
             Numero = adresse.Numero,
             Boite = adresse.Boite,
@@ -143,8 +145,12 @@ public static class BienResponseMapper
             CodePostal = bien.CodePostal,
             Localite = bien.Localite,
             Province = bien.Province,
+            Region = bien.Region,
             AdresseConfidentielle = bien.AdresseConfidentielle,
             Position = bien.AdresseConfidentielle ? null : ToPositionResponseDto(bien.Position),
+            PositionApproximative = bien.AdresseConfidentielle || bien.Position is null
+                ? ToPositionResponseDto(bien.PositionApproximative)
+                : null,
             TypeBien = bien.TypeBien,
             TypeTransaction = bien.TypeTransaction,
             EtatCommercial =

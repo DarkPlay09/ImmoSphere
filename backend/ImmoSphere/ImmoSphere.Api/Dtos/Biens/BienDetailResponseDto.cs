@@ -20,6 +20,8 @@ public sealed class BienDetailResponseDto
     public bool AdresseConfidentielle { get; init; }
 
     public PositionBienResponseDto? Position { get; init; }
+    public PositionBienResponseDto? PositionApproximative { get; init; }
+    public string? Region { get; init; }
 
     public string? Rue { get; init; }
 

@@ -387,10 +387,10 @@
   &__item {
     width: 100%;
     min-width: 0;
+    border-radius: 14px;
     scroll-margin-top: 100px;
 
     &--selected {
-      border-radius: 14px;
       outline: 2px solid rgba(108, 45, 107, 0.25);
       outline-offset: 2px;
     }
@@ -442,12 +442,74 @@
     box-shadow: 0 8px 18px rgba(82, 20, 83, 0.06);
   }
 
+  &__location-note-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
   &__location-note-title {
     margin: 0;
     color: #521453;
     font-size: 13px;
     font-weight: 700;
     line-height: 18px;
+  }
+
+  &__location-note-info {
+    display: inline-flex;
+
+    button {
+      display: grid;
+      width: 24px;
+      height: 24px;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #6c2d6b;
+      cursor: help;
+
+      &:hover,
+      &:focus-visible {
+        background: #f5f2f9;
+      }
+
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+
+      .material-symbols-outlined {
+        font-size: 17px;
+      }
+    }
+
+    &:hover .search-results__location-note-tooltip,
+    &:focus-within .search-results__location-note-tooltip {
+      visibility: visible;
+    }
+  }
+
+  &__location-note-tooltip {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: 0;
+    z-index: 1;
+    display: grid;
+    gap: 8px;
+    width: min(320px, 100%);
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #372f36;
+    box-shadow: 0 7px 18px rgba(48, 25, 45, 0.18);
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.45;
+    visibility: hidden;
   }
 
   &__location-note-items {

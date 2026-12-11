@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 
 import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -38,7 +39,13 @@ type RegionFilter = BelgiumRegion | 'all';
 
   standalone: true,
 
-  imports: [TranslatePipe, PropertyMapComponent, PebBadgeComponent, PropertyAdvertiserComponent],
+  imports: [
+    TranslatePipe,
+    RouterLink,
+    PropertyMapComponent,
+    PebBadgeComponent,
+    PropertyAdvertiserComponent,
+  ],
 
   templateUrl: './home-map-section.component.html',
 
@@ -112,6 +119,7 @@ export class HomeMapSectionComponent {
                     validDetail
                       ? {
                           province: detail.province,
+                          region: detail.region,
 
                           addressConfidential: detail.adresseConfidentielle,
 
@@ -127,6 +135,7 @@ export class HomeMapSectionComponent {
                       ? {
                           ...marker,
 
+                          imageUrl: (validDetail && detail.images[0]?.url) || marker.imageUrl,
                           advertiser: validDetail ? mapPropertyAdvertiser(detail.vendeur) : null,
                         }
                       : null,
@@ -154,7 +163,7 @@ export class HomeMapSectionComponent {
           map((items) =>
             items
               .sort((a, b) => a.index - b.index)
-              .flatMap(({ marker }) => (marker ? [marker] : [])),
+              .flatMap(({ marker }) => (marker?.locationPrecision === 'exact' ? [marker] : [])),
           ),
         ),
       ),

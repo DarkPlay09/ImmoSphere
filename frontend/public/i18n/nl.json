@@ -858,6 +858,7 @@
       "title": "Ontdek vastgoed bij u in de buurt",
       "description": "Filter panden op basis van de nabijheid van Belgische treinstations, scholen en bedrijventerreinen.",
       "searchOnMap": "Zoeken op de kaart",
+      "exactPositionsOnly": "Deze kaart toont alleen panden waarvan de exacte locatie openbaar is.",
       "regionsLabel": "Panden filteren per regio",
       "ariaLabel": "Interactieve vastgoedkaart",
       "allBelgium": "Heel België",
@@ -865,7 +866,6 @@
       "flanders": "Vlaanderen",
       "wallonia": "Wallonië",
       "viewProperty": "Bekijk het pand",
-      "detailsUnavailable": "De detailpagina van het pand is nog niet beschikbaar.",
       "imageAlt": "Pand in {{city}}",
       "types": {
         "penthouse": "Penthouse",
@@ -967,8 +967,8 @@
     },
     "location": {
       "title": "Ligging & Buurt",
-      "description": "Het adres en de nabijgelegen voorzieningen worden hier weergegeven.",
-      "mapPlaceholder": "Ruimte voor de buurtkaart"
+      "mapLabel": "Interactieve kaart van de ligging van het pand",
+      "unavailable": "De locatie van dit pand is niet beschikbaar."
     },
     "connectivity": {
       "title": "Internetverbinding en snelheden",
@@ -3562,10 +3562,14 @@
     }
   },
   "propertyMap": {
+    "propertyCount": "{{count}} panden",
     "legendTitle": "Legenda",
     "exact": "Exacte locatie",
     "confidential": "Vertrouwelijk adres",
     "approximate": "Geschatte locatie",
+    "precisionHelp": "Uitleg bij de kaartmarkeringen",
+    "confidentialHelp": "De aanbieder verbergt het exacte adres. De markering geeft de gemeente aan.",
+    "approximateHelp": "Het adres is openbaar. De exacte coördinaten ontbreken, dus de markering geeft de gemeente aan.",
     "legend": "Volle markering: exacte locatie · 🔒: vertrouwelijk adres · ≈: geschatte locatie"
   },
   "propertyAdvertiser": {
@@ -4247,7 +4251,7 @@
     "none": "Zonder radius",
     "hint": "Afstand in vogelvlucht rond de gemeente.",
     "chip": "Radius: {{radius}} km",
-    "invalidCenter": "Voer de naam van een ondersteunde plaats in, bijvoorbeeld Liège of Namur, om de radius te gebruiken.",
+    "invalidCenter": "Voer een Belgische gemeente in om binnen een straal te zoeken. Voeg bij twijfel de postcode toe, bijvoorbeeld Luik (4000).",
     "approximateNotice": "Afstanden voor panden zonder openbare coördinaten worden geschat vanaf het centrum van hun gemeente. Panden zonder beschikbare locatiegegevens kunnen ontbreken.",
     "zone": "Zoekgebied",
     "removeFilter": "Filter {{label}} verwijderen"

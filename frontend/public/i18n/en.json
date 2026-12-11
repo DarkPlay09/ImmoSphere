@@ -859,6 +859,7 @@
       "title": "Explore properties around you",
       "description": "Filter properties by proximity to Belgian train stations, schools and business districts.",
       "searchOnMap": "Search on the map",
+      "exactPositionsOnly": "This map only shows properties whose exact location is public.",
       "regionsLabel": "Filter properties by region",
       "ariaLabel": "Interactive property map",
       "allBelgium": "All Belgium",
@@ -866,7 +867,6 @@
       "flanders": "Flanders",
       "wallonia": "Wallonia",
       "viewProperty": "View property",
-      "detailsUnavailable": "The property details page is not available yet.",
       "imageAlt": "Property in {{city}}",
       "types": {
         "penthouse": "Penthouse",
@@ -967,8 +967,8 @@
     },
     "location": {
       "title": "Location & Neighbourhood",
-      "description": "The address and nearby points of interest will be displayed here.",
-      "mapPlaceholder": "Neighbourhood map area"
+      "mapLabel": "Interactive map of the property location",
+      "unavailable": "The location of this property is unavailable."
     },
     "connectivity": {
       "title": "Internet connectivity and speeds",
@@ -3562,10 +3562,14 @@
     }
   },
   "propertyMap": {
+    "propertyCount": "{{count}} properties",
     "legendTitle": "Legend",
     "exact": "Exact location",
     "confidential": "Confidential address",
     "approximate": "Approximate location",
+    "precisionHelp": "Understand the map markers",
+    "confidentialHelp": "The advertiser hides the exact address. The marker shows the municipality.",
+    "approximateHelp": "The address is public. Exact coordinates are unavailable, so the marker shows the municipality.",
     "legend": "Solid marker: exact location · 🔒: confidential address · ≈: approximate location"
   },
   "propertyAdvertiser": {
@@ -4247,7 +4251,7 @@
     "none": "No radius",
     "hint": "Straight-line distance around the municipality.",
     "chip": "Radius: {{radius}} km",
-    "invalidCenter": "Enter a supported locality name, such as Liège or Namur, to use the radius filter.",
+    "invalidCenter": "Enter a Belgian municipality to use the radius filter. If the name is ambiguous, add the postcode, for example Liège (4000).",
     "approximateNotice": "Distances for properties without public coordinates are estimated from their municipality centre. Properties with unavailable location data may be excluded.",
     "zone": "Search area",
     "removeFilter": "Remove filter {{label}}"

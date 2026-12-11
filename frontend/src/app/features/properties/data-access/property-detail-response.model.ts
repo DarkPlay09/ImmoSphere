@@ -1,6 +1,7 @@
 import type { Property360View } from '../../../shared/properties/models/property-360-view.model';
 import type { CommercialStatus } from '../../../shared/properties/models/commercial-status.model';
 import type { PropertyPosition } from '../../../shared/properties/models/property-position.model';
+import type { BelgiumRegion } from '../../../shared/notaries/models/property-map-tiem.model';
 
 export interface BienDetailResponseDto {
   id: number;
@@ -11,12 +12,14 @@ export interface BienDetailResponseDto {
   codePostal: number;
   localite: string;
   province: string;
+  region?: BelgiumRegion | null;
 
   adresseConfidentielle: boolean;
   rue: string | null;
   numero: number | null;
   boite: string | null;
   position?: PropertyPosition | null;
+  positionApproximative?: PropertyPosition | null;
 
   emailContact: string | null;
   telephoneContact: string | null;

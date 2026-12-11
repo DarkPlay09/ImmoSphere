@@ -1,6 +1,7 @@
 ﻿import { Property } from './property.model';
 
 import type { PropertyPosition } from './property-position.model';
+import type { BelgiumRegion } from '../../notaries/models/property-map-tiem.model';
 
 export interface PropertySearchResult extends Property {
   description?: string;
@@ -16,8 +17,10 @@ export interface PropertySearchResult extends Property {
   advertiserName?: string;
 
   province?: string | null;
+  region?: BelgiumRegion | null;
 
   addressConfidential?: boolean;
 
   position?: PropertyPosition | null;
+  positionApproximative?: PropertyPosition | null;
 }

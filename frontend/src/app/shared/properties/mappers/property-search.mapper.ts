@@ -47,12 +47,14 @@ export function mapPropertySearchResult(item: PropertySearchApiItem): PropertySe
     addressConfidential: item.adresseConfidentielle,
 
     province: item.province,
+    region: item.region,
 
     position: publicMapPosition(
       item.adresseConfidentielle,
 
       item.position,
     ),
+    positionApproximative: item.positionApproximative,
 
     imageUrl: mapImageUrl(item.imagePrincipale),
 

@@ -8,8 +8,6 @@ import type {
   PropertyMapKind,
 } from '../../notaries/models/property-map-tiem.model';
 
-import { getMapCityCenter, normalizeCity } from '../data-access/map-city-centers';
-
 import type { PropertyAdvertiser } from '../models/property-advertiser.model';
 
 // ==========================================
@@ -18,10 +16,12 @@ import type { PropertyAdvertiser } from '../models/property-advertiser.model';
 
 export interface PropertyMapLocation {
   readonly province?: string | null;
+  readonly region?: BelgiumRegion | null;
 
   readonly addressConfidential?: boolean;
 
   readonly position?: PropertyPosition | null;
+  readonly positionApproximative?: PropertyPosition | null;
 }
 
 export type MappedProperty = PropertyMapItem & {
@@ -29,6 +29,33 @@ export type MappedProperty = PropertyMapItem & {
 
   advertiser?: PropertyAdvertiser | null;
 };
+
+export function groupConfidentialMapProperties(
+  properties: readonly PropertyMapItem[],
+): PropertyMapItem[][] {
+  const groups: PropertyMapItem[][] = [];
+  const groupsByCenter = new Map<string, PropertyMapItem[]>();
+
+  for (const property of properties) {
+    if (property.locationPrecision !== 'confidential') {
+      groups.push([property]);
+      continue;
+    }
+
+    // Les coordonnées d’un marqueur confidentiel proviennent déjà du repère public.
+    const center = `${property.latitude},${property.longitude}`;
+    const group = groupsByCenter.get(center);
+    if (group) {
+      group.push(property);
+    } else {
+      const newGroup = [property];
+      groupsByCenter.set(center, newGroup);
+      groups.push(newGroup);
+    }
+  }
+
+  return groups;
+}
 
 // ==========================================
 // VALIDATION DES COORDONNÉES
@@ -67,7 +94,7 @@ export function publicMapPosition(
 // ==========================================
 
 export function mapProvinceRegion(province: string | null | undefined): BelgiumRegion | null {
-  const value = normalizeCity(province ?? '');
+  const value = (province ?? '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
   switch (value) {
     case 'brabant wallon':
@@ -129,7 +156,7 @@ function mapPropertyKind(title: string): PropertyMapKind {
 // ==========================================
 
 export function mapPropertyToMarker(
-  property: Property,
+  property: Pick<Property, 'id' | 'title' | 'price' | 'city' | 'postalCode' | 'imageUrl' | 'peb'>,
 
   location: PropertyMapLocation,
 ): MappedProperty | null {
@@ -139,15 +166,13 @@ export function mapPropertyToMarker(
     location.position,
   );
 
-  const cityCenter = getMapCityCenter(property.city);
-
-  const position = exactPosition ?? cityCenter;
+  const position = exactPosition ?? publicMapPosition(false, location.positionApproximative);
 
   if (!position) {
     return null;
   }
 
-  const region = mapProvinceRegion(location.province) ?? cityCenter?.region ?? null;
+  const region = mapProvinceRegion(location.province) ?? location.region ?? null;
 
   return {
     id: property.id,

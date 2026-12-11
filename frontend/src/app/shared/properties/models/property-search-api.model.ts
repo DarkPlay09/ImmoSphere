@@ -1,6 +1,7 @@
 ﻿import type { CommercialStatus } from './commercial-status.model';
 
 import type { PropertyPosition } from './property-position.model';
+import type { BelgiumRegion } from '../../notaries/models/property-map-tiem.model';
 
 /**
  * Critères de tri disponibles.
@@ -57,8 +58,10 @@ export interface PropertySearchApiItem {
   codePostal: string;
   localite: string;
   province: string | null;
+  region?: BelgiumRegion | null;
   adresseConfidentielle: boolean;
   position?: PropertyPosition | null;
+  positionApproximative?: PropertyPosition | null;
 
   typeBien: string;
   typeTransaction: string;

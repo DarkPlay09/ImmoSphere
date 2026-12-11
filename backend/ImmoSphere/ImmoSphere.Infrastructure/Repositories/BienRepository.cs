@@ -4,6 +4,7 @@ using ImmoSphere.Domain.Core.Notaries;
 using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Domain.Services.Interfaces;
+using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Mappers;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
@@ -319,6 +320,7 @@ public partial class BienRepository : IBienRepository
         if (adresseModifiee)
         {
             entity.IdentifiantAdresseBest = null;
+            entity.CodeInsCommune = null;
             entity.AdresseLatitude = null;
             entity.AdresseLongitude = null;
             var entree = _context.Entry(entity);
@@ -328,6 +330,7 @@ public partial class BienRepository : IBienRepository
             entree.Property(b => b.CodePostal).IsModified = true;
             entree.Property(b => b.Localite).IsModified = true;
             entree.Property(b => b.IdentifiantAdresseBest).IsModified = true;
+            entree.Property(b => b.CodeInsCommune).IsModified = true;
             entree.Property(b => b.AdresseLatitude).IsModified = true;
             entree.Property(b => b.AdresseLongitude).IsModified = true;
         }
@@ -795,6 +798,8 @@ public partial class BienRepository : IBienRepository
             Position = PositionBien.DepuisCoordonnees(
                 b.EstAdresseConfidentielle == true ? null : b.AdresseLatitude,
                 b.EstAdresseConfidentielle == true ? null : b.AdresseLongitude),
+            PositionApproximative = ReferentielCommunes.TrouverPosition(b.CodeInsCommune, b.Localite, b.CodePostal),
+            Region = ReferentielCommunes.TrouverRegion(b.CodeInsCommune, b.Localite, b.CodePostal),
 
             TypeBien = b.TypeBien != null
                 ? b.TypeBien.Libelle

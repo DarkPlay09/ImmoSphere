@@ -38,7 +38,7 @@
                   [views]="currentState.property.vues360"
                 />
               }
-              <app-property-location />
+              <app-property-location [property]="currentState.property" />
               <app-property-connectivity [coverage]="currentState.property.couvertureInternet" />
               <app-property-energy-certificate
                 [property]="currentState.property"

@@ -38,6 +38,8 @@ public class Bien
     public DateTime? DatePublication { get; set; }
     public bool AdresseConfidentielle { get; set; }
     public PositionBien? Position { get; set; }
+    public PositionBien? PositionApproximative { get; set; }
+    public string? Region { get; set; }
     public string TypeBien { get; set; }
     public string Peb { get; set; }
     public string TypeTransaction { get; set; }

@@ -859,6 +859,7 @@
       "title": "Entdecken Sie Immobilien in Ihrer Nähe",
       "description": "Filtern Sie Immobilien nach der Nähe zu belgischen Bahnhöfen, Schulen und Gewerbegebieten.",
       "searchOnMap": "Auf der Karte suchen",
+      "exactPositionsOnly": "Auf dieser Karte werden nur Immobilien mit öffentlich sichtbarem genauem Standort angezeigt.",
       "regionsLabel": "Immobilien nach Region filtern",
       "ariaLabel": "Interaktive Immobilienkarte",
       "allBelgium": "Ganz Belgien",
@@ -866,7 +867,6 @@
       "flanders": "Flandern",
       "wallonia": "Wallonien",
       "viewProperty": "Immobilie ansehen",
-      "detailsUnavailable": "Die Detailseite der Immobilie ist noch nicht verfügbar.",
       "imageAlt": "Immobilie in {{city}}",
       "types": {
         "penthouse": "Penthouse",
@@ -967,8 +967,8 @@
     },
     "location": {
       "title": "Lage & Umgebung",
-      "description": "Die Adresse und nahegelegene Einrichtungen werden hier angezeigt.",
-      "mapPlaceholder": "Bereich für die Umgebungskarte"
+      "mapLabel": "Interaktive Karte zur Lage der Immobilie",
+      "unavailable": "Der Standort dieser Immobilie ist nicht verfügbar."
     },
     "connectivity": {
       "title": "Internetanschluss und Geschwindigkeit",
@@ -3562,10 +3562,14 @@
     }
   },
   "propertyMap": {
+    "propertyCount": "{{count}} Immobilien",
     "legendTitle": "Legende",
     "exact": "Genaue Position",
     "confidential": "Vertrauliche Adresse",
     "approximate": "Ungefähre Position",
+    "precisionHelp": "Erklärung der Kartenmarkierungen",
+    "confidentialHelp": "Der Anbieter hält die genaue Adresse geheim. Die Markierung zeigt die Gemeinde.",
+    "approximateHelp": "Die Adresse ist öffentlich. Da keine genauen Koordinaten vorliegen, zeigt die Markierung die Gemeinde.",
     "legend": "Ausgefüllte Markierung: genaue Position · 🔒: vertrauliche Adresse · ≈: ungefähre Position"
   },
   "propertyAdvertiser": {
@@ -4247,7 +4251,7 @@
     "none": "Ohne Radius",
     "hint": "Luftlinienentfernung rund um die Gemeinde.",
     "chip": "Radius: {{radius}} km",
-    "invalidCenter": "Geben Sie einen unterstützten Ortsnamen ein, zum Beispiel Liège oder Namur, um den Suchradius zu verwenden.",
+    "invalidCenter": "Geben Sie eine belgische Gemeinde ein, um im Umkreis zu suchen. Ergänzen Sie bei Mehrdeutigkeit die Postleitzahl, zum Beispiel Lüttich (4000).",
     "approximateNotice": "Entfernungen für Immobilien ohne öffentliche Koordinaten werden anhand des Gemeindezentrums geschätzt. Immobilien ohne verfügbare Standortdaten können fehlen.",
     "zone": "Suchgebiet",
     "removeFilter": "Filter {{label}} entfernen"

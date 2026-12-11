@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,7 +12,10 @@ import {
 
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Subscription, switchMap, from, mergeMap, map, catchError, of } from 'rxjs';
+import {
+  Subscription, switchMap, from, mergeMap, map, catchError, forkJoin, of,
+  debounceTime, fromEvent, merge, startWith, take,
+} from 'rxjs';
 
 import { PropertySearchCardComponent } from '../../../../shared/properties/components/property-search-card/property-search-card';
 import { PebBadgeComponent } from '../../../../shared/properties/components/peb-badge/peb-badge.component';
@@ -30,6 +34,7 @@ import {
 import {
   createSearchArea,
   matchesSearchRadius,
+  readSearchLocation,
   readSearchRadius,
 } from '../../../../shared/properties/utils/property-radius-search';
 
@@ -95,11 +100,14 @@ export class PropertiesSearchComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly document = inject(DOCUMENT);
 
   @ViewChild(PropertySearchAdvancedFiltersComponent)
   private advancedFilters?: PropertySearchAdvancedFiltersComponent;
 
   private currentRequest?: Subscription;
+  private listScrollRequest?: Subscription;
+  private listHighlight?: Animation;
   readonly filtersOpen = signal(false);
 
   private readonly pageSize = 12;
@@ -143,6 +151,11 @@ export class PropertiesSearchComponent implements OnInit {
   readonly error = signal<string | null>(null);
 
   readonly selectedPropertyId = signal<number | null>(null);
+  private readonly listJumpPropertyId = signal<number | null>(null);
+  readonly selectedListPropertyId = computed(() => {
+    const selected = this.selectedPropertyId();
+    return selected === this.listJumpPropertyId() ? null : selected;
+  });
 
   readonly appliedTransaction = signal<string | null>(null);
   readonly appliedLocation = signal('');
@@ -172,15 +185,8 @@ export class PropertiesSearchComponent implements OnInit {
 
   readonly radiusValidationError = signal(false);
 
-  readonly searchArea = computed<PropertySearchArea | null>(() => {
-    const radius = this.selectedRadiusKm();
-
-    return radius === null ? null : createSearchArea(this.appliedLocation(), radius);
-  });
-
-  readonly appliedRadiusInvalid = computed(() =>
-    this.selectedRadiusKm() !== null && this.searchArea() === null,
-  );
+  readonly searchArea = signal<PropertySearchArea | null>(null);
+  readonly appliedRadiusInvalid = signal(false);
 
   readonly selectedEtatId = signal<number | null>(null);
   readonly selectedDebitInternetMinMbps = signal<number | null>(null);
@@ -229,10 +235,12 @@ export class PropertiesSearchComponent implements OnInit {
 
         {
           province: property.province,
+          region: property.region,
 
           addressConfidential: property.addressConfidential,
 
           position: property.position,
+          positionApproximative: property.positionApproximative,
         },
       );
 
@@ -270,10 +278,6 @@ export class PropertiesSearchComponent implements OnInit {
 
       this.selectedRadiusKm.set(readSearchRadius(params.get('radiusKm')));
       this.radiusValidationError.set(false);
-
-      if (this.appliedRadiusInvalid()) {
-        this.filtersOpen.set(true);
-      }
 
       this.selectedEtatId.set(this.readId(params.get('etatId')));
       this.selectedDebitInternetMinMbps.set(
@@ -360,21 +364,12 @@ export class PropertiesSearchComponent implements OnInit {
       page: this.readPage(params.get('page')),
       taillePage: this.pageSize,
       tri: this.selectedSort(),
+      ...readSearchLocation(this.appliedLocation()),
     };
 
     const debitInternetMinMbps = this.selectedDebitInternetMinMbps();
     if (debitInternetMinMbps !== null) {
       query.debitInternetMinMbps = debitInternetMinMbps;
-    }
-
-    const location = params.get('location')?.trim() ?? '';
-
-    if (location) {
-      if (/^\d{4}$/.test(location)) {
-        query.codePostal = location;
-      } else {
-        query.localite = location;
-      }
     }
 
     const budgetMax = this.readNumber(params.get('budgetMax'));
@@ -468,6 +463,10 @@ export class PropertiesSearchComponent implements OnInit {
 
   loadResults(): void {
     this.currentRequest?.unsubscribe();
+    this.listScrollRequest?.unsubscribe();
+    this.listHighlight?.cancel();
+    this.listHighlight = undefined;
+    this.listJumpPropertyId.set(null);
 
     this.advertiserRequest?.unsubscribe();
 
@@ -477,18 +476,29 @@ export class PropertiesSearchComponent implements OnInit {
 
     this.error.set(null);
 
-    this.currentRequest = this.optionsService
-      .getOptions()
+    this.appliedRadiusInvalid.set(false);
+    this.searchArea.set(null);
+
+    const radius = this.selectedRadiusKm();
+    this.currentRequest = forkJoin({
+      options: this.optionsService.getOptions(),
+      center: radius === null
+        ? of(null)
+        : this.searchService.findMunicipalityCenter(readSearchLocation(this.appliedLocation())),
+    })
       .pipe(
-        switchMap((options) => {
+        switchMap(({ options, center }) => {
           this.filterOptions.set(options);
 
           const query = this.buildSearchQuery(options);
 
           const provinceIds = this.selectedProvinceIds();
-          const area = this.searchArea();
+          const area = radius === null ? null : createSearchArea(center, radius);
+          this.searchArea.set(area);
 
-          if (this.appliedRadiusInvalid()) {
+          if (radius !== null && area === null) {
+            this.appliedRadiusInvalid.set(true);
+            this.filtersOpen.set(true);
             return of({
               response: { biens: [], total: 0, page: 1, taillePage: this.pageSize, nombrePages: 0 },
               query: {},
@@ -565,7 +575,7 @@ export class PropertiesSearchComponent implements OnInit {
       ? params['location'].trim()
       : params['location'] === null ? '' : this.appliedLocation();
 
-    if (radiusKm !== null && !createSearchArea(location, radiusKm)) {
+    if (radiusKm !== null && location === '') {
       this.radiusValidationError.set(true);
       this.filtersOpen.set(true);
       return;
@@ -617,7 +627,53 @@ export class PropertiesSearchComponent implements OnInit {
   }
 
   selectPropertyFromMap(propertyId: number): void {
+    this.listScrollRequest?.unsubscribe();
+    this.listJumpPropertyId.set(null);
     this.selectedPropertyId.set(propertyId);
+  }
+
+  showPropertyInList(event: MouseEvent, propertyId: number): void {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    const item = this.document.getElementById(`property-result-${propertyId}`);
+    if (!item) return;
+
+    event.preventDefault();
+    this.listJumpPropertyId.set(propertyId);
+    this.listScrollRequest?.unsubscribe();
+    this.listHighlight?.cancel();
+
+    const reducedMotion = this.document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    if (!reducedMotion) {
+      // L’absence de mouvement et les navigateurs sans scrollend passent par le délai d’inactivité.
+      this.listScrollRequest = merge(
+        fromEvent(this.document, 'scrollend'),
+        fromEvent(this.document, 'scroll').pipe(startWith(null), debounceTime(120)),
+      ).pipe(
+        take(1),
+        takeUntilDestroyed(this.destroyRef),
+      ).subscribe(() => this.highlightListItem(item, false));
+    }
+
+    item.scrollIntoView({
+      behavior: reducedMotion ? 'instant' : 'smooth',
+      block: 'center',
+      inline: 'nearest',
+    });
+
+    if (reducedMotion) this.highlightListItem(item, true);
+  }
+
+  private highlightListItem(item: HTMLElement, reducedMotion: boolean): void {
+    item.focus({ preventScroll: true });
+
+    const shadow = '0 0 0 3px #6c2d6b, 0 0 0 7px rgb(108 45 107 / 18%)';
+    const clearShadow = '0 0 0 3px transparent, 0 0 0 7px transparent';
+    this.listHighlight = item.animate?.([
+      { boxShadow: shadow },
+      { boxShadow: shadow, offset: reducedMotion ? 1 : 0.625 },
+      ...(reducedMotion ? [] : [{ boxShadow: clearShadow }]),
+    ], { duration: reducedMotion ? 500 : 800 });
   }
 
   onSortChange(value: string): void {

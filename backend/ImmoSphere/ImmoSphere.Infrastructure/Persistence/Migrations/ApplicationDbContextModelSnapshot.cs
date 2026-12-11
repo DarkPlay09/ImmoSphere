@@ -479,6 +479,11 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("text")
                         .HasColumnName("chemin_peb");
 
+                    b.Property<string>("CodeInsCommune")
+                        .HasMaxLength(5)
+                        .HasColumnType("character varying(5)")
+                        .HasColumnName("code_ins_commune");
+
                     b.Property<string>("CodePostal")
                         .HasColumnType("text")
                         .HasColumnName("code_postal");

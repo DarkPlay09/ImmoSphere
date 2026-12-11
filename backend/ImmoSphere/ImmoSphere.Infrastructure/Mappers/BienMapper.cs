@@ -76,6 +76,10 @@ public static class BienMapper
         result.Position = result.AdresseConfidentielle
             ? null
             : PositionBien.DepuisCoordonnees(entity.AdresseLatitude, entity.AdresseLongitude);
+        result.PositionApproximative = result.Position is null
+            ? ReferentielCommunes.TrouverPosition(entity.CodeInsCommune, entity.Localite, entity.CodePostal)
+            : null;
+        result.Region = ReferentielCommunes.TrouverRegion(entity.CodeInsCommune, entity.Localite, entity.CodePostal);
 
         // ==========================================
         // TABLES DE RÉFÉRENCE
