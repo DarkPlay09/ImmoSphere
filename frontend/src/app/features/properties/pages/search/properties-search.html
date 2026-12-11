@@ -238,15 +238,16 @@
             <div
               class="search-results__item"
               [id]="'property-result-' + property.id"
+              tabindex="-1"
               [class.search-results__item--selected]="
-                property.id === selectedPropertyId()
+                property.id === selectedListPropertyId()
               "
             >
               <app-property-search-card
                 [property]="property"
                 [advertiser]="advertisers().get(property.id) ?? null"
                 [searchQuery]="appliedSearchQuery()"
-                [selected]="property.id === selectedPropertyId()"
+                [selected]="property.id === selectedListPropertyId()"
                 (detailsRequested)="onDetailsRequested($event)"
               />
             </div>
@@ -342,6 +343,7 @@
                   <a
                     class="search-results__preview-link"
                     [href]="'#property-result-' + property.id"
+                    (click)="showPropertyInList($event, property.id)"
                   >
                     Voir dans la liste
 

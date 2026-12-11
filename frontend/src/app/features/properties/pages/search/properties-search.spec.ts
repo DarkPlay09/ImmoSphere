@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
@@ -21,6 +23,8 @@ describe('PropertiesSearchComponent', () => {
       providers: [
         provideTranslateService(),
         provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
         {
           provide: PropertySearchOptionsService,
           useValue: {
@@ -205,6 +209,58 @@ describe('PropertiesSearchComponent', () => {
         queryParams: { tri: 'prix-asc', page: null },
       }),
     );
+  });
+
+  it('attend la fin du défilement avant de mettre en évidence le bien dans la liste', () => {
+    component.results.set([{
+      id: 8,
+      title: 'Maison à Namur',
+      price: 250000,
+      city: 'Namur',
+      postalCode: '5000',
+      addressVisibility: 'full',
+      imageUrl: '/test/house.png',
+      transactionType: 'sale',
+      isVisit360: false,
+      bedrooms: 3,
+      bathrooms: 1,
+      areaM2: 100,
+      addressConfidential: false,
+      position: { latitude: 50.46, longitude: 4.87 },
+    }]);
+    component.selectPropertyFromMap(8);
+    component.setViewMode('list');
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+    const item = element.querySelector<HTMLElement>('#property-result-8')!;
+    const link = element.querySelector<HTMLAnchorElement>('.search-results__preview-link')!;
+    const cancel = vi.fn();
+    const animate = vi.fn().mockReturnValue({ cancel });
+    const scrollIntoView = vi.fn();
+    Object.assign(item, { scrollIntoView, animate });
+
+    link.click();
+    fixture.detectChanges();
+
+    expect(scrollIntoView).toHaveBeenCalledWith(expect.objectContaining({ block: 'center', behavior: 'smooth' }));
+    expect(animate).not.toHaveBeenCalled();
+
+    element.ownerDocument.dispatchEvent(new Event('scrollend'));
+    expect(element.ownerDocument.activeElement).toBe(item);
+    expect(animate).toHaveBeenCalledWith(
+      expect.arrayContaining([expect.objectContaining({ offset: 0.625 })]),
+      { duration: 800 },
+    );
+    expect(component.selectedPropertyId()).toBe(8);
+    expect(item.classList.contains('search-results__item--selected')).toBe(false);
+    expect(item.querySelector('.search-card--selected')).toBeNull();
+
+    link.click();
+    expect(cancel).toHaveBeenCalledOnce();
+    expect(animate).toHaveBeenCalledTimes(1);
+    element.ownerDocument.dispatchEvent(new Event('scrollend'));
+    expect(animate).toHaveBeenCalledTimes(2);
   });
   it('restaure le rayon depuis l’URL et recherche au-delà de la commune', async () => {
     const router = TestBed.inject(Router);

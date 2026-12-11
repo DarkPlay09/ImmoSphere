@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,7 +12,10 @@ import {
 
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Subscription, switchMap, from, mergeMap, map, catchError, forkJoin, of } from 'rxjs';
+import {
+  Subscription, switchMap, from, mergeMap, map, catchError, forkJoin, of,
+  debounceTime, fromEvent, merge, startWith, take,
+} from 'rxjs';
 
 import { PropertySearchCardComponent } from '../../../../shared/properties/components/property-search-card/property-search-card';
 import { PebBadgeComponent } from '../../../../shared/properties/components/peb-badge/peb-badge.component';
@@ -96,11 +100,14 @@ export class PropertiesSearchComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly document = inject(DOCUMENT);
 
   @ViewChild(PropertySearchAdvancedFiltersComponent)
   private advancedFilters?: PropertySearchAdvancedFiltersComponent;
 
   private currentRequest?: Subscription;
+  private listScrollRequest?: Subscription;
+  private listHighlight?: Animation;
   readonly filtersOpen = signal(false);
 
   private readonly pageSize = 12;
@@ -144,6 +151,11 @@ export class PropertiesSearchComponent implements OnInit {
   readonly error = signal<string | null>(null);
 
   readonly selectedPropertyId = signal<number | null>(null);
+  private readonly listJumpPropertyId = signal<number | null>(null);
+  readonly selectedListPropertyId = computed(() => {
+    const selected = this.selectedPropertyId();
+    return selected === this.listJumpPropertyId() ? null : selected;
+  });
 
   readonly appliedTransaction = signal<string | null>(null);
   readonly appliedLocation = signal('');
@@ -451,6 +463,10 @@ export class PropertiesSearchComponent implements OnInit {
 
   loadResults(): void {
     this.currentRequest?.unsubscribe();
+    this.listScrollRequest?.unsubscribe();
+    this.listHighlight?.cancel();
+    this.listHighlight = undefined;
+    this.listJumpPropertyId.set(null);
 
     this.advertiserRequest?.unsubscribe();
 
@@ -611,7 +627,53 @@ export class PropertiesSearchComponent implements OnInit {
   }
 
   selectPropertyFromMap(propertyId: number): void {
+    this.listScrollRequest?.unsubscribe();
+    this.listJumpPropertyId.set(null);
     this.selectedPropertyId.set(propertyId);
+  }
+
+  showPropertyInList(event: MouseEvent, propertyId: number): void {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    const item = this.document.getElementById(`property-result-${propertyId}`);
+    if (!item) return;
+
+    event.preventDefault();
+    this.listJumpPropertyId.set(propertyId);
+    this.listScrollRequest?.unsubscribe();
+    this.listHighlight?.cancel();
+
+    const reducedMotion = this.document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    if (!reducedMotion) {
+      // L’absence de mouvement et les navigateurs sans scrollend passent par le délai d’inactivité.
+      this.listScrollRequest = merge(
+        fromEvent(this.document, 'scrollend'),
+        fromEvent(this.document, 'scroll').pipe(startWith(null), debounceTime(120)),
+      ).pipe(
+        take(1),
+        takeUntilDestroyed(this.destroyRef),
+      ).subscribe(() => this.highlightListItem(item, false));
+    }
+
+    item.scrollIntoView({
+      behavior: reducedMotion ? 'instant' : 'smooth',
+      block: 'center',
+      inline: 'nearest',
+    });
+
+    if (reducedMotion) this.highlightListItem(item, true);
+  }
+
+  private highlightListItem(item: HTMLElement, reducedMotion: boolean): void {
+    item.focus({ preventScroll: true });
+
+    const shadow = '0 0 0 3px #6c2d6b, 0 0 0 7px rgb(108 45 107 / 18%)';
+    const clearShadow = '0 0 0 3px transparent, 0 0 0 7px transparent';
+    this.listHighlight = item.animate?.([
+      { boxShadow: shadow },
+      { boxShadow: shadow, offset: reducedMotion ? 1 : 0.625 },
+      ...(reducedMotion ? [] : [{ boxShadow: clearShadow }]),
+    ], { duration: reducedMotion ? 500 : 800 });
   }
 
   onSortChange(value: string): void {

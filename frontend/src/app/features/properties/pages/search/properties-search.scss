@@ -387,10 +387,10 @@
   &__item {
     width: 100%;
     min-width: 0;
+    border-radius: 14px;
     scroll-margin-top: 100px;
 
     &--selected {
-      border-radius: 14px;
       outline: 2px solid rgba(108, 45, 107, 0.25);
       outline-offset: 2px;
     }
