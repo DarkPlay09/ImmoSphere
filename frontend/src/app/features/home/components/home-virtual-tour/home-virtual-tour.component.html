@@ -16,123 +16,57 @@
     </header>
 
     @if (property(); as featuredProperty) {
-      <article class="featured-property">
-        <div class="featured-property__identity">
-          <div class="featured-property__labels">
-            <span
-              class="featured-property__transaction"
-              [class.featured-property__transaction--rent]="isRental()"
-            >
-              {{ transactionKey() | translate }}
-            </span>
-
-            <span class="featured-property__label">
-              {{ keys + '.featuredProperty' | translate }}
-            </span>
+      <ng-template #propertySummary>
+        <div class="featured-property">
+          <div class="featured-property__meta">
+            <span class="featured-property__transaction">{{ transactionKey() | translate }}</span>
+            @if (location(); as place) {
+              <span class="featured-property__location">
+                <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                {{ place }}
+              </span>
+            }
           </div>
 
-          <h3>{{ featuredProperty.titre }}</h3>
-
-          @if (location()) {
-            <p class="featured-property__location">
-              <span
-                class="material-symbols-outlined"
-                aria-hidden="true"
-              >
-                location_on
-              </span>
-
-              {{ location() }}
+          @if (formattedPrice(); as price) {
+            <p class="featured-property__price">
+              {{ price }}
+              @if (isRental()) {
+                <span>{{ keys + '.perMonth' | translate }}</span>
+              }
             </p>
           }
-        </div>
 
-        <div class="featured-property__details">
-          <div class="featured-property__pricing">
-            @if (formattedPrice(); as price) {
-              <p class="featured-property__price">
-                {{ price }}
-
-                @if (isRental()) {
-                  <span class="featured-property__period">
-                    {{ keys + '.perMonth' | translate }}
-                  </span>
-                }
-              </p>
-            }
-
-            @if (peb(); as rating) {
-              <app-peb-badge
-                [rating]="rating"
-                size="medium"
-              />
-            }
-          </div>
-
-          @if (characteristics(); as info) {
-            <div class="featured-property__features">
-              @if (info.nombreChambres > 0) {
-                <span class="featured-property__feature">
-                  <span
-                    class="material-symbols-outlined"
-                    aria-hidden="true"
-                  >
-                    bed
-                  </span>
-
-                  {{ info.nombreChambres }}
-
-                  {{
-                    'propertyDetail.summary.facts.bedrooms'
-                      | translate
-                  }}
-                </span>
+          @let info = characteristics();
+          @let rating = peb();
+          @if ((info?.surfaceHabitable ?? 0) > 0 || (info?.nombreChambres ?? 0) > 0 || rating) {
+            <ul class="featured-property__features">
+              @if (info && info.surfaceHabitable > 0) {
+                <li>
+                  <span class="material-symbols-outlined" aria-hidden="true">square_foot</span>
+                  {{ keys + '.livingArea' | translate: { value: info.surfaceHabitable } }}
+                </li>
               }
-
-              @if (info.nombreSallesDeBain > 0) {
-                <span class="featured-property__feature">
-                  <span
-                    class="material-symbols-outlined"
-                    aria-hidden="true"
-                  >
-                    bathtub
-                  </span>
-
-                  {{ info.nombreSallesDeBain }}
-
-                  {{
-                    'propertyDetail.summary.facts.bathrooms'
-                      | translate
-                  }}
-                </span>
+              @if (info && info.nombreChambres > 0) {
+                <li>
+                  <span class="material-symbols-outlined" aria-hidden="true">bed</span>
+                  {{ info.nombreChambres }} {{ 'propertyDetail.summary.facts.bedrooms' | translate }}
+                </li>
               }
-
-              @if (info.surfaceHabitable > 0) {
-                <span class="featured-property__feature">
-                  <span
-                    class="material-symbols-outlined"
-                    aria-hidden="true"
-                  >
-                    square_foot
-                  </span>
-
-                  {{
-                    'propertyDetail.values.area'
-                      | translate: {
-                      value: info.surfaceHabitable
-                    }
-                  }}
-                </span>
+              @if (rating) {
+                <li><app-peb-badge [rating]="rating" size="small" /></li>
               }
-            </div>
+            </ul>
           }
         </div>
-      </article>
+      </ng-template>
 
       <app-property-virtual-tour
         variant="showcase"
         [views]="featuredProperty.vues360"
         [propertyId]="featuredProperty.id"
+        [showcaseTitle]="featuredProperty.titre"
+        [showcaseSummary]="propertySummary"
       />
     } @else if (loading()) {
       <div

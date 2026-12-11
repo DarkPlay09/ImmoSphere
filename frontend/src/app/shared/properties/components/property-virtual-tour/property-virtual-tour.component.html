@@ -1,6 +1,7 @@
 <section
   class="virtual-tour"
   [class.virtual-tour--showcase]="variant() === 'showcase'"
+  [class.virtual-tour--featured]="variant() === 'showcase' && showcaseSummary()"
   [attr.aria-labelledby]="variant() === 'detail' ? 'virtual-tour-title' : null"
 >
   @if (variant() === 'detail') {
@@ -14,6 +15,10 @@
 
   @if (selectedView(); as currentView) {
     <div class="virtual-tour__content">
+      @if (variant() === 'showcase' && showcaseTitle(); as title) {
+        <h3 class="virtual-tour__property-title">{{ title }}</h3>
+      }
+
       <div
         #viewerContainer
         class="virtual-tour__viewer"
@@ -148,6 +153,12 @@
       </div>
 
       <aside class="virtual-tour__rooms-panel">
+        @if (variant() === 'showcase' && showcaseSummary(); as summary) {
+          <div class="virtual-tour__summary">
+            <ng-container [ngTemplateOutlet]="summary" />
+          </div>
+        }
+
         <div class="virtual-tour__rooms-header">
           <h3>{{ 'propertyDetail.virtualTour.roomsTitle' | translate }}</h3>
         </div>
@@ -174,7 +185,9 @@
 
         @if (variant() === 'showcase') {
           <div class="virtual-tour__showcase-actions">
-            <p>{{ 'home.virtualTour.instructions' | translate }}</p>
+            @if (!showcaseSummary()) {
+              <p>{{ 'home.virtualTour.instructions' | translate }}</p>
+            }
 
             <button type="button" class="virtual-tour__try" (click)="toggleFullscreen()">
               <span class="material-symbols-outlined" aria-hidden="true">360</span>
