@@ -30,6 +30,14 @@
     "closeMenu": "Close navigation menu"
   },
   "publishProperty": {
+    "exit": {
+      "title": "Leave this listing?",
+      "description": "If you leave without saving, your local changes will be discarded.",
+      "stay": "Stay",
+      "discard": "Leave without saving",
+      "save": "Save and leave",
+      "error": "Saving failed. Check your details or try again."
+    },
     "photoEditor": {
       "title": "ImmoSphere Studio",
       "comparison": "Review your edit",

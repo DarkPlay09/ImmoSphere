@@ -30,6 +30,14 @@
     "closeMenu": "Navigationsmenü schließen"
   },
   "publishProperty": {
+    "exit": {
+      "title": "Inserat verlassen?",
+      "description": "Wenn du ohne Speichern gehst, werden deine lokalen Änderungen verworfen.",
+      "stay": "Bleiben",
+      "discard": "Ohne Speichern verlassen",
+      "save": "Speichern und verlassen",
+      "error": "Speichern fehlgeschlagen. Prüfe deine Angaben oder versuche es erneut."
+    },
     "photoEditor": {
       "title": "ImmoSphere Studio",
       "comparison": "Vergleich vor dem Speichern",

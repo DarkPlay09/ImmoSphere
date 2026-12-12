@@ -1,4 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
 import {
   navigateToPublicationStep,
   PUBLICATION_STEPS,
@@ -48,6 +49,7 @@ export class PublicationComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly publishApi = inject(PublishPropertyApiService);
+  private readonly workspace = this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
   private readonly authApi = inject(AuthApiService);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -85,12 +87,20 @@ export class PublicationComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.form.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      if (this.workspace && this.form.dirty && this.draftId !== null) {
+        this.workspace.stageFields(this.draftId, { prix: this.form.controls.prix.value });
+        if (this.form.controls.phoneNumber.dirty) {
+          this.workspace.stagePhone(this.draftId, this.form.controls.phoneNumber.value);
+        }
+      }
+    });
     this.loadPublication();
   }
 
   loadPublication(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!Number.isInteger(id) || (id <= 0 && !(this.workspace && id === LOCAL_DRAFT_ID))) {
       this.loading.set(false);
       this.loadError.set(true);
       return;
@@ -114,7 +124,7 @@ export class PublicationComponent implements OnInit {
           this.completeness.set(completeness);
           this.form.patchValue({
             prix: draft.prix ?? 0,
-            phoneNumber: this.session.user()?.phoneNumber ?? '',
+            phoneNumber: this.workspace?.stagedPhone(id) ?? this.session.user()?.phoneNumber ?? '',
           });
         },
         error: () => this.loadError.set(true),
@@ -209,13 +219,19 @@ export class PublicationComponent implements OnInit {
       .updateDraft(id, request)
       .pipe(
         tap(() => this.draft.set({ ...draft, ...request })),
-        switchMap(() => this.authApi.updateProfile(profileRequest)),
-        tap((updatedUser) => this.session.updateCurrentUser(updatedUser)),
+        switchMap(() => {
+          if (this.workspace) {
+            this.workspace.stagePhone(id, phoneNumber);
+            return this.workspace.save(id);
+          }
+          return this.authApi.updateProfile(profileRequest).pipe(tap((updatedUser) => this.session.updateCurrentUser(updatedUser)));
+        }),
         switchMap(() => this.publishApi.getCompleteness(id)),
         tap((completeness) => this.completeness.set(completeness)),
         switchMap((completeness) => {
           if (!publishAfterSave) {
             this.saveSucceeded.set(true);
+            this.form.markAsPristine();
             return EMPTY;
           }
           if (draft.statutPublication !== 'Brouillon') {
@@ -234,7 +250,7 @@ export class PublicationComponent implements OnInit {
         next: (result) => {
           this.published.set(result.statutPublication === 'Publiee');
           void this.router.navigate(
-            result.statutPublication === 'Publiee' ? ['/properties', id] : ['/account/properties'],
+            result.statutPublication === 'Publiee' ? ['/properties', this.workspace?.serverId(id) ?? id] : ['/account/properties'],
           );
         },
         error: (error: HttpErrorResponse) => {

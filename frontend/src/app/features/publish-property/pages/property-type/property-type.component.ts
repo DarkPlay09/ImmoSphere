@@ -1,3 +1,4 @@
+import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
 import {
   navigateToPublicationStep,
   PUBLICATION_STEPS,
@@ -57,6 +58,7 @@ const PROPERTY_PRESENTATIONS: Record<string, ChoicePresentation> = {
 export class PropertyTypeComponent implements OnInit {
   private readonly optionsService = inject(PropertySearchOptionsService);
   private readonly publishApi = inject(PublishPropertyApiService);
+  private readonly workspace = this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -98,7 +100,7 @@ export class PropertyTypeComponent implements OnInit {
       .pipe(
         switchMap((options) =>
           draftId === null
-            ? of({ options, draft: null })
+            ? (this.workspace?.resumeLocalDraft() ?? of(null)).pipe(map((draft) => ({ options, draft })))
             : this.publishApi.getDraft(draftId).pipe(map((draft) => ({ options, draft }))),
         ),
         takeUntilDestroyed(this.destroyRef),
@@ -223,6 +225,9 @@ export class PropertyTypeComponent implements OnInit {
 
     saveRequest$
       .pipe(
+        switchMap((id) => this.workspace && !continueAfterSave
+          ? this.workspace.save(id).pipe(map(() => id))
+          : of(id)),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.saving.set(false)),
       )
@@ -251,11 +256,22 @@ export class PropertyTypeComponent implements OnInit {
     this.submitError.set(false);
     this.quotaLimit.set(null);
     this.quotaCurrent.set(null);
+    const typeBienId = this.selectedPropertyTypeId();
+    const typeTransactionId = this.selectedTransactionId();
+    if (this.workspace && typeBienId !== null && typeTransactionId !== null) {
+      const id = this.savedDraftId() ?? LOCAL_DRAFT_ID;
+      this.workspace.stageFields(id, {
+        typeBienId,
+        typeTransactionId,
+        typeConfigurationId: this.shouldShowConfiguration() ? this.selectedConfigurationId() : null,
+      });
+      this.savedDraftId.set(id);
+    }
   }
 
   private readDraftId(): number | null {
     const value = Number(this.route.snapshot.queryParamMap.get('draftId'));
-    return Number.isInteger(value) && value > 0 ? value : null;
+    return Number.isInteger(value) && (value > 0 || (this.workspace && value === LOCAL_DRAFT_ID)) ? value : null;
   }
 
   private sortByPresentation(

@@ -30,6 +30,14 @@
     "closeMenu": "Navigatiemenu sluiten"
   },
   "publishProperty": {
+    "exit": {
+      "title": "Publicatie verlaten?",
+      "description": "Als je vertrekt zonder op te slaan, gaan je lokale wijzigingen verloren.",
+      "stay": "Blijven",
+      "discard": "Verlaten zonder opslaan",
+      "save": "Opslaan en verlaten",
+      "error": "Opslaan is mislukt. Controleer je gegevens of probeer opnieuw."
+    },
     "photoEditor": {
       "title": "ImmoSphere Studio",
       "comparison": "Vergelijken voor het opslaan",

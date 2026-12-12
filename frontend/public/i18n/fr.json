@@ -30,6 +30,14 @@
     "closeMenu": "Fermer le menu de navigation"
   },
   "publishProperty": {
+    "exit": {
+      "title": "Quitter la publication ?",
+      "description": "Si tu quittes sans enregistrer, tes modifications locales seront supprimées.",
+      "stay": "Rester",
+      "discard": "Quitter sans enregistrer",
+      "save": "Enregistrer et quitter",
+      "error": "L’enregistrement a échoué. Vérifie les informations ou réessaie."
+    },
     "photoEditor": {
       "title": "ImmoSphere Studio",
       "comparison": "Comparaison avant validation",

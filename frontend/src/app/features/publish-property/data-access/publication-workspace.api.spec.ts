@@ -1,0 +1,95 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { ActivatedRouteSnapshot, convertToParamMap, provideRouter, RouterStateSnapshot } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../../../environments/environments';
+import { AuthSessionService } from '../../auth/data-access/auth-session.service';
+import { confirmPublicationExit, PublicationExit } from '../utils/publication-exit.guard';
+import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from './publication-workspace.api';
+
+describe('PublicationWorkspaceApi', () => {
+  const url = `${environment.apiUrl}/api/biens`;
+  let workspace: PublicationWorkspaceApi;
+  let http: HttpTestingController;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        { provide: AuthSessionService, useValue: { user: () => null } },
+      ],
+    });
+    workspace = TestBed.inject(PublicationWorkspaceApi);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => http.verify());
+
+  it('conserve le bien en local et crée le brouillon uniquement au moment de l’enregistrement', async () => {
+    const local = await firstValueFrom(workspace.createDraft({ typeBienId: 1, typeTransactionId: 2 }));
+    await firstValueFrom(workspace.updateDraft(local.id, { typeBienId: 1, typeTransactionId: 2, titre: 'Maison' }));
+    expect(await firstValueFrom(workspace.getDraft(local.id))).toMatchObject({ id: LOCAL_DRAFT_ID, titre: 'Maison' });
+    http.expectNone(() => true);
+
+    const saving = firstValueFrom(workspace.save(local.id));
+    await Promise.resolve();
+    http.expectOne({ method: 'POST', url }).flush({ id: 42 });
+    http.expectOne({ method: 'GET', url: `${url}/42/brouillon` }).flush({
+      id: 42, statutPublication: 'Brouillon', typeBienId: 1, typeTransactionId: 2,
+    });
+    const update = http.expectOne({ method: 'PUT', url: `${url}/42/brouillon` });
+    expect(update.request.body).toMatchObject({ titre: 'Maison' });
+    update.flush(null);
+
+    expect(await saving).toBe(42);
+    expect(workspace.hasChanges(local.id)).toBe(false);
+  });
+
+  it('diffère la suppression d’une photo jusqu’à l’enregistrement', async () => {
+    await firstValueFrom(workspace.deletePhoto(42, 17));
+    http.expectNone(() => true);
+    const saving = firstValueFrom(workspace.save(42));
+    await workspace.restored;
+    http.expectOne({ method: 'DELETE', url: `${url}/42/brouillon/photos/17` }).flush(null);
+    expect(await saving).toBe(42);
+  });
+
+  it('protège la sortie du parcours et autorise la navigation entre les étapes', async () => {
+    workspace.stageFields(42, { titre: 'Maison' });
+    const route = { paramMap: convertToParamMap({ id: 42 }), queryParamMap: convertToParamMap({}) } as ActivatedRouteSnapshot;
+    const state = { url: '/publier-un-bien/42/presentation' } as RouterStateSnapshot;
+    const navigate = (url: string) => TestBed.runInInjectionContext(() =>
+      confirmPublicationExit({}, route, state, { url } as RouterStateSnapshot));
+
+    expect(await navigate('/publier-un-bien/42/publication')).toBe(true);
+    const navigation = navigate('/');
+    await workspace.restored;
+    const exit = TestBed.inject(PublicationExit);
+    expect(exit.open()).toBe(true);
+    exit.discard();
+    expect(await navigation).toBe(true);
+    expect(workspace.hasChanges(42)).toBe(false);
+    http.expectNone(() => true);
+  });
+});
+
+describe('PublicationExit', () => {
+  it('reste sur la page après une erreur et permet de réessayer l’enregistrement', async () => {
+    const exit = new PublicationExit();
+    const save = vi.fn().mockRejectedValueOnce(new Error('Échec')).mockResolvedValueOnce(undefined);
+    const discard = vi.fn();
+    const navigation = exit.confirm(save, discard);
+
+    await exit.save();
+    expect(exit.open()).toBe(true);
+    expect(exit.failed()).toBe(true);
+    expect(discard).not.toHaveBeenCalled();
+
+    await exit.save();
+    expect(await navigation).toBe(true);
+    expect(discard).toHaveBeenCalledOnce();
+  });
+});

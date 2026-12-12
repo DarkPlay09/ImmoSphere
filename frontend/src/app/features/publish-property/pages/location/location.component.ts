@@ -1,3 +1,4 @@
+import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
 import {
   navigateToPublicationStep,
   PUBLICATION_STEPS,
@@ -78,6 +79,7 @@ export class LocationComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly publishApi = inject(PublishPropertyApiService);
+  private readonly workspace = this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
   private readonly adresseApi = inject(AdresseApiService);
   private readonly translate = inject(TranslateService);
   private readonly optionsService = inject(PropertySearchOptionsService);
@@ -116,6 +118,11 @@ export class LocationComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.form.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      if (this.workspace && this.form.dirty && this.draftId !== null) {
+        this.stageLocalAddress();
+      }
+    });
     this.observerSaisieAdresse();
     this.demandeVerificationAutomatique
       .pipe(switchMap(() => timer(500)), takeUntilDestroyed(this.destroyRef))
@@ -130,6 +137,7 @@ export class LocationComponent implements OnInit {
     merge(rue.valueChanges, codePostal.valueChanges, numero.valueChanges, boite.valueChanges, localite.valueChanges)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
+        if (this.draftId !== null) this.workspace?.clearAddress(this.draftId);
         this.reinitialiserConfirmation();
         this.demandeVerificationAutomatique.next();
       });
@@ -162,13 +170,28 @@ export class LocationComponent implements OnInit {
   }
 
   selectionnerRue(suggestion: SuggestionRue): void {
+    if (this.draftId !== null) this.workspace?.clearAddress(this.draftId);
     this.reinitialiserConfirmation();
     const rue = this.form.controls.rue;
     rue.setValue(suggestion.rue, { emitEvent: false });
     rue.markAsDirty();
     this.identifiantRueBest.set(suggestion.identifiantRueBest);
     this.suggestionsRues.set({ statut: 'repos' });
+    this.stageLocalAddress();
     this.demandeVerificationAutomatique.next();
+  }
+
+  private stageLocalAddress(): void {
+    if (!this.workspace || this.draftId === null) return;
+    const values = this.form.getRawValue();
+    this.workspace.stageFields(this.draftId, {
+      ...values,
+      rue: values.rue?.trim(),
+      numero: values.numero?.trim(),
+      boite: normaliserBoite(values.boite),
+      codePostal: values.codePostal?.trim(),
+      localite: values.localite?.trim(),
+    });
   }
 
   private lireDemandeConfirmation(): DemandeConfirmationAdresse | null {
@@ -224,6 +247,13 @@ export class LocationComponent implements OnInit {
         if (confirmation.statut === 'confirmee') {
           this.form.controls.localite.setValue(confirmation.adresse.localite, { emitEvent: false });
           this.form.controls.localite.markAsDirty();
+          if (this.workspace && this.draftId !== null) {
+            this.workspace.rememberAddress(this.draftId, confirmation.adresse);
+            if (this.form.dirty) {
+              this.stageLocalAddress();
+              this.workspace.enregistrerAdresse(this.draftId, confirmation.adresse.identifiantBest, this.langueAdresse()).subscribe();
+            }
+          }
         }
         this.confirmationAdresse.set(confirmation);
         apresConfirmation?.(confirmation);
@@ -243,7 +273,7 @@ export class LocationComponent implements OnInit {
 
   loadDraft(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!Number.isInteger(id) || (id <= 0 && !(this.workspace && id === LOCAL_DRAFT_ID))) {
       this.loading.set(false);
       this.loadError.set(true);
       return;
@@ -278,7 +308,11 @@ export class LocationComponent implements OnInit {
             { emitEvent: false },
           );
           this.reinitialiserConfirmation();
-          if (draft.identifiantAdresseBest) {
+          const adresseLocale = this.workspace?.stagedAddress(id);
+          if (adresseLocale) {
+            this.workspace?.rememberAddress(id, adresseLocale);
+            this.confirmationAdresse.set({ statut: 'confirmee', adresse: adresseLocale });
+          } else if (draft.identifiantAdresseBest) {
             this.confirmationAdresse.set({
               statut: 'enregistree',
               adresse: {
@@ -362,6 +396,9 @@ export class LocationComponent implements OnInit {
               )
             : of(null);
         }),
+        switchMap((adresseEnregistree) => this.workspace && !continueAfterSave
+          ? this.workspace.save(id).pipe(map(() => adresseEnregistree))
+          : of(adresseEnregistree)),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {
           this.saving.set(false);
@@ -380,6 +417,7 @@ export class LocationComponent implements OnInit {
             this.draft.set({ ...draft, ...request, ...champsAdresse, identifiantAdresseBest: identifiantBest });
             this.confirmationAdresse.set({ statut: 'enregistree', adresse: adresseEnregistree });
           }
+          this.form.markAsPristine();
           this.saveSucceeded.set(true);
           if (continueAfterSave) {
             void this.router.navigate(['/publier-un-bien', id, 'caracteristiques']);

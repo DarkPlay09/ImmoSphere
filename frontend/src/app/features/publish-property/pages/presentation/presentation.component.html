@@ -208,7 +208,7 @@
                     photo.texteAlternatif ||
                       ('publishProperty.presentationStep.photos.photo' | translate)
                   }}</span>
-                  @if (canEditPhotos()) {
+                  @if (canEditPhotos() && photo.id > 0) {
                     <button
                       #editPhotoButton
                       type="button"

@@ -1,4 +1,7 @@
 import { Routes } from '@angular/router';
+import { PublishPropertyApiService } from './features/publish-property/data-access/publish-property-api.service';
+import { PublicationWorkspaceApi } from './features/publish-property/data-access/publication-workspace.api';
+import { confirmPublicationExit } from './features/publish-property/utils/publication-exit.guard';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { agencyManagerGuard } from './features/agency-management/guards/agency-manager.guard';
 import { agencyMemberGuard } from './features/agency-management/guards/agency-member.guard';
@@ -10,6 +13,11 @@ import { notaryManagementGuard } from './features/notary-management/guards/notar
 import { adminGuard } from './features/admin/guards/admin.guard';
 
 import { NOTARY_MANAGEMENT_CHILD_ROUTES } from './features/notary-management/notary-management.routes';
+
+const publicationWorkspace = {
+  canDeactivate: [confirmPublicationExit],
+  providers: [{ provide: PublishPropertyApiService, useExisting: PublicationWorkspaceApi }],
+};
 
 export const routes: Routes = [
   {
@@ -232,6 +240,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien',
+        ...publicationWorkspace,
         canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/property-type/property-type.component').then(
@@ -240,6 +249,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien/:id/localisation',
+        ...publicationWorkspace,
         canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/location/location.component').then(
@@ -248,6 +258,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien/:id/caracteristiques',
+        ...publicationWorkspace,
         canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/characteristics/characteristics.component').then(
@@ -256,6 +267,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien/:id/presentation',
+        ...publicationWorkspace,
         canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/presentation/presentation.component').then(
@@ -264,6 +276,7 @@ export const routes: Routes = [
       },
       {
         path: 'publier-un-bien/:id/publication',
+        ...publicationWorkspace,
         canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/publish-property/pages/publication/publication.component').then(

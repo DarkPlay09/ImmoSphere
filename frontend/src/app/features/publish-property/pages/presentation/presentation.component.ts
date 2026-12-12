@@ -1,3 +1,4 @@
+import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
 import {
   navigateToPublicationStep,
   PUBLICATION_STEPS,
@@ -18,7 +19,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { catchError, concatMap, finalize, forkJoin, from, of, toArray } from 'rxjs';
+import { catchError, concatMap, finalize, forkJoin, from, of, switchMap, toArray } from 'rxjs';
 
 import { AccountSubscriptionStatus } from '../../../agency-management/models/agency-subscription.model';
 import { PersonalSubscriptionService } from '../../../profile/data-access/personal-subscription.service';
@@ -51,6 +52,7 @@ export class PresentationComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly publishApi = inject(PublishPropertyApiService);
+  private readonly workspace = this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly subscriptionStatusApi = inject(PersonalSubscriptionService, { optional: true });
@@ -106,12 +108,17 @@ export class PresentationComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.form.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      if (this.workspace && this.form.dirty && this.draftId !== null) {
+        this.workspace.stageFields(this.draftId, this.form.getRawValue());
+      }
+    });
     this.loadPresentation();
   }
 
   loadPresentation(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!Number.isInteger(id) || (id <= 0 && !(this.workspace && id === LOCAL_DRAFT_ID))) {
       this.loading.set(false);
       this.loadError.set(true);
       return;
@@ -165,11 +172,12 @@ export class PresentationComponent implements OnInit {
   }
 
   photoUrl(photo: PropertyDraftPhoto): string {
+    if (photo.chemin.startsWith('blob:')) return photo.chemin;
     return resolveApiImageUrl(photo.chemin) ?? '';
   }
 
   openPhotoEditor(photo: PropertyDraftPhoto, trigger: HTMLButtonElement): void {
-    if (this.draftId === null || !this.canEditPhotos()) {
+    if (this.draftId === null || !this.canEditPhotos() || photo.id < 0) {
       return;
     }
     if (!this.aiPhotoEditingAllowed()) {
@@ -196,6 +204,7 @@ export class PresentationComponent implements OnInit {
   }
 
   tourUrl(tour: PropertyDraftTour): string {
+    if (tour.url.startsWith('blob:')) return tour.url;
     return resolveApiImageUrl(tour.url) ?? '';
   }
 
@@ -401,6 +410,7 @@ export class PresentationComponent implements OnInit {
     this.publishApi
       .updateDraft(id, request)
       .pipe(
+        switchMap(() => this.workspace && !continueAfterSave ? this.workspace.save(id) : of(id)),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.saving.set(false)),
       )
@@ -408,8 +418,11 @@ export class PresentationComponent implements OnInit {
         next: () => {
           this.draft.set({ ...draft, ...request });
           this.saveSucceeded.set(true);
+          this.form.markAsPristine();
           if (continueAfterSave) {
             void this.router.navigate(['/publier-un-bien', id, 'publication']);
+          } else if (this.workspace) {
+            this.loadPresentation();
           }
         },
         error: () => this.submitError.set(true),
