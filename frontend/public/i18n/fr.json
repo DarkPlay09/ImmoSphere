@@ -180,10 +180,11 @@
       "addressConfirmation": {
         "enregistree": "Adresse confirmée et enregistrée",
         "saveError": "Le brouillon est enregistré. L’adresse confirmée n’a pas pu être enregistrée. Réessayez.",
-        "verify": "Vérifier l’adresse",
+        "showSuggestions": "Voir les adresses suggérées",
+        "boxNumber": "Boîte {{number}}",
         "verification": "Vérification en cours…",
         "confirmee": "Adresse vérifiée",
-        "ambigue": "Plusieurs adresses correspondent. Choisissez la bonne.",
+        "ambigue": "Plusieurs adresses correspondent à votre saisie.",
         "choices": "Adresses correspondantes",
         "introuvable": "Adresse introuvable. Vérifiez la rue, le numéro et le code postal.",
         "coordonneesIndisponibles": "Les coordonnées de cette adresse sont indisponibles. Vérifiez la saisie ou réessayez plus tard.",

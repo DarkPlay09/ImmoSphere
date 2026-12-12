@@ -111,6 +111,41 @@ describe('LocationComponent', () => {
     expect(component.provinces()).toEqual([{ id: 6, libelle: 'Liège' }]);
   });
 
+  it('vérifie l’adresse dès que les champs nécessaires sont remplis et revérifie après une modification', () => {
+    vi.useFakeTimers();
+    component.form.controls.numero.setValue('');
+    vi.advanceTimersByTime(500);
+    http.expectNone(confirmationUrl);
+
+    component.form.controls.numero.setValue('48');
+    vi.advanceTimersByTime(499);
+    http.expectNone(confirmationUrl);
+    vi.advanceTimersByTime(1);
+    const ancienneRequete = http.expectOne(confirmationUrl);
+
+    component.form.controls.numero.setValue('50');
+    expect(ancienneRequete.cancelled).toBe(true);
+    vi.advanceTimersByTime(500);
+    const requete = http.expectOne(confirmationUrl);
+    expect(requete.request.body.numero).toBe('50');
+    const adresse = { ...adresseBest, numero: '50' };
+    requete.flush(adresse);
+    expect(component.confirmationAdresse()).toEqual({ statut: 'confirmee', adresse });
+    expect(publishApi.updateDraft).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  it('vérifie automatiquement un brouillon prérempli qui n’a pas encore été confirmé', () => {
+    vi.useFakeTimers();
+    component.loadDraft();
+
+    vi.advanceTimersByTime(500);
+    const requete = http.expectOne(confirmationUrl);
+    expect(requete.request.body).toMatchObject({ rue: draft.rue, numero: draft.numero, codePostal: draft.codePostal });
+    requete.flush(adresseBest);
+    expect(component.confirmationAdresse()).toEqual({ statut: 'confirmee', adresse: adresseBest });
+  });
+
   it('propose les rues après la saisie et mémorise celle sélectionnée', () => {
     vi.useFakeTimers();
     const { codePostal, rue } = component.form.controls;
@@ -183,11 +218,8 @@ describe('LocationComponent', () => {
       commune: adresseBest.commune,
     });
     component.form.controls.localite.setValue('');
-    const bouton = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
-      '.address-confirmation__verify',
-    );
-    expect(bouton).not.toBeNull();
-    bouton?.click();
+    expect(fixture.nativeElement.querySelector('.address-confirmation__suggest')).toBeNull();
+    component.verifierAdresse();
 
     const requete = http.expectOne(confirmationUrl);
     expect(requete.request.method).toBe('POST');
@@ -204,6 +236,7 @@ describe('LocationComponent', () => {
 
     expect(component.confirmationAdresse()).toEqual({ statut: 'confirmee', adresse: adresseBest });
     expect(component.form.controls.localite.value).toBe('Liège');
+    expect(fixture.nativeElement.querySelector('.address-confirmation__suggest')).toBeNull();
     expect(fixture.nativeElement.querySelector('.address-confirmation__status').textContent).toContain(
       'Quai de la Meuse 48',
     );
@@ -215,7 +248,7 @@ describe('LocationComponent', () => {
 
   it('permet de choisir et vérifier une correspondance quand la saisie manuelle est ambiguë', () => {
     const autreAdresse = { ...adresseBest, identifiantBest: 'best/adresse/2', boite: '2' };
-    component.verifierAdresse();
+    component.saveDraft(true);
 
     const requete = http.expectOne(confirmationUrl);
     expect(requete.request.body).toMatchObject({ rue: 'Quai de la Meuse', identifiantRueBest: null });
@@ -225,15 +258,26 @@ describe('LocationComponent', () => {
     );
 
     fixture.detectChanges();
-    const choix = (fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>(
-      '.address-confirmation__choices button',
-    );
+    expect(publishApi.updateDraft).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
+    const element = fixture.nativeElement as HTMLElement;
+    const bouton = element.querySelector<HTMLButtonElement>('.address-confirmation__suggest')!;
+    const liste = element.querySelector<HTMLUListElement>('.address-confirmation__choices')!;
+    expect(bouton.getAttribute('aria-expanded')).toBe('false');
+    expect(liste.hidden).toBe(true);
+    bouton.click();
+    fixture.detectChanges();
+    expect(bouton.getAttribute('aria-expanded')).toBe('true');
+    expect(liste.hidden).toBe(false);
+    const choix = liste.querySelectorAll<HTMLButtonElement>('button');
     expect(choix.length).toBe(2);
     choix[1].click();
     const requeteChoix = http.expectOne(`${confirmationUrl}-par-identifiant`);
     expect(requeteChoix.request.body).toEqual({ identifiantBest: 'best/adresse/2', langue: 'fr' });
     requeteChoix.flush(autreAdresse);
+    fixture.detectChanges();
     expect(component.confirmationAdresse()).toEqual({ statut: 'confirmee', adresse: autreAdresse });
+    expect(element.querySelector('.address-confirmation__suggest')).toBeNull();
   });
 
   it.each([
@@ -331,9 +375,22 @@ describe('LocationComponent', () => {
     });
   });
 
-  it('ouvre les caractéristiques après avoir enregistré la localisation', () => {
+  it('vérifie et enregistre automatiquement une adresse non ambiguë avant de continuer', () => {
     component.saveDraft(true);
+    expect(publishApi.updateDraft).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
+    http.expectOne(confirmationUrl).flush(adresseBest);
 
+    expect(publishApi.enregistrerAdresse).toHaveBeenCalledWith(42, adresseBest.identifiantBest, 'fr');
+    expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'caracteristiques']);
+  });
+
+  it('conserve le passage à l’étape suivante si le service d’adresses est indisponible', () => {
+    component.saveDraft(true);
+    http.expectOne(confirmationUrl).flush(
+      { code: 'service_adresses_indisponible' },
+      { status: 503, statusText: 'Service indisponible' },
+    );
     expect(publishApi.enregistrerAdresse).not.toHaveBeenCalled();
     expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'caracteristiques']);
   });

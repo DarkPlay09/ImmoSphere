@@ -29,6 +29,7 @@ import {
 import {
   AdresseApiService,
   AdresseBest,
+  DemandeConfirmationAdresse,
   LangueAdresse,
   ResultatConfirmationAdresse,
   SuggestionRue,
@@ -88,8 +89,10 @@ export class LocationComponent implements OnInit {
   readonly suggestionsRues = signal<EtatSuggestionsRues>({ statut: 'repos' });
   readonly identifiantRueBest = signal<string | null>(null);
   readonly confirmationAdresse = signal<EtatConfirmationAdresse>({ statut: 'repos' });
+  readonly suggestionsAdresseVisibles = signal(false);
 
   private readonly annulationConfirmation = new Subject<void>();
+  private readonly demandeVerificationAutomatique = new Subject<void>();
   private readonly draft = signal<PropertyDraftDetail | null>(null);
   private draftId: number | null = null;
 
@@ -105,10 +108,22 @@ export class LocationComponent implements OnInit {
 
   ngOnInit(): void {
     this.observerSaisieAdresse();
+    this.demandeVerificationAutomatique
+      .pipe(switchMap(() => timer(500)), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        if (this.saving() || this.confirmationAdresse().statut !== 'repos') return;
+
+        const demande = this.lireDemandeConfirmation();
+        if (demande) this.lancerConfirmation(this.adresseApi.confirmerAdresse(demande));
+      });
+
     const { rue, codePostal, numero, boite, localite } = this.form.controls;
     merge(rue.valueChanges, codePostal.valueChanges, numero.valueChanges, boite.valueChanges, localite.valueChanges)
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => this.reinitialiserConfirmation());
+      .subscribe(() => {
+        this.reinitialiserConfirmation();
+        this.demandeVerificationAutomatique.next();
+      });
     this.loadDraft();
   }
 
@@ -144,14 +159,33 @@ export class LocationComponent implements OnInit {
     rue.markAsDirty();
     this.identifiantRueBest.set(suggestion.identifiantRueBest);
     this.suggestionsRues.set({ statut: 'repos' });
+    this.demandeVerificationAutomatique.next();
   }
 
-  verifierAdresse(): void {
+  private lireDemandeConfirmation(): DemandeConfirmationAdresse | null {
     const { rue, codePostal, numero, boite } = this.form.controls;
     const nomRue = rue.value?.trim() ?? '';
     const numeroSaisi = numero.value?.trim() ?? '';
     const code = codePostal.value?.trim() ?? '';
     if (!nomRue || !numeroSaisi || !code || [rue, codePostal, numero, boite].some((champ) => champ.invalid)) {
+      return null;
+    }
+
+    const identifiantRueBest = this.identifiantRueBest();
+    return {
+      rue: identifiantRueBest ? null : nomRue,
+      identifiantRueBest,
+      codePostal: code,
+      numero: numeroSaisi,
+      boite: normaliserBoite(boite.value),
+      langue: this.langueAdresse(),
+    };
+  }
+
+  verifierAdresse(apresConfirmation?: (confirmation: ResultatConfirmationAdresse) => void): void {
+    const demande = this.lireDemandeConfirmation();
+    if (!demande) {
+      const { rue, codePostal, numero, boite } = this.form.controls;
       rue.markAsTouched();
       codePostal.markAsTouched();
       numero.markAsTouched();
@@ -160,17 +194,7 @@ export class LocationComponent implements OnInit {
       return;
     }
 
-    const identifiantRueBest = this.identifiantRueBest();
-    this.lancerConfirmation(
-      this.adresseApi.confirmerAdresse({
-        rue: identifiantRueBest ? null : nomRue,
-        identifiantRueBest,
-        codePostal: code,
-        numero: numeroSaisi,
-        boite: normaliserBoite(boite.value),
-        langue: this.langueAdresse(),
-      }),
-    );
+    this.lancerConfirmation(this.adresseApi.confirmerAdresse(demande), apresConfirmation);
   }
 
   choisirAdresse(adresse: AdresseBest): void {
@@ -179,7 +203,10 @@ export class LocationComponent implements OnInit {
     );
   }
 
-  private lancerConfirmation(resultat: Observable<ResultatConfirmationAdresse>): void {
+  private lancerConfirmation(
+    resultat: Observable<ResultatConfirmationAdresse>,
+    apresConfirmation?: (confirmation: ResultatConfirmationAdresse) => void,
+  ): void {
     this.reinitialiserConfirmation();
     this.confirmationAdresse.set({ statut: 'verification' });
     resultat
@@ -190,12 +217,14 @@ export class LocationComponent implements OnInit {
           this.form.controls.localite.markAsDirty();
         }
         this.confirmationAdresse.set(confirmation);
+        apresConfirmation?.(confirmation);
       });
   }
 
   private reinitialiserConfirmation(): void {
     this.annulationConfirmation.next();
     this.confirmationAdresse.set({ statut: 'repos' });
+    this.suggestionsAdresseVisibles.set(false);
   }
 
   private langueAdresse(): LangueAdresse {
@@ -252,6 +281,8 @@ export class LocationComponent implements OnInit {
                 localite: draft.localite ?? '',
               },
             });
+          } else {
+            this.demandeVerificationAutomatique.next();
           }
         },
         error: () => this.loadError.set(true),
@@ -281,7 +312,20 @@ export class LocationComponent implements OnInit {
     const confirmation = this.confirmationAdresse();
 
     this.form.markAllAsTouched();
-    if (draft === null || id === null || this.form.invalid || this.saving() || confirmation.statut === 'verification') {
+    if (draft === null || id === null || this.saving() || confirmation.statut === 'verification') {
+      return;
+    }
+
+    if (continueAfterSave && (confirmation.statut === 'repos' || confirmation.statut === 'saisieIncomplete')) {
+      this.verifierAdresse((resultat) => {
+        if (resultat.statut !== 'ambigue') {
+          this.saveDraft(true);
+        }
+      });
+      return;
+    }
+
+    if (this.form.invalid || (continueAfterSave && confirmation.statut === 'ambigue')) {
       return;
     }
 
@@ -317,6 +361,9 @@ export class LocationComponent implements OnInit {
         finalize(() => {
           this.saving.set(false);
           this.continuing.set(false);
+          if (!continueAfterSave && this.confirmationAdresse().statut === 'repos') {
+            this.demandeVerificationAutomatique.next();
+          }
         }),
       )
       .subscribe({

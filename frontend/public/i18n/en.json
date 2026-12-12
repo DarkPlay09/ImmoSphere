@@ -176,10 +176,11 @@
       "addressConfirmation": {
         "enregistree": "Verified address saved",
         "saveError": "The draft was saved. The verified address could not be saved. Try again.",
-        "verify": "Verify address",
+        "showSuggestions": "View suggested addresses",
+        "boxNumber": "Unit {{number}}",
         "verification": "Verifying address…",
         "confirmee": "Address verified",
-        "ambigue": "Several addresses match. Choose the correct one.",
+        "ambigue": "Several addresses match your entry.",
         "choices": "Matching addresses",
         "introuvable": "Address not found. Check the street, house number and postal code.",
         "coordonneesIndisponibles": "Coordinates are unavailable for this address. Check the details or try again later.",

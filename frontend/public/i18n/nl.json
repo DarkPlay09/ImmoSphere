@@ -176,10 +176,11 @@
       "addressConfirmation": {
         "enregistree": "Geverifieerd adres opgeslagen",
         "saveError": "Het concept is opgeslagen. Het geverifieerde adres kon niet worden opgeslagen. Probeer het opnieuw.",
-        "verify": "Adres verifiëren",
+        "showSuggestions": "Voorgestelde adressen bekijken",
+        "boxNumber": "Bus {{number}}",
         "verification": "Adres wordt geverifieerd…",
         "confirmee": "Adres geverifieerd",
-        "ambigue": "Meerdere adressen komen overeen. Kies het juiste adres.",
+        "ambigue": "Meerdere adressen komen overeen met uw invoer.",
         "choices": "Overeenkomende adressen",
         "introuvable": "Adres niet gevonden. Controleer de straat, het huisnummer en de postcode.",
         "coordonneesIndisponibles": "De coördinaten van dit adres zijn niet beschikbaar. Controleer de gegevens of probeer het later opnieuw.",
