@@ -135,10 +135,6 @@ export class PublicationComponent implements OnInit {
     }
   }
 
-  cancel(): void {
-    void this.router.navigate(['/']);
-  }
-
   hasPriceError(): boolean {
     const control = this.form.controls.prix;
     return control.touched && control.invalid;

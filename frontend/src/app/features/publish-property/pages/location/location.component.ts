@@ -303,10 +303,6 @@ export class LocationComponent implements OnInit {
     return control.touched && control.hasError(error);
   }
 
-  cancel(): void {
-    void this.router.navigate(['/']);
-  }
-
   backToPropertyType(): void {
     if (this.draftId !== null) {
       void this.router.navigate(['/publier-un-bien'], {

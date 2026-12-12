@@ -376,10 +376,6 @@ export class PresentationComponent implements OnInit {
     }
   }
 
-  cancel(): void {
-    void this.router.navigate(['/']);
-  }
-
   saveDraft(continueAfterSave = false): void {
     const draft = this.draft();
     const id = this.draftId;

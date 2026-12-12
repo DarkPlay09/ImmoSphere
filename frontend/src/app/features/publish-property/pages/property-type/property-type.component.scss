@@ -342,7 +342,7 @@
 .publish-form__actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 20px;
   padding: 24px 0 0;
   border-top: 1px solid #e0d7de;
@@ -377,11 +377,6 @@
 .button:disabled {
   opacity: 0.58;
   cursor: wait;
-}
-
-.button--cancel {
-  background: transparent;
-  color: #756872;
 }
 
 .button--secondary {

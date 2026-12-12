@@ -268,10 +268,6 @@ export class CharacteristicsComponent implements OnInit {
     this.resetSaveState();
   }
 
-  cancel(): void {
-    void this.router.navigate(['/']);
-  }
-
   backToLocation(): void {
     if (this.draftId !== null) {
       void this.router.navigate(['/publier-un-bien', this.draftId, 'localisation']);

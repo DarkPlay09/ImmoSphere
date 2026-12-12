@@ -170,10 +170,6 @@ export class PropertyTypeComponent implements OnInit {
     );
   }
 
-  cancel(): void {
-    void this.router.navigate(['/']);
-  }
-
   saveDraft(continueAfterSave = false, nextStep: PublicationStep = 'location'): void {
     const typeBienId = this.selectedPropertyTypeId();
     const typeTransactionId = this.selectedTransactionId();
