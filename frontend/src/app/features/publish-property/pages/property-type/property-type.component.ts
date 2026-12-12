@@ -1,4 +1,9 @@
 import {
+  navigateToPublicationStep,
+  PUBLICATION_STEPS,
+  PublicationStep,
+} from '../../utils/publication-steps';
+import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -57,7 +62,11 @@ export class PropertyTypeComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly session = inject(AuthSessionService, { optional: true });
 
-  readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
+  readonly steps = PUBLICATION_STEPS;
+
+  goToStep(step: PublicationStep): void {
+    if (step !== 'property') this.saveDraft(true, step);
+  }
   readonly transactionTypes = signal<PropertySearchOption[]>([]);
   readonly propertyTypes = signal<PropertySearchOption[]>([]);
   readonly configurationTypes = signal<PropertySearchOption[]>([]);
@@ -165,7 +174,7 @@ export class PropertyTypeComponent implements OnInit {
     void this.router.navigate(['/']);
   }
 
-  saveDraft(continueAfterSave = false): void {
+  saveDraft(continueAfterSave = false, nextStep: PublicationStep = 'location'): void {
     const typeBienId = this.selectedPropertyTypeId();
     const typeTransactionId = this.selectedTransactionId();
 
@@ -226,7 +235,7 @@ export class PropertyTypeComponent implements OnInit {
           this.savedDraftId.set(draftId);
           this.saveSucceeded.set(true);
           if (continueAfterSave) {
-            void this.router.navigate(['/publier-un-bien', draftId, 'localisation']);
+            navigateToPublicationStep(this.router, draftId, nextStep);
           }
         },
         error: (error: unknown) => {

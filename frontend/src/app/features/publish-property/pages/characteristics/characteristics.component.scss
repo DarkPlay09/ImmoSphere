@@ -25,6 +25,24 @@
 }
 
 .stepper__item {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+
+  &:enabled {
+    cursor: pointer;
+  }
+
+  &:enabled:hover {
+    color: #521453;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #6c2d6b;
+    outline-offset: 4px;
+  }
+
   display: grid;
   justify-items: center;
   flex: 0 0 auto;

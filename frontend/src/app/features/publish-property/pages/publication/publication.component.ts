@@ -1,5 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import {
+  navigateToPublicationStep,
+  PUBLICATION_STEPS,
+  PublicationStep,
+} from '../../utils/publication-steps';
+import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -47,7 +52,11 @@ export class PublicationComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly session = inject(AuthSessionService);
-  readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
+  readonly steps = PUBLICATION_STEPS;
+
+  goToStep(step: PublicationStep): void {
+    if (this.draftId !== null) navigateToPublicationStep(this.router, this.draftId, step);
+  }
   readonly loading = signal(true);
   readonly loadError = signal(false);
   readonly saving = signal(false);

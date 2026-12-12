@@ -1,8 +1,13 @@
 <main class="location-page">
   <nav class="stepper" [attr.aria-label]="'publishProperty.progress.label' | translate">
     @for (step of steps; track step; let index = $index) {
-      <div
+      <button
+        type="button"
         class="stepper__item"
+        [disabled]="index === 1 || loading() || saving()"
+        [attr.aria-current]="index === 1 ? 'step' : null"
+        [attr.aria-label]="'publishProperty.progress.' + step | translate"
+        (click)="goToStep(step)"
         [class.stepper__item--complete]="index === 0"
         [class.stepper__item--active]="index === 1"
       >
@@ -10,7 +15,7 @@
           {{ index === 0 ? 'check' : index + 1 }}
         </span>
         <span class="stepper__label">{{ 'publishProperty.progress.' + step | translate }}</span>
-      </div>
+      </button>
       @if (index < steps.length - 1) {
         <span class="stepper__line" [class.stepper__line--complete]="index === 0"></span>
       }

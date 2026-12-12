@@ -375,6 +375,22 @@ describe('LocationComponent', () => {
     });
   });
 
+  it('ouvre les étapes depuis la barre en conservant le brouillon', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const etapes = element.querySelectorAll<HTMLButtonElement>('.stepper__item');
+
+    expect(etapes[1].getAttribute('aria-current')).toBe('step');
+    expect(etapes[1].disabled).toBe(true);
+
+    etapes[0].click();
+    expect(router.navigate).toHaveBeenLastCalledWith(['/publier-un-bien'], {
+      queryParams: { draftId: 42 },
+    });
+
+    etapes[3].click();
+    expect(router.navigate).toHaveBeenLastCalledWith(['/publier-un-bien', 42, 'presentation']);
+  });
+
   it('vérifie et enregistre automatiquement une adresse non ambiguë avant de continuer', () => {
     component.saveDraft(true);
     expect(publishApi.updateDraft).not.toHaveBeenCalled();

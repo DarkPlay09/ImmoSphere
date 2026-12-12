@@ -1,4 +1,9 @@
 import {
+  navigateToPublicationStep,
+  PUBLICATION_STEPS,
+  PublicationStep,
+} from '../../utils/publication-steps';
+import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
@@ -50,7 +55,11 @@ export class PresentationComponent implements OnInit {
   private readonly injector = inject(Injector);
   private readonly subscriptionStatusApi = inject(PersonalSubscriptionService, { optional: true });
 
-  readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
+  readonly steps = PUBLICATION_STEPS;
+
+  goToStep(step: PublicationStep): void {
+    if (this.draftId !== null) navigateToPublicationStep(this.router, this.draftId, step);
+  }
   readonly maxPhotos = MAX_PHOTOS;
   readonly photos = signal<PropertyDraftPhoto[]>([]);
   readonly regularPhotoCount = computed(

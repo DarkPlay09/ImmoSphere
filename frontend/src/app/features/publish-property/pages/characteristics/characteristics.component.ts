@@ -1,4 +1,9 @@
 import {
+  navigateToPublicationStep,
+  PUBLICATION_STEPS,
+  PublicationStep,
+} from '../../utils/publication-steps';
+import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
@@ -60,7 +65,11 @@ export class CharacteristicsComponent implements OnInit {
   private readonly optionsService = inject(PropertySearchOptionsService);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
+  readonly steps = PUBLICATION_STEPS;
+
+  goToStep(step: PublicationStep): void {
+    if (this.draftId !== null) navigateToPublicationStep(this.router, this.draftId, step);
+  }
   readonly equipments = EQUIPMENTS;
   readonly pebs = signal<PropertySearchOption[]>([]);
   readonly states = signal<PropertySearchOption[]>([]);
