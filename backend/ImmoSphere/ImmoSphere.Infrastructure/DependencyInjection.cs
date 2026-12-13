@@ -105,7 +105,7 @@ public static class DependencyInjection
             client.BaseAddress = new Uri(
                 "https://data-api.ecb.europa.eu/");
 
-            client.Timeout = TimeSpan.FromSeconds(10);
+            client.Timeout = TimeSpan.FromSeconds(30);
         });
 
         services.AddTransient<IFournisseurTauxHypothecaireReference>(
