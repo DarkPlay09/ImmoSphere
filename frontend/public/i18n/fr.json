@@ -968,7 +968,9 @@
     },
     "loanSimulation": {
       "title": "Simulation de prêt",
-      "description": "Estimez prochainement votre mensualité pour ce bien."
+      "description": "Estimez vos mensualités et découvrez les taux hypothécaires disponibles en Belgique.",
+      "action": "Simuler mon prêt",
+      "disclaimer": "Gratuit, indicatif et sans engagement."
     },
     "location": {
       "title": "Localisation & Quartier",
@@ -4260,5 +4262,44 @@
     "approximateNotice": "Les distances des biens sans coordonnées publiques sont estimées depuis le centre de leur commune. Certains biens peuvent être absents si leur localisation est indisponible.",
     "zone": "Zone de recherche",
     "removeFilter": "Supprimer le filtre {{label}}"
+  },
+  "mortgageSimulator": {
+    "title": "Simulation de prêt",
+    "subtitle": "Préparez le financement de votre futur bien.",
+    "propertyPrice": "Prix de vente",
+    "invalidPrice": "Le prix du bien est indisponible.",
+    "financing": "Votre financement",
+    "downPayment": "Apport personnel",
+    "downPaymentShare": "{{percent}} du prix du bien",
+    "invalidDownPayment": "L’apport doit être compris entre 0 € et le prix du bien.",
+    "borrowedAmount": "Montant à emprunter",
+    "duration": "Durée du crédit",
+    "years": "{{count}} ans",
+    "months": "mois",
+    "month": "mois",
+    "invalidDuration": "Saisissez une durée entre {{min}} et {{max}} mois entiers.",
+    "rateTitle": "Votre taux hypothécaire",
+    "loading": "Récupération des taux hypothécaires...",
+    "rateError": "Impossible de récupérer les taux",
+    "rateErrorDescription": "Le service est temporairement indisponible.",
+    "retry": "Réessayer",
+    "belgianAverage": "Taux moyen du marché belge",
+    "statisticalRate": "Référence statistique, non contractuelle",
+    "annualRate": "Taux annuel de référence",
+    "fixation": "Fixation initiale du taux supérieure à {{years}} ans.",
+    "referenceMonth": "Période de référence",
+    "source": "Source",
+    "staleTitle": "Dernier taux connu",
+    "staleDescription": "Les données n’ont pas pu être actualisées.",
+    "bankRatesUnavailable": "Les taux individuels des banques ne sont pas encore disponibles.",
+    "breakdown": "Répartition du remboursement",
+    "principal": "Capital emprunté",
+    "interest": "Total des intérêts",
+    "noLoan": "Aucun emprunt nécessaire.",
+    "totalRepayment": "Montant total remboursé",
+    "disclaimer": "Simulation indicative supposant un taux constant sur toute la durée du prêt. Elle ne constitue pas une offre de crédit et ne comprend pas les frais de notaire, les assurances ni les frais de dossier.",
+    "reset": "Réinitialiser la simulation",
+    "monthlyPayment": "Votre mensualité estimée",
+    "estimate": "Simulation indicative et sans engagement"
   }
 }

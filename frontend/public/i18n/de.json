@@ -964,7 +964,9 @@
     },
     "loanSimulation": {
       "title": "Kreditsimulation",
-      "description": "Bald können Sie die monatliche Rate für diese Immobilie schätzen."
+      "description": "Schätzen Sie Ihre monatlichen Raten und entdecken Sie die verfügbaren Hypothekenzinsen in Belgien.",
+      "action": "Kredit simulieren",
+      "disclaimer": "Kostenlos, indikativ und unverbindlich."
     },
     "location": {
       "title": "Lage & Umgebung",
@@ -4256,5 +4258,44 @@
     "approximateNotice": "Entfernungen für Immobilien ohne öffentliche Koordinaten werden anhand des Gemeindezentrums geschätzt. Immobilien ohne verfügbare Standortdaten können fehlen.",
     "zone": "Suchgebiet",
     "removeFilter": "Filter {{label}} entfernen"
+  },
+  "mortgageSimulator": {
+    "title": "Kreditsimulation",
+    "subtitle": "Planen Sie die Finanzierung Ihrer zukünftigen Immobilie.",
+    "propertyPrice": "Verkaufspreis",
+    "invalidPrice": "Der Immobilienpreis ist nicht verfügbar.",
+    "financing": "Ihre Finanzierung",
+    "downPayment": "Eigenkapital",
+    "downPaymentShare": "{{percent}} des Kaufpreises",
+    "invalidDownPayment": "Das Eigenkapital muss zwischen 0 € und dem Kaufpreis liegen.",
+    "borrowedAmount": "Darlehensbetrag",
+    "duration": "Kreditlaufzeit",
+    "years": "{{count}} Jahre",
+    "months": "Monate",
+    "month": "Monat",
+    "invalidDuration": "Geben Sie eine ganze Anzahl zwischen {{min}} und {{max}} Monaten ein.",
+    "rateTitle": "Ihr Hypothekenzins",
+    "loading": "Hypothekenzinsen werden abgerufen...",
+    "rateError": "Zinssätze konnten nicht abgerufen werden",
+    "rateErrorDescription": "Der Dienst ist vorübergehend nicht verfügbar.",
+    "retry": "Erneut versuchen",
+    "belgianAverage": "Durchschnittlicher belgischer Marktzins",
+    "statisticalRate": "Unverbindlicher statistischer Referenzwert",
+    "annualRate": "Jährlicher Referenzzinssatz",
+    "fixation": "Anfängliche Zinsbindung von mehr als {{years}} Jahren.",
+    "referenceMonth": "Referenzzeitraum",
+    "source": "Quelle",
+    "staleTitle": "Letzter bekannter Zinssatz",
+    "staleDescription": "Die Daten konnten nicht aktualisiert werden.",
+    "bankRatesUnavailable": "Individuelle Bankzinssätze sind noch nicht verfügbar.",
+    "breakdown": "Aufteilung der Rückzahlung",
+    "principal": "Darlehenskapital",
+    "interest": "Gesamtzinsen",
+    "noLoan": "Kein Darlehen erforderlich.",
+    "totalRepayment": "Gesamtrückzahlung",
+    "disclaimer": "Diese unverbindliche Simulation setzt einen konstanten Zinssatz über die gesamte Laufzeit voraus. Sie stellt kein Kreditangebot dar und beinhaltet keine Notarkosten, Versicherungen oder Bearbeitungsgebühren.",
+    "reset": "Simulation zurücksetzen",
+    "monthlyPayment": "Ihre geschätzte Monatsrate",
+    "estimate": "Unverbindliche Simulation"
   }
 }

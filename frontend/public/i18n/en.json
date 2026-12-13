@@ -964,7 +964,9 @@
     },
     "loanSimulation": {
       "title": "Mortgage simulation",
-      "description": "You will soon be able to estimate the monthly payment for this property."
+      "description": "Estimate your monthly payments and discover available mortgage rates in Belgium.",
+      "action": "Simulate my mortgage",
+      "disclaimer": "Free, indicative and without commitment."
     },
     "location": {
       "title": "Location & Neighbourhood",
@@ -4256,5 +4258,44 @@
     "approximateNotice": "Distances for properties without public coordinates are estimated from their municipality centre. Properties with unavailable location data may be excluded.",
     "zone": "Search area",
     "removeFilter": "Remove filter {{label}}"
+  },
+  "mortgageSimulator": {
+    "title": "Mortgage simulation",
+    "subtitle": "Plan the financing of your future property.",
+    "propertyPrice": "Sale price",
+    "invalidPrice": "The property price is unavailable.",
+    "financing": "Your financing",
+    "downPayment": "Down payment",
+    "downPaymentShare": "{{percent}} of the property price",
+    "invalidDownPayment": "The down payment must be between €0 and the property price.",
+    "borrowedAmount": "Loan amount",
+    "duration": "Loan term",
+    "years": "{{count}} years",
+    "months": "months",
+    "month": "month",
+    "invalidDuration": "Enter a whole number between {{min}} and {{max}} months.",
+    "rateTitle": "Your mortgage rate",
+    "loading": "Retrieving mortgage rates...",
+    "rateError": "Unable to retrieve rates",
+    "rateErrorDescription": "The service is temporarily unavailable.",
+    "retry": "Try again",
+    "belgianAverage": "Belgian market average rate",
+    "statisticalRate": "Non-contractual statistical reference",
+    "annualRate": "Annual reference rate",
+    "fixation": "Initial interest rate fixation period exceeding {{years}} years.",
+    "referenceMonth": "Reference period",
+    "source": "Source",
+    "staleTitle": "Last known rate",
+    "staleDescription": "The data could not be updated.",
+    "bankRatesUnavailable": "Individual bank rates are not yet available.",
+    "breakdown": "Repayment breakdown",
+    "principal": "Loan principal",
+    "interest": "Total interest",
+    "noLoan": "No loan required.",
+    "totalRepayment": "Total repayment",
+    "disclaimer": "This estimate assumes a constant rate throughout the loan term. It is not a credit offer and excludes notary fees, insurance and application fees.",
+    "reset": "Reset simulation",
+    "monthlyPayment": "Your estimated monthly payment",
+    "estimate": "Indicative estimate without commitment"
   }
 }

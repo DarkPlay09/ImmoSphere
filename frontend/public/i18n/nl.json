@@ -963,8 +963,10 @@
       "placeholder": "De ruimte voor de meeslepende rondleiding is klaar."
     },
     "loanSimulation": {
-      "title": "Lening simuleren",
-      "description": "Binnenkort kunt u de maandelijkse afbetaling voor dit pand schatten."
+      "title": "Hypotheeksimulatie",
+      "description": "Bereken uw maandelijkse aflossingen en ontdek de beschikbare hypotheekrentes in België.",
+      "action": "Simuleer mijn lening",
+      "disclaimer": "Gratis, indicatief en vrijblijvend."
     },
     "location": {
       "title": "Ligging & Buurt",
@@ -4256,5 +4258,44 @@
     "approximateNotice": "Afstanden voor panden zonder openbare coördinaten worden geschat vanaf het centrum van hun gemeente. Panden zonder beschikbare locatiegegevens kunnen ontbreken.",
     "zone": "Zoekgebied",
     "removeFilter": "Filter {{label}} verwijderen"
+  },
+  "mortgageSimulator": {
+    "title": "Hypotheeksimulatie",
+    "subtitle": "Bereid de financiering van uw toekomstige woning voor.",
+    "propertyPrice": "Verkoopprijs",
+    "invalidPrice": "De prijs van het pand is niet beschikbaar.",
+    "financing": "Uw financiering",
+    "downPayment": "Eigen inbreng",
+    "downPaymentShare": "{{percent}} van de aankoopprijs",
+    "invalidDownPayment": "De eigen inbreng moet tussen € 0 en de aankoopprijs liggen.",
+    "borrowedAmount": "Te lenen bedrag",
+    "duration": "Looptijd van de lening",
+    "years": "{{count}} jaar",
+    "months": "maanden",
+    "month": "maand",
+    "invalidDuration": "Voer een geheel aantal tussen {{min}} en {{max}} maanden in.",
+    "rateTitle": "Uw hypotheekrente",
+    "loading": "Hypotheekrentes ophalen...",
+    "rateError": "De rentevoeten konden niet worden opgehaald",
+    "rateErrorDescription": "De dienst is tijdelijk niet beschikbaar.",
+    "retry": "Opnieuw proberen",
+    "belgianAverage": "Gemiddelde Belgische marktrente",
+    "statisticalRate": "Niet-contractuele statistische referentie",
+    "annualRate": "Jaarlijkse referentierente",
+    "fixation": "Initiële rentevaste periode van meer dan {{years}} jaar.",
+    "referenceMonth": "Referentieperiode",
+    "source": "Bron",
+    "staleTitle": "Laatst bekende rentevoet",
+    "staleDescription": "De gegevens konden niet worden bijgewerkt.",
+    "bankRatesUnavailable": "Individuele banktarieven zijn nog niet beschikbaar.",
+    "breakdown": "Verdeling van de terugbetaling",
+    "principal": "Geleend kapitaal",
+    "interest": "Totale interesten",
+    "noLoan": "Geen lening nodig.",
+    "totalRepayment": "Totaal terug te betalen",
+    "disclaimer": "Deze indicatieve simulatie gaat uit van een constante rente gedurende de volledige looptijd. Ze vormt geen kredietaanbod en omvat geen notariskosten, verzekeringen of dossierkosten.",
+    "reset": "Simulatie herstellen",
+    "monthlyPayment": "Uw geschatte maandelijkse aflossing",
+    "estimate": "Indicatieve en vrijblijvende simulatie"
   }
 }
