@@ -119,6 +119,15 @@ export const routes: Routes = [
             (m) => m.AccountSubscriptionPageComponent,
           ),
       },
+
+      {
+        path: 'favorites',
+        canActivate: [authenticatedGuard],
+        loadComponent: () =>
+          import('./features/favorites/pages/my-favorites/my-favorites.component').then(
+            (m) => m.MyFavoritesComponent,
+          ),
+      },
     ],
   },
   {
@@ -338,9 +347,7 @@ export const routes: Routes = [
     path: 'admin',
     canActivate: [adminGuard],
     loadComponent: () =>
-      import('./layout/admin-layout/admin-layout.component').then(
-        (m) => m.AdminLayoutComponent,
-      ),
+      import('./layout/admin-layout/admin-layout.component').then((m) => m.AdminLayoutComponent),
     children: [
       {
         path: '',
