@@ -1043,6 +1043,69 @@ public sealed class BienRepositoryTest
             "Quartier calme",
             bien.InformationAnnexes[0].Information);
     }
+    
+    [TestMethod]
+    public async Task GetMyFavoritesShouldOrderByFavoriteDateDescending()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+
+        for (int id = 1; id <= 5; id++)
+        {
+            context.Biens.Add(
+                DraftEntity(id, 8, StatutAnnonce.Publiee));
+        }
+
+        var ancienneDate = new DateTime(
+            2026, 12, 10, 10, 0, 0, DateTimeKind.Utc);
+
+        var dateRecente = new DateTime(
+            2026, 12, 13, 10, 0, 0, DateTimeKind.Utc);
+
+        context.Favoris.AddRange(
+            new FavoriEntity
+            {
+                UtilisateurId = 7,
+                BienId = 1,
+                DateAjoutUtc = ancienneDate
+            },
+            new FavoriEntity
+            {
+                UtilisateurId = 7,
+                BienId = 2,
+                DateAjoutUtc = dateRecente
+            },
+            new FavoriEntity
+            {
+                UtilisateurId = 7,
+                BienId = 3,
+                DateAjoutUtc = null
+            },
+            new FavoriEntity
+            {
+                UtilisateurId = 7,
+                BienId = 4,
+                DateAjoutUtc = dateRecente
+            },
+            new FavoriEntity
+            {
+                UtilisateurId = 7,
+                BienId = 5,
+                DateAjoutUtc = null
+            });
+
+        await context.SaveChangesAsync();
+
+        var repository = CreateRepository(context);
+
+        var result = await repository.GetMyFavoritesAsync(
+            "identity-owner",
+            CancellationToken.None);
+
+        CollectionAssert.AreEqual(
+            new[] { 2, 4, 1, 3, 5 },
+            result.Select(b => b.Id).ToArray());
+    }
 
     private static ApplicationDbContext CreateContext()
     {

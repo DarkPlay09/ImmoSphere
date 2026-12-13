@@ -683,7 +683,7 @@ public partial class BienRepository : IBienRepository
     // ==========================================
     // RECHERCHE DES BIENS
     // ==========================================
-
+    
     public async Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
         string identityUserId,
         CancellationToken cancellationToken,
@@ -701,26 +701,32 @@ public partial class BienRepository : IBienRepository
                 "Aucun profil utilisateur associé à ce compte.");
         }
 
-        var favoriIds = _context.Favoris
-            .Where(f => f.UtilisateurId == utilisateurId.Value)
-            .Select(f => f.BienId);
+        var favoris = _context.Favoris
+            .AsNoTracking()
+            .Where(f => f.UtilisateurId == utilisateurId.Value);
 
         var query = _context.Biens
             .AsNoTracking()
-            .Where(b => b.StatutPublication == StatutAnnonce.Publiee
-                && favoriIds.Contains(b.Id));
+            .Where(b => b.StatutPublication == StatutAnnonce.Publiee);
 
         if (withoutActiveNotaryAssociation)
         {
-            // Une association en attente ou acceptée bloque une nouvelle demande pour ce client.
             query = query.Where(b => !_context.NotaryAssociations.Any(a =>
-                a.UtilisateurId == utilisateurId.Value && a.BienId == b.Id &&
+                a.UtilisateurId == utilisateurId.Value &&
+                a.BienId == b.Id &&
                 (a.StatusId == NotaryAssociationStatuses.Pending ||
                  a.StatusId == NotaryAssociationStatuses.Accepted)));
         }
 
-        return await query
-            .OrderBy(b => b.Id)
+        var orderedFavorites =
+            from favori in favoris
+            join bien in query on favori.BienId equals bien.Id
+            orderby favori.DateAjoutUtc.HasValue descending,
+                favori.DateAjoutUtc descending,
+                bien.Id ascending
+            select bien;
+
+        return await orderedFavorites
             .Select(ToSearchResume)
             .ToListAsync(cancellationToken);
     }
