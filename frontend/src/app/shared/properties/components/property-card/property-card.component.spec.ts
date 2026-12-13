@@ -95,4 +95,19 @@ describe('PropertyCardComponent', () => {
 
     expect(navigate).toHaveBeenCalledWith(['/login']);
   });
+
+  it('place le bouton favori en dehors du lien de navigation', () => {
+    fixture.componentRef.setInput('favoritesEnabled', true);
+    fixture.detectChanges();
+
+    const card: HTMLElement = fixture.nativeElement;
+
+    const link = card.querySelector('.property-card__link');
+    const favorite = card.querySelector('app-property-favorite-button');
+
+    expect(link).not.toBeNull();
+    expect(favorite).not.toBeNull();
+    expect(link?.contains(favorite)).toBe(false);
+    expect(link?.getAttribute('href')).toBe('/properties/1');
+  });
 });
