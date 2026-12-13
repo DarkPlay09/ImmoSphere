@@ -1,13 +1,46 @@
-<section class="loan-simulation" aria-labelledby="loan-simulation-title">
-  <span class="loan-simulation__icon" aria-hidden="true">
-    <img src="icons/property-detail/calculator.svg" alt="" />
-  </span>
+@if (canSimulate()) {
+  <section class="loan-simulation" aria-labelledby="loan-simulation-title">
+    <div class="loan-simulation__heading">
+      <span class="loan-simulation__icon" aria-hidden="true">
+        <img src="icons/property-detail/calculator.svg" alt="" />
+      </span>
 
-  <div>
-    <h2 id="loan-simulation-title">{{ 'propertyDetail.loanSimulation.title' | translate }}</h2>
-    <p>{{ 'propertyDetail.loanSimulation.description' | translate }}</p>
-    <span class="loan-simulation__status">
-      {{ 'propertyDetail.common.comingSoon' | translate }}
+      <div class="loan-simulation__content">
+        <h2 id="loan-simulation-title">
+          {{ 'propertyDetail.loanSimulation.title' | translate }}
+        </h2>
+
+        <p>
+          {{ 'propertyDetail.loanSimulation.description' | translate }}
+        </p>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="loan-simulation__action"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="drawerOpen()"
+      (click)="openSimulator()"
+    >
+      <span>
+        {{ 'propertyDetail.loanSimulation.action' | translate }}
+      </span>
+
+      <span class="material-symbols-outlined" aria-hidden="true">
+        arrow_forward
+      </span>
+    </button>
+
+    <span class="loan-simulation__disclaimer">
+      {{ 'propertyDetail.loanSimulation.disclaimer' | translate }}
     </span>
-  </div>
-</section>
+  </section>
+
+  @if (drawerOpen()) {
+    <app-mortgage-simulator
+      [property]="mortgageProperty()"
+      (closeRequested)="closeSimulator()"
+    />
+  }
+}
