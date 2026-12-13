@@ -4260,5 +4260,32 @@
     "approximateNotice": "Les distances des biens sans coordonnées publiques sont estimées depuis le centre de leur commune. Certains biens peuvent être absents si leur localisation est indisponible.",
     "zone": "Zone de recherche",
     "removeFilter": "Supprimer le filtre {{label}}"
+  },
+  "myFavorites": {
+    "eyebrow": "Espace client",
+    "title": "Mes favoris",
+    "subtitle": "Retrouvez les biens que vous avez enregistrés.",
+    "savedCount": "{{count}} bien(s) sauvegardé(s)",
+    "resultsCount": "{{count}} bien(s) enregistré(s)",
+    "sort": {
+      "label": "Trier par :",
+      "default": "Par défaut",
+      "priceAsc": "Prix croissant",
+      "priceDesc": "Prix décroissant"
+    },
+    "view": {
+      "label": "Mode d'affichage",
+      "grid": "Grille",
+      "list": "Liste"
+    },
+    "states": {
+      "loading": "Chargement de vos favoris...",
+      "error": "Impossible de charger vos favoris.",
+      "empty": "Vous n'avez aucun favori",
+      "emptyDescription": "Enregistrez les biens qui vous intéressent pour les retrouver ici."
+    },
+    "actions": {
+      "browse": "Rechercher un bien"
+    }
   }
 }

@@ -1,0 +1,181 @@
+﻿
+<section class="my-favorites">
+  <header class="my-favorites__header">
+    <span class="my-favorites__eyebrow">
+      <span class="my-favorites__dot" aria-hidden="true"></span>
+      {{ 'myFavorites.eyebrow' | translate }}
+    </span>
+
+    <app-management-page-header
+      titleKey="myFavorites.title"
+      descriptionKey="myFavorites.subtitle"
+    >
+      @if (store.status() === 'ready') {
+        <div
+          management-page-actions
+          class="my-favorites__counter"
+          aria-live="polite"
+        >
+          <span
+            class="material-symbols-outlined"
+            aria-hidden="true"
+          >
+            favorite
+          </span>
+
+          {{
+            'myFavorites.savedCount'
+              | translate: { count: store.count() }
+          }}
+        </div>
+      }
+    </app-management-page-header>
+  </header>
+
+  @switch (store.status()) {
+    @case ('idle') {
+      <app-loading-state
+        labelKey="myFavorites.states.loading"
+      />
+    }
+
+    @case ('loading') {
+      <app-loading-state
+        labelKey="myFavorites.states.loading"
+      />
+    }
+
+    @case ('error') {
+      <app-alert
+        titleKey="myFavorites.states.error"
+        tone="danger"
+      >
+        <app-action-button
+          alert-actions
+          labelKey="ui.alert.retry"
+          variant="secondary"
+          (actionRequested)="store.retry()"
+        />
+      </app-alert>
+    }
+
+    @case ('ready') {
+      @if (store.isEmpty()) {
+        <app-empty-state
+          titleKey="myFavorites.states.empty"
+          descriptionKey="myFavorites.states.emptyDescription"
+          iconSrc="icons/property-detail/favorite.svg"
+        >
+          <a
+            empty-state-actions
+            class="my-favorites__browse-link"
+            routerLink="/properties"
+          >
+            {{ 'myFavorites.actions.browse' | translate }}
+          </a>
+        </app-empty-state>
+      } @else {
+        <div class="my-favorites__toolbar">
+          <div class="my-favorites__controls">
+            <span class="my-favorites__results">
+              {{
+                'myFavorites.resultsCount'
+                  | translate: { count: store.count() }
+              }}
+            </span>
+
+            <div
+              class="my-favorites__divider"
+              aria-hidden="true"
+            ></div>
+
+            <div class="my-favorites__sort">
+              <label for="favorites-sort">
+                {{ 'myFavorites.sort.label' | translate }}
+              </label>
+
+              <select
+                #sortSelect
+                id="favorites-sort"
+                [value]="store.selectedSort()"
+                (change)="changeSort(sortSelect.value)"
+              >
+                @for (option of sortOptions; track option.value) {
+                  <option [value]="option.value">
+                    {{ option.labelKey | translate }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <div
+            class="my-favorites__view-switch"
+            role="group"
+            [attr.aria-label]="'myFavorites.view.label' | translate"
+          >
+            <button
+              type="button"
+              [class.is-active]="view() === 'grid'"
+              [attr.aria-pressed]="view() === 'grid'"
+              (click)="setView('grid')"
+            >
+              <span
+                class="material-symbols-outlined"
+                aria-hidden="true"
+              >
+                grid_view
+              </span>
+
+              {{ 'myFavorites.view.grid' | translate }}
+            </button>
+
+            <button
+              type="button"
+              [class.is-active]="view() === 'list'"
+              [attr.aria-pressed]="view() === 'list'"
+              (click)="setView('list')"
+            >
+              <span
+                class="material-symbols-outlined"
+                aria-hidden="true"
+              >
+                view_list
+              </span>
+
+              {{ 'myFavorites.view.list' | translate }}
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="my-favorites__properties"
+          [class.my-favorites__properties--list]="view() === 'list'"
+        >
+          @for (property of visibleProperties(); track property.id) {
+            @if (view() === 'grid') {
+              <app-property-card
+                [property]="property"
+                [favoritesEnabled]="true"
+              />
+            } @else {
+              <app-property-search-card
+                [property]="property"
+                (detailsRequested)="openProperty($event)"
+              />
+            }
+          }
+        </div>
+
+        <app-pagination
+          [page]="page()"
+          [pageSize]="pageSize"
+          [totalItems]="store.count()"
+          [showPageSize]="false"
+          [showFirstLast]="false"
+          (paginationChange)="changePage($event)"
+        />
+      }
+    }
+  }
+</section>

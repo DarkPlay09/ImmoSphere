@@ -4256,5 +4256,32 @@
     "approximateNotice": "Distances for properties without public coordinates are estimated from their municipality centre. Properties with unavailable location data may be excluded.",
     "zone": "Search area",
     "removeFilter": "Remove filter {{label}}"
+  },
+  "myFavorites": {
+    "eyebrow": "Customer area",
+    "title": "My favorites",
+    "subtitle": "Find the properties you have saved.",
+    "savedCount": "{{count}} saved properties",
+    "resultsCount": "{{count}} saved properties",
+    "sort": {
+      "label": "Sort by:",
+      "default": "Default",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low"
+    },
+    "view": {
+      "label": "Display mode",
+      "grid": "Grid",
+      "list": "List"
+    },
+    "states": {
+      "loading": "Loading your favorites...",
+      "error": "Unable to load your favorites.",
+      "empty": "You have no favorites",
+      "emptyDescription": "Save properties you are interested in to find them here."
+    },
+    "actions": {
+      "browse": "Find a property"
+    }
   }
 }

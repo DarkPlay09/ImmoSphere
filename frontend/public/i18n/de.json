@@ -4256,5 +4256,32 @@
     "approximateNotice": "Entfernungen für Immobilien ohne öffentliche Koordinaten werden anhand des Gemeindezentrums geschätzt. Immobilien ohne verfügbare Standortdaten können fehlen.",
     "zone": "Suchgebiet",
     "removeFilter": "Filter {{label}} entfernen"
+  },
+  "myFavorites": {
+    "eyebrow": "Kundenbereich",
+    "title": "Meine Favoriten",
+    "subtitle": "Hier finden Sie Ihre gespeicherten Immobilien.",
+    "savedCount": "{{count}} gespeicherte Immobilien",
+    "resultsCount": "{{count}} gespeicherte Immobilien",
+    "sort": {
+      "label": "Sortieren nach:",
+      "default": "Standard",
+      "priceAsc": "Preis aufsteigend",
+      "priceDesc": "Preis absteigend"
+    },
+    "view": {
+      "label": "Ansichtsmodus",
+      "grid": "Raster",
+      "list": "Liste"
+    },
+    "states": {
+      "loading": "Ihre Favoriten werden geladen...",
+      "error": "Ihre Favoriten konnten nicht geladen werden.",
+      "empty": "Sie haben keine Favoriten",
+      "emptyDescription": "Speichern Sie interessante Immobilien, um sie hier wiederzufinden."
+    },
+    "actions": {
+      "browse": "Immobilie suchen"
+    }
   }
 }

@@ -4256,5 +4256,32 @@
     "approximateNotice": "Afstanden voor panden zonder openbare coördinaten worden geschat vanaf het centrum van hun gemeente. Panden zonder beschikbare locatiegegevens kunnen ontbreken.",
     "zone": "Zoekgebied",
     "removeFilter": "Filter {{label}} verwijderen"
+  },
+  "myFavorites": {
+    "eyebrow": "Klantenzone",
+    "title": "Mijn favorieten",
+    "subtitle": "Bekijk de panden die u hebt opgeslagen.",
+    "savedCount": "{{count}} opgeslagen panden",
+    "resultsCount": "{{count}} opgeslagen panden",
+    "sort": {
+      "label": "Sorteren op:",
+      "default": "Standaard",
+      "priceAsc": "Prijs oplopend",
+      "priceDesc": "Prijs aflopend"
+    },
+    "view": {
+      "label": "Weergave",
+      "grid": "Raster",
+      "list": "Lijst"
+    },
+    "states": {
+      "loading": "Uw favorieten worden geladen...",
+      "error": "Uw favorieten konden niet worden geladen.",
+      "empty": "U hebt geen favorieten",
+      "emptyDescription": "Sla interessante panden op om ze hier terug te vinden."
+    },
+    "actions": {
+      "browse": "Een pand zoeken"
+    }
   }
 }
