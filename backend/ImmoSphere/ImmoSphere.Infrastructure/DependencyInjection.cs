@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace ImmoSphere.Infrastructure;
 
@@ -94,6 +95,11 @@ public static class DependencyInjection
     public static IServiceCollection AddFinancement(
         this IServiceCollection services)
     {
+        services.AddMemoryCache();
+
+        services.TryAddSingleton<TimeProvider>(
+            TimeProvider.System);
+
         services.AddHttpClient<FournisseurTauxBce>(client =>
         {
             client.BaseAddress = new Uri(
@@ -104,6 +110,12 @@ public static class DependencyInjection
 
         services.AddTransient<IFournisseurTauxHypothecaireReference>(
             provider => provider.GetRequiredService<FournisseurTauxBce>());
+
+        services.AddSingleton<CacheTauxHypothecaireReference>();
+
+        services.AddScoped<
+            IServiceTauxHypothecaireReference,
+            ServiceTauxHypothecaireReference>();
 
         return services;
     }
