@@ -1,3 +1,5 @@
+using ImmoSphere.Domain.Services.Interfaces;
+using ImmoSphere.Infrastructure.Financement;
 using ImmoSphere.Infrastructure.Cloudinary;
 using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Persistence;
@@ -17,6 +19,9 @@ public static class DependencyInjection
     {
         services.AddPersistence(configuration);
         services.AddCouvertureInternet();
+        services.AddPersistence(configuration);
+        services.AddCouvertureInternet();
+        services.AddFinancement();
         services.AddScoped<AdresseBienRepository>();
 
         // Data Protection
@@ -82,6 +87,23 @@ public static class DependencyInjection
             provider.GetRequiredService<BienCouvertureInternetRepository>());
         services.AddScoped<VerificationCouvertureInternet>();
         services.AddScoped<RattrapageCouvertureInternet>();
+
+        return services;
+    }
+    
+    public static IServiceCollection AddFinancement(
+        this IServiceCollection services)
+    {
+        services.AddHttpClient<FournisseurTauxBce>(client =>
+        {
+            client.BaseAddress = new Uri(
+                "https://data-api.ecb.europa.eu/");
+
+            client.Timeout = TimeSpan.FromSeconds(10);
+        });
+
+        services.AddTransient<IFournisseurTauxHypothecaireReference>(
+            provider => provider.GetRequiredService<FournisseurTauxBce>());
 
         return services;
     }
