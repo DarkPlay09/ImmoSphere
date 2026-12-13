@@ -101,4 +101,5 @@ public static class ApiErrorCodes
     public const string TermsTextRequired = "TERMS_TEXT_REQUIRED";
     public const string TermsNoDraft = "TERMS_NO_DRAFT";
     public const string TermsNotPublished = "TERMS_NOT_PUBLISHED";
+    public const string MortgageRatesUnavailable = "MORTGAGE_RATES_UNAVAILABLE";
 }
