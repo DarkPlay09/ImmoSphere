@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -21,6 +21,7 @@ import { PropertyVirtualTourComponent } from '../../../../shared/properties/comp
 import { AvisBienStore } from '../../../../shared/avis/services/avis-bien.store';
 import { PropertyGalleryComponent } from '../../components/property-gallery/property-gallery.component';
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
+import { PropertyViewHistoryService } from '../../data-access/property-view-history.service';
 
 type PropertyDetailState =
   | { status: 'loading' }
@@ -60,6 +61,7 @@ const LOADING_STATE: PropertyDetailState = {
 export class PropertyDetailComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly propertyDetailApi = inject(PropertyDetailApiService);
+  private readonly history = inject(PropertyViewHistoryService);
 
   readonly state = toSignal(
     this.route.paramMap.pipe(
@@ -90,4 +92,14 @@ export class PropertyDetailComponent {
     ),
     { initialValue: LOADING_STATE },
   );
+
+  constructor() {
+    effect(() => {
+      const state = this.state();
+
+      if (state.status === 'success') {
+        this.history.record(state.property.id);
+      }
+    });
+  }
 }

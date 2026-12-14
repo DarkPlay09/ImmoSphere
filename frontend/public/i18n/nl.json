@@ -4283,6 +4283,14 @@
       "title": "Wilt u een pand verkopen of verhuren?",
       "description": "Publiceer uw vastgoedadvertentie en beheer bezoekaanvragen vanuit uw persoonlijke omgeving.",
       "action": "Een pand publiceren"
+    },
+    "history": {
+      "title": "Recent bekeken panden",
+      "clear": "Geschiedenis wissen",
+      "emptyTitle": "Geen recent bekeken panden",
+      "emptyDescription": "De panden die u bekijkt, verschijnen hier.",
+      "error": "Sommige recent bekeken panden konden niet worden geladen.",
+      "perMonth": "/maand"
     }
   }
 }

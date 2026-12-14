@@ -1,0 +1,93 @@
+﻿
+<section
+  class="recent-views"
+  aria-labelledby="recent-views-title"
+>
+  <div class="recent-views__header">
+    <h2 id="recent-views-title">
+      {{ 'accountDashboard.history.title' | translate }}
+    </h2>
+
+    @if (history.count() > 0) {
+      <button
+        type="button"
+        class="recent-views__clear"
+        (click)="clearHistory()"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">
+          delete_outline
+        </span>
+        {{ 'accountDashboard.history.clear' | translate }}
+      </button>
+    }
+  </div>
+
+  @if (loading()) {
+    <app-loading-state />
+  } @else {
+    @if (hasError()) {
+      <app-alert
+        titleKey="accountDashboard.history.error"
+        tone="danger"
+      >
+        <app-action-button
+          alert-actions
+          labelKey="ui.alert.retry"
+          variant="secondary"
+          (actionRequested)="retry()"
+        />
+      </app-alert>
+    }
+
+    @if (items().length > 0) {
+      @let locale = 'propertyDetail.appointment.locale' | translate;
+
+      <div class="recent-views__grid">
+        @for (item of items(); track item.entry.propertyId) {
+          <a
+            class="recent-views__card"
+            [routerLink]="['/properties', item.property.id]"
+          >
+            <img
+              class="recent-views__image"
+              [src]="imageUrl(item.property)"
+              [alt]="item.property.titre"
+              loading="lazy"
+            />
+
+            <div class="recent-views__content">
+              <p class="recent-views__price">
+                {{ formatPrice(item.property.prix, locale) }}
+
+                @if (isRental(item.property)) {
+                  <span class="recent-views__period">
+                    {{ 'accountDashboard.history.perMonth' | translate }}
+                  </span>
+                }
+              </p>
+
+              <h3
+                class="recent-views__title"
+                [title]="item.property.titre"
+              >
+                {{ item.property.titre }}
+              </h3>
+
+              <p class="recent-views__description">
+                <span>{{ item.property.localite }}</span>
+                <span aria-hidden="true">·</span>
+                <span>{{ formatDate(item.entry.viewedAt, locale) }}</span>
+              </p>
+            </div>
+          </a>
+        }
+      </div>
+    } @else if (!hasError()) {
+      <app-empty-state
+        titleKey="accountDashboard.history.emptyTitle"
+        descriptionKey="accountDashboard.history.emptyDescription"
+        [compact]="true"
+      />
+    }
+  }
+</section>

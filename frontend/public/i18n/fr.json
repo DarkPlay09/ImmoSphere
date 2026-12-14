@@ -4287,6 +4287,14 @@
       "title": "Vous souhaitez vendre ou louer un bien ?",
       "description": "Publiez votre annonce immobilière et gérez vos demandes de visite depuis votre espace personnel.",
       "action": "Publier un bien"
+    },
+    "history": {
+      "title": "Dernières consultations",
+      "clear": "Effacer l'historique",
+      "emptyTitle": "Aucune consultation récente",
+      "emptyDescription": "Les annonces que vous consultez apparaîtront ici.",
+      "error": "Impossible de charger certaines annonces consultées.",
+      "perMonth": "/mois"
     }
   }
 }

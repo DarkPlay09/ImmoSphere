@@ -4283,6 +4283,14 @@
       "title": "Looking to sell or rent out a property?",
       "description": "Publish your property listing and manage viewing requests from your personal area.",
       "action": "Publish a listing"
+    },
+    "history": {
+      "title": "Recently viewed properties",
+      "clear": "Clear history",
+      "emptyTitle": "No recently viewed properties",
+      "emptyDescription": "Properties you view will appear here.",
+      "error": "Unable to load some recently viewed properties.",
+      "perMonth": "/month"
     }
   }
 }

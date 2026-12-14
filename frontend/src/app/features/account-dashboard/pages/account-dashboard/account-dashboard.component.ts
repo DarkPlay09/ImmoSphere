@@ -16,6 +16,7 @@ import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-sta
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
 
 import { AccountDashboardStore } from '../../data-access/account-dashboard.store';
+import { RecentPropertyViewsComponent } from '../../components/recent-property-views/recent-property-views.component';
 
 @Component({
   selector: 'app-account-dashboard',
@@ -30,6 +31,7 @@ import { AccountDashboardStore } from '../../data-access/account-dashboard.store
     ActionButtonComponent,
     EmptyStateComponent,
     LoadingStateComponent,
+    RecentPropertyViewsComponent,
   ],
   providers: [AccountDashboardStore],
   templateUrl: './account-dashboard.component.html',

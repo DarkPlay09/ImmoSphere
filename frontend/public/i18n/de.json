@@ -4283,6 +4283,14 @@
       "title": "Möchten Sie eine Immobilie verkaufen oder vermieten?",
       "description": "Veröffentlichen Sie Ihre Immobilienanzeige und verwalten Sie Besichtigungsanfragen in Ihrem persönlichen Bereich.",
       "action": "Immobilie inserieren"
+    },
+    "history": {
+      "title": "Zuletzt angesehene Immobilien",
+      "clear": "Verlauf löschen",
+      "emptyTitle": "Keine zuletzt angesehenen Immobilien",
+      "emptyDescription": "Angesehene Immobilien werden hier angezeigt.",
+      "error": "Einige zuletzt angesehene Immobilien konnten nicht geladen werden.",
+      "perMonth": "/Monat"
     }
   }
 }
