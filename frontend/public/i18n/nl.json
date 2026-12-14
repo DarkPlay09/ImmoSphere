@@ -4256,5 +4256,33 @@
     "approximateNotice": "Afstanden voor panden zonder openbare coördinaten worden geschat vanaf het centrum van hun gemeente. Panden zonder beschikbare locatiegegevens kunnen ontbreken.",
     "zone": "Zoekgebied",
     "removeFilter": "Filter {{label}} verwijderen"
+  },
+  "accountDashboard": {
+    "eyebrow": "Klantenzone",
+    "title": "Dashboard",
+    "welcome": "Hallo {{name}}",
+    "welcomeDefault": "Welkom",
+    "subtitle": "Volg uw vastgoedactiviteiten, geplande bezoeken en advertenties op de Belgische vastgoedmarkt.",
+    "appointments": {
+      "title": "Mijn volgende afspraken",
+      "viewAll": "Volledige agenda bekijken"
+    },
+    "properties": {
+      "viewAll": "Mijn advertenties beheren",
+      "published": "Gepubliceerde advertenties",
+      "drafts": "Concepten",
+      "withdrawn": "Ingetrokken advertenties",
+      "emptyTitle": "U hebt geen advertenties",
+      "emptyDescription": "Uw vastgoedadvertenties verschijnen hier."
+    },
+    "actions": {
+      "search": "Een pand zoeken"
+    },
+    "publish": {
+      "label": "Eigenaarszone",
+      "title": "Wilt u een pand verkopen of verhuren?",
+      "description": "Publiceer uw vastgoedadvertentie en beheer bezoekaanvragen vanuit uw persoonlijke omgeving.",
+      "action": "Een pand publiceren"
+    }
   }
 }

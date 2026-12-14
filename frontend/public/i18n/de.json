@@ -4256,5 +4256,33 @@
     "approximateNotice": "Entfernungen für Immobilien ohne öffentliche Koordinaten werden anhand des Gemeindezentrums geschätzt. Immobilien ohne verfügbare Standortdaten können fehlen.",
     "zone": "Suchgebiet",
     "removeFilter": "Filter {{label}} entfernen"
+  },
+  "accountDashboard": {
+    "eyebrow": "Kundenbereich",
+    "title": "Übersicht",
+    "welcome": "Hallo {{name}}",
+    "welcomeDefault": "Willkommen",
+    "subtitle": "Behalten Sie Ihre Immobilienaktivitäten, bevorstehenden Besichtigungen und Anzeigen auf dem belgischen Immobilienmarkt im Blick.",
+    "appointments": {
+      "title": "Meine nächsten Termine",
+      "viewAll": "Alle Termine anzeigen"
+    },
+    "properties": {
+      "viewAll": "Meine Anzeigen verwalten",
+      "published": "Veröffentlichte Anzeigen",
+      "drafts": "Entwürfe",
+      "withdrawn": "Zurückgezogene Anzeigen",
+      "emptyTitle": "Sie haben keine Anzeigen",
+      "emptyDescription": "Ihre Immobilienanzeigen werden hier angezeigt."
+    },
+    "actions": {
+      "search": "Immobilie suchen"
+    },
+    "publish": {
+      "label": "Eigentümerbereich",
+      "title": "Möchten Sie eine Immobilie verkaufen oder vermieten?",
+      "description": "Veröffentlichen Sie Ihre Immobilienanzeige und verwalten Sie Besichtigungsanfragen in Ihrem persönlichen Bereich.",
+      "action": "Immobilie inserieren"
+    }
   }
 }

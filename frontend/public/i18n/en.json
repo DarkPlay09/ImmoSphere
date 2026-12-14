@@ -4256,5 +4256,33 @@
     "approximateNotice": "Distances for properties without public coordinates are estimated from their municipality centre. Properties with unavailable location data may be excluded.",
     "zone": "Search area",
     "removeFilter": "Remove filter {{label}}"
+  },
+  "accountDashboard": {
+    "eyebrow": "Customer area",
+    "title": "Dashboard",
+    "welcome": "Hello {{name}}",
+    "welcomeDefault": "Welcome",
+    "subtitle": "Keep track of your property activity, upcoming visits and listings on the Belgian real estate market.",
+    "appointments": {
+      "title": "My upcoming appointments",
+      "viewAll": "View full schedule"
+    },
+    "properties": {
+      "viewAll": "Manage my listings",
+      "published": "Published listings",
+      "drafts": "Drafts",
+      "withdrawn": "Withdrawn listings",
+      "emptyTitle": "You have no listings",
+      "emptyDescription": "Your property listings will appear here."
+    },
+    "actions": {
+      "search": "Find a property"
+    },
+    "publish": {
+      "label": "Owner area",
+      "title": "Looking to sell or rent out a property?",
+      "description": "Publish your property listing and manage viewing requests from your personal area.",
+      "action": "Publish a listing"
+    }
   }
 }

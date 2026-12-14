@@ -74,8 +74,16 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'appointments',
+        redirectTo: 'dashboard',
         pathMatch: 'full',
+      },
+      {
+        path: 'dashboard',
+        canActivate: [authenticatedGuard],
+        loadComponent: () =>
+          import('./features/account-dashboard/pages/account-dashboard/account-dashboard.component').then(
+            (m) => m.AccountDashboardComponent,
+          ),
       },
       {
         path: 'profile',
@@ -338,9 +346,7 @@ export const routes: Routes = [
     path: 'admin',
     canActivate: [adminGuard],
     loadComponent: () =>
-      import('./layout/admin-layout/admin-layout.component').then(
-        (m) => m.AdminLayoutComponent,
-      ),
+      import('./layout/admin-layout/admin-layout.component').then((m) => m.AdminLayoutComponent),
     children: [
       {
         path: '',

@@ -74,6 +74,12 @@ export class AccountLayoutComponent {
 
     const links = [
       {
+        id: 'dashboard',
+        labelKey: 'accountDashboard.title',
+        route: '/account/dashboard',
+        iconSrc: 'icons/agency-management/nav-dashboard.svg',
+      },
+      {
         id: 'appointments',
         labelKey: 'appointments.title',
         route: '/account/appointments',

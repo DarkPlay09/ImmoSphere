@@ -4260,5 +4260,33 @@
     "approximateNotice": "Les distances des biens sans coordonnées publiques sont estimées depuis le centre de leur commune. Certains biens peuvent être absents si leur localisation est indisponible.",
     "zone": "Zone de recherche",
     "removeFilter": "Supprimer le filtre {{label}}"
+  },
+  "accountDashboard": {
+    "eyebrow": "Espace client",
+    "title": "Tableau de bord",
+    "welcome": "Bonjour {{name}}",
+    "welcomeDefault": "Bienvenue",
+    "subtitle": "Retrouvez votre activité immobilière, vos prochaines visites et vos annonces sur le marché immobilier belge.",
+    "appointments": {
+      "title": "Mes prochains rendez-vous",
+      "viewAll": "Voir l'agenda complet"
+    },
+    "properties": {
+      "viewAll": "Gérer mes annonces",
+      "published": "Annonces publiées",
+      "drafts": "Brouillons",
+      "withdrawn": "Annonces retirées",
+      "emptyTitle": "Vous n'avez aucune annonce",
+      "emptyDescription": "Vos annonces immobilières apparaîtront ici."
+    },
+    "actions": {
+      "search": "Rechercher un bien"
+    },
+    "publish": {
+      "label": "Espace propriétaire",
+      "title": "Vous souhaitez vendre ou louer un bien ?",
+      "description": "Publiez votre annonce immobilière et gérez vos demandes de visite depuis votre espace personnel.",
+      "action": "Publier un bien"
+    }
   }
 }

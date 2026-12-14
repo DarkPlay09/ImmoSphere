@@ -1,0 +1,231 @@
+﻿
+<div class="account-dashboard">
+  <header class="account-dashboard__header">
+    <span class="account-dashboard__eyebrow">
+      <span class="account-dashboard__dot" aria-hidden="true"></span>
+      {{ 'accountDashboard.eyebrow' | translate }}
+    </span>
+
+    <h1 class="account-dashboard__title">
+      @if (store.firstName(); as firstName) {
+        {{ 'accountDashboard.welcome' | translate: { name: firstName } }}
+      } @else {
+        {{ 'accountDashboard.welcomeDefault' | translate }}
+      }
+    </h1>
+
+    <p class="account-dashboard__subtitle">
+      {{ 'accountDashboard.subtitle' | translate }}
+    </p>
+  </header>
+
+  @if (cancellationSuccess()) {
+    <app-alert
+      titleKey="appointments.cancellation.successTitle"
+      messageKey="appointments.cancellation.successDescription"
+      tone="success"
+      [dismissible]="true"
+      (dismissed)="cancellationSuccess.set(false)"
+    />
+  }
+
+  <section
+    class="account-dashboard__section"
+    aria-labelledby="dashboard-appointments-title"
+  >
+    <div class="account-dashboard__section-header">
+      <div class="account-dashboard__section-heading">
+        <h2 id="dashboard-appointments-title">
+          {{ 'accountDashboard.appointments.title' | translate }}
+        </h2>
+
+        @if (store.appointmentsStatus() === 'ready') {
+          <span class="account-dashboard__count">
+            {{ store.upcomingCount() }}
+          </span>
+        }
+      </div>
+
+      <a
+        class="account-dashboard__section-link"
+        routerLink="/account/appointments"
+      >
+        {{ 'accountDashboard.appointments.viewAll' | translate }}
+        <span class="material-symbols-outlined" aria-hidden="true">
+          arrow_forward
+        </span>
+      </a>
+    </div>
+
+    @switch (store.appointmentsStatus()) {
+      @case ('idle') {
+        <app-loading-state labelKey="appointments.list.loading" />
+      }
+
+      @case ('loading') {
+        <app-loading-state labelKey="appointments.list.loading" />
+      }
+
+      @case ('error') {
+        <app-alert titleKey="appointments.list.error" tone="danger">
+          <app-action-button
+            alert-actions
+            labelKey="ui.alert.retry"
+            variant="secondary"
+            (actionRequested)="store.refreshAppointments()"
+          />
+        </app-alert>
+      }
+
+      @case ('ready') {
+        <div class="account-dashboard__appointments">
+          @for (appointment of store.nextAppointments(); track appointment.id) {
+            <app-appointment-card
+              [appointment]="appointment"
+              (detailsRequested)="openAppointment($event)"
+            />
+          } @empty {
+            <app-empty-state
+              titleKey="appointments.list.emptyTitle"
+              descriptionKey="appointments.list.emptyDescription"
+              iconSrc="icons/property-detail/calendar.svg"
+            >
+              <a
+                empty-state-actions
+                class="account-dashboard__button"
+                routerLink="/properties"
+              >
+                {{ 'accountDashboard.actions.search' | translate }}
+              </a>
+            </app-empty-state>
+          }
+        </div>
+      }
+    }
+  </section>
+
+  <section
+    class="account-dashboard__section"
+    aria-labelledby="dashboard-properties-title"
+  >
+    <div class="account-dashboard__section-header">
+      <div class="account-dashboard__section-heading">
+        <h2 id="dashboard-properties-title">
+          {{ 'myProperties.title' | translate }}
+        </h2>
+
+        @if (store.propertiesStatus() === 'ready') {
+          <span class="account-dashboard__count">
+            {{ store.totalPropertiesCount() }}
+          </span>
+        }
+      </div>
+
+      <a
+        class="account-dashboard__section-link"
+        routerLink="/account/properties"
+      >
+        {{ 'accountDashboard.properties.viewAll' | translate }}
+        <span class="material-symbols-outlined" aria-hidden="true">
+          arrow_forward
+        </span>
+      </a>
+    </div>
+
+    @switch (store.propertiesStatus()) {
+      @case ('idle') {
+        <app-loading-state />
+      }
+
+      @case ('loading') {
+        <app-loading-state />
+      }
+
+      @case ('error') {
+        <app-alert
+          titleKey="myProperties.errors.loading"
+          tone="danger"
+        >
+          <app-action-button
+            alert-actions
+            labelKey="ui.alert.retry"
+            variant="secondary"
+            (actionRequested)="store.refreshProperties()"
+          />
+        </app-alert>
+      }
+
+      @case ('ready') {
+        @if (store.totalPropertiesCount() > 0) {
+          <div class="account-dashboard__stats">
+            <app-stat-card
+              labelKey="accountDashboard.properties.published"
+              [value]="store.publishedCount()"
+              iconSrc="icons/agency-dashboard/stat-active.svg"
+              iconTone="success"
+            />
+
+            <app-stat-card
+              labelKey="accountDashboard.properties.drafts"
+              [value]="store.draftCount()"
+              iconSrc="icons/agency-dashboard/stat-drafts.svg"
+              iconTone="neutral"
+            />
+
+            <app-stat-card
+              labelKey="accountDashboard.properties.withdrawn"
+              [value]="store.withdrawnCount()"
+              iconSrc="icons/notary-client-detail/archive.svg"
+              iconTone="warning"
+            />
+          </div>
+        } @else {
+          <app-empty-state
+            titleKey="accountDashboard.properties.emptyTitle"
+            descriptionKey="accountDashboard.properties.emptyDescription"
+            iconSrc="icons/agency-management/nav-listings.svg"
+          />
+        }
+      }
+    }
+  </section>
+
+  <section
+    class="account-dashboard__publish"
+    aria-labelledby="dashboard-publish-title"
+  >
+    <div class="account-dashboard__publish-content">
+      <span class="account-dashboard__publish-label">
+        <span class="material-symbols-outlined" aria-hidden="true">
+          real_estate_agent
+        </span>
+        {{ 'accountDashboard.publish.label' | translate }}
+      </span>
+
+      <h2 id="dashboard-publish-title">
+        {{ 'accountDashboard.publish.title' | translate }}
+      </h2>
+
+      <p>{{ 'accountDashboard.publish.description' | translate }}</p>
+    </div>
+
+    <a
+      class="account-dashboard__button account-dashboard__button--publish"
+      routerLink="/publier-un-bien"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">
+        add_home
+      </span>
+      {{ 'accountDashboard.publish.action' | translate }}
+    </a>
+  </section>
+</div>
+
+@if (selectedAppointment(); as appointment) {
+  <app-appointment-details-drawer
+    [appointment]="appointment"
+    (closeRequested)="closeAppointment()"
+    (changed)="onAppointmentChanged()"
+    (cancelled)="onAppointmentCancelled()"
+  />
+}
