@@ -24,6 +24,13 @@ public interface IBienPhotoService
         int photoId,
         CancellationToken cancellationToken);
 
+    Task<bool> RenameAsync(
+        string identityUserId,
+        int bienId,
+        int photoId,
+        string alternativeText,
+        CancellationToken cancellationToken);
+
     Task<bool> ReorderAsync(
         string identityUserId,
         int bienId,

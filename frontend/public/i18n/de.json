@@ -370,6 +370,7 @@
         "main": "Hauptfoto",
         "setMain": "Als Hauptfoto festlegen",
         "photo": "Foto der Immobilie",
+        "rename": "Foto umbenennen",
         "delete": "Foto löschen"
       },
       "tour": {

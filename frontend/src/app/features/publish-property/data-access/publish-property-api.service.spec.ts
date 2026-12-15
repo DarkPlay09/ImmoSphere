@@ -167,6 +167,14 @@ describe('PublishPropertyApiService', () => {
   });
 
   it('gère la photo principale, l’ordre et la suppression', () => {
+    service.renamePhoto(42, 3, 'Salon rénové').subscribe();
+    const renameRequest = httpMock.expectOne(
+      `${environment.apiUrl}/api/biens/42/brouillon/photos/3/texte-alternatif`,
+    );
+    expect(renameRequest.request.method).toBe('PUT');
+    expect(renameRequest.request.body).toEqual({ texteAlternatif: 'Salon rénové' });
+    renameRequest.flush(null);
+
     service.setMainPhoto(42, 3).subscribe();
     const mainRequest = httpMock.expectOne(
       `${environment.apiUrl}/api/biens/42/brouillon/photos/3/principale`,

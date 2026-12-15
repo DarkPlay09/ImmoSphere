@@ -43,6 +43,7 @@ describe('PresentationComponent', () => {
       of({ id: 3, chemin: '/photos/jardin.webp', ordre: 2, texteAlternatif: alternativeText }),
     ),
     deletePhoto: vi.fn(() => of(void 0)),
+    renamePhoto: vi.fn(() => of(void 0)),
     setMainPhoto: vi.fn(() => of(void 0)),
     reorderPhotos: vi.fn(() => of(void 0)),
     uploadTour: vi.fn(() =>
@@ -223,6 +224,25 @@ describe('PresentationComponent', () => {
 
     expect(component.photos().map((photo) => photo.id)).toEqual([2, 1]);
     expect(publishApi.reorderPhotos).toHaveBeenCalledWith(42, [2, 1]);
+  });
+
+  it('renomme une photo depuis son libellé', () => {
+    const label = (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLButtonElement>('.media-card__label');
+    label?.click();
+    fixture.detectChanges();
+
+    const input = (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLInputElement>('.media-card__label-input');
+    expect(input).not.toBeNull();
+    input!.value = '  Façade avant  ';
+    input!.dispatchEvent(new Event('input'));
+    input!.dispatchEvent(new Event('blur'));
+    fixture.detectChanges();
+
+    expect(publishApi.renamePhoto).toHaveBeenCalledWith(42, 1, 'Façade avant');
+    expect(component.photos()[0].texteAlternatif).toBe('Façade avant');
+    expect(component.editingPhotoId()).toBeNull();
   });
 
   it('importe puis supprime une vue 360°', () => {

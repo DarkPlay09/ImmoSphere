@@ -14,6 +14,7 @@ export const LOCAL_DRAFT_ID = -1;
 type MediaChange =
   | { kind: 'photo' | 'tour' | 'peb'; id: number; file: File; label: string }
   | { kind: 'deletePhoto' | 'deleteTour' | 'main'; id: number }
+  | { kind: 'renamePhoto'; id: number; label: string }
   | { kind: 'ai'; id: number; sourceId: number; editId: string; file: File }
   | { kind: 'order'; ids: number[] };
 
@@ -157,6 +158,14 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
   }
 
   override deletePhoto(id: number, photoId: number) { return this.stageMedia(id, { kind: 'deletePhoto', id: photoId }); }
+  override renamePhoto(id: number, photoId: number, alternativeText: string) {
+    return defer(() => {
+      const local = this.entry(id);
+      local.media = local.media.filter((change) => change.kind !== 'renamePhoto' || change.id !== photoId);
+      this.queue(id, { kind: 'renamePhoto', id: photoId, label: alternativeText });
+      return of(void 0);
+    });
+  }
   override deleteTour(id: number, tourId: number) { return this.stageMedia(id, { kind: 'deleteTour', id: tourId }); }
   override setMainPhoto(id: number, photoId: number) { return this.stageMedia(id, { kind: 'main', id: photoId }); }
   override reorderPhotos(id: number, ids: number[]) { return this.stageMedia(id, { kind: 'order', ids }); }
@@ -195,6 +204,8 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
             estRetoucheeParIa: true,
           });
           else if (change.kind === 'deletePhoto') photos = photos.filter((photo) => photo.id !== change.id);
+          else if (change.kind === 'renamePhoto') photos = photos.map((photo) =>
+            photo.id === change.id ? { ...photo, texteAlternatif: change.label } : photo);
           else if (change.kind === 'main') photos.sort((left, right) => Number(right.id === change.id) - Number(left.id === change.id));
           else if (change.kind === 'order') photos.sort((left, right) => change.ids.indexOf(left.id) - change.ids.indexOf(right.id));
         }
@@ -346,6 +357,7 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
       case 'ai': return super.acceptPhotoEdit(id, change.sourceId, change.editId).pipe(tap((photo) => { local.mediaIds[change.id] = photo.id; }));
       case 'peb': return super.uploadPeb(id, change.file);
       case 'deletePhoto': return super.deletePhoto(id, mediaId(change.id));
+      case 'renamePhoto': return super.renamePhoto(id, mediaId(change.id), change.label);
       case 'deleteTour': return super.deleteTour(id, mediaId(change.id));
       case 'main': return super.setMainPhoto(id, mediaId(change.id));
       case 'order': return super.reorderPhotos(id, change.ids.map(mediaId));

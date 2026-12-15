@@ -370,6 +370,7 @@
         "main": "Main photo",
         "setMain": "Set as main",
         "photo": "Property photo",
+        "rename": "Rename photo",
         "delete": "Delete photo"
       },
       "tour": {

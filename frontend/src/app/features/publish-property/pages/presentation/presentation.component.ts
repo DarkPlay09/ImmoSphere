@@ -1,5 +1,6 @@
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
 import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
+import { DOCUMENT } from '@angular/common';
 import {
   navigateToPublicationStep,
   PUBLICATION_STEPS,
@@ -56,6 +57,7 @@ export class PresentationComponent implements OnInit {
   private readonly workspace = this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
+  private readonly document = inject(DOCUMENT);
   private readonly subscriptionStatusApi = inject(PersonalSubscriptionService, { optional: true });
 
   readonly steps = PUBLICATION_STEPS;
@@ -79,6 +81,8 @@ export class PresentationComponent implements OnInit {
   readonly mediaErrorKey = signal<string | null>(null);
   readonly deletingMediaId = signal<number | null>(null);
   readonly draggedPhotoId = signal<number | null>(null);
+  readonly editingPhotoId = signal<number | null>(null);
+  readonly editedPhotoLabel = signal('');
 
   private readonly draft = signal<PropertyDraftDetail | null>(null);
   private draftId: number | null = null;
@@ -290,6 +294,50 @@ export class PresentationComponent implements OnInit {
       .subscribe({
         next: () => this.photos.set(this.photos().filter((photo) => photo.id !== photoId)),
         error: () => this.mediaErrorKey.set('publishProperty.presentationStep.errors.mediaAction'),
+      });
+  }
+
+  startPhotoRename(photo: PropertyDraftPhoto): void {
+    if (!this.canEditPhotos()) return;
+    this.editingPhotoId.set(photo.id);
+    this.editedPhotoLabel.set(photo.texteAlternatif);
+    afterNextRender(() => {
+      const input = this.document.getElementById(`photo-label-${photo.id}`) as HTMLInputElement | null;
+      input?.focus();
+      input?.select();
+    }, { injector: this.injector });
+  }
+
+  updateEditedPhotoLabel(label: string): void {
+    this.editedPhotoLabel.set(label);
+  }
+
+  cancelPhotoRename(): void {
+    this.editingPhotoId.set(null);
+    this.editedPhotoLabel.set('');
+  }
+
+  savePhotoLabel(photo: PropertyDraftPhoto): void {
+    const id = this.draftId;
+    if (id === null || this.editingPhotoId() !== photo.id) return;
+
+    const label = this.editedPhotoLabel().trim();
+    if (!label || label === photo.texteAlternatif) {
+      this.cancelPhotoRename();
+      return;
+    }
+
+    const previous = this.photos();
+    this.photos.update((photos) => photos.map((item) =>
+      item.id === photo.id ? { ...item, texteAlternatif: label } : item));
+    this.cancelPhotoRename();
+    this.publishApi.renamePhoto(id, photo.id, label)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        error: () => {
+          this.photos.set(previous);
+          this.mediaErrorKey.set('publishProperty.presentationStep.errors.mediaAction');
+        },
       });
   }
 

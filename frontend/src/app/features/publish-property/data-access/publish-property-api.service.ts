@@ -154,6 +154,14 @@ export class PublishPropertyApiService {
     });
   }
 
+  renamePhoto(id: number, photoId: number, alternativeText: string): Observable<void> {
+    return this.http.put<void>(
+      `${this.apiUrl}/${id}/brouillon/photos/${photoId}/texte-alternatif`,
+      { texteAlternatif: alternativeText },
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
+
   startPhotoEdit(id: number, photoId: number, request: PhotoEditRequest): Observable<PhotoEditStatus> {
     return this.http.post<PhotoEditStatus>(this.photoEditsUrl(id, photoId), request, {
       withCredentials: environment.authSessionCookiesEnabled,

@@ -374,6 +374,7 @@
         "main": "Photo principale",
         "setMain": "Définir comme principale",
         "photo": "Photo du bien",
+        "rename": "Renommer la photo",
         "delete": "Supprimer la photo"
       },
       "tour": {

@@ -61,6 +61,22 @@ describe('PublicationWorkspaceApi', () => {
     expect(await saving).toBe(42);
   });
 
+  it('diffère le renommage d’une photo jusqu’à l’enregistrement', async () => {
+    await firstValueFrom(workspace.renamePhoto(42, 17, 'Salon rénové'));
+    http.expectNone(() => true);
+
+    const saving = firstValueFrom(workspace.save(42));
+    await workspace.restored;
+    const rename = http.expectOne({
+      method: 'PUT',
+      url: `${url}/42/brouillon/photos/17/texte-alternatif`,
+    });
+    expect(rename.request.body).toEqual({ texteAlternatif: 'Salon rénové' });
+    rename.flush(null);
+
+    expect(await saving).toBe(42);
+  });
+
   it('protège la sortie du parcours et autorise la navigation entre les étapes', async () => {
     workspace.stageFields(42, { titre: 'Maison' });
     const route = { paramMap: convertToParamMap({ id: 42 }), queryParamMap: convertToParamMap({}) } as ActivatedRouteSnapshot;

@@ -128,6 +128,33 @@ public sealed class BienPhotoService : IBienPhotoService
         return true;
     }
 
+    public Task<bool> RenameAsync(
+        string identityUserId,
+        int bienId,
+        int photoId,
+        string alternativeText,
+        CancellationToken cancellationToken)
+    {
+        Validate(identityUserId, bienId);
+        if (photoId <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(photoId));
+        }
+
+        string label = alternativeText.Trim();
+        if (label.Length == 0 || label.Length > 300)
+        {
+            throw new ArgumentException("Le nom de la photo doit contenir entre 1 et 300 caractères.", nameof(alternativeText));
+        }
+
+        return _repository.RenameAsync(
+            identityUserId,
+            bienId,
+            photoId,
+            label,
+            cancellationToken);
+    }
+
     public Task<bool> ReorderAsync(
         string identityUserId,
         int bienId,
