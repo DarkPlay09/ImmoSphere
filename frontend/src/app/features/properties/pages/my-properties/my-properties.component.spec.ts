@@ -22,6 +22,7 @@ describe('MyPropertiesComponent', () => {
           statutPublication: 'Brouillon' as const,
           etatCommercial: null,
           dateFinOption: null,
+          imagePrincipale: '/uploads/biens/17/maison.jpg',
         },
         {
           id: 18,
@@ -32,6 +33,7 @@ describe('MyPropertiesComponent', () => {
           statutPublication: 'Publiee' as const,
           etatCommercial: 'Disponible' as const,
           dateFinOption: null,
+          imagePrincipale: null,
         },
       ]),
     ),
@@ -68,5 +70,24 @@ describe('MyPropertiesComponent', () => {
 
     expect(element.querySelectorAll('.my-properties__edit-link')).toHaveLength(2);
     expect(element.querySelectorAll('app-action-button')).toHaveLength(1);
+  });
+
+  it('affiche la photo principale et conserve l’icône par défaut sans photo', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const cards = element.querySelectorAll<HTMLElement>('.my-properties__card');
+    const image = cards[0].querySelector<HTMLImageElement>('.my-properties__icon img');
+
+    expect(image?.src).toContain('/uploads/biens/17/maison.jpg');
+    expect(image?.alt).toBe('Brouillon de maison');
+    expect(cards[1].querySelector('.my-properties__icon .material-symbols-outlined')).not.toBeNull();
+  });
+
+  it('remplace une image impossible à charger par l’icône par défaut', () => {
+    component.markImageAsFailed(17);
+    fixture.detectChanges();
+
+    const firstCard = (fixture.nativeElement as HTMLElement).querySelector('.my-properties__card');
+    expect(firstCard?.querySelector('.my-properties__icon img')).toBeNull();
+    expect(firstCard?.querySelector('.my-properties__icon .material-symbols-outlined')).not.toBeNull();
   });
 });
