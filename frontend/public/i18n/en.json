@@ -4292,5 +4292,60 @@
       "error": "Unable to load some recently viewed properties.",
       "perMonth": "/month"
     }
+  },
+  "acquisitionSimulator": {
+    "title": "Registration tax calculator",
+    "description": "Estimate the registration taxes for your next property purchase in Belgium.",
+    "back": "Back to dashboard",
+    "dashboard": {
+      "label": "Property purchase tool",
+      "title": "Registration tax calculator",
+      "description": "Estimate registration taxes and regional tax benefits for your next purchase.",
+      "action": "Start calculation"
+    },
+    "form": {
+      "title": "Your property project",
+      "price": "Purchase price",
+      "region": "Property region",
+      "selectRegion": "Select a region",
+      "referenceDate": "Tax reference date",
+      "eligible": "I meet the conditions for the preferential tax regime.",
+      "eligibleDescription": "Conditions vary by region and personal circumstances. Ask your notary to confirm eligibility.",
+      "automatic": "Automatic calculation when parameters change."
+    },
+    "regions": {
+      "wallonia": "Wallonia",
+      "brussels": "Brussels-Capital",
+      "flanders": "Flanders"
+    },
+    "result": {
+      "title": "Your estimate",
+      "registrationFees": "Registration tax",
+      "rate": "Applied rate",
+      "standardRate": "Standard rate",
+      "taxableAmount": "Taxable amount",
+      "allowance": "Tax allowance",
+      "savings": "Tax savings",
+      "subtotal": "Partial purchase budget",
+      "sources": "Sources and tax period",
+      "source": "Official source",
+      "rulesUntil": "Tax rules supported until"
+    },
+    "loading": "Calculating…",
+    "empty": {
+      "title": "Prepare your simulation",
+      "description": "Enter the purchase price and property region to receive an estimate."
+    },
+    "errors": {
+      "invalidPrice": "Enter a valid price between €0.01 and €100,000,000.",
+      "invalidParameters": "The simulation parameters are invalid.",
+      "unsupportedDate": "Tax rules are not available for this date.",
+      "unavailable": "The calculator is temporarily unavailable."
+    },
+    "information": {
+      "title": "About this estimate",
+      "description": "Indicative estimate for an existing home subject to registration tax. The price is assumed to equal the taxable amount before allowances. Notary fees, VAT, administrative fees, loan costs and additional reductions are excluded.",
+      "notaryLink": "View Notaire.be calculators"
+    }
   }
 }

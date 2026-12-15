@@ -192,6 +192,42 @@
     }
   </section>
 
+
+  <section
+    class="account-dashboard__publish"
+    aria-labelledby="dashboard-acquisition-title"
+  >
+    <div class="account-dashboard__publish-content">
+    <span class="account-dashboard__publish-label">
+      <span class="material-symbols-outlined" aria-hidden="true">
+        calculate
+      </span>
+
+      {{ 'acquisitionSimulator.dashboard.label' | translate }}
+    </span>
+
+      <h2 id="dashboard-acquisition-title">
+        {{ 'acquisitionSimulator.dashboard.title' | translate }}
+      </h2>
+
+      <p>
+        {{ 'acquisitionSimulator.dashboard.description' | translate }}
+      </p>
+    </div>
+
+    <a
+      class="account-dashboard__button account-dashboard__button--publish"
+      routerLink="/account/acquisition-simulator"
+    >
+      {{ 'acquisitionSimulator.dashboard.action' | translate }}
+
+      <span class="material-symbols-outlined" aria-hidden="true">
+      arrow_forward
+    </span>
+    </a>
+  </section>
+
+
   <section
     class="account-dashboard__publish"
     aria-labelledby="dashboard-publish-title"

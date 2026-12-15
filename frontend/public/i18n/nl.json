@@ -4292,5 +4292,60 @@
       "error": "Sommige recent bekeken panden konden niet worden geladen.",
       "perMonth": "/maand"
     }
+  },
+  "acquisitionSimulator": {
+    "title": "Simulator registratierechten",
+    "description": "Bereken een schatting van de registratierechten voor uw volgende vastgoedaankoop in België.",
+    "back": "Terug naar dashboard",
+    "dashboard": {
+      "label": "Aankooptool",
+      "title": "Simulator registratierechten",
+      "description": "Schat de registratierechten en regionale belastingvoordelen voor uw volgende aankoop.",
+      "action": "Berekening starten"
+    },
+    "form": {
+      "title": "Uw vastgoedproject",
+      "price": "Aankoopprijs",
+      "region": "Gewest van het pand",
+      "selectRegion": "Selecteer een gewest",
+      "referenceDate": "Fiscale referentiedatum",
+      "eligible": "Ik voldoe aan de voorwaarden van het gunstregime.",
+      "eligibleDescription": "De voorwaarden verschillen per gewest en persoonlijke situatie. Laat uw notaris uw recht op het voordeel bevestigen.",
+      "automatic": "Automatische berekening bij gewijzigde parameters."
+    },
+    "regions": {
+      "wallonia": "Wallonië",
+      "brussels": "Brussels Hoofdstedelijk Gewest",
+      "flanders": "Vlaanderen"
+    },
+    "result": {
+      "title": "Uw schatting",
+      "registrationFees": "Registratierechten",
+      "rate": "Toegepast tarief",
+      "standardRate": "Normaal tarief",
+      "taxableAmount": "Belastbare grondslag",
+      "allowance": "Abattement",
+      "savings": "Belastingbesparing",
+      "subtotal": "Gedeeltelijk aankoopbudget",
+      "sources": "Bronnen en belastingperiode",
+      "source": "Officiële bron",
+      "rulesUntil": "Ondersteunde belastingregels tot"
+    },
+    "loading": "Bezig met berekenen…",
+    "empty": {
+      "title": "Bereid uw simulatie voor",
+      "description": "Voer de aankoopprijs en het gewest van het pand in voor een schatting."
+    },
+    "errors": {
+      "invalidPrice": "Voer een geldige prijs in tussen € 0,01 en € 100.000.000.",
+      "invalidParameters": "De simulatieparameters zijn ongeldig.",
+      "unsupportedDate": "Er zijn geen belastingregels beschikbaar voor deze datum.",
+      "unavailable": "De simulator is tijdelijk niet beschikbaar."
+    },
+    "information": {
+      "title": "Over deze schatting",
+      "description": "Indicatieve schatting voor een bestaande woning waarop registratierechten van toepassing zijn. De prijs wordt beschouwd als de belastbare grondslag vóór abattement. Notariskosten, btw, administratiekosten, kredietkosten en bijkomende verminderingen zijn niet inbegrepen.",
+      "notaryLink": "Bekijk de simulatoren van Notaire.be"
+    }
   }
 }

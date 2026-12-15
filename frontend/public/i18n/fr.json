@@ -4296,5 +4296,60 @@
       "error": "Impossible de charger certaines annonces consultées.",
       "perMonth": "/mois"
     }
+  },
+  "acquisitionSimulator": {
+    "title": "Simulateur de droits d'enregistrement",
+    "description": "Estimez les droits d'enregistrement liés à votre prochain achat immobilier en Belgique.",
+    "back": "Retour au tableau de bord",
+    "dashboard": {
+      "label": "Outil d'acquisition",
+      "title": "Simulateur de droits d'enregistrement",
+      "description": "Estimez les droits d'enregistrement et les avantages fiscaux régionaux pour votre prochain achat.",
+      "action": "Lancer le calcul"
+    },
+    "form": {
+      "title": "Votre projet immobilier",
+      "price": "Prix d'achat",
+      "region": "Région du bien",
+      "selectRegion": "Sélectionnez une région",
+      "referenceDate": "Date de référence fiscale",
+      "eligible": "Je remplis les conditions du régime fiscal avantageux.",
+      "eligibleDescription": "Les conditions varient selon la région et votre situation. Faites confirmer votre éligibilité par votre notaire.",
+      "automatic": "Calcul automatique après modification des paramètres."
+    },
+    "regions": {
+      "wallonia": "Wallonie",
+      "brussels": "Bruxelles-Capitale",
+      "flanders": "Flandre"
+    },
+    "result": {
+      "title": "Votre estimation",
+      "registrationFees": "Droits d'enregistrement",
+      "rate": "Taux appliqué",
+      "standardRate": "Taux normal",
+      "taxableAmount": "Base imposable",
+      "allowance": "Abattement",
+      "savings": "Économie fiscale",
+      "subtotal": "Budget partiel d'acquisition",
+      "sources": "Sources et période fiscale",
+      "source": "Source officielle",
+      "rulesUntil": "Barèmes pris en charge jusqu'au"
+    },
+    "loading": "Calcul en cours…",
+    "empty": {
+      "title": "Préparez votre simulation",
+      "description": "Renseignez le prix d'achat et la région du bien pour obtenir une estimation."
+    },
+    "errors": {
+      "invalidPrice": "Veuillez saisir un prix valide, entre 0,01 € et 100 000 000 €.",
+      "invalidParameters": "Les paramètres de simulation sont invalides.",
+      "unsupportedDate": "Les barèmes fiscaux ne sont pas disponibles pour cette date.",
+      "unavailable": "Le simulateur est temporairement indisponible."
+    },
+    "information": {
+      "title": "À propos de cette estimation",
+      "description": "Simulation indicative pour un logement existant soumis aux droits d'enregistrement. Le prix est supposé correspondre à la base imposable avant abattement. Les honoraires, la TVA, les frais administratifs, les frais de crédit et les réductions complémentaires ne sont pas inclus.",
+      "notaryLink": "Consulter les simulateurs de Notaire.be"
+    }
   }
 }

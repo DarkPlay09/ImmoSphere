@@ -4292,5 +4292,60 @@
       "error": "Einige zuletzt angesehene Immobilien konnten nicht geladen werden.",
       "perMonth": "/Monat"
     }
+  },
+  "acquisitionSimulator": {
+    "title": "Rechner für Registrierungsgebühren",
+    "description": "Schätzen Sie die Registrierungsgebühren für Ihren nächsten Immobilienkauf in Belgien.",
+    "back": "Zurück zur Übersicht",
+    "dashboard": {
+      "label": "Immobilienkauf",
+      "title": "Rechner für Registrierungsgebühren",
+      "description": "Schätzen Sie die Registrierungsgebühren und regionalen Steuervorteile für Ihren nächsten Kauf.",
+      "action": "Berechnung starten"
+    },
+    "form": {
+      "title": "Ihr Immobilienprojekt",
+      "price": "Kaufpreis",
+      "region": "Region der Immobilie",
+      "selectRegion": "Region auswählen",
+      "referenceDate": "Steuerlicher Stichtag",
+      "eligible": "Ich erfülle die Voraussetzungen für die Steuervergünstigung.",
+      "eligibleDescription": "Die Voraussetzungen unterscheiden sich je nach Region und persönlicher Situation. Lassen Sie Ihren Anspruch vom Notar bestätigen.",
+      "automatic": "Automatische Berechnung bei Änderung der Parameter."
+    },
+    "regions": {
+      "wallonia": "Wallonien",
+      "brussels": "Region Brüssel-Hauptstadt",
+      "flanders": "Flandern"
+    },
+    "result": {
+      "title": "Ihre Schätzung",
+      "registrationFees": "Registrierungsgebühren",
+      "rate": "Angewandter Steuersatz",
+      "standardRate": "Regulärer Steuersatz",
+      "taxableAmount": "Bemessungsgrundlage",
+      "allowance": "Steuerfreibetrag",
+      "savings": "Steuerersparnis",
+      "subtotal": "Teilbudget für den Kauf",
+      "sources": "Quellen und Steuerzeitraum",
+      "source": "Offizielle Quelle",
+      "rulesUntil": "Unterstützte Steuerregeln bis"
+    },
+    "loading": "Berechnung läuft…",
+    "empty": {
+      "title": "Bereiten Sie Ihre Simulation vor",
+      "description": "Geben Sie den Kaufpreis und die Region der Immobilie ein."
+    },
+    "errors": {
+      "invalidPrice": "Geben Sie einen gültigen Preis zwischen 0,01 € und 100.000.000 € ein.",
+      "invalidParameters": "Die Simulationsparameter sind ungültig.",
+      "unsupportedDate": "Für dieses Datum sind keine Steuerregeln verfügbar.",
+      "unavailable": "Der Rechner ist vorübergehend nicht verfügbar."
+    },
+    "information": {
+      "title": "Über diese Schätzung",
+      "description": "Unverbindliche Schätzung für eine bestehende Wohnimmobilie, die den Registrierungsgebühren unterliegt. Der Preis gilt als Bemessungsgrundlage vor Freibeträgen. Notarkosten, Mehrwertsteuer, Verwaltungskosten, Kreditkosten und zusätzliche Ermäßigungen sind nicht enthalten.",
+      "notaryLink": "Rechner von Notaire.be ansehen"
+    }
   }
 }

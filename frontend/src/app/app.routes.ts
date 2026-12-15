@@ -85,6 +85,16 @@ export const routes: Routes = [
             (m) => m.AccountDashboardComponent,
           ),
       },
+
+      {
+        path: 'acquisition-simulator',
+        canActivate: [authenticatedGuard],
+        loadComponent: () =>
+          import('./features/acquisition-simulator/components/acquisition-simulator/acquisition-simulator.component').then(
+            (m) => m.AcquisitionSimulatorComponent,
+          ),
+      },
+
       {
         path: 'profile',
         loadComponent: () =>
