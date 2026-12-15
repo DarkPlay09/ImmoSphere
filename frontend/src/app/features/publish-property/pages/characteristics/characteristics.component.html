@@ -79,12 +79,11 @@
                 <p>{{ 'publishProperty.featuresStep.surfaces.subtitle' | translate }}</p>
               </div>
             </div>
-            <small>* {{ 'publishProperty.featuresStep.required' | translate }}</small>
           </div>
 
           <div class="field-grid">
             <label class="field field--unit">
-              <span>{{ 'publishProperty.featuresStep.surfaces.living' | translate }} *</span>
+              <span>{{ 'publishProperty.featuresStep.surfaces.living' | translate }}</span>
               <input type="number" min="1" step="0.01" formControlName="surfaceHabitable" />
               <em>m²</em>
               <small>{{ 'publishProperty.featuresStep.surfaces.livingHint' | translate }}</small>
@@ -402,7 +401,7 @@
 
           <div class="field-grid peb-fields">
             <label class="field field--unit field--energy">
-              <span>{{ 'publishProperty.featuresStep.peb.consumption' | translate }} *</span>
+              <span>{{ 'publishProperty.featuresStep.peb.consumption' | translate }}</span>
               <input type="number" min="0" step="0.01" formControlName="consommationEnergie" />
               <em>kWh/m²/an</em>
               @if (
@@ -454,7 +453,7 @@
         @if (saveSucceeded()) {
           <p class="form-message form-message--success" role="status">
             <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
-            {{ 'publishProperty.featuresStep.states.saved' | translate }}
+            {{ 'publishProperty.states.changesSaved' | translate }}
           </p>
         } @else if (submitError()) {
           <p class="form-message form-message--error" role="alert">

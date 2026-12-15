@@ -1,4 +1,5 @@
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
+import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
 import {
   navigateToPublicationStep,
   PUBLICATION_STEPS,
@@ -93,10 +94,7 @@ export class CharacteristicsComponent implements OnInit {
   private draftId: number | null = null;
 
   readonly form = this.formBuilder.group({
-    surfaceHabitable: this.formBuilder.control<number | null>(null, [
-      Validators.required,
-      Validators.min(1),
-    ]),
+    surfaceHabitable: this.formBuilder.control<number | null>(null, Validators.min(1)),
     surfaceTerrain: this.formBuilder.control<number | null>(null, Validators.min(0)),
     surfaceTerrasse: this.formBuilder.control<number | null>(null, Validators.min(0)),
     surfaceJardin: this.formBuilder.control<number | null>(null, Validators.min(0)),
@@ -122,10 +120,7 @@ export class CharacteristicsComponent implements OnInit {
     etatId: this.formBuilder.control<number | null>(null),
     typeChauffageId: this.formBuilder.control<number | null>(null),
     pebBienId: this.formBuilder.control<number | null>(null),
-    consommationEnergie: this.formBuilder.control<number | null>(null, [
-      Validators.required,
-      Validators.min(0),
-    ]),
+    consommationEnergie: this.formBuilder.control<number | null>(null, Validators.min(0)),
     numeroPeb: ['', Validators.maxLength(100)],
   });
 
@@ -314,6 +309,7 @@ export class CharacteristicsComponent implements OnInit {
         switchMap((pebPath) => this.workspace && !continueAfterSave
           ? this.workspace.save(id).pipe(map(() => pebPath))
           : of(pebPath)),
+        returnAfterDraftSave(this.router, !continueAfterSave),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {
           this.saving.set(false);

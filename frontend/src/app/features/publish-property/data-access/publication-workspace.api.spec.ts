@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRouteSnapshot, convertToParamMap, provideRouter, RouterStateSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot, convertToParamMap, provideRouter, Router, RouterStateSnapshot } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../../../environments/environments';
 import { AuthSessionService } from '../../auth/data-access/auth-session.service';
@@ -30,6 +30,8 @@ describe('PublicationWorkspaceApi', () => {
 
   it('conserve le bien en local et crée le brouillon uniquement au moment de l’enregistrement', async () => {
     const local = await firstValueFrom(workspace.createDraft({ typeBienId: 1, typeTransactionId: 2 }));
+    workspace.stageFields(local.id, { rue: 'Rue de Fer', numero: '8' });
+    workspace.stageFields(local.id, { surfaceHabitable: 90, prix: 200000 });
     await firstValueFrom(workspace.updateDraft(local.id, { typeBienId: 1, typeTransactionId: 2, titre: 'Maison' }));
     expect(await firstValueFrom(workspace.getDraft(local.id))).toMatchObject({ id: LOCAL_DRAFT_ID, titre: 'Maison' });
     http.expectNone(() => true);
@@ -41,7 +43,9 @@ describe('PublicationWorkspaceApi', () => {
       id: 42, statutPublication: 'Brouillon', typeBienId: 1, typeTransactionId: 2,
     });
     const update = http.expectOne({ method: 'PUT', url: `${url}/42/brouillon` });
-    expect(update.request.body).toMatchObject({ titre: 'Maison' });
+    expect(update.request.body).toMatchObject({
+      titre: 'Maison', rue: 'Rue de Fer', numero: '8', surfaceHabitable: 90, prix: 200000,
+    });
     update.flush(null);
 
     expect(await saving).toBe(42);
@@ -77,6 +81,26 @@ describe('PublicationWorkspaceApi', () => {
 });
 
 describe('PublicationExit', () => {
+  it('affiche la confirmation avant de rediriger vers Mes annonces après la sauvegarde', async () => {
+    vi.useFakeTimers();
+    try {
+      TestBed.configureTestingModule({ providers: [provideRouter([])] });
+      const exit = new PublicationExit();
+      const destination = TestBed.inject(Router).createUrlTree(['/account/properties']);
+      const navigation = exit.confirm(async () => undefined, () => undefined, destination);
+      const saving = exit.save();
+      await Promise.resolve();
+
+      expect(exit.saved()).toBe(true);
+      expect(exit.open()).toBe(true);
+      await vi.advanceTimersByTimeAsync(1200);
+      await saving;
+      expect(await navigation).toBe(destination);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('reste sur la page après une erreur et permet de réessayer l’enregistrement', async () => {
     const exit = new PublicationExit();
     const save = vi.fn().mockRejectedValueOnce(new Error('Échec')).mockResolvedValueOnce(undefined);

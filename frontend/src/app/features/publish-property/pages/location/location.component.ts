@@ -1,4 +1,5 @@
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
+import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
 import {
   navigateToPublicationStep,
   PUBLICATION_STEPS,
@@ -108,12 +109,12 @@ export class LocationComponent implements OnInit {
   private draftId: number | null = null;
 
   readonly form = this.formBuilder.group({
-    rue: ['', [Validators.required, Validators.maxLength(150)]],
-    numero: ['', [Validators.required, Validators.maxLength(20)]],
+    rue: ['', Validators.maxLength(150)],
+    numero: ['', Validators.maxLength(20)],
     boite: ['', Validators.maxLength(20)],
-    codePostal: ['', [Validators.required, Validators.pattern(/^\d{4}$/)]],
-    localite: ['', [Validators.required, Validators.maxLength(100)]],
-    provinceId: this.formBuilder.control<number | null>(null, Validators.required),
+    codePostal: ['', Validators.pattern(/^\d{4}$/)],
+    localite: ['', Validators.maxLength(100)],
+    provinceId: this.formBuilder.control<number | null>(null),
     adresseConfidentielle: this.formBuilder.nonNullable.control(true),
   });
 
@@ -127,7 +128,7 @@ export class LocationComponent implements OnInit {
     this.demandeVerificationAutomatique
       .pipe(switchMap(() => timer(500)), takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
-        if (this.saving() || this.confirmationAdresse().statut !== 'repos') return;
+        if (this.saving() || this.saveSucceeded() || this.confirmationAdresse().statut !== 'repos') return;
 
         const demande = this.lireDemandeConfirmation();
         if (demande) this.lancerConfirmation(this.adresseApi.confirmerAdresse(demande));
@@ -137,6 +138,7 @@ export class LocationComponent implements OnInit {
     merge(rue.valueChanges, codePostal.valueChanges, numero.valueChanges, boite.valueChanges, localite.valueChanges)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
+        this.saveSucceeded.set(false);
         if (this.draftId !== null) this.workspace?.clearAddress(this.draftId);
         this.reinitialiserConfirmation();
         this.demandeVerificationAutomatique.next();
@@ -355,16 +357,12 @@ export class LocationComponent implements OnInit {
       return;
     }
 
-    if (continueAfterSave && (confirmation.statut === 'repos' || confirmation.statut === 'saisieIncomplete')) {
-      this.verifierAdresse((resultat) => {
-        if (resultat.statut !== 'ambigue') {
-          this.saveDraft(true);
-        }
-      });
+    if (continueAfterSave && confirmation.statut === 'repos' && this.lireDemandeConfirmation()) {
+      this.verifierAdresse(() => this.saveDraft(true));
       return;
     }
 
-    if (this.form.invalid || (continueAfterSave && confirmation.statut === 'ambigue')) {
+    if (this.form.invalid) {
       return;
     }
 
@@ -399,6 +397,7 @@ export class LocationComponent implements OnInit {
         switchMap((adresseEnregistree) => this.workspace && !continueAfterSave
           ? this.workspace.save(id).pipe(map(() => adresseEnregistree))
           : of(adresseEnregistree)),
+        returnAfterDraftSave(this.router, !continueAfterSave),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {
           this.saving.set(false);

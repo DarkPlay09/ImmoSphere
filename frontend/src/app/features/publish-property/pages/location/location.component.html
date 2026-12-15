@@ -54,12 +54,11 @@
                 {{ 'publishProperty.locationStep.address.title' | translate }}
               </h2>
             </div>
-            <small>{{ 'publishProperty.locationStep.address.requiredHint' | translate }}</small>
           </div>
 
           <div class="address-grid">
             <label class="field">
-              <span>{{ 'publishProperty.locationStep.address.postcode' | translate }} *</span>
+              <span>{{ 'publishProperty.locationStep.address.postcode' | translate }}</span>
               <input
                 type="text"
                 formControlName="codePostal"
@@ -67,11 +66,7 @@
                 inputmode="numeric"
                 autocomplete="postal-code"
               />
-              @if (hasError('codePostal', 'required')) {
-                <small class="field__error">{{
-                  'publishProperty.locationStep.errors.required' | translate
-                }}</small>
-              } @else if (hasError('codePostal', 'pattern')) {
+              @if (hasError('codePostal', 'pattern')) {
                 <small class="field__error">{{
                   'publishProperty.locationStep.errors.postcode' | translate
                 }}</small>
@@ -80,7 +75,7 @@
 
             <div class="field field--street">
               <label for="draft-street">
-                {{ 'publishProperty.locationStep.address.street' | translate }} *
+              {{ 'publishProperty.locationStep.address.street' | translate }}
               </label>
               <input
                 #streetInput
@@ -112,26 +107,16 @@
                   ('publishProperty.locationStep.streetSuggestions.' + suggestions.statut) | translate
                 }}</small>
               }
-              @if (hasError('rue', 'required')) {
-                <small class="field__error">{{
-                  'publishProperty.locationStep.errors.required' | translate
-                }}</small>
-              }
             </div>
 
             <label class="field field--number">
-              <span>{{ 'publishProperty.locationStep.address.number' | translate }} *</span>
+              <span>{{ 'publishProperty.locationStep.address.number' | translate }}</span>
               <input
                 type="text"
                 formControlName="numero"
                 [placeholder]="'publishProperty.locationStep.address.numberPlaceholder' | translate"
                 autocomplete="address-line2"
               />
-              @if (hasError('numero', 'required')) {
-                <small class="field__error">{{
-                  'publishProperty.locationStep.errors.required' | translate
-                }}</small>
-              }
             </label>
 
             <label class="field">
@@ -144,22 +129,17 @@
             </label>
 
             <label class="field">
-              <span>{{ 'publishProperty.locationStep.address.city' | translate }} *</span>
+              <span>{{ 'publishProperty.locationStep.address.city' | translate }}</span>
               <input
                 type="text"
                 formControlName="localite"
                 [placeholder]="'publishProperty.locationStep.address.cityPlaceholder' | translate"
                 autocomplete="address-level2"
               />
-              @if (hasError('localite', 'required')) {
-                <small class="field__error">{{
-                  'publishProperty.locationStep.errors.required' | translate
-                }}</small>
-              }
             </label>
 
             <label class="field">
-              <span>{{ 'publishProperty.locationStep.address.province' | translate }} *</span>
+              <span>{{ 'publishProperty.locationStep.address.province' | translate }}</span>
               <span class="field__control ui-select">
                 <select formControlName="provinceId" autocomplete="address-level1">
                   <option [ngValue]="null" disabled>
@@ -172,11 +152,6 @@
 
                 <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
               </span>
-              @if (hasError('provinceId', 'required')) {
-                <small class="field__error">{{
-                  'publishProperty.locationStep.errors.required' | translate
-                }}</small>
-              }
             </label>
           </div>
 
@@ -296,7 +271,7 @@
         @if (saveSucceeded()) {
           <p class="form-message form-message--success" role="status">
             <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
-            {{ 'publishProperty.locationStep.states.saved' | translate }}
+            {{ 'publishProperty.states.changesSaved' | translate }}
           </p>
         } @else if (submitError()) {
           <p class="form-message form-message--error" role="alert">

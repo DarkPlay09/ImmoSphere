@@ -179,6 +179,7 @@
       "retry": "Réessayer"
     },
     "states": {
+      "changesSaved": "Toutes les modifications ont été enregistrées.",
       "loading": "Chargement des types de biens...",
       "loadError": "Impossible de charger les choix disponibles.",
       "saved": "Votre brouillon a bien été enregistré.",
@@ -349,12 +350,12 @@
       "optional": "Facultatif",
       "information": {
         "title": "Informations de présentation",
-        "adTitle": "Titre de l'annonce *",
+        "adTitle": "Titre de l'annonce",
         "adTitlePlaceholder": "Ex. Maison familiale lumineuse avec jardin à Liège",
         "adTitleHint": "Choisissez un titre clair qui présente les principaux atouts de votre bien."
       },
       "description": {
-        "title": "Description du bien *",
+        "title": "Description du bien",
         "placeholder": "Décrivez les espaces, les équipements et les particularités de votre bien...",
         "tipTitle": "Conseil de rédaction :",
         "tip": "Décrivez les espaces, les équipements et les particularités de votre propriété (orientation, rénovations récentes, rangements)."
@@ -392,7 +393,7 @@
       },
       "errors": {
         "required": "Ce champ est obligatoire.",
-        "description": "La description doit contenir au moins 20 caractères.",
+        "description": "La description ne peut pas dépasser 5 000 caractères.",
         "photoLimit": "Vous pouvez ajouter au maximum 20 photos hors IA.",
         "photoFormat": "Les photos doivent être au format JPG, PNG ou WebP.",
         "photoSize": "Chaque photo doit peser au maximum 10 Mo.",
@@ -414,7 +415,7 @@
       "required": "Requis",
       "price": {
         "title": "Prix du bien",
-        "label": "Prix demandé *",
+        "label": "Prix demandé",
         "hint": "Indiquez le montant net vendeur ou hors frais notariaux d'acquisition.",
         "error": "Saisissez un prix supérieur à zéro."
       },
@@ -438,7 +439,7 @@
           "typeBien": "Type de bien",
           "typeTransaction": "Type de transaction",
           "titre": "Titre de l'annonce",
-          "description": "Description du bien",
+          "description": "Description du bien (20 caractères minimum)",
           "adresse": {
             "rue": "Rue",
             "numero": "Numéro de l'adresse",

@@ -1,4 +1,5 @@
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
+import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
 import {
   navigateToPublicationStep,
   PUBLICATION_STEPS,
@@ -228,6 +229,7 @@ export class PropertyTypeComponent implements OnInit {
         switchMap((id) => this.workspace && !continueAfterSave
           ? this.workspace.save(id).pipe(map(() => id))
           : of(id)),
+        returnAfterDraftSave(this.router, !continueAfterSave),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.saving.set(false)),
       )

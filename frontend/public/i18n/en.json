@@ -175,6 +175,7 @@
       "retry": "Retry"
     },
     "states": {
+      "changesSaved": "All changes have been saved.",
       "loading": "Loading property types...",
       "loadError": "Unable to load the available choices.",
       "saved": "Your draft has been saved.",
@@ -345,12 +346,12 @@
       "optional": "Optional",
       "information": {
         "title": "Presentation information",
-        "adTitle": "Listing title *",
+        "adTitle": "Listing title",
         "adTitlePlaceholder": "E.g. Bright family home with garden in Liège",
         "adTitleHint": "Choose a clear title that highlights the property's main assets."
       },
       "description": {
-        "title": "Property description *",
+        "title": "Property description",
         "placeholder": "Describe the rooms, equipment and distinctive features...",
         "tipTitle": "Writing tip:",
         "tip": "Describe the rooms, equipment and special features of your property (orientation, recent renovations, storage)."
@@ -388,7 +389,7 @@
       },
       "errors": {
         "required": "This field is required.",
-        "description": "The description must contain at least 20 characters.",
+        "description": "The description cannot exceed 5,000 characters.",
         "photoLimit": "You can add up to 20 non-AI photos.",
         "photoFormat": "Photos must be JPG, PNG or WebP files.",
         "photoSize": "Each photo must be no larger than 10 MB.",
@@ -410,7 +411,7 @@
       "required": "Required",
       "price": {
         "title": "Property price",
-        "label": "Asking price *",
+        "label": "Asking price",
         "hint": "Enter the seller's net amount, excluding acquisition notary fees.",
         "error": "Enter a price greater than zero."
       },
@@ -434,7 +435,7 @@
           "typeBien": "Property type",
           "typeTransaction": "Transaction type",
           "titre": "Listing title",
-          "description": "Property description",
+          "description": "Property description (at least 20 characters)",
           "adresse": {
             "rue": "Street",
             "numero": "Street number",

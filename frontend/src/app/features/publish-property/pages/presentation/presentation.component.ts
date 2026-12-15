@@ -1,4 +1,5 @@
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
+import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
 import {
   navigateToPublicationStep,
   PUBLICATION_STEPS,
@@ -103,8 +104,8 @@ export class PresentationComponent implements OnInit {
   } | null>(null);
 
   readonly form = this.formBuilder.nonNullable.group({
-    titre: ['', [Validators.required, Validators.maxLength(150)]],
-    description: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(5000)]],
+    titre: ['', Validators.maxLength(150)],
+    description: ['', Validators.maxLength(5000)],
   });
 
   ngOnInit(): void {
@@ -411,6 +412,7 @@ export class PresentationComponent implements OnInit {
       .updateDraft(id, request)
       .pipe(
         switchMap(() => this.workspace && !continueAfterSave ? this.workspace.save(id) : of(id)),
+        returnAfterDraftSave(this.router, !continueAfterSave),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.saving.set(false)),
       )
@@ -421,8 +423,6 @@ export class PresentationComponent implements OnInit {
           this.form.markAsPristine();
           if (continueAfterSave) {
             void this.router.navigate(['/publier-un-bien', id, 'publication']);
-          } else if (this.workspace) {
-            this.loadPresentation();
           }
         },
         error: () => this.submitError.set(true),

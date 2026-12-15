@@ -18,6 +18,9 @@ import { PublicationExit } from '../utils/publication-exit.guard';
       @if (exit.failed()) {
         <p role="alert">{{ 'publishProperty.exit.error' | translate }}</p>
       }
+      @if (exit.saved()) {
+        <p role="status">{{ 'publishProperty.states.changesSaved' | translate }}</p>
+      }
       <div modal-footer>
         <app-action-button labelKey="publishProperty.exit.stay" variant="secondary"
           [disabled]="exit.saving()" (actionRequested)="exit.stay()" />

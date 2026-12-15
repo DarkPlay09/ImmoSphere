@@ -232,7 +232,7 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
           ['typeBien', draft.typeBienId > 0],
           ['typeTransaction', draft.typeTransactionId > 0],
           ['titre', Boolean(draft.titre?.trim())],
-          ['description', Boolean(draft.description?.trim())],
+          ['description', (draft.description?.trim().length ?? 0) >= 20],
           ['adresse.rue', Boolean(draft.rue?.trim())],
           ['adresse.numero', Boolean(draft.numero?.trim())],
           ['adresse.codePostal', Boolean(draft.codePostal?.trim())],

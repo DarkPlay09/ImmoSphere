@@ -176,8 +176,8 @@ describe('CharacteristicsComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'presentation']);
   });
 
-  it('sans consommation d’énergie, « Continuer » résume l’erreur en haut et donne le focus au champ (I7)', () => {
-    component.form.controls.consommationEnergie.setValue(null);
+  it('résume une consommation d’énergie négative et donne le focus au champ (I7)', () => {
+    component.form.controls.consommationEnergie.setValue(-1);
 
     component.saveDraft(true);
     fixture.detectChanges();
@@ -192,7 +192,7 @@ describe('CharacteristicsComponent', () => {
   });
 
   it('met à jour puis retire le résumé d’erreurs une fois le champ corrigé', () => {
-    component.form.controls.consommationEnergie.setValue(null);
+    component.form.controls.consommationEnergie.setValue(-1);
     component.saveDraft(true);
     (document.activeElement as HTMLElement | null)?.blur();
 

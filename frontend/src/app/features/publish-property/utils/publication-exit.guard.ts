@@ -1,24 +1,29 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { CanDeactivateFn, PRIMARY_OUTLET, Router } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { CanDeactivateFn, PRIMARY_OUTLET, Router, UrlTree } from '@angular/router';
+import { firstValueFrom, timer } from 'rxjs';
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../data-access/publication-workspace.api';
+import { DRAFT_SAVED_DISPLAY_MS } from './return-after-draft-save';
 
 @Injectable({ providedIn: 'root' })
 export class PublicationExit {
   readonly open = signal(false);
   readonly saving = signal(false);
   readonly failed = signal(false);
-  private resolve?: (leave: boolean) => void;
+  readonly saved = signal(false);
+  private resolve?: (leave: boolean | UrlTree) => void;
   private saveDraft?: () => Promise<unknown>;
   private discardDraft?: () => void;
+  private afterSave?: UrlTree;
 
-  confirm(save: () => Promise<unknown>, discard: () => void): Promise<boolean> {
+  confirm(save: () => Promise<unknown>, discard: () => void, afterSave?: UrlTree): Promise<boolean | UrlTree> {
     this.resolve?.(false);
     this.saveDraft = save;
     this.discardDraft = discard;
+    this.afterSave = afterSave;
     this.failed.set(false);
+    this.saved.set(false);
     this.open.set(true);
-    return new Promise<boolean>((resolve) => { this.resolve = resolve; });
+    return new Promise<boolean | UrlTree>((resolve) => { this.resolve = resolve; });
   }
 
   stay(): void { this.finish(false); }
@@ -35,8 +40,10 @@ export class PublicationExit {
     this.failed.set(false);
     try {
       await this.saveDraft();
+      this.saved.set(true);
+      if (this.afterSave) await firstValueFrom(timer(DRAFT_SAVED_DISPLAY_MS));
       this.discardDraft?.();
-      this.finish(true);
+      this.finish(this.afterSave ?? true);
     } catch {
       this.failed.set(true);
     } finally {
@@ -44,12 +51,13 @@ export class PublicationExit {
     }
   }
 
-  private finish(leave: boolean): void {
+  private finish(leave: boolean | UrlTree): void {
     this.open.set(false);
     this.resolve?.(leave);
     this.resolve = undefined;
     this.saveDraft = undefined;
     this.discardDraft = undefined;
+    this.afterSave = undefined;
   }
 }
 
@@ -69,5 +77,9 @@ export const confirmPublicationExit: CanDeactivateFn<unknown> = async (_componen
     workspace.discard(id);
     return true;
   }
-  return exit.confirm(() => firstValueFrom(workspace.save(id)), () => workspace.discard(id));
+  return exit.confirm(
+    () => firstValueFrom(workspace.save(id)),
+    () => workspace.discard(id),
+    router.createUrlTree(['/account/properties']),
+  );
 };

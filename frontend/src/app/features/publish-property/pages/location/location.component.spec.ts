@@ -248,7 +248,7 @@ describe('LocationComponent', () => {
 
   it('permet de choisir et vérifier une correspondance quand la saisie manuelle est ambiguë', () => {
     const autreAdresse = { ...adresseBest, identifiantBest: 'best/adresse/2', boite: '2' };
-    component.saveDraft(true);
+    component.verifierAdresse();
 
     const requete = http.expectOne(confirmationUrl);
     expect(requete.request.body).toMatchObject({ rue: 'Quai de la Meuse', identifiantRueBest: null });
@@ -365,6 +365,17 @@ describe('LocationComponent', () => {
 
     expect(publishApi.updateDraft).not.toHaveBeenCalled();
     expect(component.form.controls.codePostal.hasError('pattern')).toBe(true);
+  });
+
+  it('enregistre un brouillon sans adresse ni province', () => {
+    component.form.patchValue({ rue: '', numero: '', codePostal: '', localite: '', provinceId: null });
+    component.saveDraft();
+
+    expect(publishApi.updateDraft).toHaveBeenCalledWith(
+      42,
+      expect.objectContaining({ rue: '', numero: '', codePostal: '', localite: '', provinceId: null }),
+    );
+    http.expectNone(confirmationUrl);
   });
 
   it('revient à la première étape avec le même brouillon', () => {

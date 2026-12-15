@@ -56,7 +56,6 @@
                 </h2>
               </div>
             </div>
-            <small>* {{ 'publishProperty.presentationStep.required' | translate }}</small>
           </div>
 
           <label class="field">
@@ -76,11 +75,6 @@
               <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>
               {{ 'publishProperty.presentationStep.information.adTitleHint' | translate }}
             </small>
-            @if (hasError('titre', 'required')) {
-              <small class="field__error">{{
-                'publishProperty.presentationStep.errors.required' | translate
-              }}</small>
-            }
           </label>
         </section>
 
@@ -114,7 +108,7 @@
                 {{ 'publishProperty.presentationStep.description.tip' | translate }}</span
               >
             </small>
-            @if (hasError('description', 'required') || hasError('description', 'minlength')) {
+            @if (hasError('description', 'maxlength')) {
               <small class="field__error">{{
                 'publishProperty.presentationStep.errors.description' | translate
               }}</small>
@@ -371,7 +365,7 @@
         @if (saveSucceeded()) {
           <p class="feedback feedback--success" role="status">
             <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
-            {{ 'publishProperty.presentationStep.states.saved' | translate }}
+            {{ 'publishProperty.states.changesSaved' | translate }}
           </p>
         }
 

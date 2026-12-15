@@ -122,7 +122,26 @@ describe('PublicationComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/properties', 42]);
   });
 
-  it('enregistre une annonce publiée sans modifier son statut', () => {
+  it('enregistre le brouillon sans prix ni téléphone et affiche les champs manquants à la publication', () => {
+    vi.useFakeTimers();
+    component.form.patchValue({ prix: null, phoneNumber: '' });
+    component.saveDraft();
+    expect(publishApi.updateDraft).toHaveBeenCalledWith(42, expect.objectContaining({ prix: null }));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.missing-fields')).toBeNull();
+    vi.advanceTimersByTime(1200);
+    vi.useRealTimers();
+
+    publishApi.updateDraft.mockClear();
+    component.publish();
+    fixture.detectChanges();
+    expect(publishApi.updateDraft).not.toHaveBeenCalled();
+    expect(publishApi.publish).not.toHaveBeenCalled();
+    expect(component.completeness()?.champsManquants).toEqual(expect.arrayContaining(['prix', 'contact.telephone']));
+    expect(fixture.nativeElement.querySelector('.missing-fields')).not.toBeNull();
+  });
+
+  it('confirme l’enregistrement d’une annonce publiée puis ouvre Mes annonces', () => {
     fixture.destroy();
     vi.clearAllMocks();
     publishApi.getDraft.mockReturnValueOnce(
@@ -132,11 +151,16 @@ describe('PublicationComponent', () => {
     component = fixture.componentInstance;
     fixture.detectChanges();
 
+    vi.useFakeTimers();
     component.publish();
 
     expect(publishApi.updateDraft).toHaveBeenCalled();
     expect(publishApi.publish).not.toHaveBeenCalled();
-    expect(router.navigate).toHaveBeenCalledWith(['/properties', 42]);
+    expect(component.saveSucceeded()).toBe(true);
+    expect(router.navigate).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(1200);
+    vi.useRealTimers();
+    expect(router.navigate).toHaveBeenCalledWith(['/account/properties']);
   });
 
   it('affiche le message gestionnaire avec lien vers /agency/subscription quand le quota est atteint', () => {

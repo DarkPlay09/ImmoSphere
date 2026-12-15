@@ -175,6 +175,7 @@
       "retry": "Opnieuw proberen"
     },
     "states": {
+      "changesSaved": "Alle wijzigingen zijn opgeslagen.",
       "loading": "Vastgoedtypes laden...",
       "loadError": "De beschikbare keuzes konden niet worden geladen.",
       "saved": "Uw concept is opgeslagen.",
@@ -345,12 +346,12 @@
       "optional": "Optioneel",
       "information": {
         "title": "Presentatiegegevens",
-        "adTitle": "Titel van de advertentie *",
+        "adTitle": "Titel van de advertentie",
         "adTitlePlaceholder": "Bijv. Lichte gezinswoning met tuin in Luik",
         "adTitleHint": "Kies een duidelijke titel die de belangrijkste troeven van het pand weergeeft."
       },
       "description": {
-        "title": "Beschrijving van het pand *",
+        "title": "Beschrijving van het pand",
         "placeholder": "Beschrijf de ruimtes, uitrusting en bijzonderheden...",
         "tipTitle": "Schrijftip:",
         "tip": "Beschrijf de ruimtes, uitrusting en bijzonderheden van uw pand (oriëntatie, recente renovaties, bergruimte)."
@@ -388,7 +389,7 @@
       },
       "errors": {
         "required": "Dit veld is verplicht.",
-        "description": "De beschrijving moet minstens 20 tekens bevatten.",
+        "description": "De beschrijving mag maximaal 5.000 tekens bevatten.",
         "photoLimit": "U kunt maximaal 20 foto's zonder AI toevoegen.",
         "photoFormat": "Foto's moeten JPG-, PNG- of WebP-bestanden zijn.",
         "photoSize": "Elke foto mag maximaal 10 MB groot zijn.",
@@ -410,7 +411,7 @@
       "required": "Verplicht",
       "price": {
         "title": "Prijs van het pand",
-        "label": "Vraagprijs *",
+        "label": "Vraagprijs",
         "hint": "Vul het nettobedrag voor de verkoper in, zonder notariskosten.",
         "error": "Vul een prijs groter dan nul in."
       },
@@ -434,7 +435,7 @@
           "typeBien": "Type pand",
           "typeTransaction": "Type transactie",
           "titre": "Titel van de advertentie",
-          "description": "Beschrijving van het pand",
+          "description": "Beschrijving van het pand (minimaal 20 tekens)",
           "adresse": {
             "rue": "Straat",
             "numero": "Huisnummer",

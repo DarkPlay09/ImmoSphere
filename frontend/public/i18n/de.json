@@ -175,6 +175,7 @@
       "retry": "Erneut versuchen"
     },
     "states": {
+      "changesSaved": "Alle Änderungen wurden gespeichert.",
       "loading": "Immobilientypen werden geladen...",
       "loadError": "Die verfügbaren Optionen konnten nicht geladen werden.",
       "saved": "Ihr Entwurf wurde gespeichert.",
@@ -345,12 +346,12 @@
       "optional": "Optional",
       "information": {
         "title": "Präsentationsangaben",
-        "adTitle": "Titel der Anzeige *",
+        "adTitle": "Titel der Anzeige",
         "adTitlePlaceholder": "Z. B. Helles Familienhaus mit Garten in Lüttich",
         "adTitleHint": "Wählen Sie einen klaren Titel, der die wichtigsten Vorzüge hervorhebt."
       },
       "description": {
-        "title": "Beschreibung der Immobilie *",
+        "title": "Beschreibung der Immobilie",
         "placeholder": "Beschreiben Sie Räume, Ausstattung und Besonderheiten...",
         "tipTitle": "Schreibtipp:",
         "tip": "Beschreiben Sie Räume, Ausstattung und Besonderheiten (Ausrichtung, Renovierungen, Stauraum)."
@@ -388,7 +389,7 @@
       },
       "errors": {
         "required": "Dieses Feld ist erforderlich.",
-        "description": "Die Beschreibung muss mindestens 20 Zeichen enthalten.",
+        "description": "Die Beschreibung darf höchstens 5.000 Zeichen enthalten.",
         "photoLimit": "Sie können maximal 20 Fotos ohne KI hinzufügen.",
         "photoFormat": "Fotos müssen im JPG-, PNG- oder WebP-Format vorliegen.",
         "photoSize": "Jedes Foto darf maximal 10 MB groß sein.",
@@ -410,7 +411,7 @@
       "required": "Erforderlich",
       "price": {
         "title": "Immobilienpreis",
-        "label": "Angebotspreis *",
+        "label": "Angebotspreis",
         "hint": "Geben Sie den Nettobetrag für den Verkäufer ohne Notarkosten an.",
         "error": "Geben Sie einen Preis größer als null ein."
       },
@@ -434,7 +435,7 @@
           "typeBien": "Immobilientyp",
           "typeTransaction": "Transaktionstyp",
           "titre": "Anzeigentitel",
-          "description": "Immobilienbeschreibung",
+          "description": "Immobilienbeschreibung (mindestens 20 Zeichen)",
           "adresse": {
             "rue": "Straße",
             "numero": "Hausnummer",

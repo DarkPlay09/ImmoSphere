@@ -52,7 +52,6 @@
                 {{ 'publishProperty.publicationStep.price.title' | translate }}
               </h2>
             </div>
-            <small>* {{ 'publishProperty.publicationStep.required' | translate }}</small>
           </div>
 
           <label class="field field--price">
@@ -129,7 +128,7 @@
 
         </section>
 
-        @if (completeness(); as status) {
+        @if (publicationError() ? completeness() : null; as status) {
           <section class="readiness" [class.readiness--complete]="status.estComplet">
             <span class="material-symbols-outlined">{{
               status.estComplet ? 'check_circle' : 'info'
@@ -183,7 +182,7 @@
         }
         @if (saveSucceeded()) {
           <p class="feedback feedback--success" role="status">
-            {{ 'publishProperty.publicationStep.states.saved' | translate }}
+            {{ 'publishProperty.states.changesSaved' | translate }}
           </p>
         }
 

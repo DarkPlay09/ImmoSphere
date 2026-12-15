@@ -162,7 +162,7 @@
       @if (saveSucceeded()) {
         <p class="form-message form-message--success" role="status">
           <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
-          {{ 'publishProperty.states.saved' | translate }}
+          {{ 'publishProperty.states.changesSaved' | translate }}
         </p>
       } @else if (quotaLimit(); as limit) {
         <div class="form-message form-message--error" role="alert">
