@@ -36,6 +36,8 @@
       "stay": "Bleiben",
       "discard": "Ohne Speichern verlassen",
       "save": "Speichern und verlassen",
+      "titleLabel": "Titel des Entwurfs",
+      "titlePlaceholder": "Gib deinem Inserat einen Titel",
       "error": "Speichern fehlgeschlagen. Prüfe deine Angaben oder versuche es erneut."
     },
     "photoEditor": {

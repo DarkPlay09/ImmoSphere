@@ -36,6 +36,8 @@
       "stay": "Stay",
       "discard": "Leave without saving",
       "save": "Save and leave",
+      "titleLabel": "Draft title",
+      "titlePlaceholder": "Give your listing a title",
       "error": "Saving failed. Check your details or try again."
     },
     "photoEditor": {

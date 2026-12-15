@@ -36,6 +36,8 @@
       "stay": "Rester",
       "discard": "Quitter sans enregistrer",
       "save": "Enregistrer et quitter",
+      "titleLabel": "Titre du brouillon",
+      "titlePlaceholder": "Donne un titre à ton annonce",
       "error": "L’enregistrement a échoué. Vérifie les informations ou réessaie."
     },
     "photoEditor": {

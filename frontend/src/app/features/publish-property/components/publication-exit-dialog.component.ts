@@ -18,6 +18,22 @@ import { PublicationExit } from '../utils/publication-exit.guard';
       @if (exit.failed()) {
         <p role="alert">{{ 'publishProperty.exit.error' | translate }}</p>
       }
+      @if (exit.titleRequired() && !exit.saved()) {
+        <form class="exit-title-form" (submit)="$event.preventDefault(); exit.save()">
+          <label for="publication-exit-title">{{ 'publishProperty.exit.titleLabel' | translate }}</label>
+          <input
+            id="publication-exit-title"
+            type="text"
+            maxlength="150"
+            required
+            data-modal-initial-focus
+            [value]="exit.draftTitle()"
+            [disabled]="exit.saving()"
+            [placeholder]="'publishProperty.exit.titlePlaceholder' | translate"
+            (input)="exit.setDraftTitle($any($event.target).value)"
+          />
+        </form>
+      }
       @if (exit.saved()) {
         <p role="status">{{ 'publishProperty.states.changesSaved' | translate }}</p>
       }
@@ -27,11 +43,16 @@ import { PublicationExit } from '../utils/publication-exit.guard';
         <app-action-button labelKey="publishProperty.exit.discard" variant="danger"
           [disabled]="exit.saving()" (actionRequested)="exit.discard()" />
         <app-action-button labelKey="publishProperty.exit.save"
-          [loading]="exit.saving()" (actionRequested)="exit.save()" />
+          [disabled]="!exit.canSave()" [loading]="exit.saving()" (actionRequested)="exit.save()" />
       </div>
     </app-modal>
   `,
-  styles: ['[modal-footer] { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; }'],
+  styles: [`
+    .exit-title-form { display: grid; gap: .5rem; margin-block: 1rem; }
+    .exit-title-form label { font-weight: 600; }
+    .exit-title-form input { padding: .75rem; border: 1px solid #cbd5e1; border-radius: .5rem; font: inherit; }
+    [modal-footer] { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; }
+  `],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PublicationExitDialogComponent {

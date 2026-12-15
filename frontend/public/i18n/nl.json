@@ -36,6 +36,8 @@
       "stay": "Blijven",
       "discard": "Verlaten zonder opslaan",
       "save": "Opslaan en verlaten",
+      "titleLabel": "Titel van het concept",
+      "titlePlaceholder": "Geef je advertentie een titel",
       "error": "Opslaan is mislukt. Controleer je gegevens of probeer opnieuw."
     },
     "photoEditor": {

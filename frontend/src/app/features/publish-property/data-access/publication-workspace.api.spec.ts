@@ -71,8 +71,14 @@ describe('PublicationWorkspaceApi', () => {
     expect(await navigate('/publier-un-bien/42/publication')).toBe(true);
     const navigation = navigate('/');
     await workspace.restored;
+    await Promise.resolve();
+    http.expectOne({ method: 'GET', url: `${url}/42/brouillon` }).flush({
+      id: 42, statutPublication: 'Brouillon', typeBienId: 1, typeTransactionId: 2, titre: 'Maison',
+    });
+    await Promise.resolve();
     const exit = TestBed.inject(PublicationExit);
     expect(exit.open()).toBe(true);
+    expect(exit.titleRequired()).toBe(false);
     exit.discard();
     expect(await navigation).toBe(true);
     expect(workspace.hasChanges(42)).toBe(false);
@@ -84,10 +90,11 @@ describe('PublicationExit', () => {
   it('affiche la confirmation avant de rediriger vers Mes annonces après la sauvegarde', async () => {
     vi.useFakeTimers();
     try {
+      TestBed.resetTestingModule();
       TestBed.configureTestingModule({ providers: [provideRouter([])] });
       const exit = new PublicationExit();
       const destination = TestBed.inject(Router).createUrlTree(['/account/properties']);
-      const navigation = exit.confirm(async () => undefined, () => undefined, destination);
+      const navigation = exit.confirm(async () => undefined, () => undefined, destination, 'Maison');
       const saving = exit.save();
       await Promise.resolve();
 
@@ -101,11 +108,29 @@ describe('PublicationExit', () => {
     }
   });
 
+  it('exige un titre avant d’enregistrer un brouillon qui n’en a pas', async () => {
+    const exit = new PublicationExit();
+    const save = vi.fn().mockResolvedValue(undefined);
+    const navigation = exit.confirm(save, () => undefined, undefined, '   ');
+
+    expect(exit.titleRequired()).toBe(true);
+    expect(exit.canSave()).toBe(false);
+    await exit.save();
+    expect(save).not.toHaveBeenCalled();
+
+    exit.setDraftTitle('  Maison lumineuse  ');
+    expect(exit.canSave()).toBe(true);
+    await exit.save();
+
+    expect(save).toHaveBeenCalledWith('Maison lumineuse');
+    expect(await navigation).toBe(true);
+  });
+
   it('reste sur la page après une erreur et permet de réessayer l’enregistrement', async () => {
     const exit = new PublicationExit();
     const save = vi.fn().mockRejectedValueOnce(new Error('Échec')).mockResolvedValueOnce(undefined);
     const discard = vi.fn();
-    const navigation = exit.confirm(save, discard);
+    const navigation = exit.confirm(save, discard, undefined, 'Maison');
 
     await exit.save();
     expect(exit.open()).toBe(true);
