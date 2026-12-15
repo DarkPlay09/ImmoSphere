@@ -11,4 +11,7 @@ public interface IBienMediaRepository
     Task<FichierPebBrouillon?> GetPebAsync(string identityUserId, int bienId, CancellationToken cancellationToken);
     Task<(bool Found, string? PreviousPath)> ReplacePebAsync(string identityUserId, int bienId, string path, CancellationToken cancellationToken);
     Task<(bool Found, string? PreviousPath)> DeletePebAsync(string identityUserId, int bienId, CancellationToken cancellationToken);
+    Task<IReadOnlyList<DocumentAdditionnelBrouillon>?> GetDocumentsAdditionnelsAsync(string identityUserId, int bienId, CancellationToken cancellationToken);
+    Task<DocumentAdditionnelBrouillon> AddDocumentAdditionnelAsync(string identityUserId, int bienId, string path, string name, string contentType, long size, CancellationToken cancellationToken);
+    Task<string?> DeleteDocumentAdditionnelAsync(string identityUserId, int bienId, int documentId, CancellationToken cancellationToken);
 }

@@ -321,6 +321,21 @@
         "legalTitle": "Rappel légal :",
         "legalText": "Renseignez les informations figurant sur votre certificat énergétique. L'indice énergétique et le code unique sont requis lors de la publication."
       },
+      "documents": {
+        "title": "Documents additionnels",
+        "subtitle": "Ajoutez des plans, certificats ou autres documents utiles à votre annonce.",
+        "add": "Sélectionner des documents PDF",
+        "uploading": "Ajout en cours...",
+        "hint": "Jusqu’à 20 fichiers PDF de 10 Mo maximum chacun",
+        "delete": "Supprimer {{name}}",
+        "errors": {
+          "limit": "Vous pouvez ajouter au maximum 20 documents additionnels.",
+          "format": "Les documents additionnels doivent être des fichiers PDF.",
+          "size": "Chaque document additionnel ne peut pas dépasser 10 Mo.",
+          "upload": "Impossible d’ajouter ces documents. Réessayez.",
+          "delete": "Impossible de supprimer ce document. Réessayez."
+        }
+      },
       "actions": {
         "back": "Retour à la localisation",
         "continue": "Continuer vers la présentation"

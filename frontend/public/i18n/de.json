@@ -317,6 +317,21 @@
         "legalTitle": "Rechtlicher Hinweis:",
         "legalText": "Tragen Sie die Angaben Ihres Energieausweises ein. Energiekennwert und eindeutiger Code sind für die Veröffentlichung erforderlich."
       },
+      "documents": {
+        "title": "Zusätzliche Dokumente",
+        "subtitle": "Fügen Sie Pläne, Bescheinigungen oder andere nützliche Dokumente zur Anzeige hinzu.",
+        "add": "PDF-Dokumente auswählen",
+        "uploading": "Dokumente werden hinzugefügt...",
+        "hint": "Bis zu 20 PDF-Dateien mit jeweils maximal 10 MB",
+        "delete": "{{name}} löschen",
+        "errors": {
+          "limit": "Sie können maximal 20 zusätzliche Dokumente hinzufügen.",
+          "format": "Zusätzliche Dokumente müssen PDF-Dateien sein.",
+          "size": "Jedes zusätzliche Dokument darf maximal 10 MB groß sein.",
+          "upload": "Diese Dokumente konnten nicht hinzugefügt werden. Versuchen Sie es erneut.",
+          "delete": "Dieses Dokument konnte nicht gelöscht werden. Versuchen Sie es erneut."
+        }
+      },
       "actions": {
         "back": "Zurück zum Standort",
         "continue": "Weiter zur Präsentation"

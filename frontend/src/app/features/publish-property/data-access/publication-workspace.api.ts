@@ -6,14 +6,14 @@ import type { PhotoEditRequest } from './property-photo-edit.model';
 import { AuthApiService } from '../../auth/data-access/auth-api.service';
 import { AuthSessionService } from '../../auth/data-access/auth-session.service';
 import {
-  PublishPropertyApiService, PropertyDraftDetail, PropertyDraftPhoto, PropertyDraftTour, UpdatePropertyDraftRequest,
+  PublishPropertyApiService, PropertyDraftDetail, PropertyDraftDocument, PropertyDraftPhoto, PropertyDraftTour, UpdatePropertyDraftRequest,
 } from './publish-property-api.service';
 
 export const LOCAL_DRAFT_ID = -1;
 
 type MediaChange =
-  | { kind: 'photo' | 'tour' | 'peb'; id: number; file: File; label: string }
-  | { kind: 'deletePhoto' | 'deleteTour' | 'main'; id: number }
+  | { kind: 'photo' | 'tour' | 'peb' | 'document'; id: number; file: File; label: string }
+  | { kind: 'deletePhoto' | 'deleteTour' | 'deleteDocument' | 'main'; id: number }
   | { kind: 'renamePhoto'; id: number; label: string }
   | { kind: 'ai'; id: number; sourceId: number; editId: string; file: File }
   | { kind: 'order'; ids: number[] };
@@ -157,6 +157,16 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
     });
   }
 
+  override uploadAdditionalDocument(id: number, file: File) {
+    return defer(() => {
+      const mediaId = this.nextMediaId--;
+      this.queue(id, { kind: 'document', id: mediaId, file, label: file.name });
+      return this.getAdditionalDocuments(id).pipe(
+        map((documents) => documents.find((document) => document.id === mediaId)!),
+      );
+    });
+  }
+
   override deletePhoto(id: number, photoId: number) { return this.stageMedia(id, { kind: 'deletePhoto', id: photoId }); }
   override renamePhoto(id: number, photoId: number, alternativeText: string) {
     return defer(() => {
@@ -167,6 +177,18 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
     });
   }
   override deleteTour(id: number, tourId: number) { return this.stageMedia(id, { kind: 'deleteTour', id: tourId }); }
+  override deleteAdditionalDocument(id: number, documentId: number) {
+    return defer(() => {
+      const local = this.entry(id);
+      if (documentId < 0) {
+        local.media = local.media.filter((change) => !(change.kind === 'document' && change.id === documentId));
+        this.changed(id);
+        return of(void 0);
+      }
+      this.queue(id, { kind: 'deleteDocument', id: documentId });
+      return of(void 0);
+    });
+  }
   override setMainPhoto(id: number, photoId: number) { return this.stageMedia(id, { kind: 'main', id: photoId }); }
   override reorderPhotos(id: number, ids: number[]) { return this.stageMedia(id, { kind: 'order', ids }); }
 
@@ -228,6 +250,31 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
         }
         return tours;
       }));
+    });
+  }
+
+  override getAdditionalDocuments(id: number): Observable<PropertyDraftDocument[]> {
+    return this.whenRestored(() => {
+      const serverId = this.serverId(id);
+      return (serverId === LOCAL_DRAFT_ID ? of([]) : super.getAdditionalDocuments(serverId)).pipe(
+        map((saved) => {
+          let documents = [...saved];
+          for (const change of this.drafts.get(id)?.media ?? []) {
+            if (change.kind === 'document') documents.push({
+              id: change.id,
+              nom: change.file.name,
+              chemin: change.file.name,
+              typeMime: change.file.type,
+              tailleOctets: change.file.size,
+              ordre: documents.length,
+            });
+            else if (change.kind === 'deleteDocument') {
+              documents = documents.filter((document) => document.id !== change.id);
+            }
+          }
+          return documents.map((document, ordre) => ({ ...document, ordre }));
+        }),
+      );
     });
   }
 
@@ -356,9 +403,13 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
       case 'tour': return super.uploadTour(id, change.file, change.label, change.label).pipe(tap((tour) => { local.mediaIds[change.id] = tour.id; }));
       case 'ai': return super.acceptPhotoEdit(id, change.sourceId, change.editId).pipe(tap((photo) => { local.mediaIds[change.id] = photo.id; }));
       case 'peb': return super.uploadPeb(id, change.file);
+      case 'document': return super.uploadAdditionalDocument(id, change.file).pipe(
+        tap((document) => { local.mediaIds[change.id] = document.id; }),
+      );
       case 'deletePhoto': return super.deletePhoto(id, mediaId(change.id));
       case 'renamePhoto': return super.renamePhoto(id, mediaId(change.id), change.label);
       case 'deleteTour': return super.deleteTour(id, mediaId(change.id));
+      case 'deleteDocument': return super.deleteAdditionalDocument(id, mediaId(change.id));
       case 'main': return super.setMainPhoto(id, mediaId(change.id));
       case 'order': return super.reorderPhotos(id, change.ids.map(mediaId));
     }

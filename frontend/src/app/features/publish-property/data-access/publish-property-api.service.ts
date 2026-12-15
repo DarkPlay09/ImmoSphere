@@ -85,6 +85,15 @@ export interface PropertyDraftTour {
   texteAlternatif: string;
 }
 
+export interface PropertyDraftDocument {
+  id: number;
+  nom: string;
+  chemin: string;
+  typeMime: string;
+  tailleOctets: number;
+  ordre: number;
+}
+
 export interface PropertyDraftCompleteness {
   estComplet: boolean;
   champsManquants: string[];
@@ -130,6 +139,29 @@ export class PublishPropertyApiService {
     return this.http.put<PebUploadResponse>(`${this.apiUrl}/${id}/brouillon/peb`, formData, {
       withCredentials: environment.authSessionCookiesEnabled,
     });
+  }
+
+  getAdditionalDocuments(id: number): Observable<PropertyDraftDocument[]> {
+    return this.http.get<PropertyDraftDocument[]>(`${this.apiUrl}/${id}/brouillon/documents-additionnels`, {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  uploadAdditionalDocument(id: number, file: File): Observable<PropertyDraftDocument> {
+    const formData = new FormData();
+    formData.append('fichier', file);
+    return this.http.post<PropertyDraftDocument>(
+      `${this.apiUrl}/${id}/brouillon/documents-additionnels`,
+      formData,
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
+
+  deleteAdditionalDocument(id: number, documentId: number): Observable<void> {
+    return this.http.delete<void>(
+      `${this.apiUrl}/${id}/brouillon/documents-additionnels/${documentId}`,
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
   }
 
   getPhotos(id: number): Observable<PropertyDraftPhoto[]> {

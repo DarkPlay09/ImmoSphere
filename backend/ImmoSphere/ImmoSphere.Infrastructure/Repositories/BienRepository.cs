@@ -411,6 +411,7 @@ public partial class BienRepository : IBienRepository
         BienEntity? entity = await _context.Biens
             .Include(b => b.Images)
             .Include(b => b.Vues360)
+            .Include(b => b.DocumentsAdditionnels)
             .Include(b => b.RendezVous)
             .Include(b => b.Disponibilites)
             .Include(b => b.Favoris)
@@ -434,6 +435,7 @@ public partial class BienRepository : IBienRepository
 
         _context.Images.RemoveRange(entity.Images);
         _context.Vues360.RemoveRange(entity.Vues360);
+        _context.DocumentsAdditionnelsBiens.RemoveRange(entity.DocumentsAdditionnels);
         _context.RendezVous.RemoveRange(entity.RendezVous);
         _context.Disponibilites.RemoveRange(entity.Disponibilites);
         _context.Favoris.RemoveRange(entity.Favoris);
@@ -446,6 +448,7 @@ public partial class BienRepository : IBienRepository
             .ToArray();
         string[] assetPaths = entity.Vues360
             .Select(vue => vue.Chemin)
+            .Concat(entity.DocumentsAdditionnels.Select(document => document.Chemin))
             .Append(entity.CheminPeb)
             .Where(path => !string.IsNullOrWhiteSpace(path))
             .Cast<string>()

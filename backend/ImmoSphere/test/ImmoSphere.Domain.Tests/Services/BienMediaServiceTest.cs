@@ -95,6 +95,46 @@ public sealed class BienMediaServiceTest
         Assert.AreEqual(0, repository.ReplacePebCallCount);
     }
 
+    [TestMethod]
+    public async Task AddAdditionalDocumentShouldStoreValidPdfWithOriginalName()
+    {
+        var repository = new StubRepository();
+        var storage = new StubStorage();
+        var service = CreateService(repository, storage);
+
+        ResultatAjoutDocumentAdditionnel result = await service.AddDocumentAdditionnelAsync(
+            "identity-user-42",
+            12,
+            "%PDF-1.7 plan"u8.ToArray(),
+            "application/pdf",
+            "plan-rez-de-chaussee.pdf",
+            CancellationToken.None);
+
+        Assert.AreEqual(StatutDepotMediaBrouillon.Ajoute, result.Statut);
+        Assert.AreEqual("plan-rez-de-chaussee.pdf", result.Document?.Nom);
+        Assert.AreEqual("uploads/documents-biens", storage.ReceivedRoot);
+        Assert.AreEqual(".pdf", storage.ReceivedExtension);
+    }
+
+    [TestMethod]
+    public async Task AddAdditionalDocumentShouldRejectTheTwentyFirstDocument()
+    {
+        var repository = new StubRepository
+        {
+            Documents = Enumerable.Range(1, 20)
+                .Select(index => new DocumentAdditionnelBrouillon(index, $"{index}.pdf", $"/{index}.pdf", "application/pdf", 8, index - 1))
+                .ToArray()
+        };
+        var storage = new StubStorage();
+        var service = CreateService(repository, storage);
+
+        ResultatAjoutDocumentAdditionnel result = await service.AddDocumentAdditionnelAsync(
+            "identity-user-42", 12, "%PDF-1.7"u8.ToArray(), "application/pdf", "extra.pdf", CancellationToken.None);
+
+        Assert.AreEqual(StatutDepotMediaBrouillon.LimiteAtteinte, result.Statut);
+        Assert.AreEqual(0, storage.SaveCallCount);
+    }
+
     private static BienMediaService CreateService(StubRepository repository, StubStorage storage) =>
         new(
             repository,
@@ -105,13 +145,17 @@ public sealed class BienMediaServiceTest
                 TailleVue360MaximumOctets = 1024,
                 TaillePebMaximumOctets = 1024,
                 RepertoireVues360 = "uploads/biens-360",
-                RepertoirePeb = "uploads/peb"
+                RepertoirePeb = "uploads/peb",
+                NombreDocumentsAdditionnelsMaximum = 20,
+                TailleDocumentAdditionnelMaximumOctets = 1024,
+                RepertoireDocumentsAdditionnels = "uploads/documents-biens"
             });
 
     private sealed class StubRepository : IBienMediaRepository
     {
         public IReadOnlyList<Vue360Brouillon>? Views { get; set; } = [];
         public string? PreviousPebPath { get; set; }
+        public IReadOnlyList<DocumentAdditionnelBrouillon>? Documents { get; set; } = [];
         public int AddVueCallCount { get; private set; }
         public int ReplacePebCallCount { get; private set; }
         public string? ReceivedLabel { get; private set; }
@@ -145,6 +189,15 @@ public sealed class BienMediaServiceTest
 
         public Task<(bool Found, string? PreviousPath)> DeletePebAsync(string identityUserId, int bienId, CancellationToken cancellationToken) =>
             Task.FromResult((true, PreviousPebPath));
+
+        public Task<IReadOnlyList<DocumentAdditionnelBrouillon>?> GetDocumentsAdditionnelsAsync(string identityUserId, int bienId, CancellationToken cancellationToken) =>
+            Task.FromResult(Documents);
+
+        public Task<DocumentAdditionnelBrouillon> AddDocumentAdditionnelAsync(string identityUserId, int bienId, string path, string name, string contentType, long size, CancellationToken cancellationToken) =>
+            Task.FromResult(new DocumentAdditionnelBrouillon(1, name, path, contentType, size, Documents?.Count ?? 0));
+
+        public Task<string?> DeleteDocumentAdditionnelAsync(string identityUserId, int bienId, int documentId, CancellationToken cancellationToken) =>
+            Task.FromResult<string?>(null);
     }
 
     private sealed class StubStorage : IBienAssetStorage

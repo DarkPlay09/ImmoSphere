@@ -317,6 +317,21 @@
         "legalTitle": "Wettelijke herinnering:",
         "legalText": "Vul de gegevens van uw energiecertificaat in. De energie-index en unieke code zijn vereist bij publicatie."
       },
+      "documents": {
+        "title": "Aanvullende documenten",
+        "subtitle": "Voeg plannen, certificaten of andere nuttige documenten aan uw advertentie toe.",
+        "add": "PDF-documenten selecteren",
+        "uploading": "Documenten worden toegevoegd...",
+        "hint": "Maximaal 20 PDF-bestanden van elk maximaal 10 MB",
+        "delete": "{{name}} verwijderen",
+        "errors": {
+          "limit": "U kunt maximaal 20 aanvullende documenten toevoegen.",
+          "format": "Aanvullende documenten moeten PDF-bestanden zijn.",
+          "size": "Elk aanvullend document mag maximaal 10 MB groot zijn.",
+          "upload": "Deze documenten konden niet worden toegevoegd. Probeer opnieuw.",
+          "delete": "Dit document kon niet worden verwijderd. Probeer opnieuw."
+        }
+      },
       "actions": {
         "back": "Terug naar locatie",
         "continue": "Verder naar presentatie"

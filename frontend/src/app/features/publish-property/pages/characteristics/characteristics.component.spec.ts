@@ -42,6 +42,16 @@ describe('CharacteristicsComponent', () => {
     getDraft: vi.fn(() => of(draft)),
     updateDraft: vi.fn(() => of(void 0)),
     uploadPeb: vi.fn(() => of({ url: '/uploads/peb/certificat.pdf' })),
+    getAdditionalDocuments: vi.fn(() => of([])),
+    uploadAdditionalDocument: vi.fn((_id: number, file: File) => of({
+      id: file.name === 'plan.pdf' ? -1 : -2,
+      nom: file.name,
+      chemin: file.name,
+      typeMime: file.type,
+      tailleOctets: file.size,
+      ordre: 0,
+    })),
+    deleteAdditionalDocument: vi.fn(() => of(void 0)),
   };
 
   const optionsService = {
@@ -162,6 +172,48 @@ describe('CharacteristicsComponent', () => {
 
     expect(component.selectedPebFile()).toBeNull();
     expect(component.fileErrorKey()).toBe('publishProperty.featuresStep.errors.pebFormat');
+  });
+
+  it('ajoute plusieurs documents PDF et permet de les retirer localement', () => {
+    const files = [
+      new File(['%PDF-1.7'], 'plan.pdf', { type: 'application/pdf' }),
+      new File(['%PDF-1.7'], 'certificat-eau.pdf', { type: 'application/pdf' }),
+    ];
+    const input = document.createElement('input');
+    Object.defineProperty(input, 'files', { value: files });
+
+    component.onAdditionalDocumentsSelected({ target: input } as unknown as Event);
+
+    expect(publishApi.uploadAdditionalDocument).toHaveBeenCalledTimes(2);
+    expect(component.additionalDocuments().map((item) => item.nom)).toEqual([
+      'plan.pdf',
+      'certificat-eau.pdf',
+    ]);
+
+    component.deleteAdditionalDocument(-1);
+    expect(publishApi.deleteAdditionalDocument).toHaveBeenCalledWith(42, -1);
+    expect(component.additionalDocuments().map((item) => item.nom)).toEqual(['certificat-eau.pdf']);
+  });
+
+  it('bloque l’ajout au-delà de 20 documents', () => {
+    component.additionalDocuments.set(Array.from({ length: 20 }, (_, index) => ({
+      id: index + 1,
+      nom: `document-${index + 1}.pdf`,
+      chemin: `/documents/${index + 1}.pdf`,
+      typeMime: 'application/pdf',
+      tailleOctets: 100,
+      ordre: index,
+    })));
+    const input = document.createElement('input');
+    Object.defineProperty(input, 'files', {
+      value: [new File(['%PDF-1.7'], 'en-trop.pdf', { type: 'application/pdf' })],
+    });
+
+    component.onAdditionalDocumentsSelected({ target: input } as unknown as Event);
+
+    expect(component.additionalDocumentErrorKey()).toBe(
+      'publishProperty.featuresStep.documents.errors.limit',
+    );
   });
 
   it('revient à la localisation avec le même brouillon', () => {

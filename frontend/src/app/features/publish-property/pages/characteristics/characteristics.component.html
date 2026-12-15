@@ -450,6 +450,71 @@
           </aside>
         </section>
 
+        <section class="form-card" aria-labelledby="additional-documents-heading">
+          <div class="form-card__heading">
+            <div>
+              <span class="section-icon material-symbols-outlined" aria-hidden="true">folder_open</span>
+              <div>
+                <h2 id="additional-documents-heading">
+                  {{ 'publishProperty.featuresStep.documents.title' | translate }}
+                </h2>
+                <p>{{ 'publishProperty.featuresStep.documents.subtitle' | translate }}</p>
+              </div>
+            </div>
+            <small class="documents-count">
+              {{ additionalDocuments().length }} / {{ maxAdditionalDocuments }}
+            </small>
+          </div>
+
+          <label class="file-field additional-documents-field">
+            <input
+              type="file"
+              accept="application/pdf,.pdf"
+              multiple
+              [disabled]="addingDocuments() || additionalDocuments().length >= maxAdditionalDocuments"
+              (change)="onAdditionalDocumentsSelected($event)"
+            />
+            <span class="file-field__control">
+              <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
+              <strong>{{
+                (addingDocuments()
+                  ? 'publishProperty.featuresStep.documents.uploading'
+                  : 'publishProperty.featuresStep.documents.add') | translate
+              }}</strong>
+            </span>
+            <small>{{ 'publishProperty.featuresStep.documents.hint' | translate }}</small>
+            @if (additionalDocumentErrorKey()) {
+              <small class="field__error">{{ additionalDocumentErrorKey()! | translate }}</small>
+            }
+          </label>
+
+          @if (additionalDocuments().length > 0) {
+            <ul class="additional-documents-list">
+              @for (document of additionalDocuments(); track document.id) {
+                <li>
+                  <span class="additional-document__icon material-symbols-outlined" aria-hidden="true"
+                    >description</span
+                  >
+                  <span class="additional-document__name">
+                    <strong [title]="document.nom">{{ document.nom }}</strong>
+                    <small>{{ documentSize(document.tailleOctets) }}</small>
+                  </span>
+                  <button
+                    type="button"
+                    class="additional-document__delete"
+                    [attr.aria-label]="
+                      'publishProperty.featuresStep.documents.delete' | translate: { name: document.nom }
+                    "
+                    (click)="deleteAdditionalDocument(document.id)"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+
         @if (saveSucceeded()) {
           <p class="form-message form-message--success" role="status">
             <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>

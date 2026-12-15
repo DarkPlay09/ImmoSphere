@@ -317,6 +317,21 @@
         "legalTitle": "Legal reminder:",
         "legalText": "Enter the information shown on your energy certificate. The energy rating and unique code are required for publication."
       },
+      "documents": {
+        "title": "Additional documents",
+        "subtitle": "Add plans, certificates or other useful documents to your listing.",
+        "add": "Select PDF documents",
+        "uploading": "Adding documents...",
+        "hint": "Up to 20 PDF files, maximum 10 MB each",
+        "delete": "Delete {{name}}",
+        "errors": {
+          "limit": "You can add up to 20 additional documents.",
+          "format": "Additional documents must be PDF files.",
+          "size": "Each additional document must be no larger than 10 MB.",
+          "upload": "These documents could not be added. Try again.",
+          "delete": "This document could not be deleted. Try again."
+        }
+      },
       "actions": {
         "back": "Back to location",
         "continue": "Continue to presentation"

@@ -77,6 +77,30 @@ describe('PublicationWorkspaceApi', () => {
     expect(await saving).toBe(42);
   });
 
+  it('conserve les documents additionnels localement jusqu’à l’enregistrement', async () => {
+    const file = new File(['%PDF-1.7'], 'plan.pdf', { type: 'application/pdf' });
+    const addition = firstValueFrom(workspace.uploadAdditionalDocument(42, file));
+    await workspace.restored;
+    http.expectOne({
+      method: 'GET',
+      url: `${url}/42/brouillon/documents-additionnels`,
+    }).flush([]);
+    const document = await addition;
+    expect(document.nom).toBe('plan.pdf');
+    expect(document.id).toBeLessThan(0);
+    http.expectNone((request) => request.method === 'POST');
+
+    const saving = firstValueFrom(workspace.save(42));
+    await workspace.restored;
+    const upload = http.expectOne({
+      method: 'POST',
+      url: `${url}/42/brouillon/documents-additionnels`,
+    });
+    expect((upload.request.body as FormData).get('fichier')).toEqual(file);
+    upload.flush({ id: 7, nom: 'plan.pdf', chemin: '/documents/plan.pdf', typeMime: 'application/pdf', tailleOctets: file.size, ordre: 0 });
+    expect(await saving).toBe(42);
+  });
+
   it('protège la sortie du parcours et autorise la navigation entre les étapes', async () => {
     workspace.stageFields(42, { titre: 'Maison' });
     const route = { paramMap: convertToParamMap({ id: 42 }), queryParamMap: convertToParamMap({}) } as ActivatedRouteSnapshot;

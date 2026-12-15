@@ -26,6 +26,7 @@ import { PropertySearchOptionsService } from '../../../../shared/properties/data
 import { PropertySearchOption } from '../../../../shared/properties/models/property-search-options.model';
 import {
   PropertyDraftDetail,
+  PropertyDraftDocument,
   PublishPropertyApiService,
   UpdatePropertyDraftRequest,
 } from '../../data-access/publish-property-api.service';
@@ -33,6 +34,8 @@ import { focusControl, focusFirstInvalidField, invalidFields } from '../../utils
 import { CHARACTERISTICS_VALIDATED_FIELDS } from './characteristics-fields';
 
 const MAX_PEB_FILE_SIZE = 10 * 1024 * 1024;
+const MAX_ADDITIONAL_DOCUMENTS = 20;
+const MAX_ADDITIONAL_DOCUMENT_SIZE = 10 * 1024 * 1024;
 
 const EQUIPMENTS = [
   { key: 'garage', icon: 'garage' },
@@ -86,6 +89,10 @@ export class CharacteristicsComponent implements OnInit {
   readonly selectedPebFile = signal<File | null>(null);
   readonly existingPebFileName = signal<string | null>(null);
   readonly fileErrorKey = signal<string | null>(null);
+  readonly additionalDocuments = signal<PropertyDraftDocument[]>([]);
+  readonly additionalDocumentErrorKey = signal<string | null>(null);
+  readonly addingDocuments = signal(false);
+  readonly maxAdditionalDocuments = MAX_ADDITIONAL_DOCUMENTS;
 
   private readonly draft = signal<PropertyDraftDetail | null>(null);
   private readonly formElement = viewChild<ElementRef<HTMLFormElement>>('formElement');
@@ -163,17 +170,19 @@ export class CharacteristicsComponent implements OnInit {
     forkJoin({
       draft: this.publishApi.getDraft(id),
       options: this.optionsService.getOptions(),
+      documents: this.publishApi.getAdditionalDocuments(id),
     })
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.loading.set(false)),
       )
       .subscribe({
-        next: ({ draft, options }) => {
+        next: ({ draft, options, documents }) => {
           this.draft.set(draft);
           this.pebs.set(options.pebs);
           this.states.set(options.etats);
           this.heatingTypes.set(options.typesChauffage ?? []);
+          this.additionalDocuments.set(documents);
           this.existingPebFileName.set(this.fileNameFromPath(draft.cheminPeb));
           this.form.patchValue({
             surfaceHabitable: draft.surfaceHabitable ?? null,
@@ -269,6 +278,69 @@ export class CharacteristicsComponent implements OnInit {
     this.selectedPebFile.set(file);
     if (this.draftId !== null) this.workspace?.uploadPeb(this.draftId, file).subscribe();
     this.resetSaveState();
+  }
+
+  onAdditionalDocumentsSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const files = Array.from(input.files ?? []);
+    this.additionalDocumentErrorKey.set(null);
+    input.value = '';
+    if (files.length === 0) return;
+    if (this.additionalDocuments().length + files.length > MAX_ADDITIONAL_DOCUMENTS) {
+      this.additionalDocumentErrorKey.set('publishProperty.featuresStep.documents.errors.limit');
+      return;
+    }
+    if (files.some((file) => file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))) {
+      this.additionalDocumentErrorKey.set('publishProperty.featuresStep.documents.errors.format');
+      return;
+    }
+    if (files.some((file) => file.size > MAX_ADDITIONAL_DOCUMENT_SIZE)) {
+      this.additionalDocumentErrorKey.set('publishProperty.featuresStep.documents.errors.size');
+      return;
+    }
+    const id = this.draftId;
+    if (id === null || this.addingDocuments()) return;
+
+    this.addingDocuments.set(true);
+    forkJoin(files.map((file) => this.publishApi.uploadAdditionalDocument(id, file)))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.addingDocuments.set(false)),
+      )
+      .subscribe({
+        next: (documents) => {
+          this.additionalDocuments.update((current) => [...current, ...documents]);
+          this.resetSaveState();
+        },
+        error: () => this.additionalDocumentErrorKey.set(
+          'publishProperty.featuresStep.documents.errors.upload',
+        ),
+      });
+  }
+
+  deleteAdditionalDocument(documentId: number): void {
+    const id = this.draftId;
+    if (id === null) return;
+    this.additionalDocumentErrorKey.set(null);
+    this.publishApi.deleteAdditionalDocument(id, documentId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.additionalDocuments.update((documents) =>
+            documents.filter((document) => document.id !== documentId),
+          );
+          this.resetSaveState();
+        },
+        error: () => this.additionalDocumentErrorKey.set(
+          'publishProperty.featuresStep.documents.errors.delete',
+        ),
+      });
+  }
+
+  documentSize(size: number): string {
+    return size < 1024 * 1024
+      ? `${Math.max(1, Math.round(size / 1024))} Ko`
+      : `${(size / (1024 * 1024)).toFixed(1)} Mo`;
   }
 
   backToLocation(): void {

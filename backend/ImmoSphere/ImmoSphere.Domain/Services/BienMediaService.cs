@@ -98,6 +98,60 @@ public sealed class BienMediaService : IBienMediaService
         return true;
     }
 
+    public Task<IReadOnlyList<DocumentAdditionnelBrouillon>?> GetDocumentsAdditionnelsAsync(string identityUserId, int bienId, CancellationToken cancellationToken)
+    {
+        Validate(identityUserId, bienId);
+        return _repository.GetDocumentsAdditionnelsAsync(identityUserId, bienId, cancellationToken);
+    }
+
+    public async Task<ResultatAjoutDocumentAdditionnel> AddDocumentAdditionnelAsync(
+        string identityUserId,
+        int bienId,
+        ReadOnlyMemory<byte> content,
+        string contentType,
+        string fileName,
+        CancellationToken cancellationToken)
+    {
+        Validate(identityUserId, bienId);
+        if (content.Length == 0 || content.Length < 5 || !content.Span[..5].SequenceEqual("%PDF-"u8))
+            return new(StatutDepotMediaBrouillon.FichierInvalide);
+        if (!contentType.Equals("application/pdf", StringComparison.OrdinalIgnoreCase))
+            return new(StatutDepotMediaBrouillon.FichierInvalide);
+        if (content.Length > _configuration.TailleDocumentAdditionnelMaximumOctets)
+            return new(StatutDepotMediaBrouillon.FichierTropVolumineux);
+
+        IReadOnlyList<DocumentAdditionnelBrouillon>? current = await _repository.GetDocumentsAdditionnelsAsync(identityUserId, bienId, cancellationToken);
+        if (current is null) return new(StatutDepotMediaBrouillon.BrouillonIntrouvable);
+        if (current.Count >= _configuration.NombreDocumentsAdditionnelsMaximum)
+            return new(StatutDepotMediaBrouillon.LimiteAtteinte);
+
+        string name = Path.GetFileName(fileName).Trim();
+        if (string.IsNullOrWhiteSpace(name)) name = "document.pdf";
+        if (name.Length > 255) name = name[..255];
+        string path = await _storage.SaveAsync(bienId, _configuration.RepertoireDocumentsAdditionnels, content, ".pdf", cancellationToken);
+        try
+        {
+            DocumentAdditionnelBrouillon document = await _repository.AddDocumentAdditionnelAsync(
+                identityUserId, bienId, path, name, "application/pdf", content.Length, cancellationToken);
+            return new(StatutDepotMediaBrouillon.Ajoute, document);
+        }
+        catch
+        {
+            await _storage.DeleteAsync(path, cancellationToken);
+            throw;
+        }
+    }
+
+    public async Task<bool> DeleteDocumentAdditionnelAsync(string identityUserId, int bienId, int documentId, CancellationToken cancellationToken)
+    {
+        Validate(identityUserId, bienId);
+        if (documentId <= 0) throw new ArgumentOutOfRangeException(nameof(documentId));
+        string? path = await _repository.DeleteDocumentAdditionnelAsync(identityUserId, bienId, documentId, cancellationToken);
+        if (path is null) return false;
+        await _storage.DeleteAsync(path, cancellationToken);
+        return true;
+    }
+
     private static void Validate(string identityUserId, int bienId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(identityUserId);

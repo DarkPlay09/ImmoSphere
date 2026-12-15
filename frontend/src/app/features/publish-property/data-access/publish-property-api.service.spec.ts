@@ -110,6 +110,27 @@ describe('PublishPropertyApiService', () => {
     request.flush({ url: '/uploads/peb/certificat.pdf' });
   });
 
+  it('charge, ajoute et supprime les documents additionnels', () => {
+    service.getAdditionalDocuments(42).subscribe();
+    httpMock.expectOne(`${environment.apiUrl}/api/biens/42/brouillon/documents-additionnels`).flush([]);
+
+    const file = new File(['%PDF-1.7'], 'plan.pdf', { type: 'application/pdf' });
+    service.uploadAdditionalDocument(42, file).subscribe();
+    const upload = httpMock.expectOne(
+      `${environment.apiUrl}/api/biens/42/brouillon/documents-additionnels`,
+    );
+    expect(upload.request.method).toBe('POST');
+    expect((upload.request.body as FormData).get('fichier')).toBe(file);
+    upload.flush({ id: 1, nom: 'plan.pdf', chemin: '/documents/plan.pdf' });
+
+    service.deleteAdditionalDocument(42, 1).subscribe();
+    const deletion = httpMock.expectOne(
+      `${environment.apiUrl}/api/biens/42/brouillon/documents-additionnels/1`,
+    );
+    expect(deletion.request.method).toBe('DELETE');
+    deletion.flush(null);
+  });
+
   it('enregistre l’adresse vérifiée avec son identifiant BeSt et la langue', () => {
     service.enregistrerAdresse(42, 'best/adresse/1', 'nl').subscribe();
 
