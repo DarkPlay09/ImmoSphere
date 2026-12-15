@@ -203,14 +203,51 @@ form {
   color: #796f7c;
 }
 .exclusive-badge {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 5px;
   color: #741b6d;
   font-weight: 700;
+  cursor: help;
 }
 .exclusive-badge .material-symbols-outlined {
   font-size: 1rem;
+}
+.exclusive-badge:focus-visible {
+  outline: 2px solid #741b6d;
+  outline-offset: 4px;
+}
+.exclusive-badge__tooltip {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(320px, calc(100vw - 48px));
+  padding: 12px 14px;
+  border: 1px solid #dfd2df;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(52 24 51 / 16%);
+  color: #3d303d;
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.45;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease,
+    visibility 0.15s ease;
+  pointer-events: none;
+}
+.exclusive-badge:hover .exclusive-badge__tooltip,
+.exclusive-badge:focus .exclusive-badge__tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 .field {
@@ -638,6 +675,9 @@ textarea:focus {
   justify-content: center;
   align-items: flex-start;
 }
+.tour-copy--wide {
+  grid-column: 1 / -1;
+}
 .tour-copy ul {
   display: grid;
   gap: 10px;
@@ -662,6 +702,10 @@ textarea:focus {
   display: grid;
   gap: 10px;
   margin-top: 22px;
+}
+.tour-viewer {
+  display: block;
+  margin-top: 24px;
 }
 .tour-item {
   display: grid;

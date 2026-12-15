@@ -28,6 +28,7 @@ import { PersonalSubscriptionService } from '../../../profile/data-access/person
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 import { aiLockGuidanceForRole } from '../../data-access/advertisement-quota';
 import { PhotoEditorComponent } from '../../components/photo-editor/photo-editor.component';
+import { PropertyVirtualTourComponent } from '../../../../shared/properties/components/property-virtual-tour/property-virtual-tour.component';
 import {
   PropertyDraftDetail,
   PropertyDraftPhoto,
@@ -44,7 +45,13 @@ const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 @Component({
   selector: 'app-publish-property-presentation',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, PhotoEditorComponent],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    TranslatePipe,
+    PhotoEditorComponent,
+    PropertyVirtualTourComponent,
+  ],
   templateUrl: './presentation.component.html',
   styleUrl: './presentation.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -71,6 +78,14 @@ export class PresentationComponent implements OnInit {
     () => this.photos().filter((photo) => !photo.estRetoucheeParIa).length,
   );
   readonly tours = signal<PropertyDraftTour[]>([]);
+  readonly tourViews = computed(() =>
+    this.tours().map((tour) => ({
+      libelle: tour.libelle,
+      url: this.tourUrl(tour),
+      ordre: tour.ordre,
+      texteAlternatif: tour.texteAlternatif,
+    })),
+  );
   readonly loading = signal(true);
   readonly loadError = signal(false);
   readonly saving = signal(false);

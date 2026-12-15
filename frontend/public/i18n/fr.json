@@ -380,6 +380,7 @@
       "tour": {
         "title": "Visite virtuelle 360°",
         "exclusive": "Exclusivité ImmoSphere",
+        "exclusiveTooltip": "Cette fonctionnalité gratuite est intégrée directement à ImmoSphere : aucun site externe ni lien supplémentaire n’est nécessaire.",
         "subtitle": "Permettez aux visiteurs de découvrir votre bien à distance grâce à des vues panoramiques interactives, pièce par pièce.",
         "interactive": "360° interactif",
         "benefitExplore": "Explorer les pièces à 360° en immersion totale",

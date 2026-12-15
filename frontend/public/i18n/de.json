@@ -376,6 +376,7 @@
       "tour": {
         "title": "Virtueller 360°-Rundgang",
         "exclusive": "Exklusiv bei ImmoSphere",
+        "exclusiveTooltip": "Diese kostenlose Funktion ist direkt in ImmoSphere integriert: Es ist weder eine externe Website noch ein zusätzlicher Link erforderlich.",
         "subtitle": "Lassen Sie Besucher Ihre Immobilie aus der Ferne über interaktive Panoramabilder entdecken.",
         "interactive": "Interaktiv 360°",
         "benefitExplore": "Räume immersiv in 360° erkunden",

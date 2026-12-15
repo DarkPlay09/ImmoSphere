@@ -376,6 +376,7 @@
       "tour": {
         "title": "360° virtual tour",
         "exclusive": "ImmoSphere exclusive",
+        "exclusiveTooltip": "This free feature is built directly into ImmoSphere: no external website or additional link is required.",
         "subtitle": "Let visitors explore your property remotely through interactive panoramic views, room by room.",
         "interactive": "Interactive 360°",
         "benefitExplore": "Explore rooms in immersive 360°",

@@ -2,6 +2,7 @@
   class="virtual-tour"
   [class.virtual-tour--showcase]="variant() === 'showcase'"
   [class.virtual-tour--featured]="variant() === 'showcase' && showcaseSummary()"
+  [class.virtual-tour--editor]="variant() === 'editor'"
   [attr.aria-labelledby]="variant() === 'detail' ? 'virtual-tour-title' : null"
 >
   @if (variant() === 'detail') {

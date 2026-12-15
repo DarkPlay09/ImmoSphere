@@ -1,14 +1,26 @@
+import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of, Subject } from 'rxjs';
 
+import { PropertyVirtualTourComponent } from '../../../../shared/properties/components/property-virtual-tour/property-virtual-tour.component';
 import { PersonalSubscriptionService } from '../../../profile/data-access/personal-subscription.service';
 import { PhotoEditorComponent } from '../../components/photo-editor/photo-editor.component';
 import type { PhotoEditStatus } from '../../data-access/property-photo-edit.model';
 import { PublishPropertyApiService } from '../../data-access/publish-property-api.service';
 import { PresentationComponent } from './presentation.component';
+
+@Component({
+  selector: 'app-property-virtual-tour',
+  standalone: true,
+  template: '',
+})
+class PropertyVirtualTourStubComponent {
+  readonly views = input.required<readonly unknown[]>();
+  readonly variant = input<'detail' | 'showcase' | 'editor'>('detail');
+}
 
 describe('PresentationComponent', () => {
   let fixture: ComponentFixture<PresentationComponent>;
@@ -61,7 +73,7 @@ describe('PresentationComponent', () => {
 
   beforeEach(async () => {
     vi.clearAllMocks();
-    await TestBed.configureTestingModule({
+    TestBed.configureTestingModule({
       imports: [PresentationComponent],
       providers: [
         provideTranslateService(),
@@ -72,7 +84,12 @@ describe('PresentationComponent', () => {
         { provide: Router, useValue: router },
         { provide: PublishPropertyApiService, useValue: publishApi },
       ],
-    }).compileComponents();
+    });
+    TestBed.overrideComponent(PresentationComponent, {
+      remove: { imports: [PropertyVirtualTourComponent] },
+      add: { imports: [PropertyVirtualTourStubComponent] },
+    });
+    await TestBed.compileComponents();
 
     fixture = TestBed.createComponent(PresentationComponent);
     component = fixture.componentInstance;
@@ -86,6 +103,25 @@ describe('PresentationComponent', () => {
     });
     expect(component.photos()).toEqual(photos);
     expect(component.tours()).toEqual(tours);
+    expect(
+      fixture.debugElement.query(By.directive(PropertyVirtualTourStubComponent)),
+    ).not.toBeNull();
+    expect(component.tourViews()).toEqual([
+      {
+        libelle: 'Salon',
+        url: expect.stringContaining('/360/salon.jpg'),
+        ordre: 0,
+        texteAlternatif: 'Salon',
+      },
+    ]);
+    const exclusiveBadge = fixture.debugElement.query(By.css('.exclusive-badge'));
+    const exclusiveTooltip = fixture.debugElement.query(By.css('.exclusive-badge__tooltip'));
+    expect(exclusiveBadge.attributes['tabindex']).toBe('0');
+    expect(exclusiveBadge.attributes['aria-describedby']).toBe('virtual-tour-exclusive-tooltip');
+    expect(exclusiveTooltip.attributes['role']).toBe('tooltip');
+    expect(exclusiveTooltip.nativeElement.textContent).toContain(
+      'publishProperty.presentationStep.tour.exclusiveTooltip',
+    );
   });
 
   it('ouvre le studio sur la photo choisie puis ajoute seulement la variante validée', async () => {
@@ -251,6 +287,7 @@ describe('PresentationComponent', () => {
     component.uploadTour(panorama);
     expect(publishApi.uploadTour).toHaveBeenCalledWith(42, panorama, 'cuisine', 'cuisine');
     expect(component.tours()).toHaveLength(2);
+    expect(component.tourViews().map((view) => view.libelle)).toEqual(['Salon', 'Cuisine']);
 
     component.deleteTour(9);
     expect(publishApi.deleteTour).toHaveBeenCalledWith(42, 9);
@@ -259,7 +296,7 @@ describe('PresentationComponent', () => {
 
   it('verrouille la retouche photo IA pour un compte gratuit et affiche le renvoi vers l’abonnement', async () => {
     TestBed.resetTestingModule();
-    await TestBed.configureTestingModule({
+    TestBed.configureTestingModule({
       imports: [PresentationComponent],
       providers: [
         provideRouter([]),
@@ -283,7 +320,12 @@ describe('PresentationComponent', () => {
           },
         },
       ],
-    }).compileComponents();
+    });
+    TestBed.overrideComponent(PresentationComponent, {
+      remove: { imports: [PropertyVirtualTourComponent] },
+      add: { imports: [PropertyVirtualTourStubComponent] },
+    });
+    await TestBed.compileComponents();
 
     const freeFixture = TestBed.createComponent(PresentationComponent);
     freeFixture.detectChanges();

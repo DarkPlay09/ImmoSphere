@@ -376,6 +376,7 @@
       "tour": {
         "title": "Virtuele rondleiding 360°",
         "exclusive": "Exclusief bij ImmoSphere",
+        "exclusiveTooltip": "Deze gratis functie is rechtstreeks in ImmoSphere geïntegreerd: er is geen externe website of extra link nodig.",
         "subtitle": "Laat bezoekers uw pand op afstand ontdekken via interactieve panoramabeelden, kamer per kamer.",
         "interactive": "Interactief 360°",
         "benefitExplore": "Kamers in meeslepende 360° verkennen",

@@ -296,19 +296,34 @@
                 'publishProperty.presentationStep.optional' | translate
               }}</span>
             </div>
-            <span class="exclusive-badge">
+            <span
+              class="exclusive-badge"
+              tabindex="0"
+              aria-describedby="virtual-tour-exclusive-tooltip"
+            >
               <span class="material-symbols-outlined" aria-hidden="true">verified</span>
               {{ 'publishProperty.presentationStep.tour.exclusive' | translate }}
+              <span
+                id="virtual-tour-exclusive-tooltip"
+                class="exclusive-badge__tooltip"
+                role="tooltip"
+              >
+                {{ 'publishProperty.presentationStep.tour.exclusiveTooltip' | translate }}
+              </span>
             </span>
           </div>
           <p>{{ 'publishProperty.presentationStep.tour.subtitle' | translate }}</p>
 
           <div class="tour-card__content">
-            <div class="tour-preview">
-              <span class="material-symbols-outlined" aria-hidden="true">360</span>
-              <strong>{{ 'publishProperty.presentationStep.tour.interactive' | translate }}</strong>
-            </div>
-            <div class="tour-copy">
+            @if (tours().length === 0) {
+              <div class="tour-preview">
+                <span class="material-symbols-outlined" aria-hidden="true">360</span>
+                <strong>{{
+                  'publishProperty.presentationStep.tour.interactive' | translate
+                }}</strong>
+              </div>
+            }
+            <div class="tour-copy" [class.tour-copy--wide]="tours().length > 0">
               <ul>
                 <li>
                   <span class="material-symbols-outlined">explore</span
@@ -343,6 +358,7 @@
           </div>
 
           @if (tours().length > 0) {
+            <app-property-virtual-tour class="tour-viewer" variant="editor" [views]="tourViews()" />
             <div class="tour-list">
               @for (tour of tours(); track tour.id) {
                 <article class="tour-item">

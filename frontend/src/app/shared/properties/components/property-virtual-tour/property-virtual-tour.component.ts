@@ -34,7 +34,7 @@ export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
   private readonly viewportScroller = inject(ViewportScroller);
 
   readonly views = input.required<readonly Property360View[]>();
-  readonly variant = input<'detail' | 'showcase'>('detail');
+  readonly variant = input<'detail' | 'showcase' | 'editor'>('detail');
   readonly propertyId = input<number | null>(null);
   readonly showcaseTitle = input('');
   readonly showcaseSummary = input<TemplateRef<unknown> | null>(null);
