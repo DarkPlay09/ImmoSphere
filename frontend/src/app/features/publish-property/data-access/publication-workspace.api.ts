@@ -221,10 +221,14 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
           if (change.kind === 'photo') photos.push({
             id: change.id, chemin: this.preview(change.file), ordre: photos.length, texteAlternatif: change.label,
           });
-          else if (change.kind === 'ai') photos.push({
-            id: change.id, chemin: this.preview(change.file), ordre: photos.length, texteAlternatif: '',
-            estRetoucheeParIa: true,
-          });
+          else if (change.kind === 'ai') {
+            const sourceIndex = photos.findIndex((photo) => photo.id === change.sourceId);
+            const insertionIndex = sourceIndex < 0 ? photos.length : sourceIndex + 1;
+            photos.splice(insertionIndex, 0, {
+              id: change.id, chemin: this.preview(change.file), ordre: insertionIndex, texteAlternatif: '',
+              estRetoucheeParIa: true,
+            });
+          }
           else if (change.kind === 'deletePhoto') photos = photos.filter((photo) => photo.id !== change.id);
           else if (change.kind === 'renamePhoto') photos = photos.map((photo) =>
             photo.id === change.id ? { ...photo, texteAlternatif: change.label } : photo);

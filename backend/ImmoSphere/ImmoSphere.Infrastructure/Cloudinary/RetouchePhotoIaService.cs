@@ -158,6 +158,22 @@ public sealed class RetouchePhotoIaService(
             _ => throw new InvalidDataException("Impossible d’enregistrer l’aperçu en tant que photo.")
         };
 
+        List<ImageEntity> images = await db.Images
+            .Where(image => image.BienId == bienId)
+            .OrderBy(image => image.Ordre)
+            .ThenBy(image => image.Id)
+            .ToListAsync(cancellationToken);
+        ImageEntity imageAjoutee = images.Single(image => image.Id == nouvelle.Id);
+        images.Remove(imageAjoutee);
+        int sourceIndex = images.FindIndex(image => image.Id == photoId);
+        int insertionIndex = sourceIndex + 1;
+        images.Insert(insertionIndex, imageAjoutee);
+        for (int ordre = 0; ordre < images.Count; ordre++)
+        {
+            images[ordre].Ordre = ordre;
+        }
+        nouvelle = nouvelle with { Ordre = insertionIndex };
+
         retouche.PhotoAccepteeId = nouvelle.Id;
         retouche.Statut = StatutRetouchePhotoIa.Acceptee;
         try

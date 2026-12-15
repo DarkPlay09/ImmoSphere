@@ -77,6 +77,44 @@ describe('PublicationWorkspaceApi', () => {
     expect(await saving).toBe(42);
   });
 
+  it('place une variante IA juste après sa photo source lors de son ajout', async () => {
+    const acceptance = firstValueFrom(workspace.acceptPhotoEdit(42, 2, 'retouche-1'));
+    await workspace.restored;
+    http.expectOne((request) =>
+      request.method === 'GET'
+      && request.url.endsWith('/42/brouillon/photos/2/retouches-ia/retouche-1/apercu'))
+      .flush(new Blob(['variante'], { type: 'image/webp' }));
+    await Promise.resolve();
+    http.expectOne({ method: 'GET', url: `${url}/42/brouillon/photos` }).flush([
+      { id: 1, chemin: '/photos/facade.webp', ordre: 0, texteAlternatif: 'Façade' },
+      { id: 2, chemin: '/photos/salon.webp', ordre: 1, texteAlternatif: 'Salon' },
+      { id: 3, chemin: '/photos/cuisine.webp', ordre: 2, texteAlternatif: 'Cuisine' },
+    ]);
+
+    const variant = await acceptance;
+    expect(variant.estRetoucheeParIa).toBe(true);
+    const photosAfterAddition = firstValueFrom(workspace.getPhotos(42));
+    await Promise.resolve();
+    http.expectOne({ method: 'GET', url: `${url}/42/brouillon/photos` }).flush([
+      { id: 1, chemin: '/photos/facade.webp', ordre: 0, texteAlternatif: 'Façade' },
+      { id: 2, chemin: '/photos/salon.webp', ordre: 1, texteAlternatif: 'Salon' },
+      { id: 3, chemin: '/photos/cuisine.webp', ordre: 2, texteAlternatif: 'Cuisine' },
+    ]);
+    expect((await photosAfterAddition).map((photo) => photo.id))
+      .toEqual([1, 2, variant.id, 3]);
+
+    await firstValueFrom(workspace.reorderPhotos(42, [1, 2, 3, variant.id]));
+    const photosAfterReorder = firstValueFrom(workspace.getPhotos(42));
+    await Promise.resolve();
+    http.expectOne({ method: 'GET', url: `${url}/42/brouillon/photos` }).flush([
+      { id: 1, chemin: '/photos/facade.webp', ordre: 0, texteAlternatif: 'Façade' },
+      { id: 2, chemin: '/photos/salon.webp', ordre: 1, texteAlternatif: 'Salon' },
+      { id: 3, chemin: '/photos/cuisine.webp', ordre: 2, texteAlternatif: 'Cuisine' },
+    ]);
+    expect((await photosAfterReorder).map((photo) => photo.id))
+      .toEqual([1, 2, 3, variant.id]);
+  });
+
   it('conserve les documents additionnels localement jusqu’à l’enregistrement', async () => {
     const file = new File(['%PDF-1.7'], 'plan.pdf', { type: 'application/pdf' });
     const addition = firstValueFrom(workspace.uploadAdditionalDocument(42, file));
