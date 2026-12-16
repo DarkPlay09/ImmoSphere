@@ -247,6 +247,7 @@ builder.Services.AddScoped<INotaryAssociationRepository, NotaryAssociationReposi
 builder.Services.AddScoped<INotaryCaseRepository, NotaryCaseRepository>();
 builder.Services.AddScoped<INotaryProfileRepository, NotaryProfileRepository>();
 builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
+builder.Services.AddScoped<IHistoriqueConsultationBienRepository, HistoriqueConsultationBienRepository>();
 builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
 builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
 builder.Services.AddScoped<IRendezVousService, RendezVousService>();
@@ -319,6 +320,7 @@ builder.Services.AddScoped<INotaryCaseService, NotaryCaseService>();
 builder.Services.AddScoped<INotaryDocumentEmailService, NotaryDocumentEmailService>();
 builder.Services.AddScoped<INotaryProfileService, NotaryProfileService>();
 builder.Services.AddScoped<IFavoriService, FavoriService>();
+builder.Services.AddScoped<IHistoriqueConsultationBienService, HistoriqueConsultationBienService>();
 builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
 builder.Services.AddScoped<IUpdateProfileService, UpdateProfileService>();
 builder.Services.AddScoped<IEtatCommercialBienService, EtatCommercialBienService>();
