@@ -12,7 +12,8 @@
       <button
         type="button"
         class="recent-views__clear"
-        (click)="clearHistory()"
+        [disabled]="history.status() === 'loading'"
+        (click)="clear()"
       >
         <span class="material-symbols-outlined" aria-hidden="true">
           delete_outline

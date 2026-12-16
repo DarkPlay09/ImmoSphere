@@ -1,123 +1,240 @@
-﻿import { DOCUMENT } from '@angular/common';
+﻿import { computed, DestroyRef, effect, inject, Injectable, signal, untracked } from '@angular/core';
 
-import { computed, inject, Injectable, signal, untracked } from '@angular/core';
+import {
+  catchError,
+  concatMap,
+  defer,
+  EMPTY,
+  Observable,
+  of,
+  Subject,
+  Subscription,
+  switchMap,
+  tap,
+} from 'rxjs';
 
 import { AuthSessionService } from '../../auth/data-access/auth-session.service';
 
-const STORAGE_PREFIX = 'immosphere.property-history.';
-const MAX_HISTORY_SIZE = 10;
+import {
+  PropertyViewHistoryApiService,
+  type PropertyViewHistoryEntry,
+} from './property-view-history-api.service';
 
-export interface PropertyViewHistoryEntry {
-  propertyId: number;
-  viewedAt: string;
+export type { PropertyViewHistoryEntry } from './property-view-history-api.service';
+
+export type PropertyViewHistoryStatus = 'idle' | 'loading' | 'ready' | 'error';
+
+interface HistoryState {
+  userId: string | null;
+  status: PropertyViewHistoryStatus;
+  entries: PropertyViewHistoryEntry[];
 }
+
+type HistoryCommand =
+  { type: 'refresh' } | { type: 'record'; propertyId: number } | { type: 'clear' };
+
+interface HistoryScope {
+  userId: string;
+  commands: Subject<HistoryCommand>;
+  subscription: Subscription;
+}
+
+const EMPTY_STATE: HistoryState = {
+  userId: null,
+  status: 'idle',
+  entries: [],
+};
 
 @Injectable({
   providedIn: 'root',
 })
 export class PropertyViewHistoryService {
-  private readonly document = inject(DOCUMENT);
   private readonly session = inject(AuthSessionService);
+  private readonly api = inject(PropertyViewHistoryApiService);
+  private readonly destroyRef = inject(DestroyRef);
 
-  private readonly cache = signal(new Map<string, PropertyViewHistoryEntry[]>());
+  private readonly state = signal<HistoryState>(EMPTY_STATE);
 
-  private readonly storageKey = computed(() => {
-    const userId = this.session.isAuthenticated() ? this.session.user()?.id : null;
+  private scope: HistoryScope | null = null;
 
-    return userId ? `${STORAGE_PREFIX}${encodeURIComponent(userId)}` : null;
-  });
+  readonly activeUserId = computed(() =>
+    this.session.isAuthenticated() ? (this.session.user()?.id ?? null) : null,
+  );
 
-  readonly entries = computed(() => {
-    const key = this.storageKey();
+  private readonly currentState = computed<HistoryState>(() => {
+    const userId = this.activeUserId();
+    const state = this.state();
 
-    if (!key) {
-      return [];
+    if (!userId) {
+      return EMPTY_STATE;
     }
 
-    return this.cache().get(key) ?? this.read(key);
+    if (state.userId !== userId) {
+      return {
+        userId,
+        status: 'loading',
+        entries: [],
+      };
+    }
+
+    return state;
   });
+
+  readonly entries = computed(() => this.currentState().entries);
+
+  readonly status = computed(() => this.currentState().status);
 
   readonly count = computed(() => this.entries().length);
 
-  record(propertyId: number): void {
-    const key = this.storageKey();
+  constructor() {
+    effect(() => {
+      const userId = this.activeUserId();
 
-    if (!key || !Number.isSafeInteger(propertyId) || propertyId <= 0) {
+      untracked(() => {
+        if (!userId) {
+          this.closeScope();
+          this.state.set(EMPTY_STATE);
+          return;
+        }
+
+        if (this.scope?.userId === userId) {
+          return;
+        }
+
+        const scope = this.ensureScope(userId);
+
+        scope.commands.next({ type: 'refresh' });
+      });
+    });
+
+    this.destroyRef.onDestroy(() => {
+      this.closeScope();
+    });
+  }
+
+  refresh(): void {
+    this.enqueue({ type: 'refresh' });
+  }
+
+  record(propertyId: number): void {
+    if (!Number.isSafeInteger(propertyId) || propertyId <= 0) {
       return;
     }
 
-    untracked(() => {
-      const entries = [
-        {
-          propertyId,
-          viewedAt: new Date().toISOString(),
-        },
-        ...this.entries().filter((entry) => entry.propertyId !== propertyId),
-      ].slice(0, MAX_HISTORY_SIZE);
-
-      this.save(key, entries);
+    this.enqueue({
+      type: 'record',
+      propertyId,
     });
   }
 
   clear(): void {
-    const key = this.storageKey();
-
-    if (!key) {
-      return;
-    }
-
-    this.save(key, []);
+    this.enqueue({ type: 'clear' });
   }
 
-  private read(key: string): PropertyViewHistoryEntry[] {
-    try {
-      const raw = this.document.defaultView?.localStorage.getItem(key);
+  private enqueue(command: HistoryCommand): void {
+    untracked(() => {
+      const userId = this.activeUserId();
 
-      if (!raw) {
-        return [];
+      if (!userId) {
+        return;
       }
 
-      const parsed: unknown = JSON.parse(raw);
+      const scope = this.ensureScope(userId);
 
-      if (!Array.isArray(parsed)) {
-        return [];
-      }
-
-      return parsed
-        .filter(
-          (entry): entry is PropertyViewHistoryEntry =>
-            entry !== null &&
-            typeof entry === 'object' &&
-            Number.isSafeInteger(entry.propertyId) &&
-            entry.propertyId > 0 &&
-            typeof entry.viewedAt === 'string' &&
-            Number.isFinite(Date.parse(entry.viewedAt)),
-        )
-        .slice(0, MAX_HISTORY_SIZE);
-    } catch {
-      return [];
-    }
+      scope.commands.next(command);
+    });
   }
 
-  private save(key: string, entries: PropertyViewHistoryEntry[]): void {
-    this.cache.update((current) => {
-      const updated = new Map(current);
+  private ensureScope(userId: string): HistoryScope {
+    if (this.scope?.userId === userId) {
+      return this.scope;
+    }
 
-      updated.set(key, entries);
+    this.closeScope();
 
-      return updated;
+    const scope: HistoryScope = {
+      userId,
+      commands: new Subject<HistoryCommand>(),
+      subscription: new Subscription(),
+    };
+
+    this.scope = scope;
+
+    this.state.set({
+      userId,
+      status: 'loading',
+      entries: [],
     });
 
-    try {
-      const storage = this.document.defaultView?.localStorage;
+    scope.subscription.add(
+      scope.commands.pipe(concatMap((command) => this.execute(scope, command))).subscribe(),
+    );
 
-      if (entries.length === 0) {
-        storage?.removeItem(key);
-      } else {
-        storage?.setItem(key, JSON.stringify(entries));
+    return scope;
+  }
+
+  private execute(
+    scope: HistoryScope,
+    command: HistoryCommand,
+  ): Observable<PropertyViewHistoryEntry[]> {
+    return defer(() => {
+      if (!this.isCurrent(scope)) {
+        return EMPTY;
       }
-    } catch {
+
+      this.updateState(scope, {
+        status: 'loading',
+      });
+
+      switch (command.type) {
+        case 'refresh':
+          return this.api.getHistory();
+
+        case 'record':
+          return this.api.record(command.propertyId).pipe(switchMap(() => this.api.getHistory()));
+
+        case 'clear':
+          return this.api.clear().pipe(switchMap(() => of<PropertyViewHistoryEntry[]>([])));
+      }
+    }).pipe(
+      tap((entries) => {
+        this.updateState(scope, {
+          status: 'ready',
+          entries,
+        });
+      }),
+
+      catchError(() => {
+        this.updateState(scope, {
+          status: 'error',
+        });
+
+        return EMPTY;
+      }),
+    );
+  }
+
+  private updateState(scope: HistoryScope, changes: Partial<Omit<HistoryState, 'userId'>>): void {
+    if (!this.isCurrent(scope)) {
       return;
     }
+
+    this.state.update((current) => ({
+      ...current,
+      ...changes,
+    }));
+  }
+
+  private isCurrent(scope: HistoryScope): boolean {
+    return this.scope === scope && this.activeUserId() === scope.userId;
+  }
+
+  private closeScope(): void {
+    const scope = this.scope;
+
+    this.scope = null;
+
+    scope?.subscription.unsubscribe();
+    scope?.commands.complete();
   }
 }

@@ -93,13 +93,16 @@ export class PropertyDetailComponent {
     { initialValue: LOADING_STATE },
   );
 
+
   constructor() {
     effect(() => {
       const state = this.state();
+      const userId = this.history.activeUserId();
 
-      if (state.status === 'success') {
+      if (state.status === 'success' && userId) {
         this.history.record(state.property.id);
       }
     });
   }
+
 }

@@ -104,15 +104,30 @@ export class RecentPropertyViewsComponent {
     ),
   );
 
-  readonly hasError = computed(() => this.result()?.items.some((item) => item.failed) ?? false);
+  readonly hasDetailsError = computed(
+    () => this.result()?.items.some((item) => item.failed) ?? false,
+  );
 
-  readonly loading = computed(() => this.history.count() > 0 && this.result() === null);
+  readonly hasError = computed(() => this.history.status() === 'error' || this.hasDetailsError());
+
+  readonly detailsLoading = computed(() => this.history.count() > 0 && this.result() === null);
+
+  readonly loading = computed(() => this.history.status() === 'loading' || this.detailsLoading());
+
+  constructor() {
+    this.history.refresh();
+  }
 
   retry(): void {
+    if (this.history.status() === 'error') {
+      this.history.refresh();
+      return;
+    }
+
     this.reloadVersion.update((version) => version + 1);
   }
 
-  clearHistory(): void {
+  clear(): void {
     this.history.clear();
   }
 
