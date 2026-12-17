@@ -33,9 +33,11 @@ export interface BienDetailResponseDto {
   autoriseVisites?: boolean;
 
   peb: string;
+  documentPeb?: string | null;
 
   images: readonly ImageBienResponseDto[];
   vues360: readonly Vue360ResponseDto[];
+  documentsAdditionnels?: readonly DocumentAdditionnelBienResponseDto[];
   couvertureInternet?: readonly CouvertureInternetBienResponseDto[];
   caracteristiques: CaracteristiquesBienResponseDto;
   equipements: EquipementsBienResponseDto;
@@ -62,6 +64,15 @@ export interface ImageBienResponseDto {
   ordre: number;
   texteAlternatif: string;
   estRetoucheeParIa?: boolean;
+}
+
+export interface DocumentAdditionnelBienResponseDto {
+  id: number;
+  nom: string;
+  chemin: string;
+  typeMime: string;
+  tailleOctets: number;
+  ordre: number;
 }
 
 export interface CaracteristiquesBienResponseDto {

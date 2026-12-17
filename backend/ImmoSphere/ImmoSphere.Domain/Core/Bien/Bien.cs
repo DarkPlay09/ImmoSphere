@@ -55,6 +55,7 @@ public class Bien
 
     public IList<ImageBien> Images { get; set; } = new List<ImageBien>();
     public IList<Vue360Bien> Vues360 { get; set; } = new List<Vue360Bien>();
+    public IReadOnlyList<DocumentAdditionnelBrouillon> DocumentsAdditionnels { get; set; } = [];
     public IReadOnlyList<CouvertureInternetBien> CouvertureInternet { get; set; } = [];
     public IList<RendezVous>  RendezVous { get; set; }
     public IList<Disponibilite>  Disponibilites { get; set; }

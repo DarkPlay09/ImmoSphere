@@ -138,4 +138,22 @@
       </div>
     </dl>
   }
+
+  <div class="energy-certificate__document">
+    <div class="energy-certificate__document-label">
+      <span class="material-symbols-outlined" aria-hidden="true">description</span>
+      <span>{{ 'propertyDetail.energyCertificate.documentLabel' | translate }}</span>
+    </div>
+
+    @if (property().documentPeb; as documentPeb) {
+      <a [href]="documentPeb" download="certificat-peb.pdf">
+        <span class="material-symbols-outlined" aria-hidden="true">download</span>
+        {{ 'propertyDetail.energyCertificate.downloadDocument' | translate }}
+      </a>
+    } @else {
+      <span class="energy-certificate__document-unavailable">
+        {{ 'propertyDetail.energyCertificate.documentUnavailable' | translate }}
+      </span>
+    }
+  </div>
 </section>

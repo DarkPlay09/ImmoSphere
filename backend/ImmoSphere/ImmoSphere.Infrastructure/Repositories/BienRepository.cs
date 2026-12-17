@@ -1055,6 +1055,9 @@ public partial class BienRepository : IBienRepository
             // Panoramas publics, dans l'ordre de la visite 360°
             .Include(b => b.Vues360.OrderBy(vue => vue.Ordre))
 
+            // Documents publics, dans l'ordre choisi lors de la publication
+            .Include(b => b.DocumentsAdditionnels.OrderBy(document => document.Ordre))
+
             // Rendez-vous et leur statut
             .Include(b => b.RendezVous)
             .ThenInclude(r => r.StatutRendezVous)

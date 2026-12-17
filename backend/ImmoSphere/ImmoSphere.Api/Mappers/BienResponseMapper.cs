@@ -56,6 +56,16 @@ public static class BienResponseMapper
                     TexteAlternatif = vue.TexteAlternatif
                 })
                 .ToList(),
+            DocumentsAdditionnels = bien.DocumentsAdditionnels
+                .OrderBy(document => document.Ordre)
+                .Select(document => new DocumentAdditionnelResponseDto(
+                    document.Id,
+                    document.Nom,
+                    document.Chemin,
+                    document.TypeMime,
+                    document.TailleOctets,
+                    document.Ordre))
+                .ToArray(),
             CouvertureInternet = bien.CouvertureInternet
                 .Select(couverture => new CouvertureInternetBienResponseDto(
                     couverture.Operateur,

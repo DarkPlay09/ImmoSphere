@@ -42,6 +42,11 @@ public sealed class BienResponseMapperTest
         Assert.AreEqual(0, response.Vues360[0].Ordre);
         Assert.AreEqual("Vue panoramique du séjour", response.Vues360[0].TexteAlternatif);
         Assert.AreEqual("Cuisine", response.Vues360[1].Libelle);
+        Assert.AreEqual(2, response.DocumentsAdditionnels.Count);
+        Assert.AreEqual("Plan du bien.pdf", response.DocumentsAdditionnels[0].Nom);
+        Assert.AreEqual("/uploads/documents-biens/42/plan.pdf", response.DocumentsAdditionnels[0].Chemin);
+        Assert.AreEqual(0, response.DocumentsAdditionnels[0].Ordre);
+        Assert.AreEqual("Certificat eau.pdf", response.DocumentsAdditionnels[1].Nom);
         Assert.AreEqual(0, response.CouvertureInternet.Count);
         Assert.AreEqual(7, response.NombreFavoris);
         CollectionAssert.AreEqual(
@@ -218,6 +223,23 @@ public sealed class BienResponseMapperTest
                     "/images/properties/demo/360/sejour.jpg",
                     0,
                     "Vue panoramique du séjour")
+            ],
+            DocumentsAdditionnels =
+            [
+                new DocumentAdditionnelBrouillon(
+                    2,
+                    "Certificat eau.pdf",
+                    "/uploads/documents-biens/42/eau.pdf",
+                    "application/pdf",
+                    2048,
+                    1),
+                new DocumentAdditionnelBrouillon(
+                    1,
+                    "Plan du bien.pdf",
+                    "/uploads/documents-biens/42/plan.pdf",
+                    "application/pdf",
+                    1024,
+                    0)
             ],
             nbFavori = 7,
             AnneeConstruction = 1998,

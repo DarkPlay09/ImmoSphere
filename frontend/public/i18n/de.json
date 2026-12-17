@@ -1030,7 +1030,10 @@
       "certificateNumber": "Zertifikatsnummer: {{number}}",
       "ratingLabel": "Energieklasse {{rating}}",
       "specificConsumption": "Spezifischer Energieverbrauch",
-      "consumptionUnavailable": "Genauer Energieverbrauch nicht angegeben."
+      "consumptionUnavailable": "Genauer Energieverbrauch nicht angegeben.",
+      "documentLabel": "Energiezertifikat",
+      "downloadDocument": "Zertifikat herunterladen",
+      "documentUnavailable": "Kein Energiezertifikat verfügbar"
     },
     "agent": {
       "title": "Immobilienmakler",
@@ -1125,6 +1128,12 @@
         "fireplace": "Kamin"
       },
       "additionalTitle": "Zusätzliche Informationen"
+    },
+    "additionalDocuments": {
+      "title": "Zusätzliche Dokumente",
+      "subtitle": "Dokumente zu dieser Immobilie ansehen und herunterladen.",
+      "download": "Herunterladen",
+      "downloadLabel": "{{name}} herunterladen"
     }
   },
   "faq": {

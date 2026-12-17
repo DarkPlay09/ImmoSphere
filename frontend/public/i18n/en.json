@@ -1030,7 +1030,10 @@
       "certificateNumber": "Certificate number: {{number}}",
       "ratingLabel": "Energy rating {{rating}}",
       "specificConsumption": "Specific energy consumption",
-      "consumptionUnavailable": "Exact energy consumption not specified."
+      "consumptionUnavailable": "Exact energy consumption not specified.",
+      "documentLabel": "Energy certificate",
+      "downloadDocument": "Download certificate",
+      "documentUnavailable": "No energy certificate available"
     },
     "agent": {
       "title": "Property agent",
@@ -1125,6 +1128,12 @@
         "fireplace": "Fireplace"
       },
       "additionalTitle": "Additional information"
+    },
+    "additionalDocuments": {
+      "title": "Additional documents",
+      "subtitle": "View and download the documents related to this property.",
+      "download": "Download",
+      "downloadLabel": "Download {{name}}"
     }
   },
   "faq": {

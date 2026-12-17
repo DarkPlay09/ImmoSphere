@@ -1034,7 +1034,10 @@
       "certificateNumber": "Numéro de certificat : {{number}}",
       "ratingLabel": "Classe énergétique {{rating}}",
       "specificConsumption": "Consommation spécifique",
-      "consumptionUnavailable": "Consommation énergétique exacte non renseignée."
+      "consumptionUnavailable": "Consommation énergétique exacte non renseignée.",
+      "documentLabel": "Certificat PEB",
+      "downloadDocument": "Télécharger le certificat",
+      "documentUnavailable": "Aucun certificat PEB disponible"
     },
     "agent": {
       "title": "Agent du bien",
@@ -1129,6 +1132,12 @@
         "fireplace": "Cheminée"
       },
       "additionalTitle": "Informations complémentaires"
+    },
+    "additionalDocuments": {
+      "title": "Documents additionnels",
+      "subtitle": "Consultez et téléchargez les documents liés à ce bien.",
+      "download": "Télécharger",
+      "downloadLabel": "Télécharger {{name}}"
     }
   },
   "faq": {

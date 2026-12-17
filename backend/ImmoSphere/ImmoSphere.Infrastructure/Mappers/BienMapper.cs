@@ -124,6 +124,17 @@ public static class BienMapper
                 vue.TexteAlternatif))
             .ToList();
 
+        result.DocumentsAdditionnels = entity.DocumentsAdditionnels
+            .OrderBy(document => document.Ordre)
+            .Select(document => new DocumentAdditionnelBrouillon(
+                document.Id,
+                document.Nom,
+                document.Chemin,
+                document.TypeMime,
+                document.TailleOctets,
+                document.Ordre))
+            .ToArray();
+
         result.CouvertureInternet = entity.CouverturesInternet
             .OrderBy(couverture => couverture.Operateur, StringComparer.Ordinal)
             .Select(couverture => new CouvertureInternetBien(

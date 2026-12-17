@@ -1030,7 +1030,10 @@
       "certificateNumber": "Certificaatnummer: {{number}}",
       "ratingLabel": "Energieklasse {{rating}}",
       "specificConsumption": "Specifiek energieverbruik",
-      "consumptionUnavailable": "Exact energieverbruik niet opgegeven."
+      "consumptionUnavailable": "Exact energieverbruik niet opgegeven.",
+      "documentLabel": "Energiecertificaat",
+      "downloadDocument": "Certificaat downloaden",
+      "documentUnavailable": "Geen energiecertificaat beschikbaar"
     },
     "agent": {
       "title": "Makelaar van het pand",
@@ -1125,6 +1128,12 @@
         "fireplace": "Open haard"
       },
       "additionalTitle": "Aanvullende informatie"
+    },
+    "additionalDocuments": {
+      "title": "Aanvullende documenten",
+      "subtitle": "Bekijk en download de documenten die bij dit pand horen.",
+      "download": "Downloaden",
+      "downloadLabel": "{{name}} downloaden"
     }
   },
   "faq": {

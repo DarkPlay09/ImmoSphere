@@ -97,6 +97,22 @@ describe('PropertyEnergyCertificateComponent', () => {
 
     expect(element.querySelector('.energy-certificate__header p')).toBeNull();
     expect(element.querySelector('.energy-certificate__metrics')).toBeNull();
+    expect(element.querySelector('.energy-certificate__document-unavailable')).not.toBeNull();
+  });
+
+  it('propose le téléchargement du certificat PEB lorsqu’il est disponible', () => {
+    fixture.componentRef.setInput('property', {
+      ...PROPERTY,
+      documentPeb: 'https://api.immosphere.test/uploads/peb/certificat.pdf',
+    });
+    fixture.detectChanges();
+
+    const link = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>(
+      '.energy-certificate__document a',
+    );
+
+    expect(link?.href).toBe('https://api.immosphere.test/uploads/peb/certificat.pdf');
+    expect(link?.getAttribute('download')).toBe('certificat-peb.pdf');
   });
 
   // ==========================================
