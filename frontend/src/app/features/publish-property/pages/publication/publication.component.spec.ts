@@ -36,17 +36,18 @@ describe('PublicationComponent', () => {
     updateDraft: vi.fn(() => of(void 0)),
     publish: vi.fn(() => of({ statutPublication: 'Publiee' })),
   };
+  const sessionUser = {
+    id: 'user-1',
+    givenName: 'Loick',
+    name: 'Carlier',
+    email: 'loick.carlier@exemple.be',
+    phoneNumber: '+32 4 123 45 67',
+    role: 'Agent gestionnaire' as string | null,
+  };
   const session = {
     displayName: vi.fn(() => 'Loick Carlier'),
     updateCurrentUser: vi.fn(),
-    user: vi.fn(() => ({
-      id: 'user-1',
-      givenName: 'Loick',
-      name: 'Carlier',
-      email: 'loick.carlier@exemple.be',
-      phoneNumber: '+32 4 123 45 67',
-      role: 'Agent gestionnaire' as string | null,
-    })),
+    user: vi.fn(() => sessionUser),
   };
   const authApi = {
     updateProfile: vi.fn((request: UpdateProfileRequest) =>
@@ -63,6 +64,7 @@ describe('PublicationComponent', () => {
 
   beforeEach(async () => {
     vi.clearAllMocks();
+    session.user.mockReturnValue(sessionUser);
     await TestBed.configureTestingModule({
       imports: [PublicationComponent],
       providers: [
@@ -122,7 +124,7 @@ describe('PublicationComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/properties', 42]);
   });
 
-  it('enregistre le brouillon sans prix ni téléphone et affiche les champs manquants à la publication', () => {
+  it('enregistre le brouillon sans prix ni téléphone et demande uniquement le prix à la publication', () => {
     vi.useFakeTimers();
     component.form.patchValue({ prix: null, phoneNumber: '' });
     component.saveDraft();
@@ -137,8 +139,34 @@ describe('PublicationComponent', () => {
     fixture.detectChanges();
     expect(publishApi.updateDraft).not.toHaveBeenCalled();
     expect(publishApi.publish).not.toHaveBeenCalled();
-    expect(component.completeness()?.champsManquants).toEqual(expect.arrayContaining(['prix', 'contact.telephone']));
+    expect(component.completeness()?.champsManquants).toEqual(['prix']);
     expect(fixture.nativeElement.querySelector('.missing-fields')).not.toBeNull();
+  });
+
+  it('publie avec une adresse e-mail même lorsque le téléphone est vide', () => {
+    component.form.controls.phoneNumber.setValue('');
+
+    component.publish();
+
+    expect(publishApi.publish).toHaveBeenCalledWith(42);
+    expect(component.completeness()?.champsManquants).not.toContain('contact.telephone');
+  });
+
+  it('exige un e-mail ou un téléphone et conserve la place du message d’erreur', () => {
+    session.user.mockReturnValue({ ...sessionUser, email: '', phoneNumber: '' });
+    component.form.controls.phoneNumber.setValue('');
+    fixture.detectChanges();
+    const messageSlot = fixture.nativeElement.querySelector('.contact-field__message');
+
+    component.publish();
+    fixture.detectChanges();
+
+    expect(publishApi.publish).not.toHaveBeenCalled();
+    expect(component.completeness()?.champsManquants).toContain('contact.moyen');
+    expect(fixture.nativeElement.querySelector('.contact-field__message')).toBe(messageSlot);
+    expect(messageSlot.textContent).toContain(
+      'publishProperty.publicationStep.contact.contactRequired',
+    );
   });
 
   it('confirme l’enregistrement d’une annonce publiée puis ouvre Mes annonces', () => {

@@ -446,7 +446,7 @@
         "email": "E-mailadres",
         "phone": "Telefoonnummer",
         "phonePlaceholder": "+32 470 12 34 56",
-        "phoneRequired": "Een telefoonnummer is verplicht om te publiceren.",
+        "contactRequired": "Vul een e-mailadres of telefoonnummer in om te publiceren.",
         "phoneInvalid": "Vul een geldig telefoonnummer in.",
         "notProvided": "Niet ingevuld",
         "notice": "Uw telefoonnummer wordt nooit openbaar getoond. Aanvragen lopen via het platform."
@@ -470,7 +470,8 @@
           "surface": "Woon- of terreinoppervlakte",
           "contact": {
             "email": "Contact-e-mail",
-            "telephone": "Telefoonnummer contactpersoon"
+            "telephone": "Telefoonnummer contactpersoon",
+            "moyen": "E-mailadres of telefoonnummer van de contactpersoon"
           },
           "photos": "Minstens één foto"
         }

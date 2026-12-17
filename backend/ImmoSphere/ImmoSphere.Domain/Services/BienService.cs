@@ -332,14 +332,11 @@ public class BienService : IBienService
             (data.SurfaceHabitable is null or <= 0)
                 && (data.SurfaceTerrain is null or <= 0),
             ChampsCompletudeBrouillon.Surface);
-        AddIf(
-            string.IsNullOrWhiteSpace(data.EmailAnnonceur)
-                || !new EmailAddressAttribute().IsValid(data.EmailAnnonceur),
-            ChampsCompletudeBrouillon.Email);
-        AddIf(
-            string.IsNullOrWhiteSpace(data.TelephoneAnnonceur)
-                || !new PhoneAttribute().IsValid(data.TelephoneAnnonceur),
-            ChampsCompletudeBrouillon.Telephone);
+        bool emailValide = !string.IsNullOrWhiteSpace(data.EmailAnnonceur)
+            && new EmailAddressAttribute().IsValid(data.EmailAnnonceur);
+        bool telephoneValide = !string.IsNullOrWhiteSpace(data.TelephoneAnnonceur)
+            && new PhoneAttribute().IsValid(data.TelephoneAnnonceur);
+        AddIf(!emailValide && !telephoneValide, ChampsCompletudeBrouillon.Contact);
         AddIf(data.NombrePhotos <= 0, ChampsCompletudeBrouillon.Photos);
 
         return new ResultatCompletudeBrouillon(missing);

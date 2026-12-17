@@ -113,15 +113,17 @@
                   'publishProperty.publicationStep.contact.phonePlaceholder' | translate
                 "
               />
-              @if (hasPhoneError('required')) {
-                <small class="field__error">{{
-                  'publishProperty.publicationStep.contact.phoneRequired' | translate
-                }}</small>
-              } @else if (hasPhoneError('pattern')) {
-                <small class="field__error">{{
-                  'publishProperty.publicationStep.contact.phoneInvalid' | translate
-                }}</small>
-              }
+              <small class="contact-field__message" aria-live="polite">
+                @if (hasContactError()) {
+                  <span class="field__error">{{
+                    'publishProperty.publicationStep.contact.contactRequired' | translate
+                  }}</span>
+                } @else if (hasPhoneError()) {
+                  <span class="field__error">{{
+                    'publishProperty.publicationStep.contact.phoneInvalid' | translate
+                  }}</span>
+                }
+              </small>
             </div>
           </div>
 

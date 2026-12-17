@@ -450,7 +450,7 @@
         "email": "Adresse e-mail",
         "phone": "Numéro de téléphone",
         "phonePlaceholder": "+32 470 12 34 56",
-        "phoneRequired": "Le numéro de téléphone est requis pour publier.",
+        "contactRequired": "Renseignez une adresse e-mail ou un numéro de téléphone pour publier.",
         "phoneInvalid": "Saisissez un numéro de téléphone valide.",
         "notProvided": "Non renseigné",
         "notice": "Votre numéro n'est jamais affiché publiquement. Les demandes sont transmises via la plateforme."
@@ -474,7 +474,8 @@
           "surface": "Surface habitable ou surface du terrain",
           "contact": {
             "email": "Adresse e-mail du contact",
-            "telephone": "Numéro de téléphone du contact"
+            "telephone": "Numéro de téléphone du contact",
+            "moyen": "Adresse e-mail ou numéro de téléphone du contact"
           },
           "photos": "Au moins une photo"
         }

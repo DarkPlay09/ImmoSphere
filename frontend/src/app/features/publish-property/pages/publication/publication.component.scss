@@ -260,13 +260,22 @@
 
 .contact-grid {
   display: grid;
+  align-items: start;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
 .contact-field {
   display: grid;
+  align-content: start;
   gap: 7px;
+}
+
+.contact-field__message {
+  display: block;
+  min-height: 18px;
+  font-size: 12px;
+  line-height: 18px;
 }
 
 .contact-field > span,

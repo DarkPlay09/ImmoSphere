@@ -151,11 +151,15 @@ export class PublicationComponent implements OnInit {
     return control.touched && control.invalid;
   }
 
-  hasPhoneError(error: 'required' | 'pattern'): boolean {
+  hasPhoneError(): boolean {
     const control = this.form.controls.phoneNumber;
-    return control.touched && (error === 'required'
-      ? this.publicationError() && !control.value.trim()
-      : control.hasError(error));
+    return control.touched && control.hasError('pattern');
+  }
+
+  hasContactError(): boolean {
+    return this.publicationError()
+      && !this.session.user()?.email?.trim()
+      && !this.form.controls.phoneNumber.value.trim();
   }
 
   missingFieldLabelKey(field: string): string {
@@ -222,7 +226,8 @@ export class PublicationComponent implements OnInit {
 
     const invalidFields: string[] = [];
     if (shouldPublish && (request.prix == null || this.form.controls.prix.invalid)) invalidFields.push('prix');
-    if (shouldPublish && (!phoneNumber || this.form.controls.phoneNumber.invalid)) invalidFields.push('contact.telephone');
+    if (shouldPublish && !user.email.trim() && !phoneNumber) invalidFields.push('contact.moyen');
+    if (shouldPublish && phoneNumber && this.form.controls.phoneNumber.invalid) invalidFields.push('contact.telephone');
     const preflight: Observable<PropertyDraftCompleteness | null> = shouldPublish && (this.workspace || invalidFields.length > 0)
       ? this.publishApi.getCompleteness(id)
       : of(null);

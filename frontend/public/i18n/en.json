@@ -446,7 +446,7 @@
         "email": "Email address",
         "phone": "Phone number",
         "phonePlaceholder": "+32 470 12 34 56",
-        "phoneRequired": "A phone number is required to publish.",
+        "contactRequired": "Provide an email address or phone number to publish.",
         "phoneInvalid": "Enter a valid phone number.",
         "notProvided": "Not provided",
         "notice": "Your phone number is never shown publicly. Requests are forwarded through the platform."
@@ -470,7 +470,8 @@
           "surface": "Living or land surface",
           "contact": {
             "email": "Contact email",
-            "telephone": "Contact phone number"
+            "telephone": "Contact phone number",
+            "moyen": "Contact email or phone number"
           },
           "photos": "At least one photo"
         }

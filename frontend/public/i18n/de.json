@@ -446,7 +446,7 @@
         "email": "E-Mail-Adresse",
         "phone": "Telefonnummer",
         "phonePlaceholder": "+32 470 12 34 56",
-        "phoneRequired": "Zum Veröffentlichen ist eine Telefonnummer erforderlich.",
+        "contactRequired": "Geben Sie zum Veröffentlichen eine E-Mail-Adresse oder Telefonnummer an.",
         "phoneInvalid": "Geben Sie eine gültige Telefonnummer ein.",
         "notProvided": "Nicht angegeben",
         "notice": "Ihre Telefonnummer wird nie öffentlich angezeigt. Anfragen werden über die Plattform weitergeleitet."
@@ -470,7 +470,8 @@
           "surface": "Wohn- oder Grundstücksfläche",
           "contact": {
             "email": "Kontakt-E-Mail",
-            "telephone": "Kontakttelefonnummer"
+            "telephone": "Kontakttelefonnummer",
+            "moyen": "Kontakt-E-Mail-Adresse oder Telefonnummer"
           },
           "photos": "Mindestens ein Foto"
         }

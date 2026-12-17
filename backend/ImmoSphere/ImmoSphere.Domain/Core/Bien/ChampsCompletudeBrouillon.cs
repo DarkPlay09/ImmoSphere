@@ -12,7 +12,6 @@ public static class ChampsCompletudeBrouillon
     public const string Localite = "adresse.localite";
     public const string Prix = "prix";
     public const string Surface = "surface";
-    public const string Email = "contact.email";
-    public const string Telephone = "contact.telephone";
+    public const string Contact = "contact.moyen";
     public const string Photos = "photos";
 }

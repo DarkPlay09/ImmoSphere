@@ -308,8 +308,7 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
           ['adresse.localite', Boolean(draft.localite?.trim())],
           ['prix', (draft.prix ?? 0) > 0],
           ['surface', Math.max(draft.surfaceHabitable ?? 0, draft.surfaceTerrain ?? 0) > 0],
-          ['contact.email', Boolean(user?.email?.trim())],
-          ['contact.telephone', Boolean(phone?.trim())],
+          ['contact.moyen', Boolean(user?.email?.trim() || phone?.trim())],
           ['photos', photos.length > 0],
         ];
         const champsManquants = checks.filter(([, valid]) => !valid).map(([field]) => field);
