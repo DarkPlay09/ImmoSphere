@@ -215,7 +215,28 @@ export class PublishPropertyApiService {
     });
   }
 
-  acceptPhotoEdit(id: number, photoId: number, editId: string): Observable<PropertyDraftPhoto> {
+  protected generateLocalEdit(file: File, request: PhotoEditRequest) {
+    const body = new FormData();
+    body.append('fichier', file);
+    for (const [key, value] of Object.entries(request)) {
+      if (typeof value === 'string') body.append(key, value);
+    }
+    return this.http.post<{ proof: string; content: string; contentType: string }>(
+      `${this.apiUrl}/retouches-ia/locales`, body,
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
+
+  acceptPhotoEdit(id: number, photoId: number, editId: string, preview?: Blob): Observable<PropertyDraftPhoto> {
+    if (preview) {
+      const body = new FormData();
+      body.append('fichier', preview, 'retouche');
+      body.append('proof', editId);
+      return this.http.post<PropertyDraftPhoto>(
+        `${this.photoEditsUrl(id, photoId)}/accepter-locale`, body,
+        { withCredentials: environment.authSessionCookiesEnabled },
+      );
+    }
     return this.http.post<PropertyDraftPhoto>(
       `${this.photoEditUrl(id, photoId, editId)}/accepter`,
       {},

@@ -82,6 +82,9 @@ describe('PresentationComponent', () => {
           useValue: { snapshot: { paramMap: convertToParamMap({ id: '42' }) } },
         },
         { provide: Router, useValue: router },
+        { provide: PersonalSubscriptionService, useValue: {
+          getAccountStatus: () => of({ isPremium: true, features: { aiImageEditing: true } }),
+        } },
         { provide: PublishPropertyApiService, useValue: publishApi },
       ],
     });
@@ -122,6 +125,18 @@ describe('PresentationComponent', () => {
     expect(exclusiveTooltip.nativeElement.textContent).toContain(
       'publishProperty.presentationStep.tour.exclusiveTooltip',
     );
+  });
+
+  it('ouvre le studio Premium sur une photo locale et insère la variante juste après', () => {
+    const source = { ...photos[0], id: -1, chemin: 'blob:source' };
+    component.photos.set([source, photos[1]]);
+    fixture.detectChanges();
+    const button = fixture.debugElement.query(By.css('.icon-action--edit')).nativeElement;
+    expect(button.textContent).toContain('auto_fix_high');
+    button.click();
+    expect(component.photoEditor()?.photo.id).toBe(-1);
+    component.onPhotoEditAccepted({ ...source, id: -2, ordre: 1, estRetoucheeParIa: true });
+    expect(component.photos().map(p => p.id)).toEqual([-1, -2, photos[1].id]);
   });
 
   it('ouvre le studio sur la photo choisie puis ajoute seulement la variante validée', async () => {

@@ -53,12 +53,8 @@ public sealed class RetouchePhotoIaService(
                 identity, bienId, photoId, cancellationToken) ?? throw Introuvable();
             await db.SaveChangesAsync(CancellationToken.None);
 
-            const string preservation = """
-                Garde le cadrage et la perspective. Préserve l’architecture et les éléments fixes du bien :
-                murs, ouvertures, portes, fenêtres, volumes et cheminée. Limite les changements à la décoration.
-                """;
             retouche.CloudinaryTacheId = await cloudinary.StartEditAsync(
-                retouche.CloudinaryAssetSourceId, $"{prompt.Trim()}\n\n{preservation}", cancellationToken);
+                retouche.CloudinaryAssetSourceId, Prompt(prompt), cancellationToken);
             await db.SaveChangesAsync(CancellationToken.None);
             return ToSuivi(retouche);
         }
@@ -75,6 +71,42 @@ public sealed class RetouchePhotoIaService(
             }
 
             throw;
+        }
+    }
+
+    private static string Prompt(string prompt) => $"""
+        {prompt.Trim()}
+
+        Garde le cadrage et la perspective. Préserve l’architecture et les éléments fixes du bien :
+        murs, ouvertures, portes, fenêtres, volumes et cheminée. Limite les changements à la décoration.
+        """;
+
+    public async Task<CloudinaryPreview> GenerateLocalAsync(byte[] content, string contentType,
+        string prompt, CancellationToken cancellationToken)
+    {
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(TimeSpan.FromMinutes(3));
+        var token = timeout.Token;
+        var asset = await cloudinary.UploadLocalAsync(content, contentType, token);
+        try
+        {
+            var id = await cloudinary.StartEditAsync(asset, Prompt(prompt), token);
+            while (true)
+            {
+                var task = await cloudinary.GetTaskAsync(id, token);
+                if (task.Status == "completed") return await cloudinary.DownloadPreviewAsync(task, token);
+                if (task.Status is not ("pending" or "processing"))
+                    throw new InvalidDataException("La génération a échoué.");
+                await Task.Delay(1800, token);
+            }
+        }
+        finally
+        {
+            try { await cloudinary.DeleteSourceAsync(asset, CancellationToken.None); }
+            catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException or InvalidDataException or JsonException)
+            {
+                logger.LogWarning(ex, "Suppression de la source temporaire IA impossible : {Asset}", asset);
+            }
         }
     }
 
@@ -129,7 +161,16 @@ public sealed class RetouchePhotoIaService(
         }
 
         CloudinaryPreview preview = await TelechargerApercuAsync(retouche, cancellationToken);
+        return await SavePreviewAsync(identity, bienId, photoId, id, preview, false, cancellationToken);
+    }
 
+    public Task<PhotoBrouillon> AcceptLocalAsync(string identity, int bienId, int photoId, Guid id,
+        CloudinaryPreview preview, CancellationToken token) =>
+        SavePreviewAsync(identity, bienId, photoId, id, preview, true, token);
+
+    private async Task<PhotoBrouillon> SavePreviewAsync(string identity, int bienId, int photoId,
+        Guid id, CloudinaryPreview preview, bool local, CancellationToken cancellationToken)
+    {
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         // Sérialise les acceptations d’un même bien avant de revérifier l’état.
         await db.Database.SqlQuery<int>(
@@ -138,13 +179,25 @@ public sealed class RetouchePhotoIaService(
         await db.Database.SqlQuery<int>(
             $"SELECT id_image AS \"Value\" FROM image WHERE id_image = {photoId} AND id_bien = {bienId} FOR KEY SHARE")
             .ToListAsync(cancellationToken);
-        retouche = await GetOwnedAsync(identity, bienId, photoId, id, cancellationToken, tracked: true);
+        RetouchePhotoIaEntity retouche;
+        if (local && !await db.RetouchesPhotoIa.AnyAsync(r => r.Id == id, cancellationToken))
+        {
+            var source = await db.Images.SingleOrDefaultAsync(i => i.Id == photoId && i.BienId == bienId
+                && i.Bien != null && i.Bien.StatutPublication == StatutAnnonce.Brouillon
+                && i.Bien.Annonceur.IdentityUserId == identity, cancellationToken) ?? throw Introuvable();
+            retouche = new() { Id = id, PhotoSource = source, CreeLeUtc = clock.GetUtcNow() };
+            db.RetouchesPhotoIa.Add(retouche);
+        }
+        else
+        {
+            retouche = await GetOwnedAsync(identity, bienId, photoId, id, cancellationToken, tracked: true);
+        }
         if (PhotoDejaAcceptee(retouche) is { } accepted)
         {
             return accepted;
         }
 
-        VerifierApercu(retouche);
+        if (!local) VerifierApercu(retouche);
         string texteSource = retouche.PhotoSource!.TexteAlternatif;
         string texteAlternatif = string.IsNullOrWhiteSpace(texteSource)
             ? "Mise en scène virtuelle"

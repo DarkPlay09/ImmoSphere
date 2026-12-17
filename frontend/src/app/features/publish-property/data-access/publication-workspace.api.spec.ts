@@ -109,6 +109,33 @@ describe('PublicationWorkspaceApi', () => {
     expect(await saving).toBe(42);
   });
 
+  it('retouche une source locale puis rattache sa variante à la photo enregistrée', async () => {
+    const { id } = await firstValueFrom(workspace.createDraft({ typeBienId: 1, typeTransactionId: 2 }));
+    const file = new File(['image'], 'salon.jpg', { type: 'image/jpeg' });
+    const source = await firstValueFrom(workspace.uploadPhoto(id, file));
+    const generation = firstValueFrom(workspace.startPhotoEdit(id, source.id, { mode: 'guide', action: 'ameliorer' }));
+    const request = http.expectOne(`${url}/retouches-ia/locales`);
+    expect(request.request.body.get('fichier')).toEqual(file);
+    expect(request.request.body.get('action')).toBe('ameliorer');
+    request.flush({ proof: 'preuve', content: btoa('variante'), contentType: 'image/webp' });
+    const task = await generation;
+    const variant = await firstValueFrom(workspace.acceptPhotoEdit(id, source.id, task.id, task.localPreview));
+    expect(variant.estRetoucheeParIa).toBe(true);
+    http.expectNone(() => true);
+
+    const saving = firstValueFrom(workspace.save(id));
+    await workspace.restored;
+    http.expectOne(url).flush({ id: 42 });
+    http.expectOne(`${url}/42/brouillon`).flush({ id: 42, statutPublication: 'Brouillon' });
+    http.expectOne(`${url}/42/brouillon`).flush(null);
+    http.expectOne(`${url}/42/brouillon/photos`).flush({ id: 17 });
+    const upload = http.expectOne(`${url}/42/brouillon/photos/17/retouches-ia/accepter-locale`);
+    expect(upload.request.body.get('proof')).toBe('preuve');
+    expect(upload.request.body.get('fichier').type).toBe('image/webp');
+    upload.flush({ id: 18 });
+    expect(await saving).toBe(42);
+  });
+
   it('place une variante IA juste après sa photo source lors de son ajout', async () => {
     const acceptance = firstValueFrom(workspace.acceptPhotoEdit(42, 2, 'retouche-1'));
     await workspace.restored;

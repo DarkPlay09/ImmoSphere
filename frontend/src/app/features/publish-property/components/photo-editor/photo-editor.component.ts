@@ -196,8 +196,10 @@ export class PhotoEditorComponent {
 
     this.saving.set(true);
     this.error.set(null);
-    this.api
-      .acceptPhotoEdit(this.bienId(), this.photo().id, task.id)
+    const acceptance = task.localPreview
+      ? this.api.acceptPhotoEdit(this.bienId(), this.photo().id, task.id, task.localPreview)
+      : this.api.acceptPhotoEdit(this.bienId(), this.photo().id, task.id);
+    acceptance
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.saving.set(false)),
@@ -236,6 +238,7 @@ export class PhotoEditorComponent {
         ),
         switchMap((status) => {
           this.task.set(status);
+          if (status.localPreview) return of(status.localPreview);
           if (status.statut !== 'Terminee' || !status.apercuUrl) {
             throw new Error('Photo edit failed.');
           }

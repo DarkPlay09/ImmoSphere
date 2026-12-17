@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { inject, Injectable, signal } from '@angular/core';
 import { concatMap, defer, endWith, finalize, forkJoin, from, ignoreElements, map, Observable, of, switchMap, tap } from 'rxjs';
 import type { LangueAdresse, AdresseBest } from '../../../shared/adresses/data-access/adresse-api.service';
-import type { PhotoEditRequest } from './property-photo-edit.model';
+import type { PhotoEditRequest, PhotoEditStatus } from './property-photo-edit.model';
 import { AuthApiService } from '../../auth/data-access/auth-api.service';
 import { AuthSessionService } from '../../auth/data-access/auth-session.service';
 import {
@@ -201,7 +201,22 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
   override setMainPhoto(id: number, photoId: number) { return this.stageMedia(id, { kind: 'main', id: photoId }); }
   override reorderPhotos(id: number, ids: number[]) { return this.stageMedia(id, { kind: 'order', ids }); }
 
-  override startPhotoEdit(id: number, photoId: number, request: PhotoEditRequest) {
+  override startPhotoEdit(id: number, photoId: number, request: PhotoEditRequest): Observable<PhotoEditStatus> {
+    if (photoId < 0) {
+      return defer(() => {
+        const source = this.drafts.get(id)?.media.find((item) =>
+          (item.kind === 'photo' || item.kind === 'ai') && item.id === photoId);
+        if (!source || !('file' in source)) throw new Error('Photo locale introuvable');
+        return this.generateLocalEdit(source.file, request).pipe(map(({ proof, content, contentType }) => ({
+          id: proof,
+          statut: 'Terminee' as const,
+          apercuExpireLeUtc: null,
+          apercuUrl: null,
+          photoAccepteeId: null,
+          localPreview: new Blob([Uint8Array.from(atob(content), (char) => char.charCodeAt(0))], { type: contentType }),
+        })));
+      });
+    }
     return super.startPhotoEdit(this.serverId(id), photoId, request);
   }
 
@@ -213,8 +228,9 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
     return super.getPhotoEditPreview(this.serverId(id), photoId, editId);
   }
 
-  override acceptPhotoEdit(id: number, photoId: number, editId: string) {
-    return this.getPhotoEditPreview(id, photoId, editId).pipe(switchMap((blob) => {
+  override acceptPhotoEdit(id: number, photoId: number, editId: string, preview?: Blob) {
+    const image = preview ? of(preview) : this.getPhotoEditPreview(id, photoId, editId);
+    return image.pipe(switchMap((blob) => {
       const mediaId = this.nextMediaId--;
       this.queue(id, { kind: 'ai', id: mediaId, sourceId: photoId, editId, file: new File([blob], 'retouche', { type: blob.type }) });
       return this.getPhotos(id).pipe(map((photos) => photos.find((photo) => photo.id === mediaId)!));
@@ -418,7 +434,9 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
     switch (change.kind) {
       case 'photo': return super.uploadPhoto(id, change.file, change.label).pipe(tap((photo) => { local.mediaIds[change.id] = photo.id; }));
       case 'tour': return super.uploadTour(id, change.file, change.label, change.label).pipe(tap((tour) => { local.mediaIds[change.id] = tour.id; }));
-      case 'ai': return super.acceptPhotoEdit(id, change.sourceId, change.editId).pipe(tap((photo) => { local.mediaIds[change.id] = photo.id; }));
+      case 'ai': return super.acceptPhotoEdit(id, mediaId(change.sourceId), change.editId,
+        change.sourceId < 0 ? change.file : undefined,
+      ).pipe(tap((photo) => { local.mediaIds[change.id] = photo.id; }));
       case 'peb': return super.uploadPeb(id, change.file);
       case 'document': return super.uploadAdditionalDocument(id, change.file).pipe(
         tap((document) => { local.mediaIds[change.id] = document.id; }),

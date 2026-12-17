@@ -103,7 +103,7 @@ export class PresentationComponent implements OnInit {
   private draftId: number | null = null;
   readonly canEditPhotos = computed(() => this.draft()?.statutPublication === 'Brouillon');
   /** Vrai si le compte dispose d'un abonnement Premium actif autorisant la retouche IA (A4). */
-  readonly aiPhotoEditingAllowed = signal(true);
+  readonly aiPhotoEditingAllowed = signal(false);
   readonly aiLockBannerVisible = signal(false);
   private readonly subscriptionStatus = signal<AccountSubscriptionStatus | null>(null);
   readonly aiLockGuidance = computed(() => {
@@ -191,7 +191,7 @@ export class PresentationComponent implements OnInit {
       .subscribe((status) => {
         if (status !== null) {
           this.subscriptionStatus.set(status);
-          this.aiPhotoEditingAllowed.set(status.features.aiImageEditing);
+          this.aiPhotoEditingAllowed.set(status.isPremium && status.features.aiImageEditing);
         }
       });
   }
@@ -202,7 +202,7 @@ export class PresentationComponent implements OnInit {
   }
 
   openPhotoEditor(photo: PropertyDraftPhoto, trigger: HTMLButtonElement): void {
-    if (this.draftId === null || !this.canEditPhotos() || photo.id < 0) {
+    if (this.draftId === null || !this.canEditPhotos()) {
       return;
     }
     if (!this.aiPhotoEditingAllowed()) {
@@ -222,9 +222,11 @@ export class PresentationComponent implements OnInit {
   }
 
   onPhotoEditAccepted(photo: PropertyDraftPhoto): void {
-    this.photos.update((photos) =>
-      this.sortByOrder([...photos.filter(({ id }) => id !== photo.id), photo]),
-    );
+    this.photos.update((photos) => {
+      const ordered = photos.filter(({ id }) => id !== photo.id);
+      ordered.splice(photo.ordre, 0, photo);
+      return ordered.map((item, ordre) => ({ ...item, ordre }));
+    });
     this.closePhotoEditor();
   }
 

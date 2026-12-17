@@ -23,6 +23,8 @@ public sealed class BienRetouchesIaAccessTest
         var request = new LancerRetouchePhotoIaRequest { Mode = "avance", Prompt = "Ajoute un tapis." };
 
         AssertPremiumRequired(await controller.StartAsync(1, 2, request, CancellationToken.None));
+        AssertPremiumRequired(await controller.GenerateLocalAsync(null!, request, null!, CancellationToken.None));
+        AssertPremiumRequired(await controller.AcceptLocalAsync(1, 2, null!, "", null!, CancellationToken.None));
         AssertPremiumRequired(await controller.GetAsync(1, 2, retoucheId, CancellationToken.None));
         AssertPremiumRequired(await controller.GetPreviewAsync(1, 2, retoucheId, CancellationToken.None));
         AssertPremiumRequired(await controller.AcceptAsync(1, 2, retoucheId, CancellationToken.None));
