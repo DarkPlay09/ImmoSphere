@@ -26,6 +26,7 @@ describe('LocationComponent', () => {
     codePostal: '4000',
     localite: 'Liège',
     commune: 'Liège',
+    province: 'Liège',
     coordonnees: { latitude: 50.63, longitude: 5.57 },
   };
 
@@ -58,7 +59,10 @@ describe('LocationComponent', () => {
         typesConfiguration: [],
         pebs: [],
         etats: [],
-        provinces: [{ id: 6, libelle: 'Liège' }],
+        provinces: [
+          { id: 6, libelle: 'Liège' },
+          { id: 7, libelle: 'Namur' },
+        ],
       }),
     ),
   };
@@ -108,7 +112,10 @@ describe('LocationComponent', () => {
       provinceId: 6,
       adresseConfidentielle: true,
     });
-    expect(component.provinces()).toEqual([{ id: 6, libelle: 'Liège' }]);
+    expect(component.provinces()).toEqual([
+      { id: 6, libelle: 'Liège' },
+      { id: 7, libelle: 'Namur' },
+    ]);
   });
 
   it('vérifie l’adresse dès que les champs nécessaires sont remplis et revérifie après une modification', () => {
@@ -168,6 +175,7 @@ describe('LocationComponent', () => {
         rue: 'Rue du Trou du Sart',
         codePostal: '5380',
         commune: 'Fernelmont',
+        province: 'Namur',
       },
     ]);
 
@@ -178,6 +186,8 @@ describe('LocationComponent', () => {
     expect(bouton?.textContent).toContain('Fernelmont');
     bouton?.click();
     expect(rue.value).toBe('Rue du Trou du Sart');
+    expect(component.form.controls.localite.value).toBe('Fernelmont');
+    expect(component.form.controls.provinceId.value).toBe(7);
     expect(component.identifiantRueBest()).toBe('best/rue/1');
     vi.advanceTimersByTime(300);
     http.expectNone((request) => request.url === suggestionsUrl);
@@ -216,6 +226,7 @@ describe('LocationComponent', () => {
       rue: adresseBest.rue,
       codePostal: adresseBest.codePostal,
       commune: adresseBest.commune,
+      province: adresseBest.province,
     });
     component.form.controls.localite.setValue('');
     expect(fixture.nativeElement.querySelector('.address-confirmation__suggest')).toBeNull();
@@ -236,6 +247,7 @@ describe('LocationComponent', () => {
 
     expect(component.confirmationAdresse()).toEqual({ statut: 'confirmee', adresse: adresseBest });
     expect(component.form.controls.localite.value).toBe('Liège');
+    expect(component.form.controls.provinceId.value).toBe(6);
     expect(fixture.nativeElement.querySelector('.address-confirmation__suggest')).toBeNull();
     expect(fixture.nativeElement.querySelector('.address-confirmation__status').textContent).toContain(
       'Quai de la Meuse 48',
@@ -247,7 +259,15 @@ describe('LocationComponent', () => {
   });
 
   it('permet de choisir et vérifier une correspondance quand la saisie manuelle est ambiguë', () => {
-    const autreAdresse = { ...adresseBest, identifiantBest: 'best/adresse/2', boite: '2' };
+    const autreAdresse = {
+      ...adresseBest,
+      identifiantBest: 'best/adresse/2',
+      boite: '2',
+      codePostal: '5380',
+      localite: 'Fernelmont',
+      commune: 'Fernelmont',
+      province: 'Namur',
+    };
     component.verifierAdresse();
 
     const requete = http.expectOne(confirmationUrl);
@@ -277,6 +297,8 @@ describe('LocationComponent', () => {
     requeteChoix.flush(autreAdresse);
     fixture.detectChanges();
     expect(component.confirmationAdresse()).toEqual({ statut: 'confirmee', adresse: autreAdresse });
+    expect(component.form.controls.localite.value).toBe('Fernelmont');
+    expect(component.form.controls.provinceId.value).toBe(7);
     expect(element.querySelector('.address-confirmation__suggest')).toBeNull();
   });
 

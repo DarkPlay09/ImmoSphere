@@ -67,6 +67,14 @@ function normaliserBoite(boite: string | null): string | null {
   return saisie.replace(prefixeBoite, '$1') || null;
 }
 
+function normaliserLibelle(libelle: string): string {
+  return libelle
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]/gi, '')
+    .toLowerCase();
+}
+
 @Component({
   selector: 'app-publish-property-location',
   standalone: true,
@@ -174,9 +182,19 @@ export class LocationComponent implements OnInit {
   selectionnerRue(suggestion: SuggestionRue): void {
     if (this.draftId !== null) this.workspace?.clearAddress(this.draftId);
     this.reinitialiserConfirmation();
-    const rue = this.form.controls.rue;
-    rue.setValue(suggestion.rue, { emitEvent: false });
-    rue.markAsDirty();
+    this.form.patchValue(
+      {
+        rue: suggestion.rue,
+        codePostal: suggestion.codePostal,
+        localite: suggestion.commune ?? '',
+        provinceId: this.trouverProvinceId(suggestion.province),
+      },
+      { emitEvent: false },
+    );
+    this.form.controls.rue.markAsDirty();
+    this.form.controls.codePostal.markAsDirty();
+    this.form.controls.localite.markAsDirty();
+    this.form.controls.provinceId.markAsDirty();
     this.identifiantRueBest.set(suggestion.identifiantRueBest);
     this.suggestionsRues.set({ statut: 'repos' });
     this.stageLocalAddress();
@@ -247,8 +265,7 @@ export class LocationComponent implements OnInit {
       .pipe(takeUntil(this.annulationConfirmation), takeUntilDestroyed(this.destroyRef))
       .subscribe((confirmation) => {
         if (confirmation.statut === 'confirmee') {
-          this.form.controls.localite.setValue(confirmation.adresse.localite, { emitEvent: false });
-          this.form.controls.localite.markAsDirty();
+          this.appliquerAdresseConfirmee(confirmation.adresse);
           if (this.workspace && this.draftId !== null) {
             this.workspace.rememberAddress(this.draftId, confirmation.adresse);
             if (this.form.dirty) {
@@ -411,7 +428,14 @@ export class LocationComponent implements OnInit {
         next: (adresseEnregistree) => {
           if (adresseEnregistree) {
             const { rue, numero, boite, codePostal, localite, identifiantBest } = adresseEnregistree;
-            const champsAdresse = { rue, numero, boite, codePostal, localite };
+            const champsAdresse = {
+              rue,
+              numero,
+              boite,
+              codePostal,
+              localite,
+              provinceId: this.trouverProvinceId(adresseEnregistree.province),
+            };
             this.form.patchValue(champsAdresse, { emitEvent: false });
             this.draft.set({ ...draft, ...request, ...champsAdresse, identifiantAdresseBest: identifiantBest });
             this.confirmationAdresse.set({ statut: 'enregistree', adresse: adresseEnregistree });
@@ -424,6 +448,40 @@ export class LocationComponent implements OnInit {
         },
         error: () => this.submitError.set('brouillon'),
       });
+  }
+
+  private appliquerAdresseConfirmee(adresse: AdresseBest): void {
+    this.form.patchValue(
+      {
+        rue: adresse.rue,
+        numero: adresse.numero,
+        boite: adresse.boite ?? '',
+        codePostal: adresse.codePostal,
+        localite: adresse.localite,
+        provinceId: this.trouverProvinceId(adresse.province),
+      },
+      { emitEvent: false },
+    );
+
+    for (const controle of [
+      this.form.controls.rue,
+      this.form.controls.numero,
+      this.form.controls.boite,
+      this.form.controls.codePostal,
+      this.form.controls.localite,
+      this.form.controls.provinceId,
+    ]) {
+      controle.markAsDirty();
+    }
+    this.stageLocalAddress();
+  }
+
+  private trouverProvinceId(province: string | null | undefined): number | null {
+    if (!province) return null;
+    const provinceNormalisee = normaliserLibelle(province);
+    return this.provinces().find(
+      (option) => normaliserLibelle(option.libelle) === provinceNormalisee,
+    )?.id ?? null;
   }
 
   private toUpdateRequest(draft: PropertyDraftDetail, adresse: AdresseEnregistree | null): UpdatePropertyDraftRequest {

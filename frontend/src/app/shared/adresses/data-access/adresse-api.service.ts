@@ -12,6 +12,7 @@ export interface SuggestionRue {
   rue: string;
   codePostal: string;
   commune: string | null;
+  province?: string | null;
 }
 
 export interface AdresseBest {
@@ -22,6 +23,7 @@ export interface AdresseBest {
   codePostal: string;
   localite: string;
   commune: string | null;
+  province?: string | null;
   region?: BelgiumRegion | null;
   coordonnees: { latitude: number; longitude: number } | null;
 }

@@ -23,6 +23,28 @@ public static class ReferentielCommunes
     public static string? TrouverRegion(string? codeIns, string? localite, string? codePostal) =>
         (TrouverCommuneParCodeIns(codeIns) ?? ResoudreCommune(localite, codePostal))?.Region;
 
+    public static string? TrouverProvince(string? codeIns, string? localite, string? codePostal)
+    {
+        string? code = (TrouverCommuneParCodeIns(codeIns) ?? ResoudreCommune(localite, codePostal))?.CodeIns;
+        if (code is null || code.Length < 2) return null;
+
+        return code[..2] switch
+        {
+            "11" or "12" or "13" => "Anvers",
+            "21" => "Bruxelles-Capitale",
+            "23" or "24" => "Brabant flamand",
+            "25" => "Brabant wallon",
+            "31" or "32" or "33" or "34" or "35" or "36" or "37" or "38" => "Flandre-Occidentale",
+            "41" or "42" or "43" or "44" or "45" or "46" => "Flandre-Orientale",
+            "51" or "52" or "53" or "54" or "55" or "56" or "57" => "Hainaut",
+            "61" or "62" or "63" or "64" => "Liège",
+            "71" or "72" or "73" => "Limbourg",
+            "81" or "82" or "83" or "84" or "85" => "Luxembourg",
+            "91" or "92" or "93" => "Namur",
+            _ => null
+        };
+    }
+
     private static Commune? TrouverCommuneParCodeIns(string? codeIns) =>
         codeIns is null ? null : Index.Value.ParCodeIns.GetValueOrDefault(codeIns);
 
