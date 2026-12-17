@@ -54,7 +54,13 @@
                 </li>
               }
               @if (rating) {
-                <li><app-peb-badge [rating]="rating" size="small" /></li>
+                <li>
+                  <app-peb-badge
+                    [rating]="rating"
+                    [prefix]="property()?.region === 'flanders' ? 'EPC' : 'PEB'"
+                    size="small"
+                  />
+                </li>
               }
             </ul>
           }

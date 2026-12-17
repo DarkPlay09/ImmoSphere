@@ -74,6 +74,26 @@ public sealed class BienServiceTest
     }
 
     [TestMethod]
+    public async Task UpdateDraftShouldAcceptNegativeEnergyConsumption()
+    {
+        var repository = new StubBienRepository(new Bien());
+        var service = new BienService(repository);
+
+        await service.UpdateDraftAsync(
+            "identity-user-42",
+            12,
+            new ModificationBrouillonBien
+            {
+                TypeBienId = 1,
+                TypeTransactionId = 1,
+                ConsommationEnergie = -1
+            },
+            CancellationToken.None);
+
+        Assert.AreEqual(1, repository.UpdateDraftCallCount);
+    }
+
+    [TestMethod]
     public async Task DraftOperationsShouldDelegateIdentityAndIdentifier()
     {
         var repository = new StubBienRepository(new Bien());

@@ -2,7 +2,7 @@
   <header class="energy-certificate__header">
     <div>
       <h2 id="energy-certificate-title">
-        {{ 'propertyDetail.energyCertificate.title' | translate }}
+        {{ titleKey() | translate }}
       </h2>
 
       @if (certificateNumber()) {
@@ -16,7 +16,8 @@
     </div>
 
     <app-peb-badge
-      [rating]="property().peb"
+      [rating]="rating() ?? property().peb"
+      [prefix]="region() === 'flanders' ? 'EPC' : 'PEB'"
       size="certificate"
     />
   </header>
@@ -34,16 +35,17 @@
 
       <div
         class="energy-certificate__scale"
+        [style.--peb-step-count]="scale().length"
         role="img"
         [attr.aria-label]="
           'propertyDetail.energyCertificate.ratingLabel'
-            | translate: { rating: property().peb }
+            | translate: { rating: rating() ?? property().peb }
         "
       >
         @let activeMarker = marker();
         @let activeClassMarker = classMarker();
 
-        @for (step of scale; track step.rating) {
+        @for (step of scale(); track step.rating) {
           <div
             class="energy-certificate__scale-step"
             [class.energy-certificate__scale-step--active]="
@@ -69,11 +71,17 @@
                   [style.left.%]="activeMarker.position"
                   aria-hidden="true"
                 >
-                  <span class="energy-certificate__marker-value">
+                  <span
+                    class="energy-certificate__marker-value"
+                    [style.background-color]="step.color"
+                  >
                     {{ consumption() }}
                   </span>
 
-                  <span class="energy-certificate__marker-arrow"></span>
+                  <span
+                    class="energy-certificate__marker-arrow"
+                    [style.border-top-color]="step.color"
+                  ></span>
                 </span>
               } @else if (activeClassMarker === step.rating) {
                 <span
@@ -81,7 +89,7 @@
                   aria-hidden="true"
                 >
                   <span class="energy-certificate__marker-value">
-                    {{ step.label }}
+                    {{ step.rating }}
                   </span>
 
                   <span class="energy-certificate__class-marker-bracket"></span>
@@ -90,7 +98,7 @@
             </div>
 
             <span class="energy-certificate__scale-label">
-              {{ step.label }}
+              {{ step.rating }}
             </span>
 
             <span class="energy-certificate__scale-range">

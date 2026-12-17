@@ -9,6 +9,7 @@ import type {
 } from '../../notaries/models/property-map-tiem.model';
 
 import type { PropertyAdvertiser } from '../models/property-advertiser.model';
+import { pebRegionFromProvince } from '../models/peb-scale.model';
 
 // ==========================================
 // MODÈLES DE LOCALISATION
@@ -94,39 +95,7 @@ export function publicMapPosition(
 // ==========================================
 
 export function mapProvinceRegion(province: string | null | undefined): BelgiumRegion | null {
-  const value = (province ?? '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-
-  switch (value) {
-    case 'brabant wallon':
-    case 'hainaut':
-    case 'liege':
-    case 'luxembourg':
-    case 'namur':
-      return 'wallonia';
-
-    case 'anvers':
-    case 'antwerpen':
-    case 'limbourg':
-    case 'limburg':
-    case 'brabant flamand':
-    case 'vlaams-brabant':
-    case 'flandre occidentale':
-    case 'flandre-occidentale':
-    case 'flandre orientale':
-    case 'flandre-orientale':
-    case 'west-vlaanderen':
-    case 'oost-vlaanderen':
-      return 'flanders';
-
-    case 'bruxelles':
-    case 'brussel':
-    case 'bruxelles-capitale':
-    case 'region de bruxelles-capitale':
-      return 'brussels';
-
-    default:
-      return null;
-  }
+  return pebRegionFromProvince(province);
 }
 
 // ==========================================

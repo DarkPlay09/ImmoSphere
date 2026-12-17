@@ -172,10 +172,6 @@ public class BienService : IBienService
                 nameof(modification.AnneeConstruction));
         }
 
-        ValidateNonNegativeValue(
-            modification.ConsommationEnergie,
-            nameof(modification.ConsommationEnergie));
-
         ValidatePositiveValue(modification.Prix, nameof(modification.Prix));
         ValidatePositiveValue(
             modification.SurfaceHabitable,

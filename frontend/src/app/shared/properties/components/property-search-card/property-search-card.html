@@ -55,6 +55,7 @@
       <app-peb-badge
         class="search-card__peb"
         [rating]="peb"
+        [prefix]="property().region === 'flanders' ? 'EPC' : 'PEB'"
         size="small"
       />
     }

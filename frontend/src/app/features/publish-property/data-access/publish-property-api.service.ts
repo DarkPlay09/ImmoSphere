@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import { environment } from '../../../../../environments/environments';
 import type { AdresseBest, LangueAdresse } from '../../../shared/adresses/data-access/adresse-api.service';
+import type { BelgiumRegion } from '../../../shared/notaries/models/property-map-tiem.model';
 import type { PhotoEditRequest, PhotoEditStatus } from './property-photo-edit.model';
 
 export interface CreatePropertyDraftRequest {
@@ -61,6 +62,7 @@ export interface UpdatePropertyDraftRequest {
 export interface PropertyDraftDetail extends UpdatePropertyDraftRequest {
   id: number;
   statutPublication: 'Brouillon' | 'Publiee' | 'Retiree' | 'RetireeParModeration';
+  region?: BelgiumRegion | null;
   cheminPeb?: string | null;
   identifiantAdresseBest?: string | null;
 }

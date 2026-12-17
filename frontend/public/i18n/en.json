@@ -306,9 +306,14 @@
       "peb": {
         "title": "Energy performance (EPC)",
         "subtitle": "Official EPC certificate issued by an approved assessor",
-        "region": "Walloon Region",
+        "regions": {
+          "wallonia": "Walloon Region",
+          "brussels": "Brussels-Capital Region",
+          "flanders": "Flemish Region"
+        },
+        "addressRequired": "Enter the property address first to display the applicable energy scale.",
         "class": "Official energy class",
-        "selected": "Selected label",
+        "selected": "Automatically calculated label",
         "consumption": "Primary energy consumption",
         "number": "Unique EPC certificate number",
         "file": "Attach the certificate",
@@ -1016,7 +1021,12 @@
       "empty": "No estimated internet speed is available for this property."
     },
     "energyCertificate": {
-      "title": "Energy certificate (Walloon PEB)",
+      "title": "Energy certificate",
+      "titles": {
+        "wallonia": "Energy certificate (Walloon PEB)",
+        "brussels": "Energy certificate (Brussels PEB)",
+        "flanders": "Energy certificate (Flemish EPC)"
+      },
       "certificateNumber": "Certificate number: {{number}}",
       "ratingLabel": "Energy rating {{rating}}",
       "specificConsumption": "Specific energy consumption",

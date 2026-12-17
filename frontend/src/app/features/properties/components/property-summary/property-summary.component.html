@@ -35,7 +35,11 @@
 
         @if (fact.pebRating; as rating) {
           <dd class="summary__peb">
-            <app-peb-badge [rating]="rating" size="large" />
+            <app-peb-badge
+              [rating]="rating"
+              [prefix]="fact.pebPrefix ?? 'PEB'"
+              size="large"
+            />
           </dd>
           @if (fact.valueKey) {
             <dt>{{ fact.valueKey | translate: fact.valueParams }}</dt>

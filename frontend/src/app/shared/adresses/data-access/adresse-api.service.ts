@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { catchError, map, Observable, of } from 'rxjs';
 
 import { environment } from '../../../../../environments/environments';
+import type { BelgiumRegion } from '../../notaries/models/property-map-tiem.model';
 
 export type LangueAdresse = 'fr' | 'nl' | 'de';
 
@@ -21,6 +22,7 @@ export interface AdresseBest {
   codePostal: string;
   localite: string;
   commune: string | null;
+  region?: BelgiumRegion | null;
   coordonnees: { latitude: number; longitude: number } | null;
 }
 

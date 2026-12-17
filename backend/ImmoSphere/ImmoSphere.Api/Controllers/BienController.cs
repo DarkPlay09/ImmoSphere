@@ -5,10 +5,10 @@ using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using ImmoSphere.Api.Dtos.Biens;
+using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Api.Errors;
 using ImmoSphere.Api.Mappers;
 using ImmoSphere.Api.Services;
-using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -671,6 +671,7 @@ public class BienController : ControllerBase
             Boite = draft.Boite,
             CodePostal = draft.CodePostal,
             Localite = draft.Localite,
+            Region = ReferentielCommunes.TrouverRegion(null, draft.Localite, draft.CodePostal),
             IdentifiantAdresseBest = draft.IdentifiantAdresseBest,
             AnneeConstruction = draft.AnneeConstruction,
             ConsommationEnergie = draft.ConsommationEnergie,

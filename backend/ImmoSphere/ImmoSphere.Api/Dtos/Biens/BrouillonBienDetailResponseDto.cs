@@ -13,6 +13,7 @@ public sealed class BrouillonBienDetailResponseDto
     public string? Boite { get; init; }
     public string? CodePostal { get; init; }
     public string? Localite { get; init; }
+    public string? Region { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? IdentifiantAdresseBest { get; init; }
     public int? AnneeConstruction { get; init; }

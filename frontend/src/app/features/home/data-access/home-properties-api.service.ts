@@ -48,6 +48,7 @@ export class HomePropertiesApiService {
 
       city: bien.localite,
       postalCode: bien.codePostal,
+      region: bien.region,
 
       // L'endpoint de liste ne communique
       // volontairement aucune adresse précise.

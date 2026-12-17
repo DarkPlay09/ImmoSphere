@@ -825,6 +825,7 @@ public partial class BienRepository : IBienRepository
             Peb = b.PebBien != null
                 ? b.PebBien.Libelle
                 : null,
+            ConsommationEnergie = b.ConsEnergie,
 
             SurfaceHabitable = b.SurfaceHab,
             NombreChambres = b.NbChambres,

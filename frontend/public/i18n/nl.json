@@ -306,9 +306,14 @@
       "peb": {
         "title": "Energieprestatie (EPC)",
         "subtitle": "Officieel EPC-certificaat van een erkende deskundige",
-        "region": "Waals Gewest",
+        "regions": {
+          "wallonia": "Waals Gewest",
+          "brussels": "Brussels Hoofdstedelijk Gewest",
+          "flanders": "Vlaams Gewest"
+        },
+        "addressRequired": "Vul eerst het adres van het pand in om de toepasselijke energieschaal te tonen.",
         "class": "Officiële energieklasse",
-        "selected": "Geselecteerd label",
+        "selected": "Automatisch berekend label",
         "consumption": "Primair energieverbruik",
         "number": "Uniek EPC-certificaatnummer",
         "file": "Certificaat toevoegen",
@@ -1016,7 +1021,12 @@
       "empty": "Voor dit pand is geen snelheidsinschatting beschikbaar."
     },
     "energyCertificate": {
-      "title": "Energiecertificaat (Waals PEB)",
+      "title": "Energiecertificaat",
+      "titles": {
+        "wallonia": "Energiecertificaat (Waals PEB)",
+        "brussels": "Energiecertificaat (Brussels PEB)",
+        "flanders": "Energieprestatiecertificaat (Vlaams EPC)"
+      },
       "certificateNumber": "Certificaatnummer: {{number}}",
       "ratingLabel": "Energieklasse {{rating}}",
       "specificConsumption": "Specifiek energieverbruik",

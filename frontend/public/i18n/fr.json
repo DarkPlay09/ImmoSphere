@@ -310,9 +310,14 @@
       "peb": {
         "title": "Performance énergétique (PEB)",
         "subtitle": "Certificat PEB / EPC officiel délivré par un certificateur agréé",
-        "region": "Région Wallonne",
+        "regions": {
+          "wallonia": "Région wallonne",
+          "brussels": "Région de Bruxelles-Capitale",
+          "flanders": "Région flamande"
+        },
+        "addressRequired": "Renseignez d’abord l’adresse du bien pour afficher l’échelle énergétique applicable.",
         "class": "Classe énergétique officielle",
-        "selected": "Label sélectionné",
+        "selected": "Label calculé automatiquement",
         "consumption": "Consommation d'énergie primaire",
         "number": "Numéro unique de certificat PEB",
         "file": "Joindre le certificat",
@@ -1020,7 +1025,12 @@
       "empty": "Débit estimé non disponible pour ce bien."
     },
     "energyCertificate": {
-      "title": "Certificat Énergétique (PEB Wallonie)",
+      "title": "Certificat énergétique",
+      "titles": {
+        "wallonia": "Certificat énergétique (PEB Wallonie)",
+        "brussels": "Certificat énergétique (PEB Bruxelles)",
+        "flanders": "Certificat énergétique (EPC Flandre)"
+      },
       "certificateNumber": "Numéro de certificat : {{number}}",
       "ratingLabel": "Classe énergétique {{rating}}",
       "specificConsumption": "Consommation spécifique",

@@ -86,7 +86,11 @@ public static class BienMapper
         // ==========================================
 
         result.TypeBien = entity.TypeBien?.Libelle ?? string.Empty;
-        result.Peb = entity.PebBien?.Libelle ?? string.Empty;
+        result.Peb = ClassePerformanceEnergetique.Calculer(
+            result.Region,
+            entity.ConsEnergie is decimal consommation ? (double)consommation : null,
+            entity.PebBien?.Libelle,
+            entity.CodePostal) ?? string.Empty;
         result.TypeTransaction = entity.TypeTransaction?.Libelle ?? string.Empty;
         result.Etat = entity.Etat?.Libelle ?? string.Empty;
         result.EtatVente = entity.EtatVente?.Libelle ?? EtatsCommerciauxBien.Disponible;

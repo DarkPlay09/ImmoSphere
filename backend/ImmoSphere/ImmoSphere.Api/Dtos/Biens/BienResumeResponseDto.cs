@@ -16,11 +16,17 @@ public sealed class BienResumeResponseDto
 
     public string CodePostal { get; init; } = string.Empty;
 
+    public string? Region { get; set; }
+
     public string TypeBien { get; init; } = string.Empty;
 
     public string TypeTransaction { get; init; } = string.Empty;
 
-    public string? Peb { get; init; }
+    public string? Peb { get; set; }
+
+    internal decimal? ConsommationEnergie { get; init; }
+
+    internal string? CodeInsCommune { get; init; }
 
     public int NombreChambres { get; init; }
 

@@ -306,9 +306,14 @@
       "peb": {
         "title": "Energieeffizienz (PEB/EPC)",
         "subtitle": "Offizieller Energieausweis eines zugelassenen Gutachters",
-        "region": "Wallonische Region",
+        "regions": {
+          "wallonia": "Wallonische Region",
+          "brussels": "Region Brüssel-Hauptstadt",
+          "flanders": "Flämische Region"
+        },
+        "addressRequired": "Geben Sie zuerst die Adresse der Immobilie ein, um die geltende Energieskala anzuzeigen.",
         "class": "Offizielle Energieklasse",
-        "selected": "Ausgewähltes Label",
+        "selected": "Automatisch berechnetes Label",
         "consumption": "Primärenergieverbrauch",
         "number": "Eindeutige Zertifikatsnummer",
         "file": "Zertifikat anhängen",
@@ -1016,7 +1021,12 @@
       "empty": "Für diese Immobilie liegt keine Geschwindigkeitsschätzung vor."
     },
     "energyCertificate": {
-      "title": "Energiezertifikat (wallonischer PEB)",
+      "title": "Energiezertifikat",
+      "titles": {
+        "wallonia": "Energiezertifikat (wallonischer PEB)",
+        "brussels": "Energiezertifikat (Brüsseler PEB)",
+        "flanders": "Energiezertifikat (flämisches EPC)"
+      },
       "certificateNumber": "Zertifikatsnummer: {{number}}",
       "ratingLabel": "Energieklasse {{rating}}",
       "specificConsumption": "Spezifischer Energieverbrauch",

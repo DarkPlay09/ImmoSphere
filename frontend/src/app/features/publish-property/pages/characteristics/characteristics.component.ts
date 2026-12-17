@@ -25,6 +25,11 @@ import { finalize, forkJoin, map, of, switchMap } from 'rxjs';
 import { PropertySearchOptionsService } from '../../../../shared/properties/data-access/property-search-options.service';
 import { PropertySearchOption } from '../../../../shared/properties/models/property-search-options.model';
 import {
+  findPebStep,
+  getPebScale,
+  pebRegionFromProvince,
+} from '../../../../shared/properties/models/peb-scale.model';
+import {
   PropertyDraftDetail,
   PropertyDraftDocument,
   PublishPropertyApiService,
@@ -78,6 +83,7 @@ export class CharacteristicsComponent implements OnInit {
   }
   readonly equipments = EQUIPMENTS;
   readonly pebs = signal<PropertySearchOption[]>([]);
+  readonly provinces = signal<PropertySearchOption[]>([]);
   readonly states = signal<PropertySearchOption[]>([]);
   readonly heatingTypes = signal<PropertySearchOption[]>([]);
   readonly loading = signal(true);
@@ -127,11 +133,39 @@ export class CharacteristicsComponent implements OnInit {
     etatId: this.formBuilder.control<number | null>(null),
     typeChauffageId: this.formBuilder.control<number | null>(null),
     pebBienId: this.formBuilder.control<number | null>(null),
-    consommationEnergie: this.formBuilder.control<number | null>(null, Validators.min(0)),
+    consommationEnergie: this.formBuilder.control<number | null>(null),
     numeroPeb: ['', Validators.maxLength(100)],
   });
 
   private readonly formStatus = toSignal(this.form.statusChanges, { initialValue: this.form.status });
+
+  readonly pebRegion = computed(() => {
+    const draft = this.draft();
+    if (!draft?.codePostal?.trim() || !draft.localite?.trim()) {
+      return null;
+    }
+    if (draft.region) {
+      return draft.region;
+    }
+    if (!draft.provinceId) {
+      return null;
+    }
+    const province = this.provinces().find(({ id }) => id === draft.provinceId)?.libelle;
+    return pebRegionFromProvince(province);
+  });
+
+  readonly pebRegionLabelKey = computed(() => {
+    const region = this.pebRegion();
+    return region ? `publishProperty.featuresStep.peb.regions.${region}` : null;
+  });
+
+  readonly regionalPebOptions = computed(() => {
+    const optionsByLabel = new Map(this.pebs().map((option) => [option.libelle.toUpperCase(), option]));
+    return getPebScale(this.pebRegion()).flatMap((step) => {
+      const option = optionsByLabel.get(step.rating);
+      return option ? [{ ...option, range: step.range, color: step.color }] : [];
+    });
+  });
 
   readonly errorSummary = computed(() => {
     this.formStatus();
@@ -139,6 +173,9 @@ export class CharacteristicsComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.form.controls.consommationEnergie.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.synchronizePebSelection());
     this.form.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       if (this.workspace && this.form.dirty && this.draftId !== null) {
         this.workspace.stageFields(this.draftId, this.form.getRawValue());
@@ -180,6 +217,7 @@ export class CharacteristicsComponent implements OnInit {
         next: ({ draft, options, documents }) => {
           this.draft.set(draft);
           this.pebs.set(options.pebs);
+          this.provinces.set(options.provinces);
           this.states.set(options.etats);
           this.heatingTypes.set(options.typesChauffage ?? []);
           this.additionalDocuments.set(documents);
@@ -211,6 +249,7 @@ export class CharacteristicsComponent implements OnInit {
             consommationEnergie: draft.consommationEnergie ?? null,
             numeroPeb: draft.numeroPeb ?? '',
           });
+          this.synchronizePebSelection();
         },
         error: () => this.loadError.set(true),
       });
@@ -228,26 +267,15 @@ export class CharacteristicsComponent implements OnInit {
     this.resetSaveState();
   }
 
-  selectPeb(id: number): void {
-    this.form.controls.pebBienId.setValue(id);
-    this.form.controls.pebBienId.markAsDirty();
-    this.resetSaveState();
-  }
-
   selectedEquipmentCount(): number {
     return this.equipments.filter((equipment) => this.form.controls[equipment.key].value).length;
   }
 
   selectedPebLabel(): string | null {
-    const selectedId = this.form.controls.pebBienId.value;
-    return this.pebs().find((peb) => peb.id === selectedId)?.libelle ?? null;
-  }
-
-  pebClass(label: string): string {
-    return `peb-option--${label
-      .toLowerCase()
-      .replace(/\+/g, 'plus')
-      .replace(/[^a-z0-9]/g, '')}`;
+    const consumption = this.form.controls.consommationEnergie.value;
+    return consumption === null || !Number.isFinite(consumption)
+      ? null
+      : findPebStep(this.pebRegion(), consumption)?.rating ?? null;
   }
 
   onPebFileSelected(event: Event): void {
@@ -425,6 +453,19 @@ export class CharacteristicsComponent implements OnInit {
   private resetSaveState(): void {
     this.saveSucceeded.set(false);
     this.submitError.set(false);
+  }
+
+  private synchronizePebSelection(): void {
+    const consumption = this.form.controls.consommationEnergie.value;
+    const rating = consumption === null || !Number.isFinite(consumption)
+      ? null
+      : findPebStep(this.pebRegion(), consumption)?.rating ?? null;
+    const pebId = rating === null
+      ? null
+      : this.pebs().find((peb) => peb.libelle.trim().toUpperCase() === rating)?.id ?? null;
+    if (this.form.controls.pebBienId.value !== pebId) {
+      this.form.controls.pebBienId.setValue(pebId, { emitEvent: false });
+    }
   }
 
   private toUpdateRequest(draft: PropertyDraftDetail): UpdatePropertyDraftRequest {

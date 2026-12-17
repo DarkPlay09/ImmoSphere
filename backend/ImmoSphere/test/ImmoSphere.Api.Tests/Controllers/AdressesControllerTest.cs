@@ -68,6 +68,7 @@ public sealed class AdressesControllerTest
         Assert.AreEqual("10", query["houseNumber"].ToString());
         Assert.AreEqual("5380", query["postCode"].ToString());
         Assert.IsFalse(query.ContainsKey("streetId"));
+        Assert.AreEqual("wallonia", LireCorps(resultat).GetProperty("region").GetString());
     }
 
     [TestMethod]

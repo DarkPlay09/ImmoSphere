@@ -28,7 +28,7 @@ public sealed class BienResponseMapperTest
         Assert.IsFalse(response.AdresseConfidentielle);
         Assert.AreEqual("Maison", response.TypeBien);
         Assert.AreEqual("Vente", response.TypeTransaction);
-        Assert.AreEqual("B", response.Peb);
+        Assert.AreEqual("C", response.Peb);
         Assert.AreEqual(2, response.Images.Count);
         Assert.AreEqual("/images/properties/demo/maison.png", response.Images[0].Url);
         Assert.AreEqual(0, response.Images[0].Ordre);
@@ -107,6 +107,29 @@ public sealed class BienResponseMapperTest
         Assert.AreEqual(4000, response.CodePostal);
         Assert.AreEqual("Liège", response.Localite);
         Assert.AreEqual("Liège", response.Province);
+    }
+
+    [TestMethod]
+    [DataRow("wallonia", 172d, "C")]
+    [DataRow("brussels", 40d, "A-")]
+    [DataRow("flanders", 172d, "B")]
+    public void SearchCardsExposeTheClassCalculatedForTheAddress(
+        string region,
+        double consumption,
+        string expectedRating)
+    {
+        var response = BienResponseMapper.ToSearchResponseDto(new ResultatRechercheBiens
+        {
+            Biens = [new BienRechercheResume
+            {
+                CodePostal = region == "brussels" ? "1000" : region == "flanders" ? "3600" : "4000",
+                Region = region,
+                Peb = "D",
+                ConsommationEnergie = (decimal)consumption,
+            }]
+        });
+
+        Assert.AreEqual(expectedRating, response.Biens.Single().Peb);
     }
 
     [TestMethod]

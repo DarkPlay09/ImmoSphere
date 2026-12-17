@@ -13,6 +13,7 @@ interface CharacteristicItem {
   readonly valueKey?: string;
   readonly valueParams?: Readonly<Record<string, string | number>>;
   readonly pebRating?: string;
+  readonly pebPrefix?: 'PEB' | 'EPC';
 }
 
 interface CharacteristicGroup {
@@ -115,7 +116,11 @@ export class PropertyCharacteristicsComponent {
             'propertyDetail.values.energyConsumption',
           ),
           this.text('propertyDetail.characteristics.labels.pebNumber', characteristics.numeroPeb),
-          this.peb('propertyDetail.characteristics.labels.energyClass', property.peb),
+          this.peb(
+            'propertyDetail.characteristics.labels.energyClass',
+            property.peb,
+            property.region === 'flanders' ? 'EPC' : 'PEB',
+          ),
           this.boolean('propertyDetail.characteristics.equipment.cellar', equipment.cave),
           this.boolean('propertyDetail.characteristics.equipment.attic', equipment.grenier),
           this.boolean('propertyDetail.characteristics.equipment.pool', equipment.piscine),
@@ -160,13 +165,18 @@ export class PropertyCharacteristicsComponent {
     return value ? { labelKey, valueKey: 'propertyDetail.values.yes' } : null;
   }
 
-  private peb(labelKey: string, value: string |null | undefined): CharacteristicItem | null {
+  private peb(
+    labelKey: string,
+    value: string | null | undefined,
+    prefix: 'PEB' | 'EPC',
+  ): CharacteristicItem | null {
     const rating = parsePebRating(value);
 
     if (rating) {
       return {
         labelKey,
         pebRating: rating,
+        pebPrefix: prefix,
       }
     }
 

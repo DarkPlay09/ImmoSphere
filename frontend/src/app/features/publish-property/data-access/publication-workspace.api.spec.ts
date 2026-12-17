@@ -52,6 +52,38 @@ describe('PublicationWorkspaceApi', () => {
     expect(workspace.hasChanges(local.id)).toBe(false);
   });
 
+  it('propage immédiatement la région de la nouvelle adresse au reste du parcours', async () => {
+    const local = await firstValueFrom(workspace.createDraft({ typeBienId: 1, typeTransactionId: 2 }));
+    const address = {
+      identifiantBest: 'best/address/antwerpen',
+      rue: 'Meir',
+      numero: '1',
+      boite: null,
+      codePostal: '2000',
+      localite: 'Antwerpen',
+      commune: 'Antwerpen',
+      region: 'flanders' as const,
+      coordonnees: { latitude: 51.2194, longitude: 4.4025 },
+    };
+    workspace.stageFields(local.id, {
+      rue: address.rue,
+      numero: address.numero,
+      codePostal: address.codePostal,
+      localite: address.localite,
+      typeBienId: 1,
+      typeTransactionId: 2,
+    });
+    workspace.rememberAddress(local.id, address);
+    await firstValueFrom(workspace.enregistrerAdresse(local.id, address.identifiantBest, 'fr'));
+
+    expect(await firstValueFrom(workspace.getDraft(local.id))).toMatchObject({
+      codePostal: '2000',
+      localite: 'Antwerpen',
+      region: 'flanders',
+    });
+    http.expectNone(() => true);
+  });
+
   it('diffère la suppression d’une photo jusqu’à l’enregistrement', async () => {
     await firstValueFrom(workspace.deletePhoto(42, 17));
     http.expectNone(() => true);

@@ -497,18 +497,27 @@
 }
 
 .peb-option {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 2px;
   min-height: 48px;
   border: 2px solid transparent;
   border-radius: 6px;
   background: #fff;
-  color: #4b4149;
+  color: var(--peb-color, #4b4149);
   font-weight: 700;
-  cursor: pointer;
 }
 
-.peb-option:focus-visible {
-  outline: 3px solid rgba(108, 45, 107, 0.24);
-  outline-offset: 2px;
+.peb-option strong {
+  font-size: 13px;
+}
+
+.peb-option small {
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .peb-option--aplusplus,
@@ -538,6 +547,22 @@
   background: #8cc84b;
   color: #15200e;
   box-shadow: 0 3px 8px rgba(82, 20, 83, 0.12);
+}
+
+.peb-address-required {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f6f2f8;
+  color: #615661;
+}
+
+.peb-address-required p {
+  margin: 0;
+  font-size: 13px;
 }
 
 .peb-fields {

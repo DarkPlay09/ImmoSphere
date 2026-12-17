@@ -66,7 +66,13 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
       const local = this.drafts.get(id);
       const serverId = this.serverId(id);
       if (serverId === LOCAL_DRAFT_ID && local?.fields) {
-        return of({ ...local.fields, id, statutPublication: 'Brouillon', identifiantAdresseBest: local.address?.id });
+        return of({
+          ...local.fields,
+          id,
+          statutPublication: 'Brouillon',
+          identifiantAdresseBest: local.address?.id,
+          region: local.address?.value.region,
+        });
       }
       return super.getDraft(serverId).pipe(map((draft) => {
         const fields = local?.fields;
@@ -75,6 +81,7 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
         const peb = local?.media.find((change) => change.kind === 'peb');
         return {
           ...draft, ...fields, id,
+          region: local?.address?.value.region ?? draft.region,
           cheminPeb: peb?.kind === 'peb' ? peb.file.name : draft.cheminPeb,
           identifiantAdresseBest: local?.address?.id ?? (adresseModifiee ? null : draft.identifiantAdresseBest),
         };
