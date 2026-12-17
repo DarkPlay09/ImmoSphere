@@ -88,7 +88,7 @@ export interface CaracteristiquesBienResponseDto {
   nombreSallesDeBain: number;
   nombreToilettes: number;
 
-  consommationEnergie: number;
+  consommationEnergie: number | null;
   numeroPeb: string;
 
   etat: string;

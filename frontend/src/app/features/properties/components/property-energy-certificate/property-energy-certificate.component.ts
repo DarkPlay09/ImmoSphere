@@ -62,14 +62,14 @@ export class PropertyEnergyCertificateComponent {
 
   readonly consumptionStep = computed(() => {
     const consumption = this.consumption();
-    return Number.isFinite(consumption)
+    return typeof consumption === 'number' && Number.isFinite(consumption)
       ? findPebStep(this.region(), consumption)
       : undefined;
   });
 
   readonly hasConsumption = computed(() => {
     const consumption = this.consumption();
-    if (!Number.isFinite(consumption)) {
+    if (typeof consumption !== 'number' || !Number.isFinite(consumption)) {
       return false;
     }
     return consumption !== 0
@@ -80,6 +80,12 @@ export class PropertyEnergyCertificateComponent {
     this.hasConsumption()
       ? this.consumptionStep()?.rating ?? this.storedRating()
       : this.storedRating());
+
+  readonly hasPebInformation = computed(() =>
+    Boolean(this.rating())
+      || this.hasConsumption()
+      || this.certificateNumber().length > 0
+      || Boolean(this.property().documentPeb));
 
   // ==========================================
   // VALIDATION GÉOGRAPHIQUE
@@ -102,6 +108,9 @@ export class PropertyEnergyCertificateComponent {
     }
 
     const consumption = this.consumption();
+    if (typeof consumption !== 'number') {
+      return null;
+    }
 
     const step = this.consumptionStep();
 

@@ -250,7 +250,7 @@ export class PropertySummaryComponent {
       labelKey: 'propertyDetail.summary.facts.peb',
       pebRating: peb,
       pebPrefix: property.region === 'flanders' ? 'EPC' : 'PEB',
-      ...(consumption > 0
+      ...(typeof consumption === 'number' && consumption > 0
         ? {
             valueKey: 'propertyDetail.values.energyConsumption',
             valueParams: { value: consumption },

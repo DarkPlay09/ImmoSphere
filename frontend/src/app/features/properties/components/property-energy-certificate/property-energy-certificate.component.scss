@@ -266,6 +266,16 @@
     line-height: 18px;
   }
 
+  &__unavailable {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #f5f2f9;
+    color: #6b6269;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
   &__document {
     display: flex;
     align-items: center;

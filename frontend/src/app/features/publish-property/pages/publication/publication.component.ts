@@ -171,7 +171,7 @@ export class PublicationComponent implements OnInit {
       return 'publishProperty.progress.property';
     }
     if (field.startsWith('adresse.')) return 'publishProperty.progress.location';
-    if (field === 'surface') return 'publishProperty.progress.features';
+    if (field === 'surface' || field === 'typeChauffage') return 'publishProperty.progress.features';
     if (field === 'titre' || field === 'description' || field === 'photos') {
       return 'publishProperty.progress.presentation';
     }

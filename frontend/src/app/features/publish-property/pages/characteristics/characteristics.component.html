@@ -343,7 +343,12 @@
             </label>
 
             <label class="field">
-              <span>{{ 'publishProperty.featuresStep.condition.heating' | translate }}</span>
+              <span>
+                {{ 'publishProperty.featuresStep.condition.heating' | translate }}
+                @if (isHeatingRequired()) {
+                  *
+                }
+              </span>
               <span class="field__control ui-select">
                 <select formControlName="typeChauffageId">
                   <option [ngValue]="null">
@@ -356,6 +361,11 @@
 
                 <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
               </span>
+              @if (hasError('typeChauffageId', 'required')) {
+                <small class="field__error">{{
+                  'publishProperty.featuresStep.errors.heatingRequired' | translate
+                }}</small>
+              }
             </label>
           </div>
         </section>

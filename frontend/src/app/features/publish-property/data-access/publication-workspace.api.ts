@@ -65,9 +65,12 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
     return this.whenRestored<PropertyDraftDetail>(() => {
       const local = this.drafts.get(id);
       const serverId = this.serverId(id);
+      const peb = local?.media.find((change) => change.kind === 'peb');
+      const pebFileName = peb?.kind === 'peb' ? peb.file.name : undefined;
       if (serverId === LOCAL_DRAFT_ID && local?.fields) {
         return of({
           ...local.fields,
+          cheminPeb: pebFileName,
           id,
           statutPublication: 'Brouillon',
           identifiantAdresseBest: local.address?.id,
@@ -78,11 +81,10 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
         const fields = local?.fields;
         const adresseModifiee = (['rue', 'numero', 'boite', 'codePostal', 'localite'] as const)
           .some((key) => fields?.[key] !== undefined && draft[key] !== fields[key]);
-        const peb = local?.media.find((change) => change.kind === 'peb');
         return {
           ...draft, ...fields, id,
           region: local?.address?.value.region ?? draft.region,
-          cheminPeb: peb?.kind === 'peb' ? peb.file.name : draft.cheminPeb,
+          cheminPeb: pebFileName ?? draft.cheminPeb,
           identifiantAdresseBest: local?.address?.id ?? (adresseModifiee ? null : draft.identifiantAdresseBest),
         };
       }));
@@ -297,6 +299,10 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
       return forkJoin({ draft: this.getDraft(id), photos: this.getPhotos(id) }).pipe(map(({ draft, photos }) => {
         const user = this.session.user();
         const phone = this.stagedPhone(id) ?? user?.phoneNumber;
+        const pebMentionne = draft.consommationEnergie != null
+          || Boolean(draft.numeroPeb?.trim())
+          || Boolean(draft.cheminPeb?.trim())
+          || draft.pebBienId != null;
         const checks: [string, boolean][] = [
           ['typeBien', draft.typeBienId > 0],
           ['typeTransaction', draft.typeTransactionId > 0],
@@ -308,6 +314,7 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
           ['adresse.localite', Boolean(draft.localite?.trim())],
           ['prix', (draft.prix ?? 0) > 0],
           ['surface', Math.max(draft.surfaceHabitable ?? 0, draft.surfaceTerrain ?? 0) > 0],
+          ['typeChauffage', !pebMentionne || Boolean(draft.typeChauffageId)],
           ['contact.moyen', Boolean(user?.email?.trim() || phone?.trim())],
           ['photos', photos.length > 0],
         ];

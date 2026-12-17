@@ -319,8 +319,8 @@
         "file": "Zertifikat anhängen",
         "filePlaceholder": "PDF-Zertifikat auswählen",
         "fileHint": "PDF-Datei bis 10 MB",
-        "legalTitle": "Rechtlicher Hinweis:",
-        "legalText": "Tragen Sie die Angaben Ihres Energieausweises ein. Energiekennwert und eindeutiger Code sind für die Veröffentlichung erforderlich."
+        "legalTitle": "Veröffentlichung:",
+        "legalText": "Wenn Sie den Energieverbrauch, eine Zertifikatsnummer oder eine Zertifikatsdatei angeben, wählen Sie für die Veröffentlichung auch die Heizungsart aus."
       },
       "documents": {
         "title": "Zusätzliche Dokumente",
@@ -345,6 +345,7 @@
         "positiveSurface": "Geben Sie eine Fläche größer als null ein.",
         "year": "Geben Sie ein gültiges Baujahr ein.",
         "consumption": "Geben Sie einen gültigen Energieverbrauch ein.",
+        "heatingRequired": "Die Heizungsart ist erforderlich, wenn ein Energieausweis angegeben wird.",
         "pebFormat": "Der Energieausweis muss eine PDF-Datei sein.",
         "pebSize": "Der Energieausweis darf nicht größer als 10 MB sein.",
         "negativeSurface": "Die Fläche darf nicht negativ sein.",
@@ -468,6 +469,7 @@
           },
           "prix": "Angebotspreis",
           "surface": "Wohn- oder Grundstücksfläche",
+          "typeChauffage": "Heizungsart (erforderlich, wenn ein Energieausweis angegeben wird)",
           "contact": {
             "email": "Kontakt-E-Mail",
             "telephone": "Kontakttelefonnummer",
@@ -1032,6 +1034,7 @@
       "ratingLabel": "Energieklasse {{rating}}",
       "specificConsumption": "Spezifischer Energieverbrauch",
       "consumptionUnavailable": "Genauer Energieverbrauch nicht angegeben.",
+      "unavailable": "Für diese Immobilie wurden keine Energieausweisdaten angegeben.",
       "documentLabel": "Energiezertifikat",
       "downloadDocument": "Zertifikat herunterladen",
       "documentUnavailable": "Kein Energiezertifikat verfügbar"
@@ -1083,6 +1086,7 @@
     "values": {
       "area": "{{value}} m²",
       "energyConsumption": "{{value}} kWh/m²/Jahr",
+      "notProvided": "Nicht angegeben",
       "yes": "Ja",
       "no": "Nein"
     },

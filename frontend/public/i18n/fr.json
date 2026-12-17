@@ -323,8 +323,8 @@
         "file": "Joindre le certificat",
         "filePlaceholder": "Sélectionner un certificat PDF",
         "fileHint": "Fichier PDF de 10 Mo maximum",
-        "legalTitle": "Rappel légal :",
-        "legalText": "Renseignez les informations figurant sur votre certificat énergétique. L'indice énergétique et le code unique sont requis lors de la publication."
+        "legalTitle": "Publication :",
+        "legalText": "Si vous renseignez une consommation, un numéro de certificat ou un fichier PEB, indiquez aussi le type de chauffage pour publier l’annonce."
       },
       "documents": {
         "title": "Documents additionnels",
@@ -349,6 +349,7 @@
         "positiveSurface": "Saisissez une surface supérieure à zéro.",
         "year": "Saisissez une année de construction valide.",
         "consumption": "Saisissez une consommation énergétique valide.",
+        "heatingRequired": "Le type de chauffage est obligatoire lorsqu’un PEB est renseigné.",
         "pebFormat": "Le certificat PEB doit être un fichier PDF.",
         "pebSize": "Le certificat PEB ne peut pas dépasser 10 Mo.",
         "negativeSurface": "La surface ne peut pas être négative.",
@@ -472,6 +473,7 @@
           },
           "prix": "Prix demandé",
           "surface": "Surface habitable ou surface du terrain",
+          "typeChauffage": "Type de chauffage (requis lorsqu’un PEB est renseigné)",
           "contact": {
             "email": "Adresse e-mail du contact",
             "telephone": "Numéro de téléphone du contact",
@@ -1036,6 +1038,7 @@
       "ratingLabel": "Classe énergétique {{rating}}",
       "specificConsumption": "Consommation spécifique",
       "consumptionUnavailable": "Consommation énergétique exacte non renseignée.",
+      "unavailable": "Le PEB n’est pas renseigné pour ce bien.",
       "documentLabel": "Certificat PEB",
       "downloadDocument": "Télécharger le certificat",
       "documentUnavailable": "Aucun certificat PEB disponible"
@@ -1087,6 +1090,7 @@
     "values": {
       "area": "{{value}} m²",
       "energyConsumption": "{{value}} kWh/m²/an",
+      "notProvided": "Non renseigné",
       "yes": "Oui",
       "no": "Non"
     },

@@ -88,8 +88,9 @@ describe('PropertyEnergyCertificateComponent', () => {
       caracteristiques: {
         ...PROPERTY.caracteristiques,
         numeroPeb: '',
-        consommationEnergie: 0,
+        consommationEnergie: null,
       },
+      peb: '',
     });
     fixture.detectChanges();
 
@@ -97,6 +98,9 @@ describe('PropertyEnergyCertificateComponent', () => {
 
     expect(element.querySelector('.energy-certificate__header p')).toBeNull();
     expect(element.querySelector('.energy-certificate__metrics')).toBeNull();
+    expect(element.querySelector('.energy-certificate__scale')).toBeNull();
+    expect(element.querySelector('app-peb-badge')).toBeNull();
+    expect(element.querySelector('.energy-certificate__unavailable')).not.toBeNull();
     expect(element.querySelector('.energy-certificate__document-unavailable')).not.toBeNull();
   });
 

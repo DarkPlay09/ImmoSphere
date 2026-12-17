@@ -36,6 +36,7 @@ describe('CharacteristicsComponent', () => {
     pebBienId: 4,
     consommationEnergie: 142,
     numeroPeb: '20260315-004812',
+    typeChauffageId: 3,
   };
 
   const publishApi = {
@@ -130,6 +131,37 @@ describe('CharacteristicsComponent', () => {
     expect(component.pebRegion()).toBeNull();
     expect(fixture.nativeElement.querySelector('.peb-options')).toBeNull();
     expect(fixture.nativeElement.querySelector('.peb-address-required')).not.toBeNull();
+  });
+
+  it('ne rend le chauffage obligatoire que lorsqu’un PEB est renseigné', () => {
+    component.form.patchValue({
+      consommationEnergie: null,
+      numeroPeb: '',
+      pebBienId: null,
+      typeChauffageId: null,
+    });
+
+    expect(component.isHeatingRequired()).toBe(false);
+    expect(component.form.controls.typeChauffageId.valid).toBe(true);
+
+    component.form.controls.consommationEnergie.setValue(142);
+
+    expect(component.isHeatingRequired()).toBe(true);
+    expect(component.form.controls.typeChauffageId.hasError('required')).toBe(true);
+
+    component.form.controls.typeChauffageId.setValue(3);
+    expect(component.form.controls.typeChauffageId.valid).toBe(true);
+  });
+
+  it('permet d’enregistrer un brouillon avec PEB même si le chauffage manque encore', () => {
+    component.form.patchValue({ consommationEnergie: 142, typeChauffageId: null });
+
+    component.saveDraft();
+
+    expect(publishApi.updateDraft).toHaveBeenCalledWith(
+      42,
+      expect.objectContaining({ consommationEnergie: 142, typeChauffageId: null }),
+    );
   });
 
   it('incrémente et décrémente les compteurs sans passer sous zéro', () => {

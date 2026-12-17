@@ -144,10 +144,10 @@ export class PropertyCharacteristicsComponent {
 
   private positiveNumber(
     labelKey: string,
-    value: number,
+    value: number | null,
     valueKey?: string,
   ): CharacteristicItem | null {
-    return value > 0
+    return value !== null && value > 0
       ? {
           labelKey,
           value: valueKey ? undefined : String(value),
@@ -169,7 +169,7 @@ export class PropertyCharacteristicsComponent {
     labelKey: string,
     value: string | null | undefined,
     prefix: 'PEB' | 'EPC',
-  ): CharacteristicItem | null {
+  ): CharacteristicItem {
     const rating = parsePebRating(value);
 
     if (rating) {
@@ -180,6 +180,9 @@ export class PropertyCharacteristicsComponent {
       }
     }
 
-    return this.text(labelKey, value);
+    return this.text(labelKey, value) ?? {
+      labelKey,
+      valueKey: 'propertyDetail.values.notProvided',
+    };
   }
 }

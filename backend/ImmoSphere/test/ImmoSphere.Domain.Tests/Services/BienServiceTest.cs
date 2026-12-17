@@ -208,6 +208,58 @@ public sealed class BienServiceTest
     }
 
     [TestMethod]
+    public async Task DraftWithoutPebShouldNotRequireHeatingType()
+    {
+        var repository = new StubBienRepository(new Bien())
+        {
+            CompletenessData = CompleteDraftData()
+        };
+
+        ResultatCompletudeBrouillon? result = await new BienService(repository)
+            .GetDraftCompletenessAsync("identity-user-42", 12, CancellationToken.None);
+
+        Assert.IsNotNull(result);
+        Assert.IsTrue(result.EstComplet);
+        CollectionAssert.DoesNotContain(
+            result.ChampsManquants.ToList(),
+            ChampsCompletudeBrouillon.TypeChauffage);
+    }
+
+    [TestMethod]
+    public async Task DraftWithPebShouldRequireHeatingType()
+    {
+        DonneesCompletudeBrouillon complete = CompleteDraftData();
+        var repository = new StubBienRepository(new Bien())
+        {
+            CompletenessData = new DonneesCompletudeBrouillon
+            {
+                TypeBienId = complete.TypeBienId,
+                TypeTransactionId = complete.TypeTransactionId,
+                Titre = complete.Titre,
+                Description = complete.Description,
+                Rue = complete.Rue,
+                Numero = complete.Numero,
+                CodePostal = complete.CodePostal,
+                Localite = complete.Localite,
+                Prix = complete.Prix,
+                SurfaceHabitable = complete.SurfaceHabitable,
+                ConsommationEnergie = 142m,
+                EmailAnnonceur = complete.EmailAnnonceur,
+                NombrePhotos = complete.NombrePhotos
+            }
+        };
+
+        ResultatCompletudeBrouillon? result = await new BienService(repository)
+            .GetDraftCompletenessAsync("identity-user-42", 12, CancellationToken.None);
+
+        Assert.IsNotNull(result);
+        Assert.IsFalse(result.EstComplet);
+        CollectionAssert.Contains(
+            result.ChampsManquants.ToList(),
+            ChampsCompletudeBrouillon.TypeChauffage);
+    }
+
+    [TestMethod]
     public async Task CreateDraftShouldRejectWhenParticularFreeQuotaOfTwoIsReached()
     {
         var repository = new StubBienRepository(new Bien())

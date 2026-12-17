@@ -319,8 +319,8 @@
         "file": "Attach the certificate",
         "filePlaceholder": "Select a PDF certificate",
         "fileHint": "PDF file up to 10 MB",
-        "legalTitle": "Legal reminder:",
-        "legalText": "Enter the information shown on your energy certificate. The energy rating and unique code are required for publication."
+        "legalTitle": "Publication:",
+        "legalText": "If you provide energy consumption, a certificate number or a certificate file, select the heating type to publish the listing."
       },
       "documents": {
         "title": "Additional documents",
@@ -345,6 +345,7 @@
         "positiveSurface": "Enter an area greater than zero.",
         "year": "Enter a valid year of construction.",
         "consumption": "Enter a valid energy consumption.",
+        "heatingRequired": "The heating type is required when an energy certificate is provided.",
         "pebFormat": "The EPC certificate must be a PDF file.",
         "pebSize": "The EPC certificate cannot exceed 10 MB.",
         "negativeSurface": "The area cannot be negative.",
@@ -468,6 +469,7 @@
           },
           "prix": "Asking price",
           "surface": "Living or land surface",
+          "typeChauffage": "Heating type (required when an energy certificate is provided)",
           "contact": {
             "email": "Contact email",
             "telephone": "Contact phone number",
@@ -1032,6 +1034,7 @@
       "ratingLabel": "Energy rating {{rating}}",
       "specificConsumption": "Specific energy consumption",
       "consumptionUnavailable": "Exact energy consumption not specified.",
+      "unavailable": "No energy certificate information has been provided for this property.",
       "documentLabel": "Energy certificate",
       "downloadDocument": "Download certificate",
       "documentUnavailable": "No energy certificate available"
@@ -1083,6 +1086,7 @@
     "values": {
       "area": "{{value}} m²",
       "energyConsumption": "{{value}} kWh/m²/year",
+      "notProvided": "Not provided",
       "yes": "Yes",
       "no": "No"
     },

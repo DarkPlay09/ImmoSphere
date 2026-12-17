@@ -332,6 +332,13 @@ public class BienService : IBienService
             (data.SurfaceHabitable is null or <= 0)
                 && (data.SurfaceTerrain is null or <= 0),
             ChampsCompletudeBrouillon.Surface);
+        bool pebMentionne = data.ConsommationEnergie is not null
+            || !string.IsNullOrWhiteSpace(data.NumeroPeb)
+            || !string.IsNullOrWhiteSpace(data.CheminPeb)
+            || data.PebBienId is not null;
+        AddIf(
+            pebMentionne && data.TypeChauffageId is null,
+            ChampsCompletudeBrouillon.TypeChauffage);
         bool emailValide = !string.IsNullOrWhiteSpace(data.EmailAnnonceur)
             && new EmailAddressAttribute().IsValid(data.EmailAnnonceur);
         bool telephoneValide = !string.IsNullOrWhiteSpace(data.TelephoneAnnonceur)

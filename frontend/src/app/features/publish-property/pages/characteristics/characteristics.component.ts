@@ -20,7 +20,7 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { finalize, forkJoin, map, of, switchMap } from 'rxjs';
+import { finalize, forkJoin, map, merge, of, switchMap } from 'rxjs';
 
 import { PropertySearchOptionsService } from '../../../../shared/properties/data-access/property-search-options.service';
 import { PropertySearchOption } from '../../../../shared/properties/models/property-search-options.model';
@@ -176,6 +176,12 @@ export class CharacteristicsComponent implements OnInit {
     this.form.controls.consommationEnergie.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.synchronizePebSelection());
+    merge(
+      this.form.controls.consommationEnergie.valueChanges,
+      this.form.controls.numeroPeb.valueChanges,
+    )
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.synchronizeHeatingRequirement());
     this.form.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       if (this.workspace && this.form.dirty && this.draftId !== null) {
         this.workspace.stageFields(this.draftId, this.form.getRawValue());
@@ -250,6 +256,7 @@ export class CharacteristicsComponent implements OnInit {
             numeroPeb: draft.numeroPeb ?? '',
           });
           this.synchronizePebSelection();
+          this.synchronizeHeatingRequirement();
         },
         error: () => this.loadError.set(true),
       });
@@ -258,6 +265,10 @@ export class CharacteristicsComponent implements OnInit {
   hasError(controlName: keyof typeof this.form.controls, error: string): boolean {
     const control = this.form.controls[controlName];
     return control.touched && control.hasError(error);
+  }
+
+  isHeatingRequired(): boolean {
+    return this.form.controls.typeChauffageId.hasValidator(Validators.required);
   }
 
   adjustCounter(controlName: CounterKey, delta: number): void {
@@ -285,6 +296,7 @@ export class CharacteristicsComponent implements OnInit {
 
     if (file === null) {
       this.selectedPebFile.set(null);
+      this.synchronizeHeatingRequirement();
       return;
     }
 
@@ -293,6 +305,7 @@ export class CharacteristicsComponent implements OnInit {
       this.selectedPebFile.set(null);
       this.fileErrorKey.set('publishProperty.featuresStep.errors.pebFormat');
       input.value = '';
+      this.synchronizeHeatingRequirement();
       return;
     }
 
@@ -300,10 +313,12 @@ export class CharacteristicsComponent implements OnInit {
       this.selectedPebFile.set(null);
       this.fileErrorKey.set('publishProperty.featuresStep.errors.pebSize');
       input.value = '';
+      this.synchronizeHeatingRequirement();
       return;
     }
 
     this.selectedPebFile.set(file);
+    this.synchronizeHeatingRequirement();
     if (this.draftId !== null) this.workspace?.uploadPeb(this.draftId, file).subscribe();
     this.resetSaveState();
   }
@@ -382,7 +397,7 @@ export class CharacteristicsComponent implements OnInit {
     const id = this.draftId;
 
     this.form.markAllAsTouched();
-    if (this.form.invalid) {
+    if (this.hasBlockingFormErrors()) {
       this.revealInvalidFields();
       return;
     }
@@ -466,6 +481,34 @@ export class CharacteristicsComponent implements OnInit {
     if (this.form.controls.pebBienId.value !== pebId) {
       this.form.controls.pebBienId.setValue(pebId, { emitEvent: false });
     }
+  }
+
+  private synchronizeHeatingRequirement(): void {
+    const values = this.form.getRawValue();
+    const pebMentionne = values.consommationEnergie !== null
+      || Boolean(values.numeroPeb?.trim())
+      || this.selectedPebFile() !== null
+      || this.existingPebFileName() !== null;
+    const control = this.form.controls.typeChauffageId;
+
+    if (pebMentionne) {
+      control.addValidators(Validators.required);
+    } else {
+      control.removeValidators(Validators.required);
+    }
+    control.updateValueAndValidity({ emitEvent: false });
+  }
+
+  private hasBlockingFormErrors(): boolean {
+    return Object.entries(this.form.controls).some(([controlName, control]) => {
+      if (!control.invalid) {
+        return false;
+      }
+
+      const errors = Object.keys(control.errors ?? {});
+      return controlName !== 'typeChauffageId'
+        || errors.some((error) => error !== 'required');
+    });
   }
 
   private toUpdateRequest(draft: PropertyDraftDetail): UpdatePropertyDraftRequest {

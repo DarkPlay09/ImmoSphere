@@ -10,7 +10,7 @@ public class Bien
     public int CodePostal { get; set; }
     public string Localite { get; set; }
     public int AnneeConstruction { get; set; }
-    public double ConsEnergie { get; set; }
+    public double? ConsEnergie { get; set; }
     public string NumPeb { get; set; }
     public string? CheminPeb { get; set; }
     public double Prix { get; set; }

@@ -319,8 +319,8 @@
         "file": "Certificaat toevoegen",
         "filePlaceholder": "Selecteer een PDF-certificaat",
         "fileHint": "PDF-bestand van maximaal 10 MB",
-        "legalTitle": "Wettelijke herinnering:",
-        "legalText": "Vul de gegevens van uw energiecertificaat in. De energie-index en unieke code zijn vereist bij publicatie."
+        "legalTitle": "Publicatie:",
+        "legalText": "Als u het energieverbruik, een certificaatnummer of een EPC-bestand opgeeft, selecteer dan ook het verwarmingstype om de advertentie te publiceren."
       },
       "documents": {
         "title": "Aanvullende documenten",
@@ -345,6 +345,7 @@
         "positiveSurface": "Vul een oppervlakte groter dan nul in.",
         "year": "Vul een geldig bouwjaar in.",
         "consumption": "Vul een geldig energieverbruik in.",
+        "heatingRequired": "Het verwarmingstype is verplicht wanneer een energiecertificaat is ingevuld.",
         "pebFormat": "Het EPC-certificaat moet een PDF-bestand zijn.",
         "pebSize": "Het EPC-certificaat mag niet groter zijn dan 10 MB.",
         "negativeSurface": "De oppervlakte kan niet negatief zijn.",
@@ -468,6 +469,7 @@
           },
           "prix": "Vraagprijs",
           "surface": "Woon- of terreinoppervlakte",
+          "typeChauffage": "Verwarmingstype (verplicht wanneer een energiecertificaat is ingevuld)",
           "contact": {
             "email": "Contact-e-mail",
             "telephone": "Telefoonnummer contactpersoon",
@@ -1032,6 +1034,7 @@
       "ratingLabel": "Energieklasse {{rating}}",
       "specificConsumption": "Specifiek energieverbruik",
       "consumptionUnavailable": "Exact energieverbruik niet opgegeven.",
+      "unavailable": "Voor deze woning zijn geen energiecertificaatgegevens opgegeven.",
       "documentLabel": "Energiecertificaat",
       "downloadDocument": "Certificaat downloaden",
       "documentUnavailable": "Geen energiecertificaat beschikbaar"
@@ -1083,6 +1086,7 @@
     "values": {
       "area": "{{value}} m²",
       "energyConsumption": "{{value}} kWh/m²/jaar",
+      "notProvided": "Niet opgegeven",
       "yes": "Ja",
       "no": "Nee"
     },

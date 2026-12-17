@@ -171,6 +171,38 @@ describe('PublicationWorkspaceApi', () => {
     expect(await saving).toBe(42);
   });
 
+  it('exige le chauffage uniquement lorsqu’un PEB est renseigné localement', async () => {
+    const local = await firstValueFrom(workspace.createDraft({ typeBienId: 1, typeTransactionId: 2 }));
+    workspace.stageFields(local.id, {
+      titre: 'Maison',
+      description: 'Maison lumineuse avec un grand jardin.',
+      rue: 'Rue de Fer',
+      numero: '8',
+      codePostal: '5000',
+      localite: 'Namur',
+      prix: 250000,
+      surfaceHabitable: 120,
+      consommationEnergie: 180,
+      typeChauffageId: null,
+    });
+
+    const avecPeb = await firstValueFrom(workspace.getCompleteness(local.id));
+    expect(avecPeb.champsManquants).toContain('typeChauffage');
+
+    workspace.stageFields(local.id, { consommationEnergie: null });
+    const sansPeb = await firstValueFrom(workspace.getCompleteness(local.id));
+    expect(sansPeb.champsManquants).not.toContain('typeChauffage');
+
+    await firstValueFrom(workspace.uploadPeb(local.id, new File(['%PDF'], 'certificat.pdf')));
+    const avecDocument = await firstValueFrom(workspace.getCompleteness(local.id));
+    expect(avecDocument.champsManquants).toContain('typeChauffage');
+
+    workspace.stageFields(local.id, { consommationEnergie: 180, typeChauffageId: 3 });
+    const avecChauffage = await firstValueFrom(workspace.getCompleteness(local.id));
+    expect(avecChauffage.champsManquants).not.toContain('typeChauffage');
+    http.expectNone(() => true);
+  });
+
   it('protège la sortie du parcours et autorise la navigation entre les étapes', async () => {
     workspace.stageFields(42, { titre: 'Maison' });
     const route = { paramMap: convertToParamMap({ id: 42 }), queryParamMap: convertToParamMap({}) } as ActivatedRouteSnapshot;

@@ -23,7 +23,7 @@ public sealed class CaracteristiquesBienResponseDto
 
     public int NombreToilettes { get; init; }
 
-    public double ConsommationEnergie { get; init; }
+    public double? ConsommationEnergie { get; init; }
 
     public string NumeroPeb { get; init; } = string.Empty;
 

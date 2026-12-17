@@ -29,7 +29,9 @@ public static class BienMapper
         // ==========================================
 
         result.AnneeConstruction = entity.AnneeConstr ?? 0;
-        result.ConsEnergie = (double)(entity.ConsEnergie ?? 0);
+        result.ConsEnergie = entity.ConsEnergie is decimal consommationEnergie
+            ? (double)consommationEnergie
+            : null;
         result.NumPeb = entity.NumPeb ?? string.Empty;
         result.CheminPeb = entity.CheminPeb;
         result.Prix = (double)(entity.Prix ?? 0);

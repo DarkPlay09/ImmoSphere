@@ -516,6 +516,11 @@ public partial class BienRepository : IBienRepository
                 Prix = b.Prix,
                 SurfaceHabitable = b.SurfaceHab,
                 SurfaceTerrain = b.SurfaceTerrain,
+                ConsommationEnergie = b.ConsEnergie,
+                NumeroPeb = b.NumPeb,
+                CheminPeb = b.CheminPeb,
+                PebBienId = b.PebBienId,
+                TypeChauffageId = b.TypeChauffageId,
                 EmailAnnonceur = b.Annonceur.IdentityUser.Email,
                 TelephoneAnnonceur = b.Annonceur.Telephone,
                 NombrePhotos = b.Images.Count
@@ -547,6 +552,11 @@ public partial class BienRepository : IBienRepository
                 Prix = b.Prix,
                 SurfaceHabitable = b.SurfaceHab,
                 SurfaceTerrain = b.SurfaceTerrain,
+                ConsommationEnergie = b.ConsEnergie,
+                NumeroPeb = b.NumPeb,
+                CheminPeb = b.CheminPeb,
+                PebBienId = b.PebBienId,
+                TypeChauffageId = b.TypeChauffageId,
                 EmailAnnonceur = b.Annonceur.IdentityUser.Email,
                 TelephoneAnnonceur = b.Annonceur.Telephone,
                 NombrePhotos = b.Images.Count

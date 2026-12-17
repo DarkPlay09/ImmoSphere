@@ -15,14 +15,20 @@
       }
     </div>
 
-    <app-peb-badge
-      [rating]="rating() ?? property().peb"
-      [prefix]="region() === 'flanders' ? 'EPC' : 'PEB'"
-      size="certificate"
-    />
+    @if (rating()) {
+      <app-peb-badge
+        [rating]="rating()!"
+        [prefix]="region() === 'flanders' ? 'EPC' : 'PEB'"
+        size="certificate"
+      />
+    }
   </header>
 
-  @if (canDisplayScale()) {
+  @if (!hasPebInformation()) {
+    <p class="energy-certificate__unavailable">
+      {{ 'propertyDetail.energyCertificate.unavailable' | translate }}
+    </p>
+  } @else if (canDisplayScale() && rating()) {
     <div
       class="energy-certificate__scale-container"
       [class.energy-certificate__scale-container--marked]="
