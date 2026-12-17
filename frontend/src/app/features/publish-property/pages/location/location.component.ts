@@ -88,7 +88,8 @@ export class LocationComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly publishApi = inject(PublishPropertyApiService);
-  private readonly workspace = this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
+  private readonly workspace =
+    this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
   private readonly adresseApi = inject(AdresseApiService);
   private readonly translate = inject(TranslateService);
   private readonly optionsService = inject(PropertySearchOptionsService);
@@ -127,6 +128,11 @@ export class LocationComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
     this.form.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       if (this.workspace && this.form.dirty && this.draftId !== null) {
         this.stageLocalAddress();
@@ -134,16 +140,26 @@ export class LocationComponent implements OnInit {
     });
     this.observerSaisieAdresse();
     this.demandeVerificationAutomatique
-      .pipe(switchMap(() => timer(500)), takeUntilDestroyed(this.destroyRef))
+      .pipe(
+        switchMap(() => timer(500)),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe(() => {
-        if (this.saving() || this.saveSucceeded() || this.confirmationAdresse().statut !== 'repos') return;
+        if (this.saving() || this.saveSucceeded() || this.confirmationAdresse().statut !== 'repos')
+          return;
 
         const demande = this.lireDemandeConfirmation();
         if (demande) this.lancerConfirmation(this.adresseApi.confirmerAdresse(demande));
       });
 
     const { rue, codePostal, numero, boite, localite } = this.form.controls;
-    merge(rue.valueChanges, codePostal.valueChanges, numero.valueChanges, boite.valueChanges, localite.valueChanges)
+    merge(
+      rue.valueChanges,
+      codePostal.valueChanges,
+      numero.valueChanges,
+      boite.valueChanges,
+      localite.valueChanges,
+    )
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
         this.saveSucceeded.set(false);
@@ -219,7 +235,12 @@ export class LocationComponent implements OnInit {
     const nomRue = rue.value?.trim() ?? '';
     const numeroSaisi = numero.value?.trim() ?? '';
     const code = codePostal.value?.trim() ?? '';
-    if (!nomRue || !numeroSaisi || !code || [rue, codePostal, numero, boite].some((champ) => champ.invalid)) {
+    if (
+      !nomRue ||
+      !numeroSaisi ||
+      !code ||
+      [rue, codePostal, numero, boite].some((champ) => champ.invalid)
+    ) {
       return null;
     }
 
@@ -270,7 +291,13 @@ export class LocationComponent implements OnInit {
             this.workspace.rememberAddress(this.draftId, confirmation.adresse);
             if (this.form.dirty) {
               this.stageLocalAddress();
-              this.workspace.enregistrerAdresse(this.draftId, confirmation.adresse.identifiantBest, this.langueAdresse()).subscribe();
+              this.workspace
+                .enregistrerAdresse(
+                  this.draftId,
+                  confirmation.adresse.identifiantBest,
+                  this.langueAdresse(),
+                )
+                .subscribe();
             }
           }
         }
@@ -383,9 +410,10 @@ export class LocationComponent implements OnInit {
       return;
     }
 
-    const adresse = confirmation.statut === 'confirmee' || confirmation.statut === 'enregistree'
-      ? confirmation.adresse
-      : null;
+    const adresse =
+      confirmation.statut === 'confirmee' || confirmation.statut === 'enregistree'
+        ? confirmation.adresse
+        : null;
     const request = this.toUpdateRequest(draft, adresse);
     const langue = this.langueAdresse();
     this.saving.set(true);
@@ -400,20 +428,25 @@ export class LocationComponent implements OnInit {
           this.draft.set({
             ...draft,
             ...request,
-            identifiantAdresseBest: confirmation.statut === 'enregistree' ? confirmation.adresse.identifiantBest : null,
+            identifiantAdresseBest:
+              confirmation.statut === 'enregistree' ? confirmation.adresse.identifiantBest : null,
           });
           return confirmation.statut === 'confirmee'
-            ? this.publishApi.enregistrerAdresse(id, confirmation.adresse.identifiantBest, langue).pipe(
-                catchError(() => {
-                  this.submitError.set('adresse');
-                  return EMPTY;
-                }),
-              )
+            ? this.publishApi
+                .enregistrerAdresse(id, confirmation.adresse.identifiantBest, langue)
+                .pipe(
+                  catchError(() => {
+                    this.submitError.set('adresse');
+                    return EMPTY;
+                  }),
+                )
             : of(null);
         }),
-        switchMap((adresseEnregistree) => this.workspace && !continueAfterSave
-          ? this.workspace.save(id).pipe(map(() => adresseEnregistree))
-          : of(adresseEnregistree)),
+        switchMap((adresseEnregistree) =>
+          this.workspace && !continueAfterSave
+            ? this.workspace.save(id).pipe(map(() => adresseEnregistree))
+            : of(adresseEnregistree),
+        ),
         returnAfterDraftSave(this.router, !continueAfterSave),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {
@@ -427,7 +460,8 @@ export class LocationComponent implements OnInit {
       .subscribe({
         next: (adresseEnregistree) => {
           if (adresseEnregistree) {
-            const { rue, numero, boite, codePostal, localite, identifiantBest } = adresseEnregistree;
+            const { rue, numero, boite, codePostal, localite, identifiantBest } =
+              adresseEnregistree;
             const champsAdresse = {
               rue,
               numero,
@@ -437,7 +471,12 @@ export class LocationComponent implements OnInit {
               provinceId: this.trouverProvinceId(adresseEnregistree.province),
             };
             this.form.patchValue(champsAdresse, { emitEvent: false });
-            this.draft.set({ ...draft, ...request, ...champsAdresse, identifiantAdresseBest: identifiantBest });
+            this.draft.set({
+              ...draft,
+              ...request,
+              ...champsAdresse,
+              identifiantAdresseBest: identifiantBest,
+            });
             this.confirmationAdresse.set({ statut: 'enregistree', adresse: adresseEnregistree });
           }
           this.form.markAsPristine();
@@ -479,12 +518,16 @@ export class LocationComponent implements OnInit {
   private trouverProvinceId(province: string | null | undefined): number | null {
     if (!province) return null;
     const provinceNormalisee = normaliserLibelle(province);
-    return this.provinces().find(
-      (option) => normaliserLibelle(option.libelle) === provinceNormalisee,
-    )?.id ?? null;
+    return (
+      this.provinces().find((option) => normaliserLibelle(option.libelle) === provinceNormalisee)
+        ?.id ?? null
+    );
   }
 
-  private toUpdateRequest(draft: PropertyDraftDetail, adresse: AdresseEnregistree | null): UpdatePropertyDraftRequest {
+  private toUpdateRequest(
+    draft: PropertyDraftDetail,
+    adresse: AdresseEnregistree | null,
+  ): UpdatePropertyDraftRequest {
     const values = this.form.getRawValue();
     const {
       id: _id,

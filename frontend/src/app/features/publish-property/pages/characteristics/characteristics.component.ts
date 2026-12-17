@@ -173,6 +173,11 @@ export class CharacteristicsComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
     this.form.controls.consommationEnergie.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.synchronizePebSelection());

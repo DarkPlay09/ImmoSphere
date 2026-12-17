@@ -128,6 +128,11 @@ export class PresentationComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
     this.form.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       if (this.workspace && this.form.dirty && this.draftId !== null) {
         this.workspace.stageFields(this.draftId, this.form.getRawValue());

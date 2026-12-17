@@ -59,7 +59,8 @@ const PROPERTY_PRESENTATIONS: Record<string, ChoicePresentation> = {
 export class PropertyTypeComponent implements OnInit {
   private readonly optionsService = inject(PropertySearchOptionsService);
   private readonly publishApi = inject(PublishPropertyApiService);
-  private readonly workspace = this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
+  private readonly workspace =
+    this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -87,6 +88,11 @@ export class PropertyTypeComponent implements OnInit {
   readonly saveSucceeded = signal(false);
 
   ngOnInit(): void {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
     this.loadOptions();
   }
 
@@ -101,7 +107,9 @@ export class PropertyTypeComponent implements OnInit {
       .pipe(
         switchMap((options) =>
           draftId === null
-            ? (this.workspace?.resumeLocalDraft() ?? of(null)).pipe(map((draft) => ({ options, draft })))
+            ? (this.workspace?.resumeLocalDraft() ?? of(null)).pipe(
+                map((draft) => ({ options, draft })),
+              )
             : this.publishApi.getDraft(draftId).pipe(map((draft) => ({ options, draft }))),
         ),
         takeUntilDestroyed(this.destroyRef),
@@ -226,9 +234,11 @@ export class PropertyTypeComponent implements OnInit {
 
     saveRequest$
       .pipe(
-        switchMap((id) => this.workspace && !continueAfterSave
-          ? this.workspace.save(id).pipe(map(() => id))
-          : of(id)),
+        switchMap((id) =>
+          this.workspace && !continueAfterSave
+            ? this.workspace.save(id).pipe(map(() => id))
+            : of(id),
+        ),
         returnAfterDraftSave(this.router, !continueAfterSave),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.saving.set(false)),
@@ -273,7 +283,9 @@ export class PropertyTypeComponent implements OnInit {
 
   private readDraftId(): number | null {
     const value = Number(this.route.snapshot.queryParamMap.get('draftId'));
-    return Number.isInteger(value) && (value > 0 || (this.workspace && value === LOCAL_DRAFT_ID)) ? value : null;
+    return Number.isInteger(value) && (value > 0 || (this.workspace && value === LOCAL_DRAFT_ID))
+      ? value
+      : null;
   }
 
   private sortByPresentation(
