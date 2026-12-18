@@ -197,15 +197,18 @@ describe('PropertyFavoriteButtonComponent', () => {
     expect(getButton().classList.contains('favorite-button--large')).toBe(true);
   });
 
-  it('empêche la propagation du clic vers la carte parente', () => {
+  it('empêche la navigation et la propagation du clic', () => {
     const event = new MouseEvent('click', {
       bubbles: true,
+      cancelable: true,
     });
 
     const stopPropagation = vi.spyOn(event, 'stopPropagation');
 
     component.toggleFavorite(event);
 
+    expect(event.defaultPrevented).toBe(true);
     expect(stopPropagation).toHaveBeenCalledTimes(1);
+    expect(storeMock.toggleFavorite).toHaveBeenCalledWith(5);
   });
 });

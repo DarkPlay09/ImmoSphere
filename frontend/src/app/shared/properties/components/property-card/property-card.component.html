@@ -1,8 +1,9 @@
-
-<a
-  class="property-card"
-  [routerLink]="['/properties', property().id]"
->
+<article class="property-card">
+  <a
+    class="property-card__link"
+    [routerLink]="['/properties', property().id]"
+    [attr.aria-label]="property().title"
+  ></a>
 
   <div class="property-card__media">
 
@@ -117,4 +118,4 @@
 
   </div>
 
-</a>
+</article>

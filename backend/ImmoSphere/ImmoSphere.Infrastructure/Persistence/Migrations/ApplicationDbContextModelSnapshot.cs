@@ -1259,6 +1259,10 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("id_bien");
 
+                    b.Property<DateTime?>("DateAjoutUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("date_ajout_utc");
+
                     b.HasKey("UtilisateurId", "BienId");
 
                     b.HasIndex("BienId");
