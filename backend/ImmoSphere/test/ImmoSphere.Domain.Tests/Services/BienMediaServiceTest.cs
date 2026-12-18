@@ -56,6 +56,19 @@ public sealed class BienMediaServiceTest
     }
 
     [TestMethod]
+    public async Task RenameVue360ShouldTrimAndPersistRoomLabel()
+    {
+        var repository = new StubRepository();
+        var service = CreateService(repository, new StubStorage());
+
+        bool result = await service.RenameVue360Async(
+            "identity-user-42", 12, 7, "  Salon principal  ", CancellationToken.None);
+
+        Assert.IsTrue(result);
+        Assert.AreEqual("Salon principal", repository.RenamedViewLabel);
+    }
+
+    [TestMethod]
     public async Task ReplacePebShouldStorePdfAndDeletePreviousFile()
     {
         var repository = new StubRepository { PreviousPebPath = "/uploads/peb/ancien.pdf" };
@@ -160,6 +173,7 @@ public sealed class BienMediaServiceTest
         public int ReplacePebCallCount { get; private set; }
         public string? ReceivedLabel { get; private set; }
         public string? ReceivedAlternativeText { get; private set; }
+        public string? RenamedViewLabel { get; private set; }
 
         public Task<IReadOnlyList<Vue360Brouillon>?> GetVues360Async(string identityUserId, int bienId, CancellationToken cancellationToken) =>
             Task.FromResult(Views);
@@ -174,6 +188,12 @@ public sealed class BienMediaServiceTest
 
         public Task<string?> DeleteVue360Async(string identityUserId, int bienId, int vueId, CancellationToken cancellationToken) =>
             Task.FromResult<string?>(null);
+
+        public Task<bool> RenameVue360Async(string identityUserId, int bienId, int vueId, string label, CancellationToken cancellationToken)
+        {
+            RenamedViewLabel = label;
+            return Task.FromResult(true);
+        }
 
         public Task<bool> ReorderVues360Async(string identityUserId, int bienId, IReadOnlyList<int> vueIds, CancellationToken cancellationToken) =>
             Task.FromResult(true);

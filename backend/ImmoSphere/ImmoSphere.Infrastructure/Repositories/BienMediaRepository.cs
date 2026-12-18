@@ -39,6 +39,23 @@ public sealed class BienMediaRepository : IBienMediaRepository
         return path;
     }
 
+    public async Task<bool> RenameVue360Async(
+        string identityUserId,
+        int bienId,
+        int vueId,
+        string label,
+        CancellationToken cancellationToken)
+    {
+        Vue360Entity? entity = await OwnedVues(identityUserId, bienId)
+            .SingleOrDefaultAsync(v => v.Id == vueId, cancellationToken);
+        if (entity is null) return false;
+
+        entity.Libelle = label;
+        entity.TexteAlternatif = label;
+        await _context.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
     public async Task<bool> ReorderVues360Async(string identityUserId, int bienId, IReadOnlyList<int> vueIds, CancellationToken cancellationToken)
     {
         List<Vue360Entity> vues = await OwnedVues(identityUserId, bienId).ToListAsync(cancellationToken);

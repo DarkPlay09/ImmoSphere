@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
@@ -20,6 +20,8 @@ import { PresentationComponent } from './presentation.component';
 class PropertyVirtualTourStubComponent {
   readonly views = input.required<readonly unknown[]>();
   readonly variant = input<'detail' | 'showcase' | 'editor'>('detail');
+  readonly savingViewOrders = input<ReadonlySet<number>>(new Set<number>());
+  readonly viewRenamed = output<{ ordre: number; libelle: string }>();
 }
 
 describe('PresentationComponent', () => {
@@ -68,6 +70,7 @@ describe('PresentationComponent', () => {
       }),
     ),
     deleteTour: vi.fn(() => of(void 0)),
+    renameTour: vi.fn(() => of(void 0)),
   };
   const router = { navigate: vi.fn(() => Promise.resolve(true)) };
 
@@ -307,6 +310,16 @@ describe('PresentationComponent', () => {
     component.deleteTour(9);
     expect(publishApi.deleteTour).toHaveBeenCalledWith(42, 9);
     expect(component.tours()).toHaveLength(1);
+  });
+
+  it('renomme automatiquement une pièce de la visite 360°', () => {
+    component.renameTour({ ordre: 0, libelle: '  Séjour principal  ' });
+
+    expect(publishApi.renameTour).toHaveBeenCalledWith(42, 8, 'Séjour principal');
+    expect(component.tours()[0]).toMatchObject({
+      libelle: 'Séjour principal',
+      texteAlternatif: 'Séjour principal',
+    });
   });
 
   it('verrouille la retouche photo IA pour un compte gratuit et affiche le renvoi vers l’abonnement', async () => {

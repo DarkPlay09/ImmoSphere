@@ -994,6 +994,7 @@
       "title": "Visite immersive 360°",
       "description": "Explorez les volumes et l’agencement depuis chez vous.",
       "roomsTitle": "Pièces du bien",
+      "renameRoom": "Renommer cette pièce",
       "loadingView": "Chargement de la pièce...",
       "enableGyroscope": "Activer le mouvement du téléphone",
       "disableGyroscope": "Désactiver le mouvement du téléphone",

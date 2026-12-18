@@ -186,6 +186,16 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
     });
   }
   override deleteTour(id: number, tourId: number) { return this.stageMedia(id, { kind: 'deleteTour', id: tourId }); }
+  override renameTour(id: number, tourId: number, label: string) {
+    if (tourId >= 0) return super.renameTour(this.serverId(id), tourId, label);
+    return defer(() => {
+      const local = this.entry(id);
+      local.media = local.media.map((change) =>
+        change.kind === 'tour' && change.id === tourId ? { ...change, label } : change);
+      this.changed(id);
+      return of(void 0);
+    });
+  }
   override deleteAdditionalDocument(id: number, documentId: number) {
     return defer(() => {
       const local = this.entry(id);

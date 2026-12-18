@@ -990,6 +990,7 @@
       "title": "Meeslepende 360°-rondleiding",
       "description": "Ontdek de ruimtes en indeling vanuit huis.",
       "roomsTitle": "Kamers van het pand",
+      "renameRoom": "Deze kamer hernoemen",
       "loadingView": "Kamer laden...",
       "enableGyroscope": "Telefoonbeweging inschakelen",
       "disableGyroscope": "Telefoonbeweging uitschakelen",

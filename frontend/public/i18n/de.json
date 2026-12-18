@@ -990,6 +990,7 @@
       "title": "Immersive 360°-Besichtigung",
       "description": "Erkunden Sie Räume und Aufteilung von zu Hause aus.",
       "roomsTitle": "Räume der Immobilie",
+      "renameRoom": "Diesen Raum umbenennen",
       "loadingView": "Raum wird geladen...",
       "enableGyroscope": "Handybewegung aktivieren",
       "disableGyroscope": "Handybewegung deaktivieren",

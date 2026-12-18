@@ -218,7 +218,7 @@ describe('PublishPropertyApiService', () => {
     deleteRequest.flush(null);
   });
 
-  it('charge, ajoute et supprime les vues 360°', () => {
+  it('charge, ajoute, renomme et supprime les vues 360°', () => {
     service.getTours(42).subscribe();
     const getRequest = httpMock.expectOne(`${environment.apiUrl}/api/biens/42/brouillon/vues-360`);
     getRequest.flush([]);
@@ -231,6 +231,14 @@ describe('PublishPropertyApiService', () => {
       'Salon à 360 degrés',
     );
     postRequest.flush({ id: 4, libelle: 'Salon', url: '/360/salon.jpg', ordre: 0 });
+
+    service.renameTour(42, 4, 'Salon principal').subscribe();
+    const renameRequest = httpMock.expectOne(
+      `${environment.apiUrl}/api/biens/42/brouillon/vues-360/4/libelle`,
+    );
+    expect(renameRequest.request.method).toBe('PUT');
+    expect(renameRequest.request.body).toEqual({ libelle: 'Salon principal' });
+    renameRequest.flush(null);
 
     service.deleteTour(42, 4).subscribe();
     const deleteRequest = httpMock.expectOne(

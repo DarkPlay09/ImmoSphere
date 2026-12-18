@@ -6,6 +6,7 @@ public interface IBienMediaService
 {
     Task<IReadOnlyList<Vue360Brouillon>?> GetVues360Async(string identityUserId, int bienId, CancellationToken cancellationToken);
     Task<ResultatAjoutVue360> AddVue360Async(string identityUserId, int bienId, ReadOnlyMemory<byte> content, string contentType, string label, string alternativeText, CancellationToken cancellationToken);
+    Task<bool> RenameVue360Async(string identityUserId, int bienId, int vueId, string label, CancellationToken cancellationToken);
     Task<bool> DeleteVue360Async(string identityUserId, int bienId, int vueId, CancellationToken cancellationToken);
     Task<bool> ReorderVues360Async(string identityUserId, int bienId, IReadOnlyList<int> vueIds, CancellationToken cancellationToken);
     Task<FichierPebBrouillon?> GetPebAsync(string identityUserId, int bienId, CancellationToken cancellationToken);

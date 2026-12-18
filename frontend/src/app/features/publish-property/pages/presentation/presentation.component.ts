@@ -95,6 +95,10 @@ export class PresentationComponent implements OnInit {
   readonly uploadingTour = signal(false);
   readonly mediaErrorKey = signal<string | null>(null);
   readonly deletingMediaId = signal<number | null>(null);
+  readonly renamingTourIds = signal<ReadonlySet<number>>(new Set<number>());
+  readonly renamingTourOrders = computed(() => new Set(
+    this.tours().filter((tour) => this.renamingTourIds().has(tour.id)).map((tour) => tour.ordre),
+  ));
   readonly draggedPhotoId = signal<number | null>(null);
   readonly editingPhotoId = signal<number | null>(null);
   readonly editedPhotoLabel = signal('');
@@ -447,6 +451,33 @@ export class PresentationComponent implements OnInit {
       .subscribe({
         next: () => this.tours.set(this.tours().filter((tour) => tour.id !== tourId)),
         error: () => this.mediaErrorKey.set('publishProperty.presentationStep.errors.mediaAction'),
+      });
+  }
+
+  renameTour(change: { ordre: number; libelle: string }): void {
+    const id = this.draftId;
+    const tour = this.tours().find((item) => item.ordre === change.ordre);
+    const libelle = change.libelle.trim();
+    if (id === null || !tour || !libelle || libelle === tour.libelle) return;
+
+    this.mediaErrorKey.set(null);
+    this.tours.update((tours) => tours.map((item) =>
+      item.id === tour.id ? { ...item, libelle, texteAlternatif: libelle } : item));
+    this.renamingTourIds.update((ids) => new Set(ids).add(tour.id));
+    this.publishApi.renameTour(id, tour.id, libelle)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.renamingTourIds.update((ids) => {
+          const updated = new Set(ids);
+          updated.delete(tour.id);
+          return updated;
+        })),
+      )
+      .subscribe({
+        error: () => {
+          this.tours.update((tours) => tours.map((item) => item.id === tour.id ? tour : item));
+          this.mediaErrorKey.set('publishProperty.presentationStep.errors.mediaAction');
+        },
       });
   }
 

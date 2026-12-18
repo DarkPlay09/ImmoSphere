@@ -169,18 +169,51 @@
           [attr.aria-label]="'propertyDetail.virtualTour.roomsTitle' | translate"
         >
           @for (view of orderedViews(); track view.url; let index = $index) {
-            <button
-              type="button"
-              [class.virtual-tour__room--active]="index === selectedViewIndex()"
-              [attr.aria-pressed]="index === selectedViewIndex()"
-              [disabled]="isChangingView()"
-              (click)="selectView(index)"
-            >
-              <span class="virtual-tour__room-label">
-                <span class="virtual-tour__room-dot" aria-hidden="true"></span>
-                {{ view.libelle }}
-              </span>
-            </button>
+            @if (variant() === 'editor') {
+              <div
+                class="virtual-tour__room-editor"
+                [class.virtual-tour__room--active]="index === selectedViewIndex()"
+              >
+                <button
+                  type="button"
+                  class="virtual-tour__room-selector"
+                  [attr.aria-label]="view.libelle"
+                  [attr.aria-pressed]="index === selectedViewIndex()"
+                  [disabled]="isChangingView()"
+                  (click)="selectView(index)"
+                >
+                  <span class="virtual-tour__room-dot" aria-hidden="true"></span>
+                </button>
+                <input
+                  #roomName
+                  type="text"
+                  maxlength="100"
+                  required
+                  [value]="view.libelle"
+                  [disabled]="savingViewOrders().has(view.ordre)"
+                  [attr.aria-label]="'propertyDetail.virtualTour.renameRoom' | translate"
+                  (focus)="selectView(index)"
+                  (change)="renameView(view, roomName)"
+                  (keydown.enter)="roomName.blur()"
+                />
+                @if (savingViewOrders().has(view.ordre)) {
+                  <span class="virtual-tour__room-saving" aria-hidden="true"></span>
+                }
+              </div>
+            } @else {
+              <button
+                type="button"
+                [class.virtual-tour__room--active]="index === selectedViewIndex()"
+                [attr.aria-pressed]="index === selectedViewIndex()"
+                [disabled]="isChangingView()"
+                (click)="selectView(index)"
+              >
+                <span class="virtual-tour__room-label">
+                  <span class="virtual-tour__room-dot" aria-hidden="true"></span>
+                  {{ view.libelle }}
+                </span>
+              </button>
+            }
           }
         </nav>
 

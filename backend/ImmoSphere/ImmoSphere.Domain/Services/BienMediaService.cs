@@ -58,6 +58,24 @@ public sealed class BienMediaService : IBienMediaService
         return true;
     }
 
+    public Task<bool> RenameVue360Async(
+        string identityUserId,
+        int bienId,
+        int vueId,
+        string label,
+        CancellationToken cancellationToken)
+    {
+        Validate(identityUserId, bienId);
+        if (vueId <= 0) throw new ArgumentOutOfRangeException(nameof(vueId));
+
+        string normalizedLabel = label.Trim();
+        if (normalizedLabel.Length is 0 or > 100)
+            throw new ArgumentException("Le nom de la pièce doit contenir entre 1 et 100 caractères.", nameof(label));
+
+        return _repository.RenameVue360Async(
+            identityUserId, bienId, vueId, normalizedLabel, cancellationToken);
+    }
+
     public Task<bool> ReorderVues360Async(string identityUserId, int bienId, IReadOnlyList<int> vueIds, CancellationToken cancellationToken)
     {
         Validate(identityUserId, bienId);

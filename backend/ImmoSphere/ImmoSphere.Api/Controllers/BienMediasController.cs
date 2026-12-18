@@ -51,6 +51,26 @@ public sealed class BienMediasController : ControllerBase
         catch (ArgumentOutOfRangeException e) { return BadRequest(Error("invalid_identifier", e.Message)); }
     }
 
+    [HttpPut("vues-360/{vueId:int}/libelle")]
+    public async Task<IActionResult> RenameVue360Async(
+        int bienId,
+        int vueId,
+        ModificationLibelleVue360RequestDto request,
+        CancellationToken cancellationToken)
+    {
+        string? identity = Identity(); if (identity is null) return UnauthorizedResult();
+        try
+        {
+            bool renamed = await _service.RenameVue360Async(
+                identity, bienId, vueId, request.Libelle, cancellationToken);
+            return renamed ? NoContent() : NotFoundResult();
+        }
+        catch (ArgumentException e)
+        {
+            return BadRequest(Error("invalid_panorama_label", e.Message));
+        }
+    }
+
     [HttpPut("vues-360/ordre")]
     public async Task<IActionResult> ReorderVues360Async(int bienId, OrdreVues360RequestDto request, CancellationToken cancellationToken)
     {

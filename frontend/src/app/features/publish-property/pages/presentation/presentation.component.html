@@ -358,7 +358,13 @@
           </div>
 
           @if (tours().length > 0) {
-            <app-property-virtual-tour class="tour-viewer" variant="editor" [views]="tourViews()" />
+            <app-property-virtual-tour
+              class="tour-viewer"
+              variant="editor"
+              [views]="tourViews()"
+              [savingViewOrders]="renamingTourOrders()"
+              (viewRenamed)="renameTour($event)"
+            />
             <div class="tour-list">
               @for (tour of tours(); track tour.id) {
                 <article class="tour-item">

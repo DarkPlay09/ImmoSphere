@@ -990,6 +990,7 @@
       "title": "Immersive 360° tour",
       "description": "Explore the space and layout from home.",
       "roomsTitle": "Property rooms",
+      "renameRoom": "Rename this room",
       "loadingView": "Loading room...",
       "enableGyroscope": "Enable phone motion",
       "disableGyroscope": "Disable phone motion",

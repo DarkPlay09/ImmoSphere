@@ -288,6 +288,14 @@ export class PublishPropertyApiService {
     });
   }
 
+  renameTour(id: number, tourId: number, label: string): Observable<void> {
+    return this.http.put<void>(
+      `${this.apiUrl}/${id}/brouillon/vues-360/${tourId}/libelle`,
+      { libelle: label },
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
+
   getCompleteness(id: number): Observable<PropertyDraftCompleteness> {
     return this.http.get<PropertyDraftCompleteness>(`${this.apiUrl}/${id}/brouillon/completude`, {
       withCredentials: environment.authSessionCookiesEnabled,
