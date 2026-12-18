@@ -50,7 +50,8 @@ export class PublicationComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly publishApi = inject(PublishPropertyApiService);
-  private readonly workspace = this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
+  private readonly workspace =
+    this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
   private readonly authApi = inject(AuthApiService);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -88,6 +89,11 @@ export class PublicationComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
     this.form.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       if (this.workspace && this.form.dirty && this.draftId !== null) {
         this.workspace.stageFields(this.draftId, { prix: this.form.controls.prix.value });
@@ -157,9 +163,11 @@ export class PublicationComponent implements OnInit {
   }
 
   hasContactError(): boolean {
-    return this.publicationError()
-      && !this.session.user()?.email?.trim()
-      && !this.form.controls.phoneNumber.value.trim();
+    return (
+      this.publicationError() &&
+      !this.session.user()?.email?.trim() &&
+      !this.form.controls.phoneNumber.value.trim()
+    );
   }
 
   missingFieldLabelKey(field: string): string {
@@ -171,7 +179,8 @@ export class PublicationComponent implements OnInit {
       return 'publishProperty.progress.property';
     }
     if (field.startsWith('adresse.')) return 'publishProperty.progress.location';
-    if (field === 'surface' || field === 'typeChauffage') return 'publishProperty.progress.features';
+    if (field === 'surface' || field === 'typeChauffage')
+      return 'publishProperty.progress.features';
     if (field === 'titre' || field === 'description' || field === 'photos') {
       return 'publishProperty.progress.presentation';
     }
@@ -184,7 +193,13 @@ export class PublicationComponent implements OnInit {
     const shouldPublish = publishAfterSave && draft?.statutPublication === 'Brouillon';
     this.form.markAllAsTouched();
     const phoneNumber = this.form.controls.phoneNumber.value.trim();
-    if (draft === null || id === null || this.saving() || this.publishing() || (!shouldPublish && this.form.invalid)) {
+    if (
+      draft === null ||
+      id === null ||
+      this.saving() ||
+      this.publishing() ||
+      (!shouldPublish && this.form.invalid)
+    ) {
       return;
     }
 
@@ -225,12 +240,15 @@ export class PublicationComponent implements OnInit {
     }
 
     const invalidFields: string[] = [];
-    if (shouldPublish && (request.prix == null || this.form.controls.prix.invalid)) invalidFields.push('prix');
+    if (shouldPublish && (request.prix == null || this.form.controls.prix.invalid))
+      invalidFields.push('prix');
     if (shouldPublish && !user.email.trim() && !phoneNumber) invalidFields.push('contact.moyen');
-    if (shouldPublish && phoneNumber && this.form.controls.phoneNumber.invalid) invalidFields.push('contact.telephone');
-    const preflight: Observable<PropertyDraftCompleteness | null> = shouldPublish && (this.workspace || invalidFields.length > 0)
-      ? this.publishApi.getCompleteness(id)
-      : of(null);
+    if (shouldPublish && phoneNumber && this.form.controls.phoneNumber.invalid)
+      invalidFields.push('contact.telephone');
+    const preflight: Observable<PropertyDraftCompleteness | null> =
+      shouldPublish && (this.workspace || invalidFields.length > 0)
+        ? this.publishApi.getCompleteness(id)
+        : of(null);
 
     preflight
       .pipe(
@@ -251,9 +269,11 @@ export class PublicationComponent implements OnInit {
             if (this.form.controls.phoneNumber.dirty) this.workspace.stagePhone(id, phoneNumber);
             return this.workspace.save(id);
           }
-          return this.authApi.updateProfile(profileRequest).pipe(tap((updatedUser) => this.session.updateCurrentUser(updatedUser)));
+          return this.authApi
+            .updateProfile(profileRequest)
+            .pipe(tap((updatedUser) => this.session.updateCurrentUser(updatedUser)));
         }),
-        switchMap(() => shouldPublish ? this.publishApi.getCompleteness(id) : of(null)),
+        switchMap(() => (shouldPublish ? this.publishApi.getCompleteness(id) : of(null))),
         switchMap((completeness) => {
           if (!completeness) {
             this.saveSucceeded.set(true);
@@ -276,7 +296,9 @@ export class PublicationComponent implements OnInit {
           if (!result) return;
           this.published.set(result.statutPublication === 'Publiee');
           void this.router.navigate(
-            result.statutPublication === 'Publiee' ? ['/properties', this.workspace?.serverId(id) ?? id] : ['/account/properties'],
+            result.statutPublication === 'Publiee'
+              ? ['/properties', this.workspace?.serverId(id) ?? id]
+              : ['/account/properties'],
           );
         },
         error: (error: HttpErrorResponse) => {
