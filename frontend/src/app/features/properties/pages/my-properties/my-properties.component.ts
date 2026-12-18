@@ -18,6 +18,7 @@ import { ManagementPageHeaderComponent } from '../../../../layout/management/man
 import { ActionButtonComponent } from '../../../../shared/ui/action-button/action-button.component';
 import { StatusBadgeComponent } from '../../../../shared/ui/status-badge/status-badge.component';
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
+import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 
 import { PropertyCommercialStatusDrawerComponent } from '../../components/property-commercial-status-drawer/property-commercial-status-drawer.component';
 import { PropertyCommercialStatusApiService } from '../../data-access/property-commercial-status-api.service';
@@ -65,6 +66,8 @@ export class MyPropertiesComponent implements OnInit {
   readonly selectedFilter = signal<PublicationFilter>('all');
 
   readonly selectedCommercialPropertyId = signal<number | null>(null);
+
+  readonly failedImageIds = signal<ReadonlySet<number>>(new Set());
 
   readonly getStatusLabelKey = getCommercialStatusLabelKey;
 
@@ -116,6 +119,7 @@ export class MyPropertiesComponent implements OnInit {
       )
       .subscribe({
         next: (properties) => {
+          this.failedImageIds.set(new Set());
           this.properties.set(properties);
         },
         error: (error: HttpErrorResponse) => {
@@ -134,6 +138,14 @@ export class MyPropertiesComponent implements OnInit {
 
   selectFilter(filter: PublicationFilter): void {
     this.selectedFilter.set(filter);
+  }
+
+  imageUrl(property: MyCommercialProperty): string | null {
+    return resolveApiImageUrl(property.imagePrincipale);
+  }
+
+  markImageAsFailed(propertyId: number): void {
+    this.failedImageIds.update((ids) => new Set(ids).add(propertyId));
   }
 
   publicationLabelKey(property: MyCommercialProperty): string {

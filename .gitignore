@@ -16,6 +16,9 @@
 **/.idea/
 **/.vscode/
 
+# Script de lancement local
+/run-api.ps1
+
 # Secrets locaux
 .env
 .env.*

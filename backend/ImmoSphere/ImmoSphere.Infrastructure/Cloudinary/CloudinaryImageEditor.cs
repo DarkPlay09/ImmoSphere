@@ -55,6 +55,20 @@ public sealed class CloudinaryImageEditor(
         };
 
         await using Stream source = storage.OpenRead(path);
+        return await UploadAsync(source, extension, contentType, cancellationToken);
+    }
+
+    public async Task<string> UploadLocalAsync(byte[] content, string contentType, CancellationToken token)
+    {
+        string extension = ImageRaster.DetecterExtension(content, contentType)
+            ?? throw new InvalidDataException("Format de photo non pris en charge.");
+        using var source = new MemoryStream(content);
+        return await UploadAsync(source, extension, contentType, token);
+    }
+
+    private async Task<string> UploadAsync(Stream source, string extension, string contentType,
+        CancellationToken cancellationToken)
+    {
         if (source.Length == 0 || source.Length > configuration.TaillePhotoMaximumOctets)
         {
             throw new InvalidDataException("La taille de la photo est invalide.");

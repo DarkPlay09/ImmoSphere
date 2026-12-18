@@ -34,7 +34,8 @@ public static class BienResponseMapper
                 EtatsCommerciauxBien.Normaliser(bien.EtatVente),
             AutoriseVisites =
                 EtatsCommerciauxBien.AutoriseVisites(bien.EtatVente),
-            Peb = bien.Peb,
+            Peb = ClassePerformanceEnergetique.Calculer(
+                bien.Region, bien.ConsEnergie, bien.Peb, bien.CodePostal.ToString()) ?? bien.Peb,
             Images = bien.Images
                 .OrderBy(image => image.Ordre)
                 .Select(image => new ImageBienResponseDto
@@ -55,6 +56,16 @@ public static class BienResponseMapper
                     TexteAlternatif = vue.TexteAlternatif
                 })
                 .ToList(),
+            DocumentsAdditionnels = bien.DocumentsAdditionnels
+                .OrderBy(document => document.Ordre)
+                .Select(document => new DocumentAdditionnelResponseDto(
+                    document.Id,
+                    document.Nom,
+                    document.Chemin,
+                    document.TypeMime,
+                    document.TailleOctets,
+                    document.Ordre))
+                .ToArray(),
             CouvertureInternet = bien.CouvertureInternet
                 .Select(couverture => new CouvertureInternetBienResponseDto(
                     couverture.Operateur,
@@ -157,7 +168,11 @@ public static class BienResponseMapper
                 EtatsCommerciauxBien.Normaliser(bien.EtatVente),
             AutoriseVisites =
                 EtatsCommerciauxBien.AutoriseVisites(bien.EtatVente),
-            Peb = bien.Peb,
+            Peb = ClassePerformanceEnergetique.Calculer(
+                bien.Region,
+                bien.ConsommationEnergie is decimal consommation ? (double)consommation : null,
+                bien.Peb,
+                bien.CodePostal),
             SurfaceHabitable = bien.SurfaceHabitable,
             NombreChambres = bien.NombreChambres,
             NombreSallesDeBains = bien.NombreSallesDeBain,

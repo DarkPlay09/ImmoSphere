@@ -151,6 +151,29 @@ describe('PropertyVirtualTourComponent', () => {
     expect(fixture.nativeElement.querySelector('.virtual-tour__empty')).not.toBeNull();
   });
 
+  it('rend le nom des pièces éditable dans la variante éditeur', () => {
+    fixture.componentRef.setInput('variant', 'editor');
+    fixture.componentRef.setInput('views', [
+      {
+        libelle: 'Séjour',
+        url: '/images/properties/1/360/sejour.jpg',
+        ordre: 1,
+        texteAlternatif: 'Vue panoramique du séjour',
+      },
+    ]);
+    const renamed = vi.fn();
+    fixture.componentInstance.viewRenamed.subscribe(renamed);
+    fixture.detectChanges();
+
+    const input = fixture.nativeElement.querySelector(
+      '.virtual-tour__room-editor input',
+    ) as HTMLInputElement;
+    input.value = '  Salon principal  ';
+    input.dispatchEvent(new Event('change'));
+
+    expect(renamed).toHaveBeenCalledWith({ ordre: 1, libelle: 'Salon principal' });
+  });
+
   it('détruit le lecteur avec le composant', () => {
     fixture.componentRef.setInput('views', [
       {

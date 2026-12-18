@@ -9,6 +9,7 @@ import { PropertyDetailApiService } from '../../data-access/property-detail-api.
 import { BienDetailResponseDto } from '../../data-access/property-detail-response.model';
 import { PropertyAgentComponent } from '../../components/property-agent/property-agent.component';
 import { PropertyCharacteristicsComponent } from '../../components/property-characteristics/property-characteristics.component';
+import { PropertyAdditionalDocumentsComponent } from '../../components/property-additional-documents/property-additional-documents.component';
 import { PropertyAppointmentCardComponent } from '../../components/property-appointment-card/property-appointment-card.component';
 import { PropertyConnectivityComponent } from '../../components/property-connectivity/property-connectivity.component';
 import { PropertyDescriptionComponent } from '../../components/property-description/property-description.component';
@@ -40,6 +41,7 @@ const LOADING_STATE: PropertyDetailState = {
     PropertyAgentComponent,
     PropertyAppointmentCardComponent,
     PropertyCharacteristicsComponent,
+    PropertyAdditionalDocumentsComponent,
     PropertyConnectivityComponent,
     PropertyDescriptionComponent,
     PropertyEnergyCertificateComponent,

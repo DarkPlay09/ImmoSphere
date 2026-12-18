@@ -83,6 +83,85 @@
     flex: 0 0 8px;
   }
 
+  &__room-editor {
+    position: relative;
+    display: grid;
+    min-height: 36px;
+    padding: 3px 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: rgb(245 242 249 / 74%);
+    grid-template-columns: 18px minmax(0, 1fr) 18px;
+    align-items: center;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+
+    &:hover,
+    &:focus-within {
+      border-color: #dacddd;
+      background: rgb(255 255 255 / 88%);
+    }
+
+    input {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      width: min(100%, 190px);
+      border: 1px solid #d7cbd9;
+      border-radius: 6px;
+      box-sizing: border-box;
+      padding: 4px 7px;
+      outline: 0;
+      background: rgb(255 255 255 / 62%);
+      color: inherit;
+      font: inherit;
+      font-size: 14px;
+      font-weight: inherit;
+      grid-column: 2;
+      justify-self: start;
+      line-height: 20px;
+
+      &:focus {
+        border-color: #702865;
+        background: #fff;
+        box-shadow: 0 0 0 2px rgb(112 40 101 / 16%);
+      }
+
+      &:disabled {
+        opacity: 0.72;
+      }
+    }
+  }
+
+  &__rooms &__room-selector {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: flex;
+    width: 100%;
+    min-height: 100%;
+    padding: 0 8px;
+    border-radius: inherit;
+    background: transparent;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  &__room-saving {
+    position: relative;
+    z-index: 1;
+    width: 13px;
+    height: 13px;
+    border: 2px solid rgb(112 40 101 / 22%);
+    border-top-color: #702865;
+    border-radius: 50%;
+    animation: virtual-tour-spin 700ms linear infinite;
+    grid-column: 3;
+    justify-self: center;
+    pointer-events: none;
+  }
+
   &__content {
     display: grid;
     gap: 16px;
@@ -530,6 +609,17 @@
       flex-shrink: 0;
       padding-top: 12px;
     }
+  }
+}
+
+.virtual-tour--editor {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+
+  .virtual-tour__content {
+    margin-top: 0;
   }
 }
 

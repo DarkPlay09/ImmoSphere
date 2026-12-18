@@ -46,6 +46,8 @@ public sealed class BienRechercheResume
 
     public string? Peb { get; init; }
 
+    public decimal? ConsommationEnergie { get; init; }
+
     
     // ========================================
     // CARACTERISTIQUES

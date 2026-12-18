@@ -138,6 +138,25 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         return true;
     }
 
+    public async Task<bool> RenameAsync(
+        string identityUserId,
+        int bienId,
+        int photoId,
+        string alternativeText,
+        CancellationToken cancellationToken)
+    {
+        ImageEntity? image = await OwnedImages(identityUserId, bienId)
+            .SingleOrDefaultAsync(item => item.Id == photoId, cancellationToken);
+        if (image is null)
+        {
+            return false;
+        }
+
+        image.TexteAlternatif = alternativeText;
+        await _context.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
     public async Task<bool> SetMainAsync(
         string identityUserId,
         int bienId,

@@ -172,10 +172,6 @@ public class BienService : IBienService
                 nameof(modification.AnneeConstruction));
         }
 
-        ValidateNonNegativeValue(
-            modification.ConsommationEnergie,
-            nameof(modification.ConsommationEnergie));
-
         ValidatePositiveValue(modification.Prix, nameof(modification.Prix));
         ValidatePositiveValue(
             modification.SurfaceHabitable,
@@ -336,14 +332,18 @@ public class BienService : IBienService
             (data.SurfaceHabitable is null or <= 0)
                 && (data.SurfaceTerrain is null or <= 0),
             ChampsCompletudeBrouillon.Surface);
+        bool pebMentionne = data.ConsommationEnergie is not null
+            || !string.IsNullOrWhiteSpace(data.NumeroPeb)
+            || !string.IsNullOrWhiteSpace(data.CheminPeb)
+            || data.PebBienId is not null;
         AddIf(
-            string.IsNullOrWhiteSpace(data.EmailAnnonceur)
-                || !new EmailAddressAttribute().IsValid(data.EmailAnnonceur),
-            ChampsCompletudeBrouillon.Email);
-        AddIf(
-            string.IsNullOrWhiteSpace(data.TelephoneAnnonceur)
-                || !new PhoneAttribute().IsValid(data.TelephoneAnnonceur),
-            ChampsCompletudeBrouillon.Telephone);
+            pebMentionne && data.TypeChauffageId is null,
+            ChampsCompletudeBrouillon.TypeChauffage);
+        bool emailValide = !string.IsNullOrWhiteSpace(data.EmailAnnonceur)
+            && new EmailAddressAttribute().IsValid(data.EmailAnnonceur);
+        bool telephoneValide = !string.IsNullOrWhiteSpace(data.TelephoneAnnonceur)
+            && new PhoneAttribute().IsValid(data.TelephoneAnnonceur);
+        AddIf(!emailValide && !telephoneValide, ChampsCompletudeBrouillon.Contact);
         AddIf(data.NombrePhotos <= 0, ChampsCompletudeBrouillon.Photos);
 
         return new ResultatCompletudeBrouillon(missing);

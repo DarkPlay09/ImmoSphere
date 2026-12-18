@@ -76,7 +76,20 @@
         <article class="my-properties__card">
           <div class="my-properties__identity">
             <div class="my-properties__icon">
-              <span class="material-symbols-outlined" aria-hidden="true">home</span>
+              @if (imageUrl(property); as image) {
+                @if (!failedImageIds().has(property.id)) {
+                  <img
+                    [src]="image"
+                    [alt]="property.titre"
+                    loading="lazy"
+                    (error)="markImageAsFailed(property.id)"
+                  />
+                } @else {
+                  <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                }
+              } @else {
+                <span class="material-symbols-outlined" aria-hidden="true">home</span>
+              }
             </div>
             <div class="my-properties__information">
               <app-status-badge

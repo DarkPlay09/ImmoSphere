@@ -25,6 +25,24 @@
 }
 
 .stepper__item {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+
+  &:enabled {
+    cursor: pointer;
+  }
+
+  &:enabled:hover {
+    color: #521453;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #6c2d6b;
+    outline-offset: 4px;
+  }
+
   display: grid;
   justify-items: center;
   flex: 0 0 auto;
@@ -188,8 +206,40 @@
   font-weight: 600;
 }
 
+.field--street,
+.address-confirmation {
+  position: relative;
+}
+
 .field--street {
-  grid-column: span 1;
+  align-self: start;
+}
+
+.field--street > .street-suggestions,
+.field--street > .street-suggestions__status,
+.address-confirmation__choices {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-start: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  box-shadow: 0 8px 20px rgb(48 25 45 / 12%);
+}
+
+.field--street > .street-suggestions,
+.field--street > .street-suggestions__status {
+  width: 100%;
+}
+
+.field--street:not(:focus-within) > .street-suggestions:not(:hover) {
+  visibility: hidden;
+}
+
+.field--street > .street-suggestions__status {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff;
+  pointer-events: none;
 }
 
 .street-suggestions {
@@ -440,7 +490,6 @@
   cursor: wait;
 }
 
-.button--ghost,
 .button--back {
   background: transparent;
   color: #756872;

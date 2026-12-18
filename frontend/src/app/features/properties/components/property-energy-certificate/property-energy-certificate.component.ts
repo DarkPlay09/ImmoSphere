@@ -5,6 +5,11 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { PebBadgeComponent } from '../../../../shared/properties/components/peb-badge/peb-badge.component';
 
 import { PebRating, parsePebRating } from '../../../../shared/properties/models/peb-rating.model';
+import {
+  findPebStep,
+  getPebScale,
+  pebRegionFromProvince,
+} from '../../../../shared/properties/models/peb-scale.model';
 
 import { BienDetailResponseDto } from '../../data-access/property-detail-response.model';
 
@@ -12,117 +17,10 @@ import { BienDetailResponseDto } from '../../data-access/property-detail-respons
 // MODÈLES DE PRÉSENTATION
 // ==========================================
 
-interface EnergyScaleStep {
-  readonly label: string;
-  readonly range: string;
-  readonly color: string;
-  readonly rating: PebRating;
-  readonly min: number | null;
-  readonly max: number | null;
-}
-
 interface EnergyScaleMarker {
   readonly rating: PebRating;
   readonly position: number;
 }
-
-// ==========================================
-// CONFIGURATION GÉOGRAPHIQUE
-// ==========================================
-
-const WALLONIAN_PROVINCES = new Set([
-  'brabant wallon',
-  'waals-brabant',
-  'waals brabant',
-  'hainaut',
-  'henegouwen',
-  'liege',
-  'luik',
-  'luttich',
-  'luxembourg',
-  'luxemburg',
-  'namur',
-  'namen',
-]);
-
-// ==========================================
-// ÉCHELLE ÉNERGÉTIQUE WALLONNE
-// ==========================================
-
-const ENERGY_SCALE: readonly EnergyScaleStep[] = [
-  {
-    label: 'A++',
-    range: '≤ 0',
-    color: '#006b2e',
-    rating: 'A++',
-    min: null,
-    max: 0,
-  },
-  {
-    label: 'A+',
-    range: '0–45',
-    color: '#00823b',
-    rating: 'A+',
-    min: 0,
-    max: 45,
-  },
-  {
-    label: 'A',
-    range: '45–85',
-    color: '#059669',
-    rating: 'A',
-    min: 45,
-    max: 85,
-  },
-  {
-    label: 'B',
-    range: '85–170',
-    color: '#65a30d',
-    rating: 'B',
-    min: 85,
-    max: 170,
-  },
-  {
-    label: 'C',
-    range: '170–255',
-    color: '#a3b800',
-    rating: 'C',
-    min: 170,
-    max: 255,
-  },
-  {
-    label: 'D',
-    range: '255–340',
-    color: '#eab308',
-    rating: 'D',
-    min: 255,
-    max: 340,
-  },
-  {
-    label: 'E',
-    range: '340–425',
-    color: '#f97316',
-    rating: 'E',
-    min: 340,
-    max: 425,
-  },
-  {
-    label: 'F',
-    range: '425–510',
-    color: '#dc2626',
-    rating: 'F',
-    min: 425,
-    max: 510,
-  },
-  {
-    label: 'G',
-    range: '> 510',
-    color: '#991b1b',
-    rating: 'G',
-    min: 510,
-    max: null,
-  },
-];
 
 @Component({
   selector: 'app-property-energy-certificate',
@@ -138,7 +36,17 @@ const ENERGY_SCALE: readonly EnergyScaleStep[] = [
 export class PropertyEnergyCertificateComponent {
   readonly property = input.required<BienDetailResponseDto>();
 
-  readonly scale = ENERGY_SCALE;
+  readonly region = computed(() =>
+    this.property().region ?? pebRegionFromProvince(this.property().province));
+
+  readonly scale = computed(() => getPebScale(this.region()));
+
+  readonly titleKey = computed(() => {
+    const region = this.region();
+    return region
+      ? `propertyDetail.energyCertificate.titles.${region}`
+      : 'propertyDetail.energyCertificate.title';
+  });
 
   // ==========================================
   // DONNÉES DU CERTIFICAT
@@ -150,26 +58,44 @@ export class PropertyEnergyCertificateComponent {
 
   readonly consumption = computed(() => this.property().caracteristiques.consommationEnergie);
 
-  readonly rating = computed(() => parsePebRating(this.property().peb));
+  private readonly storedRating = computed(() => parsePebRating(this.property().peb));
+
+  readonly consumptionStep = computed(() => {
+    const consumption = this.consumption();
+    return typeof consumption === 'number' && Number.isFinite(consumption)
+      ? findPebStep(this.region(), consumption)
+      : undefined;
+  });
 
   readonly hasConsumption = computed(() => {
     const consumption = this.consumption();
-
-    return Number.isFinite(consumption) && consumption > 0;
+    if (typeof consumption !== 'number' || !Number.isFinite(consumption)) {
+      return false;
+    }
+    return consumption !== 0
+      || this.consumptionStep()?.rating === this.storedRating();
   });
+
+  readonly rating = computed(() =>
+    this.hasConsumption()
+      ? this.consumptionStep()?.rating ?? this.storedRating()
+      : this.storedRating());
+
+  readonly hasPebInformation = computed(() =>
+    Boolean(this.rating())
+      || this.hasConsumption()
+      || this.certificateNumber().length > 0
+      || Boolean(this.property().documentPeb));
 
   // ==========================================
   // VALIDATION GÉOGRAPHIQUE
   // ==========================================
 
   readonly canDisplayScale = computed(() => {
-    const province = this.property()
-      .province?.trim()
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
-
-    return WALLONIAN_PROVINCES.has(province ?? '');
+    const property = this.property();
+    return this.region() !== null
+      && property.codePostal > 0
+      && property.localite.trim().length > 0;
   });
 
   // ==========================================
@@ -182,14 +108,13 @@ export class PropertyEnergyCertificateComponent {
     }
 
     const consumption = this.consumption();
+    if (typeof consumption !== 'number') {
+      return null;
+    }
 
-    const step = this.scale.find(
-      (item) =>
-        (item.min === null || consumption > item.min) &&
-        (item.max === null || consumption <= item.max),
-    );
+    const step = this.consumptionStep();
 
-    if (!step || step.rating !== this.rating()) {
+    if (!step) {
       return null;
     }
 
@@ -222,7 +147,7 @@ export class PropertyEnergyCertificateComponent {
       return null;
     }
 
-    return this.scale.some((step) => step.rating === rating) ? rating : null;
+    return this.scale().some((step) => step.rating === rating) ? rating : null;
   });
 
   // ==========================================

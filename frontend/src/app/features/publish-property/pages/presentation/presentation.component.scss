@@ -25,6 +25,24 @@
 }
 
 .stepper__item {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+
+  &:enabled {
+    cursor: pointer;
+  }
+
+  &:enabled:hover {
+    color: #521453;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #6c2d6b;
+    outline-offset: 4px;
+  }
+
   display: grid;
   justify-items: center;
   flex: 0 0 auto;
@@ -185,14 +203,51 @@ form {
   color: #796f7c;
 }
 .exclusive-badge {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 5px;
   color: #741b6d;
   font-weight: 700;
+  cursor: help;
 }
 .exclusive-badge .material-symbols-outlined {
   font-size: 1rem;
+}
+.exclusive-badge:focus-visible {
+  outline: 2px solid #741b6d;
+  outline-offset: 4px;
+}
+.exclusive-badge__tooltip {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(320px, calc(100vw - 48px));
+  padding: 12px 14px;
+  border: 1px solid #dfd2df;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(52 24 51 / 16%);
+  color: #3d303d;
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.45;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease,
+    visibility 0.15s ease;
+  pointer-events: none;
+}
+.exclusive-badge:hover .exclusive-badge__tooltip,
+.exclusive-badge:focus .exclusive-badge__tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 .field {
@@ -386,8 +441,12 @@ textarea:focus {
   font-weight: 700;
 }
 
-.media-card__label.media-card__label--editable {
-  right: 88px;
+.media-card__label-shell--editable {
+  cursor: text;
+}
+
+.media-card__label-shell.media-card__label-shell--two-actions {
+  max-width: calc(100% - 99px);
 }
 
 .icon-action.icon-action--edit {
@@ -448,7 +507,7 @@ textarea:focus {
 .main-badge,
 .main-action,
 .media-card__order,
-.media-card__label,
+.media-card__label-shell,
 .icon-action {
   position: absolute;
   z-index: 1;
@@ -485,15 +544,67 @@ textarea:focus {
   background: #fff;
   font-size: 0.7rem;
 }
-.media-card__label {
+.media-card__label-shell {
   left: 11px;
-  right: 50px;
-  bottom: 13px;
+  right: auto;
+  bottom: 8px;
+  width: max-content;
+  max-width: calc(100% - 61px);
   overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 72%);
+  border-radius: 6px;
+  background: rgb(25 12 25 / 58%);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 24%);
+}
+
+.media-card__label-shell--editable:hover,
+.media-card__label-shell--editable:focus-within {
+  border-color: #fff;
+  background: rgb(25 12 25 / 76%);
+}
+
+.media-card__label,
+.media-card__label-input {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border: 0;
+  padding: 5px 7px;
+  background: transparent;
   color: #fff;
+  font-family: inherit;
   font-size: 0.8rem;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-align: left;
+}
+
+.media-card__label:disabled {
+  opacity: 1;
+}
+
+.media-card__label {
+  width: max-content;
+}
+
+.media-card__label-input {
+  width: 180px;
+  appearance: none;
+  border: 0 !important;
+  outline: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+}
+
+.media-card__label-input:focus {
+  border: 0 !important;
+  outline: 0 !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
 .icon-action {
   right: 10px;
@@ -564,6 +675,9 @@ textarea:focus {
   justify-content: center;
   align-items: flex-start;
 }
+.tour-copy--wide {
+  grid-column: 1 / -1;
+}
 .tour-copy ul {
   display: grid;
   gap: 10px;
@@ -588,6 +702,10 @@ textarea:focus {
   display: grid;
   gap: 10px;
   margin-top: 22px;
+}
+.tour-viewer {
+  display: block;
+  margin-top: 24px;
 }
 .tour-item {
   display: grid;
@@ -650,7 +768,6 @@ textarea:focus {
   color: #fff;
   box-shadow: 0 6px 16px rgba(108, 45, 107, 0.2);
 }
-.button--ghost,
 .button--back {
   background: transparent;
   color: #756872;

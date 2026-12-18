@@ -41,6 +41,7 @@ describe('PropertyDetailApiService', () => {
       emailContact: null,
       telephoneContact: null,
       peb: 'B',
+      documentPeb: '/uploads/peb/12/certificat.pdf',
       images: [
         {
           url: '/images/properties/12/facade.webp',
@@ -54,6 +55,16 @@ describe('PropertyDetailApiService', () => {
           url: '/images/properties/12/360/sejour.jpg',
           ordre: 1,
           texteAlternatif: 'Vue panoramique du séjour',
+        },
+      ],
+      documentsAdditionnels: [
+        {
+          id: 8,
+          nom: 'Plan du bien.pdf',
+          chemin: '/uploads/documents-biens/12/plan.pdf',
+          typeMime: 'application/pdf',
+          tailleOctets: 2048,
+          ordre: 0,
         },
       ],
       caracteristiques: {
@@ -93,6 +104,7 @@ describe('PropertyDetailApiService', () => {
     service.getById(12).subscribe((response) => {
       expect(response).toEqual({
         ...expectedResponse,
+        documentPeb: `${environment.apiUrl}/uploads/peb/12/certificat.pdf`,
         images: [
           {
             ...expectedResponse.images[0],
@@ -103,6 +115,12 @@ describe('PropertyDetailApiService', () => {
           {
             ...expectedResponse.vues360[0],
             url: `${environment.apiUrl}/images/properties/12/360/sejour.jpg`,
+          },
+        ],
+        documentsAdditionnels: [
+          {
+            ...expectedResponse.documentsAdditionnels![0],
+            chemin: `${environment.apiUrl}/uploads/documents-biens/12/plan.pdf`,
           },
         ],
       });

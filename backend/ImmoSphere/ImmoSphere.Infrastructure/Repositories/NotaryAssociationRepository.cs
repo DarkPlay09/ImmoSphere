@@ -68,6 +68,7 @@ public class NotaryAssociationRepository : INotaryAssociationRepository
                     || r.Bien.StatutPublication != StatutAnnonce.Publiee ? null : r.Bien.Rue,
                 r.Bien.Prix,
                 Peb = r.Bien.PebBien == null ? null : r.Bien.PebBien.Libelle,
+                r.Bien.ConsEnergie,
                 Transaction = r.Bien.TypeTransaction.Libelle,
                 ImageUrl = r.Bien.Images.OrderBy(i => i.Ordre).ThenBy(i => i.Id)
                     .Select(i => i.Chemin).FirstOrDefault()
@@ -91,7 +92,11 @@ public class NotaryAssociationRepository : INotaryAssociationRepository
                 new NotaryAssociationProperty(bienId,
                     string.IsNullOrWhiteSpace(r.Titre) ? $"Bien #{bienId}" : r.Titre,
                     r.Localite ?? string.Empty, r.CodePostal, r.LocationLabel,
-                    r.ImageUrl, r.Prix, bienId, r.Peb));
+                    r.ImageUrl, r.Prix, bienId, ClassePerformanceEnergetique.Calculer(
+                        null,
+                        r.ConsEnergie is decimal consommation ? (double)consommation : null,
+                        r.Peb,
+                        r.CodePostal)));
         }).ToList();
     }
 

@@ -1,6 +1,7 @@
 ﻿
 using ImmoSphere.Api.Dtos.Biens;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -59,6 +60,8 @@ public sealed class BiensListeController : ControllerBase
                 Peb = b.PebBien != null
                     ? b.PebBien.Libelle
                     : null,
+                ConsommationEnergie = b.ConsEnergie,
+                CodeInsCommune = b.CodeInsCommune,
 
                 NombreChambres = b.NbChambres ?? 0,
                 NombreSallesDeBain = b.NbSdb ?? 0,
@@ -77,6 +80,18 @@ public sealed class BiensListeController : ControllerBase
                         : null),
             })
             .ToListAsync(cancellationToken);
+
+        foreach (var bien in biens)
+        {
+            string? region = ReferentielCommunes.TrouverRegion(
+                bien.CodeInsCommune, bien.Localite, bien.CodePostal);
+            bien.Region = region;
+            bien.Peb = ClassePerformanceEnergetique.Calculer(
+                region,
+                bien.ConsommationEnergie is decimal consommation ? (double)consommation : null,
+                bien.Peb,
+                bien.CodePostal);
+        }
 
         return Ok(biens);
     }

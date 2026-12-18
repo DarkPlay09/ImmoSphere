@@ -29,7 +29,11 @@
     <div class="property-card__top-right">
 
       @if (property().peb; as peb) {
-        <app-peb-badge [rating]="peb" size="medium" />
+        <app-peb-badge
+          [rating]="peb"
+          [prefix]="property().region === 'flanders' ? 'EPC' : 'PEB'"
+          size="medium"
+        />
       }
 
       @if (favoritesEnabled()) {

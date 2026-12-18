@@ -17,6 +17,9 @@ export class PropertyDetailApiService {
     return this.http.get<BienDetailResponseDto>(`${BIENS_API_URL}/${id}`).pipe(
       map((property) => ({
         ...property,
+        documentPeb: property.documentPeb
+          ? this.toAbsoluteImageUrl(property.documentPeb)
+          : null,
         images: property.images.map((image) => ({
           ...image,
           url: this.toAbsoluteImageUrl(image.url),
@@ -24,6 +27,10 @@ export class PropertyDetailApiService {
         vues360: property.vues360.map((view) => ({
           ...view,
           url: this.toAbsoluteImageUrl(view.url),
+        })),
+        documentsAdditionnels: (property.documentsAdditionnels ?? []).map((document) => ({
+          ...document,
+          chemin: this.toAbsoluteImageUrl(document.chemin),
         })),
       })),
     );

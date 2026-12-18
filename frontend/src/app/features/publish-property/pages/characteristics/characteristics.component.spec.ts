@@ -36,12 +36,23 @@ describe('CharacteristicsComponent', () => {
     pebBienId: 4,
     consommationEnergie: 142,
     numeroPeb: '20260315-004812',
+    typeChauffageId: 3,
   };
 
   const publishApi = {
     getDraft: vi.fn(() => of(draft)),
     updateDraft: vi.fn(() => of(void 0)),
     uploadPeb: vi.fn(() => of({ url: '/uploads/peb/certificat.pdf' })),
+    getAdditionalDocuments: vi.fn(() => of([])),
+    uploadAdditionalDocument: vi.fn((_id: number, file: File) => of({
+      id: file.name === 'plan.pdf' ? -1 : -2,
+      nom: file.name,
+      chemin: file.name,
+      typeMime: file.type,
+      tailleOctets: file.size,
+      ordre: 0,
+    })),
+    deleteAdditionalDocument: vi.fn(() => of(void 0)),
   };
 
   const optionsService = {
@@ -51,12 +62,19 @@ describe('CharacteristicsComponent', () => {
         typesTransactions: [],
         typesConfiguration: [],
         pebs: [
-          { id: 1, libelle: 'A' },
+          { id: 1, libelle: 'A++' },
+          { id: 2, libelle: 'A+' },
+          { id: 3, libelle: 'A' },
           { id: 4, libelle: 'B' },
+          { id: 5, libelle: 'C' },
+          { id: 6, libelle: 'D' },
+          { id: 7, libelle: 'E' },
+          { id: 8, libelle: 'F' },
+          { id: 9, libelle: 'G' },
         ],
         etats: [{ id: 2, libelle: 'Bon état' }],
         etatsVente: [],
-        provinces: [],
+        provinces: [{ id: 6, libelle: 'Liège' }],
         typesChauffage: [{ id: 3, libelle: 'Gaz' }],
       }),
     ),
@@ -98,6 +116,52 @@ describe('CharacteristicsComponent', () => {
     expect(component.form.controls.etage.value).toBe(1);
     expect(component.form.controls.pebBienId.value).toBe(4);
     expect(component.heatingTypes()).toEqual([{ id: 3, libelle: 'Gaz' }]);
+    expect(component.pebRegion()).toBe('wallonia');
+    expect(component.regionalPebOptions().map(({ libelle }) => libelle)).toEqual([
+      'A++', 'A+', 'A', 'B', 'C', 'D', 'E', 'F', 'G',
+    ]);
+    expect(component.form.controls.pebBienId.value).toBe(4);
+  });
+
+  it('masque la barre PEB tant que l’adresse n’est pas renseignée', () => {
+    publishApi.getDraft.mockReturnValueOnce(of({ ...draft, codePostal: '', localite: '' }));
+    component.loadDraft();
+    fixture.detectChanges();
+
+    expect(component.pebRegion()).toBeNull();
+    expect(fixture.nativeElement.querySelector('.peb-options')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.peb-address-required')).not.toBeNull();
+  });
+
+  it('ne rend le chauffage obligatoire que lorsqu’un PEB est renseigné', () => {
+    component.form.patchValue({
+      consommationEnergie: null,
+      numeroPeb: '',
+      pebBienId: null,
+      typeChauffageId: null,
+    });
+
+    expect(component.isHeatingRequired()).toBe(false);
+    expect(component.form.controls.typeChauffageId.valid).toBe(true);
+
+    component.form.controls.consommationEnergie.setValue(142);
+
+    expect(component.isHeatingRequired()).toBe(true);
+    expect(component.form.controls.typeChauffageId.hasError('required')).toBe(true);
+
+    component.form.controls.typeChauffageId.setValue(3);
+    expect(component.form.controls.typeChauffageId.valid).toBe(true);
+  });
+
+  it('permet d’enregistrer un brouillon avec PEB même si le chauffage manque encore', () => {
+    component.form.patchValue({ consommationEnergie: 142, typeChauffageId: null });
+
+    component.saveDraft();
+
+    expect(publishApi.updateDraft).toHaveBeenCalledWith(
+      42,
+      expect.objectContaining({ consommationEnergie: 142, typeChauffageId: null }),
+    );
   });
 
   it('incrémente et décrémente les compteurs sans passer sous zéro', () => {
@@ -164,6 +228,48 @@ describe('CharacteristicsComponent', () => {
     expect(component.fileErrorKey()).toBe('publishProperty.featuresStep.errors.pebFormat');
   });
 
+  it('ajoute plusieurs documents PDF et permet de les retirer localement', () => {
+    const files = [
+      new File(['%PDF-1.7'], 'plan.pdf', { type: 'application/pdf' }),
+      new File(['%PDF-1.7'], 'certificat-eau.pdf', { type: 'application/pdf' }),
+    ];
+    const input = document.createElement('input');
+    Object.defineProperty(input, 'files', { value: files });
+
+    component.onAdditionalDocumentsSelected({ target: input } as unknown as Event);
+
+    expect(publishApi.uploadAdditionalDocument).toHaveBeenCalledTimes(2);
+    expect(component.additionalDocuments().map((item) => item.nom)).toEqual([
+      'plan.pdf',
+      'certificat-eau.pdf',
+    ]);
+
+    component.deleteAdditionalDocument(-1);
+    expect(publishApi.deleteAdditionalDocument).toHaveBeenCalledWith(42, -1);
+    expect(component.additionalDocuments().map((item) => item.nom)).toEqual(['certificat-eau.pdf']);
+  });
+
+  it('bloque l’ajout au-delà de 20 documents', () => {
+    component.additionalDocuments.set(Array.from({ length: 20 }, (_, index) => ({
+      id: index + 1,
+      nom: `document-${index + 1}.pdf`,
+      chemin: `/documents/${index + 1}.pdf`,
+      typeMime: 'application/pdf',
+      tailleOctets: 100,
+      ordre: index,
+    })));
+    const input = document.createElement('input');
+    Object.defineProperty(input, 'files', {
+      value: [new File(['%PDF-1.7'], 'en-trop.pdf', { type: 'application/pdf' })],
+    });
+
+    component.onAdditionalDocumentsSelected({ target: input } as unknown as Event);
+
+    expect(component.additionalDocumentErrorKey()).toBe(
+      'publishProperty.featuresStep.documents.errors.limit',
+    );
+  });
+
   it('revient à la localisation avec le même brouillon', () => {
     component.backToLocation();
 
@@ -176,33 +282,52 @@ describe('CharacteristicsComponent', () => {
     expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'presentation']);
   });
 
-  it('sans consommation d’énergie, « Continuer » résume l’erreur en haut et donne le focus au champ (I7)', () => {
-    component.form.controls.consommationEnergie.setValue(null);
-
-    component.saveDraft(true);
+  it('calcule automatiquement le label A++ pour une consommation négative', () => {
+    component.form.controls.consommationEnergie.setValue(-1);
     fixture.detectChanges();
 
-    const element = fixture.nativeElement as HTMLElement;
-    const summary = element.querySelector('.error-summary');
-    expect(publishApi.updateDraft).not.toHaveBeenCalled();
-    expect(summary?.getAttribute('role')).toBe('alert');
-    expect(element.querySelector('form')?.firstElementChild).toBe(summary);
-    expect(component.errorSummary().map((field) => field.controlName)).toEqual(['consommationEnergie']);
-    expect(document.activeElement?.getAttribute('formcontrolname')).toBe('consommationEnergie');
+    expect(component.form.controls.pebBienId.value).toBe(1);
+    expect(component.selectedPebLabel()).toBe('A++');
+    expect(fixture.nativeElement.querySelectorAll('.peb-option--selected')).toHaveLength(1);
   });
 
-  it('met à jour puis retire le résumé d’erreurs une fois le champ corrigé', () => {
-    component.form.controls.consommationEnergie.setValue(null);
-    component.saveDraft(true);
-    (document.activeElement as HTMLElement | null)?.blur();
+  it('recalcule le label sans permettre de le sélectionner manuellement', () => {
+    component.form.controls.consommationEnergie.setValue(40);
+    fixture.detectChanges();
 
-    component.focusField('consommationEnergie');
-    expect(document.activeElement?.getAttribute('formcontrolname')).toBe('consommationEnergie');
+    expect(component.form.controls.pebBienId.value).toBe(2);
+    expect(component.selectedPebLabel()).toBe('A+');
+    expect(
+      Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.peb-option'))
+        .every((option) => option.tagName === 'DIV'),
+    ).toBe(true);
 
     component.form.controls.consommationEnergie.setValue(120);
+    expect(component.form.controls.pebBienId.value).toBe(4);
+    expect(component.selectedPebLabel()).toBe('B');
+  });
+
+  it('met à jour la barre et le label PEB lorsque la nouvelle adresse change de région', () => {
+    component.form.controls.consommationEnergie.setValue(400);
+    expect(component.pebRegion()).toBe('wallonia');
+    expect(component.form.controls.pebBienId.value).toBe(7);
+
+    publishApi.getDraft.mockReturnValueOnce(of({
+      ...draft,
+      codePostal: '2000',
+      localite: 'Antwerpen',
+      region: 'flanders' as const,
+      consommationEnergie: 400,
+    }));
+    component.loadDraft();
     fixture.detectChanges();
-    expect(component.errorSummary()).toEqual([]);
-    expect(fixture.nativeElement.querySelector('.error-summary')).toBeNull();
+
+    expect(component.pebRegion()).toBe('flanders');
+    expect(component.regionalPebOptions().map(({ libelle }) => libelle)).toEqual([
+      'A+', 'A', 'B', 'C', 'D', 'E', 'F',
+    ]);
+    expect(component.form.controls.pebBienId.value).toBe(6);
+    expect(component.selectedPebLabel()).toBe('D');
   });
 
   it('explique la différence entre le nombre d’étages et l’étage du bien', () => {

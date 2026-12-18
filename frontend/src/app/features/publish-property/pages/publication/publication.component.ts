@@ -1,4 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
+import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
+import {
+  navigateToPublicationStep,
+  PUBLICATION_STEPS,
+  PublicationStep,
+} from '../../utils/publication-steps';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,7 +19,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { EMPTY, finalize, forkJoin, of, switchMap, tap } from 'rxjs';
+import { EMPTY, finalize, forkJoin, type Observable, of, switchMap, tap } from 'rxjs';
 
 import {
   AuthApiService,
@@ -43,11 +50,17 @@ export class PublicationComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly publishApi = inject(PublishPropertyApiService);
+  private readonly workspace =
+    this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
   private readonly authApi = inject(AuthApiService);
   private readonly destroyRef = inject(DestroyRef);
 
   readonly session = inject(AuthSessionService);
-  readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
+  readonly steps = PUBLICATION_STEPS;
+
+  goToStep(step: PublicationStep): void {
+    if (this.draftId !== null) navigateToPublicationStep(this.router, this.draftId, step);
+  }
   readonly loading = signal(true);
   readonly loadError = signal(false);
   readonly saving = signal(false);
@@ -71,17 +84,30 @@ export class PublicationComponent implements OnInit {
   });
 
   readonly form = this.formBuilder.nonNullable.group({
-    prix: [0, [Validators.required, Validators.min(1)]],
+    prix: this.formBuilder.control<number | null>(null, Validators.min(1)),
     phoneNumber: ['', [Validators.pattern(/^\+?(?:[\s().-]*\d){7,15}[\s().-]*$/)]],
   });
 
   ngOnInit(): void {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
+    this.form.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      if (this.workspace && this.form.dirty && this.draftId !== null) {
+        this.workspace.stageFields(this.draftId, { prix: this.form.controls.prix.value });
+        if (this.form.controls.phoneNumber.dirty) {
+          this.workspace.stagePhone(this.draftId, this.form.controls.phoneNumber.value);
+        }
+      }
+    });
     this.loadPublication();
   }
 
   loadPublication(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!Number.isInteger(id) || (id <= 0 && !(this.workspace && id === LOCAL_DRAFT_ID))) {
       this.loading.set(false);
       this.loadError.set(true);
       return;
@@ -104,8 +130,8 @@ export class PublicationComponent implements OnInit {
           this.draft.set(draft);
           this.completeness.set(completeness);
           this.form.patchValue({
-            prix: draft.prix ?? 0,
-            phoneNumber: this.session.user()?.phoneNumber ?? '',
+            prix: draft.prix && draft.prix > 0 ? draft.prix : null,
+            phoneNumber: this.workspace?.stagedPhone(id) ?? this.session.user()?.phoneNumber ?? '',
           });
         },
         error: () => this.loadError.set(true),
@@ -126,18 +152,22 @@ export class PublicationComponent implements OnInit {
     }
   }
 
-  cancel(): void {
-    void this.router.navigate(['/']);
-  }
-
   hasPriceError(): boolean {
     const control = this.form.controls.prix;
     return control.touched && control.invalid;
   }
 
-  hasPhoneError(error: 'required' | 'pattern'): boolean {
+  hasPhoneError(): boolean {
     const control = this.form.controls.phoneNumber;
-    return control.touched && control.hasError(error);
+    return control.touched && control.hasError('pattern');
+  }
+
+  hasContactError(): boolean {
+    return (
+      this.publicationError() &&
+      !this.session.user()?.email?.trim() &&
+      !this.form.controls.phoneNumber.value.trim()
+    );
   }
 
   missingFieldLabelKey(field: string): string {
@@ -149,7 +179,8 @@ export class PublicationComponent implements OnInit {
       return 'publishProperty.progress.property';
     }
     if (field.startsWith('adresse.')) return 'publishProperty.progress.location';
-    if (field === 'surface') return 'publishProperty.progress.features';
+    if (field === 'surface' || field === 'typeChauffage')
+      return 'publishProperty.progress.features';
     if (field === 'titre' || field === 'description' || field === 'photos') {
       return 'publishProperty.progress.presentation';
     }
@@ -162,10 +193,13 @@ export class PublicationComponent implements OnInit {
     const shouldPublish = publishAfterSave && draft?.statutPublication === 'Brouillon';
     this.form.markAllAsTouched();
     const phoneNumber = this.form.controls.phoneNumber.value.trim();
-    if (shouldPublish && !phoneNumber) {
-      this.form.controls.phoneNumber.setErrors({ required: true });
-    }
-    if (draft === null || id === null || this.form.invalid || this.saving() || this.publishing()) {
+    if (
+      draft === null ||
+      id === null ||
+      this.saving() ||
+      this.publishing() ||
+      (!shouldPublish && this.form.invalid)
+    ) {
       return;
     }
 
@@ -200,36 +234,71 @@ export class PublicationComponent implements OnInit {
     this.quotaLimit.set(null);
     this.quotaCurrent.set(null);
 
-    this.publishApi
-      .updateDraft(id, request)
+    if (this.workspace && shouldPublish) {
+      this.workspace.stageFields(id, { prix: request.prix });
+      this.workspace.stagePhone(id, phoneNumber);
+    }
+
+    const invalidFields: string[] = [];
+    if (shouldPublish && (request.prix == null || this.form.controls.prix.invalid))
+      invalidFields.push('prix');
+    if (shouldPublish && !user.email.trim() && !phoneNumber) invalidFields.push('contact.moyen');
+    if (shouldPublish && phoneNumber && this.form.controls.phoneNumber.invalid)
+      invalidFields.push('contact.telephone');
+    const preflight: Observable<PropertyDraftCompleteness | null> =
+      shouldPublish && (this.workspace || invalidFields.length > 0)
+        ? this.publishApi.getCompleteness(id)
+        : of(null);
+
+    preflight
       .pipe(
+        switchMap((status) => {
+          if (status) {
+            const missing = [...new Set([...status.champsManquants, ...invalidFields])];
+            if (missing.length > 0) {
+              this.completeness.set({ estComplet: false, champsManquants: missing });
+              this.publicationError.set(true);
+              return EMPTY;
+            }
+          }
+          return this.publishApi.updateDraft(id, request);
+        }),
         tap(() => this.draft.set({ ...draft, ...request })),
-        switchMap(() => this.authApi.updateProfile(profileRequest)),
-        tap((updatedUser) => this.session.updateCurrentUser(updatedUser)),
-        switchMap(() => this.publishApi.getCompleteness(id)),
-        tap((completeness) => this.completeness.set(completeness)),
+        switchMap(() => {
+          if (this.workspace) {
+            if (this.form.controls.phoneNumber.dirty) this.workspace.stagePhone(id, phoneNumber);
+            return this.workspace.save(id);
+          }
+          return this.authApi
+            .updateProfile(profileRequest)
+            .pipe(tap((updatedUser) => this.session.updateCurrentUser(updatedUser)));
+        }),
+        switchMap(() => (shouldPublish ? this.publishApi.getCompleteness(id) : of(null))),
         switchMap((completeness) => {
-          if (!publishAfterSave) {
+          if (!completeness) {
             this.saveSucceeded.set(true);
-            return EMPTY;
+            this.form.markAsPristine();
+            return of(null);
           }
-          if (draft.statutPublication !== 'Brouillon') {
-            return of({ statutPublication: draft.statutPublication });
-          }
+          this.completeness.set(completeness);
           if (!completeness.estComplet) {
             this.publicationError.set(true);
             return EMPTY;
           }
           return this.publishApi.publish(id);
         }),
+        returnAfterDraftSave(this.router, !shouldPublish),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => activity.set(false)),
       )
       .subscribe({
         next: (result) => {
+          if (!result) return;
           this.published.set(result.statutPublication === 'Publiee');
           void this.router.navigate(
-            result.statutPublication === 'Publiee' ? ['/properties', id] : ['/account/properties'],
+            result.statutPublication === 'Publiee'
+              ? ['/properties', this.workspace?.serverId(id) ?? id]
+              : ['/account/properties'],
           );
         },
         error: (error: HttpErrorResponse) => {

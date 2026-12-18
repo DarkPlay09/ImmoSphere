@@ -30,6 +30,16 @@
     "closeMenu": "Close navigation menu"
   },
   "publishProperty": {
+    "exit": {
+      "title": "Leave this listing?",
+      "description": "If you leave without saving, your local changes will be discarded.",
+      "stay": "Stay",
+      "discard": "Leave without saving",
+      "save": "Save and leave",
+      "titleLabel": "Draft title",
+      "titlePlaceholder": "Give your listing a title",
+      "error": "Saving failed. Check your details or try again."
+    },
     "photoEditor": {
       "title": "ImmoSphere Studio",
       "comparison": "Review your edit",
@@ -167,6 +177,7 @@
       "retry": "Retry"
     },
     "states": {
+      "changesSaved": "All changes have been saved.",
       "loading": "Loading property types...",
       "loadError": "Unable to load the available choices.",
       "saved": "Your draft has been saved.",
@@ -176,10 +187,11 @@
       "addressConfirmation": {
         "enregistree": "Verified address saved",
         "saveError": "The draft was saved. The verified address could not be saved. Try again.",
-        "verify": "Verify address",
+        "showSuggestions": "View suggested addresses",
+        "boxNumber": "Unit {{number}}",
         "verification": "Verifying address…",
         "confirmee": "Address verified",
-        "ambigue": "Several addresses match. Choose the correct one.",
+        "ambigue": "Several addresses match your entry.",
         "choices": "Matching addresses",
         "introuvable": "Address not found. Check the street, house number and postal code.",
         "coordonneesIndisponibles": "Coordinates are unavailable for this address. Check the details or try again later.",
@@ -294,16 +306,36 @@
       "peb": {
         "title": "Energy performance (EPC)",
         "subtitle": "Official EPC certificate issued by an approved assessor",
-        "region": "Walloon Region",
+        "regions": {
+          "wallonia": "Walloon Region",
+          "brussels": "Brussels-Capital Region",
+          "flanders": "Flemish Region"
+        },
+        "addressRequired": "Enter the property address first to display the applicable energy scale.",
         "class": "Official energy class",
-        "selected": "Selected label",
+        "selected": "Automatically calculated label",
         "consumption": "Primary energy consumption",
         "number": "Unique EPC certificate number",
         "file": "Attach the certificate",
         "filePlaceholder": "Select a PDF certificate",
         "fileHint": "PDF file up to 10 MB",
-        "legalTitle": "Legal reminder:",
-        "legalText": "Enter the information shown on your energy certificate. The energy rating and unique code are required for publication."
+        "legalTitle": "Publication:",
+        "legalText": "If you provide energy consumption, a certificate number or a certificate file, select the heating type to publish the listing."
+      },
+      "documents": {
+        "title": "Additional documents",
+        "subtitle": "Add plans, certificates or other useful documents to your listing.",
+        "add": "Select PDF documents",
+        "uploading": "Adding documents...",
+        "hint": "Up to 20 PDF files, maximum 10 MB each",
+        "delete": "Delete {{name}}",
+        "errors": {
+          "limit": "You can add up to 20 additional documents.",
+          "format": "Additional documents must be PDF files.",
+          "size": "Each additional document must be no larger than 10 MB.",
+          "upload": "These documents could not be added. Try again.",
+          "delete": "This document could not be deleted. Try again."
+        }
       },
       "actions": {
         "back": "Back to location",
@@ -313,6 +345,7 @@
         "positiveSurface": "Enter an area greater than zero.",
         "year": "Enter a valid year of construction.",
         "consumption": "Enter a valid energy consumption.",
+        "heatingRequired": "The heating type is required when an energy certificate is provided.",
         "pebFormat": "The EPC certificate must be a PDF file.",
         "pebSize": "The EPC certificate cannot exceed 10 MB.",
         "negativeSurface": "The area cannot be negative.",
@@ -336,12 +369,12 @@
       "optional": "Optional",
       "information": {
         "title": "Presentation information",
-        "adTitle": "Listing title *",
+        "adTitle": "Listing title",
         "adTitlePlaceholder": "E.g. Bright family home with garden in Liège",
         "adTitleHint": "Choose a clear title that highlights the property's main assets."
       },
       "description": {
-        "title": "Property description *",
+        "title": "Property description",
         "placeholder": "Describe the rooms, equipment and distinctive features...",
         "tipTitle": "Writing tip:",
         "tip": "Describe the rooms, equipment and special features of your property (orientation, recent renovations, storage)."
@@ -358,11 +391,13 @@
         "main": "Main photo",
         "setMain": "Set as main",
         "photo": "Property photo",
+        "rename": "Rename photo",
         "delete": "Delete photo"
       },
       "tour": {
         "title": "360° virtual tour",
         "exclusive": "ImmoSphere exclusive",
+        "exclusiveTooltip": "This free feature is built directly into ImmoSphere: no external website or additional link is required.",
         "subtitle": "Let visitors explore your property remotely through interactive panoramic views, room by room.",
         "interactive": "Interactive 360°",
         "benefitExplore": "Explore rooms in immersive 360°",
@@ -379,7 +414,7 @@
       },
       "errors": {
         "required": "This field is required.",
-        "description": "The description must contain at least 20 characters.",
+        "description": "The description cannot exceed 5,000 characters.",
         "photoLimit": "You can add up to 20 non-AI photos.",
         "photoFormat": "Photos must be JPG, PNG or WebP files.",
         "photoSize": "Each photo must be no larger than 10 MB.",
@@ -401,7 +436,7 @@
       "required": "Required",
       "price": {
         "title": "Property price",
-        "label": "Asking price *",
+        "label": "Asking price",
         "hint": "Enter the seller's net amount, excluding acquisition notary fees.",
         "error": "Enter a price greater than zero."
       },
@@ -412,7 +447,7 @@
         "email": "Email address",
         "phone": "Phone number",
         "phonePlaceholder": "+32 470 12 34 56",
-        "phoneRequired": "A phone number is required to publish.",
+        "contactRequired": "Provide an email address or phone number to publish.",
         "phoneInvalid": "Enter a valid phone number.",
         "notProvided": "Not provided",
         "notice": "Your phone number is never shown publicly. Requests are forwarded through the platform."
@@ -425,7 +460,7 @@
           "typeBien": "Property type",
           "typeTransaction": "Transaction type",
           "titre": "Listing title",
-          "description": "Property description",
+          "description": "Property description (at least 20 characters)",
           "adresse": {
             "rue": "Street",
             "numero": "Street number",
@@ -434,9 +469,11 @@
           },
           "prix": "Asking price",
           "surface": "Living or land surface",
+          "typeChauffage": "Heating type (required when an energy certificate is provided)",
           "contact": {
             "email": "Contact email",
-            "telephone": "Contact phone number"
+            "telephone": "Contact phone number",
+            "moyen": "Contact email or phone number"
           },
           "photos": "At least one photo"
         }
@@ -953,6 +990,7 @@
       "title": "Immersive 360° tour",
       "description": "Explore the space and layout from home.",
       "roomsTitle": "Property rooms",
+      "renameRoom": "Rename this room",
       "loadingView": "Loading room...",
       "enableGyroscope": "Enable phone motion",
       "disableGyroscope": "Disable phone motion",
@@ -987,11 +1025,20 @@
       "empty": "No estimated internet speed is available for this property."
     },
     "energyCertificate": {
-      "title": "Energy certificate (Walloon PEB)",
+      "title": "Energy certificate",
+      "titles": {
+        "wallonia": "Energy certificate (Walloon PEB)",
+        "brussels": "Energy certificate (Brussels PEB)",
+        "flanders": "Energy certificate (Flemish EPC)"
+      },
       "certificateNumber": "Certificate number: {{number}}",
       "ratingLabel": "Energy rating {{rating}}",
       "specificConsumption": "Specific energy consumption",
-      "consumptionUnavailable": "Exact energy consumption not specified."
+      "consumptionUnavailable": "Exact energy consumption not specified.",
+      "unavailable": "No energy certificate information has been provided for this property.",
+      "documentLabel": "Energy certificate",
+      "downloadDocument": "Download certificate",
+      "documentUnavailable": "No energy certificate available"
     },
     "agent": {
       "title": "Property agent",
@@ -1040,6 +1087,7 @@
     "values": {
       "area": "{{value}} m²",
       "energyConsumption": "{{value}} kWh/m²/year",
+      "notProvided": "Not provided",
       "yes": "Yes",
       "no": "No"
     },
@@ -1086,6 +1134,12 @@
         "fireplace": "Fireplace"
       },
       "additionalTitle": "Additional information"
+    },
+    "additionalDocuments": {
+      "title": "Additional documents",
+      "subtitle": "View and download the documents related to this property.",
+      "download": "Download",
+      "downloadLabel": "Download {{name}}"
     }
   },
   "faq": {

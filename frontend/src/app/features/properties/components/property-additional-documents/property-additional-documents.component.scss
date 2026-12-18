@@ -1,0 +1,125 @@
+:host {
+  display: block;
+}
+
+.documents {
+  padding: 24px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 1px rgb(0 0 0 / 5%);
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    h2 {
+      margin: 0;
+      color: #1b1b20;
+      font-family: Manrope, Inter, sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 34px;
+      letter-spacing: -0.24px;
+    }
+
+    p {
+      margin: 2px 0 0;
+      color: #6b5b67;
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+  &__header-icon {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    place-items: center;
+    border-radius: 8px;
+    background: #f9e3f7;
+    color: #741b75;
+  }
+
+  &__list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid #e8dfe8;
+    border-radius: 8px;
+    color: #1b1b20;
+    text-decoration: none;
+    transition: border-color 120ms ease, background-color 120ms ease;
+
+    &:hover {
+      border-color: #741b75;
+      background: #fbf8fc;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #741b75;
+      outline-offset: 2px;
+    }
+  }
+
+  &__file-icon {
+    flex: 0 0 auto;
+    color: #741b75;
+  }
+
+  &__details {
+    display: grid;
+    min-width: 0;
+    flex: 1;
+
+    strong {
+      overflow: hidden;
+      font-size: 14px;
+      line-height: 20px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    small {
+      color: #6b5b67;
+      font-size: 12px;
+      line-height: 18px;
+    }
+  }
+
+  &__download {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    color: #741b75;
+    font-size: 14px;
+    font-weight: 600;
+
+    .material-symbols-outlined {
+      font-size: 20px;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  .documents {
+    padding: 20px;
+
+    &__download > span:last-child {
+      display: none;
+    }
+  }
+}

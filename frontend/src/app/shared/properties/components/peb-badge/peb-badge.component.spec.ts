@@ -31,4 +31,22 @@ describe('PebBadgeComponent', () => {
     expect(badge.classList.contains('peb-badge--large')).toBe(true);
     expect(badge.classList.contains('peb-badge--g')).toBe(true);
   });
+
+  it('styles a subdivided Brussels rating', () => {
+    fixture.componentRef.setInput('rating', 'B-');
+    fixture.detectChanges();
+
+    const badge: HTMLElement = fixture.nativeElement.querySelector('.peb-badge');
+    expect(badge.textContent?.trim()).toBe('PEB B-');
+    expect(badge.classList.contains('peb-badge--b-minus')).toBe(true);
+  });
+
+  it('can display the Flemish EPC prefix', () => {
+    fixture.componentRef.setInput('rating', 'A');
+    fixture.componentRef.setInput('prefix', 'EPC');
+    fixture.detectChanges();
+
+    const badge: HTMLElement = fixture.nativeElement.querySelector('.peb-badge');
+    expect(badge.textContent?.trim()).toBe('EPC A');
+  });
 });

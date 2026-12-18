@@ -30,6 +30,16 @@
     "closeMenu": "Fermer le menu de navigation"
   },
   "publishProperty": {
+    "exit": {
+      "title": "Quitter la publication ?",
+      "description": "Si tu quittes sans enregistrer, tes modifications locales seront supprimées.",
+      "stay": "Rester",
+      "discard": "Quitter sans enregistrer",
+      "save": "Enregistrer et quitter",
+      "titleLabel": "Titre du brouillon",
+      "titlePlaceholder": "Donne un titre à ton annonce",
+      "error": "L’enregistrement a échoué. Vérifie les informations ou réessaie."
+    },
     "photoEditor": {
       "title": "ImmoSphere Studio",
       "comparison": "Comparaison avant validation",
@@ -171,6 +181,7 @@
       "retry": "Réessayer"
     },
     "states": {
+      "changesSaved": "Toutes les modifications ont été enregistrées.",
       "loading": "Chargement des types de biens...",
       "loadError": "Impossible de charger les choix disponibles.",
       "saved": "Votre brouillon a bien été enregistré.",
@@ -180,10 +191,11 @@
       "addressConfirmation": {
         "enregistree": "Adresse confirmée et enregistrée",
         "saveError": "Le brouillon est enregistré. L’adresse confirmée n’a pas pu être enregistrée. Réessayez.",
-        "verify": "Vérifier l’adresse",
+        "showSuggestions": "Voir les adresses suggérées",
+        "boxNumber": "Boîte {{number}}",
         "verification": "Vérification en cours…",
         "confirmee": "Adresse vérifiée",
-        "ambigue": "Plusieurs adresses correspondent. Choisissez la bonne.",
+        "ambigue": "Plusieurs adresses correspondent à votre saisie.",
         "choices": "Adresses correspondantes",
         "introuvable": "Adresse introuvable. Vérifiez la rue, le numéro et le code postal.",
         "coordonneesIndisponibles": "Les coordonnées de cette adresse sont indisponibles. Vérifiez la saisie ou réessayez plus tard.",
@@ -298,16 +310,36 @@
       "peb": {
         "title": "Performance énergétique (PEB)",
         "subtitle": "Certificat PEB / EPC officiel délivré par un certificateur agréé",
-        "region": "Région Wallonne",
+        "regions": {
+          "wallonia": "Région wallonne",
+          "brussels": "Région de Bruxelles-Capitale",
+          "flanders": "Région flamande"
+        },
+        "addressRequired": "Renseignez d’abord l’adresse du bien pour afficher l’échelle énergétique applicable.",
         "class": "Classe énergétique officielle",
-        "selected": "Label sélectionné",
+        "selected": "Label calculé automatiquement",
         "consumption": "Consommation d'énergie primaire",
         "number": "Numéro unique de certificat PEB",
         "file": "Joindre le certificat",
         "filePlaceholder": "Sélectionner un certificat PDF",
         "fileHint": "Fichier PDF de 10 Mo maximum",
-        "legalTitle": "Rappel légal :",
-        "legalText": "Renseignez les informations figurant sur votre certificat énergétique. L'indice énergétique et le code unique sont requis lors de la publication."
+        "legalTitle": "Publication :",
+        "legalText": "Si vous renseignez une consommation, un numéro de certificat ou un fichier PEB, indiquez aussi le type de chauffage pour publier l’annonce."
+      },
+      "documents": {
+        "title": "Documents additionnels",
+        "subtitle": "Ajoutez des plans, certificats ou autres documents utiles à votre annonce.",
+        "add": "Sélectionner des documents PDF",
+        "uploading": "Ajout en cours...",
+        "hint": "Jusqu’à 20 fichiers PDF de 10 Mo maximum chacun",
+        "delete": "Supprimer {{name}}",
+        "errors": {
+          "limit": "Vous pouvez ajouter au maximum 20 documents additionnels.",
+          "format": "Les documents additionnels doivent être des fichiers PDF.",
+          "size": "Chaque document additionnel ne peut pas dépasser 10 Mo.",
+          "upload": "Impossible d’ajouter ces documents. Réessayez.",
+          "delete": "Impossible de supprimer ce document. Réessayez."
+        }
       },
       "actions": {
         "back": "Retour à la localisation",
@@ -317,6 +349,7 @@
         "positiveSurface": "Saisissez une surface supérieure à zéro.",
         "year": "Saisissez une année de construction valide.",
         "consumption": "Saisissez une consommation énergétique valide.",
+        "heatingRequired": "Le type de chauffage est obligatoire lorsqu’un PEB est renseigné.",
         "pebFormat": "Le certificat PEB doit être un fichier PDF.",
         "pebSize": "Le certificat PEB ne peut pas dépasser 10 Mo.",
         "negativeSurface": "La surface ne peut pas être négative.",
@@ -340,12 +373,12 @@
       "optional": "Facultatif",
       "information": {
         "title": "Informations de présentation",
-        "adTitle": "Titre de l'annonce *",
+        "adTitle": "Titre de l'annonce",
         "adTitlePlaceholder": "Ex. Maison familiale lumineuse avec jardin à Liège",
         "adTitleHint": "Choisissez un titre clair qui présente les principaux atouts de votre bien."
       },
       "description": {
-        "title": "Description du bien *",
+        "title": "Description du bien",
         "placeholder": "Décrivez les espaces, les équipements et les particularités de votre bien...",
         "tipTitle": "Conseil de rédaction :",
         "tip": "Décrivez les espaces, les équipements et les particularités de votre propriété (orientation, rénovations récentes, rangements)."
@@ -362,11 +395,13 @@
         "main": "Photo principale",
         "setMain": "Définir comme principale",
         "photo": "Photo du bien",
+        "rename": "Renommer la photo",
         "delete": "Supprimer la photo"
       },
       "tour": {
         "title": "Visite virtuelle 360°",
         "exclusive": "Exclusivité ImmoSphere",
+        "exclusiveTooltip": "Cette fonctionnalité gratuite est intégrée directement à ImmoSphere : aucun site externe ni lien supplémentaire n’est nécessaire.",
         "subtitle": "Permettez aux visiteurs de découvrir votre bien à distance grâce à des vues panoramiques interactives, pièce par pièce.",
         "interactive": "360° interactif",
         "benefitExplore": "Explorer les pièces à 360° en immersion totale",
@@ -383,7 +418,7 @@
       },
       "errors": {
         "required": "Ce champ est obligatoire.",
-        "description": "La description doit contenir au moins 20 caractères.",
+        "description": "La description ne peut pas dépasser 5 000 caractères.",
         "photoLimit": "Vous pouvez ajouter au maximum 20 photos hors IA.",
         "photoFormat": "Les photos doivent être au format JPG, PNG ou WebP.",
         "photoSize": "Chaque photo doit peser au maximum 10 Mo.",
@@ -405,7 +440,7 @@
       "required": "Requis",
       "price": {
         "title": "Prix du bien",
-        "label": "Prix demandé *",
+        "label": "Prix demandé",
         "hint": "Indiquez le montant net vendeur ou hors frais notariaux d'acquisition.",
         "error": "Saisissez un prix supérieur à zéro."
       },
@@ -416,7 +451,7 @@
         "email": "Adresse e-mail",
         "phone": "Numéro de téléphone",
         "phonePlaceholder": "+32 470 12 34 56",
-        "phoneRequired": "Le numéro de téléphone est requis pour publier.",
+        "contactRequired": "Renseignez une adresse e-mail ou un numéro de téléphone pour publier.",
         "phoneInvalid": "Saisissez un numéro de téléphone valide.",
         "notProvided": "Non renseigné",
         "notice": "Votre numéro n'est jamais affiché publiquement. Les demandes sont transmises via la plateforme."
@@ -429,7 +464,7 @@
           "typeBien": "Type de bien",
           "typeTransaction": "Type de transaction",
           "titre": "Titre de l'annonce",
-          "description": "Description du bien",
+          "description": "Description du bien (20 caractères minimum)",
           "adresse": {
             "rue": "Rue",
             "numero": "Numéro de l'adresse",
@@ -438,9 +473,11 @@
           },
           "prix": "Prix demandé",
           "surface": "Surface habitable ou surface du terrain",
+          "typeChauffage": "Type de chauffage (requis lorsqu’un PEB est renseigné)",
           "contact": {
             "email": "Adresse e-mail du contact",
-            "telephone": "Numéro de téléphone du contact"
+            "telephone": "Numéro de téléphone du contact",
+            "moyen": "Adresse e-mail ou numéro de téléphone du contact"
           },
           "photos": "Au moins une photo"
         }
@@ -957,6 +994,7 @@
       "title": "Visite immersive 360°",
       "description": "Explorez les volumes et l’agencement depuis chez vous.",
       "roomsTitle": "Pièces du bien",
+      "renameRoom": "Renommer cette pièce",
       "loadingView": "Chargement de la pièce...",
       "enableGyroscope": "Activer le mouvement du téléphone",
       "disableGyroscope": "Désactiver le mouvement du téléphone",
@@ -991,11 +1029,20 @@
       "empty": "Débit estimé non disponible pour ce bien."
     },
     "energyCertificate": {
-      "title": "Certificat Énergétique (PEB Wallonie)",
+      "title": "Certificat énergétique",
+      "titles": {
+        "wallonia": "Certificat énergétique (PEB Wallonie)",
+        "brussels": "Certificat énergétique (PEB Bruxelles)",
+        "flanders": "Certificat énergétique (EPC Flandre)"
+      },
       "certificateNumber": "Numéro de certificat : {{number}}",
       "ratingLabel": "Classe énergétique {{rating}}",
       "specificConsumption": "Consommation spécifique",
-      "consumptionUnavailable": "Consommation énergétique exacte non renseignée."
+      "consumptionUnavailable": "Consommation énergétique exacte non renseignée.",
+      "unavailable": "Le PEB n’est pas renseigné pour ce bien.",
+      "documentLabel": "Certificat PEB",
+      "downloadDocument": "Télécharger le certificat",
+      "documentUnavailable": "Aucun certificat PEB disponible"
     },
     "agent": {
       "title": "Agent du bien",
@@ -1044,6 +1091,7 @@
     "values": {
       "area": "{{value}} m²",
       "energyConsumption": "{{value}} kWh/m²/an",
+      "notProvided": "Non renseigné",
       "yes": "Oui",
       "no": "Non"
     },
@@ -1090,6 +1138,12 @@
         "fireplace": "Cheminée"
       },
       "additionalTitle": "Informations complémentaires"
+    },
+    "additionalDocuments": {
+      "title": "Documents additionnels",
+      "subtitle": "Consultez et téléchargez les documents liés à ce bien.",
+      "download": "Télécharger",
+      "downloadLabel": "Télécharger {{name}}"
     }
   },
   "faq": {

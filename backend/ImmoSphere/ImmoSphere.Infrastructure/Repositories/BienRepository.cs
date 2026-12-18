@@ -411,6 +411,7 @@ public partial class BienRepository : IBienRepository
         BienEntity? entity = await _context.Biens
             .Include(b => b.Images)
             .Include(b => b.Vues360)
+            .Include(b => b.DocumentsAdditionnels)
             .Include(b => b.RendezVous)
             .Include(b => b.Disponibilites)
             .Include(b => b.Favoris)
@@ -434,6 +435,7 @@ public partial class BienRepository : IBienRepository
 
         _context.Images.RemoveRange(entity.Images);
         _context.Vues360.RemoveRange(entity.Vues360);
+        _context.DocumentsAdditionnelsBiens.RemoveRange(entity.DocumentsAdditionnels);
         _context.RendezVous.RemoveRange(entity.RendezVous);
         _context.Disponibilites.RemoveRange(entity.Disponibilites);
         _context.Favoris.RemoveRange(entity.Favoris);
@@ -446,6 +448,7 @@ public partial class BienRepository : IBienRepository
             .ToArray();
         string[] assetPaths = entity.Vues360
             .Select(vue => vue.Chemin)
+            .Concat(entity.DocumentsAdditionnels.Select(document => document.Chemin))
             .Append(entity.CheminPeb)
             .Where(path => !string.IsNullOrWhiteSpace(path))
             .Cast<string>()
@@ -513,6 +516,11 @@ public partial class BienRepository : IBienRepository
                 Prix = b.Prix,
                 SurfaceHabitable = b.SurfaceHab,
                 SurfaceTerrain = b.SurfaceTerrain,
+                ConsommationEnergie = b.ConsEnergie,
+                NumeroPeb = b.NumPeb,
+                CheminPeb = b.CheminPeb,
+                PebBienId = b.PebBienId,
+                TypeChauffageId = b.TypeChauffageId,
                 EmailAnnonceur = b.Annonceur.IdentityUser.Email,
                 TelephoneAnnonceur = b.Annonceur.Telephone,
                 NombrePhotos = b.Images.Count
@@ -544,6 +552,11 @@ public partial class BienRepository : IBienRepository
                 Prix = b.Prix,
                 SurfaceHabitable = b.SurfaceHab,
                 SurfaceTerrain = b.SurfaceTerrain,
+                ConsommationEnergie = b.ConsEnergie,
+                NumeroPeb = b.NumPeb,
+                CheminPeb = b.CheminPeb,
+                PebBienId = b.PebBienId,
+                TypeChauffageId = b.TypeChauffageId,
                 EmailAnnonceur = b.Annonceur.IdentityUser.Email,
                 TelephoneAnnonceur = b.Annonceur.Telephone,
                 NombrePhotos = b.Images.Count
@@ -822,6 +835,7 @@ public partial class BienRepository : IBienRepository
             Peb = b.PebBien != null
                 ? b.PebBien.Libelle
                 : null,
+            ConsommationEnergie = b.ConsEnergie,
 
             SurfaceHabitable = b.SurfaceHab,
             NombreChambres = b.NbChambres,
@@ -1050,6 +1064,9 @@ public partial class BienRepository : IBienRepository
 
             // Panoramas publics, dans l'ordre de la visite 360°
             .Include(b => b.Vues360.OrderBy(vue => vue.Ordre))
+
+            // Documents publics, dans l'ordre choisi lors de la publication
+            .Include(b => b.DocumentsAdditionnels.OrderBy(document => document.Ordre))
 
             // Rendez-vous et leur statut
             .Include(b => b.RendezVous)

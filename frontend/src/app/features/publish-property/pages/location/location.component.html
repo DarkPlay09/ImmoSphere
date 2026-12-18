@@ -1,8 +1,13 @@
 <main class="location-page">
   <nav class="stepper" [attr.aria-label]="'publishProperty.progress.label' | translate">
     @for (step of steps; track step; let index = $index) {
-      <div
+      <button
+        type="button"
         class="stepper__item"
+        [disabled]="index === 1 || loading() || saving()"
+        [attr.aria-current]="index === 1 ? 'step' : null"
+        [attr.aria-label]="'publishProperty.progress.' + step | translate"
+        (click)="goToStep(step)"
         [class.stepper__item--complete]="index === 0"
         [class.stepper__item--active]="index === 1"
       >
@@ -10,7 +15,7 @@
           {{ index === 0 ? 'check' : index + 1 }}
         </span>
         <span class="stepper__label">{{ 'publishProperty.progress.' + step | translate }}</span>
-      </div>
+      </button>
       @if (index < steps.length - 1) {
         <span class="stepper__line" [class.stepper__line--complete]="index === 0"></span>
       }
@@ -49,13 +54,28 @@
                 {{ 'publishProperty.locationStep.address.title' | translate }}
               </h2>
             </div>
-            <small>{{ 'publishProperty.locationStep.address.requiredHint' | translate }}</small>
           </div>
 
           <div class="address-grid">
+            <label class="field">
+              <span>{{ 'publishProperty.locationStep.address.postcode' | translate }}</span>
+              <input
+                type="text"
+                formControlName="codePostal"
+                [placeholder]="'publishProperty.locationStep.address.postcodePlaceholder' | translate"
+                inputmode="numeric"
+                autocomplete="postal-code"
+              />
+              @if (hasError('codePostal', 'pattern')) {
+                <small class="field__error">{{
+                  'publishProperty.locationStep.errors.postcode' | translate
+                }}</small>
+              }
+            </label>
+
             <div class="field field--street">
               <label for="draft-street">
-                {{ 'publishProperty.locationStep.address.street' | translate }} *
+              {{ 'publishProperty.locationStep.address.street' | translate }}
               </label>
               <input
                 #streetInput
@@ -87,26 +107,16 @@
                   ('publishProperty.locationStep.streetSuggestions.' + suggestions.statut) | translate
                 }}</small>
               }
-              @if (hasError('rue', 'required')) {
-                <small class="field__error">{{
-                  'publishProperty.locationStep.errors.required' | translate
-                }}</small>
-              }
             </div>
 
             <label class="field field--number">
-              <span>{{ 'publishProperty.locationStep.address.number' | translate }} *</span>
+              <span>{{ 'publishProperty.locationStep.address.number' | translate }}</span>
               <input
                 type="text"
                 formControlName="numero"
                 [placeholder]="'publishProperty.locationStep.address.numberPlaceholder' | translate"
                 autocomplete="address-line2"
               />
-              @if (hasError('numero', 'required')) {
-                <small class="field__error">{{
-                  'publishProperty.locationStep.errors.required' | translate
-                }}</small>
-              }
             </label>
 
             <label class="field">
@@ -119,42 +129,17 @@
             </label>
 
             <label class="field">
-              <span>{{ 'publishProperty.locationStep.address.postcode' | translate }} *</span>
-              <input
-                type="text"
-                formControlName="codePostal"
-                [placeholder]="'publishProperty.locationStep.address.postcodePlaceholder' | translate"
-                inputmode="numeric"
-                autocomplete="postal-code"
-              />
-              @if (hasError('codePostal', 'required')) {
-                <small class="field__error">{{
-                  'publishProperty.locationStep.errors.required' | translate
-                }}</small>
-              } @else if (hasError('codePostal', 'pattern')) {
-                <small class="field__error">{{
-                  'publishProperty.locationStep.errors.postcode' | translate
-                }}</small>
-              }
-            </label>
-
-            <label class="field">
-              <span>{{ 'publishProperty.locationStep.address.city' | translate }} *</span>
+              <span>{{ 'publishProperty.locationStep.address.city' | translate }}</span>
               <input
                 type="text"
                 formControlName="localite"
                 [placeholder]="'publishProperty.locationStep.address.cityPlaceholder' | translate"
                 autocomplete="address-level2"
               />
-              @if (hasError('localite', 'required')) {
-                <small class="field__error">{{
-                  'publishProperty.locationStep.errors.required' | translate
-                }}</small>
-              }
             </label>
 
             <label class="field">
-              <span>{{ 'publishProperty.locationStep.address.province' | translate }} *</span>
+              <span>{{ 'publishProperty.locationStep.address.province' | translate }}</span>
               <span class="field__control ui-select">
                 <select formControlName="provinceId" autocomplete="address-level1">
                   <option [ngValue]="null" disabled>
@@ -167,26 +152,11 @@
 
                 <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
               </span>
-              @if (hasError('provinceId', 'required')) {
-                <small class="field__error">{{
-                  'publishProperty.locationStep.errors.required' | translate
-                }}</small>
-              }
             </label>
           </div>
 
           <div class="address-confirmation">
             @let confirmation = confirmationAdresse();
-            @if (confirmation.statut !== 'enregistree') {
-              <button
-                type="button"
-                class="button button--secondary address-confirmation__verify"
-                [disabled]="confirmation.statut === 'verification'"
-                (click)="verifierAdresse()"
-              >
-                {{ 'publishProperty.locationStep.addressConfirmation.verify' | translate }}
-              </button>
-            }
             @if (confirmation.statut !== 'repos') {
               <p
                 class="address-confirmation__status"
@@ -198,7 +168,7 @@
                   <strong>
                     {{ confirmation.adresse.rue }} {{ confirmation.adresse.numero }}
                     @if (confirmation.adresse.boite; as boite) {
-                      ({{ 'publishProperty.locationStep.address.box' | translate }} {{ boite }})
+                      ({{ 'publishProperty.locationStep.addressConfirmation.boxNumber' | translate: { number: boite } }})
                     }
                     · {{ confirmation.adresse.codePostal }} {{ confirmation.adresse.localite }}
                   </strong>
@@ -206,8 +176,19 @@
               </p>
             }
             @if (confirmation.statut === 'ambigue') {
+              <button
+                type="button"
+                class="button button--secondary address-confirmation__suggest"
+                [attr.aria-expanded]="suggestionsAdresseVisibles()"
+                aria-controls="address-confirmation-choices"
+                (click)="suggestionsAdresseVisibles.set(!suggestionsAdresseVisibles())"
+              >
+                {{ 'publishProperty.locationStep.addressConfirmation.showSuggestions' | translate }}
+              </button>
               <ul
+                id="address-confirmation-choices"
                 class="street-suggestions address-confirmation__choices"
+                [hidden]="!suggestionsAdresseVisibles()"
                 [attr.aria-label]="'publishProperty.locationStep.addressConfirmation.choices' | translate"
               >
                 @for (adresse of confirmation.correspondances; track adresse.identifiantBest) {
@@ -215,7 +196,7 @@
                     <button type="button" (click)="choisirAdresse(adresse)">
                       {{ adresse.rue }} {{ adresse.numero }}
                       @if (adresse.boite; as boite) {
-                        ({{ 'publishProperty.locationStep.address.box' | translate }} {{ boite }})
+                        ({{ 'publishProperty.locationStep.addressConfirmation.boxNumber' | translate: { number: boite } }})
                       }
                       <span>{{ adresse.codePostal }} {{ adresse.localite }}</span>
                     </button>
@@ -290,7 +271,7 @@
         @if (saveSucceeded()) {
           <p class="form-message form-message--success" role="status">
             <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
-            {{ 'publishProperty.locationStep.states.saved' | translate }}
+            {{ 'publishProperty.states.changesSaved' | translate }}
           </p>
         } @else if (submitError()) {
           <p class="form-message form-message--error" role="alert">
@@ -306,9 +287,6 @@
 
         <footer class="form-actions">
           <div class="form-actions__left">
-            <button type="button" class="button button--ghost" [disabled]="saving()" (click)="cancel()">
-              {{ 'publishProperty.actions.cancel' | translate }}
-            </button>
             <button type="button" class="button button--back" [disabled]="saving()" (click)="backToPropertyType()">
               <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
               {{ 'publishProperty.locationStep.actions.back' | translate }}

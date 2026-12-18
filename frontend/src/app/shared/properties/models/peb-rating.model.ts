@@ -1,4 +1,11 @@
-export const PEB_RATINGS = ['A++', 'A+', 'A', 'B', 'C', 'D', 'E', 'F', 'G'] as const;
+export const PEB_RATINGS = [
+  'A++', 'A+', 'A', 'A-',
+  'B+', 'B', 'B-',
+  'C+', 'C', 'C-',
+  'D+', 'D', 'D-',
+  'E+', 'E', 'E-',
+  'F', 'G',
+] as const;
 
 export type PebRating = (typeof PEB_RATINGS)[number];
 

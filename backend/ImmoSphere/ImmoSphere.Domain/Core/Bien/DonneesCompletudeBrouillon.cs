@@ -13,6 +13,11 @@ public sealed class DonneesCompletudeBrouillon
     public decimal? Prix { get; init; }
     public decimal? SurfaceHabitable { get; init; }
     public decimal? SurfaceTerrain { get; init; }
+    public decimal? ConsommationEnergie { get; init; }
+    public string? NumeroPeb { get; init; }
+    public string? CheminPeb { get; init; }
+    public int? PebBienId { get; init; }
+    public int? TypeChauffageId { get; init; }
     public string? EmailAnnonceur { get; init; }
     public string? TelephoneAnnonceur { get; init; }
     public int NombrePhotos { get; init; }

@@ -30,6 +30,16 @@
     "closeMenu": "Navigationsmenü schließen"
   },
   "publishProperty": {
+    "exit": {
+      "title": "Inserat verlassen?",
+      "description": "Wenn du ohne Speichern gehst, werden deine lokalen Änderungen verworfen.",
+      "stay": "Bleiben",
+      "discard": "Ohne Speichern verlassen",
+      "save": "Speichern und verlassen",
+      "titleLabel": "Titel des Entwurfs",
+      "titlePlaceholder": "Gib deinem Inserat einen Titel",
+      "error": "Speichern fehlgeschlagen. Prüfe deine Angaben oder versuche es erneut."
+    },
     "photoEditor": {
       "title": "ImmoSphere Studio",
       "comparison": "Vergleich vor dem Speichern",
@@ -167,6 +177,7 @@
       "retry": "Erneut versuchen"
     },
     "states": {
+      "changesSaved": "Alle Änderungen wurden gespeichert.",
       "loading": "Immobilientypen werden geladen...",
       "loadError": "Die verfügbaren Optionen konnten nicht geladen werden.",
       "saved": "Ihr Entwurf wurde gespeichert.",
@@ -176,10 +187,11 @@
       "addressConfirmation": {
         "enregistree": "Bestätigte Adresse gespeichert",
         "saveError": "Der Entwurf wurde gespeichert. Die bestätigte Adresse konnte nicht gespeichert werden. Versuchen Sie es erneut.",
-        "verify": "Adresse prüfen",
+        "showSuggestions": "Adressvorschläge anzeigen",
+        "boxNumber": "Wohnung {{number}}",
         "verification": "Adresse wird geprüft…",
         "confirmee": "Adresse bestätigt",
-        "ambigue": "Mehrere Adressen stimmen überein. Wählen Sie die richtige aus.",
+        "ambigue": "Mehrere Adressen entsprechen Ihrer Eingabe.",
         "choices": "Passende Adressen",
         "introuvable": "Adresse nicht gefunden. Prüfen Sie Straße, Hausnummer und Postleitzahl.",
         "coordonneesIndisponibles": "Für diese Adresse sind keine Koordinaten verfügbar. Prüfen Sie die Eingabe oder versuchen Sie es später erneut.",
@@ -294,16 +306,36 @@
       "peb": {
         "title": "Energieeffizienz (PEB/EPC)",
         "subtitle": "Offizieller Energieausweis eines zugelassenen Gutachters",
-        "region": "Wallonische Region",
+        "regions": {
+          "wallonia": "Wallonische Region",
+          "brussels": "Region Brüssel-Hauptstadt",
+          "flanders": "Flämische Region"
+        },
+        "addressRequired": "Geben Sie zuerst die Adresse der Immobilie ein, um die geltende Energieskala anzuzeigen.",
         "class": "Offizielle Energieklasse",
-        "selected": "Ausgewähltes Label",
+        "selected": "Automatisch berechnetes Label",
         "consumption": "Primärenergieverbrauch",
         "number": "Eindeutige Zertifikatsnummer",
         "file": "Zertifikat anhängen",
         "filePlaceholder": "PDF-Zertifikat auswählen",
         "fileHint": "PDF-Datei bis 10 MB",
-        "legalTitle": "Rechtlicher Hinweis:",
-        "legalText": "Tragen Sie die Angaben Ihres Energieausweises ein. Energiekennwert und eindeutiger Code sind für die Veröffentlichung erforderlich."
+        "legalTitle": "Veröffentlichung:",
+        "legalText": "Wenn Sie den Energieverbrauch, eine Zertifikatsnummer oder eine Zertifikatsdatei angeben, wählen Sie für die Veröffentlichung auch die Heizungsart aus."
+      },
+      "documents": {
+        "title": "Zusätzliche Dokumente",
+        "subtitle": "Fügen Sie Pläne, Bescheinigungen oder andere nützliche Dokumente zur Anzeige hinzu.",
+        "add": "PDF-Dokumente auswählen",
+        "uploading": "Dokumente werden hinzugefügt...",
+        "hint": "Bis zu 20 PDF-Dateien mit jeweils maximal 10 MB",
+        "delete": "{{name}} löschen",
+        "errors": {
+          "limit": "Sie können maximal 20 zusätzliche Dokumente hinzufügen.",
+          "format": "Zusätzliche Dokumente müssen PDF-Dateien sein.",
+          "size": "Jedes zusätzliche Dokument darf maximal 10 MB groß sein.",
+          "upload": "Diese Dokumente konnten nicht hinzugefügt werden. Versuchen Sie es erneut.",
+          "delete": "Dieses Dokument konnte nicht gelöscht werden. Versuchen Sie es erneut."
+        }
       },
       "actions": {
         "back": "Zurück zum Standort",
@@ -313,6 +345,7 @@
         "positiveSurface": "Geben Sie eine Fläche größer als null ein.",
         "year": "Geben Sie ein gültiges Baujahr ein.",
         "consumption": "Geben Sie einen gültigen Energieverbrauch ein.",
+        "heatingRequired": "Die Heizungsart ist erforderlich, wenn ein Energieausweis angegeben wird.",
         "pebFormat": "Der Energieausweis muss eine PDF-Datei sein.",
         "pebSize": "Der Energieausweis darf nicht größer als 10 MB sein.",
         "negativeSurface": "Die Fläche darf nicht negativ sein.",
@@ -336,12 +369,12 @@
       "optional": "Optional",
       "information": {
         "title": "Präsentationsangaben",
-        "adTitle": "Titel der Anzeige *",
+        "adTitle": "Titel der Anzeige",
         "adTitlePlaceholder": "Z. B. Helles Familienhaus mit Garten in Lüttich",
         "adTitleHint": "Wählen Sie einen klaren Titel, der die wichtigsten Vorzüge hervorhebt."
       },
       "description": {
-        "title": "Beschreibung der Immobilie *",
+        "title": "Beschreibung der Immobilie",
         "placeholder": "Beschreiben Sie Räume, Ausstattung und Besonderheiten...",
         "tipTitle": "Schreibtipp:",
         "tip": "Beschreiben Sie Räume, Ausstattung und Besonderheiten (Ausrichtung, Renovierungen, Stauraum)."
@@ -358,11 +391,13 @@
         "main": "Hauptfoto",
         "setMain": "Als Hauptfoto festlegen",
         "photo": "Foto der Immobilie",
+        "rename": "Foto umbenennen",
         "delete": "Foto löschen"
       },
       "tour": {
         "title": "Virtueller 360°-Rundgang",
         "exclusive": "Exklusiv bei ImmoSphere",
+        "exclusiveTooltip": "Diese kostenlose Funktion ist direkt in ImmoSphere integriert: Es ist weder eine externe Website noch ein zusätzlicher Link erforderlich.",
         "subtitle": "Lassen Sie Besucher Ihre Immobilie aus der Ferne über interaktive Panoramabilder entdecken.",
         "interactive": "Interaktiv 360°",
         "benefitExplore": "Räume immersiv in 360° erkunden",
@@ -379,7 +414,7 @@
       },
       "errors": {
         "required": "Dieses Feld ist erforderlich.",
-        "description": "Die Beschreibung muss mindestens 20 Zeichen enthalten.",
+        "description": "Die Beschreibung darf höchstens 5.000 Zeichen enthalten.",
         "photoLimit": "Sie können maximal 20 Fotos ohne KI hinzufügen.",
         "photoFormat": "Fotos müssen im JPG-, PNG- oder WebP-Format vorliegen.",
         "photoSize": "Jedes Foto darf maximal 10 MB groß sein.",
@@ -401,7 +436,7 @@
       "required": "Erforderlich",
       "price": {
         "title": "Immobilienpreis",
-        "label": "Angebotspreis *",
+        "label": "Angebotspreis",
         "hint": "Geben Sie den Nettobetrag für den Verkäufer ohne Notarkosten an.",
         "error": "Geben Sie einen Preis größer als null ein."
       },
@@ -412,7 +447,7 @@
         "email": "E-Mail-Adresse",
         "phone": "Telefonnummer",
         "phonePlaceholder": "+32 470 12 34 56",
-        "phoneRequired": "Zum Veröffentlichen ist eine Telefonnummer erforderlich.",
+        "contactRequired": "Geben Sie zum Veröffentlichen eine E-Mail-Adresse oder Telefonnummer an.",
         "phoneInvalid": "Geben Sie eine gültige Telefonnummer ein.",
         "notProvided": "Nicht angegeben",
         "notice": "Ihre Telefonnummer wird nie öffentlich angezeigt. Anfragen werden über die Plattform weitergeleitet."
@@ -425,7 +460,7 @@
           "typeBien": "Immobilientyp",
           "typeTransaction": "Transaktionstyp",
           "titre": "Anzeigentitel",
-          "description": "Immobilienbeschreibung",
+          "description": "Immobilienbeschreibung (mindestens 20 Zeichen)",
           "adresse": {
             "rue": "Straße",
             "numero": "Hausnummer",
@@ -434,9 +469,11 @@
           },
           "prix": "Angebotspreis",
           "surface": "Wohn- oder Grundstücksfläche",
+          "typeChauffage": "Heizungsart (erforderlich, wenn ein Energieausweis angegeben wird)",
           "contact": {
             "email": "Kontakt-E-Mail",
-            "telephone": "Kontakttelefonnummer"
+            "telephone": "Kontakttelefonnummer",
+            "moyen": "Kontakt-E-Mail-Adresse oder Telefonnummer"
           },
           "photos": "Mindestens ein Foto"
         }
@@ -953,6 +990,7 @@
       "title": "Immersive 360°-Besichtigung",
       "description": "Erkunden Sie Räume und Aufteilung von zu Hause aus.",
       "roomsTitle": "Räume der Immobilie",
+      "renameRoom": "Diesen Raum umbenennen",
       "loadingView": "Raum wird geladen...",
       "enableGyroscope": "Handybewegung aktivieren",
       "disableGyroscope": "Handybewegung deaktivieren",
@@ -987,11 +1025,20 @@
       "empty": "Für diese Immobilie liegt keine Geschwindigkeitsschätzung vor."
     },
     "energyCertificate": {
-      "title": "Energiezertifikat (wallonischer PEB)",
+      "title": "Energiezertifikat",
+      "titles": {
+        "wallonia": "Energiezertifikat (wallonischer PEB)",
+        "brussels": "Energiezertifikat (Brüsseler PEB)",
+        "flanders": "Energiezertifikat (flämisches EPC)"
+      },
       "certificateNumber": "Zertifikatsnummer: {{number}}",
       "ratingLabel": "Energieklasse {{rating}}",
       "specificConsumption": "Spezifischer Energieverbrauch",
-      "consumptionUnavailable": "Genauer Energieverbrauch nicht angegeben."
+      "consumptionUnavailable": "Genauer Energieverbrauch nicht angegeben.",
+      "unavailable": "Für diese Immobilie wurden keine Energieausweisdaten angegeben.",
+      "documentLabel": "Energiezertifikat",
+      "downloadDocument": "Zertifikat herunterladen",
+      "documentUnavailable": "Kein Energiezertifikat verfügbar"
     },
     "agent": {
       "title": "Immobilienmakler",
@@ -1040,6 +1087,7 @@
     "values": {
       "area": "{{value}} m²",
       "energyConsumption": "{{value}} kWh/m²/Jahr",
+      "notProvided": "Nicht angegeben",
       "yes": "Ja",
       "no": "Nein"
     },
@@ -1086,6 +1134,12 @@
         "fireplace": "Kamin"
       },
       "additionalTitle": "Zusätzliche Informationen"
+    },
+    "additionalDocuments": {
+      "title": "Zusätzliche Dokumente",
+      "subtitle": "Dokumente zu dieser Immobilie ansehen und herunterladen.",
+      "download": "Herunterladen",
+      "downloadLabel": "{{name}} herunterladen"
     }
   },
   "faq": {

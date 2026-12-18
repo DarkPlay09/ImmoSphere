@@ -1,3 +1,10 @@
+import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
+import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
+import {
+  navigateToPublicationStep,
+  PUBLICATION_STEPS,
+  PublicationStep,
+} from '../../utils/publication-steps';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,12 +20,18 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { finalize, forkJoin, map, of, switchMap } from 'rxjs';
+import { finalize, forkJoin, map, merge, of, switchMap } from 'rxjs';
 
 import { PropertySearchOptionsService } from '../../../../shared/properties/data-access/property-search-options.service';
 import { PropertySearchOption } from '../../../../shared/properties/models/property-search-options.model';
 import {
+  findPebStep,
+  getPebScale,
+  pebRegionFromProvince,
+} from '../../../../shared/properties/models/peb-scale.model';
+import {
   PropertyDraftDetail,
+  PropertyDraftDocument,
   PublishPropertyApiService,
   UpdatePropertyDraftRequest,
 } from '../../data-access/publish-property-api.service';
@@ -26,6 +39,8 @@ import { focusControl, focusFirstInvalidField, invalidFields } from '../../utils
 import { CHARACTERISTICS_VALIDATED_FIELDS } from './characteristics-fields';
 
 const MAX_PEB_FILE_SIZE = 10 * 1024 * 1024;
+const MAX_ADDITIONAL_DOCUMENTS = 20;
+const MAX_ADDITIONAL_DOCUMENT_SIZE = 10 * 1024 * 1024;
 
 const EQUIPMENTS = [
   { key: 'garage', icon: 'garage' },
@@ -57,12 +72,18 @@ export class CharacteristicsComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly publishApi = inject(PublishPropertyApiService);
+  private readonly workspace = this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
   private readonly optionsService = inject(PropertySearchOptionsService);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
+  readonly steps = PUBLICATION_STEPS;
+
+  goToStep(step: PublicationStep): void {
+    if (this.draftId !== null) navigateToPublicationStep(this.router, this.draftId, step);
+  }
   readonly equipments = EQUIPMENTS;
   readonly pebs = signal<PropertySearchOption[]>([]);
+  readonly provinces = signal<PropertySearchOption[]>([]);
   readonly states = signal<PropertySearchOption[]>([]);
   readonly heatingTypes = signal<PropertySearchOption[]>([]);
   readonly loading = signal(true);
@@ -74,6 +95,10 @@ export class CharacteristicsComponent implements OnInit {
   readonly selectedPebFile = signal<File | null>(null);
   readonly existingPebFileName = signal<string | null>(null);
   readonly fileErrorKey = signal<string | null>(null);
+  readonly additionalDocuments = signal<PropertyDraftDocument[]>([]);
+  readonly additionalDocumentErrorKey = signal<string | null>(null);
+  readonly addingDocuments = signal(false);
+  readonly maxAdditionalDocuments = MAX_ADDITIONAL_DOCUMENTS;
 
   private readonly draft = signal<PropertyDraftDetail | null>(null);
   private readonly formElement = viewChild<ElementRef<HTMLFormElement>>('formElement');
@@ -82,10 +107,7 @@ export class CharacteristicsComponent implements OnInit {
   private draftId: number | null = null;
 
   readonly form = this.formBuilder.group({
-    surfaceHabitable: this.formBuilder.control<number | null>(null, [
-      Validators.required,
-      Validators.min(1),
-    ]),
+    surfaceHabitable: this.formBuilder.control<number | null>(null, Validators.min(1)),
     surfaceTerrain: this.formBuilder.control<number | null>(null, Validators.min(0)),
     surfaceTerrasse: this.formBuilder.control<number | null>(null, Validators.min(0)),
     surfaceJardin: this.formBuilder.control<number | null>(null, Validators.min(0)),
@@ -111,14 +133,39 @@ export class CharacteristicsComponent implements OnInit {
     etatId: this.formBuilder.control<number | null>(null),
     typeChauffageId: this.formBuilder.control<number | null>(null),
     pebBienId: this.formBuilder.control<number | null>(null),
-    consommationEnergie: this.formBuilder.control<number | null>(null, [
-      Validators.required,
-      Validators.min(0),
-    ]),
+    consommationEnergie: this.formBuilder.control<number | null>(null),
     numeroPeb: ['', Validators.maxLength(100)],
   });
 
   private readonly formStatus = toSignal(this.form.statusChanges, { initialValue: this.form.status });
+
+  readonly pebRegion = computed(() => {
+    const draft = this.draft();
+    if (!draft?.codePostal?.trim() || !draft.localite?.trim()) {
+      return null;
+    }
+    if (draft.region) {
+      return draft.region;
+    }
+    if (!draft.provinceId) {
+      return null;
+    }
+    const province = this.provinces().find(({ id }) => id === draft.provinceId)?.libelle;
+    return pebRegionFromProvince(province);
+  });
+
+  readonly pebRegionLabelKey = computed(() => {
+    const region = this.pebRegion();
+    return region ? `publishProperty.featuresStep.peb.regions.${region}` : null;
+  });
+
+  readonly regionalPebOptions = computed(() => {
+    const optionsByLabel = new Map(this.pebs().map((option) => [option.libelle.toUpperCase(), option]));
+    return getPebScale(this.pebRegion()).flatMap((step) => {
+      const option = optionsByLabel.get(step.rating);
+      return option ? [{ ...option, range: step.range, color: step.color }] : [];
+    });
+  });
 
   readonly errorSummary = computed(() => {
     this.formStatus();
@@ -126,6 +173,25 @@ export class CharacteristicsComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
+    this.form.controls.consommationEnergie.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.synchronizePebSelection());
+    merge(
+      this.form.controls.consommationEnergie.valueChanges,
+      this.form.controls.numeroPeb.valueChanges,
+    )
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.synchronizeHeatingRequirement());
+    this.form.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      if (this.workspace && this.form.dirty && this.draftId !== null) {
+        this.workspace.stageFields(this.draftId, this.form.getRawValue());
+      }
+    });
     this.loadDraft();
   }
 
@@ -139,7 +205,7 @@ export class CharacteristicsComponent implements OnInit {
 
   loadDraft(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!Number.isInteger(id) || (id <= 0 && !(this.workspace && id === LOCAL_DRAFT_ID))) {
       this.loading.set(false);
       this.loadError.set(true);
       return;
@@ -152,17 +218,20 @@ export class CharacteristicsComponent implements OnInit {
     forkJoin({
       draft: this.publishApi.getDraft(id),
       options: this.optionsService.getOptions(),
+      documents: this.publishApi.getAdditionalDocuments(id),
     })
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.loading.set(false)),
       )
       .subscribe({
-        next: ({ draft, options }) => {
+        next: ({ draft, options, documents }) => {
           this.draft.set(draft);
           this.pebs.set(options.pebs);
+          this.provinces.set(options.provinces);
           this.states.set(options.etats);
           this.heatingTypes.set(options.typesChauffage ?? []);
+          this.additionalDocuments.set(documents);
           this.existingPebFileName.set(this.fileNameFromPath(draft.cheminPeb));
           this.form.patchValue({
             surfaceHabitable: draft.surfaceHabitable ?? null,
@@ -191,6 +260,8 @@ export class CharacteristicsComponent implements OnInit {
             consommationEnergie: draft.consommationEnergie ?? null,
             numeroPeb: draft.numeroPeb ?? '',
           });
+          this.synchronizePebSelection();
+          this.synchronizeHeatingRequirement();
         },
         error: () => this.loadError.set(true),
       });
@@ -201,16 +272,14 @@ export class CharacteristicsComponent implements OnInit {
     return control.touched && control.hasError(error);
   }
 
+  isHeatingRequired(): boolean {
+    return this.form.controls.typeChauffageId.hasValidator(Validators.required);
+  }
+
   adjustCounter(controlName: CounterKey, delta: number): void {
     const control = this.form.controls[controlName];
     control.setValue(Math.max(0, (control.value ?? 0) + delta));
     control.markAsDirty();
-    this.resetSaveState();
-  }
-
-  selectPeb(id: number): void {
-    this.form.controls.pebBienId.setValue(id);
-    this.form.controls.pebBienId.markAsDirty();
     this.resetSaveState();
   }
 
@@ -219,15 +288,10 @@ export class CharacteristicsComponent implements OnInit {
   }
 
   selectedPebLabel(): string | null {
-    const selectedId = this.form.controls.pebBienId.value;
-    return this.pebs().find((peb) => peb.id === selectedId)?.libelle ?? null;
-  }
-
-  pebClass(label: string): string {
-    return `peb-option--${label
-      .toLowerCase()
-      .replace(/\+/g, 'plus')
-      .replace(/[^a-z0-9]/g, '')}`;
+    const consumption = this.form.controls.consommationEnergie.value;
+    return consumption === null || !Number.isFinite(consumption)
+      ? null
+      : findPebStep(this.pebRegion(), consumption)?.rating ?? null;
   }
 
   onPebFileSelected(event: Event): void {
@@ -237,6 +301,7 @@ export class CharacteristicsComponent implements OnInit {
 
     if (file === null) {
       this.selectedPebFile.set(null);
+      this.synchronizeHeatingRequirement();
       return;
     }
 
@@ -245,6 +310,7 @@ export class CharacteristicsComponent implements OnInit {
       this.selectedPebFile.set(null);
       this.fileErrorKey.set('publishProperty.featuresStep.errors.pebFormat');
       input.value = '';
+      this.synchronizeHeatingRequirement();
       return;
     }
 
@@ -252,15 +318,77 @@ export class CharacteristicsComponent implements OnInit {
       this.selectedPebFile.set(null);
       this.fileErrorKey.set('publishProperty.featuresStep.errors.pebSize');
       input.value = '';
+      this.synchronizeHeatingRequirement();
       return;
     }
 
     this.selectedPebFile.set(file);
+    this.synchronizeHeatingRequirement();
+    if (this.draftId !== null) this.workspace?.uploadPeb(this.draftId, file).subscribe();
     this.resetSaveState();
   }
 
-  cancel(): void {
-    void this.router.navigate(['/']);
+  onAdditionalDocumentsSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const files = Array.from(input.files ?? []);
+    this.additionalDocumentErrorKey.set(null);
+    input.value = '';
+    if (files.length === 0) return;
+    if (this.additionalDocuments().length + files.length > MAX_ADDITIONAL_DOCUMENTS) {
+      this.additionalDocumentErrorKey.set('publishProperty.featuresStep.documents.errors.limit');
+      return;
+    }
+    if (files.some((file) => file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))) {
+      this.additionalDocumentErrorKey.set('publishProperty.featuresStep.documents.errors.format');
+      return;
+    }
+    if (files.some((file) => file.size > MAX_ADDITIONAL_DOCUMENT_SIZE)) {
+      this.additionalDocumentErrorKey.set('publishProperty.featuresStep.documents.errors.size');
+      return;
+    }
+    const id = this.draftId;
+    if (id === null || this.addingDocuments()) return;
+
+    this.addingDocuments.set(true);
+    forkJoin(files.map((file) => this.publishApi.uploadAdditionalDocument(id, file)))
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.addingDocuments.set(false)),
+      )
+      .subscribe({
+        next: (documents) => {
+          this.additionalDocuments.update((current) => [...current, ...documents]);
+          this.resetSaveState();
+        },
+        error: () => this.additionalDocumentErrorKey.set(
+          'publishProperty.featuresStep.documents.errors.upload',
+        ),
+      });
+  }
+
+  deleteAdditionalDocument(documentId: number): void {
+    const id = this.draftId;
+    if (id === null) return;
+    this.additionalDocumentErrorKey.set(null);
+    this.publishApi.deleteAdditionalDocument(id, documentId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.additionalDocuments.update((documents) =>
+            documents.filter((document) => document.id !== documentId),
+          );
+          this.resetSaveState();
+        },
+        error: () => this.additionalDocumentErrorKey.set(
+          'publishProperty.featuresStep.documents.errors.delete',
+        ),
+      });
+  }
+
+  documentSize(size: number): string {
+    return size < 1024 * 1024
+      ? `${Math.max(1, Math.round(size / 1024))} Ko`
+      : `${(size / (1024 * 1024)).toFixed(1)} Mo`;
   }
 
   backToLocation(): void {
@@ -274,7 +402,7 @@ export class CharacteristicsComponent implements OnInit {
     const id = this.draftId;
 
     this.form.markAllAsTouched();
-    if (this.form.invalid) {
+    if (this.hasBlockingFormErrors()) {
       this.revealInvalidFields();
       return;
     }
@@ -298,6 +426,10 @@ export class CharacteristicsComponent implements OnInit {
             ? of(null)
             : this.publishApi.uploadPeb(id, selectedFile).pipe(map((response) => response.url)),
         ),
+        switchMap((pebPath) => this.workspace && !continueAfterSave
+          ? this.workspace.save(id).pipe(map(() => pebPath))
+          : of(pebPath)),
+        returnAfterDraftSave(this.router, !continueAfterSave),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {
           this.saving.set(false);
@@ -316,6 +448,7 @@ export class CharacteristicsComponent implements OnInit {
             this.selectedPebFile.set(null);
           }
           this.saveSucceeded.set(true);
+          this.form.markAsPristine();
           if (continueAfterSave) {
             void this.router.navigate(['/publier-un-bien', id, 'presentation']);
           }
@@ -340,6 +473,47 @@ export class CharacteristicsComponent implements OnInit {
   private resetSaveState(): void {
     this.saveSucceeded.set(false);
     this.submitError.set(false);
+  }
+
+  private synchronizePebSelection(): void {
+    const consumption = this.form.controls.consommationEnergie.value;
+    const rating = consumption === null || !Number.isFinite(consumption)
+      ? null
+      : findPebStep(this.pebRegion(), consumption)?.rating ?? null;
+    const pebId = rating === null
+      ? null
+      : this.pebs().find((peb) => peb.libelle.trim().toUpperCase() === rating)?.id ?? null;
+    if (this.form.controls.pebBienId.value !== pebId) {
+      this.form.controls.pebBienId.setValue(pebId, { emitEvent: false });
+    }
+  }
+
+  private synchronizeHeatingRequirement(): void {
+    const values = this.form.getRawValue();
+    const pebMentionne = values.consommationEnergie !== null
+      || Boolean(values.numeroPeb?.trim())
+      || this.selectedPebFile() !== null
+      || this.existingPebFileName() !== null;
+    const control = this.form.controls.typeChauffageId;
+
+    if (pebMentionne) {
+      control.addValidators(Validators.required);
+    } else {
+      control.removeValidators(Validators.required);
+    }
+    control.updateValueAndValidity({ emitEvent: false });
+  }
+
+  private hasBlockingFormErrors(): boolean {
+    return Object.entries(this.form.controls).some(([controlName, control]) => {
+      if (!control.invalid) {
+        return false;
+      }
+
+      const errors = Object.keys(control.errors ?? {});
+      return controlName !== 'typeChauffageId'
+        || errors.some((error) => error !== 'required');
+    });
   }
 
   private toUpdateRequest(draft: PropertyDraftDetail): UpdatePropertyDraftRequest {

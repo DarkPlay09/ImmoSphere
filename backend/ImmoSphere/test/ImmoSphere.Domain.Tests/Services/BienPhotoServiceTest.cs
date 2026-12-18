@@ -103,6 +103,23 @@ public sealed class BienPhotoServiceTest
         Assert.AreEqual("/photo.jpg", storage.DeletedPath);
     }
 
+    [TestMethod]
+    public async Task RenameShouldTrimAndPersistAlternativeText()
+    {
+        var repository = new StubRepository();
+        var service = CreateService(repository, new StubStorage());
+
+        bool result = await service.RenameAsync(
+            "identity-user-42",
+            12,
+            3,
+            "  Salon rénové  ",
+            CancellationToken.None);
+
+        Assert.IsTrue(result);
+        Assert.AreEqual("Salon rénové", repository.RenamedAlternativeText);
+    }
+
     private static BienPhotoService CreateService(
         StubRepository repository,
         StubStorage storage,
@@ -126,6 +143,7 @@ public sealed class BienPhotoServiceTest
         public string? DeletedPath { get; set; }
         public int AddCallCount { get; private set; }
         public string? ReceivedAlternativeText { get; private set; }
+        public string? RenamedAlternativeText { get; private set; }
 
         public Task<IReadOnlyList<PhotoBrouillon>?> GetAsync(
             string identityUserId,
@@ -151,6 +169,17 @@ public sealed class BienPhotoServiceTest
             int bienId,
             int photoId,
             CancellationToken cancellationToken) => Task.FromResult(DeletedPath);
+
+        public Task<bool> RenameAsync(
+            string identityUserId,
+            int bienId,
+            int photoId,
+            string alternativeText,
+            CancellationToken cancellationToken)
+        {
+            RenamedAlternativeText = alternativeText;
+            return Task.FromResult(true);
+        }
 
         public Task<bool> ReorderAsync(
             string identityUserId,

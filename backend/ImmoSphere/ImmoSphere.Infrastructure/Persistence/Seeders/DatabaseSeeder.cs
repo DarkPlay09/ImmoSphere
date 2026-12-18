@@ -53,7 +53,8 @@ public static class DatabaseSeeder
         await SeedLookupAsync(db.TypesTransaction, x => x.Libelle, s => new TypeTransactionEntity { Libelle = s },
             "Vente", "Location", "Viager");
         await SeedLookupAsync(db.PebBiens, x => x.Libelle, s => new PebBienEntity { Libelle = s },
-            "A++", "A+", "A", "B", "C", "D", "E", "F", "G");
+            "A++", "A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-",
+            "D+", "D", "D-", "E+", "E", "E-", "F", "G");
         await SeedLookupAsync(db.Etats, x => x.Libelle, s => new EtatEntity { Libelle = s },
             "Neuf", "Bon état", "À rafraîchir", "À rénover");
         await SeedLookupAsync(db.EtatsVente, x => x.Libelle, s => new EtatVenteEntity { Libelle = s }, 

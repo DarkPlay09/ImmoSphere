@@ -51,6 +51,26 @@ public sealed class BienMediasController : ControllerBase
         catch (ArgumentOutOfRangeException e) { return BadRequest(Error("invalid_identifier", e.Message)); }
     }
 
+    [HttpPut("vues-360/{vueId:int}/libelle")]
+    public async Task<IActionResult> RenameVue360Async(
+        int bienId,
+        int vueId,
+        ModificationLibelleVue360RequestDto request,
+        CancellationToken cancellationToken)
+    {
+        string? identity = Identity(); if (identity is null) return UnauthorizedResult();
+        try
+        {
+            bool renamed = await _service.RenameVue360Async(
+                identity, bienId, vueId, request.Libelle, cancellationToken);
+            return renamed ? NoContent() : NotFoundResult();
+        }
+        catch (ArgumentException e)
+        {
+            return BadRequest(Error("invalid_panorama_label", e.Message));
+        }
+    }
+
     [HttpPut("vues-360/ordre")]
     public async Task<IActionResult> ReorderVues360Async(int bienId, OrdreVues360RequestDto request, CancellationToken cancellationToken)
     {
@@ -91,9 +111,57 @@ public sealed class BienMediasController : ControllerBase
         return await _service.DeletePebAsync(identity, bienId, cancellationToken) ? NoContent() : NotFoundResult();
     }
 
+    [HttpGet("documents-additionnels")]
+    public async Task<IActionResult> GetDocumentsAdditionnelsAsync(int bienId, CancellationToken cancellationToken)
+    {
+        string? identity = Identity(); if (identity is null) return UnauthorizedResult();
+        IReadOnlyList<DocumentAdditionnelBrouillon>? documents = await _service.GetDocumentsAdditionnelsAsync(identity, bienId, cancellationToken);
+        return documents is null ? NotFoundResult() : Ok(documents.Select(ToDto));
+    }
+
+    [HttpPost("documents-additionnels"), Consumes("multipart/form-data")]
+    public async Task<IActionResult> AddDocumentAdditionnelAsync(int bienId, [FromForm] DepotPebRequestDto request, CancellationToken cancellationToken)
+    {
+        string? identity = Identity(); if (identity is null) return UnauthorizedResult();
+        if (request.Fichier.Length > _configuration.TailleDocumentAdditionnelMaximumOctets)
+            return StatusCode(413, Error("additional_document_too_large", "Le document dépasse la taille maximale autorisée."));
+        await using Stream input = request.Fichier.OpenReadStream();
+        using var buffer = new MemoryStream();
+        await input.CopyToAsync(buffer, cancellationToken);
+        ResultatAjoutDocumentAdditionnel result = await _service.AddDocumentAdditionnelAsync(
+            identity, bienId, buffer.ToArray(), request.Fichier.ContentType, request.Fichier.FileName, cancellationToken);
+        return result.Statut switch
+        {
+            StatutDepotMediaBrouillon.Ajoute when result.Document is not null => StatusCode(201, ToDto(result.Document)),
+            StatutDepotMediaBrouillon.BrouillonIntrouvable => NotFoundResult(),
+            StatutDepotMediaBrouillon.LimiteAtteinte => Conflict(Error("additional_document_limit_reached", "Le nombre maximal de 20 documents additionnels est atteint.")),
+            StatutDepotMediaBrouillon.FichierTropVolumineux => StatusCode(413, Error("additional_document_too_large", "Le document dépasse la taille maximale autorisée.")),
+            StatutDepotMediaBrouillon.FichierInvalide => BadRequest(Error("invalid_additional_document", "Le document doit être un fichier PDF valide.")),
+            _ => throw new InvalidOperationException("Résultat d’ajout de document additionnel inattendu.")
+        };
+    }
+
+    [HttpDelete("documents-additionnels/{documentId:int}")]
+    public async Task<IActionResult> DeleteDocumentAdditionnelAsync(int bienId, int documentId, CancellationToken cancellationToken)
+    {
+        string? identity = Identity(); if (identity is null) return UnauthorizedResult();
+        try
+        {
+            return await _service.DeleteDocumentAdditionnelAsync(identity, bienId, documentId, cancellationToken)
+                ? NoContent()
+                : NotFoundResult();
+        }
+        catch (ArgumentOutOfRangeException e)
+        {
+            return BadRequest(Error("invalid_identifier", e.Message));
+        }
+    }
+
     private string? Identity() => User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value is { Length: > 0 } value ? value : null;
     private IActionResult UnauthorizedResult() => Unauthorized(Error("authentication_required", "Session invalide."));
     private IActionResult NotFoundResult() => NotFound(Error("draft_or_media_not_found", "Le brouillon ou le média est introuvable."));
     private static object Error(string code, string message) => new { code, message };
     private static Vue360BrouillonResponseDto ToDto(Vue360Brouillon vue) => new(vue.Id, vue.Libelle, vue.Chemin, vue.Ordre, vue.TexteAlternatif);
+    private static DocumentAdditionnelResponseDto ToDto(DocumentAdditionnelBrouillon document) =>
+        new(document.Id, document.Nom, document.Chemin, document.TypeMime, document.TailleOctets, document.Ordre);
 }

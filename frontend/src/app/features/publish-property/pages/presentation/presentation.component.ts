@@ -1,3 +1,11 @@
+import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
+import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
+import { DOCUMENT } from '@angular/common';
+import {
+  navigateToPublicationStep,
+  PUBLICATION_STEPS,
+  PublicationStep,
+} from '../../utils/publication-steps';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -13,13 +21,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { catchError, concatMap, finalize, forkJoin, from, of, toArray } from 'rxjs';
+import { catchError, concatMap, finalize, forkJoin, from, of, switchMap, toArray } from 'rxjs';
 
 import { AccountSubscriptionStatus } from '../../../agency-management/models/agency-subscription.model';
 import { PersonalSubscriptionService } from '../../../profile/data-access/personal-subscription.service';
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 import { aiLockGuidanceForRole } from '../../data-access/advertisement-quota';
 import { PhotoEditorComponent } from '../../components/photo-editor/photo-editor.component';
+import { PropertyVirtualTourComponent } from '../../../../shared/properties/components/property-virtual-tour/property-virtual-tour.component';
 import {
   PropertyDraftDetail,
   PropertyDraftPhoto,
@@ -36,7 +45,13 @@ const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 @Component({
   selector: 'app-publish-property-presentation',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, PhotoEditorComponent],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    TranslatePipe,
+    PhotoEditorComponent,
+    PropertyVirtualTourComponent,
+  ],
   templateUrl: './presentation.component.html',
   styleUrl: './presentation.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -46,17 +61,31 @@ export class PresentationComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly publishApi = inject(PublishPropertyApiService);
+  private readonly workspace = this.publishApi instanceof PublicationWorkspaceApi ? this.publishApi : null;
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
+  private readonly document = inject(DOCUMENT);
   private readonly subscriptionStatusApi = inject(PersonalSubscriptionService, { optional: true });
 
-  readonly steps = ['property', 'location', 'features', 'presentation', 'price'] as const;
+  readonly steps = PUBLICATION_STEPS;
+
+  goToStep(step: PublicationStep): void {
+    if (this.draftId !== null) navigateToPublicationStep(this.router, this.draftId, step);
+  }
   readonly maxPhotos = MAX_PHOTOS;
   readonly photos = signal<PropertyDraftPhoto[]>([]);
   readonly regularPhotoCount = computed(
     () => this.photos().filter((photo) => !photo.estRetoucheeParIa).length,
   );
   readonly tours = signal<PropertyDraftTour[]>([]);
+  readonly tourViews = computed(() =>
+    this.tours().map((tour) => ({
+      libelle: tour.libelle,
+      url: this.tourUrl(tour),
+      ordre: tour.ordre,
+      texteAlternatif: tour.texteAlternatif,
+    })),
+  );
   readonly loading = signal(true);
   readonly loadError = signal(false);
   readonly saving = signal(false);
@@ -66,13 +95,19 @@ export class PresentationComponent implements OnInit {
   readonly uploadingTour = signal(false);
   readonly mediaErrorKey = signal<string | null>(null);
   readonly deletingMediaId = signal<number | null>(null);
+  readonly renamingTourIds = signal<ReadonlySet<number>>(new Set<number>());
+  readonly renamingTourOrders = computed(() => new Set(
+    this.tours().filter((tour) => this.renamingTourIds().has(tour.id)).map((tour) => tour.ordre),
+  ));
   readonly draggedPhotoId = signal<number | null>(null);
+  readonly editingPhotoId = signal<number | null>(null);
+  readonly editedPhotoLabel = signal('');
 
   private readonly draft = signal<PropertyDraftDetail | null>(null);
   private draftId: number | null = null;
   readonly canEditPhotos = computed(() => this.draft()?.statutPublication === 'Brouillon');
   /** Vrai si le compte dispose d'un abonnement Premium actif autorisant la retouche IA (A4). */
-  readonly aiPhotoEditingAllowed = signal(true);
+  readonly aiPhotoEditingAllowed = signal(false);
   readonly aiLockBannerVisible = signal(false);
   private readonly subscriptionStatus = signal<AccountSubscriptionStatus | null>(null);
   readonly aiLockGuidance = computed(() => {
@@ -92,17 +127,27 @@ export class PresentationComponent implements OnInit {
   } | null>(null);
 
   readonly form = this.formBuilder.nonNullable.group({
-    titre: ['', [Validators.required, Validators.maxLength(150)]],
-    description: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(5000)]],
+    titre: ['', Validators.maxLength(150)],
+    description: ['', Validators.maxLength(5000)],
   });
 
   ngOnInit(): void {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
+    this.form.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      if (this.workspace && this.form.dirty && this.draftId !== null) {
+        this.workspace.stageFields(this.draftId, this.form.getRawValue());
+      }
+    });
     this.loadPresentation();
   }
 
   loadPresentation(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!Number.isInteger(id) || (id <= 0 && !(this.workspace && id === LOCAL_DRAFT_ID))) {
       this.loading.set(false);
       this.loadError.set(true);
       return;
@@ -150,12 +195,13 @@ export class PresentationComponent implements OnInit {
       .subscribe((status) => {
         if (status !== null) {
           this.subscriptionStatus.set(status);
-          this.aiPhotoEditingAllowed.set(status.features.aiImageEditing);
+          this.aiPhotoEditingAllowed.set(status.isPremium && status.features.aiImageEditing);
         }
       });
   }
 
   photoUrl(photo: PropertyDraftPhoto): string {
+    if (photo.chemin.startsWith('blob:')) return photo.chemin;
     return resolveApiImageUrl(photo.chemin) ?? '';
   }
 
@@ -180,13 +226,16 @@ export class PresentationComponent implements OnInit {
   }
 
   onPhotoEditAccepted(photo: PropertyDraftPhoto): void {
-    this.photos.update((photos) =>
-      this.sortByOrder([...photos.filter(({ id }) => id !== photo.id), photo]),
-    );
+    this.photos.update((photos) => {
+      const ordered = photos.filter(({ id }) => id !== photo.id);
+      ordered.splice(photo.ordre, 0, photo);
+      return ordered.map((item, ordre) => ({ ...item, ordre }));
+    });
     this.closePhotoEditor();
   }
 
   tourUrl(tour: PropertyDraftTour): string {
+    if (tour.url.startsWith('blob:')) return tour.url;
     return resolveApiImageUrl(tour.url) ?? '';
   }
 
@@ -271,6 +320,50 @@ export class PresentationComponent implements OnInit {
       .subscribe({
         next: () => this.photos.set(this.photos().filter((photo) => photo.id !== photoId)),
         error: () => this.mediaErrorKey.set('publishProperty.presentationStep.errors.mediaAction'),
+      });
+  }
+
+  startPhotoRename(photo: PropertyDraftPhoto): void {
+    if (!this.canEditPhotos()) return;
+    this.editingPhotoId.set(photo.id);
+    this.editedPhotoLabel.set(photo.texteAlternatif);
+    afterNextRender(() => {
+      const input = this.document.getElementById(`photo-label-${photo.id}`) as HTMLInputElement | null;
+      input?.focus();
+      input?.select();
+    }, { injector: this.injector });
+  }
+
+  updateEditedPhotoLabel(label: string): void {
+    this.editedPhotoLabel.set(label);
+  }
+
+  cancelPhotoRename(): void {
+    this.editingPhotoId.set(null);
+    this.editedPhotoLabel.set('');
+  }
+
+  savePhotoLabel(photo: PropertyDraftPhoto): void {
+    const id = this.draftId;
+    if (id === null || this.editingPhotoId() !== photo.id) return;
+
+    const label = this.editedPhotoLabel().trim();
+    if (!label || label === photo.texteAlternatif) {
+      this.cancelPhotoRename();
+      return;
+    }
+
+    const previous = this.photos();
+    this.photos.update((photos) => photos.map((item) =>
+      item.id === photo.id ? { ...item, texteAlternatif: label } : item));
+    this.cancelPhotoRename();
+    this.publishApi.renamePhoto(id, photo.id, label)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        error: () => {
+          this.photos.set(previous);
+          this.mediaErrorKey.set('publishProperty.presentationStep.errors.mediaAction');
+        },
       });
   }
 
@@ -361,14 +454,37 @@ export class PresentationComponent implements OnInit {
       });
   }
 
+  renameTour(change: { ordre: number; libelle: string }): void {
+    const id = this.draftId;
+    const tour = this.tours().find((item) => item.ordre === change.ordre);
+    const libelle = change.libelle.trim();
+    if (id === null || !tour || !libelle || libelle === tour.libelle) return;
+
+    this.mediaErrorKey.set(null);
+    this.tours.update((tours) => tours.map((item) =>
+      item.id === tour.id ? { ...item, libelle, texteAlternatif: libelle } : item));
+    this.renamingTourIds.update((ids) => new Set(ids).add(tour.id));
+    this.publishApi.renameTour(id, tour.id, libelle)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => this.renamingTourIds.update((ids) => {
+          const updated = new Set(ids);
+          updated.delete(tour.id);
+          return updated;
+        })),
+      )
+      .subscribe({
+        error: () => {
+          this.tours.update((tours) => tours.map((item) => item.id === tour.id ? tour : item));
+          this.mediaErrorKey.set('publishProperty.presentationStep.errors.mediaAction');
+        },
+      });
+  }
+
   backToCharacteristics(): void {
     if (this.draftId !== null) {
       void this.router.navigate(['/publier-un-bien', this.draftId, 'caracteristiques']);
     }
-  }
-
-  cancel(): void {
-    void this.router.navigate(['/']);
   }
 
   saveDraft(continueAfterSave = false): void {
@@ -396,6 +512,8 @@ export class PresentationComponent implements OnInit {
     this.publishApi
       .updateDraft(id, request)
       .pipe(
+        switchMap(() => this.workspace && !continueAfterSave ? this.workspace.save(id) : of(id)),
+        returnAfterDraftSave(this.router, !continueAfterSave),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.saving.set(false)),
       )
@@ -403,6 +521,7 @@ export class PresentationComponent implements OnInit {
         next: () => {
           this.draft.set({ ...draft, ...request });
           this.saveSucceeded.set(true);
+          this.form.markAsPristine();
           if (continueAfterSave) {
             void this.router.navigate(['/publier-un-bien', id, 'publication']);
           }

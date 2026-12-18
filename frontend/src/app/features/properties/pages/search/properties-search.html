@@ -311,6 +311,7 @@
                     <app-peb-badge
                       class="search-results__preview-peb"
                       [rating]="property.peb"
+                      [prefix]="property.region === 'flanders' ? 'EPC' : 'PEB'"
                       size="small"
                     />
                   }

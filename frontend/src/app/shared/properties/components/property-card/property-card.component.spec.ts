@@ -96,6 +96,18 @@ describe('PropertyCardComponent', () => {
     expect(navigate).toHaveBeenCalledWith(['/login']);
   });
 
+  it('affiche EPC sur une petite fiche située en Flandre', () => {
+    fixture.componentRef.setInput('property', {
+      ...property,
+      region: 'flanders',
+      peb: 'B',
+    });
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('.peb-badge')?.textContent)
+      .toContain('EPC B');
+  });
+
   it('place le bouton favori en dehors du lien de navigation', () => {
     fixture.componentRef.setInput('favoritesEnabled', true);
     fixture.detectChanges();

@@ -30,6 +30,16 @@
     "closeMenu": "Navigatiemenu sluiten"
   },
   "publishProperty": {
+    "exit": {
+      "title": "Publicatie verlaten?",
+      "description": "Als je vertrekt zonder op te slaan, gaan je lokale wijzigingen verloren.",
+      "stay": "Blijven",
+      "discard": "Verlaten zonder opslaan",
+      "save": "Opslaan en verlaten",
+      "titleLabel": "Titel van het concept",
+      "titlePlaceholder": "Geef je advertentie een titel",
+      "error": "Opslaan is mislukt. Controleer je gegevens of probeer opnieuw."
+    },
     "photoEditor": {
       "title": "ImmoSphere Studio",
       "comparison": "Vergelijken voor het opslaan",
@@ -167,6 +177,7 @@
       "retry": "Opnieuw proberen"
     },
     "states": {
+      "changesSaved": "Alle wijzigingen zijn opgeslagen.",
       "loading": "Vastgoedtypes laden...",
       "loadError": "De beschikbare keuzes konden niet worden geladen.",
       "saved": "Uw concept is opgeslagen.",
@@ -176,10 +187,11 @@
       "addressConfirmation": {
         "enregistree": "Geverifieerd adres opgeslagen",
         "saveError": "Het concept is opgeslagen. Het geverifieerde adres kon niet worden opgeslagen. Probeer het opnieuw.",
-        "verify": "Adres verifiëren",
+        "showSuggestions": "Voorgestelde adressen bekijken",
+        "boxNumber": "Bus {{number}}",
         "verification": "Adres wordt geverifieerd…",
         "confirmee": "Adres geverifieerd",
-        "ambigue": "Meerdere adressen komen overeen. Kies het juiste adres.",
+        "ambigue": "Meerdere adressen komen overeen met uw invoer.",
         "choices": "Overeenkomende adressen",
         "introuvable": "Adres niet gevonden. Controleer de straat, het huisnummer en de postcode.",
         "coordonneesIndisponibles": "De coördinaten van dit adres zijn niet beschikbaar. Controleer de gegevens of probeer het later opnieuw.",
@@ -294,16 +306,36 @@
       "peb": {
         "title": "Energieprestatie (EPC)",
         "subtitle": "Officieel EPC-certificaat van een erkende deskundige",
-        "region": "Waals Gewest",
+        "regions": {
+          "wallonia": "Waals Gewest",
+          "brussels": "Brussels Hoofdstedelijk Gewest",
+          "flanders": "Vlaams Gewest"
+        },
+        "addressRequired": "Vul eerst het adres van het pand in om de toepasselijke energieschaal te tonen.",
         "class": "Officiële energieklasse",
-        "selected": "Geselecteerd label",
+        "selected": "Automatisch berekend label",
         "consumption": "Primair energieverbruik",
         "number": "Uniek EPC-certificaatnummer",
         "file": "Certificaat toevoegen",
         "filePlaceholder": "Selecteer een PDF-certificaat",
         "fileHint": "PDF-bestand van maximaal 10 MB",
-        "legalTitle": "Wettelijke herinnering:",
-        "legalText": "Vul de gegevens van uw energiecertificaat in. De energie-index en unieke code zijn vereist bij publicatie."
+        "legalTitle": "Publicatie:",
+        "legalText": "Als u het energieverbruik, een certificaatnummer of een EPC-bestand opgeeft, selecteer dan ook het verwarmingstype om de advertentie te publiceren."
+      },
+      "documents": {
+        "title": "Aanvullende documenten",
+        "subtitle": "Voeg plannen, certificaten of andere nuttige documenten aan uw advertentie toe.",
+        "add": "PDF-documenten selecteren",
+        "uploading": "Documenten worden toegevoegd...",
+        "hint": "Maximaal 20 PDF-bestanden van elk maximaal 10 MB",
+        "delete": "{{name}} verwijderen",
+        "errors": {
+          "limit": "U kunt maximaal 20 aanvullende documenten toevoegen.",
+          "format": "Aanvullende documenten moeten PDF-bestanden zijn.",
+          "size": "Elk aanvullend document mag maximaal 10 MB groot zijn.",
+          "upload": "Deze documenten konden niet worden toegevoegd. Probeer opnieuw.",
+          "delete": "Dit document kon niet worden verwijderd. Probeer opnieuw."
+        }
       },
       "actions": {
         "back": "Terug naar locatie",
@@ -313,6 +345,7 @@
         "positiveSurface": "Vul een oppervlakte groter dan nul in.",
         "year": "Vul een geldig bouwjaar in.",
         "consumption": "Vul een geldig energieverbruik in.",
+        "heatingRequired": "Het verwarmingstype is verplicht wanneer een energiecertificaat is ingevuld.",
         "pebFormat": "Het EPC-certificaat moet een PDF-bestand zijn.",
         "pebSize": "Het EPC-certificaat mag niet groter zijn dan 10 MB.",
         "negativeSurface": "De oppervlakte kan niet negatief zijn.",
@@ -336,12 +369,12 @@
       "optional": "Optioneel",
       "information": {
         "title": "Presentatiegegevens",
-        "adTitle": "Titel van de advertentie *",
+        "adTitle": "Titel van de advertentie",
         "adTitlePlaceholder": "Bijv. Lichte gezinswoning met tuin in Luik",
         "adTitleHint": "Kies een duidelijke titel die de belangrijkste troeven van het pand weergeeft."
       },
       "description": {
-        "title": "Beschrijving van het pand *",
+        "title": "Beschrijving van het pand",
         "placeholder": "Beschrijf de ruimtes, uitrusting en bijzonderheden...",
         "tipTitle": "Schrijftip:",
         "tip": "Beschrijf de ruimtes, uitrusting en bijzonderheden van uw pand (oriëntatie, recente renovaties, bergruimte)."
@@ -358,11 +391,13 @@
         "main": "Hoofdfoto",
         "setMain": "Instellen als hoofdfoto",
         "photo": "Foto van het pand",
+        "rename": "Foto hernoemen",
         "delete": "Foto verwijderen"
       },
       "tour": {
         "title": "Virtuele rondleiding 360°",
         "exclusive": "Exclusief bij ImmoSphere",
+        "exclusiveTooltip": "Deze gratis functie is rechtstreeks in ImmoSphere geïntegreerd: er is geen externe website of extra link nodig.",
         "subtitle": "Laat bezoekers uw pand op afstand ontdekken via interactieve panoramabeelden, kamer per kamer.",
         "interactive": "Interactief 360°",
         "benefitExplore": "Kamers in meeslepende 360° verkennen",
@@ -379,7 +414,7 @@
       },
       "errors": {
         "required": "Dit veld is verplicht.",
-        "description": "De beschrijving moet minstens 20 tekens bevatten.",
+        "description": "De beschrijving mag maximaal 5.000 tekens bevatten.",
         "photoLimit": "U kunt maximaal 20 foto's zonder AI toevoegen.",
         "photoFormat": "Foto's moeten JPG-, PNG- of WebP-bestanden zijn.",
         "photoSize": "Elke foto mag maximaal 10 MB groot zijn.",
@@ -401,7 +436,7 @@
       "required": "Verplicht",
       "price": {
         "title": "Prijs van het pand",
-        "label": "Vraagprijs *",
+        "label": "Vraagprijs",
         "hint": "Vul het nettobedrag voor de verkoper in, zonder notariskosten.",
         "error": "Vul een prijs groter dan nul in."
       },
@@ -412,7 +447,7 @@
         "email": "E-mailadres",
         "phone": "Telefoonnummer",
         "phonePlaceholder": "+32 470 12 34 56",
-        "phoneRequired": "Een telefoonnummer is verplicht om te publiceren.",
+        "contactRequired": "Vul een e-mailadres of telefoonnummer in om te publiceren.",
         "phoneInvalid": "Vul een geldig telefoonnummer in.",
         "notProvided": "Niet ingevuld",
         "notice": "Uw telefoonnummer wordt nooit openbaar getoond. Aanvragen lopen via het platform."
@@ -425,7 +460,7 @@
           "typeBien": "Type pand",
           "typeTransaction": "Type transactie",
           "titre": "Titel van de advertentie",
-          "description": "Beschrijving van het pand",
+          "description": "Beschrijving van het pand (minimaal 20 tekens)",
           "adresse": {
             "rue": "Straat",
             "numero": "Huisnummer",
@@ -434,9 +469,11 @@
           },
           "prix": "Vraagprijs",
           "surface": "Woon- of terreinoppervlakte",
+          "typeChauffage": "Verwarmingstype (verplicht wanneer een energiecertificaat is ingevuld)",
           "contact": {
             "email": "Contact-e-mail",
-            "telephone": "Telefoonnummer contactpersoon"
+            "telephone": "Telefoonnummer contactpersoon",
+            "moyen": "E-mailadres of telefoonnummer van de contactpersoon"
           },
           "photos": "Minstens één foto"
         }
@@ -953,6 +990,7 @@
       "title": "Meeslepende 360°-rondleiding",
       "description": "Ontdek de ruimtes en indeling vanuit huis.",
       "roomsTitle": "Kamers van het pand",
+      "renameRoom": "Deze kamer hernoemen",
       "loadingView": "Kamer laden...",
       "enableGyroscope": "Telefoonbeweging inschakelen",
       "disableGyroscope": "Telefoonbeweging uitschakelen",
@@ -987,11 +1025,20 @@
       "empty": "Voor dit pand is geen snelheidsinschatting beschikbaar."
     },
     "energyCertificate": {
-      "title": "Energiecertificaat (Waals PEB)",
+      "title": "Energiecertificaat",
+      "titles": {
+        "wallonia": "Energiecertificaat (Waals PEB)",
+        "brussels": "Energiecertificaat (Brussels PEB)",
+        "flanders": "Energieprestatiecertificaat (Vlaams EPC)"
+      },
       "certificateNumber": "Certificaatnummer: {{number}}",
       "ratingLabel": "Energieklasse {{rating}}",
       "specificConsumption": "Specifiek energieverbruik",
-      "consumptionUnavailable": "Exact energieverbruik niet opgegeven."
+      "consumptionUnavailable": "Exact energieverbruik niet opgegeven.",
+      "unavailable": "Voor deze woning zijn geen energiecertificaatgegevens opgegeven.",
+      "documentLabel": "Energiecertificaat",
+      "downloadDocument": "Certificaat downloaden",
+      "documentUnavailable": "Geen energiecertificaat beschikbaar"
     },
     "agent": {
       "title": "Makelaar van het pand",
@@ -1040,6 +1087,7 @@
     "values": {
       "area": "{{value}} m²",
       "energyConsumption": "{{value}} kWh/m²/jaar",
+      "notProvided": "Niet opgegeven",
       "yes": "Ja",
       "no": "Nee"
     },
@@ -1086,6 +1134,12 @@
         "fireplace": "Open haard"
       },
       "additionalTitle": "Aanvullende informatie"
+    },
+    "additionalDocuments": {
+      "title": "Aanvullende documenten",
+      "subtitle": "Bekijk en download de documenten die bij dit pand horen.",
+      "download": "Downloaden",
+      "downloadLabel": "{{name}} downloaden"
     }
   },
   "faq": {

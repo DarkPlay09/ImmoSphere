@@ -39,4 +39,5 @@ export interface MyCommercialProperty {
   statutPublication: 'Brouillon' | 'Publiee' | 'Retiree' | 'RetireeParModeration';
   etatCommercial: CommercialStatus | null;
   dateFinOption: string | null;
+  imagePrincipale: string | null;
 }

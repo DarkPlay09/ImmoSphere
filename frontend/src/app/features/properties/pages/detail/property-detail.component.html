@@ -33,6 +33,11 @@
               <app-property-characteristics
                 [property]="currentState.property"
               />
+              @if ((currentState.property.documentsAdditionnels?.length ?? 0) > 0) {
+                <app-property-additional-documents
+                  [documents]="currentState.property.documentsAdditionnels ?? []"
+                />
+              }
               @if (currentState.property.vues360.length > 0) {
                 <app-property-virtual-tour
                   [views]="currentState.property.vues360"

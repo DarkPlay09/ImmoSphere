@@ -17,6 +17,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<ImageEntity> Images => Set<ImageEntity>();
     public DbSet<RetouchePhotoIaEntity> RetouchesPhotoIa => Set<RetouchePhotoIaEntity>();
     public DbSet<Vue360Entity> Vues360 => Set<Vue360Entity>();
+    public DbSet<DocumentAdditionnelBienEntity> DocumentsAdditionnelsBiens => Set<DocumentAdditionnelBienEntity>();
     public DbSet<EtatEntity> Etats => Set<EtatEntity>();
     public DbSet<EtatVenteEntity> EtatsVente => Set<EtatVenteEntity>();
     public DbSet<UtilisateurEntity> Utilisateurs => Set<UtilisateurEntity>();

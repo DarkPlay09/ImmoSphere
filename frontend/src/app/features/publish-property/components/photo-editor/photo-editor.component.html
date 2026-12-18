@@ -114,19 +114,20 @@
             </fieldset>
             <fieldset>
               <legend>{{ labels + 'style' | translate }}</legend>
-              <div class="studio__options">
+              <div class="studio__style-options">
                 @for (option of styles; track option.id) {
                   <button
                     type="button"
                     [attr.aria-pressed]="style() === option.id"
                     (click)="style.set(option.id)"
                   >
-                    <span class="studio__swatches" aria-hidden="true">
-                      @for (color of option.colors; track color) {
-                        <span [style.background-color]="color"></span>
-                      }
+                    <img [src]="option.image" alt="" />
+                    <span class="studio__style-label">
+                      {{ labels + 'styles.' + option.id | translate }}
                     </span>
-                    {{ labels + 'styles.' + option.id | translate }}
+                    <span class="studio__style-check material-symbols-outlined" aria-hidden="true">
+                      check
+                    </span>
                   </button>
                 }
               </div>
