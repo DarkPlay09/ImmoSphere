@@ -201,7 +201,7 @@
               class="button button--secondary"
               [disabled]="saving() || publishing()"
             >
-              <span class="material-symbols-outlined">save</span>
+              <span class="material-symbols-outlined" aria-hidden="true">save</span>
               {{
                 (saving() ? 'publishProperty.actions.saving' : 'publishProperty.actions.save')
                   | translate
