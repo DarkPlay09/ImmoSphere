@@ -3,6 +3,11 @@
     titleKey="myProperties.title"
     descriptionKey="myProperties.subtitle"
   />
+  <div role="status">
+    @if (deletedMessage(); as message) {
+      <app-alert [titleKey]="message" tone="success" />
+    }
+  </div>
   @if (loading()) {
     <div class="my-properties__empty" role="status">
       {{ 'propertyCommercialStatus.loading' | translate }}
@@ -160,6 +165,14 @@
                 {{ 'propertyAvailability.manage' | translate }}
               </a>
             }
+            <app-property-delete
+              class="my-properties__delete"
+              [propertyId]="property.id"
+              [title]="property.titre"
+              [locality]="property.localite"
+              [draft]="property.statutPublication === 'Brouillon'"
+              (deleted)="onPropertyDeleted(property)"
+            />
           </div>
         </article>
       } @empty {

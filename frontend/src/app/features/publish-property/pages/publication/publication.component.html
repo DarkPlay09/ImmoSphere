@@ -227,6 +227,18 @@
             </button>
           </div>
         </footer>
+        @if (savedDraftId(); as id) {
+          <app-property-delete
+            class="publication-delete"
+            [propertyId]="id"
+            [title]="draft()?.titre"
+            [locality]="draft()?.localite"
+            [draft]="true"
+            triggerKey="propertyDeletion.draft.confirm"
+            [disabled]="saving() || publishing()"
+            (deleted)="onDraftDeleted()"
+          />
+        }
       </form>
     }
   </div>

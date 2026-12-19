@@ -404,11 +404,20 @@ public class BienController : ControllerBase
         }
     }
 
+    [HttpDelete("{id:int}")]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    public Task<IActionResult> DeleteListingAsync(int id, CancellationToken cancellationToken) =>
+        DeleteAsync(id, draftOnly: false, cancellationToken);
+
     [HttpDelete("{id:int}/brouillon")]
     [Authorize(
         AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-    public async Task<IActionResult> DeleteDraftAsync(
+    public Task<IActionResult> DeleteDraftAsync(int id, CancellationToken cancellationToken) =>
+        DeleteAsync(id, draftOnly: true, cancellationToken);
+
+    private async Task<IActionResult> DeleteAsync(
         int id,
+        bool draftOnly,
         CancellationToken cancellationToken)
     {
         string? identityUserId = GetIdentityUserId();
@@ -419,12 +428,15 @@ public class BienController : ControllerBase
 
         try
         {
-            bool deleted = await _bienService.DeleteDraftAsync(
-                identityUserId,
-                id,
-                cancellationToken);
+            bool deleted = draftOnly
+                ? await _bienService.DeleteDraftAsync(identityUserId, id, cancellationToken)
+                : await _bienService.DeleteListingAsync(identityUserId, id, cancellationToken);
 
             return deleted ? NoContent() : DraftNotFound();
+        }
+        catch (BienAvecVenteException exception)
+        {
+            return Conflict(new { code = "bien_avec_vente", message = exception.Message });
         }
         catch (BienNonPossedeException)
         {

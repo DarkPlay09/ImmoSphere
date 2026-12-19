@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { finalize } from 'rxjs';
 
@@ -21,6 +21,7 @@ import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 
 import { PropertyCommercialStatusDrawerComponent } from '../../components/property-commercial-status-drawer/property-commercial-status-drawer.component';
+import { PropertyDeleteComponent } from '../../components/property-delete/property-delete.component';
 import { PropertyCommercialStatusApiService } from '../../data-access/property-commercial-status-api.service';
 
 import {
@@ -47,6 +48,7 @@ type PublicationFilter = 'all' | 'Brouillon' | 'Publiee' | 'Retiree';
     StatusBadgeComponent,
     AlertComponent,
     PropertyCommercialStatusDrawerComponent,
+    PropertyDeleteComponent,
   ],
   templateUrl: './my-properties.component.html',
   styleUrl: './my-properties.component.scss',
@@ -56,6 +58,9 @@ export class MyPropertiesComponent implements OnInit {
   private readonly api = inject(PropertyCommercialStatusApiService);
 
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
+
+  readonly deletedMessage = signal<string | null>(null);
 
   readonly properties = signal<MyCommercialProperty[]>([]);
 
@@ -100,7 +105,17 @@ export class MyPropertiesComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    if (this.router.currentNavigation()?.extras.info === 'draft-deleted') {
+      this.deletedMessage.set('propertyDeletion.draft.success');
+    }
     this.loadProperties();
+  }
+
+  onPropertyDeleted(property: MyCommercialProperty): void {
+    this.properties.update((properties) => properties.filter(({ id }) => id !== property.id));
+    this.deletedMessage.set(property.statutPublication === 'Brouillon'
+      ? 'propertyDeletion.draft.success'
+      : 'propertyDeletion.listing.success');
   }
 
   loadProperties(): void {

@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.delete-trigger {
+  display: inline-flex;
+  min-height: 40px;
+  padding: 8px 12px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--management-danger, #b91c1c);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #fef2f2;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .material-symbols-outlined {
+    font-size: 18px;
+  }
+}
+
+.delete-dialog {
+  --modal-width-override: 460px;
+  --modal-backdrop: rgb(27 27 32 / 42%);
+  --modal-backdrop-blur: 0px;
+  --modal-header-border: 0;
+  --modal-content-padding: 0 24px;
+}
+
+.delete-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: var(--management-danger, #b91c1c);
+  font-size: 21px;
+}
+
+.delete-identity,
+.delete-error {
+  color: var(--management-danger, #b91c1c);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.delete-error {
+  margin: 0 0 12px;
+}
