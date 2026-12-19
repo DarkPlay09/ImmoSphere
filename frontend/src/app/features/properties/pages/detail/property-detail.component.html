@@ -141,6 +141,42 @@
               <app-property-loan-simulation />
             </aside>
           </div>
+          @if (currentState.similar.length) {
+            <section class="property-detail__similar" aria-labelledby="similar-properties-title">
+              <h2 id="similar-properties-title">{{ 'propertyDetail.similar.title' | translate }}</h2>
+              <div class="property-detail__similar-grid">
+                @for (similar of currentState.similar; track similar.id) {
+                  @let area = similar.typeBien === 'Terrain' ? similar.surfaceTerrain : similar.surfaceHabitable;
+                  <a class="property-detail__similar-card" [routerLink]="['/properties', similar.id]">
+                    <img
+                      [src]="resolveApiImageUrl(similar.imagePrincipale) ?? '/logo/logo-immosphere.png'"
+                      alt=""
+                      loading="lazy"
+                    />
+                    <div class="property-detail__similar-info">
+                      @if (similar.localite || similar.codePostal) {
+                        <p>{{ similar.localite }} {{ similar.codePostal }}</p>
+                      }
+                      <h3>{{ similar.titre }}</h3>
+                      @if (similar.prix != null && similar.prix > 0) {
+                        <strong>{{ similar.prix | currency: 'EUR' : 'symbol' : '1.0-2' }}</strong>
+                      }
+                      @if ((area != null && area > 0) || (similar.nombreChambres != null && similar.nombreChambres > 0)) {
+                        <p class="property-detail__similar-features">
+                          @if (area != null && area > 0) {
+                            <span>{{ area }} m²</span>
+                          }
+                          @if (similar.nombreChambres != null && similar.nombreChambres > 0) {
+                            <span>{{ 'propertyDetail.similar.bedrooms' | translate: { count: similar.nombreChambres } }}</span>
+                          }
+                        </p>
+                      }
+                    </div>
+                  </a>
+                }
+              </div>
+            </section>
+          }
         </div>
       }
       @case ('not-found') {

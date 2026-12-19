@@ -1012,6 +1012,10 @@
     }
   },
   "propertyDetail": {
+    "similar": {
+      "title": "Biens similaires",
+      "bedrooms": "{{count}} ch."
+    },
     "page": {
       "loadingTitle": "Chargement du bien",
       "loadingText": "Les informations de l’annonce arrivent dans un instant.",

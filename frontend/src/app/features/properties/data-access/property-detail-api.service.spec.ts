@@ -23,6 +23,14 @@ describe('PropertyDetailApiService', () => {
     httpTestingController.verify();
   });
 
+  it('charge les suggestions depuis le bien consulté', () => {
+    service.getSimilar(12).subscribe((similar) => expect(similar).toEqual([]));
+
+    const request = httpTestingController.expectOne(`${environment.apiUrl}/api/biens/12/similaires`);
+    expect(request.request.method).toBe('GET');
+    request.flush([]);
+  });
+
   it('récupère le détail d’un bien par son identifiant', () => {
     const expectedResponse: BienDetailResponseDto = {
       id: 12,

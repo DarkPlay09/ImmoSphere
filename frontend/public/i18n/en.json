@@ -1008,6 +1008,10 @@
     }
   },
   "propertyDetail": {
+    "similar": {
+      "title": "Similar properties",
+      "bedrooms": "{{count}} bd."
+    },
     "page": {
       "loadingTitle": "Loading property",
       "loadingText": "The listing information will be available shortly.",

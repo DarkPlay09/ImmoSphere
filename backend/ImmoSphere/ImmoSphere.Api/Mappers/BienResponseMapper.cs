@@ -174,6 +174,7 @@ public static class BienResponseMapper
                 bien.Peb,
                 bien.CodePostal),
             SurfaceHabitable = bien.SurfaceHabitable,
+            SurfaceTerrain = bien.SurfaceTerrain,
             NombreChambres = bien.NombreChambres,
             NombreSallesDeBains = bien.NombreSallesDeBain,
             ImagePrincipale = bien.ImagePrincipale,

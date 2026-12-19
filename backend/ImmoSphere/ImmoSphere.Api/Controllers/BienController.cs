@@ -508,6 +508,21 @@ public class BienController : ControllerBase
     // DÉTAIL D'UN BIEN
     // ==========================================
     
+    [HttpGet("{id:int}/similaires")]
+    public async Task<ActionResult<IReadOnlyList<BienRechercheItemResponseDto>>> GetSimilarAsync(
+        int id, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var biens = await _bienService.GetSimilarAsync(id, cancellationToken);
+            return Ok(biens.Select(BienResponseMapper.ToSearchItemResponseDto).ToArray());
+        }
+        catch (KeyNotFoundException)
+        {
+            return NotFound();
+        }
+    }
+
     [HttpGet("{id:int}")]
     public async Task<ActionResult<BienDetailResponseDto>> GetPublishedBienByIdAsync(int id, CancellationToken cancellationToken)
     {

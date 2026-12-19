@@ -1,9 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { CurrencyPipe, ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { catchError, map, of, startWith, switchMap } from 'rxjs';
+import { catchError, distinctUntilChanged, map, of, startWith, switchMap, tap } from 'rxjs';
 
 import { AdminListingsApiService } from '../../../admin/data-access/admin-listings-api.service';
 import { moderationErrorKey } from '../../../admin/pages/admin-moderation-view';
@@ -26,10 +27,12 @@ import { AvisBienStore } from '../../../../shared/avis/services/avis-bien.store'
 import { PropertyGalleryComponent } from '../../components/property-gallery/property-gallery.component';
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/confirm-dialog.component';
+import type { PropertySearchApiItem } from '../../../../shared/properties/models/property-search-api.model';
+import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 
 type PropertyDetailState =
   | { status: 'loading' }
-  | { status: 'success'; property: BienDetailResponseDto }
+  | { status: 'success'; property: BienDetailResponseDto; similar: PropertySearchApiItem[] }
   | { status: 'not-found' }
   | { status: 'error' };
 
@@ -41,6 +44,7 @@ const LOADING_STATE: PropertyDetailState = {
   selector: 'app-property-detail',
   imports: [
     RouterLink,
+    CurrencyPipe,
     TranslatePipe,
     PropertyAgentComponent,
     PropertyAppointmentCardComponent,
@@ -69,6 +73,8 @@ export class PropertyDetailComponent {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly propertyDetailApi = inject(PropertyDetailApiService);
+  private readonly viewportScroller = inject(ViewportScroller);
+  protected readonly resolveApiImageUrl = resolveApiImageUrl;
   private readonly session = inject(AuthSessionService, { optional: true });
   private readonly adminListingsApi = inject(AdminListingsApiService, { optional: true });
 
@@ -81,6 +87,8 @@ export class PropertyDetailComponent {
   readonly state = toSignal(
     this.route.paramMap.pipe(
       map((parameters) => Number(parameters.get('id'))),
+      distinctUntilChanged(),
+      tap(() => this.viewportScroller.scrollToPosition([0, 0])),
 
       switchMap((id) => {
         if (!Number.isInteger(id) || id <= 0) {
@@ -90,10 +98,11 @@ export class PropertyDetailComponent {
         }
 
         return this.propertyDetailApi.getById(id).pipe(
-          map((property): PropertyDetailState => ({
-            status: 'success',
-            property,
-          })),
+          switchMap((property) => this.propertyDetailApi.getSimilar(id).pipe(
+            catchError(() => of([])),
+            startWith([]),
+            map((similar): PropertyDetailState => ({ status: 'success', property, similar })),
+          )),
 
           catchError((error: HttpErrorResponse) =>
             of<PropertyDetailState>(

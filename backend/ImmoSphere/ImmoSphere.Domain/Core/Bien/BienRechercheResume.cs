@@ -54,6 +54,7 @@ public sealed class BienRechercheResume
     // ========================================
 
     public decimal? SurfaceHabitable { get; init; }
+    public decimal? SurfaceTerrain { get; init; }
 
     public int? NombreChambres { get; init; }
 

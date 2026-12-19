@@ -68,6 +68,7 @@ export interface PropertySearchApiItem {
   peb: string | null;
 
   surfaceHabitable: number | null;
+  surfaceTerrain?: number | null;
   nombreChambres: number | null;
   nombreSallesDeBain: number | null;
 
