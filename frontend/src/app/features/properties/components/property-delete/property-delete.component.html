@@ -1,6 +1,17 @@
-<button type="button" class="delete-trigger" [disabled]="disabled()" (click)="show()">
+<button
+  type="button"
+  class="delete-trigger"
+  [class.delete-trigger--compact]="compact()"
+  [class.delete-trigger--menu]="expandCompactOnMobile()"
+  [attr.aria-label]="compact() ? (copy() + '.confirm' | translate) : null"
+  [attr.title]="compact() ? (copy() + '.confirm' | translate) : null"
+  [disabled]="disabled()"
+  (click)="show()"
+>
   <span class="material-symbols-outlined" aria-hidden="true">delete</span>
-  {{ triggerKey() | translate }}
+  <span class="delete-trigger__label">
+    {{ (compact() ? copy() + '.confirm' : triggerKey()) | translate }}
+  </span>
 </button>
 
 <app-modal

@@ -1792,6 +1792,10 @@
     }
   },
   "myProperties": {
+    "resumeDraft": "Entwurf fortsetzen",
+    "availability": "Verfügbarkeiten",
+    "moreActions": "Weitere Aktionen",
+    "unpublished": "Unveröffentlicht",
     "title": "Meine Anzeigen",
     "subtitle": "Verwalten Sie den Vermarktungsstatus Ihrer Immobilien.",
     "filters": {

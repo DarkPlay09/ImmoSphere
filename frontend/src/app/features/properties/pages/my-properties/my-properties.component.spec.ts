@@ -72,7 +72,13 @@ describe('MyPropertiesComponent', () => {
     const element = fixture.nativeElement as HTMLElement;
 
     expect(element.querySelectorAll('.my-properties__edit-link')).toHaveLength(2);
-    expect(element.querySelectorAll('.my-properties__actions > app-action-button')).toHaveLength(1);
+    expect(element.querySelectorAll('.my-properties__identity--link')).toHaveLength(1);
+    expect(element.querySelector('.my-properties__identity--link')?.getAttribute('href')).toBe('/properties/18');
+
+    const stateButton = element.querySelector<HTMLButtonElement>('.my-properties__commercial-button');
+    expect(stateButton?.getAttribute('aria-describedby')).toBe('property-state-18');
+    expect(element.querySelector('#property-state-18')?.textContent?.trim())
+      .toBe('propertyCommercialStatus.descriptions.available');
   });
 
   it('supprime uniquement après confirmation et actualise les compteurs', () => {
@@ -99,7 +105,8 @@ describe('MyPropertiesComponent', () => {
     const image = cards[0].querySelector<HTMLImageElement>('.my-properties__icon img');
 
     expect(image?.src).toContain('/uploads/biens/17/maison.jpg');
-    expect(image?.alt).toBe('Brouillon de maison');
+    expect(image?.alt).toBe('');
+    expect(cards[0].querySelector('h3')?.textContent?.trim()).toBe('Brouillon de maison');
     expect(cards[1].querySelector('.my-properties__icon .material-symbols-outlined')).not.toBeNull();
   });
 

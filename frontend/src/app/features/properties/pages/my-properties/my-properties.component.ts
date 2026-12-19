@@ -1,4 +1,4 @@
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
@@ -27,11 +27,13 @@ import { PropertyCommercialStatusApiService } from '../../data-access/property-c
 import {
   getCommercialStatusLabelKey,
   getCommercialStatusTone,
+  COMMERCIAL_STATUS_KEYS,
 } from '../../data-access/property-commercial-status.model';
 
 import type {
   MyCommercialProperty,
   ChangeCommercialStatusResponse,
+  CommercialStatus,
 } from '../../data-access/property-commercial-status.model';
 
 type PublicationFilter = 'all' | 'Brouillon' | 'Publiee' | 'Retiree';
@@ -41,6 +43,7 @@ type PublicationFilter = 'all' | 'Brouillon' | 'Publiee' | 'Retiree';
   standalone: true,
   imports: [
     CurrencyPipe,
+    NgTemplateOutlet,
     RouterLink,
     TranslatePipe,
     ManagementPageHeaderComponent,
@@ -71,12 +74,18 @@ export class MyPropertiesComponent implements OnInit {
   readonly selectedFilter = signal<PublicationFilter>('all');
 
   readonly selectedCommercialPropertyId = signal<number | null>(null);
+  readonly expandedActionsId = signal<number | null>(null);
 
   readonly failedImageIds = signal<ReadonlySet<number>>(new Set());
 
   readonly getStatusLabelKey = getCommercialStatusLabelKey;
 
   readonly getStatusTone = getCommercialStatusTone;
+
+  statusDescriptionKey(status: CommercialStatus | null): string | null {
+    const key = status ? COMMERCIAL_STATUS_KEYS[status] : undefined;
+    return key ? `propertyCommercialStatus.descriptions.${key}` : null;
+  }
 
   readonly totalCount = computed(() => this.properties().length);
 
@@ -152,7 +161,20 @@ export class MyPropertiesComponent implements OnInit {
   }
 
   selectFilter(filter: PublicationFilter): void {
+    this.expandedActionsId.set(null);
     this.selectedFilter.set(filter);
+  }
+
+  toggleActions(propertyId: number): void {
+    this.expandedActionsId.update((current) => current === propertyId ? null : propertyId);
+  }
+
+  closeActions(event: Event, propertyId: number, trigger: HTMLButtonElement): void {
+    if (this.expandedActionsId() !== propertyId ||
+        (event.target instanceof Element && event.target.closest('dialog'))) return;
+
+    this.expandedActionsId.set(null);
+    trigger.focus();
   }
 
   imageUrl(property: MyCommercialProperty): string | null {

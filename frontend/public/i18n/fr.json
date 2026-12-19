@@ -1796,6 +1796,10 @@
     }
   },
   "myProperties": {
+    "resumeDraft": "Reprendre le brouillon",
+    "availability": "Disponibilités",
+    "moreActions": "Plus d’actions",
+    "unpublished": "Non publiée",
     "title": "Mes annonces",
     "subtitle": "Consultez et gérez l’état commercial de vos biens.",
     "filters": {

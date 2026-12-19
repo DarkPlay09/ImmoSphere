@@ -1792,6 +1792,10 @@
     }
   },
   "myProperties": {
+    "resumeDraft": "Concept hervatten",
+    "availability": "Beschikbaarheid",
+    "moreActions": "Meer acties",
+    "unpublished": "Niet gepubliceerd",
     "title": "Mijn advertenties",
     "subtitle": "Bekijk en beheer de commerciële status van uw panden.",
     "filters": {

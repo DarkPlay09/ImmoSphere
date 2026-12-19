@@ -24,6 +24,8 @@ export class PropertyDeleteComponent {
   readonly locality = input<string | null | undefined>();
   readonly draft = input.required<boolean>();
   readonly triggerKey = input('propertyDeletion.action');
+  readonly compact = input(false);
+  readonly expandCompactOnMobile = input(false);
   readonly disabled = input(false);
   readonly deleted = output<void>();
 

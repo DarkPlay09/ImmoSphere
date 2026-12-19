@@ -1792,6 +1792,10 @@
     }
   },
   "myProperties": {
+    "resumeDraft": "Resume draft",
+    "availability": "Availability",
+    "moreActions": "More actions",
+    "unpublished": "Unpublished",
     "title": "My listings",
     "subtitle": "View and manage the commercial status of your properties.",
     "filters": {
