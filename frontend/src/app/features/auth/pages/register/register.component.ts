@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, output, signal, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, output, signal, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
@@ -13,6 +13,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { Router, RouterLink } from '@angular/router';
 
 import { AuthApiService } from '../../data-access/auth-api.service';
+import { PHONE_NUMBER_PATTERN } from '../../../../shared/utils/phone-number';
 
 import { AuthShellComponent } from '../../components/auth-shell/auth-shell.component';
 
@@ -29,6 +30,8 @@ export interface RegistrationFormValue {
   accountType: RegistrationRole;
   conditions: boolean;
   bceNumber?: string;
+  phoneNumber?: string;
+  approvalNumber?: string;
 }
 
 function samePasswordValidator(control: AbstractControl): ValidationErrors | null {
@@ -48,6 +51,7 @@ function samePasswordValidator(control: AbstractControl): ValidationErrors | nul
 export class RegisterComponent {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly registerRequested = output<RegistrationFormValue>();
 
   readonly accountType = signal<RegistrationAccountType>('particulier');
@@ -93,6 +97,18 @@ export class RegisterComponent {
         nonNullable: true,
         validators: [Validators.required, (control: AbstractControl) => /^(?:BE)?[01][0-9]{9}$/i.test((control.value as string).trim().replace(/[. ]/g, '')) ? null : { invalidBce: true }],
       }),
+      agentPhoneNumber: new FormControl({ value: '', disabled: true }, {
+        nonNullable: true,
+        validators: [Validators.required, Validators.pattern(/\S/), Validators.pattern(PHONE_NUMBER_PATTERN)],
+      }),
+      agentEnterpriseNumber: new FormControl({ value: '', disabled: true }, {
+        nonNullable: true,
+        validators: [Validators.required, Validators.pattern(/\S/)],
+      }),
+      agentApprovalNumber: new FormControl({ value: '', disabled: true }, {
+        nonNullable: true,
+        validators: [Validators.required, Validators.pattern(/\S/)],
+      }),
       conditions: new FormControl(false, {
         nonNullable: true,
         validators: [Validators.requiredTrue],
@@ -131,7 +147,10 @@ export class RegisterComponent {
       | 'confirmPassword'
       | 'conditions'
       | 'professionalRole'
-      | 'bceNumber',
+      | 'bceNumber'
+      | 'agentPhoneNumber'
+      | 'agentEnterpriseNumber'
+      | 'agentApprovalNumber',
   ): boolean {
     const control = this.form.controls[controlName];
     return control.invalid && (control.touched || this.attemptedSubmit());
@@ -159,12 +178,28 @@ export class RegisterComponent {
   }
 
   private updateBceControl(): void {
-    const control = this.form.controls.bceNumber;
-    if (this.accountType() === 'professionnel' && this.form.controls.professionalRole.value === 'notaire') {
-      control.enable({ emitEvent: false });
+    const isPro = this.accountType() === 'professionnel';
+    const role = this.form.controls.professionalRole.value;
+    const notaryBce = this.form.controls.bceNumber;
+    if (isPro && role === 'notaire') {
+      notaryBce.enable({ emitEvent: false });
     } else {
-      control.reset('', { emitEvent: false });
-      control.disable({ emitEvent: false });
+      notaryBce.reset('', { emitEvent: false });
+      notaryBce.disable({ emitEvent: false });
+    }
+
+    const agentControls = [
+      this.form.controls.agentPhoneNumber,
+      this.form.controls.agentEnterpriseNumber,
+      this.form.controls.agentApprovalNumber,
+    ];
+    for (const control of agentControls) {
+      if (isPro && role === 'agent') {
+        control.enable({ emitEvent: false });
+      } else {
+        control.reset('', { emitEvent: false });
+        control.disable({ emitEvent: false });
+      }
     }
   }
 
@@ -180,10 +215,17 @@ export class RegisterComponent {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       this.registrationStatus.set('idle');
+      queueMicrotask(() => {
+        this.element.nativeElement
+          .querySelector<HTMLElement>('[aria-invalid="true"], input.ng-invalid')
+          ?.focus();
+      });
       return;
     }
 
     const value = this.form.getRawValue();
+    const isAgent = this.accountType() === 'professionnel' && value.professionalRole === 'agent';
+    const isNotary = this.accountType() === 'professionnel' && value.professionalRole === 'notaire';
     const data: RegistrationFormValue = {
       givenName: value.givenName.trim(),
       name: value.name.trim(),
@@ -194,8 +236,14 @@ export class RegisterComponent {
           ? 'utilisateur'
           : (value.professionalRole as RegistrationProfessionalRole),
       conditions: value.conditions,
-      ...(this.accountType() === 'professionnel' && value.professionalRole === 'notaire'
-        ? { bceNumber: value.bceNumber.trim() } : {}),
+      ...(isNotary ? { bceNumber: value.bceNumber.trim() } : {}),
+      ...(isAgent
+        ? {
+            phoneNumber: value.agentPhoneNumber.trim(),
+            bceNumber: value.agentEnterpriseNumber.trim(),
+            approvalNumber: value.agentApprovalNumber.trim(),
+          }
+        : {}),
     };
 
     this.registrationStatus.set('loading');
@@ -209,9 +257,14 @@ export class RegisterComponent {
         this.registrationStatus.set('success');
       },
       error: (error) => {
-        const code = error?.error?.code;
-        this.errorKey.set(code === 'invalidBce' || code === 'bceUnavailable'
-          ? `auth.register.errors.${code}` : 'auth.register.errors.server');
+        const code: string | undefined = error?.error?.code;
+        if (code === 'invalidBce' || code === 'bceUnavailable') {
+          this.errorKey.set(`auth.register.errors.${code}`);
+        } else if (code?.startsWith('AGENT_')) {
+          this.errorKey.set(`auth.register.errors.${code}`);
+        } else {
+          this.errorKey.set('auth.register.errors.server');
+        }
         this.registrationStatus.set('error');
       },
     });

@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -18,7 +18,13 @@ import { SectionCardComponent } from '../../../../shared/ui/section-card/section
 
 import { NotaryProfileComponent } from '../../components/notary-profile/notary-profile.component';
 
-type ProfileField = 'givenName' | 'name' | 'email' | 'phoneNumber';
+type ProfileField =
+  | 'givenName'
+  | 'name'
+  | 'email'
+  | 'phoneNumber'
+  | 'enterpriseNumber'
+  | 'approvalNumber';
 
 @Component({
   selector: 'app-my-profile',
@@ -42,8 +48,13 @@ export class MyProfileComponent {
   private readonly session = inject(AuthSessionService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly currentUser = this.session.user;
+  readonly isAgent = computed(() => {
+    const role = this.currentUser()?.role;
+    return role === 'Agent immobilier' || role === 'Agent gestionnaire';
+  });
 
   readonly saving = signal(false);
   readonly saved = signal(false);
@@ -67,13 +78,40 @@ export class MyProfileComponent {
       nonNullable: true,
       validators: [Validators.pattern(/^\+?(?:[\s().-]*\d){7,15}[\s().-]*$/)],
     }),
+    enterpriseNumber: new FormControl({ value: '', disabled: true }, { nonNullable: true }),
+    approvalNumber: new FormControl({ value: '', disabled: true }, { nonNullable: true }),
   });
 
   constructor() {
     const user = this.session.user();
     if (user) {
+      this.configureAgentValidators(user.role);
       this.fillForm(user);
     }
+  }
+
+  private configureAgentValidators(role: string | null | undefined): void {
+    const isAgent = role === 'Agent immobilier' || role === 'Agent gestionnaire';
+    const phoneValidators = [
+      ...(isAgent ? [Validators.required, Validators.pattern(/\S/)] : []),
+      Validators.pattern(/^\+?(?:[\s().-]*\d){7,15}[\s().-]*$/),
+    ];
+    this.form.controls.phoneNumber.setValidators(phoneValidators);
+    this.form.controls.phoneNumber.updateValueAndValidity({ emitEvent: false });
+
+    if (isAgent) {
+      this.form.controls.enterpriseNumber.enable({ emitEvent: false });
+      this.form.controls.enterpriseNumber.setValidators([Validators.required, Validators.pattern(/\S/)]);
+      this.form.controls.approvalNumber.enable({ emitEvent: false });
+      this.form.controls.approvalNumber.setValidators([Validators.required, Validators.pattern(/\S/)]);
+    } else {
+      this.form.controls.enterpriseNumber.clearValidators();
+      this.form.controls.enterpriseNumber.disable({ emitEvent: false });
+      this.form.controls.approvalNumber.clearValidators();
+      this.form.controls.approvalNumber.disable({ emitEvent: false });
+    }
+    this.form.controls.enterpriseNumber.updateValueAndValidity({ emitEvent: false });
+    this.form.controls.approvalNumber.updateValueAndValidity({ emitEvent: false });
   }
 
   private fillForm(user: AuthenticatedUser): void {
@@ -82,6 +120,8 @@ export class MyProfileComponent {
       name: user.name ?? '',
       email: user.email,
       phoneNumber: user.phoneNumber ?? '',
+      enterpriseNumber: user.enterpriseNumber ?? '',
+      approvalNumber: user.approvalNumber ?? '',
     });
   }
 
@@ -110,21 +150,40 @@ export class MyProfileComponent {
 
     this.clearFeedback();
     const values = this.form.getRawValue();
-    this.form.setValue({
+    this.form.patchValue({
       givenName: values.givenName.trim(),
       name: values.name.trim(),
       email: values.email.trim(),
       phoneNumber: values.phoneNumber.trim(),
+      ...(this.isAgent()
+        ? {
+            enterpriseNumber: values.enterpriseNumber.trim(),
+            approvalNumber: values.approvalNumber.trim(),
+          }
+        : {}),
     });
     this.form.markAllAsTouched();
     if (this.form.invalid) {
+      queueMicrotask(() => {
+        this.element.nativeElement
+          .querySelector<HTMLElement>('[aria-invalid="true"], input.ng-invalid')
+          ?.focus();
+      });
       return;
     }
 
     const data = this.form.getRawValue();
     const request: UpdateProfileRequest = {
-      ...data,
+      givenName: data.givenName,
+      name: data.name,
+      email: data.email,
       phoneNumber: data.phoneNumber || null,
+      ...(this.isAgent()
+        ? {
+            enterpriseNumber: data.enterpriseNumber || null,
+            approvalNumber: data.approvalNumber || null,
+          }
+        : {}),
     };
     const userId = this.session.user()?.id;
     this.saving.set(true);
@@ -136,6 +195,7 @@ export class MyProfileComponent {
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {
           this.form.enable();
+          this.configureAgentValidators(this.session.user()?.role);
           this.saving.set(false);
         }),
       )

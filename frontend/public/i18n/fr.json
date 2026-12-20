@@ -578,6 +578,9 @@
     },
     "register": {
       "bceNumber": "Numéro BCE",
+      "phoneNumber": "Téléphone professionnel",
+      "enterpriseNumber": "Numéro d'entreprise",
+      "approvalNumber": "Numéro d'agrément",
       "title": "Créez votre compte",
       "subtitle": "Rejoignez ImmoSphere et centralisez votre parcours immobilier en quelques clics.",
       "accountType": "Vous êtes…",
@@ -623,7 +626,15 @@
         "password": "Le mot de passe ne respecte pas tous les critères.",
         "mismatch": "Les mots de passe ne correspondent pas.",
         "conditions": "Vous devez accepter les conditions pour continuer.",
-        "server": "Une erreur est survenue lors de l'inscription. Veuillez réessayer."
+        "server": "Une erreur est survenue lors de l'inscription. Veuillez réessayer.",
+        "AGENT_GIVEN_NAME_REQUIRED": "Le prénom est obligatoire.",
+        "AGENT_NAME_REQUIRED": "Le nom est obligatoire.",
+        "AGENT_EMAIL_REQUIRED": "L'adresse e-mail est obligatoire.",
+        "AGENT_EMAIL_INVALID": "L'adresse e-mail est invalide.",
+        "AGENT_PHONE_REQUIRED": "Le numéro de téléphone est obligatoire.",
+        "AGENT_PHONE_INVALID": "Veuillez saisir un numéro de téléphone valide.",
+        "AGENT_ENTERPRISE_NUMBER_REQUIRED": "Le numéro d'entreprise est obligatoire.",
+        "AGENT_APPROVAL_NUMBER_REQUIRED": "Le numéro d'agrément est obligatoire."
       }
     },
     "forgotPassword": {
@@ -1338,7 +1349,9 @@
       "givenName": "Prénom",
       "name": "Nom",
       "email": "Adresse e-mail",
-      "phoneNumber": "Téléphone mobile"
+      "phoneNumber": "Téléphone mobile",
+      "enterpriseNumber": "Numéro d'entreprise",
+      "approvalNumber": "Numéro d'agrément"
     },
     "security": {
       "title": "Sécurité & Authentification",
@@ -3322,7 +3335,9 @@
         "name": "Nom",
         "email": "Adresse e-mail professionnelle",
         "phone": "Téléphone direct",
-        "language": "Langue d’interface préférée"
+        "language": "Langue d’interface préférée",
+        "enterpriseNumber": "Numéro d'entreprise",
+        "approvalNumber": "Numéro d'agrément"
       },
       "security": {
         "title": "Sécurité du compte",

@@ -37,12 +37,14 @@ public class ProfileController  : ControllerBase
 
         try
         {
-            var updatedProfile = await _service.UpdateProfileAsync(
+            var updatedProfile = await _service.UpdateProfileWithProfessionalFieldsAsync(
                 userId,
                 profile.GivenName,
                 profile.Name,
                 profile.Email,
-                profile.PhoneNumber);
+                profile.PhoneNumber,
+                profile.EnterpriseNumber,
+                profile.ApprovalNumber);
 
             _logger.LogInformation(
                 "Profil utilisateur modifié avec succès.");
@@ -53,12 +55,14 @@ public class ProfileController  : ControllerBase
                 givenName = updatedProfile.GivenName,
                 name = updatedProfile.Name,
                 email = updatedProfile.Email,
-                phoneNumber = updatedProfile.PhoneNumber
+                phoneNumber = updatedProfile.PhoneNumber,
+                enterpriseNumber = updatedProfile.EnterpriseNumber,
+                approvalNumber = updatedProfile.ApprovalNumber
             });
         }
         catch (InvalidInformationsExeption ex)
         {
-            return BadRequest(new { message = ex.Message });
+            return BadRequest(new { code = ex.Code ?? "INVALID_PROFILE", message = ex.Message });
         }
         catch (UnavailableEmailException ex)
         {

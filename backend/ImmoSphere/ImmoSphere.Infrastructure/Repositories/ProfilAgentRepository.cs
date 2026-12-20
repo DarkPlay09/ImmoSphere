@@ -36,7 +36,9 @@ public sealed class ProfilAgentRepository : IProfilAgentRepository
                     u.Telephone,
                     u.PhotoProfil,
                     _db.UserRoles.Any(ur => ur.UserId == identityUserId
-                        && _db.Roles.Any(r => r.Id == ur.RoleId && r.Name == RoleNames.AgentGestionnaire))),
+                        && _db.Roles.Any(r => r.Id == ur.RoleId && r.Name == RoleNames.AgentGestionnaire)),
+                    u.NumeroEntreprise,
+                    u.NumeroAgrement),
                 Agence = new AgenceDeLAgent(u.Agence!.Id, u.Agence.Nom, u.Agence.NumeroIpi, u.Agence.Logo),
                 AnnoncesActives = _db.Biens.Count(b =>
                     b.AnnonceurId == u.Id && b.StatutPublication == StatutAnnonce.Publiee),

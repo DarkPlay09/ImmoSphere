@@ -204,6 +204,51 @@ public class UserRepository : IUserRepository
             : (context.PhotoProfil, context.HasAgency);
     }
 
+    public async Task<(string? EnterpriseNumber, string? ApprovalNumber)> GetAgentProfessionalNumbersAsync(
+        string identityUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var numbers = await _context.Utilisateurs
+            .AsNoTracking()
+            .Where(u => u.IdentityUserId == identityUserId)
+            .Select(u => new { u.NumeroEntreprise, u.NumeroAgrement })
+            .FirstOrDefaultAsync(cancellationToken);
+
+        return numbers is null
+            ? (null, null)
+            : (numbers.NumeroEntreprise, numbers.NumeroAgrement);
+    }
+
+    public async Task UpdateAgentProfessionalNumbersAsync(
+        string identityUserId,
+        string? phoneNumber,
+        string? enterpriseNumber,
+        string? approvalNumber,
+        CancellationToken cancellationToken = default)
+    {
+        var profil = await _context.Utilisateurs
+            .FirstOrDefaultAsync(u => u.IdentityUserId == identityUserId, cancellationToken);
+        if (profil is null)
+        {
+            return;
+        }
+
+        if (phoneNumber is not null)
+        {
+            profil.Telephone = phoneNumber;
+            var user = await _userManager.FindByIdAsync(identityUserId);
+            if (user is not null && user.PhoneNumber != phoneNumber)
+            {
+                user.PhoneNumber = phoneNumber;
+                await _userManager.UpdateAsync(user);
+            }
+        }
+
+        profil.NumeroEntreprise = enterpriseNumber;
+        profil.NumeroAgrement = approvalNumber;
+        await _context.SaveChangesAsync(cancellationToken);
+    }
+
     public async Task<bool> IsEmailAvailableAsync(
         string userId,
         string email)

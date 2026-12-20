@@ -2403,6 +2403,16 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(10)")
                         .HasColumnName("notary_bce_number");
 
+                    b.Property<string>("NumeroAgrement")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("numero_agrement");
+
+                    b.Property<string>("NumeroEntreprise")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("numero_entreprise");
+
                     b.Property<string>("PhotoProfil")
                         .HasColumnType("text")
                         .HasColumnName("photo_profil");

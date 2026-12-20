@@ -90,7 +90,30 @@ describe('MyProfileComponent', () => {
       name: initialUser.name,
       email: initialUser.email,
       phoneNumber: initialUser.phoneNumber,
+      enterpriseNumber: '',
+      approvalNumber: '',
     });
+  });
+
+  it('exige téléphone, numéro d’entreprise et numéro d’agrément pour un compte agent', () => {
+    user.set({
+      ...initialUser,
+      role: 'Agent immobilier',
+      phoneNumber: '',
+      enterpriseNumber: '',
+      approvalNumber: '',
+    });
+    const agentFixture = TestBed.createComponent(MyProfileComponent);
+    agentFixture.detectChanges();
+    const agentComponent = agentFixture.componentInstance;
+
+    agentComponent.save();
+
+    expect(updateProfile).not.toHaveBeenCalled();
+    expect(agentComponent.showError('phoneNumber')).toBe(true);
+    expect(agentComponent.showError('enterpriseNumber')).toBe(true);
+    expect(agentComponent.showError('approvalNumber')).toBe(true);
+    agentFixture.destroy();
   });
 
   it('refuse un nom vide après suppression des espaces', () => {

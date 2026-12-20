@@ -574,6 +574,9 @@
     },
     "register": {
       "bceNumber": "ZDU-Nummer",
+      "phoneNumber": "Berufliche Telefonnummer",
+      "enterpriseNumber": "Unternehmensnummer",
+      "approvalNumber": "Zulassungsnummer",
       "title": "Konto erstellen",
       "subtitle": "Werden Sie Teil von ImmoSphere und verwalten Sie Ihr Immobilienvorhaben mit wenigen Klicks.",
       "accountType": "Sie sind…",
@@ -675,7 +678,15 @@
         "password": "Das Passwort erfüllt nicht alle Anforderungen.",
         "mismatch": "Die Passwörter stimmen nicht überein.",
         "conditions": "Sie müssen die Bedingungen akzeptieren, um fortzufahren.",
-        "server": "Bei der Registrierung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+        "server": "Bei der Registrierung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+        "AGENT_GIVEN_NAME_REQUIRED": "Der Vorname ist erforderlich.",
+        "AGENT_NAME_REQUIRED": "Der Nachname ist erforderlich.",
+        "AGENT_EMAIL_REQUIRED": "Die E-Mail-Adresse ist erforderlich.",
+        "AGENT_EMAIL_INVALID": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+        "AGENT_PHONE_REQUIRED": "Die Telefonnummer ist erforderlich.",
+        "AGENT_PHONE_INVALID": "Bitte geben Sie eine gültige Telefonnummer ein.",
+        "AGENT_ENTERPRISE_NUMBER_REQUIRED": "Die Unternehmensnummer ist erforderlich.",
+        "AGENT_APPROVAL_NUMBER_REQUIRED": "Die Zulassungsnummer ist erforderlich."
       },
       "verifyEmail": {
         "eyebrow": "Letzter Schritt",
@@ -1334,7 +1345,9 @@
       "givenName": "Vorname",
       "name": "Nachname",
       "email": "E-Mail-Adresse",
-      "phoneNumber": "Mobiltelefon"
+      "phoneNumber": "Mobiltelefon",
+      "enterpriseNumber": "Unternehmensnummer",
+      "approvalNumber": "Zulassungsnummer"
     },
     "security": {
       "title": "Sicherheit & Authentifizierung",
@@ -3318,7 +3331,9 @@
         "name": "Nachname",
         "email": "Berufliche E-Mail-Adresse",
         "phone": "Direkte Telefonnummer",
-        "language": "Bevorzugte Sprache der Oberfläche"
+        "language": "Bevorzugte Sprache der Oberfläche",
+        "enterpriseNumber": "Unternehmensnummer",
+        "approvalNumber": "Zulassungsnummer"
       },
       "security": {
         "title": "Kontosicherheit",
