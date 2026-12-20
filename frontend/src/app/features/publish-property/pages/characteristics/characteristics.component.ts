@@ -166,7 +166,8 @@ export class CharacteristicsComponent implements OnInit {
     const optionsByLabel = new Map(this.pebs().map((option) => [option.libelle.toUpperCase(), option]));
     return getPebScale(this.pebRegion()).flatMap((step) => {
       const option = optionsByLabel.get(step.rating);
-      return option ? [{ ...option, range: step.range, color: step.color }] : [];
+      const selectedTextColor = ['A++', 'A+', 'F', 'G'].includes(step.rating) ? '#fff' : '#000';
+      return option ? [{ ...option, range: step.range, color: step.color, selectedTextColor }] : [];
     });
   });
 

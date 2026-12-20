@@ -544,8 +544,8 @@
 
 .peb-option--selected {
   border-color: #6c2d6b;
-  background: #8cc84b;
-  color: #15200e;
+  background: var(--peb-color);
+  color: var(--peb-selected-text);
   box-shadow: 0 3px 8px rgba(82, 20, 83, 0.12);
 }
 

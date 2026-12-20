@@ -308,9 +308,16 @@ describe('CharacteristicsComponent', () => {
   });
 
   it('met à jour la barre et le label PEB lorsque la nouvelle adresse change de région', () => {
-    component.form.controls.consommationEnergie.setValue(400);
+    const consumption = (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLInputElement>('[formControlName="consommationEnergie"]')!;
+    consumption.value = '400';
+    consumption.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
     expect(component.pebRegion()).toBe('wallonia');
     expect(component.form.controls.pebBienId.value).toBe(7);
+    const selected = (fixture.nativeElement as HTMLElement)
+      .querySelector<HTMLElement>('.peb-option--selected');
+    expect(selected?.style.getPropertyValue('--peb-color')).toBe('#f97316');
 
     publishApi.getDraft.mockReturnValueOnce(of({
       ...draft,
