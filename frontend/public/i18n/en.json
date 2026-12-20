@@ -3806,6 +3806,7 @@
       "proRequests": "Pro requests",
       "moderation": "Moderation",
       "users": "Users",
+      "allListings": "All listings",
       "reportedListings": "Reported listings",
       "reportedReviews": "Reported reviews",
       "platform": "Platform management",
@@ -4436,6 +4437,68 @@
       "errors": {
         "frenchRequired": "The French text is required.",
         "noDraft": "There is no draft to publish."
+      }
+    },
+    "allListings": {
+      "title": "All listings",
+      "subtitle": "Search and manage all platform listings, even without any prior report.",
+      "filtersLabel": "All listings filters",
+      "searchLabel": "Search a listing",
+      "searchPlaceholder": "Search by title, reference, city or agency...",
+      "stateFilterLabel": "Filter by property status",
+      "agencyFilterLabel": "Filter by agency",
+      "reportsFilterLabel": "Filter by report status",
+      "allAgencies": "All agencies",
+      "resetFilters": "Reset",
+      "loading": "Loading listings…",
+      "tableLabel": "All listings table",
+      "untitled": "Untitled listing",
+      "noDate": "Unpublished",
+      "noReports": "None",
+      "columns": {
+        "listing": "Listing",
+        "agency": "Agency / Advertiser",
+        "state": "Status",
+        "date": "Date",
+        "reports": "Reports",
+        "actions": "Actions"
+      },
+      "states": {
+        "tous": "All statuses",
+        "publiee": "Published",
+        "brouillon": "Draft",
+        "sous_option": "Under option",
+        "vendu": "Sold",
+        "loue": "Rented",
+        "archive": "Archived",
+        "retiree": "Withdrawn"
+      },
+      "reportsFilter": {
+        "tous": "Reported or not",
+        "signalees": "Reported only",
+        "non_signalees": "Unreported only"
+      },
+      "actions": {
+        "delete": "Delete",
+        "deleteAria": "Delete listing “{{title}}”"
+      },
+      "empty": {
+        "title": "No listings",
+        "description": "There are currently no listings on the platform.",
+        "searchTitle": "No results",
+        "searchDescription": "No listings match your search criteria."
+      },
+      "deleteDialog": {
+        "title": "Permanently delete listing?",
+        "description": "You are about to delete the listing “{{title}}” ({{ref}}).",
+        "permanentWarning": "This deletion is permanent: the listing will be removed immediately from the platform and the advertiser will be notified.",
+        "reasonLabel": "Deletion reason (optional)",
+        "reasonPlaceholder": "Specify the reason for administrative removal...",
+        "confirm": "Delete permanently",
+        "submitting": "Deleting…"
+      },
+      "notices": {
+        "deleted": "The listing “{{title}}” has been deleted."
       }
     }
   },

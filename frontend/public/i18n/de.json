@@ -3806,6 +3806,7 @@
       "proRequests": "Profi-Anfragen",
       "moderation": "Moderation",
       "users": "Benutzer",
+      "allListings": "Alle Inserate",
       "reportedListings": "Gemeldete Inserate",
       "reportedReviews": "Gemeldete Bewertungen",
       "platform": "Plattformverwaltung",
@@ -4436,6 +4437,68 @@
       "errors": {
         "frenchRequired": "Der französische Text ist erforderlich.",
         "noDraft": "Kein Entwurf zum Veröffentlichen."
+      }
+    },
+    "allListings": {
+      "title": "Alle Inserate",
+      "subtitle": "Durchsuchen und verwalten Sie alle Anzeigen der Plattform, auch ohne vorherige Meldung.",
+      "filtersLabel": "Filter für alle Inserate",
+      "searchLabel": "Inserat suchen",
+      "searchPlaceholder": "Nach Titel, Referenz, Ort oder Agentur suchen...",
+      "stateFilterLabel": "Nach Immobilienstatus filtern",
+      "agencyFilterLabel": "Nach Agentur filtern",
+      "reportsFilterLabel": "Nach Meldungsstatus filtern",
+      "allAgencies": "Alle Agenturen",
+      "resetFilters": "Zurücksetzen",
+      "loading": "Inserate werden geladen…",
+      "tableLabel": "Tabelle aller Inserate",
+      "untitled": "Inserat ohne Titel",
+      "noDate": "Unveröffentlicht",
+      "noReports": "Keine",
+      "columns": {
+        "listing": "Inserat",
+        "agency": "Agentur / Anbieter",
+        "state": "Status",
+        "date": "Datum",
+        "reports": "Meldungen",
+        "actions": "Aktionen"
+      },
+      "states": {
+        "tous": "Alle Status",
+        "publiee": "Veröffentlicht",
+        "brouillon": "Entwurf",
+        "sous_option": "Reserviert",
+        "vendu": "Verkauft",
+        "loue": "Vermietet",
+        "archive": "Archiviert",
+        "retiree": "Zurückgezogen"
+      },
+      "reportsFilter": {
+        "tous": "Gemeldet oder nicht",
+        "signalees": "Nur gemeldete",
+        "non_signalees": "Nur nicht gemeldete"
+      },
+      "actions": {
+        "delete": "Löschen",
+        "deleteAria": "Inserat „{{title}}“ löschen"
+      },
+      "empty": {
+        "title": "Keine Inserate",
+        "description": "Derzeit sind keine Inserate auf der Plattform vorhanden.",
+        "searchTitle": "Keine Ergebnisse",
+        "searchDescription": "Kein Inserat entspricht Ihren Suchkriterien."
+      },
+      "deleteDialog": {
+        "title": "Inserat endgültig löschen?",
+        "description": "Sie sind dabei, das Inserat „{{title}}“ ({{ref}}) zu löschen.",
+        "permanentWarning": "Diese Löschung ist endgültig: Das Inserat wird sofort von der Plattform entfernt und der Anbieter wird benachrichtigt.",
+        "reasonLabel": "Löschgrund (optional)",
+        "reasonPlaceholder": "Grund für die administrative Entfernung angeben...",
+        "confirm": "Endgültig löschen",
+        "submitting": "Wird gelöscht…"
+      },
+      "notices": {
+        "deleted": "Das Inserat „{{title}}“ wurde gelöscht."
       }
     }
   },

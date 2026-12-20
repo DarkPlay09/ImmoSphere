@@ -3810,6 +3810,7 @@
       "proRequests": "Demandes pro",
       "moderation": "Modération",
       "users": "Utilisateurs",
+      "allListings": "Toutes les annonces",
       "reportedListings": "Annonces signalées",
       "reportedReviews": "Avis signalés",
       "platform": "Gestion de la plateforme",
@@ -4440,6 +4441,68 @@
       "errors": {
         "frenchRequired": "Le texte français est obligatoire.",
         "noDraft": "Aucun brouillon à publier."
+      }
+    },
+    "allListings": {
+      "title": "Toutes les annonces",
+      "subtitle": "Recherchez et gérez l’ensemble des annonces de la plateforme, même sans signalement préalable.",
+      "filtersLabel": "Filtres de toutes les annonces",
+      "searchLabel": "Rechercher une annonce",
+      "searchPlaceholder": "Rechercher par titre, référence, commune ou agence...",
+      "stateFilterLabel": "Filtrer par état du bien",
+      "agencyFilterLabel": "Filtrer par agence",
+      "reportsFilterLabel": "Filtrer selon les signalements",
+      "allAgencies": "Toutes les agences",
+      "resetFilters": "Réinitialiser",
+      "loading": "Chargement des annonces…",
+      "tableLabel": "Tableau de toutes les annonces",
+      "untitled": "Annonce sans titre",
+      "noDate": "Non publiée",
+      "noReports": "Aucun",
+      "columns": {
+        "listing": "Annonce",
+        "agency": "Agence / Annonceur",
+        "state": "État",
+        "date": "Date",
+        "reports": "Signalements",
+        "actions": "Actions"
+      },
+      "states": {
+        "tous": "Tous les états",
+        "publiee": "Publiée",
+        "brouillon": "Brouillon",
+        "sous_option": "Sous option",
+        "vendu": "Vendu",
+        "loue": "Loué",
+        "archive": "Archivée",
+        "retiree": "Retirée"
+      },
+      "reportsFilter": {
+        "tous": "Signalées ou non",
+        "signalees": "Signalées uniquement",
+        "non_signalees": "Non signalées uniquement"
+      },
+      "actions": {
+        "delete": "Supprimer",
+        "deleteAria": "Supprimer l’annonce « {{title}} »"
+      },
+      "empty": {
+        "title": "Aucune annonce",
+        "description": "Aucune annonce n’est actuellement présente sur la plateforme.",
+        "searchTitle": "Aucun résultat",
+        "searchDescription": "Aucune annonce ne correspond à vos critères de recherche."
+      },
+      "deleteDialog": {
+        "title": "Supprimer définitivement l’annonce ?",
+        "description": "Vous êtes sur le point de supprimer l’annonce « {{title}} » ({{ref}}).",
+        "permanentWarning": "Cette suppression est définitive : l’annonce sera retirée immédiatement de la plateforme et l’annonceur en sera informé.",
+        "reasonLabel": "Motif de suppression (facultatif)",
+        "reasonPlaceholder": "Précisez la raison du retrait administratif...",
+        "confirm": "Supprimer définitivement",
+        "submitting": "Suppression…"
+      },
+      "notices": {
+        "deleted": "L’annonce « {{title}} » a été supprimée."
       }
     }
   },
