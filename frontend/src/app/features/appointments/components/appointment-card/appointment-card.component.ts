@@ -23,14 +23,6 @@ import {
   getAppointmentStatus,
 } from '../../models/appointment.model';
 
-const STATUS_TONES = {
-  pending: 'warning',
-  confirmed: 'success',
-  refused: 'danger',
-  cancelled: 'neutral',
-  unknown: 'neutral',
-} as const;
-
 const PROPERTY_TYPES = [
   'maison',
   'appartement',
@@ -67,10 +59,6 @@ export class AppointmentCardComponent {
     getAppointmentStatusVisual(
       resolveAppointmentVisualStatus(this.appointment().statut, this.hasPendingModification()),
     ),
-  );
-
-  readonly statusTone = computed(() =>
-    this.hasPendingModification() ? 'warning' : STATUS_TONES[this.status()],
   );
 
   readonly detailsLabelKey = computed(() =>
