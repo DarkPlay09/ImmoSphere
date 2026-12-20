@@ -20,8 +20,11 @@
         formControlName="description"
         [attr.maxlength]="limits.descriptionMaxLength"
         [attr.aria-invalid]="!!errorKey(group().controls.description)"
-        aria-describedby="agency-description-counter"
+        aria-describedby="agency-description-counter agency-description-hint"
       ></textarea>
+      <p class="presentation__hint" id="agency-description-hint">
+        {{ 'agencyManagement.information.presentation.descriptionHint' | translate }}
+      </p>
       @if (errorKey(group().controls.description); as key) {
         <span class="presentation__error">{{ key | translate }}</span>
       }

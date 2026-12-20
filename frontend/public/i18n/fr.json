@@ -850,7 +850,22 @@
         "RESIDENTIEL": "Résidentiel",
         "NEUF": "Neuf",
         "BIENS_EXCEPTION": "Biens d’exception"
-      }
+      },
+      "availableProperties": {
+        "eyebrow": "Portefeuille actuel",
+        "title": "Biens en vente",
+        "subtitle": "Annonces publiées actuellement proposées par l’agence.",
+        "forSaleBadge": "À vendre",
+        "forRentBadge": "À louer",
+        "perMonth": "/ mois"
+      },
+      "team": {
+        "eyebrow": "Interlocuteurs dédiés",
+        "title": "L’équipe {{name}}",
+        "subtitle": "Les conseillers immobiliers actifs au sein de cette agence.",
+        "callAria": "Appeler {{name}} au {{phone}}"
+      },
+      "videoTitle": "Vidéo de présentation de l’agence"
     }
   },
   "home": {
@@ -2299,7 +2314,8 @@
         "addLanguage": "Ajouter",
         "chooseLanguage": "Choisir une langue à ajouter",
         "removeLanguage": "Retirer {{name}}",
-        "services": "Services de l’agence"
+        "services": "Services de l’agence",
+        "descriptionHint": "Mise en forme disponible : « ## Titre » pour un titre, une ligne vide pour un nouveau paragraphe, une adresse http(s) pour un lien cliquable, ou un lien YouTube (youtube.com/watch?v=… ou youtu.be/…) seul sur sa ligne pour intégrer une vidéo."
       },
       "logo": {
         "eyebrow": "Présentation publique",

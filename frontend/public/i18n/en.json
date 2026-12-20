@@ -846,7 +846,22 @@
         "RESIDENTIEL": "Residential",
         "NEUF": "New build",
         "BIENS_EXCEPTION": "Prestige properties"
-      }
+      },
+      "availableProperties": {
+        "eyebrow": "Current portfolio",
+        "title": "Properties for sale",
+        "subtitle": "Published listings currently offered by this agency.",
+        "forSaleBadge": "For sale",
+        "forRentBadge": "For rent",
+        "perMonth": "/ month"
+      },
+      "team": {
+        "eyebrow": "Dedicated advisors",
+        "title": "The {{name}} team",
+        "subtitle": "Active real estate advisors working at this agency.",
+        "callAria": "Call {{name}} at {{phone}}"
+      },
+      "videoTitle": "Agency presentation video"
     }
   },
   "home": {
@@ -2295,7 +2310,8 @@
         "addLanguage": "Add",
         "chooseLanguage": "Choose a language to add",
         "removeLanguage": "Remove {{name}}",
-        "services": "Agency services"
+        "services": "Agency services",
+        "descriptionHint": "Available formatting: “## Heading” for a heading, a blank line for a new paragraph, an http(s) URL for a clickable link, or a YouTube link (youtube.com/watch?v=… or youtu.be/…) on its own line to embed a video."
       },
       "logo": {
         "eyebrow": "Public presentation",

@@ -8,10 +8,43 @@
     {{ 'agences.detail.aboutTitle' | translate: { name: agence().name } }}
   </h2>
 
-  @if (paragraphs().length > 0) {
+  @if (blocks().length > 0) {
     <div class="agence-about__text">
-      @for (paragraph of paragraphs(); track $index) {
-        <p>{{ paragraph }}</p>
+      @for (block of blocks(); track $index) {
+        @switch (block.kind) {
+          @case ('heading') {
+            <h3 class="agence-about__subheading">{{ block.text }}</h3>
+          }
+          @case ('paragraph') {
+            <p>
+              @for (segment of block.segments; track $index) {
+                @if (segment.kind === 'link') {
+                  <a
+                    class="agence-about__link"
+                    [href]="segment.href"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >{{ segment.label }}</a>
+                } @else {
+                  {{ segment.text }}
+                }
+              }
+            </p>
+          }
+          @case ('video') {
+            <div class="agence-about__video">
+              <iframe
+                class="agence-about__video-frame"
+                [src]="block.safeEmbedUrl"
+                [title]="'agences.detail.videoTitle' | translate"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          }
+        }
       }
     </div>
   }

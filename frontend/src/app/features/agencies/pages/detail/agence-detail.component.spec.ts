@@ -414,4 +414,64 @@ describe('AgenceDetailComponent — avis de l’agence (UC9)', () => {
     expect(section?.textContent).toContain('Maison de maître à Cointe');
     expect(section?.textContent).toContain('Liège');
   });
+
+  it('masque la section des biens en vente lorsqu’il n’y en a aucun', async () => {
+    const element = await render({ ...MOCK_AGENCES[0]!, availableProperties: [] }, fromMock);
+
+    expect(element.querySelector('app-agence-available-properties')).toBeNull();
+  });
+
+  it('affiche la section « Biens en vente » sous les biens vendus avec un lien vers chaque fiche', async () => {
+    const element = await render(
+      {
+        ...MOCK_AGENCES[0]!,
+        recentSoldProperties: [
+          { id: 50, title: 'Bien vendu', propertyType: 'Maison', city: 'Liège' },
+        ],
+        availableProperties: [
+          {
+            id: 77,
+            title: 'Appartement vue Meuse',
+            price: 265000,
+            propertyType: 'Appartement',
+            transactionType: 'sale',
+            city: 'Liège',
+            postalCode: '4000',
+          },
+        ],
+      },
+      fromMock,
+    );
+
+    const sold = element.querySelector('app-agence-sold-properties')!;
+    const available = element.querySelector('app-agence-available-properties')!;
+    expect(available).not.toBeNull();
+    expect(sold.compareDocumentPosition(available) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(available.querySelector('a')?.getAttribute('href')).toBe('/properties/77');
+  });
+
+  it('masque la section équipe lorsque l’équipe est vide', async () => {
+    const element = await render({ ...MOCK_AGENCES[0]!, team: [] }, fromMock);
+
+    expect(element.querySelector('app-agence-team')).toBeNull();
+  });
+
+  it('affiche la section équipe avec les membres actifs de l’agence sans e-mail', async () => {
+    const element = await render(
+      {
+        ...MOCK_AGENCES[0]!,
+        team: [
+          { id: 1, firstName: 'Noah', lastName: 'Lambert', phone: '+32 4 111 22 33' },
+          { id: 2, firstName: 'Claire', lastName: 'Renard' },
+        ],
+      },
+      fromMock,
+    );
+
+    const team = element.querySelector('app-agence-team')!;
+    expect(team).not.toBeNull();
+    expect(team.textContent).toContain('Noah Lambert');
+    expect(team.textContent).toContain('Claire Renard');
+    expect(team.querySelector('a[href^="mailto:"]')).toBeNull();
+  });
 });

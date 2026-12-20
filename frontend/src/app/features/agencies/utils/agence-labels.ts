@@ -58,6 +58,19 @@ function normalizeToken(value: string): string {
     .toLowerCase();
 }
 
+const LISTED_PROPERTY_TYPE_KEYS: Record<string, string> = {
+  maison: 'agences.detail.soldProperties.types.house',
+  appartement: 'agences.detail.soldProperties.types.apartment',
+  studio: 'agences.detail.soldProperties.types.studio',
+  villa: 'agences.detail.soldProperties.types.villa',
+  terrain: 'agences.detail.soldProperties.types.land',
+  commercebureau: 'agences.detail.soldProperties.types.commercial',
+};
+
+export function resolveListedPropertyTypeKey(value: string): string | null {
+  return LISTED_PROPERTY_TYPE_KEYS[normalizeToken(value)] ?? null;
+}
+
 export function resolvePropertyTypeKey(value: string): string | null {
   return PROPERTY_TYPE_KEYS[normalizeToken(value)] ?? null;
 }
