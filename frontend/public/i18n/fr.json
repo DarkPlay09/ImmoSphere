@@ -2623,7 +2623,7 @@
       "capacities": {
         "title": "Capacités de publication & Portefeuille actif",
         "description": "Vue synthétique de l’utilisation opérationnelle de votre compte agence.",
-        "note": "La limite d’annonces dépend de la formule de votre agence ; les brouillons comptent aussi lors de la création d’une annonce."
+        "note": "Seules les annonces publiées actives comptent dans la limite (les brouillons, biens vendus ou loués et annonces archivées sont exclus)."
       },
       "listings": {
         "label": "Diffusion active",
@@ -2632,9 +2632,12 @@
         "caption": "Annonces publiées simultanées",
         "progressLabel": "Annonces publiées par rapport à la limite de la formule",
         "usage": "{{count}} sur {{limit}} annonces de votre formule",
-        "full": "Limite atteinte : vous ne pouvez plus publier de nouvelle annonce avec cette formule.",
-        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais votre formule n’en autorise que {{limit}}. Aucune nouvelle annonce ne peut être publiée tant que vous n’êtes pas repassé sous la limite ou n’avez pas choisi une formule plus grande.",
-        "unlimited": "Annonces publiées illimitées (formule Premium)"
+        "full": "Limite atteinte : la publication de nouvelles annonces est bloquée. Passez à Premium pour publier sans limite.",
+        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais la publication de nouvelles annonces est bloquée (limite gratuite : {{limit}}). Passez à Premium pour publier sans limite.",
+        "unlimited": "Annonces publiées illimitées (formule Premium)",
+        "activeWithLimit": "Annonces actives : {{count}} sur {{limit}}",
+        "activeUnlimited": "Annonces actives : {{count}} (illimitées)",
+        "upgradeCta": "Passer à Premium"
       },
       "team": {
         "label": "Équipe",
@@ -2717,6 +2720,25 @@
         "aiIncluded": "Modification d’images par IA incluse",
         "aiLocked": "Modification d’images par IA réservée au Premium",
         "virtualTourFree": "Visites virtuelles à 360° gratuites pour tous"
+      },
+      "comparison": {
+        "title": "Comparatif : Sans abonnement vs Premium",
+        "description": "Retrouvez en un coup d’œil les différences réelles entre l’utilisation gratuite et la formule Premium.",
+        "currentBadge": "Actuel",
+        "upgradeAction": "Passer à Premium",
+        "virtualTour360": "Visites virtuelles à 360° gratuites pour tous",
+        "free": {
+          "title": "Sans abonnement",
+          "price": "Gratuit",
+          "listings": "Jusqu’à {{limit}} annonces actives simultanées",
+          "aiEditing": "Modification d’images par IA non incluse"
+        },
+        "premium": {
+          "title": "Premium",
+          "price": "10 € / mois",
+          "listings": "Annonces actives illimitées",
+          "aiEditing": "Modification d’images par IA incluse"
+        }
       }
     },
     "addAgent": {

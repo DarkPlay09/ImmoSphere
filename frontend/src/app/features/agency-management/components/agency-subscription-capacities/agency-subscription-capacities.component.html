@@ -14,57 +14,76 @@
         </span>
         <h3 class="subscription-capacities__card-label">{{ 'agencyManagement.subscription.listings.label' | translate }}</h3>
       </div>
-      <p class="subscription-capacities__card-value">{{ listingsKey() | translate: { count: subscription().publishedListingsCount } }}</p>
-      <p class="subscription-capacities__card-caption">{{ 'agencyManagement.subscription.listings.caption' | translate }}</p>
+
       @if (isUnlimited()) {
+        <p class="subscription-capacities__card-value">
+          {{
+            'agencyManagement.subscription.listings.activeUnlimited'
+              | translate: { count: subscription().publishedListingsCount }
+          }}
+        </p>
+        <p class="subscription-capacities__card-caption">{{ 'agencyManagement.subscription.listings.caption' | translate }}</p>
         <p class="subscription-capacities__unlimited">
           <img src="icons/agency-subscription/info.svg" alt="" width="11.6667" height="11.6667" />
           {{ 'agencyManagement.subscription.listings.unlimited' | translate }}
         </p>
       } @else {
+        <p class="subscription-capacities__card-value">
+          {{
+            'agencyManagement.subscription.listings.activeWithLimit'
+              | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit }
+          }}
+        </p>
+        <p class="subscription-capacities__card-caption">{{ 'agencyManagement.subscription.listings.caption' | translate }}</p>
         <div
           class="subscription-capacities__progress"
           role="progressbar"
           aria-valuemin="0"
           [attr.aria-valuemax]="subscription().listingLimit"
           [attr.aria-valuenow]="progressValue()"
-          [attr.aria-valuetext]="'agencyManagement.subscription.listings.usage' | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit }"
+          [attr.aria-valuetext]="
+            'agencyManagement.subscription.listings.activeWithLimit'
+              | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit }
+          "
           [attr.aria-label]="'agencyManagement.subscription.listings.progressLabel' | translate"
         >
           <span
             class="subscription-capacities__progress-fill"
+            [class.subscription-capacities__progress-fill--full]="quotaState() === 'full'"
             [class.subscription-capacities__progress-fill--over]="quotaState() === 'over'"
             [style.width.%]="usagePercent()"
           ></span>
         </div>
         <p class="subscription-capacities__usage">
           <img src="icons/agency-subscription/info.svg" alt="" width="11.6667" height="11.6667" />
-          {{ 'agencyManagement.subscription.listings.usage' | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit } }}
+          {{
+            'agencyManagement.subscription.listings.usage'
+              | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit }
+          }}
         </p>
         @if (quotaMessageKey(); as messageKey) {
-          <p
-            class="subscription-capacities__quota-message"
-            [class.subscription-capacities__quota-message--over]="quotaState() === 'over'"
+          <div
+            class="subscription-capacities__quota-callout"
+            [class.subscription-capacities__quota-callout--over]="quotaState() === 'over'"
             role="status"
           >
-            {{ messageKey | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit } }}
-          </p>
+            <p class="subscription-capacities__quota-message">
+              {{
+                messageKey
+                  | translate: { count: subscription().publishedListingsCount, limit: subscription().listingLimit }
+              }}
+            </p>
+            <button
+              type="button"
+              class="subscription-capacities__upgrade-btn"
+              (click)="upgradeRequested.emit()"
+            >
+              {{ 'agencyManagement.subscription.listings.upgradeCta' | translate }}
+            </button>
+          </div>
         }
       }
     </article>
-
-    @if (showTeamCard()) {
-      <article class="subscription-capacities__card">
-        <div class="subscription-capacities__card-header">
-          <span class="subscription-capacities__card-icon subscription-capacities__card-icon--team" aria-hidden="true">
-            <img src="icons/agency-subscription/team.svg" alt="" width="18.3333" height="18.3333" />
-          </span>
-          <h3 class="subscription-capacities__card-label">{{ 'agencyManagement.subscription.team.label' | translate }}</h3>
-        </div>
-        <p class="subscription-capacities__card-value">{{ agentsKey() | translate: { count: subscription().agentsCount } }}</p>
-        <p class="subscription-capacities__card-caption">{{ 'agencyManagement.subscription.team.caption' | translate }}</p>
-      </article>
-    }
 
     <article class="subscription-capacities__card">
       <div class="subscription-capacities__card-header">

@@ -110,7 +110,15 @@
         }
       </section>
 
-      <app-agency-subscription-capacities [subscription]="subscription" [showTeamCard]="isAgencyScope()" />
+      <app-agency-subscription-capacities
+        [subscription]="subscription"
+        (upgradeRequested)="openPlansDialog()"
+      />
+
+      <app-agency-subscription-comparison
+        [subscription]="subscription"
+        (upgradeRequested)="openPlansDialog()"
+      />
     }
   </div>
 </div>

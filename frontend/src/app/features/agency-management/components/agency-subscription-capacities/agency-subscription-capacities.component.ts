@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { pluralKey } from '../../../../shared/avis/utils/avis-format';
 import { AgencySubscription } from '../../models/agency-subscription.model';
 import {
   SUBSCRIPTION_KEYS,
@@ -9,7 +8,10 @@ import {
   usagePercent,
 } from '../../pages/agency-subscription/agency-subscription-view';
 
-/** Capacités de l'agence (maquette 336:6461) : annonces publiées par rapport à la limite et agents rattachés. */
+/**
+ * Capacités réelles de l'abonnement (KAN-439) : annonces actives par rapport à la limite
+ * (ou illimitées en Premium) et services inclus. Aucun compteur sans limite réelle (D3).
+ */
 @Component({
   selector: 'app-agency-subscription-capacities',
   standalone: true,
@@ -20,8 +22,7 @@ import {
 })
 export class AgencySubscriptionCapacitiesComponent {
   readonly subscription = input.required<AgencySubscription>();
-  /** Affiche la carte « Équipe » uniquement pour une agence (masquée pour un particulier). */
-  readonly showTeamCard = input(true);
+  readonly upgradeRequested = output<void>();
 
   readonly isUnlimited = computed(() => this.subscription().listingLimit === null);
   readonly aiImageEditingIncluded = computed(
@@ -41,8 +42,4 @@ export class AgencySubscriptionCapacitiesComponent {
     const limit = this.subscription().listingLimit;
     return limit === null ? 0 : Math.min(this.subscription().publishedListingsCount, limit);
   });
-  readonly listingsKey = computed(() =>
-    pluralKey(`${SUBSCRIPTION_KEYS}.listings.value`, this.subscription().publishedListingsCount),
-  );
-  readonly agentsKey = computed(() => pluralKey(`${SUBSCRIPTION_KEYS}.team.value`, this.subscription().agentsCount));
 }

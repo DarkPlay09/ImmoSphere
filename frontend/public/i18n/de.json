@@ -2619,7 +2619,7 @@
       "capacities": {
         "title": "Veröffentlichungskapazität & aktives Portfolio",
         "description": "Überblick über die Nutzung Ihres Agenturkontos.",
-        "note": "Die Inseratsgrenze hängt vom Tarif Ihrer Agentur ab; Entwürfe zählen beim Erstellen eines Inserats ebenfalls mit."
+        "note": "Nur aktive veröffentlichte Inserate zählen für das Limit (Entwürfe, verkaufte oder vermietete Immobilien und archivierte Inserate sind ausgeschlossen)."
       },
       "listings": {
         "label": "Aktive Verbreitung",
@@ -2628,9 +2628,12 @@
         "caption": "Gleichzeitig veröffentlichte Inserate",
         "progressLabel": "Veröffentlichte Inserate im Verhältnis zur Tarifgrenze",
         "usage": "{{count}} von {{limit}} Inseraten Ihres Tarifs",
-        "full": "Limit erreicht: Mit diesem Tarif können Sie keine neue Anzeige mehr veröffentlichen.",
-        "over": "Limit überschritten: Ihre {{count}} veröffentlichten Anzeigen bleiben online, Ihr Tarif erlaubt jedoch nur {{limit}}. Neue Anzeigen können erst wieder veröffentlicht werden, wenn Sie unter dem Limit liegen oder einen größeren Tarif wählen.",
-        "unlimited": "Unbegrenzte veröffentlichte Anzeigen (Premium-Tarif)"
+        "full": "Limit erreicht: Die Veröffentlichung neuer Anzeigen ist gesperrt. Wechseln Sie zu Premium, um unbegrenzt zu veröffentlichen.",
+        "over": "Limit überschritten: Ihre {{count}} veröffentlichten Anzeigen bleiben online, aber die Veröffentlichung neuer Anzeigen ist gesperrt (kostenloses Limit: {{limit}}). Wechseln Sie zu Premium, um unbegrenzt zu veröffentlichen.",
+        "unlimited": "Unbegrenzte veröffentlichte Anzeigen (Premium-Tarif)",
+        "activeWithLimit": "Aktive Anzeigen: {{count}} von {{limit}}",
+        "activeUnlimited": "Aktive Anzeigen: {{count}} (unbegrenzt)",
+        "upgradeCta": "Zu Premium wechseln"
       },
       "team": {
         "label": "Team",
@@ -2713,6 +2716,25 @@
         "aiIncluded": "KI-Bildbearbeitung inklusive",
         "aiLocked": "KI-Bildbearbeitung nur mit Premium",
         "virtualTourFree": "360°-Rundgänge kostenlos für alle"
+      },
+      "comparison": {
+        "title": "Vergleich: Ohne Abonnement vs. Premium",
+        "description": "Alle tatsächlichen Unterschiede zwischen der kostenlosen Nutzung und dem Premium-Tarif auf einen Blick.",
+        "currentBadge": "Aktuell",
+        "upgradeAction": "Zu Premium wechseln",
+        "virtualTour360": "360°-Rundgänge kostenlos für alle",
+        "free": {
+          "title": "Ohne Abonnement",
+          "price": "Kostenlos",
+          "listings": "Bis zu {{limit}} aktive Anzeigen gleichzeitig",
+          "aiEditing": "KI-Bildbearbeitung nicht enthalten"
+        },
+        "premium": {
+          "title": "Premium",
+          "price": "10 € / Monat",
+          "listings": "Unbegrenzte aktive Anzeigen",
+          "aiEditing": "KI-Bildbearbeitung inklusive"
+        }
       }
     },
     "addAgent": {

@@ -20,6 +20,9 @@ public sealed class AbonnementAgenceResponseDto
     /// <summary>Nombre maximal d'annonces publiées actives ; <c>null</c> lorsque les annonces sont illimitées (Premium).</summary>
     public int? ListingLimit { get; init; }
 
+    /// <summary>Limite gratuite de référence issue de la règle unique du quota (utilisée dans le comparatif).</summary>
+    public int FreeListingLimit { get; init; } = RegleAbonnementAgence.LimiteGratuiteParDefaut;
+
     public int PublishedListingsCount { get; init; }
 
     public int AgentsCount { get; init; }
@@ -90,6 +93,7 @@ public static class AbonnementAgenceDtoMapper
     {
         Subscription = ToDto(abonnement.Souscription),
         ListingLimit = abonnement.LimiteAnnonces,
+        FreeListingLimit = abonnement.LimiteGratuite,
         PublishedListingsCount = abonnement.Capacites.AnnoncesPubliees,
         AgentsCount = abonnement.Capacites.Agents,
         Features = ToDto(abonnement.FonctionnalitesEffectives),

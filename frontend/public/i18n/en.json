@@ -2619,7 +2619,7 @@
       "capacities": {
         "title": "Publishing capacity & active portfolio",
         "description": "An overview of how your agency account is being used.",
-        "note": "The listing limit depends on your agency’s plan; drafts also count when a listing is created."
+        "note": "Only active published listings count toward the limit (drafts, sold or rented properties and archived listings are excluded)."
       },
       "listings": {
         "label": "Active listings",
@@ -2628,9 +2628,12 @@
         "caption": "Listings published at the same time",
         "progressLabel": "Published listings compared with the plan limit",
         "usage": "{{count}} of the {{limit}} listings in your plan",
-        "full": "Limit reached: you cannot publish any new listing with this plan.",
-        "over": "Limit exceeded: your {{count}} published listings stay online, but your plan only allows {{limit}}. No new listing can be published until you are back under the limit or choose a larger plan.",
-        "unlimited": "Unlimited published listings (Premium plan)"
+        "full": "Limit reached: publishing new listings is blocked. Upgrade to Premium to publish without limits.",
+        "over": "Limit exceeded: your {{count}} published listings stay online, but publishing new listings is blocked (free limit: {{limit}}). Upgrade to Premium to publish without limits.",
+        "unlimited": "Unlimited published listings (Premium plan)",
+        "activeWithLimit": "Active listings: {{count}} of {{limit}}",
+        "activeUnlimited": "Active listings: {{count}} (unlimited)",
+        "upgradeCta": "Upgrade to Premium"
       },
       "team": {
         "label": "Team",
@@ -2713,6 +2716,25 @@
         "aiIncluded": "AI image editing included",
         "aiLocked": "AI image editing reserved for Premium",
         "virtualTourFree": "360° virtual tours free for everyone"
+      },
+      "comparison": {
+        "title": "Comparison: Free vs Premium",
+        "description": "Compare the real differences between free usage and the Premium plan at a glance.",
+        "currentBadge": "Current",
+        "upgradeAction": "Upgrade to Premium",
+        "virtualTour360": "360° virtual tours free for everyone",
+        "free": {
+          "title": "No subscription",
+          "price": "Free",
+          "listings": "Up to {{limit}} active listings at the same time",
+          "aiEditing": "AI image editing not included"
+        },
+        "premium": {
+          "title": "Premium",
+          "price": "€10 / month",
+          "listings": "Unlimited active listings",
+          "aiEditing": "AI image editing included"
+        }
       }
     },
     "addAgent": {

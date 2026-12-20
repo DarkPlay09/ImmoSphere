@@ -2620,7 +2620,7 @@
       "capacities": {
         "title": "Publicatiecapaciteit & actieve portefeuille",
         "description": "Overzicht van het gebruik van uw kantooraccount.",
-        "note": "De limiet van zoekertjes hangt af van de formule van uw kantoor; ontwerpen tellen ook mee bij het aanmaken van een zoekertje."
+        "note": "Alleen actieve gepubliceerde advertenties tellen mee voor de limiet (concepten, verkochte of verhuurde panden en gearchiveerde advertenties zijn uitgesloten)."
       },
       "listings": {
         "label": "Actieve verspreiding",
@@ -2629,9 +2629,12 @@
         "caption": "Gelijktijdig gepubliceerde zoekertjes",
         "progressLabel": "Gepubliceerde zoekertjes ten opzichte van de limiet van de formule",
         "usage": "{{count}} van de {{limit}} zoekertjes van uw formule",
-        "full": "Limiet bereikt: met deze formule kunt u geen nieuwe advertentie meer publiceren.",
-        "over": "Limiet overschreden: uw {{count}} gepubliceerde advertenties blijven online, maar uw formule staat er slechts {{limit}} toe. Er kan geen nieuwe advertentie worden gepubliceerd zolang u niet onder de limiet zit of geen grotere formule kiest.",
-        "unlimited": "Onbeperkt aantal gepubliceerde advertenties (Premium-formule)"
+        "full": "Limiet bereikt: het publiceren van nieuwe advertenties is geblokkeerd. Stap over op Premium om onbeperkt te publiceren.",
+        "over": "Limiet overschreden: uw {{count}} gepubliceerde advertenties blijven online, maar het publiceren van nieuwe advertenties is geblokkeerd (gratis limiet: {{limit}}). Stap over op Premium om onbeperkt te publiceren.",
+        "unlimited": "Onbeperkt aantal gepubliceerde advertenties (Premium-formule)",
+        "activeWithLimit": "Actieve advertenties: {{count}} van {{limit}}",
+        "activeUnlimited": "Actieve advertenties: {{count}} (onbeperkt)",
+        "upgradeCta": "Overstappen op Premium"
       },
       "team": {
         "label": "Team",
@@ -2714,6 +2717,25 @@
         "aiIncluded": "AI-beeldbewerking inbegrepen",
         "aiLocked": "AI-beeldbewerking voorbehouden aan Premium",
         "virtualTourFree": "360°-virtuele bezoeken gratis voor iedereen"
+      },
+      "comparison": {
+        "title": "Vergelijking: Zonder abonnement vs. Premium",
+        "description": "Bekijk in één oogopslag de echte verschillen tussen gratis gebruik en de Premium-formule.",
+        "currentBadge": "Huidig",
+        "upgradeAction": "Overstappen op Premium",
+        "virtualTour360": "360°-virtuele bezoeken gratis voor iedereen",
+        "free": {
+          "title": "Zonder abonnement",
+          "price": "Gratis",
+          "listings": "Tot {{limit}} actieve advertenties tegelijk",
+          "aiEditing": "AI-beeldbewerking niet inbegrepen"
+        },
+        "premium": {
+          "title": "Premium",
+          "price": "€ 10 / maand",
+          "listings": "Onbeperkt aantal actieve advertenties",
+          "aiEditing": "AI-beeldbewerking inbegrepen"
+        }
       }
     },
     "addAgent": {
