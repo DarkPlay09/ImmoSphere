@@ -27,7 +27,15 @@
     "loggingOut": "Logging out...",
     "logoutError": "Unable to log out. Please try again.",
     "openMenu": "Open navigation menu",
-    "closeMenu": "Close navigation menu"
+    "closeMenu": "Close navigation menu",
+    "userMenu": {
+      "openLabel": "Open user menu",
+      "menuLabel": "User menu",
+      "profile": "My profile",
+      "personalSpace": "My personal space",
+      "professionalSpace": "My professional space",
+      "currentSpace": "Current"
+    }
   },
   "publishProperty": {
     "exit": {

@@ -27,7 +27,15 @@
     "loggingOut": "Bezig met uitloggen...",
     "logoutError": "Uitloggen mislukt. Probeer opnieuw.",
     "openMenu": "Navigatiemenu openen",
-    "closeMenu": "Navigatiemenu sluiten"
+    "closeMenu": "Navigatiemenu sluiten",
+    "userMenu": {
+      "openLabel": "Gebruikersmenu openen",
+      "menuLabel": "Gebruikersmenu",
+      "profile": "Mijn profiel",
+      "personalSpace": "Mijn persoonlijke ruimte",
+      "professionalSpace": "Mijn professionele ruimte",
+      "currentSpace": "Actief"
+    }
   },
   "publishProperty": {
     "exit": {

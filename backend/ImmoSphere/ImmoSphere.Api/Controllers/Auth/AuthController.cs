@@ -401,6 +401,10 @@ public class AuthController : ControllerBase
         if (account == null)
             return Unauthorized();
 
+        var navigationContext = await userRepository.GetUserNavigationContextAsync(
+            userId,
+            cancellationToken);
+
         return Ok(new
         {
             id = userId,
@@ -409,7 +413,9 @@ public class AuthController : ControllerBase
             name = profil?.Nom,
             phoneNumber = account.Value.PhoneNumber,
             role = account.Value.Role,
-            isVerified = account.Value.IsVerified
+            isVerified = account.Value.IsVerified,
+            photoUrl = navigationContext.PhotoUrl,
+            hasAgency = navigationContext.HasAgency
         });
     }
 

@@ -185,6 +185,25 @@ public class UserRepository : IUserRepository
         return (user.Email, profile?.Telephone ?? user.PhoneNumber, role, isVerified);
     }
 
+    public async Task<(string? PhotoUrl, bool HasAgency)> GetUserNavigationContextAsync(
+        string identityUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var context = await _context.Utilisateurs
+            .AsNoTracking()
+            .Where(u => u.IdentityUserId == identityUserId)
+            .Select(u => new
+            {
+                u.PhotoProfil,
+                HasAgency = u.AgenceId != null
+            })
+            .FirstOrDefaultAsync(cancellationToken);
+
+        return context is null
+            ? (null, false)
+            : (context.PhotoProfil, context.HasAgency);
+    }
+
     public async Task<bool> IsEmailAvailableAsync(
         string userId,
         string email)

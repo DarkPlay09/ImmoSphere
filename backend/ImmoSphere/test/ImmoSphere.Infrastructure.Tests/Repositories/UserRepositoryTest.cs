@@ -63,4 +63,55 @@ public sealed class UserRepositoryTest
             Assert.IsFalse((await repository.GetAccountInfoAsync("user"))!.Value.IsVerified);
         }
     }
+
+    [TestMethod]
+    public async Task GetUserNavigationContextReturnsPhotoAndAgencyFlag()
+    {
+        var databaseName = Guid.NewGuid().ToString();
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddDbContext<ApplicationDbContext>(options => options.UseInMemoryDatabase(databaseName));
+        services.AddIdentityCore<ApplicationUser>().AddRoles<IdentityRole>()
+            .AddEntityFrameworkStores<ApplicationDbContext>();
+        await using var provider = services.BuildServiceProvider();
+        await using var scope = provider.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+
+        db.Agences.Add(new AgenceEntity { Id = 42, Nom = "Immo Test" });
+        db.Utilisateurs.AddRange(
+            new UtilisateurEntity
+            {
+                Id = 1,
+                IdentityUserId = "agent-with-agency",
+                Nom = "Lambert",
+                Prenom = "Noah",
+                PhotoProfil = "/uploads/avatars/noah.jpg",
+                AgenceId = 42
+            },
+            new UtilisateurEntity
+            {
+                Id = 2,
+                IdentityUserId = "agent-without-agency",
+                Nom = "Laurent",
+                Prenom = "Antoine",
+                PhotoProfil = null,
+                AgenceId = null
+            });
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var repository = new UserRepository(db, userManager, NullLogger<UserRepository>.Instance);
+
+        var withAgency = await repository.GetUserNavigationContextAsync("agent-with-agency");
+        var withoutAgency = await repository.GetUserNavigationContextAsync("agent-without-agency");
+        var missing = await repository.GetUserNavigationContextAsync("unknown");
+
+        Assert.AreEqual("/uploads/avatars/noah.jpg", withAgency.PhotoUrl);
+        Assert.IsTrue(withAgency.HasAgency);
+        Assert.IsNull(withoutAgency.PhotoUrl);
+        Assert.IsFalse(withoutAgency.HasAgency);
+        Assert.IsNull(missing.PhotoUrl);
+        Assert.IsFalse(missing.HasAgency);
+    }
 }

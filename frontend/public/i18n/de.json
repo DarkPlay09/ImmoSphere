@@ -27,7 +27,15 @@
     "loggingOut": "Abmeldung läuft...",
     "logoutError": "Abmeldung fehlgeschlagen. Bitte erneut versuchen.",
     "openMenu": "Navigationsmenü öffnen",
-    "closeMenu": "Navigationsmenü schließen"
+    "closeMenu": "Navigationsmenü schließen",
+    "userMenu": {
+      "openLabel": "Benutzermenü öffnen",
+      "menuLabel": "Benutzermenü",
+      "profile": "Mein Profil",
+      "personalSpace": "Mein persönlicher Bereich",
+      "professionalSpace": "Mein beruflicher Bereich",
+      "currentSpace": "Aktiv"
+    }
   },
   "publishProperty": {
     "exit": {

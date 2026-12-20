@@ -23,6 +23,11 @@ public interface IUserRepository
 
     Task<(string Email, string? PhoneNumber, string? Role, bool IsVerified)?> GetAccountInfoAsync(string userId);
 
+    Task<(string? PhotoUrl, bool HasAgency)> GetUserNavigationContextAsync(
+        string identityUserId,
+        CancellationToken cancellationToken = default)
+        => Task.FromResult<(string?, bool)>((null, false));
+
     Task<bool> IsEmailAvailableAsync(string userId, string email);
 
     Task<(string Id, string GivenName, string Name, string Email, string? PhoneNumber)>

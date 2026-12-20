@@ -27,7 +27,15 @@
     "loggingOut": "Déconnexion...",
     "logoutError": "Impossible de se déconnecter. Réessayez.",
     "openMenu": "Ouvrir le menu de navigation",
-    "closeMenu": "Fermer le menu de navigation"
+    "closeMenu": "Fermer le menu de navigation",
+    "userMenu": {
+      "openLabel": "Ouvrir le menu utilisateur",
+      "menuLabel": "Menu utilisateur",
+      "profile": "Mon profil",
+      "personalSpace": "Mon espace personnel",
+      "professionalSpace": "Mon espace professionnel",
+      "currentSpace": "Actuel"
+    }
   },
   "publishProperty": {
     "exit": {

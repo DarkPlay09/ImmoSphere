@@ -15,6 +15,8 @@ export interface AuthenticatedUser {
   phoneNumber?: string | null;
   role?: string | null;
   isVerified?: boolean;
+  photoUrl?: string | null;
+  hasAgency?: boolean;
 }
 
 export type AuthSessionStatus = 'idle' | 'loading' | 'authenticated' | 'anonymous' | 'error';

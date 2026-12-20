@@ -31,9 +31,6 @@ export class NavbarComponent {
   readonly isLoggedIn = this.session.isAuthenticated;
   readonly isLoggingOut = signal(false);
   readonly logoutFailed = signal(false);
-  readonly accountRoute = computed(() =>
-    this.session.user()?.role === 'Administrateur' ? '/admin' : '/account',
-  );
 
   // Menu mobile
   readonly isMobileMenuOpen = signal(false);

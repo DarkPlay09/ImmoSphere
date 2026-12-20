@@ -10,7 +10,10 @@
     [profileName]="userName()"
     roleKey="management.roles.admin"
     [menuExpanded]="sidebarOpen()"
+    [logoutPending]="logoutPending()"
+    [logoutFailed]="logoutFailed()"
     (menuToggleRequested)="toggleSidebar()"
+    (logoutRequested)="logout()"
   />
   <app-management-sidebar
     management-sidebar

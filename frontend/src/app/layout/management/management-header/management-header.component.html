@@ -60,27 +60,43 @@
 
   <div class="management-header__actions">
     <app-language-picker />
-    <div class="management-header__profile">
-      <app-avatar
-        class="management-header__avatar"
-        [name]="profileName()"
+    @if (interactiveProfile() && effectiveUser(); as activeUser) {
+      <app-account-menu
+        variant="management"
+        [user]="activeUser"
+        [email]="activeUser.email"
+        [displayName]="profileName()"
+        [photoUrl]="effectivePhotoUrl()"
+        [roleKey]="roleKey()"
+        [showLogout]="showLogout()"
+        [isLoggingOut]="logoutPending()"
+        [logoutFailed]="logoutFailed()"
+        (logoutRequested)="logoutRequested.emit()"
       />
+    } @else {
+      <div class="management-header__profile">
+        <app-avatar
+          class="management-header__avatar"
+          [name]="profileName()"
+          [imageSrc]="effectivePhotoUrl()"
+        />
 
-      @if (profileName() || roleKey()) {
-        <div class="management-header__profile-meta">
-          @if (profileName()) {
-            <span class="management-header__profile-name">
-              {{ profileName() }}
-            </span>
-          }
-          @if (roleKey(); as key) {
-            <span class="management-header__profile-role">
-              {{ key | translate }}
-            </span>
-          }
-        </div>
-      }
-    </div>
+        @if (profileName() || roleKey()) {
+          <div class="management-header__profile-meta">
+            @if (profileName()) {
+              <span class="management-header__profile-name">
+                {{ profileName() }}
+              </span>
+            }
+            @if (roleKey(); as key) {
+              <span class="management-header__profile-role">
+                {{ key | translate }}
+              </span>
+            }
+          </div>
+        }
+      </div>
+    }
   </div>
 
 </header>
