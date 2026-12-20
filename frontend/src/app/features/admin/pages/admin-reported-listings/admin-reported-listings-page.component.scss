@@ -211,6 +211,31 @@
 
   &__row {
     border-top: 1px solid #f5f2f9;
+
+    &--clickable {
+      cursor: pointer;
+
+      &:hover {
+        background: #faf7fc;
+      }
+    }
+  }
+
+  &__listing-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 8px;
+
+    &:hover .admin-listings__title {
+      color: #521453;
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+    }
   }
 
   &__cell {
