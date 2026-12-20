@@ -6,9 +6,106 @@
   font-family: Manrope, Inter, sans-serif;
 
   &__breadcrumb,
+  &__admin-bar,
   &__content {
     width: min(1200px, calc(100% - 80px));
     margin-inline: auto;
+  }
+
+  &__admin-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 1px solid #d7c7de;
+    border-radius: 12px;
+    background: #f5f2f9;
+  }
+
+  &__admin-back {
+    color: #521453;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+    }
+  }
+
+  &__admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  &__admin-edit,
+  &__admin-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+    }
+  }
+
+  &__admin-edit {
+    border: 1px solid #521453;
+    background: #521453;
+    color: #ffffff;
+
+    &:hover {
+      background: #6c2d6b;
+    }
+  }
+
+  &__admin-delete {
+    border: 1px solid #f5c2c7;
+    background: #fef2f2;
+    color: #b42318;
+
+    &:hover {
+      background: #fee2e2;
+    }
+  }
+
+  &__dialog-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__dialog-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #d7c7de;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    resize: vertical;
+  }
+
+  &__dialog-error {
+    margin-top: 10px;
   }
 
   &__breadcrumb {

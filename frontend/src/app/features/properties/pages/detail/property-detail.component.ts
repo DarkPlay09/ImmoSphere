@@ -1,10 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
 
+import { AdminListingsApiService } from '../../../admin/data-access/admin-listings-api.service';
+import { moderationErrorKey } from '../../../admin/pages/admin-moderation-view';
+import { AuthSessionService } from '../../../auth/data-access/auth-session.service';
 import { PropertyDetailApiService } from '../../data-access/property-detail-api.service';
 import { BienDetailResponseDto } from '../../data-access/property-detail-response.model';
 import { PropertyAgentComponent } from '../../components/property-agent/property-agent.component';
@@ -22,6 +25,7 @@ import { PropertyVirtualTourComponent } from '../../../../shared/properties/comp
 import { AvisBienStore } from '../../../../shared/avis/services/avis-bien.store';
 import { PropertyGalleryComponent } from '../../components/property-gallery/property-gallery.component';
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
+import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/confirm-dialog.component';
 
 type PropertyDetailState =
   | { status: 'loading' }
@@ -52,6 +56,7 @@ const LOADING_STATE: PropertyDetailState = {
     PropertyVirtualTourComponent,
     PropertyGalleryComponent,
     AlertComponent,
+    ConfirmDialogComponent,
   ],
   // Un chargement des avis du vendeur : partagé entre la note de « Agent du bien » et « Avis récents des acquéreurs ».
   providers: [AvisBienStore],
@@ -61,7 +66,17 @@ const LOADING_STATE: PropertyDetailState = {
 })
 export class PropertyDetailComponent {
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly propertyDetailApi = inject(PropertyDetailApiService);
+  private readonly session = inject(AuthSessionService, { optional: true });
+  private readonly adminListingsApi = inject(AdminListingsApiService, { optional: true });
+
+  readonly isAdmin = computed(() => this.session?.user()?.role === 'Administrateur');
+  readonly deleteDialogOpen = signal(false);
+  readonly deleteReason = signal('');
+  readonly deleting = signal(false);
+  readonly deleteErrorKey = signal<string | null>(null);
 
   readonly state = toSignal(
     this.route.paramMap.pipe(
@@ -92,4 +107,47 @@ export class PropertyDetailComponent {
     ),
     { initialValue: LOADING_STATE },
   );
+
+  askAdminDelete(): void {
+    this.deleteErrorKey.set(null);
+    this.deleteReason.set('');
+    this.deleteDialogOpen.set(true);
+  }
+
+  cancelAdminDelete(): void {
+    if (this.deleting()) {
+      return;
+    }
+    this.deleteDialogOpen.set(false);
+    this.deleteReason.set('');
+    this.deleteErrorKey.set(null);
+  }
+
+  onDeleteReasonInput(event: Event): void {
+    this.deleteReason.set((event.target as HTMLTextAreaElement).value);
+    this.deleteErrorKey.set(null);
+  }
+
+  confirmAdminDelete(propertyId: number): void {
+    if (!this.adminListingsApi || this.deleting()) {
+      return;
+    }
+
+    this.deleting.set(true);
+    this.deleteErrorKey.set(null);
+    this.adminListingsApi
+      .deleteListing(propertyId, this.deleteReason())
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.deleting.set(false);
+          this.deleteDialogOpen.set(false);
+          void this.router.navigate(['/admin/listings']);
+        },
+        error: (error: unknown) => {
+          this.deleting.set(false);
+          this.deleteErrorKey.set(moderationErrorKey(error));
+        },
+      });
+  }
 }

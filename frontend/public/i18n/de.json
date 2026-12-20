@@ -4510,7 +4510,12 @@
       },
       "actions": {
         "delete": "Löschen",
-        "deleteAria": "Inserat „{{title}}“ löschen"
+        "deleteAria": "Inserat „{{title}}“ löschen",
+        "edit": "Bearbeiten",
+        "editAria": "Inserat „{{title}}“ bearbeiten",
+        "openAria": "Inserat „{{title}}“ öffnen",
+        "backToList": "Zurück zu allen Inseraten",
+        "adminBarLabel": "Administratoraktionen für dieses Inserat"
       },
       "empty": {
         "title": "Keine Inserate",

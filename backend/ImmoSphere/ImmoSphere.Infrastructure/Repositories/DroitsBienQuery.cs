@@ -7,16 +7,18 @@ using Microsoft.EntityFrameworkCore;
 namespace ImmoSphere.Infrastructure.Repositories;
 
 /// <summary>
-/// Règle commune de droits d'écriture sur les annonces : l'annonceur lui-même, ou un agent gestionnaire
-/// de l'agence à laquelle appartient l'annonceur (jamais un simple collègue ni une autre agence).
+/// Règle commune de droits d'écriture sur les annonces : l'annonceur lui-même, un agent gestionnaire
+/// de l'agence à laquelle appartient l'annonceur, ou un administrateur de la plateforme.
 /// </summary>
 internal static class DroitsBienQuery
 {
     internal static IQueryable<BienEntity> BiensGerables(ApplicationDbContext db, string identityUserId)
     {
         var agencesGerees = AgencesDuGestionnaire(db, identityUserId);
+        var estAdmin = UtilisateursAdministrateurs(db, identityUserId);
         return db.Biens.Where(b =>
-            b.Annonceur.IdentityUserId == identityUserId
+            estAdmin.Any()
+            || b.Annonceur.IdentityUserId == identityUserId
             || (b.Annonceur.AgenceId != null && agencesGerees.Contains(b.Annonceur.AgenceId.Value)));
     }
 
@@ -25,12 +27,23 @@ internal static class DroitsBienQuery
         BiensGerables(db, identityUserId)
             .Where(b => b.EtatVente == null || b.EtatVente.Libelle != EtatsCommerciauxBien.Vendu);
 
+    internal static Task<bool> EstAdministrateurAsync(
+        ApplicationDbContext db,
+        string identityUserId,
+        CancellationToken cancellationToken) =>
+        UtilisateursAdministrateurs(db, identityUserId).AnyAsync(cancellationToken);
+
     internal static async Task<bool> PeutGererBienAsync(
         ApplicationDbContext db,
         string identityUserId,
         int annonceurId,
         CancellationToken cancellationToken)
     {
+        if (await EstAdministrateurAsync(db, identityUserId, cancellationToken))
+        {
+            return true;
+        }
+
         var annonceur = await db.Utilisateurs
             .AsNoTracking()
             .Where(u => u.Id == annonceurId)
@@ -57,8 +70,8 @@ internal static class DroitsBienQuery
     }
 
     /// <summary>
-    /// Vrai si le bien appartient à une agence et que l'utilisateur n'est pas gestionnaire de cette agence.
-    /// Empêche un agent simple d'annuler une vente en contournant l'endpoint gestionnaire.
+    /// Vrai si le bien appartient à une agence et que l'utilisateur n'est pas gestionnaire de cette agence
+    /// ni administrateur. Empêche un agent simple d'annuler une vente en contournant l'endpoint gestionnaire.
     /// </summary>
     internal static async Task<bool> EstBienAgenceHorsGestionnaireAsync(
         ApplicationDbContext db,
@@ -66,6 +79,11 @@ internal static class DroitsBienQuery
         int annonceurId,
         CancellationToken cancellationToken)
     {
+        if (await EstAdministrateurAsync(db, identityUserId, cancellationToken))
+        {
+            return false;
+        }
+
         int? agenceId = await db.Utilisateurs
             .AsNoTracking()
             .Where(u => u.Id == annonceurId)
@@ -80,6 +98,12 @@ internal static class DroitsBienQuery
         return !await AgencesDuGestionnaire(db, identityUserId)
             .AnyAsync(id => id == idAgence, cancellationToken);
     }
+
+    private static IQueryable<string> UtilisateursAdministrateurs(ApplicationDbContext db, string identityUserId) =>
+        db.UserRoles
+            .Where(ur => ur.UserId == identityUserId
+                && db.Roles.Any(r => r.Id == ur.RoleId && r.Name == RoleNames.Administrateur))
+            .Select(ur => ur.UserId);
 
     private static IQueryable<int> AgencesDuGestionnaire(ApplicationDbContext db, string identityUserId) =>
         db.Utilisateurs

@@ -4511,7 +4511,12 @@
       },
       "actions": {
         "delete": "Verwijderen",
-        "deleteAria": "Advertentie ‘{{title}}’ verwijderen"
+        "deleteAria": "Advertentie ‘{{title}}’ verwijderen",
+        "edit": "Bewerken",
+        "editAria": "Advertentie ‘{{title}}’ bewerken",
+        "openAria": "Advertentie ‘{{title}}’ openen",
+        "backToList": "Terug naar alle advertenties",
+        "adminBarLabel": "Beheerdersacties voor deze advertentie"
       },
       "empty": {
         "title": "Geen advertenties",

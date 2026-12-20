@@ -4514,7 +4514,12 @@
       },
       "actions": {
         "delete": "Supprimer",
-        "deleteAria": "Supprimer l’annonce « {{title}} »"
+        "deleteAria": "Supprimer l’annonce « {{title}} »",
+        "edit": "Modifier",
+        "editAria": "Modifier l’annonce « {{title}} »",
+        "openAria": "Ouvrir l’annonce « {{title}} »",
+        "backToList": "Retour à toutes les annonces",
+        "adminBarLabel": "Actions administrateur sur l’annonce"
       },
       "empty": {
         "title": "Aucune annonce",

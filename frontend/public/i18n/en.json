@@ -4510,7 +4510,12 @@
       },
       "actions": {
         "delete": "Delete",
-        "deleteAria": "Delete listing “{{title}}”"
+        "deleteAria": "Delete listing “{{title}}”",
+        "edit": "Edit",
+        "editAria": "Edit listing “{{title}}”",
+        "openAria": "Open listing “{{title}}”",
+        "backToList": "Back to all listings",
+        "adminBarLabel": "Administrator actions for this listing"
       },
       "empty": {
         "title": "No listings",
