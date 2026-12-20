@@ -1,4 +1,4 @@
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { finalize } from 'rxjs';
 
@@ -21,16 +21,19 @@ import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 
 import { PropertyCommercialStatusDrawerComponent } from '../../components/property-commercial-status-drawer/property-commercial-status-drawer.component';
+import { PropertyDeleteComponent } from '../../components/property-delete/property-delete.component';
 import { PropertyCommercialStatusApiService } from '../../data-access/property-commercial-status-api.service';
 
 import {
   getCommercialStatusLabelKey,
   getCommercialStatusTone,
+  COMMERCIAL_STATUS_KEYS,
 } from '../../data-access/property-commercial-status.model';
 
 import type {
   MyCommercialProperty,
   ChangeCommercialStatusResponse,
+  CommercialStatus,
 } from '../../data-access/property-commercial-status.model';
 
 type PublicationFilter = 'all' | 'Brouillon' | 'Publiee' | 'Retiree';
@@ -40,6 +43,7 @@ type PublicationFilter = 'all' | 'Brouillon' | 'Publiee' | 'Retiree';
   standalone: true,
   imports: [
     CurrencyPipe,
+    NgTemplateOutlet,
     RouterLink,
     TranslatePipe,
     ManagementPageHeaderComponent,
@@ -47,6 +51,7 @@ type PublicationFilter = 'all' | 'Brouillon' | 'Publiee' | 'Retiree';
     StatusBadgeComponent,
     AlertComponent,
     PropertyCommercialStatusDrawerComponent,
+    PropertyDeleteComponent,
   ],
   templateUrl: './my-properties.component.html',
   styleUrl: './my-properties.component.scss',
@@ -56,6 +61,9 @@ export class MyPropertiesComponent implements OnInit {
   private readonly api = inject(PropertyCommercialStatusApiService);
 
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
+
+  readonly deletedMessage = signal<string | null>(null);
 
   readonly properties = signal<MyCommercialProperty[]>([]);
 
@@ -66,12 +74,18 @@ export class MyPropertiesComponent implements OnInit {
   readonly selectedFilter = signal<PublicationFilter>('all');
 
   readonly selectedCommercialPropertyId = signal<number | null>(null);
+  readonly expandedActionsId = signal<number | null>(null);
 
   readonly failedImageIds = signal<ReadonlySet<number>>(new Set());
 
   readonly getStatusLabelKey = getCommercialStatusLabelKey;
 
   readonly getStatusTone = getCommercialStatusTone;
+
+  statusDescriptionKey(status: CommercialStatus | null): string | null {
+    const key = status ? COMMERCIAL_STATUS_KEYS[status] : undefined;
+    return key ? `propertyCommercialStatus.descriptions.${key}` : null;
+  }
 
   readonly totalCount = computed(() => this.properties().length);
 
@@ -100,7 +114,17 @@ export class MyPropertiesComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    if (this.router.currentNavigation()?.extras.info === 'draft-deleted') {
+      this.deletedMessage.set('propertyDeletion.draft.success');
+    }
     this.loadProperties();
+  }
+
+  onPropertyDeleted(property: MyCommercialProperty): void {
+    this.properties.update((properties) => properties.filter(({ id }) => id !== property.id));
+    this.deletedMessage.set(property.statutPublication === 'Brouillon'
+      ? 'propertyDeletion.draft.success'
+      : 'propertyDeletion.listing.success');
   }
 
   loadProperties(): void {
@@ -137,7 +161,20 @@ export class MyPropertiesComponent implements OnInit {
   }
 
   selectFilter(filter: PublicationFilter): void {
+    this.expandedActionsId.set(null);
     this.selectedFilter.set(filter);
+  }
+
+  toggleActions(propertyId: number): void {
+    this.expandedActionsId.update((current) => current === propertyId ? null : propertyId);
+  }
+
+  closeActions(event: Event, propertyId: number, trigger: HTMLButtonElement): void {
+    if (this.expandedActionsId() !== propertyId ||
+        (event.target instanceof Element && event.target.closest('dialog'))) return;
+
+    this.expandedActionsId.set(null);
+    trigger.focus();
   }
 
   imageUrl(property: MyCommercialProperty): string | null {

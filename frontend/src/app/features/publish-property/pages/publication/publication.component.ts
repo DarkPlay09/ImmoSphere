@@ -1,4 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { PropertyDeleteComponent } from '../../../properties/components/property-delete/property-delete.component';
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
 import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
 import {
@@ -40,7 +41,7 @@ import {
 @Component({
   selector: 'app-publish-property-publication',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, PropertyDeleteComponent],
   templateUrl: './publication.component.html',
   styleUrl: './publication.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -75,8 +76,22 @@ export class PublicationComponent implements OnInit {
   readonly published = signal(false);
   readonly completeness = signal<PropertyDraftCompleteness | null>(null);
 
-  private readonly draft = signal<PropertyDraftDetail | null>(null);
+  protected readonly draft = signal<PropertyDraftDetail | null>(null);
   private draftId: number | null = null;
+
+  protected savedDraftId(): number | null {
+    const id = this.draftId;
+    if (id === null || this.draft()?.statutPublication !== 'Brouillon') return null;
+
+    const serverId = this.workspace?.serverId(id) ?? id;
+    return serverId > 0 ? serverId : null;
+  }
+
+  protected onDraftDeleted(): void {
+    if (this.draftId !== null) this.workspace?.discard(this.draftId);
+    this.draft.set(null);
+    void this.router.navigate(['/account/properties'], { info: 'draft-deleted' });
+  }
 
   readonly editingExistingListing = computed(() => {
     const draft = this.draft();

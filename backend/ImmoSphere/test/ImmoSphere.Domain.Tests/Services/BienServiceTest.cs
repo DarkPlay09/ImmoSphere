@@ -578,6 +578,12 @@ public sealed class BienServiceTest
                 StatutModificationBrouillonBien.Modifie);
         }
 
+        public Task<bool> DeleteListingAsync(
+            string identityUserId,
+            int bienId,
+            CancellationToken cancellationToken) =>
+            DeleteDraftAsync(identityUserId, bienId, cancellationToken);
+
         public Task<bool> DeleteDraftAsync(
             string identityUserId,
             int bienId,

@@ -1832,7 +1832,33 @@
       "generic": "Viewings cannot currently be booked for this property."
     }
   },
+  "propertyDeletion": {
+    "action": "Delete",
+    "pending": "Deleting…",
+    "errors": {
+      "generic": "Could not delete this listing. Please try again.",
+      "sale": "This listing is linked to a recorded sale and cannot be deleted."
+    },
+    "draft": {
+      "title": "Delete this draft?",
+      "description": "This draft and the information you entered will be permanently deleted.",
+      "confirm": "Delete draft",
+      "untitled": "Untitled draft",
+      "success": "Draft deleted."
+    },
+    "listing": {
+      "title": "Delete this listing?",
+      "description": "This listing will be permanently deleted and will no longer be visible on ImmoSphere.",
+      "confirm": "Delete listing",
+      "untitled": "Untitled listing",
+      "success": "Listing deleted."
+    }
+  },
   "myProperties": {
+    "resumeDraft": "Resume draft",
+    "availability": "Availability",
+    "moreActions": "More actions",
+    "unpublished": "Unpublished",
     "title": "My listings",
     "subtitle": "View and manage the commercial status of your properties.",
     "filters": {

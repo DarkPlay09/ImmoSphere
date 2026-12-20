@@ -769,6 +769,12 @@ public sealed class BienControllerTest
             return Task.FromResult(UpdateResult);
         }
 
+        public Task<bool> DeleteListingAsync(
+            string identityUserId,
+            int bienId,
+            CancellationToken cancellationToken) =>
+            DeleteDraftAsync(identityUserId, bienId, cancellationToken);
+
         public Task<bool> DeleteDraftAsync(
             string identityUserId,
             int bienId,
