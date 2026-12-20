@@ -151,14 +151,19 @@ public static class DemoProfilesEnrichmentSeeder
             .Select(b => b.Id)
             .ToListAsync();
 
-        foreach (int bienId in biensWithoutImages)
+        if (biensWithoutImages.Count > 0)
         {
-            db.Images.Add(new ImageEntity
+            foreach (int bienId in biensWithoutImages)
             {
-                BienId = bienId,
-                Chemin = "/images/properties/demo/maison.png",
-                Ordre = 0,
-            });
+                db.Images.Add(new ImageEntity
+                {
+                    BienId = bienId,
+                    Chemin = "/images/properties/demo/maison.png",
+                    Ordre = 0,
+                });
+            }
+
+            await db.SaveChangesAsync();
         }
 
         var agent1 = await db.Utilisateurs

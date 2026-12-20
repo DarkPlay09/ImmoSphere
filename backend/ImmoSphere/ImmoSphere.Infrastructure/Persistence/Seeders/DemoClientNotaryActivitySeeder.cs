@@ -17,7 +17,8 @@ public static class DemoClientNotaryActivitySeeder
     {
         await EnrichVerifiedNotariesAsync(db);
         await SeedFavoritesAsync(db);
-        await SeedNotaryAssociationsAndReviewsAsync(db);
+        await SeedNotaryAssociationsAsync(db);
+        await SeedNotaryReviewsAsync(db);
         await SeedOwnerAvailabilitiesAsync(db);
     }
 
@@ -141,7 +142,7 @@ public static class DemoClientNotaryActivitySeeder
 
         foreach (int bienId in bienIds)
         {
-            if (!existing.Contains(bienId))
+            if (existing.Add(bienId))
             {
                 db.Favoris.Add(new FavoriEntity
                 {
@@ -153,41 +154,56 @@ public static class DemoClientNotaryActivitySeeder
         }
     }
 
-    private static async Task SeedNotaryAssociationsAndReviewsAsync(ApplicationDbContext db)
+    private static async Task SeedNotaryAssociationsAsync(ApplicationDbContext db)
     {
         var client = await FindUserByEmailAsync(db, "client.demo@example.test");
         var john = await FindUserByEmailAsync(db, "john.doe@gmail.com");
-        var owner = await FindUserByEmailAsync(db, "proprietaire.demo@example.test");
         var notaryLiege = await FindUserByEmailAsync(db, "notaire.liege@example.test");
         var notaryMons = await FindUserByEmailAsync(db, "notaire.mons@example.test");
 
-        var firstBienId = await db.Biens
+        var publishedBienIds = await db.Biens
             .AsNoTracking()
             .Where(b => b.StatutPublication == StatutAnnonce.Publiee)
             .OrderBy(b => b.Id)
-            .Select(b => (int?)b.Id)
-            .FirstOrDefaultAsync();
+            .Select(b => b.Id)
+            .Take(2)
+            .ToListAsync();
 
-        if (firstBienId is not null)
+        if (publishedBienIds.Count == 0)
         {
-            if (client is not null && notaryLiege is not null)
-            {
-                await EnsureAssociationAsync(db, client.Id, notaryLiege.Id, firstBienId.Value, NotaryAssociationStatuses.Accepted,
-                    "Dossier d'acquisition confirmé — prêt pour la signature de l'acte.");
-            }
-
-            if (john is not null && notaryLiege is not null)
-            {
-                await EnsureAssociationAsync(db, john.Id, notaryLiege.Id, firstBienId.Value, NotaryAssociationStatuses.Pending,
-                    "Bonjour Maître, nous souhaiterions vous confier la relecture du compromis.");
-            }
-
-            if (john is not null && notaryMons is not null)
-            {
-                await EnsureAssociationAsync(db, john.Id, notaryMons.Id, firstBienId.Value, NotaryAssociationStatuses.Accepted,
-                    "Dossier immobilier en cours d'instruction à Mons.");
-            }
+            return;
         }
+
+        int firstBienId = publishedBienIds[0];
+
+        if (client is not null && notaryLiege is not null)
+        {
+            await EnsureAssociationAsync(db, client.Id, notaryLiege.Id, firstBienId, NotaryAssociationStatuses.Accepted,
+                "Dossier d'acquisition confirmé — prêt pour la signature de l'acte.");
+        }
+
+        if (john is not null && notaryLiege is not null)
+        {
+            await EnsureAssociationAsync(db, john.Id, notaryLiege.Id, firstBienId, NotaryAssociationStatuses.Pending,
+                "Bonjour Maître, nous souhaiterions vous confier la relecture du compromis.");
+        }
+
+        // UX_association_notaire_active interdit deux associations actives (Pending/Accepted) pour un même couple (Utilisateur, Bien).
+        if (publishedBienIds.Count >= 2 && john is not null && notaryMons is not null)
+        {
+            await EnsureAssociationAsync(db, john.Id, notaryMons.Id, publishedBienIds[1], NotaryAssociationStatuses.Accepted,
+                "Dossier immobilier en cours d'instruction à Mons.");
+        }
+
+        await db.SaveChangesAsync();
+    }
+
+    private static async Task SeedNotaryReviewsAsync(ApplicationDbContext db)
+    {
+        var owner = await FindUserByEmailAsync(db, "proprietaire.demo@example.test");
+        var john = await FindUserByEmailAsync(db, "john.doe@gmail.com");
+        var notaryLiege = await FindUserByEmailAsync(db, "notaire.liege@example.test");
+        var notaryMons = await FindUserByEmailAsync(db, "notaire.mons@example.test");
 
         if (owner is not null && notaryLiege is not null)
         {
@@ -198,7 +214,7 @@ public static class DemoClientNotaryActivitySeeder
                 5,
                 "Explications très claires sur le compromis et suivi irréprochable jusqu'à l'acte authentique.");
 
-            if (!await db.ReponsesAvis.AnyAsync(r => r.AvisId == review.Id))
+            if (review is not null && !await db.ReponsesAvis.AnyAsync(r => r.AvisId == review.Id))
             {
                 db.ReponsesAvis.Add(new ReponseAvisEntity
                 {
@@ -207,6 +223,7 @@ public static class DemoClientNotaryActivitySeeder
                     Texte = "Merci beaucoup pour votre confiance. Ce fut un plaisir de vous accompagner dans votre projet.",
                     DatePublication = DateTime.UtcNow.AddDays(-3),
                 });
+                await db.SaveChangesAsync();
             }
         }
 
@@ -219,8 +236,6 @@ public static class DemoClientNotaryActivitySeeder
                 4,
                 "Étude réactive et disponible pour répondre à nos questions avant la signature.");
         }
-
-        await db.SaveChangesAsync();
     }
 
     private static async Task EnsureAssociationAsync(
@@ -231,32 +246,64 @@ public static class DemoClientNotaryActivitySeeder
         int statusId,
         string message)
     {
-        bool exists = await db.NotaryAssociations
-            .AsNoTracking()
-            .AnyAsync(a => a.UtilisateurId == userId && a.NotaryId == notaryUserId);
+        bool isActiveStatus = statusId is NotaryAssociationStatuses.Pending or NotaryAssociationStatuses.Accepted;
 
-        if (!exists && await db.Notaries.AnyAsync(n => n.UserId == notaryUserId))
+        if (isActiveStatus)
         {
-            db.NotaryAssociations.Add(new NotaryAssociationEntity
+            bool hasActiveInLocal = db.NotaryAssociations.Local.Any(a =>
+                a.UtilisateurId == userId
+                && a.BienId == bienId
+                && (a.StatusId == NotaryAssociationStatuses.Pending || a.StatusId == NotaryAssociationStatuses.Accepted));
+
+            if (hasActiveInLocal || await db.NotaryAssociations.AsNoTracking().AnyAsync(a =>
+                    a.UtilisateurId == userId
+                    && a.BienId == bienId
+                    && (a.StatusId == NotaryAssociationStatuses.Pending || a.StatusId == NotaryAssociationStatuses.Accepted)))
             {
-                Id = Guid.NewGuid(),
-                UtilisateurId = userId,
-                NotaryId = notaryUserId,
-                BienId = bienId,
-                StatusId = statusId,
-                Message = message,
-                SubmittedAtUtc = DateTime.UtcNow.AddDays(-6),
-            });
+                return;
+            }
         }
+
+        bool sameExists = db.NotaryAssociations.Local.Any(a =>
+                a.UtilisateurId == userId && a.NotaryId == notaryUserId && a.BienId == bienId)
+            || await db.NotaryAssociations.AsNoTracking().AnyAsync(a =>
+                a.UtilisateurId == userId && a.NotaryId == notaryUserId && a.BienId == bienId);
+
+        if (sameExists)
+        {
+            return;
+        }
+
+        if (!await db.Notaries.AsNoTracking().AnyAsync(n => n.UserId == notaryUserId)
+            || !await db.NotaryAssociationStatuses.AsNoTracking().AnyAsync(s => s.Id == statusId))
+        {
+            return;
+        }
+
+        db.NotaryAssociations.Add(new NotaryAssociationEntity
+        {
+            Id = Guid.NewGuid(),
+            UtilisateurId = userId,
+            NotaryId = notaryUserId,
+            BienId = bienId,
+            StatusId = statusId,
+            Message = message,
+            SubmittedAtUtc = DateTime.UtcNow.AddDays(-6),
+        });
     }
 
-    private static async Task<AvisEntity> EnsureNotaryReviewAsync(
+    private static async Task<AvisEntity?> EnsureNotaryReviewAsync(
         ApplicationDbContext db,
         int authorUserId,
         int notaryUserId,
         int rating,
         string comment)
     {
+        if (!await db.Notaries.AsNoTracking().AnyAsync(n => n.UserId == notaryUserId))
+        {
+            return null;
+        }
+
         var existing = await db.Avis
             .FirstOrDefaultAsync(a => a.AuteurId == authorUserId && a.UtilisateurEvalueId == notaryUserId);
 

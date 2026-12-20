@@ -122,6 +122,15 @@ public sealed class DemoSeedersIdempotenceTest
         Assert.AreEqual(1, reponsesAfterFirst);
         Assert.AreEqual(1, disposAfterFirst);
 
+        // Vérifie la règle de l'index unique filtré UX_association_notaire_active :
+        // au plus une association active (Pending/Accepted) par couple (UtilisateurId, BienId).
+        var activePairs = await db.NotaryAssociations
+            .Where(a => a.StatusId == NotaryAssociationStatuses.Pending || a.StatusId == NotaryAssociationStatuses.Accepted)
+            .Select(a => new { a.UtilisateurId, a.BienId })
+            .ToListAsync();
+        Assert.AreEqual(activePairs.Count, activePairs.Distinct().Count(),
+            "Aucune paire (UtilisateurId, BienId) ne doit avoir plusieurs associations actives.");
+
         // Exécution 2 (idempotence)
         await DemoProfilesEnrichmentSeeder.SeedAsync(db);
         await DemoClientNotaryActivitySeeder.SeedAsync(db);
@@ -133,5 +142,77 @@ public sealed class DemoSeedersIdempotenceTest
         Assert.AreEqual(avisAfterFirst, await db.Avis.CountAsync());
         Assert.AreEqual(reponsesAfterFirst, await db.ReponsesAvis.CountAsync());
         Assert.AreEqual(disposAfterFirst, await db.Disponibilites.CountAsync());
+    }
+
+    [TestMethod]
+    public async Task DemoClientNotaryActivitySeederSkipsDuplicateActiveUserBienAndStillSeedsReviews()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        await using var db = new ApplicationDbContext(options);
+
+        db.Provinces.Add(new ProvinceEntity { Id = 1, Libelle = "Liège" });
+        db.TypesBien.Add(new TypeBienEntity { Id = 1, Libelle = "Maison" });
+        db.TypesTransaction.Add(new TypeTransactionEntity { Id = 1, Libelle = "Vendre" });
+        db.NotaryAssociationStatuses.AddRange(
+            new NotaryAssociationStatusEntity { Id = NotaryAssociationStatuses.Pending, Libelle = "Demandé" },
+            new NotaryAssociationStatusEntity { Id = NotaryAssociationStatuses.Accepted, Libelle = "Accepté" });
+
+        var emails = new[]
+        {
+            "john.doe@gmail.com",
+            "proprietaire.demo@example.test",
+            "notaire.liege@example.test",
+            "notaire.mons@example.test",
+        };
+        for (int i = 0; i < emails.Length; i++)
+        {
+            string identityId = $"u-{i + 1}";
+            db.Users.Add(new ApplicationUser { Id = identityId, Email = emails[i], EmailConfirmed = true });
+            db.Utilisateurs.Add(new UtilisateurEntity
+            {
+                Id = i + 1,
+                IdentityUserId = identityId,
+                Prenom = "P",
+                Nom = $"N{i + 1}",
+            });
+        }
+
+        db.Notaries.AddRange(
+            new NotaryEntity { UserId = 3, IsVerified = true },
+            new NotaryEntity { UserId = 4, IsVerified = true });
+
+        // Un seul bien publié + une association active préexistante pour (john, bien 1) avec un autre notaire (4).
+        db.Biens.Add(new BienEntity
+        {
+            Id = 1,
+            AnnonceurId = 2,
+            TypeBienId = 1,
+            TypeTransactionId = 1,
+            Titre = "Bien unique",
+            StatutPublication = StatutAnnonce.Publiee,
+        });
+        db.NotaryAssociations.Add(new NotaryAssociationEntity
+        {
+            Id = Guid.NewGuid(),
+            UtilisateurId = 1,
+            NotaryId = 4,
+            BienId = 1,
+            StatusId = NotaryAssociationStatuses.Accepted,
+            SubmittedAtUtc = DateTime.UtcNow.AddDays(-10),
+        });
+        await db.SaveChangesAsync();
+
+        await DemoClientNotaryActivitySeeder.SeedAsync(db);
+
+        var activeForJohnOnBien1 = await db.NotaryAssociations
+            .CountAsync(a => a.UtilisateurId == 1 && a.BienId == 1
+                && (a.StatusId == NotaryAssociationStatuses.Pending || a.StatusId == NotaryAssociationStatuses.Accepted));
+        Assert.AreEqual(1, activeForJohnOnBien1,
+            "Le seeder ne doit pas violer UX_association_notaire_active quand une association active existe déjà.");
+        Assert.IsTrue(await db.Avis.AnyAsync(a => a.AuteurId == 2 && a.UtilisateurEvalueId == 3));
+        Assert.IsTrue(await db.Avis.AnyAsync(a => a.AuteurId == 1 && a.UtilisateurEvalueId == 4));
     }
 }
