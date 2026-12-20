@@ -508,6 +508,32 @@ public class BienController : ControllerBase
     // DÉTAIL D'UN BIEN
     // ==========================================
     
+    [HttpGet("{id:int}/similaires")]
+    public Task<ActionResult<IReadOnlyList<BienRechercheItemResponseDto>>> GetSimilarAsync(
+        int id, CancellationToken cancellationToken, [FromQuery] int? page = null) =>
+        GetRecommendationsAsync(id, cancellationToken, sameTransactionOnly: false, page);
+
+    [HttpGet("{id:int}/autres-biens")]
+    public Task<ActionResult<IReadOnlyList<BienRechercheItemResponseDto>>> GetOtherPropertiesAsync(
+        int id, CancellationToken cancellationToken, [FromQuery] int? page = null) =>
+        GetRecommendationsAsync(id, cancellationToken, sameTransactionOnly: true, page);
+
+    private async Task<ActionResult<IReadOnlyList<BienRechercheItemResponseDto>>> GetRecommendationsAsync(
+        int id, CancellationToken cancellationToken, bool sameTransactionOnly, int? page)
+    {
+        try
+        {
+            const int pageSize = 4;
+            var biens = await _bienService.GetSimilarAsync(id, cancellationToken, sameTransactionOnly, page);
+            var items = biens.Take(pageSize).Select(BienResponseMapper.ToSearchItemResponseDto).ToArray();
+            return page.HasValue ? Ok(new { biens = items, aUnePageSuivante = biens.Count > pageSize }) : Ok(items);
+        }
+        catch (KeyNotFoundException)
+        {
+            return NotFound();
+        }
+    }
+
     [HttpGet("{id:int}")]
     public async Task<ActionResult<BienDetailResponseDto>> GetPublishedBienByIdAsync(int id, CancellationToken cancellationToken)
     {

@@ -85,6 +85,10 @@ export class PropertyTypeComponent implements OnInit {
   readonly quotaCurrent = signal<number | null>(null);
   readonly quotaGuidance = computed(() => quotaFeedbackForRole(this.session?.user()?.role));
   readonly savedDraftId = signal<number | null>(null);
+  private readonly publishedListing = signal(false);
+  protected readonly saveLabelKey = computed(() => this.publishedListing()
+    ? 'publishProperty.actions.savePublished'
+    : 'publishProperty.actions.save');
   readonly saveSucceeded = signal(false);
 
   ngOnInit(): void {
@@ -117,6 +121,7 @@ export class PropertyTypeComponent implements OnInit {
       )
       .subscribe({
         next: ({ options, draft }) => {
+          this.publishedListing.set(draft?.statutPublication === 'Publiee');
           this.transactionTypes.set(
             this.sortByPresentation(options.typesTransactions, TRANSACTION_PRESENTATIONS),
           );

@@ -107,8 +107,15 @@ export class PresentationComponent implements OnInit {
   readonly editedPhotoLabel = signal('');
 
   private readonly draft = signal<PropertyDraftDetail | null>(null);
+  protected readonly saveLabelKey = computed(() => this.draft()?.statutPublication === 'Publiee'
+    ? 'publishProperty.actions.savePublished'
+    : 'publishProperty.actions.save');
   private draftId: number | null = null;
   readonly canEditPhotos = computed(() => this.draft()?.statutPublication === 'Brouillon');
+  protected readonly canRetouchPhotos = computed(() => {
+    const status = this.draft()?.statutPublication;
+    return status === 'Brouillon' || status === 'Publiee';
+  });
   /** Vrai si le compte dispose d'un abonnement Premium actif autorisant la retouche IA (A4). */
   readonly aiPhotoEditingAllowed = signal(false);
   private readonly subscriptionStatus = signal<AccountSubscriptionStatus | null>(null);
@@ -199,7 +206,7 @@ export class PresentationComponent implements OnInit {
   }
 
   openPhotoEditor(photo: PropertyDraftPhoto, trigger: HTMLButtonElement): void {
-    if (this.draftId === null || !this.canEditPhotos() || !this.aiPhotoEditingAllowed()) {
+    if (this.draftId === null || !this.canRetouchPhotos() || !this.aiPhotoEditingAllowed()) {
       return;
     }
     this.photoEditor.set({ bienId: this.draftId, photo, trigger });

@@ -415,6 +415,9 @@ public class BienService : IBienService
         return _repository.GetBienByIdAsync(id,  cancellationToken);
     }
 
+    public Task<IReadOnlyList<BienRechercheResume>> GetSimilarAsync(int id, CancellationToken cancellationToken, bool sameTransactionOnly = false, int? page = null) =>
+        _repository.GetSimilarAsync(id, cancellationToken, sameTransactionOnly, page);
+
     public Task<Bien> GetPublishedBienByIdAsync(int id, CancellationToken cancellationToken)
     {
         return _repository.GetPublishedBienByIdAsync(id,  cancellationToken);

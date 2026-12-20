@@ -401,6 +401,7 @@
                     class="peb-option"
                     [class.peb-option--selected]="form.controls.pebBienId.value === peb.id"
                     [style.--peb-color]="peb.color"
+                    [style.--peb-selected-text]="peb.selectedTextColor"
                   >
                     <strong>{{ peb.libelle }}</strong>
                     <small>{{ peb.range }}</small>
@@ -558,7 +559,7 @@
               {{
                 (saving() && !continuing()
                   ? 'publishProperty.actions.saving'
-                  : 'publishProperty.actions.save'
+                  : saveLabelKey()
                 ) | translate
               }}
             </button>

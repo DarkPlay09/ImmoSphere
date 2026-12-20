@@ -62,5 +62,7 @@ public interface IBienService
     /// <summary>
     /// Recherche les biens immobiliers avec filtres, tri et pagination.
     /// </summary>
+    Task<IReadOnlyList<BienRechercheResume>> GetSimilarAsync(int id, CancellationToken cancellationToken, bool sameTransactionOnly = false, int? page = null);
+
     Task<ResultatRechercheBiens> SearchAsync(CriteresRechercheBiens criteres, CancellationToken cancellationToken);
 }

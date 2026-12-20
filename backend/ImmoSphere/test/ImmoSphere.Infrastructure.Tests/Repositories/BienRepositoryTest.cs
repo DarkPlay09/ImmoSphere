@@ -1174,6 +1174,62 @@ public sealed class BienRepositoryTest
         };
     }
 
+    [TestMethod]
+    public async Task SimilarListingsRankPublishedAvailableMatchesAndLimitToFour()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.TypesBien.Add(new TypeBienEntity { Id = 2, Libelle = "Appartement" });
+        context.TypesTransaction.Add(new TypeTransactionEntity { Id = 2, Libelle = "Location" });
+        context.EtatsVente.Add(new EtatVenteEntity { Id = 1, Libelle = EtatsCommerciauxBien.Vendu });
+
+        BienEntity Listing(int id, decimal price, StatutAnnonce status = StatutAnnonce.Publiee)
+        {
+            var bien = DraftEntity(id, 7, status);
+            bien.Localite = "Namur";
+            bien.CodePostal = "5000";
+            bien.Prix = price;
+            bien.SurfaceHab = 120;
+            bien.NbChambres = 3;
+            return bien;
+        }
+
+        var confidential = Listing(2, 302000);
+        confidential.EstAdresseConfidentielle = true;
+        confidential.AdresseLatitude = 48.8;
+        confidential.AdresseLongitude = 2.3;
+        var sold = Listing(7, 300000);
+        sold.EtatVenteId = 1;
+        var rental = Listing(8, 300000);
+        rental.TypeTransactionId = 2;
+        var apartment = Listing(9, 300000);
+        apartment.TypeBienId = 2;
+        var tooFar = Listing(11, 300000);
+        tooFar.Localite = "Brugge";
+        tooFar.CodePostal = "8000";
+        tooFar.AdresseLatitude = 51.21;
+        tooFar.AdresseLongitude = 3.22;
+
+        context.Biens.AddRange(Listing(1, 300000), confidential, Listing(3, 308000),
+            Listing(4, 315000), Listing(5, 325000), Listing(6, 330000),
+            sold, rental, apartment, Listing(10, 300000, StatutAnnonce.Brouillon), tooFar);
+        await context.SaveChangesAsync();
+
+        var repository = CreateRepository(context);
+        var result = await repository.GetSimilarAsync(1, CancellationToken.None);
+
+        CollectionAssert.AreEqual(new[] { 2, 3, 4, 5 }, result.Select(bien => bien.Id).ToArray());
+        Assert.IsNull(result[0].Position);
+        var alternatives = await repository.GetSimilarAsync(1, CancellationToken.None, sameTransactionOnly: true);
+        CollectionAssert.AreEqual(new[] { 11, 9, 6, 5 }, alternatives.Select(bien => bien.Id).ToArray());
+        var nextSimilar = await repository.GetSimilarAsync(1, CancellationToken.None, page: 2);
+        CollectionAssert.AreEqual(new[] { 6 }, nextSimilar.Select(bien => bien.Id).ToArray());
+        var nextAlternatives = await repository.GetSimilarAsync(1, CancellationToken.None, sameTransactionOnly: true, page: 2);
+        CollectionAssert.AreEqual(new[] { 4, 3, 2 }, nextAlternatives.Select(bien => bien.Id).ToArray());
+        await Assert.ThrowsExactlyAsync<KeyNotFoundException>(() =>
+            repository.GetSimilarAsync(10, CancellationToken.None));
+    }
+
     private static async Task SeedDraftDependenciesAsync(
         ApplicationDbContext context)
     {

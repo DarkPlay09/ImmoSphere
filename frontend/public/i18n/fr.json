@@ -180,6 +180,7 @@
     "actions": {
       "cancel": "Annuler",
       "save": "Enregistrer le brouillon",
+      "savePublished": "Enregistrer",
       "saving": "Enregistrement...",
       "continue": "Continuer vers la localisation",
       "retry": "Réessayer"
@@ -1012,6 +1013,14 @@
     }
   },
   "propertyDetail": {
+    "similar": {
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {{page}}",
+      "fallbackTitle": "Autres biens",
+      "title": "Biens similaires",
+      "bedrooms": "{{count}} ch."
+    },
     "page": {
       "loadingTitle": "Chargement du bien",
       "loadingText": "Les informations de l’annonce arrivent dans un instant.",

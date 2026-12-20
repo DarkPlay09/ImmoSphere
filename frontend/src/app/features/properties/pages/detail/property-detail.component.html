@@ -13,9 +13,11 @@
           class="property-detail__breadcrumb"
           [attr.aria-label]="'propertyDetail.page.breadcrumbLabel' | translate"
         >
-          <a routerLink="/">{{ 'propertyDetail.page.home' | translate }}</a>
-          <span aria-hidden="true">/</span>
-          <a routerLink="/properties">{{ 'propertyDetail.page.properties' | translate }}</a>
+          @if (breadcrumb().url !== '/') {
+            <a routerLink="/">{{ 'propertyDetail.page.home' | translate }}</a>
+            <span aria-hidden="true">/</span>
+          }
+          <a [routerLink]="breadcrumbLink()">{{ breadcrumb().label | translate }}</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{{ currentState.property.titre }}</span>
         </nav>
@@ -141,6 +143,65 @@
               <app-property-loan-simulation />
             </aside>
           </div>
+          @if (currentState.similar.length || currentState.page > 1) {
+            <section class="property-detail__similar" aria-labelledby="similar-properties-title">
+              <h2 id="similar-properties-title">
+                {{ (currentState.fallback ? 'propertyDetail.similar.fallbackTitle' : 'propertyDetail.similar.title') | translate }}
+              </h2>
+              <div class="property-detail__similar-grid">
+                @for (similar of currentState.similar; track similar.id) {
+                  @let area = similar.typeBien === 'Terrain' ? similar.surfaceTerrain : similar.surfaceHabitable;
+                  <a class="property-detail__similar-card" [routerLink]="['/properties', similar.id]">
+                    <img
+                      [src]="resolveApiImageUrl(similar.imagePrincipale) ?? '/logo/logo-immosphere.png'"
+                      alt=""
+                      loading="lazy"
+                    />
+                    <div class="property-detail__similar-info">
+                      @if (similar.localite || similar.codePostal) {
+                        <p>{{ similar.localite }} {{ similar.codePostal }}</p>
+                      }
+                      <h3>{{ similar.titre }}</h3>
+                      @if (similar.prix != null && similar.prix > 0) {
+                        <strong>{{ similar.prix | currency: 'EUR' : 'symbol' : '1.0-2' }}</strong>
+                      }
+                      @if ((area != null && area > 0) || (similar.nombreChambres != null && similar.nombreChambres > 0)) {
+                        <p class="property-detail__similar-features">
+                          @if (area != null && area > 0) {
+                            <span>{{ area }} m²</span>
+                          }
+                          @if (similar.nombreChambres != null && similar.nombreChambres > 0) {
+                            <span>{{ 'propertyDetail.similar.bedrooms' | translate: { count: similar.nombreChambres } }}</span>
+                          }
+                        </p>
+                      }
+                    </div>
+                  </a>
+                }
+              </div>
+              @if (currentState.page > 1 || currentState.hasNext) {
+                <div class="property-detail__similar-navigation">
+                  <button
+                    type="button"
+                    [disabled]="currentState.page === 1"
+                    [attr.aria-label]="'propertyDetail.similar.previous' | translate"
+                    (click)="recommendationPage.next({ page: currentState.page - 1, fallback: currentState.fallback })"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                  </button>
+                  <span role="status">{{ 'propertyDetail.similar.page' | translate: { page: currentState.page } }}</span>
+                  <button
+                    type="button"
+                    [disabled]="!currentState.hasNext"
+                    [attr.aria-label]="'propertyDetail.similar.next' | translate"
+                    (click)="recommendationPage.next({ page: currentState.page + 1, fallback: currentState.fallback })"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+              }
+            </section>
+          }
         </div>
       }
       @case ('not-found') {

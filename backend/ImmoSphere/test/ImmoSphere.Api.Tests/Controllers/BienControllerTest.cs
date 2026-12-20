@@ -876,6 +876,9 @@ public sealed class BienControllerTest
                 : Task.FromException<IReadOnlyList<BienRechercheResume>>(FavoritesException);
         }
 
+        public Task<IReadOnlyList<BienRechercheResume>> GetSimilarAsync(int id, CancellationToken cancellationToken, bool sameTransactionOnly = false, int? page = null) =>
+            Task.FromResult<IReadOnlyList<BienRechercheResume>>([]);
+
         public Task<ResultatRechercheBiens> SearchAsync(CriteresRechercheBiens criteres, CancellationToken cancellationToken)
         {
             ReceivedSearchCriteria = criteres;

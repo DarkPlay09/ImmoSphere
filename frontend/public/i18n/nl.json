@@ -176,6 +176,7 @@
     "actions": {
       "cancel": "Annuleren",
       "save": "Concept opslaan",
+      "savePublished": "Opslaan",
       "saving": "Opslaan...",
       "continue": "Verder naar locatie",
       "retry": "Opnieuw proberen"
@@ -1008,6 +1009,14 @@
     }
   },
   "propertyDetail": {
+    "similar": {
+      "previous": "Vorige pagina",
+      "next": "Volgende pagina",
+      "page": "Pagina {{page}}",
+      "fallbackTitle": "Andere panden",
+      "title": "Vergelijkbare woningen",
+      "bedrooms": "{{count}} slpk."
+    },
     "page": {
       "loadingTitle": "Pand laden",
       "loadingText": "De informatie van de advertentie is zo meteen beschikbaar.",

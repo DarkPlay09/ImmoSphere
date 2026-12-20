@@ -22,7 +22,8 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         CancellationToken cancellationToken)
     {
         return OwnedImages(identityUserId, bienId)
-            .Where(i => i.Id == photoId && i.Bien!.StatutPublication == StatutAnnonce.Brouillon)
+            .Where(i => i.Id == photoId && (i.Bien!.StatutPublication == StatutAnnonce.Brouillon
+                || i.Bien.StatutPublication == StatutAnnonce.Publiee))
             .Select(i => i.Chemin)
             .SingleOrDefaultAsync(cancellationToken);
     }

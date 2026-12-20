@@ -176,6 +176,7 @@
     "actions": {
       "cancel": "Cancel",
       "save": "Save draft",
+      "savePublished": "Save",
       "saving": "Saving...",
       "continue": "Continue to location",
       "retry": "Retry"
@@ -1008,6 +1009,14 @@
     }
   },
   "propertyDetail": {
+    "similar": {
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{page}}",
+      "fallbackTitle": "Other properties",
+      "title": "Similar properties",
+      "bedrooms": "{{count}} bd."
+    },
     "page": {
       "loadingTitle": "Loading property",
       "loadingText": "The listing information will be available shortly.",

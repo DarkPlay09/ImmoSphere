@@ -176,6 +176,7 @@
     "actions": {
       "cancel": "Abbrechen",
       "save": "Entwurf speichern",
+      "savePublished": "Speichern",
       "saving": "Speichern...",
       "continue": "Weiter zum Standort",
       "retry": "Erneut versuchen"
@@ -1008,6 +1009,14 @@
     }
   },
   "propertyDetail": {
+    "similar": {
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite",
+      "page": "Seite {{page}}",
+      "fallbackTitle": "Weitere Immobilien",
+      "title": "Ähnliche Immobilien",
+      "bedrooms": "{{count}} Sz."
+    },
     "page": {
       "loadingTitle": "Immobilie wird geladen",
       "loadingText": "Die Informationen zur Anzeige sind in Kürze verfügbar.",

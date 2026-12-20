@@ -896,6 +896,7 @@ public partial class BienRepository : IBienRepository
             ConsommationEnergie = b.ConsEnergie,
 
             SurfaceHabitable = b.SurfaceHab,
+            SurfaceTerrain = b.SurfaceTerrain,
             NombreChambres = b.NbChambres,
             NombreSallesDeBain = b.NbSdb,
 
