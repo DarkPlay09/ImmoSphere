@@ -94,9 +94,20 @@
       </div>
       <ul class="subscription-capacities__services">
         <li>
-          <span class="material-symbols-outlined subscription-capacities__service-icon" aria-hidden="true">
-            {{ aiImageEditingIncluded() ? 'check_circle' : 'lock' }}
-          </span>
+          @if (aiImageEditingIncluded()) {
+            <span class="material-symbols-outlined subscription-capacities__service-icon" aria-hidden="true">
+              check_circle
+            </span>
+          } @else {
+            <app-premium-feature-lock
+              [role]="lockRole()"
+              variant="inline"
+              align="start"
+              [useActionEvent]="true"
+              ariaLabelKey="agencyManagement.subscription.services.aiLocked"
+              (discoverClicked)="upgradeRequested.emit()"
+            />
+          }
           <span>
             {{
               (aiImageEditingIncluded()

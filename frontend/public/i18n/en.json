@@ -4503,5 +4503,12 @@
     "actions": {
       "browse": "Find a property"
     }
+  },
+  "subscriptionLock": {
+    "ariaLabel": "Feature reserved for the Premium subscription",
+    "popoverLabel": "Locked feature explanation",
+    "explanation": "This feature requires a Premium subscription.",
+    "discoverPremium": "Discover Premium",
+    "askManager": "Ask your agency manager to activate the Premium subscription."
   }
 }

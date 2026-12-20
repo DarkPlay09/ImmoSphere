@@ -4507,5 +4507,12 @@
     "actions": {
       "browse": "Rechercher un bien"
     }
+  },
+  "subscriptionLock": {
+    "ariaLabel": "Fonctionnalité réservée à l’abonnement Premium",
+    "popoverLabel": "Explication de la fonctionnalité verrouillée",
+    "explanation": "Cette fonctionnalité nécessite un abonnement Premium.",
+    "discoverPremium": "Découvrir Premium",
+    "askManager": "Demandez au gestionnaire de votre agence d’activer l’abonnement Premium."
   }
 }

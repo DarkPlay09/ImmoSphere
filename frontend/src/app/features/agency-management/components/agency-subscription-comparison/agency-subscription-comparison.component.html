@@ -37,7 +37,14 @@
           </span>
         </li>
         <li class="subscription-comparison__item subscription-comparison__item--muted">
-          <span class="material-symbols-outlined subscription-comparison__icon subscription-comparison__icon--muted" aria-hidden="true">lock</span>
+          <app-premium-feature-lock
+            [role]="lockRole()"
+            variant="inline"
+            align="start"
+            [useActionEvent]="true"
+            ariaLabelKey="agencyManagement.subscription.comparison.free.aiEditing"
+            (discoverClicked)="upgradeRequested.emit()"
+          />
           <span>{{ 'agencyManagement.subscription.comparison.free.aiEditing' | translate }}</span>
         </li>
         <li class="subscription-comparison__item">

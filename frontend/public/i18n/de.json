@@ -4503,5 +4503,12 @@
     "actions": {
       "browse": "Immobilie suchen"
     }
+  },
+  "subscriptionLock": {
+    "ariaLabel": "Funktion für das Premium-Abonnement reserviert",
+    "popoverLabel": "Erklärung zur gesperrten Funktion",
+    "explanation": "Diese Funktion erfordert ein Premium-Abonnement.",
+    "discoverPremium": "Premium entdecken",
+    "askManager": "Bitten Sie den Leiter Ihrer Agentur, das Premium-Abonnement zu aktivieren."
   }
 }

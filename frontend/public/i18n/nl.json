@@ -4504,5 +4504,12 @@
     "actions": {
       "browse": "Een pand zoeken"
     }
+  },
+  "subscriptionLock": {
+    "ariaLabel": "Functie voorbehouden aan het Premium-abonnement",
+    "popoverLabel": "Uitleg over de vergrendelde functie",
+    "explanation": "Deze functie vereist een Premium-abonnement.",
+    "discoverPremium": "Ontdek Premium",
+    "askManager": "Vraag de beheerder van uw kantoor om het Premium-abonnement te activeren."
   }
 }

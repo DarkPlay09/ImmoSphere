@@ -358,15 +358,16 @@ describe('PresentationComponent', () => {
     const freeFixture = TestBed.createComponent(PresentationComponent);
     freeFixture.detectChanges();
 
-    const editButton = freeFixture.debugElement.query(By.css('.icon-action--edit'));
-    expect(editButton.nativeElement.classList.contains('icon-action--locked')).toBe(true);
-    editButton.nativeElement.click();
+    const lockTrigger = freeFixture.debugElement.query(By.css('.premium-lock__trigger'));
+    expect(lockTrigger).not.toBeNull();
+    lockTrigger.nativeElement.click();
     freeFixture.detectChanges();
 
     expect(freeFixture.componentInstance.photoEditor()).toBeNull();
-    expect(freeFixture.componentInstance.aiLockBannerVisible()).toBe(true);
-    expect(freeFixture.nativeElement.textContent).toContain('publishProperty.photoEditor.premiumLockedOwner');
-    expect(freeFixture.nativeElement.querySelector('.premium-lock-notice__link')?.getAttribute('href')).toContain(
+    const popover = freeFixture.nativeElement.querySelector('.premium-lock__popover') as HTMLElement;
+    expect(popover.hidden).toBe(false);
+    expect(popover.textContent).toContain('subscriptionLock.explanation');
+    expect(popover.querySelector('.premium-lock__cta')?.getAttribute('href')).toContain(
       '/account/subscription',
     );
   });

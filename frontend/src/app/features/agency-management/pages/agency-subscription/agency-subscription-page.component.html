@@ -112,11 +112,13 @@
 
       <app-agency-subscription-capacities
         [subscription]="subscription"
+        [lockRole]="isAgencyScope() ? 'manager' : 'personal'"
         (upgradeRequested)="openPlansDialog()"
       />
 
       <app-agency-subscription-comparison
         [subscription]="subscription"
+        [lockRole]="isAgencyScope() ? 'manager' : 'personal'"
         (upgradeRequested)="openPlansDialog()"
       />
     }
