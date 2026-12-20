@@ -854,6 +854,12 @@
         "forSaleBadge": "For sale",
         "forRentBadge": "For rent",
         "perMonth": "/ month"
+      },
+      "team": {
+        "eyebrow": "Dedicated advisors",
+        "title": "The {{name}} team",
+        "subtitle": "Active real estate advisors working at this agency.",
+        "callAria": "Call {{name}} at {{phone}}"
       }
     }
   },

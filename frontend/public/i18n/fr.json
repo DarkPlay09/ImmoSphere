@@ -858,6 +858,12 @@
         "forSaleBadge": "À vendre",
         "forRentBadge": "À louer",
         "perMonth": "/ mois"
+      },
+      "team": {
+        "eyebrow": "Interlocuteurs dédiés",
+        "title": "L’équipe {{name}}",
+        "subtitle": "Les conseillers immobiliers actifs au sein de cette agence.",
+        "callAria": "Appeler {{name}} au {{phone}}"
       }
     }
   },

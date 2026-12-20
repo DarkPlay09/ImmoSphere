@@ -1,0 +1,53 @@
+<section class="agence-team" aria-labelledby="agence-team-title">
+  <div class="agence-team__heading">
+    <span class="agence-team__eyebrow">
+      <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+      {{ 'agences.detail.team.eyebrow' | translate }}
+    </span>
+    <h2 id="agence-team-title" class="agence-team__title">
+      {{ 'agences.detail.team.title' | translate: { name: agencyName() } }}
+    </h2>
+    <p class="agence-team__subtitle">
+      {{ 'agences.detail.team.subtitle' | translate }}
+    </p>
+  </div>
+
+  <ul class="agence-team__grid">
+    @for (member of cards(); track member.id) {
+      <li class="agence-team__item">
+        <article class="agence-team__card">
+          <div class="agence-team__identity">
+            <div class="agence-team__avatar">
+              @if (member.photoSrc; as src) {
+                <img
+                  class="agence-team__photo"
+                  [src]="src"
+                  [alt]="member.fullName"
+                  loading="lazy"
+                  (error)="onPhotoError(member.id)"
+                />
+              } @else {
+                <span class="agence-team__initials" aria-hidden="true">{{ member.initials }}</span>
+              }
+            </div>
+
+            <div class="agence-team__info">
+              <h3 class="agence-team__name">{{ member.fullName }}</h3>
+            </div>
+          </div>
+
+          @if (member.phone && member.phoneHref) {
+            <a
+              class="agence-team__phone"
+              [href]="member.phoneHref"
+              [attr.aria-label]="'agences.detail.team.callAria' | translate: { name: member.fullName, phone: member.phone }"
+            >
+              <span class="material-symbols-outlined agence-team__phone-icon" aria-hidden="true">call</span>
+              <span>{{ member.phone }}</span>
+            </a>
+          }
+        </article>
+      </li>
+    }
+  </ul>
+</section>

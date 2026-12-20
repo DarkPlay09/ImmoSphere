@@ -854,6 +854,12 @@
         "forSaleBadge": "Zu verkaufen",
         "forRentBadge": "Zu vermieten",
         "perMonth": "/ Monat"
+      },
+      "team": {
+        "eyebrow": "Ihre Ansprechpartner",
+        "title": "Das Team von {{name}}",
+        "subtitle": "Die aktiven Immobilienberater dieser Agentur.",
+        "callAria": "{{name}} unter {{phone}} anrufen"
       }
     }
   },

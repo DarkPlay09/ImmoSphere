@@ -854,6 +854,12 @@
         "forSaleBadge": "Te koop",
         "forRentBadge": "Te huur",
         "perMonth": "/ maand"
+      },
+      "team": {
+        "eyebrow": "Toegewijde adviseurs",
+        "title": "Het team van {{name}}",
+        "subtitle": "De actieve vastgoedadviseurs binnen dit kantoor.",
+        "callAria": "Bel {{name}} op {{phone}}"
       }
     }
   },

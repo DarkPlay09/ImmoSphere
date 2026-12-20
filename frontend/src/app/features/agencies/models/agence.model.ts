@@ -82,6 +82,8 @@ export interface Agence {
   recentSoldProperties?: AgenceSoldProperty[];
   /** Six derniers biens publiés à vendre ou à louer par l'agence. */
   availableProperties?: AgenceAvailableProperty[];
+  /** Membres actifs de l'agence visibles publiquement (nom, photo et téléphone professionnel uniquement). */
+  team?: AgenceTeamMember[];
 }
 
 /** Aperçu public d'un bien vendu par une agence : photo, titre, type et commune uniquement. */
@@ -103,6 +105,15 @@ export interface AgenceAvailableProperty {
   transactionType: 'sale' | 'rent';
   city: string;
   postalCode?: string;
+}
+
+/** Membre actif d'une agence affiché sur la page publique (sans e-mail ni profil public). */
+export interface AgenceTeamMember {
+  id: number;
+  firstName: string;
+  lastName: string;
+  photoUrl?: string;
+  phone?: string;
 }
 
 /** Clés alignées sur `footer.regions` des traductions. */
