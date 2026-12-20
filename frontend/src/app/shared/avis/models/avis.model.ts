@@ -28,6 +28,12 @@ export interface RatingCount {
   count: number;
 }
 
+export interface AvisReply {
+  text: string;
+  publishedAt: string;
+  modifiedAt?: string | null;
+}
+
 export interface Avis {
   id: number;
   /** « Prénom + initiale du nom » (« Marie D. ») : jamais d'e-mail ni d'identifiant. */
@@ -40,4 +46,6 @@ export interface Avis {
   publishedAt: string;
   /** `true` uniquement si l'utilisateur connecté a déjà signalé cet avis. */
   reportedByCurrentUser?: boolean;
+  /** Réponse officielle éventuelle du professionnel évalué. */
+  reply?: AvisReply | null;
 }

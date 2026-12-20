@@ -309,48 +309,13 @@
             </a>
           </div>
         </section>
-        <section class="notary-detail__reviews">
-          <span class="notary-detail__eyebrow">
-            {{ 'notaries.detail.reviewsEyebrow' | translate }}
-          </span>
-          <div class="notary-detail__reviews-heading">
-            <div>
-              <h2>{{ 'notaries.detail.reviewsTitle' | translate }}</h2>
-              <p>{{ 'notaries.detail.reviewsDescription' | translate }}</p>
-            </div>
-            <app-action-button
-              labelKey="notaries.detail.writeReview"
-              variant="secondary"
-              size="sm"
-              [disabled]="true"
-            />
-          </div>
-          @if (n.reviewSummary; as summary) {
-            <app-avis-summary
-              [summary]="summary"
-              noRatingKey="notaries.detail.noReviews"
-            />
-          }
-          @if (n.reviews; as reviews) {
-            @for (review of reviews; track review.id) {
-              <app-avis-card [avis]="review" />
-            } @empty {
-              <section class="notary-detail__panel">
-                <app-empty-state
-                  titleKey="notaries.detail.noReviews"
-                  [descriptionKey]="null"
-                  [compact]="true"
-                />
-              </section>
-            }
-          } @else {
-            <section class="notary-detail__panel">
-              <p class="notary-detail__muted">
-                {{ 'notaries.detail.reviewsUnavailable' | translate }}
-              </p>
-            </section>
-          }
-        </section>
+        <app-notary-reviews-section
+          [notaryId]="n.id"
+          [reviewSummary]="n.reviewSummary"
+          [reviews]="n.reviews"
+          [isOwnProfile]="isOwnNotaryProfile()"
+          (reviewsChanged)="reloadNotary()"
+        />
       </div>
       <aside class="notary-detail__sidebar">
         <section class="notary-detail__legal">

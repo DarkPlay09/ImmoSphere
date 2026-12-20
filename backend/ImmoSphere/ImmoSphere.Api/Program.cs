@@ -246,6 +246,7 @@ builder.Services.AddScoped<INotariesRepository, NotariesRepository>();
 builder.Services.AddScoped<INotaryAssociationRepository, NotaryAssociationRepository>();
 builder.Services.AddScoped<INotaryCaseRepository, NotaryCaseRepository>();
 builder.Services.AddScoped<INotaryProfileRepository, NotaryProfileRepository>();
+builder.Services.AddScoped<INotaryReviewsRepository, NotaryReviewsRepository>();
 builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
 builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
 builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
@@ -299,6 +300,7 @@ builder.Services.AddScoped<ITableauDeBordAdminRepository, TableauDeBordAdminRepo
 // Inscription des services
 // ==========================================
 //                          Interface, Classe qui l'implémente
+builder.Services.AddScoped<INotaryReviewsService, NotaryReviewsService>();
 builder.Services.AddScoped<IBienService, BienService>();
 builder.Services.AddScoped<IBienPhotoService, BienPhotoService>();
 builder.Services.AddScoped<IBienMediaService, BienMediaService>();

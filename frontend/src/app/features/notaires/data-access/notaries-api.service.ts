@@ -7,6 +7,7 @@ import type { PropertySearchOption } from '../../../shared/properties/models/pro
 import type { NotaryDirectoryState } from '../models/notary-directory.model';
 import type { NotaryApiSearchCriteria } from '../models/notary-search.model';
 import type { NotaryDetail } from '../models/notary-detail.model';
+import type { Avis, AvisReply } from '../../../shared/avis/models/avis.model';
 import type { NotaryAssociationReceipt, NotaryAssociationRequest, NotaryEligibleFile } from '../models/notary-association.model';
 import type { PropertySearchApiItem } from '../../../shared/properties/models/property-search-api.model';
 import { resolveApiImageUrl } from '../../../shared/properties/mappers/property-search.mapper';
@@ -51,8 +52,30 @@ export class NotariesApiService {
   // Récupération d'un notaire par son identifiant
   getNotaryById(id: string): Observable<NotaryDetail> {
     return this.http
-      .get<NotaryDetail>(`${environment.apiUrl}/api/notaries/${id}`)
+      .get<NotaryDetail>(`${environment.apiUrl}/api/notaries/${id}`, { withCredentials: true })
       .pipe(map((item) => this.normalizeMedia(item)));
+  }
+
+  getReviewEligibility(notaryId: string): Observable<{ canReview: boolean; alreadyReviewed: boolean }> {
+    return this.http.get<{ canReview: boolean; alreadyReviewed: boolean }>(
+      `${environment.apiUrl}/api/notaries/${notaryId}/avis/eligibilite`,
+      { withCredentials: true },
+    );
+  }
+
+  createNotaryReview(notaryId: string, rating: number, comment: string): Observable<Avis> {
+    return this.http.post<Avis>(
+      `${environment.apiUrl}/api/notaries/${notaryId}/avis`,
+      { rating, comment },
+      { withCredentials: true },
+    );
+  }
+
+  replyToNotaryReview(avisId: number, text: string, isUpdate: boolean): Observable<AvisReply> {
+    const url = `${environment.apiUrl}/api/notaries/me/avis/${avisId}/reponse`;
+    return isUpdate
+      ? this.http.put<AvisReply>(url, { text }, { withCredentials: true })
+      : this.http.post<AvisReply>(url, { text }, { withCredentials: true });
   }
 
   private normalizeMedia<T extends { imageUrl?: string | null }>(item: T): T {

@@ -1673,7 +1673,8 @@
       "comment": "„{{comment}}“",
       "report": "Melden",
       "reported": "Gemeldet",
-      "reportedExplanation": "Sie haben diese Bewertung bereits gemeldet; sie wird derzeit geprüft."
+      "reportedExplanation": "Sie haben diese Bewertung bereits gemeldet; sie wird derzeit geprüft.",
+      "officialReply": "Offizielle Antwort"
     },
     "list": {
       "empty": "Diese Agentur hat noch keine Bewertungen erhalten.",
@@ -2119,6 +2120,27 @@
       "writeReview": "Bewertung abgeben",
       "noReviews": "Dieser Notar hat noch keine Bewertungen erhalten.",
       "reviewsUnavailable": "Für diesen Notar sind keine Bewertungen verfügbar.",
+      "reviews": {
+        "published": "Ihre Bewertung wurde veröffentlicht.",
+        "ratingLabel": "Ihre Bewertung",
+        "commentLabel": "Ihr Kommentar",
+        "commentPlaceholder": "Teilen Sie Ihre Erfahrung mit diesem Notar...",
+        "cancel": "Abbrechen",
+        "submit": "Bewertung veröffentlichen",
+        "reply": "Antworten",
+        "editReply": "Antwort bearbeiten",
+        "replyLabel": "Ihre offizielle Antwort",
+        "replyPlaceholder": "Verfassen Sie Ihre Antwort auf diese Bewertung...",
+        "publishReply": "Antwort veröffentlichen",
+        "errors": {
+          "commentRequired": "Bitte schreiben Sie einen Kommentar.",
+          "alreadyReviewed": "Sie haben diesen Notar bereits bewertet.",
+          "notEligible": "Nur Klienten mit einer bestätigten Zusammenarbeit können eine Bewertung abgeben.",
+          "submitFailed": "Ihre Bewertung konnte nicht veröffentlicht werden. Bitte versuchen Sie es erneut.",
+          "replyRequired": "Bitte geben Sie eine Antwort ein.",
+          "replyFailed": "Ihre Antwort konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+        }
+      },
       "didYouKnow": "Wussten Sie schon?",
       "freeChoiceTitle": "Freie Notarwahl in Belgien",
       "freeChoiceDescription": "Die Wahl eines eigenen Notars verursacht für dieselbe Urkunde keine zusätzlichen Notarhonorare. Die gesetzlichen Honorare werden zwischen den beteiligten Notariaten aufgeteilt.",

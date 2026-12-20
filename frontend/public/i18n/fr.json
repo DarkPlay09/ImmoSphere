@@ -1677,7 +1677,8 @@
       "comment": "« {{comment}} »",
       "report": "Signaler",
       "reported": "Signalé",
-      "reportedExplanation": "Vous avez déjà signalé cet avis ; il est en cours d’examen."
+      "reportedExplanation": "Vous avez déjà signalé cet avis ; il est en cours d’examen.",
+      "officialReply": "Réponse officielle"
     },
     "list": {
       "empty": "Cette agence n’a pas encore reçu d’avis.",
@@ -2123,6 +2124,27 @@
       "writeReview": "Donner mon avis",
       "noReviews": "Ce notaire n’a pas encore reçu d’avis.",
       "reviewsUnavailable": "Les avis ne sont pas disponibles pour ce notaire.",
+      "reviews": {
+        "published": "Votre avis a bien été publié.",
+        "ratingLabel": "Votre note",
+        "commentLabel": "Votre commentaire",
+        "commentPlaceholder": "Partagez votre expérience avec ce notaire...",
+        "cancel": "Annuler",
+        "submit": "Publier mon avis",
+        "reply": "Répondre",
+        "editReply": "Modifier la réponse",
+        "replyLabel": "Votre réponse officielle",
+        "replyPlaceholder": "Rédigez votre réponse à cet avis...",
+        "publishReply": "Publier la réponse",
+        "errors": {
+          "commentRequired": "Veuillez rédiger un commentaire avant de publier.",
+          "alreadyReviewed": "Vous avez déjà publié un avis pour ce notaire.",
+          "notEligible": "Seuls les clients ayant une relation confirmée avec ce notaire peuvent laisser un avis.",
+          "submitFailed": "Impossible de publier votre avis. Réessayez.",
+          "replyRequired": "Veuillez saisir votre réponse avant de publier.",
+          "replyFailed": "Impossible d'enregistrer votre réponse. Réessayez."
+        }
+      },
       "didYouKnow": "Le saviez-vous ?",
       "freeChoiceTitle": "Libre choix du notaire en Belgique",
       "freeChoiceDescription": "Faire appel à son propre notaire n’engendre aucun honoraire supplémentaire pour un même acte. Les honoraires légaux sont partagés entre les études notariales intervenantes.",

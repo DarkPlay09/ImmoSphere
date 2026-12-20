@@ -1674,7 +1674,8 @@
       "comment": "“{{comment}}”",
       "report": "Melden",
       "reported": "Gemeld",
-      "reportedExplanation": "U heeft deze beoordeling al gemeld; deze wordt momenteel onderzocht."
+      "reportedExplanation": "U heeft deze beoordeling al gemeld; deze wordt momenteel onderzocht.",
+      "officialReply": "Officieel antwoord"
     },
     "list": {
       "empty": "Dit kantoor heeft nog geen beoordelingen ontvangen.",
@@ -2120,6 +2121,27 @@
       "writeReview": "Schrijf een beoordeling",
       "noReviews": "Deze notaris heeft nog geen beoordelingen ontvangen.",
       "reviewsUnavailable": "Beoordelingen zijn niet beschikbaar voor deze notaris.",
+      "reviews": {
+        "published": "Uw beoordeling is gepubliceerd.",
+        "ratingLabel": "Uw score",
+        "commentLabel": "Uw reactie",
+        "commentPlaceholder": "Deel uw ervaring met deze notaris...",
+        "cancel": "Annuleren",
+        "submit": "Beoordeling publiceren",
+        "reply": "Antwoorden",
+        "editReply": "Antwoord bewerken",
+        "replyLabel": "Uw officieel antwoord",
+        "replyPlaceholder": "Schrijf uw antwoord op deze beoordeling...",
+        "publishReply": "Antwoord publiceren",
+        "errors": {
+          "commentRequired": "Schrijf eerst een reactie voordat u publiceert.",
+          "alreadyReviewed": "U heeft deze notaris al beoordeeld.",
+          "notEligible": "Alleen klanten met een bevestigd dossier bij deze notaris kunnen een beoordeling plaatsen.",
+          "submitFailed": "Uw beoordeling kon niet worden gepubliceerd. Probeer opnieuw.",
+          "replyRequired": "Vul eerst uw antwoord in.",
+          "replyFailed": "Uw antwoord kon niet worden opgeslagen. Probeer opnieuw."
+        }
+      },
       "didYouKnow": "Wist u dat?",
       "freeChoiceTitle": "Vrije keuze van notaris in België",
       "freeChoiceDescription": "Een eigen notaris kiezen brengt voor dezelfde akte geen extra notarishonoraria met zich mee. De wettelijke honoraria worden verdeeld tussen de betrokken notariskantoren.",

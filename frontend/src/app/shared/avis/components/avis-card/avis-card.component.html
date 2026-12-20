@@ -13,6 +13,13 @@
 
   <p class="avis-card__comment">{{ 'avis.card.comment' | translate: { comment: avis().comment } }}</p>
 
+  @if (avis().reply; as reply) {
+    <div class="avis-card__reply">
+      <strong class="avis-card__reply-label">{{ 'avis.card.officialReply' | translate }}</strong>
+      <p class="avis-card__reply-text">{{ reply.text }}</p>
+    </div>
+  }
+
   <footer class="avis-card__footer">
     <button
       type="button"

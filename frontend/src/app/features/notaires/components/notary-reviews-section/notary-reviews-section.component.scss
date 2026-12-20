@@ -1,0 +1,186 @@
+.notary-reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__eyebrow {
+    color: #521453;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+
+  &__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+
+    h2 {
+      margin: 0 0 4px;
+      color: #1b1b20;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: #4f434c;
+      font-size: 14px;
+    }
+  }
+
+  &__form,
+  &__reply-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid #e4dde6;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+
+  &__reply-form {
+    margin-top: 8px;
+    background: #f5f2f9;
+  }
+
+  &__stars {
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    legend {
+      margin-bottom: 6px;
+      color: #1b1b20;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  }
+
+  &__star-buttons {
+    display: flex;
+    gap: 4px;
+  }
+
+  &__star-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e4dde6;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #b8afb8;
+    cursor: pointer;
+
+    &--active {
+      border-color: #521453;
+      background: #f5f2f9;
+      color: #521453;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+    }
+  }
+
+  &__label {
+    color: #1b1b20;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #d7c7de;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    resize: vertical;
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 1px;
+    }
+  }
+
+  &__form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  &__btn-cancel,
+  &__btn-submit,
+  &__btn-reply {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid #521453;
+      outline-offset: 2px;
+    }
+  }
+
+  &__btn-cancel,
+  &__btn-reply {
+    border: 1px solid #d7c7de;
+    background: #ffffff;
+    color: #521453;
+
+    &:hover {
+      background: #f5f2f9;
+    }
+  }
+
+  &__btn-submit {
+    border: 1px solid #521453;
+    background: #521453;
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background: #6c2d6b;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__reply-trigger {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__empty {
+    padding: 24px;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+
+  &__muted {
+    margin: 0;
+    color: #4f434c;
+    font-size: 14px;
+  }
+}

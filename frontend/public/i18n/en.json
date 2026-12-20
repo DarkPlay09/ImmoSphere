@@ -1673,7 +1673,8 @@
       "comment": "“{{comment}}”",
       "report": "Report",
       "reported": "Reported",
-      "reportedExplanation": "You have already reported this review; it is currently under review."
+      "reportedExplanation": "You have already reported this review; it is currently under review.",
+      "officialReply": "Official reply"
     },
     "list": {
       "empty": "This agency has not received any reviews yet.",
@@ -2119,6 +2120,27 @@
       "writeReview": "Write a review",
       "noReviews": "This notary has not received any reviews yet.",
       "reviewsUnavailable": "Reviews are unavailable for this notary.",
+      "reviews": {
+        "published": "Your review has been published.",
+        "ratingLabel": "Your rating",
+        "commentLabel": "Your comment",
+        "commentPlaceholder": "Share your experience with this notary...",
+        "cancel": "Cancel",
+        "submit": "Publish review",
+        "reply": "Reply",
+        "editReply": "Edit reply",
+        "replyLabel": "Your official reply",
+        "replyPlaceholder": "Write your reply to this review...",
+        "publishReply": "Publish reply",
+        "errors": {
+          "commentRequired": "Please write a comment before submitting.",
+          "alreadyReviewed": "You have already reviewed this notary.",
+          "notEligible": "Only clients with a confirmed case with this notary can leave a review.",
+          "submitFailed": "Unable to publish your review. Please try again.",
+          "replyRequired": "Please write a reply before publishing.",
+          "replyFailed": "Unable to save your reply. Please try again."
+        }
+      },
       "didYouKnow": "Did you know?",
       "freeChoiceTitle": "Free choice of notary in Belgium",
       "freeChoiceDescription": "Choosing your own notary does not incur additional notarial fees for the same deed. The statutory fees are shared between the notarial offices involved.",
