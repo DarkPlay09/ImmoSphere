@@ -176,6 +176,7 @@
     "actions": {
       "cancel": "Abbrechen",
       "save": "Entwurf speichern",
+      "savePublished": "Speichern",
       "saving": "Speichern...",
       "continue": "Weiter zum Standort",
       "retry": "Erneut versuchen"

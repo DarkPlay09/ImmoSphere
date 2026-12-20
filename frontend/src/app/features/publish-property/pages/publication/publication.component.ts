@@ -77,6 +77,9 @@ export class PublicationComponent implements OnInit {
   readonly completeness = signal<PropertyDraftCompleteness | null>(null);
 
   protected readonly draft = signal<PropertyDraftDetail | null>(null);
+  protected readonly saveLabelKey = computed(() => this.draft()?.statutPublication === 'Publiee'
+    ? 'publishProperty.actions.savePublished'
+    : 'publishProperty.actions.save');
   private draftId: number | null = null;
 
   protected savedDraftId(): number | null {

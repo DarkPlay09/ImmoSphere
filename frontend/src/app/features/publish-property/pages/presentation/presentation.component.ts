@@ -107,6 +107,9 @@ export class PresentationComponent implements OnInit {
   readonly editedPhotoLabel = signal('');
 
   private readonly draft = signal<PropertyDraftDetail | null>(null);
+  protected readonly saveLabelKey = computed(() => this.draft()?.statutPublication === 'Publiee'
+    ? 'publishProperty.actions.savePublished'
+    : 'publishProperty.actions.save');
   private draftId: number | null = null;
   readonly canEditPhotos = computed(() => this.draft()?.statutPublication === 'Brouillon');
   /** Vrai si le compte dispose d'un abonnement Premium actif autorisant la retouche IA (A4). */

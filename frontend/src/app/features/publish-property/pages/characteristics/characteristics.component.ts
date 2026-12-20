@@ -101,6 +101,9 @@ export class CharacteristicsComponent implements OnInit {
   readonly maxAdditionalDocuments = MAX_ADDITIONAL_DOCUMENTS;
 
   private readonly draft = signal<PropertyDraftDetail | null>(null);
+  protected readonly saveLabelKey = computed(() => this.draft()?.statutPublication === 'Publiee'
+    ? 'publishProperty.actions.savePublished'
+    : 'publishProperty.actions.save');
   private readonly formElement = viewChild<ElementRef<HTMLFormElement>>('formElement');
   /** Résumé d'erreurs affiché après une tentative d'envoi invalide, puis tenu à jour pendant la correction. */
   private readonly showErrorSummary = signal(false);

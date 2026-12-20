@@ -8,6 +8,7 @@ import {
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   OnInit,
   inject,
@@ -115,6 +116,9 @@ export class LocationComponent implements OnInit {
   private readonly annulationConfirmation = new Subject<void>();
   private readonly demandeVerificationAutomatique = new Subject<void>();
   private readonly draft = signal<PropertyDraftDetail | null>(null);
+  protected readonly saveLabelKey = computed(() => this.draft()?.statutPublication === 'Publiee'
+    ? 'publishProperty.actions.savePublished'
+    : 'publishProperty.actions.save');
   private draftId: number | null = null;
 
   readonly form = this.formBuilder.group({

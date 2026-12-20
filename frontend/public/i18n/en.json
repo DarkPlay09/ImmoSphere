@@ -176,6 +176,7 @@
     "actions": {
       "cancel": "Cancel",
       "save": "Save draft",
+      "savePublished": "Save",
       "saving": "Saving...",
       "continue": "Continue to location",
       "retry": "Retry"
