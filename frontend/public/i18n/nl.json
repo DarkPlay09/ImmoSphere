@@ -1829,7 +1829,33 @@
       "generic": "Voor dit pand kunnen momenteel geen bezichtigingen worden geboekt."
     }
   },
+  "propertyDeletion": {
+    "action": "Verwijderen",
+    "pending": "Bezig met verwijderen…",
+    "errors": {
+      "generic": "Deze advertentie kon niet worden verwijderd. Probeer het opnieuw.",
+      "sale": "Deze advertentie is gekoppeld aan een geregistreerde verkoop en kan niet worden verwijderd."
+    },
+    "draft": {
+      "title": "Dit concept verwijderen?",
+      "description": "Dit concept en de ingevoerde gegevens worden definitief verwijderd.",
+      "confirm": "Concept verwijderen",
+      "untitled": "Concept zonder titel",
+      "success": "Concept verwijderd."
+    },
+    "listing": {
+      "title": "Deze advertentie verwijderen?",
+      "description": "Deze advertentie wordt definitief verwijderd en is niet langer zichtbaar op ImmoSphere.",
+      "confirm": "Advertentie verwijderen",
+      "untitled": "Advertentie zonder titel",
+      "success": "Advertentie verwijderd."
+    }
+  },
   "myProperties": {
+    "resumeDraft": "Concept hervatten",
+    "availability": "Beschikbaarheid",
+    "moreActions": "Meer acties",
+    "unpublished": "Niet gepubliceerd",
     "title": "Mijn advertenties",
     "subtitle": "Bekijk en beheer de commerciële status van uw panden.",
     "filters": {

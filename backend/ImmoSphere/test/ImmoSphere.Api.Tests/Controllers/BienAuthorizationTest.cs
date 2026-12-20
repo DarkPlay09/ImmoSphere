@@ -24,6 +24,8 @@ public sealed class BienAuthorizationTest
         AssertAuthenticatedWithoutRole(
             Method<BienController>(nameof(BienController.DeleteDraftAsync)));
         AssertAuthenticatedWithoutRole(
+            Method<BienController>(nameof(BienController.DeleteListingAsync)));
+        AssertAuthenticatedWithoutRole(
             Method<BienController>(nameof(BienController.PublishAsync)));
         AssertAuthenticatedWithoutRole(
             Method<BienController>(nameof(BienController.WithdrawAsync)));

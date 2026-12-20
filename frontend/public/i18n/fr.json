@@ -1832,7 +1832,33 @@
       "generic": "Ce bien ne permet actuellement aucune réservation de visite."
     }
   },
+  "propertyDeletion": {
+    "action": "Supprimer",
+    "pending": "Suppression en cours…",
+    "errors": {
+      "generic": "Impossible de supprimer cette annonce. Réessayez.",
+      "sale": "Cette annonce est liée à une vente enregistrée et ne peut pas être supprimée."
+    },
+    "draft": {
+      "title": "Supprimer ce brouillon ?",
+      "description": "Ce brouillon et les informations que vous avez saisies seront supprimés définitivement.",
+      "confirm": "Supprimer le brouillon",
+      "untitled": "Brouillon sans titre",
+      "success": "Brouillon supprimé."
+    },
+    "listing": {
+      "title": "Supprimer cette annonce ?",
+      "description": "Cette annonce sera supprimée définitivement et ne sera plus visible sur ImmoSphere.",
+      "confirm": "Supprimer l’annonce",
+      "untitled": "Annonce sans titre",
+      "success": "Annonce supprimée."
+    }
+  },
   "myProperties": {
+    "resumeDraft": "Reprendre le brouillon",
+    "availability": "Disponibilités",
+    "moreActions": "Plus d’actions",
+    "unpublished": "Non publiée",
     "title": "Mes annonces",
     "subtitle": "Consultez et gérez l’état commercial de vos biens.",
     "filters": {

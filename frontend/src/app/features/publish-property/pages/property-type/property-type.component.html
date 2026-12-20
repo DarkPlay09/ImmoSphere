@@ -194,6 +194,7 @@
             [disabled]="saving()"
             (click)="saveDraft(false)"
           >
+            <span class="material-symbols-outlined" aria-hidden="true">save</span>
             {{
               (saving() ? 'publishProperty.actions.saving' : 'publishProperty.actions.save')
                 | translate
