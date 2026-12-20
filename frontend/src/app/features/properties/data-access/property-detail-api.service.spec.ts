@@ -23,6 +23,23 @@ describe('PropertyDetailApiService', () => {
     httpTestingController.verify();
   });
 
+  it('demande les autres biens uniquement quand la liste des biens similaires est vide', () => {
+    const alternative = { id: 22, titre: 'Autre bien' };
+    service.getRecommendations(12).subscribe((result) =>
+      expect(result).toEqual({ properties: [alternative], fallback: true, hasNext: true }),
+    );
+
+    httpTestingController.expectOne(`${environment.apiUrl}/api/biens/12/similaires?page=1`)
+      .flush({ biens: [], aUnePageSuivante: false });
+    httpTestingController.expectOne(`${environment.apiUrl}/api/biens/12/autres-biens?page=1`)
+      .flush({ biens: [alternative], aUnePageSuivante: true });
+
+    service.getRecommendations(12, 2, true).subscribe((result) => expect(result.hasNext).toBe(false));
+    httpTestingController.expectOne(`${environment.apiUrl}/api/biens/12/autres-biens?page=2`)
+      .flush({ biens: [], aUnePageSuivante: false });
+    httpTestingController.expectNone(`${environment.apiUrl}/api/biens/12/similaires?page=2`);
+  });
+
   it('charge les suggestions depuis le bien consulté', () => {
     service.getSimilar(12).subscribe((similar) => expect(similar).toEqual([]));
 

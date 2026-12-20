@@ -678,7 +678,7 @@ public sealed class BienServiceTest
                 [new BienRechercheResume { Id = 18 }]);
         }
 
-        public Task<IReadOnlyList<BienRechercheResume>> GetSimilarAsync(int id, CancellationToken cancellationToken) =>
+        public Task<IReadOnlyList<BienRechercheResume>> GetSimilarAsync(int id, CancellationToken cancellationToken, bool sameTransactionOnly = false, int? page = null) =>
             Task.FromResult<IReadOnlyList<BienRechercheResume>>([]);
 
         public Task<ResultatRechercheBiens> SearchAsync(CriteresRechercheBiens criteres, CancellationToken cancellationToken)

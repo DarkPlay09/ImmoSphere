@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signa
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { catchError, distinctUntilChanged, map, of, startWith, switchMap, tap } from 'rxjs';
+import { catchError, distinctUntilChanged, EMPTY, map, of, startWith, Subject, switchMap, tap } from 'rxjs';
 
 import { AdminListingsApiService } from '../../../admin/data-access/admin-listings-api.service';
 import { moderationErrorKey } from '../../../admin/pages/admin-moderation-view';
@@ -32,7 +32,8 @@ import { resolveApiImageUrl } from '../../../../shared/properties/mappers/proper
 
 type PropertyDetailState =
   | { status: 'loading' }
-  | { status: 'success'; property: BienDetailResponseDto; similar: PropertySearchApiItem[] }
+  | { status: 'success'; property: BienDetailResponseDto; similar: PropertySearchApiItem[];
+      fallback: boolean; page: number; hasNext: boolean }
   | { status: 'not-found' }
   | { status: 'error' };
 
@@ -75,6 +76,7 @@ export class PropertyDetailComponent {
   private readonly propertyDetailApi = inject(PropertyDetailApiService);
   private readonly viewportScroller = inject(ViewportScroller);
   protected readonly resolveApiImageUrl = resolveApiImageUrl;
+  protected readonly recommendationPage = new Subject<{ page: number; fallback?: boolean }>();
   private readonly session = inject(AuthSessionService, { optional: true });
   private readonly adminListingsApi = inject(AdminListingsApiService, { optional: true });
 
@@ -98,10 +100,19 @@ export class PropertyDetailComponent {
         }
 
         return this.propertyDetailApi.getById(id).pipe(
-          switchMap((property) => this.propertyDetailApi.getSimilar(id).pipe(
-            catchError(() => of([])),
-            startWith([]),
-            map((similar): PropertyDetailState => ({ status: 'success', property, similar })),
+          switchMap((property) => this.recommendationPage.pipe(
+            startWith({ page: 1, fallback: undefined }),
+            switchMap(({ page, fallback }) =>
+              this.propertyDetailApi.getRecommendations(id, page, fallback).pipe(
+                map(({ properties, fallback, hasNext }): PropertyDetailState => ({
+                  status: 'success', property, similar: properties, fallback, page, hasNext,
+                })),
+                catchError(() => EMPTY),
+              ),
+            ),
+            startWith<PropertyDetailState>({
+              status: 'success', property, similar: [], fallback: false, page: 1, hasNext: false,
+            }),
           )),
 
           catchError((error: HttpErrorResponse) =>

@@ -15,20 +15,32 @@ public partial class BienRepository
     private const double MaximumPriceDifference = 0.50;
 
     public async Task<IReadOnlyList<BienRechercheResume>> GetSimilarAsync(
-        int id, CancellationToken cancellationToken)
+        int id, CancellationToken cancellationToken, bool sameTransactionOnly = false, int? page = null)
     {
         var published = _context.Biens.AsNoTracking()
             .Where(b => b.StatutPublication == StatutAnnonce.Publiee);
         var reference = await published.Where(b => b.Id == id)
             .Select(ToComparison).SingleOrDefaultAsync(cancellationToken)
             ?? throw new KeyNotFoundException();
+        int offset = (int)Math.Min(int.MaxValue, (Math.Max(1L, page ?? 1) - 1) * SimilarLimit);
+        int limit = page.HasValue ? SimilarLimit + 1 : SimilarLimit;
 
-        var candidates = published.Where(b => b.Id != id
-            && b.TypeBienId == reference.TypeId
+        var sameTransaction = published.Where(b => b.Id != id
             && b.TypeTransactionId == reference.TransactionId
             && (b.EtatVente == null || b.EtatVente.Libelle.Trim() == EtatsCommerciauxBien.Disponible
                 || b.EtatVente.Libelle.Trim() == "À vendre" || b.EtatVente.Libelle.Trim() == "À louer"));
 
+        if (sameTransactionOnly)
+        {
+            return await sameTransaction.OrderByDescending(b => b.DatePublication)
+                .ThenByDescending(b => b.Id)
+                .Skip(offset)
+                .Take(limit)
+                .Select(ToSearchResume)
+                .ToListAsync(cancellationToken);
+        }
+
+        var candidates = sameTransaction.Where(b => b.TypeBienId == reference.TypeId);
         PositionBien? referencePosition = reference.PublicPosition();
         var ranked = (await candidates.Select(ToComparison).ToListAsync(cancellationToken))
             .Select(candidate => Rank(reference, referencePosition, candidate))
@@ -36,7 +48,8 @@ public partial class BienRepository
             .OrderBy(rank => rank.Tier)
             .ThenByDescending(rank => rank.Score)
             .ThenByDescending(rank => rank.Id)
-            .Take(SimilarLimit)
+            .Skip(offset)
+            .Take(limit)
             .Select(rank => rank.Id)
             .ToArray();
 

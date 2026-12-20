@@ -141,9 +141,11 @@
               <app-property-loan-simulation />
             </aside>
           </div>
-          @if (currentState.similar.length) {
+          @if (currentState.similar.length || currentState.page > 1) {
             <section class="property-detail__similar" aria-labelledby="similar-properties-title">
-              <h2 id="similar-properties-title">{{ 'propertyDetail.similar.title' | translate }}</h2>
+              <h2 id="similar-properties-title">
+                {{ (currentState.fallback ? 'propertyDetail.similar.fallbackTitle' : 'propertyDetail.similar.title') | translate }}
+              </h2>
               <div class="property-detail__similar-grid">
                 @for (similar of currentState.similar; track similar.id) {
                   @let area = similar.typeBien === 'Terrain' ? similar.surfaceTerrain : similar.surfaceHabitable;
@@ -175,6 +177,27 @@
                   </a>
                 }
               </div>
+              @if (currentState.page > 1 || currentState.hasNext) {
+                <div class="property-detail__similar-navigation">
+                  <button
+                    type="button"
+                    [disabled]="currentState.page === 1"
+                    [attr.aria-label]="'propertyDetail.similar.previous' | translate"
+                    (click)="recommendationPage.next({ page: currentState.page - 1, fallback: currentState.fallback })"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                  </button>
+                  <span role="status">{{ 'propertyDetail.similar.page' | translate: { page: currentState.page } }}</span>
+                  <button
+                    type="button"
+                    [disabled]="!currentState.hasNext"
+                    [attr.aria-label]="'propertyDetail.similar.next' | translate"
+                    (click)="recommendationPage.next({ page: currentState.page + 1, fallback: currentState.fallback })"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                  </button>
+                </div>
+              }
             </section>
           }
         </div>

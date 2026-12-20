@@ -1220,6 +1220,12 @@ public sealed class BienRepositoryTest
 
         CollectionAssert.AreEqual(new[] { 2, 3, 4, 5 }, result.Select(bien => bien.Id).ToArray());
         Assert.IsNull(result[0].Position);
+        var alternatives = await repository.GetSimilarAsync(1, CancellationToken.None, sameTransactionOnly: true);
+        CollectionAssert.AreEqual(new[] { 11, 9, 6, 5 }, alternatives.Select(bien => bien.Id).ToArray());
+        var nextSimilar = await repository.GetSimilarAsync(1, CancellationToken.None, page: 2);
+        CollectionAssert.AreEqual(new[] { 6 }, nextSimilar.Select(bien => bien.Id).ToArray());
+        var nextAlternatives = await repository.GetSimilarAsync(1, CancellationToken.None, sameTransactionOnly: true, page: 2);
+        CollectionAssert.AreEqual(new[] { 4, 3, 2 }, nextAlternatives.Select(bien => bien.Id).ToArray());
         await Assert.ThrowsExactlyAsync<KeyNotFoundException>(() =>
             repository.GetSimilarAsync(10, CancellationToken.None));
     }

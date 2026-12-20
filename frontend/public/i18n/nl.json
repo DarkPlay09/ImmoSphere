@@ -1010,6 +1010,10 @@
   },
   "propertyDetail": {
     "similar": {
+      "previous": "Vorige pagina",
+      "next": "Volgende pagina",
+      "page": "Pagina {{page}}",
+      "fallbackTitle": "Andere panden",
       "title": "Vergelijkbare woningen",
       "bedrooms": "{{count}} slpk."
     },

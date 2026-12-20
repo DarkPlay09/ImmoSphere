@@ -1010,6 +1010,10 @@
   },
   "propertyDetail": {
     "similar": {
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite",
+      "page": "Seite {{page}}",
+      "fallbackTitle": "Weitere Immobilien",
       "title": "Ähnliche Immobilien",
       "bedrooms": "{{count}} Sz."
     },

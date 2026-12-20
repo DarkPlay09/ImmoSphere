@@ -230,6 +230,36 @@
     gap: 12px;
   }
 
+  &__similar-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+
+    button {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid #e5dce6;
+      border-radius: 8px;
+      background: #fff;
+      color: #521453;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: .45;
+        cursor: default;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #6c2d6b;
+        outline-offset: 2px;
+      }
+    }
+  }
+
   &__status {
     display: flex;
     min-height: 480px;

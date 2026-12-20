@@ -1014,6 +1014,10 @@
   },
   "propertyDetail": {
     "similar": {
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {{page}}",
+      "fallbackTitle": "Autres biens",
       "title": "Biens similaires",
       "bedrooms": "{{count}} ch."
     },
