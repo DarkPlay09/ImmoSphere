@@ -95,11 +95,7 @@
         "contemporain": "Zeitgenössisch"
       },
       "lockedLabel": "KI-Fotobearbeitung ist dem Premium-Abonnement vorbehalten",
-      "premiumRequired": "Für die KI-Fotobearbeitung ist ein aktives Premium-Abonnement erforderlich.",
-      "premiumLockedTitle": "Premium-Funktion",
-      "premiumLockedManager": "Wechseln Sie zum Premium-Tarif (10 € / Monat), um Fotos mit KI zu bearbeiten und unbegrenzt Anzeigen zu veröffentlichen.",
-      "premiumLockedAgent": "Die KI-Fotobearbeitung ist Agenturen mit Premium-Abonnement vorbehalten. Kontaktieren Sie den Leiter Ihrer Agentur.",
-      "premiumLockedOwner": "Wechseln Sie zum Premium-Tarif (10 € / Monat), um Ihre Fotos mit KI zu bearbeiten und unbegrenzt Anzeigen zu veröffentlichen."
+      "premiumRequired": "Für die KI-Fotobearbeitung ist ein aktives Premium-Abonnement erforderlich."
     },
     "progress": {
       "label": "Veröffentlichungsschritte",

@@ -95,11 +95,7 @@
         "contemporain": "Hedendaags"
       },
       "lockedLabel": "AI-fotobewerking is voorbehouden aan het Premium-abonnement",
-      "premiumRequired": "Een actief Premium-abonnement is vereist om AI-fotobewerking te gebruiken.",
-      "premiumLockedTitle": "Functie voorbehouden aan Premium",
-      "premiumLockedManager": "Schakel over naar de Premium-formule (€ 10 / maand) om foto’s met AI te bewerken en onbeperkt advertenties te publiceren.",
-      "premiumLockedAgent": "AI-fotobewerking is voorbehouden aan makelaarskantoren met een Premium-abonnement. Neem contact op met de beheerder van uw kantoor.",
-      "premiumLockedOwner": "Schakel over naar de Premium-formule (€ 10 / maand) om uw foto’s met AI te bewerken en onbeperkt advertenties te publiceren."
+      "premiumRequired": "Een actief Premium-abonnement is vereist om AI-fotobewerking te gebruiken."
     },
     "progress": {
       "label": "Publicatiestappen",

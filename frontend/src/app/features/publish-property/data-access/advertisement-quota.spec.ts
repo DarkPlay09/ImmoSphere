@@ -3,7 +3,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 import {
   advertisementQuotaInfo,
   advertisementQuotaLimit,
-  aiLockGuidanceForRole,
   isPremiumRequiredError,
   quotaFeedbackForRole,
 } from './advertisement-quota';
@@ -46,13 +45,9 @@ describe('advertisement-quota', () => {
     });
   });
 
-  it('détecte 403 PREMIUM_REQUIRED et oriente le message IA verrouillée selon le rôle', () => {
+  it('détecte 403 PREMIUM_REQUIRED', () => {
     expect(isPremiumRequiredError(error(403, { code: 'PREMIUM_REQUIRED' }))).toBe(true);
     expect(isPremiumRequiredError(error(403, { code: 'OTHER' }))).toBe(false);
     expect(isPremiumRequiredError(error(401, { code: 'PREMIUM_REQUIRED' }))).toBe(false);
-
-    expect(aiLockGuidanceForRole('Agent gestionnaire').actionRoute).toBe('/agency/subscription');
-    expect(aiLockGuidanceForRole('Agent immobilier').actionRoute).toBeNull();
-    expect(aiLockGuidanceForRole('Client').actionRoute).toBe('/account/subscription');
   });
 });

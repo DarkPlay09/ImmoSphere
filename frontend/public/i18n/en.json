@@ -95,11 +95,7 @@
         "contemporain": "Contemporary"
       },
       "lockedLabel": "AI photo editing requires a Premium subscription",
-      "premiumRequired": "An active Premium subscription is required to use AI photo editing.",
-      "premiumLockedTitle": "Premium feature",
-      "premiumLockedManager": "Upgrade to the Premium plan (€10 / month) to edit photos with AI and publish unlimited listings.",
-      "premiumLockedAgent": "AI photo editing is reserved for agencies with a Premium plan. Contact your agency manager.",
-      "premiumLockedOwner": "Upgrade to the Premium plan (€10 / month) to edit your photos with AI and publish unlimited listings."
+      "premiumRequired": "An active Premium subscription is required to use AI photo editing."
     },
     "progress": {
       "label": "Publication steps",

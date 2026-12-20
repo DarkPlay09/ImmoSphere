@@ -95,11 +95,7 @@
         "contemporain": "Contemporain"
       },
       "lockedLabel": "Retouche photo IA réservée à l’abonnement Premium",
-      "premiumRequired": "Un abonnement Premium actif est requis pour utiliser la retouche photo par IA.",
-      "premiumLockedTitle": "Fonctionnalité réservée à l’abonnement Premium",
-      "premiumLockedManager": "Passez à la formule Premium (10 € / mois) pour modifier les photos par IA et publier des annonces illimitées.",
-      "premiumLockedAgent": "La retouche photo par IA est réservée aux agences abonnées à Premium. Contactez le gestionnaire de votre agence.",
-      "premiumLockedOwner": "Passez à la formule Premium (10 € / mois) pour modifier vos photos par IA et publier des annonces illimitées."
+      "premiumRequired": "Un abonnement Premium actif est requis pour utiliser la retouche photo par IA."
     },
     "progress": {
       "label": "Étapes de publication",

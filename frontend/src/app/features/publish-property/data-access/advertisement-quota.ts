@@ -76,26 +76,3 @@ export function quotaFeedbackForRole(
     actionLabelKey: 'publishProperty.publicationStep.actions.upgradePremium',
   };
 }
-
-/** Message et lien de redirection lorsque la modification d'images par IA est verrouillée (A4). */
-export function aiLockGuidanceForRole(role: string | null | undefined): RoleSubscriptionGuidance {
-  if (role === 'Agent gestionnaire') {
-    return {
-      messageKey: 'publishProperty.photoEditor.premiumLockedManager',
-      actionRoute: '/agency/subscription',
-      actionLabelKey: 'publishProperty.publicationStep.actions.manageSubscription',
-    };
-  }
-  if (role === 'Agent immobilier') {
-    return {
-      messageKey: 'publishProperty.photoEditor.premiumLockedAgent',
-      actionRoute: null,
-      actionLabelKey: null,
-    };
-  }
-  return {
-    messageKey: 'publishProperty.photoEditor.premiumLockedOwner',
-    actionRoute: '/account/subscription',
-    actionLabelKey: 'publishProperty.publicationStep.actions.upgradePremium',
-  };
-}
