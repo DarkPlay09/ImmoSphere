@@ -860,7 +860,8 @@
         "title": "Het team van {{name}}",
         "subtitle": "De actieve vastgoedadviseurs binnen dit kantoor.",
         "callAria": "Bel {{name}} op {{phone}}"
-      }
+      },
+      "videoTitle": "Presentatievideo van het kantoor"
     }
   },
   "home": {
@@ -2284,7 +2285,8 @@
         "addLanguage": "Toevoegen",
         "chooseLanguage": "Kies een taal om toe te voegen",
         "removeLanguage": "{{name}} verwijderen",
-        "services": "Diensten van het kantoor"
+        "services": "Diensten van het kantoor",
+        "descriptionHint": "Beschikbare opmaak: ‘## Titel’ voor een titel, een lege regel voor een nieuwe alinea, een http(s)-adres voor een klikbare link, of een YouTube-link (youtube.com/watch?v=… of youtu.be/…) op een aparte regel om een video in te sluiten."
       },
       "logo": {
         "eyebrow": "Openbare voorstelling",

@@ -860,7 +860,8 @@
         "title": "Das Team von {{name}}",
         "subtitle": "Die aktiven Immobilienberater dieser Agentur.",
         "callAria": "{{name}} unter {{phone}} anrufen"
-      }
+      },
+      "videoTitle": "Vorstellungsvideo der Agentur"
     }
   },
   "home": {
@@ -2283,7 +2284,8 @@
         "addLanguage": "Hinzufügen",
         "chooseLanguage": "Sprache zum Hinzufügen wählen",
         "removeLanguage": "{{name}} entfernen",
-        "services": "Leistungen der Agentur"
+        "services": "Leistungen der Agentur",
+        "descriptionHint": "Verfügbare Formatierung: „## Überschrift“ für eine Überschrift, eine Leerzeile für einen neuen Absatz, eine http(s)-Adresse für einen klickbaren Link oder ein YouTube-Link (youtube.com/watch?v=… oder youtu.be/…) allein in einer Zeile, um ein Video einzubetten."
       },
       "logo": {
         "eyebrow": "Öffentlicher Auftritt",
