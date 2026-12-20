@@ -16,9 +16,11 @@ namespace ImmoSphere.Infrastructure.Tests.Cloudinary;
 public sealed class CloudinaryImageEditorTest
 {
     [TestMethod]
-    public async Task EditUsesAuthenticatedUploadAndReadsTheTemporaryResult()
+    [DataRow(StatutAnnonce.Brouillon)]
+    [DataRow(StatutAnnonce.Publiee)]
+    public async Task EditUsesAuthenticatedUploadAndReadsTheTemporaryResult(StatutAnnonce statut)
     {
-        await using var db = await CreateDatabaseAsync(StatutAnnonce.Brouillon);
+        await using var db = await CreateDatabaseAsync(statut);
         using var handler = new CloudinaryHandler();
         using var http = new HttpClient(handler) { BaseAddress = new Uri("https://api.cloudinary.com/") };
         var editor = CreateEditor(db, http);
@@ -40,8 +42,9 @@ public sealed class CloudinaryImageEditorTest
     [DataRow("autre-annonceur", 12, 7, StatutAnnonce.Brouillon)]
     [DataRow("proprietaire", 25, 7, StatutAnnonce.Brouillon)]
     [DataRow("proprietaire", 12, 8, StatutAnnonce.Brouillon)]
-    [DataRow("proprietaire", 12, 7, StatutAnnonce.Publiee)]
-    public async Task UploadSkipsPhotosOutsideTheOwnersDraft(
+    [DataRow("autre-annonceur", 12, 7, StatutAnnonce.Publiee)]
+    [DataRow("proprietaire", 12, 7, StatutAnnonce.Retiree)]
+    public async Task UploadSkipsPhotosOutsideTheOwnersEditableListings(
         string user, int bienId, int photoId, StatutAnnonce statut)
     {
         await using var db = await CreateDatabaseAsync(statut);

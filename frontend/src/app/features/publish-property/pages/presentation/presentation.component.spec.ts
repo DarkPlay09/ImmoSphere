@@ -45,7 +45,7 @@ describe('PresentationComponent', () => {
     { id: 8, libelle: 'Salon', url: '/360/salon.jpg', ordre: 0, texteAlternatif: 'Salon' },
   ];
   const publishApi = {
-    getDraft: vi.fn(() => of(draft)),
+    getDraft: vi.fn<PublishPropertyApiService['getDraft']>(() => of(draft)),
     getPhotos: vi.fn(() => of(photos)),
     getTours: vi.fn(() => of(tours)),
     startPhotoEdit: vi.fn(),
@@ -142,7 +142,13 @@ describe('PresentationComponent', () => {
     expect(component.photos().map(p => p.id)).toEqual([-1, -2, photos[1].id]);
   });
 
-  it('ouvre le studio sur la photo choisie puis ajoute seulement la variante validée', async () => {
+  it.each(['Brouillon', 'Publiee'] as const)('retouche une photo pour le statut %s', async (statutPublication) => {
+    fixture.destroy();
+    publishApi.getDraft.mockReturnValueOnce(of({ ...draft, statutPublication }));
+    fixture = TestBed.createComponent(PresentationComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+
     const creation = new Subject<PhotoEditStatus>();
     const task = {
       id: 'retouche-1',

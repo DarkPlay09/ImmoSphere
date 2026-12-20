@@ -22,7 +22,9 @@ public sealed class RetouchePhotoIaServiceTest
     private static readonly byte[] Apercu = [137, 80, 78, 71, 13, 10, 26, 10, 42];
 
     [TestMethod]
-    public async Task SeulLeProprietairePeutConsulterEtAccepterUneSeuleVariante()
+    [DataRow(StatutAnnonce.Brouillon)]
+    [DataRow(StatutAnnonce.Publiee)]
+    public async Task SeulLeProprietairePeutConsulterEtAccepterUneSeuleVariante(StatutAnnonce statut)
     {
         string? connexion = Environment.GetEnvironmentVariable("IMMOSPHERE_TEST_POSTGRES");
         if (string.IsNullOrWhiteSpace(connexion))
@@ -74,6 +76,8 @@ public sealed class RetouchePhotoIaServiceTest
             };
             var bien = new BienEntity
             {
+                StatutPublication = statut,
+                DatePublication = statut == StatutAnnonce.Publiee ? DateTime.UtcNow : null,
                 TypeBien = new TypeBienEntity { Libelle = "Maison" },
                 TypeTransaction = new TypeTransactionEntity { Libelle = "Vente" },
                 Annonceur = new UtilisateurEntity

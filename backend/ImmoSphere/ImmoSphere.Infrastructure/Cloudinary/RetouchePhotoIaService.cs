@@ -34,7 +34,8 @@ public sealed class RetouchePhotoIaService(
         var biensModifiables = DroitsBienQuery.BiensModifiables(db, identity).Select(b => b.Id);
         bool sourceExiste = await db.Images.AsNoTracking().AnyAsync(photo => photo.Id == photoId
             && photo.BienId == bienId && photo.Bien != null
-            && photo.Bien.StatutPublication == StatutAnnonce.Brouillon
+            && (photo.Bien.StatutPublication == StatutAnnonce.Brouillon
+                || photo.Bien.StatutPublication == StatutAnnonce.Publiee)
             && biensModifiables.Contains(bienId), cancellationToken);
         if (!sourceExiste)
         {
@@ -186,7 +187,8 @@ public sealed class RetouchePhotoIaService(
         {
             var biensModifiables = DroitsBienQuery.BiensModifiables(db, identity).Select(b => b.Id);
             var source = await db.Images.SingleOrDefaultAsync(i => i.Id == photoId && i.BienId == bienId
-                && i.Bien != null && i.Bien.StatutPublication == StatutAnnonce.Brouillon
+                && i.Bien != null && (i.Bien.StatutPublication == StatutAnnonce.Brouillon
+                    || i.Bien.StatutPublication == StatutAnnonce.Publiee)
                 && biensModifiables.Contains(bienId), cancellationToken) ?? throw Introuvable();
             retouche = new() { Id = id, PhotoSource = source, CreeLeUtc = clock.GetUtcNow() };
             db.RetouchesPhotoIa.Add(retouche);
@@ -254,7 +256,8 @@ public sealed class RetouchePhotoIaService(
         var query = db.RetouchesPhotoIa.Include(r => r.PhotoSource).Include(r => r.PhotoAcceptee)
             .Where(r => r.Id == id && r.PhotoSourceId == photoId && r.PhotoSource != null
                 && r.PhotoSource.BienId == bienId && r.PhotoSource.Bien != null
-                && r.PhotoSource.Bien.StatutPublication == StatutAnnonce.Brouillon
+                && (r.PhotoSource.Bien.StatutPublication == StatutAnnonce.Brouillon
+                    || r.PhotoSource.Bien.StatutPublication == StatutAnnonce.Publiee)
                 && biensModifiables.Contains(bienId));
         return await (tracked ? query : query.AsNoTracking()).SingleOrDefaultAsync(cancellationToken)
             ?? throw Introuvable();
@@ -326,7 +329,7 @@ public sealed class RetouchePhotoIaService(
         new(retouche.Id, retouche.Statut, retouche.ApercuExpireLeUtc, retouche.PhotoAccepteeId);
 
     private static RetouchePhotoIaException Introuvable() => new(HttpStatusCode.NotFound,
-        "draft_photo_or_edit_not_found", "La photo ou la retouche de ce brouillon est introuvable.");
+        "draft_photo_or_edit_not_found", "La photo ou la retouche de cette annonce est introuvable.");
 
     private static RetouchePhotoIaException ApercuExpire() => new(HttpStatusCode.Gone,
         "preview_expired", "L’aperçu a expiré. Lance une nouvelle génération.");
