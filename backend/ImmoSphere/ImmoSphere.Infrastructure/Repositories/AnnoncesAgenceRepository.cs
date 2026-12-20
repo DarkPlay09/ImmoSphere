@@ -12,7 +12,7 @@ namespace ImmoSphere.Infrastructure.Repositories;
 /// (<see cref="AgentsAgenceQuery"/>, même définition que la page Équipe). Filtres, tri, comptages
 /// et pagination sont faits par la base ; lecture sans suivi, projetée.
 /// </summary>
-public sealed class AnnoncesAgenceRepository : IAnnoncesAgenceRepository
+public sealed partial class AnnoncesAgenceRepository : IAnnoncesAgenceRepository
 {
     private readonly ApplicationDbContext _db;
 

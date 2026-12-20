@@ -1,3 +1,4 @@
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Infrastructure.Identity;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
@@ -18,6 +19,11 @@ internal static class DroitsBienQuery
             b.Annonceur.IdentityUserId == identityUserId
             || (b.Annonceur.AgenceId != null && agencesGerees.Contains(b.Annonceur.AgenceId.Value)));
     }
+
+    /// <summary>Annonces gérables par l'utilisateur qui ne sont pas vendues (un bien vendu n'est pas modifiable).</summary>
+    internal static IQueryable<BienEntity> BiensModifiables(ApplicationDbContext db, string identityUserId) =>
+        BiensGerables(db, identityUserId)
+            .Where(b => b.EtatVente == null || b.EtatVente.Libelle != EtatsCommerciauxBien.Vendu);
 
     internal static async Task<bool> PeutGererBienAsync(
         ApplicationDbContext db,
@@ -48,6 +54,31 @@ internal static class DroitsBienQuery
 
         return await AgencesDuGestionnaire(db, identityUserId)
             .AnyAsync(id => id == agenceId, cancellationToken);
+    }
+
+    /// <summary>
+    /// Vrai si le bien appartient à une agence et que l'utilisateur n'est pas gestionnaire de cette agence.
+    /// Empêche un agent simple d'annuler une vente en contournant l'endpoint gestionnaire.
+    /// </summary>
+    internal static async Task<bool> EstBienAgenceHorsGestionnaireAsync(
+        ApplicationDbContext db,
+        string identityUserId,
+        int annonceurId,
+        CancellationToken cancellationToken)
+    {
+        int? agenceId = await db.Utilisateurs
+            .AsNoTracking()
+            .Where(u => u.Id == annonceurId)
+            .Select(u => u.AgenceId)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (agenceId is not int idAgence)
+        {
+            return false;
+        }
+
+        return !await AgencesDuGestionnaire(db, identityUserId)
+            .AnyAsync(id => id == idAgence, cancellationToken);
     }
 
     private static IQueryable<int> AgencesDuGestionnaire(ApplicationDbContext db, string identityUserId) =>

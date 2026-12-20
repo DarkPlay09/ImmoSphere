@@ -9,9 +9,7 @@
       <button
         type="button"
         class="agency-appointments__availability-btn"
-        aria-disabled="true"
-        [attr.aria-label]="'agencyManagement.appointments.actions.availabilityUnavailable' | translate"
-        [title]="'agencyManagement.appointments.actions.availabilityUnavailable' | translate"
+        (click)="openAvailabilityDrawer()"
       >
         <img src="icons/agency-appointments/add-availability.svg" alt="" width="16.667" height="16.667" />
         <span>{{ 'agencyManagement.appointments.actions.addAvailability' | translate }}</span>
@@ -22,17 +20,22 @@
         role="group"
         [attr.aria-label]="'agencyManagement.appointments.views.label' | translate"
       >
-        <button type="button" class="agency-appointments__view-btn agency-appointments__view-btn--active" aria-pressed="true">
+        <button
+          type="button"
+          class="agency-appointments__view-btn"
+          [class.agency-appointments__view-btn--active]="viewMode() === 'list'"
+          [attr.aria-pressed]="viewMode() === 'list'"
+          (click)="setViewMode('list')"
+        >
           <img src="icons/agency-appointments/view-list.svg" alt="" width="15" height="12" />
           <span>{{ 'agencyManagement.appointments.views.list' | translate }}</span>
         </button>
         <button
           type="button"
           class="agency-appointments__view-btn"
-          aria-pressed="false"
-          aria-disabled="true"
-          [attr.aria-label]="'agencyManagement.appointments.views.calendarUnavailable' | translate"
-          [title]="'agencyManagement.appointments.views.calendarUnavailable' | translate"
+          [class.agency-appointments__view-btn--active]="viewMode() === 'calendar'"
+          [attr.aria-pressed]="viewMode() === 'calendar'"
+          (click)="setViewMode('calendar')"
         >
           <img src="icons/agency-appointments/view-calendar.svg" alt="" width="13.5" height="15" />
           <span>{{ 'agencyManagement.appointments.views.calendar' | translate }}</span>
@@ -79,6 +82,11 @@
           {{ 'agencyManagement.appointments.retry' | translate }}
         </button>
       </div>
+    } @else if (viewMode() === 'calendar') {
+      <app-agency-appointments-calendar
+        [appointments]="tableItems()"
+        (inspect)="openDrawer($event)"
+      />
     } @else if (isCompletelyEmpty()) {
       <div class="agency-appointments__state-card">
         <app-empty-state
@@ -250,3 +258,11 @@
   (confirmed)="onRefusalConfirmed($event)"
   (cancelled)="refusalCandidate.set(null)"
 />
+
+@if (availabilityDrawerOpen()) {
+  <app-agency-availability-drawer
+    [open]="true"
+    (closed)="closeAvailabilityDrawer()"
+    (slotChanged)="retry()"
+  />
+}

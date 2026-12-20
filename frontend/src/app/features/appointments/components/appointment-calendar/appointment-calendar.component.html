@@ -29,6 +29,7 @@
       {{ 'appointments.calendar.today' | translate }}
     </button>
   </div>
+  <app-appointment-calendar-legend />
   <div class="appointment-calendar__weekdays">
     @for (weekday of weekdays(); track $index) {
       <span>{{ weekday }}</span>
@@ -50,10 +51,16 @@
         <span class="appointment-calendar__day-number">{{ day.number }}</span>
         <div class="appointment-calendar__events">
           @for (appointment of day.appointments.slice(0, 2); track appointment.id) {
+            @let visual = getVisual(appointment);
             <span
               class="appointment-calendar__event"
-              [attr.data-status]="getStatus(appointment)"
+              [attr.data-status]="visual.status"
+              [style.background-color]="visual.background"
+              [style.color]="visual.text"
+              [style.border-color]="visual.border"
+              [title]="(visual.labelKey | translate) + ' — ' + formatTime(appointment.dateHeureUtc)"
             >
+              <span class="appointment-calendar__event-symbol" aria-hidden="true">{{ visual.symbol }}</span>
               <strong>{{ formatTime(appointment.dateHeureUtc) }}</strong>
               <span class="appointment-calendar__event-title">
                 {{ appointment.titreBien || ('appointments.card.property' | translate) }}

@@ -131,6 +131,14 @@ public sealed class TableauDeBordAgenceServiceTest
             (ReceivedUserId, ReceivedFiltres) = (identityUserId, filtres);
             return Erreur is null ? Task.FromResult(Page) : Task.FromException<PageAnnoncesAgence>(Erreur);
         }
+
+        public Task<StatutReattributionAnnonceAgence> ReattribuerAgentAsync(
+            string identityUserId, int bienId, int nouvelAgentId, CancellationToken cancellationToken) =>
+            throw new NotSupportedException();
+
+        public Task<StatutAnnulationVenteAgence> AnnulerVenteAsync(
+            string identityUserId, int bienId, CancellationToken cancellationToken) =>
+            throw new NotSupportedException();
     }
 
     private sealed class StubRendezVousAgenceService : IRendezVousAgenceService

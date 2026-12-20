@@ -54,6 +54,8 @@ export interface AgencySubscription {
   subscription: AgencySubscriptionPlan | null;
   /** Limite d'annonces publiées actives ; `null` lorsque la formule Premium est active (illimité). */
   listingLimit: number | null;
+  /** Limite gratuite de référence issue de la règle unique du quota (pour le comparatif). */
+  freeListingLimit?: number;
   publishedListingsCount: number;
   agentsCount: number;
   features?: SubscriptionFeatures;

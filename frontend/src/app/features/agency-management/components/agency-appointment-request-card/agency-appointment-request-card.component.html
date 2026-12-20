@@ -34,8 +34,14 @@
         <span class="request-card__separator" aria-hidden="true">•</span>
         <span class="request-card__time">{{ timeRange() }}</span>
       </div>
-      <span class="request-card__badge" [class]="'request-card__badge--' + badge().modifier">
-        <span class="request-card__dot" aria-hidden="true"></span>
+      @let visual = badge().visual;
+      <span
+        class="request-card__badge"
+        [class]="'request-card__badge--' + badge().modifier"
+        [style.background-color]="visual.background"
+        [style.color]="visual.text"
+      >
+        <span aria-hidden="true">{{ visual.symbol }}</span>
         {{ badge().key | translate }}
       </span>
     </div>
@@ -92,25 +98,9 @@
             <span>{{ 'agencyManagement.appointments.actions.confirm' | translate }}</span>
           </button>
         } @else {
-          <button
-            type="button"
-            class="request-card__btn request-card__btn--refuse"
-            aria-disabled="true"
-            [attr.aria-label]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
-            [title]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
-          >
-            {{ 'agencyManagement.appointments.actions.refuse' | translate }}
-          </button>
-          <button
-            type="button"
-            class="request-card__btn request-card__btn--confirm"
-            aria-disabled="true"
-            [attr.aria-label]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
-            [title]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
-          >
-            <img src="icons/agency-appointments/check.svg" alt="" width="12.225" height="9.019" />
-            <span>{{ 'agencyManagement.appointments.actions.confirm' | translate }}</span>
-          </button>
+          <span class="request-card__readonly">
+            {{ 'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() } }}
+          </span>
         }
       </div>
     </div>

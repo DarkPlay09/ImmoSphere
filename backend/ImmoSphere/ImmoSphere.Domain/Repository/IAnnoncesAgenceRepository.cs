@@ -15,4 +15,19 @@ public interface IAnnoncesAgenceRepository
         ContexteAnnoncesAgence contexte,
         RechercheAnnoncesAgence recherche,
         CancellationToken cancellationToken);
+
+    /// <summary>Réattribue une annonce de l'agence à un agent actif de la même agence.</summary>
+    Task<StatutReattributionAnnonceAgence> ReattribuerAgentAsync(
+        int agenceId,
+        int bienId,
+        int nouvelAgentId,
+        CancellationToken cancellationToken);
+
+    /// <summary>Annule la vente d'un bien vendu de l'agence : repasse à « Disponible » sans supprimer ventes ni avis.</summary>
+    Task<StatutAnnulationVenteAgence> AnnulerVenteAsync(
+        int agenceId,
+        int bienId,
+        int? auteurId,
+        DateTime maintenantUtc,
+        CancellationToken cancellationToken);
 }

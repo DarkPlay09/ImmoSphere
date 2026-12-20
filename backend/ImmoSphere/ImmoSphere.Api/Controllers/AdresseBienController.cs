@@ -1,6 +1,8 @@
 using System.IdentityModel.Tokens.Jwt;
 using ImmoSphere.Api.Dtos.Adresses;
+using ImmoSphere.Api.Errors;
 using ImmoSphere.Api.Services;
+using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -25,6 +27,8 @@ public sealed class AdresseBienController(AdresseBienRepository repository, Best
 
         var bien = await repository.TrouverBienAsync(utilisateurId, id, token);
         if (bien is null) return NotFound();
+        if (bien.EtatVente?.Libelle == EtatsCommerciauxBien.Vendu)
+            return Conflict(new ApiError(ApiErrorCodes.BienSoldNotEditable, "Un bien vendu ne peut pas être modifié."));
 
         var resultat = await geocodeur.ConfirmerParIdentifiantAsync(demande.IdentifiantBest, demande.Langue, token);
         if (resultat.AdresseConfirmee is { } adresse)

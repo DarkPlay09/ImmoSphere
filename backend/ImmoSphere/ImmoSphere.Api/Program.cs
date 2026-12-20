@@ -288,6 +288,7 @@ builder.Services.AddScoped<IAdministrateurRepository, AdministrateurRepository>(
 builder.Services.AddScoped<IVerificationSuspensionRepository, VerificationSuspensionRepository>();
 builder.Services.AddScoped<IModerationUtilisateursRepository, ModerationUtilisateursRepository>();
 builder.Services.AddScoped<IModerationAnnoncesRepository, ModerationAnnoncesRepository>();
+builder.Services.AddScoped<IAnnoncesAdminRepository, AnnoncesAdminRepository>();
 builder.Services.AddScoped<IModerationAvisRepository, ModerationAvisRepository>();
 builder.Services.AddScoped<IDemandesProRepository, DemandesProRepository>();
 builder.Services.AddScoped<IFaqAdminRepository, FaqAdminRepository>();
@@ -345,6 +346,7 @@ builder.Services.AddScoped<INotificationAdminService, NotificationAdminService>(
 builder.Services.AddScoped<INotificationModerationService, NotificationModerationService>();
 builder.Services.AddScoped<IModerationUtilisateursService, ModerationUtilisateursService>();
 builder.Services.AddScoped<IModerationAnnoncesService, ModerationAnnoncesService>();
+builder.Services.AddScoped<IAnnoncesAdminService, AnnoncesAdminService>();
 builder.Services.AddScoped<IModerationAvisService, ModerationAvisService>();
 builder.Services.AddScoped<IDemandesProService, DemandesProService>();
 builder.Services.AddScoped<INotificationDemandesProService, NotificationDemandesProService>();

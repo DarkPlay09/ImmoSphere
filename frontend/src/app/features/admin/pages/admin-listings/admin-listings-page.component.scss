@@ -1,0 +1,492 @@
+$primary: #521453;
+$primary-soft: #f5f2f9;
+$surface: #ffffff;
+$table-head: #f0edf4;
+$border: #e4dce6;
+$text: #1b1b20;
+$text-muted: #4f434c;
+$danger: #b91c1c;
+$danger-bg: #fef2f2;
+
+.admin-all-listings {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1360px;
+  font-family: Manrope, Inter, sans-serif;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    h1 {
+      margin: 0;
+      color: $primary;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 36px;
+      letter-spacing: -0.54px;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0;
+      max-width: 672px;
+      color: $text-muted;
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+  &__console {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: $surface;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  &__search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: 520px;
+
+    img {
+      position: absolute;
+      left: 14px;
+      pointer-events: none;
+    }
+  }
+
+  &__search-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 16px 10px 40px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: $primary-soft;
+    color: $text;
+    font: inherit;
+    font-size: 14px;
+
+    &::placeholder {
+      color: #81737d;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 1px;
+      background: $surface;
+      border-color: #d3c2cd;
+    }
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  &__select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__select {
+    appearance: none;
+    padding: 9px 32px 9px 12px;
+    border: 1px solid $border;
+    border-radius: 8px;
+    background: $surface;
+    color: $text;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 1px;
+    }
+  }
+
+  &__select-chevron {
+    position: absolute;
+    right: 12px;
+    pointer-events: none;
+  }
+
+  &__reset-btn,
+  &__retry-btn {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 9px 14px;
+    border: 1px solid $border;
+    border-radius: 8px;
+    background: $primary-soft;
+    color: $text;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+  }
+
+  &__table-card {
+    overflow: hidden;
+    border-radius: 12px;
+    background: $surface;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  &__error {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  &__scroll {
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead tr {
+      background: $table-head;
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    thead th {
+      color: $text-muted;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-top: 1px solid #f0edf4;
+    }
+  }
+
+  &__th--center,
+  &__cell--center {
+    text-align: center;
+  }
+
+  &__th--end,
+  &__cell--actions {
+    text-align: right;
+  }
+
+  &__listing {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 220px;
+  }
+
+  &__thumb-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: $primary-soft;
+  }
+
+  &__thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__listing-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  &__title {
+    color: $text;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 19px;
+  }
+
+  &__meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    color: $text-muted;
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  &__loc {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  &__ref {
+    font-weight: 600;
+    color: $primary;
+  }
+
+  &__advertiser {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+  }
+
+  &__advertiser-name {
+    color: $text;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__advertiser-badge {
+    display: inline-flex;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: $table-head;
+    color: $text-muted;
+    font-size: 11px;
+    font-weight: 600;
+
+    &--agency {
+      background: rgba(82, 20, 83, 0.1);
+      color: $primary;
+    }
+  }
+
+  &__state-pill {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: $table-head;
+    color: $text-muted;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &--publiee {
+      background: #ecfdf5;
+      color: #047857;
+    }
+
+    &--sous_option {
+      background: #fffbeb;
+      color: #b45309;
+    }
+
+    &--vendu,
+    &--loue {
+      background: rgba(82, 20, 83, 0.1);
+      color: $primary;
+    }
+
+    &--brouillon,
+    &--archive,
+    &--retiree {
+      background: $table-head;
+      color: $text-muted;
+    }
+  }
+
+  &__cell--date {
+    color: $text-muted;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  &__count-pill {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: $table-head;
+    color: $text-muted;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &--reported {
+      background: $danger-bg;
+      color: $danger;
+    }
+  }
+
+  &__delete-btn {
+    padding: 7px 14px;
+    border: 1px solid #f5c2c7;
+    border-radius: 8px;
+    background: $danger-bg;
+    color: $danger;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      background: #fee2e2;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $danger;
+      outline-offset: 2px;
+    }
+  }
+
+  &__pagination {
+    padding: 16px;
+    border-top: 1px solid #f0edf4;
+  }
+
+  &__dialog-note {
+    margin: 0 0 12px;
+    color: $danger;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+
+  &__dialog-label {
+    display: block;
+    margin-bottom: 6px;
+    color: $text;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__dialog-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid $border;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    resize: vertical;
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 1px;
+    }
+  }
+
+  &__dialog-error {
+    margin-top: 10px;
+  }
+
+  &__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-all-listings {
+    &__filters {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__select-wrap,
+    &__select,
+    &__reset-btn {
+      width: 100%;
+    }
+
+    &__table {
+      thead {
+        display: none;
+      }
+
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      tbody tr {
+        padding: 14px 16px;
+        border-top: 1px solid $border;
+      }
+
+      th,
+      td {
+        padding: 6px 0;
+        text-align: left;
+      }
+    }
+
+    &__cell[data-label] {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+
+      &::before {
+        content: attr(data-label);
+        color: $text-muted;
+        font-size: 12px;
+        font-weight: 600;
+      }
+    }
+
+    &__cell--actions {
+      padding-top: 10px;
+    }
+
+    &__delete-btn {
+      width: 100%;
+    }
+  }
+}

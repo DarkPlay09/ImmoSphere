@@ -399,6 +399,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'listings',
+        loadComponent: () =>
+          import('./features/admin/pages/admin-listings/admin-listings-page.component').then(
+            (m) => m.AdminListingsPageComponent,
+          ),
+      },
+      {
         path: 'reported-listings',
         loadComponent: () =>
           import('./features/admin/pages/admin-reported-listings/admin-reported-listings-page.component').then(

@@ -110,7 +110,8 @@ public sealed record SortieRetraitAnnonce(
     DecisionModeration? Decision,
     string? TitreAnnonce,
     string? EmailAnnonceur,
-    string? PrenomAnnonceur);
+    string? PrenomAnnonceur,
+    int? AgenceId = null);
 
 public sealed record RechercheAvisSignales(
     string? Texte,

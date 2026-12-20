@@ -95,11 +95,7 @@
         "contemporain": "Contemporain"
       },
       "lockedLabel": "Retouche photo IA réservée à l’abonnement Premium",
-      "premiumRequired": "Un abonnement Premium actif est requis pour utiliser la retouche photo par IA.",
-      "premiumLockedTitle": "Fonctionnalité réservée à l’abonnement Premium",
-      "premiumLockedManager": "Passez à la formule Premium (10 € / mois) pour modifier les photos par IA et publier des annonces illimitées.",
-      "premiumLockedAgent": "La retouche photo par IA est réservée aux agences abonnées à Premium. Contactez le gestionnaire de votre agence.",
-      "premiumLockedOwner": "Passez à la formule Premium (10 € / mois) pour modifier vos photos par IA et publier des annonces illimitées."
+      "premiumRequired": "Un abonnement Premium actif est requis pour utiliser la retouche photo par IA."
     },
     "progress": {
       "label": "Étapes de publication",
@@ -1438,7 +1434,17 @@
       "dayLabel": "{{date}} : {{count}} rendez-vous",
       "selectedDate": "Rendez-vous du {{date}}",
       "more": "+{{count}} autres",
-      "empty": "Aucun rendez-vous pour cette date."
+      "empty": "Aucun rendez-vous pour cette date.",
+      "legend": {
+        "title": "Légende :",
+        "ariaLabel": "Légende des statuts du calendrier",
+        "pending": "En attente",
+        "confirmed": "Confirmé",
+        "modified": "Modifié",
+        "cancelled": "Annulé",
+        "refused": "Refusé",
+        "past": "Terminé"
+      }
     },
     "reschedule": {
       "title": "Replanifier la visite",
@@ -2639,7 +2645,7 @@
       "capacities": {
         "title": "Capacités de publication & Portefeuille actif",
         "description": "Vue synthétique de l’utilisation opérationnelle de votre compte agence.",
-        "note": "La limite d’annonces dépend de la formule de votre agence ; les brouillons comptent aussi lors de la création d’une annonce."
+        "note": "Seules les annonces publiées actives comptent dans la limite (les brouillons, biens vendus ou loués et annonces archivées sont exclus)."
       },
       "listings": {
         "label": "Diffusion active",
@@ -2648,9 +2654,12 @@
         "caption": "Annonces publiées simultanées",
         "progressLabel": "Annonces publiées par rapport à la limite de la formule",
         "usage": "{{count}} sur {{limit}} annonces de votre formule",
-        "full": "Limite atteinte : vous ne pouvez plus publier de nouvelle annonce avec cette formule.",
-        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais votre formule n’en autorise que {{limit}}. Aucune nouvelle annonce ne peut être publiée tant que vous n’êtes pas repassé sous la limite ou n’avez pas choisi une formule plus grande.",
-        "unlimited": "Annonces publiées illimitées (formule Premium)"
+        "full": "Limite atteinte : la publication de nouvelles annonces est bloquée. Passez à Premium pour publier sans limite.",
+        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais la publication de nouvelles annonces est bloquée (limite gratuite : {{limit}}). Passez à Premium pour publier sans limite.",
+        "unlimited": "Annonces publiées illimitées (formule Premium)",
+        "activeWithLimit": "Annonces actives : {{count}} sur {{limit}}",
+        "activeUnlimited": "Annonces actives : {{count}} (illimitées)",
+        "upgradeCta": "Passer à Premium"
       },
       "team": {
         "label": "Équipe",
@@ -2733,6 +2742,25 @@
         "aiIncluded": "Modification d’images par IA incluse",
         "aiLocked": "Modification d’images par IA réservée au Premium",
         "virtualTourFree": "Visites virtuelles à 360° gratuites pour tous"
+      },
+      "comparison": {
+        "title": "Comparatif : Sans abonnement vs Premium",
+        "description": "Retrouvez en un coup d’œil les différences réelles entre l’utilisation gratuite et la formule Premium.",
+        "currentBadge": "Actuel",
+        "upgradeAction": "Passer à Premium",
+        "virtualTour360": "Visites virtuelles à 360° gratuites pour tous",
+        "free": {
+          "title": "Sans abonnement",
+          "price": "Gratuit",
+          "listings": "Jusqu’à {{limit}} annonces actives simultanées",
+          "aiEditing": "Modification d’images par IA non incluse"
+        },
+        "premium": {
+          "title": "Premium",
+          "price": "10 € / mois",
+          "listings": "Annonces actives illimitées",
+          "aiEditing": "Modification d’images par IA incluse"
+        }
       }
     },
     "addAgent": {
@@ -2877,7 +2905,8 @@
         "manageShort": "Gérer",
         "manage": "Gérer l’annonce « {{title}} »",
         "manageUnavailable": "Gérer : bientôt disponible pour les annonces de {{name}}",
-        "view": "Voir le bien « {{title}} »"
+        "view": "Voir le bien « {{title}} »",
+        "manageSoldUnavailable": "Un bien vendu ne peut pas être modifié tant que la vente n’est pas annulée."
       },
       "pagination": {
         "label": "Pagination des annonces",
@@ -2906,6 +2935,42 @@
       "errors": {
         "load": "Impossible de charger les annonces. Réessayez.",
         "network": "Connexion au serveur impossible. Réessayez."
+      },
+      "reassign": {
+        "trigger": "Changer",
+        "triggerLabel": "Changer l’agent responsable de « {{title}} »",
+        "title": "Changer l’agent responsable",
+        "description": "Choisissez le nouvel agent responsable de l’annonce « {{title}} » (actuellement gérée par {{agent}}).",
+        "selectLabel": "Agent responsable",
+        "appointmentsNote": "Les rendez-vous déjà pris ou en attente restent valides. Les nouvelles demandes et notifications iront au nouvel agent.",
+        "noActiveAgents": "Aucun agent actif n’est disponible dans votre agence.",
+        "cancel": "Annuler",
+        "confirm": "Confirmer la réattribution",
+        "submitting": "Réattribution…",
+        "success": "L’agent responsable de l’annonce a bien été modifié.",
+        "errors": {
+          "notInAgency": "L’agent sélectionné n’appartient pas à votre agence.",
+          "notActive": "L’agent sélectionné n’est pas encore actif.",
+          "notFound": "Cette annonce est introuvable dans votre agence.",
+          "generic": "Impossible de modifier l’agent responsable. Réessayez."
+        }
+      },
+      "cancelSale": {
+        "trigger": "Annuler la vente",
+        "triggerLabel": "Annuler la vente du bien « {{title}} »",
+        "title": "Annuler la vente",
+        "description": "Voulez-vous remettre le bien « {{title}} » en vente ?",
+        "consequenceAvailable": "Le bien repasse à l’état « À vendre » et redevient visible dans la recherche publique.",
+        "consequenceEditable": "Toutes ses données et photos sont conservées et l’annonce redevient modifiable.",
+        "consequenceHistory": "La vente précédente et son éventuel avis sont conservés dans l’historique.",
+        "cancel": "Retour",
+        "confirm": "Confirmer l’annulation",
+        "submitting": "Annulation…",
+        "success": "La vente a été annulée : le bien est de nouveau à vendre.",
+        "errors": {
+          "notSold": "Seul un bien actuellement vendu peut voir sa vente annulée.",
+          "generic": "Impossible d’annuler la vente. Réessayez."
+        }
       }
     },
     "appointments": {
@@ -2971,7 +3036,8 @@
         "refused": "Refusé",
         "cancelled": "Annulé",
         "past": "Passé",
-        "expired": "Expiré"
+        "expired": "Expiré",
+        "modified": "Modifié"
       },
       "actions": {
         "addAvailability": "+ Ajouter des disponibilités",
@@ -3068,6 +3134,44 @@
         "description": "La demande de {{client}} pour « {{property}} » passera à l’état « Refusé » et le créneau de disponibilité sera libéré. Cette action ne peut pas être annulée.",
         "confirm": "Refuser la demande",
         "cancel": "Garder la demande"
+      },
+      "availability": {
+        "title": "Mes disponibilités",
+        "subtitle": "Ajoutez des créneaux de visite sur vos annonces et gérez vos créneaux libres.",
+        "loadingListings": "Chargement de vos annonces…",
+        "noOwnListings": "Vous n’avez aucune annonce active éligible pour ajouter des disponibilités.",
+        "propertyLabel": "Annonce concernée",
+        "dateLabel": "Date",
+        "startTimeLabel": "Heure de début",
+        "durationLabel": "Durée",
+        "durationMinutes": "{{minutes}} min",
+        "slotPreview": "Créneau créé : {{start}} – {{end}}",
+        "submit": "Ajouter ce créneau",
+        "submitting": "Ajout…",
+        "created": "Le créneau de disponibilité a bien été ajouté.",
+        "deleted": "Le créneau libre a bien été supprimé.",
+        "slotsTitle": "Vos créneaux pour cette annonce",
+        "openFullCalendar": "Calendrier complet",
+        "loadingSlots": "Chargement des créneaux…",
+        "emptySlots": "Aucun créneau enregistré sur cette période.",
+        "deleteSlot": "Supprimer",
+        "deleteSlotLabel": "Supprimer le créneau libre du {{date}} ({{time}})",
+        "slotState": {
+          "free": "Libre",
+          "booked": "Pris",
+          "past": "Passé"
+        },
+        "errors": {
+          "overlap": "Ce créneau chevauche un créneau ou un rendez-vous déjà existant dans votre agenda.",
+          "inPast": "Impossible d’ajouter un créneau dans le passé.",
+          "invalidDuration": "La durée doit être comprise entre 15 et 120 minutes.",
+          "invalidTime": "L’horaire saisi est invalide.",
+          "propertyUnavailable": "Cette annonce ne permet pas l’ajout de créneaux actuellement.",
+          "slotBooked": "Un créneau déjà réservé ne peut pas être supprimé.",
+          "forbidden": "Vous ne pouvez gérer que les disponibilités de vos propres annonces.",
+          "loadListings": "Impossible de charger vos annonces.",
+          "generic": "Impossible de traiter la disponibilité. Réessayez."
+        }
       }
     },
     "dashboard": {
@@ -3728,6 +3832,7 @@
       "proRequests": "Demandes pro",
       "moderation": "Modération",
       "users": "Utilisateurs",
+      "allListings": "Toutes les annonces",
       "reportedListings": "Annonces signalées",
       "reportedReviews": "Avis signalés",
       "platform": "Gestion de la plateforme",
@@ -4359,6 +4464,68 @@
         "frenchRequired": "Le texte français est obligatoire.",
         "noDraft": "Aucun brouillon à publier."
       }
+    },
+    "allListings": {
+      "title": "Toutes les annonces",
+      "subtitle": "Recherchez et gérez l’ensemble des annonces de la plateforme, même sans signalement préalable.",
+      "filtersLabel": "Filtres de toutes les annonces",
+      "searchLabel": "Rechercher une annonce",
+      "searchPlaceholder": "Rechercher par titre, référence, commune ou agence...",
+      "stateFilterLabel": "Filtrer par état du bien",
+      "agencyFilterLabel": "Filtrer par agence",
+      "reportsFilterLabel": "Filtrer selon les signalements",
+      "allAgencies": "Toutes les agences",
+      "resetFilters": "Réinitialiser",
+      "loading": "Chargement des annonces…",
+      "tableLabel": "Tableau de toutes les annonces",
+      "untitled": "Annonce sans titre",
+      "noDate": "Non publiée",
+      "noReports": "Aucun",
+      "columns": {
+        "listing": "Annonce",
+        "agency": "Agence / Annonceur",
+        "state": "État",
+        "date": "Date",
+        "reports": "Signalements",
+        "actions": "Actions"
+      },
+      "states": {
+        "tous": "Tous les états",
+        "publiee": "Publiée",
+        "brouillon": "Brouillon",
+        "sous_option": "Sous option",
+        "vendu": "Vendu",
+        "loue": "Loué",
+        "archive": "Archivée",
+        "retiree": "Retirée"
+      },
+      "reportsFilter": {
+        "tous": "Signalées ou non",
+        "signalees": "Signalées uniquement",
+        "non_signalees": "Non signalées uniquement"
+      },
+      "actions": {
+        "delete": "Supprimer",
+        "deleteAria": "Supprimer l’annonce « {{title}} »"
+      },
+      "empty": {
+        "title": "Aucune annonce",
+        "description": "Aucune annonce n’est actuellement présente sur la plateforme.",
+        "searchTitle": "Aucun résultat",
+        "searchDescription": "Aucune annonce ne correspond à vos critères de recherche."
+      },
+      "deleteDialog": {
+        "title": "Supprimer définitivement l’annonce ?",
+        "description": "Vous êtes sur le point de supprimer l’annonce « {{title}} » ({{ref}}).",
+        "permanentWarning": "Cette suppression est définitive : l’annonce sera retirée immédiatement de la plateforme et l’annonceur en sera informé.",
+        "reasonLabel": "Motif de suppression (facultatif)",
+        "reasonPlaceholder": "Précisez la raison du retrait administratif...",
+        "confirm": "Supprimer définitivement",
+        "submitting": "Suppression…"
+      },
+      "notices": {
+        "deleted": "L’annonce « {{title}} » a été supprimée."
+      }
     }
   },
   "terms": {
@@ -4425,5 +4592,12 @@
     "actions": {
       "browse": "Rechercher un bien"
     }
+  },
+  "subscriptionLock": {
+    "ariaLabel": "Fonctionnalité réservée à l’abonnement Premium",
+    "popoverLabel": "Explication de la fonctionnalité verrouillée",
+    "explanation": "Cette fonctionnalité nécessite un abonnement Premium.",
+    "discoverPremium": "Découvrir Premium",
+    "askManager": "Demandez au gestionnaire de votre agence d’activer l’abonnement Premium."
   }
 }

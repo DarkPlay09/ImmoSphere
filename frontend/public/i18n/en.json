@@ -95,11 +95,7 @@
         "contemporain": "Contemporary"
       },
       "lockedLabel": "AI photo editing requires a Premium subscription",
-      "premiumRequired": "An active Premium subscription is required to use AI photo editing.",
-      "premiumLockedTitle": "Premium feature",
-      "premiumLockedManager": "Upgrade to the Premium plan (€10 / month) to edit photos with AI and publish unlimited listings.",
-      "premiumLockedAgent": "AI photo editing is reserved for agencies with a Premium plan. Contact your agency manager.",
-      "premiumLockedOwner": "Upgrade to the Premium plan (€10 / month) to edit your photos with AI and publish unlimited listings."
+      "premiumRequired": "An active Premium subscription is required to use AI photo editing."
     },
     "progress": {
       "label": "Publication steps",
@@ -1434,7 +1430,17 @@
       "dayLabel": "{{date}}: {{count}} appointments",
       "selectedDate": "Appointments on {{date}}",
       "more": "+{{count}} more",
-      "empty": "No appointments on this date."
+      "empty": "No appointments on this date.",
+      "legend": {
+        "title": "Legend:",
+        "ariaLabel": "Calendar status legend",
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "modified": "Modified",
+        "cancelled": "Cancelled",
+        "refused": "Refused",
+        "past": "Completed"
+      }
     },
     "reschedule": {
       "title": "Reschedule the viewing",
@@ -2635,7 +2641,7 @@
       "capacities": {
         "title": "Publishing capacity & active portfolio",
         "description": "An overview of how your agency account is being used.",
-        "note": "The listing limit depends on your agency’s plan; drafts also count when a listing is created."
+        "note": "Only active published listings count toward the limit (drafts, sold or rented properties and archived listings are excluded)."
       },
       "listings": {
         "label": "Active listings",
@@ -2644,9 +2650,12 @@
         "caption": "Listings published at the same time",
         "progressLabel": "Published listings compared with the plan limit",
         "usage": "{{count}} of the {{limit}} listings in your plan",
-        "full": "Limit reached: you cannot publish any new listing with this plan.",
-        "over": "Limit exceeded: your {{count}} published listings stay online, but your plan only allows {{limit}}. No new listing can be published until you are back under the limit or choose a larger plan.",
-        "unlimited": "Unlimited published listings (Premium plan)"
+        "full": "Limit reached: publishing new listings is blocked. Upgrade to Premium to publish without limits.",
+        "over": "Limit exceeded: your {{count}} published listings stay online, but publishing new listings is blocked (free limit: {{limit}}). Upgrade to Premium to publish without limits.",
+        "unlimited": "Unlimited published listings (Premium plan)",
+        "activeWithLimit": "Active listings: {{count}} of {{limit}}",
+        "activeUnlimited": "Active listings: {{count}} (unlimited)",
+        "upgradeCta": "Upgrade to Premium"
       },
       "team": {
         "label": "Team",
@@ -2729,6 +2738,25 @@
         "aiIncluded": "AI image editing included",
         "aiLocked": "AI image editing reserved for Premium",
         "virtualTourFree": "360° virtual tours free for everyone"
+      },
+      "comparison": {
+        "title": "Comparison: Free vs Premium",
+        "description": "Compare the real differences between free usage and the Premium plan at a glance.",
+        "currentBadge": "Current",
+        "upgradeAction": "Upgrade to Premium",
+        "virtualTour360": "360° virtual tours free for everyone",
+        "free": {
+          "title": "No subscription",
+          "price": "Free",
+          "listings": "Up to {{limit}} active listings at the same time",
+          "aiEditing": "AI image editing not included"
+        },
+        "premium": {
+          "title": "Premium",
+          "price": "€10 / month",
+          "listings": "Unlimited active listings",
+          "aiEditing": "AI image editing included"
+        }
       }
     },
     "addAgent": {
@@ -2873,7 +2901,8 @@
         "manageShort": "Manage",
         "manage": "Manage the listing “{{title}}”",
         "manageUnavailable": "Manage: coming soon for listings by {{name}}",
-        "view": "View the property “{{title}}”"
+        "view": "View the property “{{title}}”",
+        "manageSoldUnavailable": "A sold property cannot be edited until the sale is cancelled."
       },
       "pagination": {
         "label": "Listings pagination",
@@ -2902,6 +2931,42 @@
       "errors": {
         "load": "Unable to load the listings. Please try again.",
         "network": "Unable to reach the server. Please try again."
+      },
+      "reassign": {
+        "trigger": "Change",
+        "triggerLabel": "Change the assigned agent for “{{title}}”",
+        "title": "Change assigned agent",
+        "description": "Choose the new assigned agent for the listing “{{title}}” (currently handled by {{agent}}).",
+        "selectLabel": "Assigned agent",
+        "appointmentsNote": "Existing and pending appointments remain valid. New visit requests and notifications will go to the new agent.",
+        "noActiveAgents": "No active agent is available in your agency.",
+        "cancel": "Cancel",
+        "confirm": "Confirm reassignment",
+        "submitting": "Reassigning…",
+        "success": "The listing's assigned agent has been updated.",
+        "errors": {
+          "notInAgency": "The selected agent does not belong to your agency.",
+          "notActive": "The selected agent is not active yet.",
+          "notFound": "This listing could not be found in your agency.",
+          "generic": "Unable to change the assigned agent. Please try again."
+        }
+      },
+      "cancelSale": {
+        "trigger": "Cancel sale",
+        "triggerLabel": "Cancel the sale of “{{title}}”",
+        "title": "Cancel sale",
+        "description": "Do you want to put the property “{{title}}” back on the market?",
+        "consequenceAvailable": "The property returns to “For sale” status and becomes visible again in public search.",
+        "consequenceEditable": "All its details and photos are kept and the listing becomes editable again.",
+        "consequenceHistory": "The previous sale and any associated review remain in history.",
+        "cancel": "Back",
+        "confirm": "Confirm cancellation",
+        "submitting": "Cancelling…",
+        "success": "The sale has been cancelled: the property is available again.",
+        "errors": {
+          "notSold": "Only a property currently marked as sold can have its sale cancelled.",
+          "generic": "Unable to cancel the sale. Please try again."
+        }
       }
     },
     "appointments": {
@@ -2967,7 +3032,8 @@
         "refused": "Refused",
         "cancelled": "Cancelled",
         "past": "Past",
-        "expired": "Expired"
+        "expired": "Expired",
+        "modified": "Modified"
       },
       "actions": {
         "addAvailability": "+ Add availability",
@@ -3064,6 +3130,44 @@
         "description": "The request from {{client}} for \"{{property}}\" will move to \"Refused\" status and the availability slot will be released. This action cannot be undone.",
         "confirm": "Refuse request",
         "cancel": "Keep request"
+      },
+      "availability": {
+        "title": "My availabilities",
+        "subtitle": "Add visit slots on your listings and manage your free slots.",
+        "loadingListings": "Loading your listings…",
+        "noOwnListings": "You have no eligible active listing to add availabilities to.",
+        "propertyLabel": "Listing",
+        "dateLabel": "Date",
+        "startTimeLabel": "Start time",
+        "durationLabel": "Duration",
+        "durationMinutes": "{{minutes}} min",
+        "slotPreview": "Slot to create: {{start}} – {{end}}",
+        "submit": "Add slot",
+        "submitting": "Adding…",
+        "created": "The availability slot has been added.",
+        "deleted": "The free slot has been deleted.",
+        "slotsTitle": "Your slots for this listing",
+        "openFullCalendar": "Full calendar",
+        "loadingSlots": "Loading slots…",
+        "emptySlots": "No slot recorded for this period.",
+        "deleteSlot": "Delete",
+        "deleteSlotLabel": "Delete the free slot on {{date}} ({{time}})",
+        "slotState": {
+          "free": "Free",
+          "booked": "Booked",
+          "past": "Past"
+        },
+        "errors": {
+          "overlap": "This slot overlaps with an existing slot or appointment in your schedule.",
+          "inPast": "Cannot add a slot in the past.",
+          "invalidDuration": "Duration must be between 15 and 120 minutes.",
+          "invalidTime": "The selected time is invalid.",
+          "propertyUnavailable": "This listing cannot accept visit slots right now.",
+          "slotBooked": "A booked slot cannot be deleted.",
+          "forbidden": "You can only manage availabilities on your own listings.",
+          "loadListings": "Unable to load your listings.",
+          "generic": "Unable to process availability. Please try again."
+        }
       }
     },
     "dashboard": {
@@ -3724,6 +3828,7 @@
       "proRequests": "Pro requests",
       "moderation": "Moderation",
       "users": "Users",
+      "allListings": "All listings",
       "reportedListings": "Reported listings",
       "reportedReviews": "Reported reviews",
       "platform": "Platform management",
@@ -4355,6 +4460,68 @@
         "frenchRequired": "The French text is required.",
         "noDraft": "There is no draft to publish."
       }
+    },
+    "allListings": {
+      "title": "All listings",
+      "subtitle": "Search and manage all platform listings, even without any prior report.",
+      "filtersLabel": "All listings filters",
+      "searchLabel": "Search a listing",
+      "searchPlaceholder": "Search by title, reference, city or agency...",
+      "stateFilterLabel": "Filter by property status",
+      "agencyFilterLabel": "Filter by agency",
+      "reportsFilterLabel": "Filter by report status",
+      "allAgencies": "All agencies",
+      "resetFilters": "Reset",
+      "loading": "Loading listings…",
+      "tableLabel": "All listings table",
+      "untitled": "Untitled listing",
+      "noDate": "Unpublished",
+      "noReports": "None",
+      "columns": {
+        "listing": "Listing",
+        "agency": "Agency / Advertiser",
+        "state": "Status",
+        "date": "Date",
+        "reports": "Reports",
+        "actions": "Actions"
+      },
+      "states": {
+        "tous": "All statuses",
+        "publiee": "Published",
+        "brouillon": "Draft",
+        "sous_option": "Under option",
+        "vendu": "Sold",
+        "loue": "Rented",
+        "archive": "Archived",
+        "retiree": "Withdrawn"
+      },
+      "reportsFilter": {
+        "tous": "Reported or not",
+        "signalees": "Reported only",
+        "non_signalees": "Unreported only"
+      },
+      "actions": {
+        "delete": "Delete",
+        "deleteAria": "Delete listing “{{title}}”"
+      },
+      "empty": {
+        "title": "No listings",
+        "description": "There are currently no listings on the platform.",
+        "searchTitle": "No results",
+        "searchDescription": "No listings match your search criteria."
+      },
+      "deleteDialog": {
+        "title": "Permanently delete listing?",
+        "description": "You are about to delete the listing “{{title}}” ({{ref}}).",
+        "permanentWarning": "This deletion is permanent: the listing will be removed immediately from the platform and the advertiser will be notified.",
+        "reasonLabel": "Deletion reason (optional)",
+        "reasonPlaceholder": "Specify the reason for administrative removal...",
+        "confirm": "Delete permanently",
+        "submitting": "Deleting…"
+      },
+      "notices": {
+        "deleted": "The listing “{{title}}” has been deleted."
+      }
     }
   },
   "terms": {
@@ -4421,5 +4588,12 @@
     "actions": {
       "browse": "Find a property"
     }
+  },
+  "subscriptionLock": {
+    "ariaLabel": "Feature reserved for the Premium subscription",
+    "popoverLabel": "Locked feature explanation",
+    "explanation": "This feature requires a Premium subscription.",
+    "discoverPremium": "Discover Premium",
+    "askManager": "Ask your agency manager to activate the Premium subscription."
   }
 }

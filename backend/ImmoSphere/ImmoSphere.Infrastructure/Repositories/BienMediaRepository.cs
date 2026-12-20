@@ -20,7 +20,7 @@ public sealed class BienMediaRepository : IBienMediaRepository
 
     public async Task<Vue360Brouillon> AddVue360Async(string identityUserId, int bienId, string path, string label, string alternativeText, CancellationToken cancellationToken)
     {
-        if (!await OwnedEditableListings(identityUserId).AnyAsync(b => b.Id == bienId, cancellationToken)) throw new InvalidOperationException("L’annonce est introuvable.");
+        if (!await OwnedModifiableListings(identityUserId).AnyAsync(b => b.Id == bienId, cancellationToken)) throw new InvalidOperationException("L’annonce est introuvable.");
         int nextOrder = (await _context.Vues360.Where(v => v.BienId == bienId).Select(v => (int?)v.Ordre).MaxAsync(cancellationToken) ?? -1) + 1;
         var entity = new Vue360Entity { BienId = bienId, Chemin = path, Libelle = label, TexteAlternatif = alternativeText, Ordre = nextOrder };
         _context.Vues360.Add(entity);
@@ -71,7 +71,7 @@ public sealed class BienMediaRepository : IBienMediaRepository
 
     public async Task<(bool Found, string? PreviousPath)> ReplacePebAsync(string identityUserId, int bienId, string path, CancellationToken cancellationToken)
     {
-        BienEntity? bien = await OwnedEditableListings(identityUserId).SingleOrDefaultAsync(b => b.Id == bienId, cancellationToken);
+        BienEntity? bien = await OwnedModifiableListings(identityUserId).SingleOrDefaultAsync(b => b.Id == bienId, cancellationToken);
         if (bien is null) return (false, null);
         string? previous = bien.CheminPeb;
         bien.CheminPeb = path;
@@ -81,7 +81,7 @@ public sealed class BienMediaRepository : IBienMediaRepository
 
     public async Task<(bool Found, string? PreviousPath)> DeletePebAsync(string identityUserId, int bienId, CancellationToken cancellationToken)
     {
-        BienEntity? bien = await OwnedEditableListings(identityUserId).SingleOrDefaultAsync(b => b.Id == bienId, cancellationToken);
+        BienEntity? bien = await OwnedModifiableListings(identityUserId).SingleOrDefaultAsync(b => b.Id == bienId, cancellationToken);
         if (bien is null) return (false, null);
         string? previous = bien.CheminPeb;
         bien.CheminPeb = null;
@@ -109,7 +109,7 @@ public sealed class BienMediaRepository : IBienMediaRepository
         long size,
         CancellationToken cancellationToken)
     {
-        if (!await OwnedEditableListings(identityUserId).AnyAsync(b => b.Id == bienId, cancellationToken))
+        if (!await OwnedModifiableListings(identityUserId).AnyAsync(b => b.Id == bienId, cancellationToken))
             throw new InvalidOperationException("L’annonce est introuvable.");
         int nextOrder = (await _context.DocumentsAdditionnelsBiens
             .Where(document => document.BienId == bienId)
@@ -131,9 +131,9 @@ public sealed class BienMediaRepository : IBienMediaRepository
 
     public async Task<string?> DeleteDocumentAdditionnelAsync(string identityUserId, int bienId, int documentId, CancellationToken cancellationToken)
     {
-        var biensGerables = DroitsBienQuery.BiensGerables(_context, identityUserId).Select(b => b.Id);
+        var biensModifiables = OwnedModifiableListings(identityUserId).Select(b => b.Id);
         DocumentAdditionnelBienEntity? entity = await _context.DocumentsAdditionnelsBiens
-            .Where(document => document.BienId == bienId && biensGerables.Contains(document.BienId))
+            .Where(document => document.BienId == bienId && biensModifiables.Contains(document.BienId))
             .SingleOrDefaultAsync(document => document.Id == documentId, cancellationToken);
         if (entity is null) return null;
         string path = entity.Chemin;
@@ -152,10 +152,13 @@ public sealed class BienMediaRepository : IBienMediaRepository
     private IQueryable<BienEntity> OwnedEditableListings(string identityUserId) =>
         DroitsBienQuery.BiensGerables(_context, identityUserId);
 
+    private IQueryable<BienEntity> OwnedModifiableListings(string identityUserId) =>
+        DroitsBienQuery.BiensModifiables(_context, identityUserId);
+
     private IQueryable<Vue360Entity> OwnedVues(string identityUserId, int bienId)
     {
-        var biensGerables = DroitsBienQuery.BiensGerables(_context, identityUserId).Select(b => b.Id);
-        return _context.Vues360.Where(v => v.BienId == bienId && biensGerables.Contains(bienId));
+        var biensModifiables = OwnedModifiableListings(identityUserId).Select(b => b.Id);
+        return _context.Vues360.Where(v => v.BienId == bienId && biensModifiables.Contains(bienId));
     }
     private async Task NormalizeOrderAsync(int bienId, CancellationToken cancellationToken)
     {

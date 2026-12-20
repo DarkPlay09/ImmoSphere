@@ -90,6 +90,51 @@ public sealed class GestionAnnoncesAgenceControllerTest
         Assert.IsFalse(annonce.GetProperty("isOwnListing").GetBoolean());
     }
 
+    [TestMethod]
+    public async Task ReattribuerAgentShouldMapSuccessAndErrorCodes()
+    {
+        var controller = CreateController(UserId);
+        Assert.IsInstanceOfType<NoContentResult>(
+            await controller.ReattribuerAgent(10, new ReattribuerAgentAnnonceRequestDto(11), CancellationToken.None));
+
+        _service.StatutReattribution = StatutReattributionAnnonceAgence.AnnonceIntrouvable;
+        AssertError<NotFoundObjectResult>(
+            await controller.ReattribuerAgent(10, new ReattribuerAgentAnnonceRequestDto(11), CancellationToken.None),
+            ApiErrorCodes.BienNotFound);
+
+        _service.StatutReattribution = StatutReattributionAnnonceAgence.AgentHorsAgence;
+        AssertError<BadRequestObjectResult>(
+            await controller.ReattribuerAgent(10, new ReattribuerAgentAnnonceRequestDto(99), CancellationToken.None),
+            ApiErrorCodes.AgentNotInAgency);
+
+        _service.StatutReattribution = StatutReattributionAnnonceAgence.AgentInactif;
+        AssertError<ConflictObjectResult>(
+            await controller.ReattribuerAgent(10, new ReattribuerAgentAnnonceRequestDto(12), CancellationToken.None),
+            ApiErrorCodes.AgentNotActive);
+    }
+
+    [TestMethod]
+    public async Task AnnulerVenteShouldMapSuccessNotSoldAndForbidden()
+    {
+        var controller = CreateController(UserId);
+        Assert.IsInstanceOfType<NoContentResult>(await controller.AnnulerVente(10, CancellationToken.None));
+
+        _service.StatutAnnulation = StatutAnnulationVenteAgence.BienNonVendu;
+        AssertError<ConflictObjectResult>(
+            await controller.AnnulerVente(10, CancellationToken.None),
+            ApiErrorCodes.BienSoldOnly);
+
+        _service.StatutAnnulation = StatutAnnulationVenteAgence.AnnonceIntrouvable;
+        AssertError<NotFoundObjectResult>(
+            await controller.AnnulerVente(10, CancellationToken.None),
+            ApiErrorCodes.BienNotFound);
+
+        _service.Erreur = new AgenceManagerRequiredException();
+        var forbidden = await controller.AnnulerVente(10, CancellationToken.None);
+        Assert.IsInstanceOfType<ObjectResult>(forbidden);
+        Assert.AreEqual(StatusCodes.Status403Forbidden, ((ObjectResult)forbidden).StatusCode);
+    }
+
     private static void AssertError<TResult>(IActionResult result, string code)
         where TResult : ObjectResult
     {
@@ -138,5 +183,20 @@ public sealed class GestionAnnoncesAgenceControllerTest
                 [annonce], 13, 2, 6, new CompteursAnnoncesAgence(13, 4, 3, 2, 1), new IndicateursAnnoncesAgence(4, 1, 3, 1));
             return Erreur is null ? Task.FromResult(page) : Task.FromException<PageAnnoncesAgence>(Erreur);
         }
+
+        public StatutReattributionAnnonceAgence StatutReattribution { get; set; } = StatutReattributionAnnonceAgence.Reattribuee;
+        public StatutAnnulationVenteAgence StatutAnnulation { get; set; } = StatutAnnulationVenteAgence.Annulee;
+
+        public Task<StatutReattributionAnnonceAgence> ReattribuerAgentAsync(
+            string identityUserId, int bienId, int nouvelAgentId, CancellationToken cancellationToken) =>
+            Erreur is null
+                ? Task.FromResult(StatutReattribution)
+                : Task.FromException<StatutReattributionAnnonceAgence>(Erreur);
+
+        public Task<StatutAnnulationVenteAgence> AnnulerVenteAsync(
+            string identityUserId, int bienId, CancellationToken cancellationToken) =>
+            Erreur is null
+                ? Task.FromResult(StatutAnnulation)
+                : Task.FromException<StatutAnnulationVenteAgence>(Erreur);
     }
 }

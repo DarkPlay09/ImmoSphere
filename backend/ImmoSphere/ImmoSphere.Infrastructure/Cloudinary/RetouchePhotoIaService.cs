@@ -4,6 +4,7 @@ using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Services.Interfaces;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
+using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
@@ -30,10 +31,11 @@ public sealed class RetouchePhotoIaService(
     public async Task<SuiviRetouchePhotoIa> StartAsync(
         string identity, int bienId, int photoId, string prompt, CancellationToken cancellationToken)
     {
+        var biensModifiables = DroitsBienQuery.BiensModifiables(db, identity).Select(b => b.Id);
         bool sourceExiste = await db.Images.AsNoTracking().AnyAsync(photo => photo.Id == photoId
             && photo.BienId == bienId && photo.Bien != null
             && photo.Bien.StatutPublication == StatutAnnonce.Brouillon
-            && photo.Bien.Annonceur.IdentityUserId == identity, cancellationToken);
+            && biensModifiables.Contains(bienId), cancellationToken);
         if (!sourceExiste)
         {
             throw Introuvable();
@@ -182,9 +184,10 @@ public sealed class RetouchePhotoIaService(
         RetouchePhotoIaEntity retouche;
         if (local && !await db.RetouchesPhotoIa.AnyAsync(r => r.Id == id, cancellationToken))
         {
+            var biensModifiables = DroitsBienQuery.BiensModifiables(db, identity).Select(b => b.Id);
             var source = await db.Images.SingleOrDefaultAsync(i => i.Id == photoId && i.BienId == bienId
                 && i.Bien != null && i.Bien.StatutPublication == StatutAnnonce.Brouillon
-                && i.Bien.Annonceur.IdentityUserId == identity, cancellationToken) ?? throw Introuvable();
+                && biensModifiables.Contains(bienId), cancellationToken) ?? throw Introuvable();
             retouche = new() { Id = id, PhotoSource = source, CreeLeUtc = clock.GetUtcNow() };
             db.RetouchesPhotoIa.Add(retouche);
         }
@@ -247,11 +250,12 @@ public sealed class RetouchePhotoIaService(
         string identity, int bienId, int photoId, Guid id, CancellationToken cancellationToken,
         bool tracked = false)
     {
+        var biensModifiables = DroitsBienQuery.BiensModifiables(db, identity).Select(b => b.Id);
         var query = db.RetouchesPhotoIa.Include(r => r.PhotoSource).Include(r => r.PhotoAcceptee)
             .Where(r => r.Id == id && r.PhotoSourceId == photoId && r.PhotoSource != null
                 && r.PhotoSource.BienId == bienId && r.PhotoSource.Bien != null
                 && r.PhotoSource.Bien.StatutPublication == StatutAnnonce.Brouillon
-                && r.PhotoSource.Bien.Annonceur.IdentityUserId == identity);
+                && biensModifiables.Contains(bienId));
         return await (tracked ? query : query.AsNoTracking()).SingleOrDefaultAsync(cancellationToken)
             ?? throw Introuvable();
     }

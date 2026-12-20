@@ -95,11 +95,7 @@
         "contemporain": "Hedendaags"
       },
       "lockedLabel": "AI-fotobewerking is voorbehouden aan het Premium-abonnement",
-      "premiumRequired": "Een actief Premium-abonnement is vereist om AI-fotobewerking te gebruiken.",
-      "premiumLockedTitle": "Functie voorbehouden aan Premium",
-      "premiumLockedManager": "Schakel over naar de Premium-formule (€ 10 / maand) om foto’s met AI te bewerken en onbeperkt advertenties te publiceren.",
-      "premiumLockedAgent": "AI-fotobewerking is voorbehouden aan makelaarskantoren met een Premium-abonnement. Neem contact op met de beheerder van uw kantoor.",
-      "premiumLockedOwner": "Schakel over naar de Premium-formule (€ 10 / maand) om uw foto’s met AI te bewerken en onbeperkt advertenties te publiceren."
+      "premiumRequired": "Een actief Premium-abonnement is vereist om AI-fotobewerking te gebruiken."
     },
     "progress": {
       "label": "Publicatiestappen",
@@ -1435,7 +1431,17 @@
       "dayLabel": "{{date}}: {{count}} afspraken",
       "selectedDate": "Afspraken op {{date}}",
       "more": "+{{count}} meer",
-      "empty": "Geen afspraken op deze datum."
+      "empty": "Geen afspraken op deze datum.",
+      "legend": {
+        "title": "Legende:",
+        "ariaLabel": "Legende van de kalenderstatussen",
+        "pending": "In afwachting",
+        "confirmed": "Bevestigd",
+        "modified": "Gewijzigd",
+        "cancelled": "Geannuleerd",
+        "refused": "Geweigerd",
+        "past": "Afgerond"
+      }
     },
     "reschedule": {
       "title": "Bezichtiging verplaatsen",
@@ -2636,7 +2642,7 @@
       "capacities": {
         "title": "Publicatiecapaciteit & actieve portefeuille",
         "description": "Overzicht van het gebruik van uw kantooraccount.",
-        "note": "De limiet van zoekertjes hangt af van de formule van uw kantoor; ontwerpen tellen ook mee bij het aanmaken van een zoekertje."
+        "note": "Alleen actieve gepubliceerde advertenties tellen mee voor de limiet (concepten, verkochte of verhuurde panden en gearchiveerde advertenties zijn uitgesloten)."
       },
       "listings": {
         "label": "Actieve verspreiding",
@@ -2645,9 +2651,12 @@
         "caption": "Gelijktijdig gepubliceerde zoekertjes",
         "progressLabel": "Gepubliceerde zoekertjes ten opzichte van de limiet van de formule",
         "usage": "{{count}} van de {{limit}} zoekertjes van uw formule",
-        "full": "Limiet bereikt: met deze formule kunt u geen nieuwe advertentie meer publiceren.",
-        "over": "Limiet overschreden: uw {{count}} gepubliceerde advertenties blijven online, maar uw formule staat er slechts {{limit}} toe. Er kan geen nieuwe advertentie worden gepubliceerd zolang u niet onder de limiet zit of geen grotere formule kiest.",
-        "unlimited": "Onbeperkt aantal gepubliceerde advertenties (Premium-formule)"
+        "full": "Limiet bereikt: het publiceren van nieuwe advertenties is geblokkeerd. Stap over op Premium om onbeperkt te publiceren.",
+        "over": "Limiet overschreden: uw {{count}} gepubliceerde advertenties blijven online, maar het publiceren van nieuwe advertenties is geblokkeerd (gratis limiet: {{limit}}). Stap over op Premium om onbeperkt te publiceren.",
+        "unlimited": "Onbeperkt aantal gepubliceerde advertenties (Premium-formule)",
+        "activeWithLimit": "Actieve advertenties: {{count}} van {{limit}}",
+        "activeUnlimited": "Actieve advertenties: {{count}} (onbeperkt)",
+        "upgradeCta": "Overstappen op Premium"
       },
       "team": {
         "label": "Team",
@@ -2730,6 +2739,25 @@
         "aiIncluded": "AI-beeldbewerking inbegrepen",
         "aiLocked": "AI-beeldbewerking voorbehouden aan Premium",
         "virtualTourFree": "360°-virtuele bezoeken gratis voor iedereen"
+      },
+      "comparison": {
+        "title": "Vergelijking: Zonder abonnement vs. Premium",
+        "description": "Bekijk in één oogopslag de echte verschillen tussen gratis gebruik en de Premium-formule.",
+        "currentBadge": "Huidig",
+        "upgradeAction": "Overstappen op Premium",
+        "virtualTour360": "360°-virtuele bezoeken gratis voor iedereen",
+        "free": {
+          "title": "Zonder abonnement",
+          "price": "Gratis",
+          "listings": "Tot {{limit}} actieve advertenties tegelijk",
+          "aiEditing": "AI-beeldbewerking niet inbegrepen"
+        },
+        "premium": {
+          "title": "Premium",
+          "price": "€ 10 / maand",
+          "listings": "Onbeperkt aantal actieve advertenties",
+          "aiEditing": "AI-beeldbewerking inbegrepen"
+        }
       }
     },
     "addAgent": {
@@ -2874,7 +2902,8 @@
         "manageShort": "Beheren",
         "manage": "Advertentie „{{title}}” beheren",
         "manageUnavailable": "Beheren: binnenkort beschikbaar voor advertenties van {{name}}",
-        "view": "Pand „{{title}}” bekijken"
+        "view": "Pand „{{title}}” bekijken",
+        "manageSoldUnavailable": "Een verkocht pand kan niet worden bewerkt zolang de verkoop niet is geannuleerd."
       },
       "pagination": {
         "label": "Paginering van de advertenties",
@@ -2903,6 +2932,42 @@
       "errors": {
         "load": "De advertenties konden niet worden geladen. Probeer opnieuw.",
         "network": "Geen verbinding met de server. Probeer opnieuw."
+      },
+      "reassign": {
+        "trigger": "Wijzigen",
+        "triggerLabel": "Verantwoordelijke makelaar voor „{{title}}” wijzigen",
+        "title": "Verantwoordelijke makelaar wijzigen",
+        "description": "Kies de nieuwe verantwoordelijke makelaar voor de advertentie „{{title}}” (momenteel beheerd door {{agent}}).",
+        "selectLabel": "Verantwoordelijke makelaar",
+        "appointmentsNote": "Bestaande en openstaande afspraken blijven geldig. Nieuwe bezoekaanvragen en meldingen gaan naar de nieuwe makelaar.",
+        "noActiveAgents": "Er is geen actieve makelaar beschikbaar in uw kantoor.",
+        "cancel": "Annuleren",
+        "confirm": "Toewijzing bevestigen",
+        "submitting": "Bezig met toewijzen…",
+        "success": "De verantwoordelijke makelaar van de advertentie is gewijzigd.",
+        "errors": {
+          "notInAgency": "De gekozen makelaar behoort niet tot uw kantoor.",
+          "notActive": "De gekozen makelaar is nog niet actief.",
+          "notFound": "Deze advertentie is niet gevonden in uw kantoor.",
+          "generic": "Kan de verantwoordelijke makelaar niet wijzigen. Probeer opnieuw."
+        }
+      },
+      "cancelSale": {
+        "trigger": "Verkoop annuleren",
+        "triggerLabel": "Verkoop van het pand „{{title}}” annuleren",
+        "title": "Verkoop annuleren",
+        "description": "Wilt u het pand „{{title}}” opnieuw te koop aanbieden?",
+        "consequenceAvailable": "Het pand krijgt opnieuw de status ‘Te koop’ en wordt weer zichtbaar in de openbare zoekopdracht.",
+        "consequenceEditable": "Alle gegevens en foto’s blijven behouden en de advertentie kan opnieuw worden bewerkt.",
+        "consequenceHistory": "De vorige verkoop en een eventuele beoordeling blijven bewaard in de geschiedenis.",
+        "cancel": "Terug",
+        "confirm": "Annulering bevestigen",
+        "submitting": "Bezig met annuleren…",
+        "success": "De verkoop is geannuleerd: het pand staat opnieuw te koop.",
+        "errors": {
+          "notSold": "Alleen voor een pand dat momenteel verkocht is, kan de verkoop worden geannuleerd.",
+          "generic": "Kan de verkoop niet annuleren. Probeer opnieuw."
+        }
       }
     },
     "appointments": {
@@ -2968,7 +3033,8 @@
         "refused": "Geweigerd",
         "cancelled": "Geannuleerd",
         "past": "Voorbij",
-        "expired": "Verlopen"
+        "expired": "Verlopen",
+        "modified": "Gewijzigd"
       },
       "actions": {
         "addAvailability": "+ Beschikbaarheden toevoegen",
@@ -3065,6 +3131,44 @@
         "description": "De aanvraag van {{client}} voor \"{{property}}\" krijgt de status \"Geweigerd\" en het tijdslot komt opnieuw vrij. Deze actie kan niet ongedaan worden gemaakt.",
         "confirm": "Aanvraag weigeren",
         "cancel": "Aanvraag behouden"
+      },
+      "availability": {
+        "title": "Mijn beschikbaarheden",
+        "subtitle": "Voeg bezoektijdsloten toe aan uw advertenties en beheer uw vrije tijdsloten.",
+        "loadingListings": "Uw advertenties worden geladen…",
+        "noOwnListings": "U hebt geen actieve advertentie waarvoor beschikbaarheden kunnen worden toegevoegd.",
+        "propertyLabel": "Advertentie",
+        "dateLabel": "Datum",
+        "startTimeLabel": "Startuur",
+        "durationLabel": "Duur",
+        "durationMinutes": "{{minutes}} min",
+        "slotPreview": "Tijdslot: {{start}} – {{end}}",
+        "submit": "Tijdslot toevoegen",
+        "submitting": "Bezig met toevoegen…",
+        "created": "Het beschikbaarheidstijdslot is toegevoegd.",
+        "deleted": "Het vrije tijdslot is verwijderd.",
+        "slotsTitle": "Uw tijdsloten voor deze advertentie",
+        "openFullCalendar": "Volledige kalender",
+        "loadingSlots": "Tijdsloten worden geladen…",
+        "emptySlots": "Geen tijdsloten gevonden in deze periode.",
+        "deleteSlot": "Verwijderen",
+        "deleteSlotLabel": "Vrij tijdslot op {{date}} ({{time}}) verwijderen",
+        "slotState": {
+          "free": "Vrij",
+          "booked": "Geboekt",
+          "past": "Voorbij"
+        },
+        "errors": {
+          "overlap": "Dit tijdslot overlapt met een bestaand tijdslot of een afspraak in uw agenda.",
+          "inPast": "Een tijdslot in het verleden kan niet worden toegevoegd.",
+          "invalidDuration": "De duur moet tussen 15 en 120 minuten liggen.",
+          "invalidTime": "Het opgegeven uur is ongeldig.",
+          "propertyUnavailable": "Voor deze advertentie kunnen momenteel geen tijdsloten worden toegevoegd.",
+          "slotBooked": "Een geboekt tijdslot kan niet worden verwijderd.",
+          "forbidden": "U kunt alleen beschikbaarheden beheren voor uw eigen advertenties.",
+          "loadListings": "Kan uw advertenties niet laden.",
+          "generic": "Kan de beschikbaarheid niet verwerken. Probeer opnieuw."
+        }
       }
     },
     "dashboard": {
@@ -3725,6 +3829,7 @@
       "proRequests": "Pro-aanvragen",
       "moderation": "Moderatie",
       "users": "Gebruikers",
+      "allListings": "Alle advertenties",
       "reportedListings": "Gemelde advertenties",
       "reportedReviews": "Gemelde beoordelingen",
       "platform": "Platformbeheer",
@@ -4356,6 +4461,68 @@
         "frenchRequired": "De Franse tekst is verplicht.",
         "noDraft": "Geen ontwerp om te publiceren."
       }
+    },
+    "allListings": {
+      "title": "Alle advertenties",
+      "subtitle": "Zoek en beheer alle advertenties op het platform, ook zonder voorafgaande melding.",
+      "filtersLabel": "Filters voor alle advertenties",
+      "searchLabel": "Een advertentie zoeken",
+      "searchPlaceholder": "Zoek op titel, referentie, gemeente of kantoor...",
+      "stateFilterLabel": "Filteren op status van het pand",
+      "agencyFilterLabel": "Filteren op kantoor",
+      "reportsFilterLabel": "Filteren op meldingen",
+      "allAgencies": "Alle kantoren",
+      "resetFilters": "Resetten",
+      "loading": "Advertenties laden…",
+      "tableLabel": "Tabel van alle advertenties",
+      "untitled": "Advertentie zonder titel",
+      "noDate": "Niet gepubliceerd",
+      "noReports": "Geen",
+      "columns": {
+        "listing": "Advertentie",
+        "agency": "Kantoor / Adverteerder",
+        "state": "Status",
+        "date": "Datum",
+        "reports": "Meldingen",
+        "actions": "Acties"
+      },
+      "states": {
+        "tous": "Alle statussen",
+        "publiee": "Gepubliceerd",
+        "brouillon": "Concept",
+        "sous_option": "In optie",
+        "vendu": "Verkocht",
+        "loue": "Verhuurd",
+        "archive": "Gearchiveerd",
+        "retiree": "Ingetrokken"
+      },
+      "reportsFilter": {
+        "tous": "Gemeld of niet",
+        "signalees": "Alleen gemelde",
+        "non_signalees": "Alleen niet-gemelde"
+      },
+      "actions": {
+        "delete": "Verwijderen",
+        "deleteAria": "Advertentie ‘{{title}}’ verwijderen"
+      },
+      "empty": {
+        "title": "Geen advertenties",
+        "description": "Er zijn momenteel geen advertenties op het platform.",
+        "searchTitle": "Geen resultaten",
+        "searchDescription": "Geen enkele advertentie komt overeen met uw zoekcriteria."
+      },
+      "deleteDialog": {
+        "title": "Advertentie definitief verwijderen?",
+        "description": "U staat op het punt de advertentie ‘{{title}}’ ({{ref}}) te verwijderen.",
+        "permanentWarning": "Deze verwijdering is definitief: de advertentie wordt onmiddellijk van het platform verwijderd en de adverteerder wordt op de hoogte gebracht.",
+        "reasonLabel": "Reden van verwijdering (optioneel)",
+        "reasonPlaceholder": "Geef de reden van de administratieve verwijdering op...",
+        "confirm": "Definitief verwijderen",
+        "submitting": "Verwijderen…"
+      },
+      "notices": {
+        "deleted": "De advertentie ‘{{title}}’ is verwijderd."
+      }
     }
   },
   "terms": {
@@ -4422,5 +4589,12 @@
     "actions": {
       "browse": "Een pand zoeken"
     }
+  },
+  "subscriptionLock": {
+    "ariaLabel": "Functie voorbehouden aan het Premium-abonnement",
+    "popoverLabel": "Uitleg over de vergrendelde functie",
+    "explanation": "Deze functie vereist een Premium-abonnement.",
+    "discoverPremium": "Ontdek Premium",
+    "askManager": "Vraag de beheerder van uw kantoor om het Premium-abonnement te activeren."
   }
 }

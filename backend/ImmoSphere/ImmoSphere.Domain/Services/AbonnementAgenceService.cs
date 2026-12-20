@@ -86,7 +86,8 @@ public sealed class AbonnementAgenceService : IAbonnementAgenceService
             souscription,
             RegleAbonnementAgence.LimiteAnnonces(_configuration, formuleActive),
             capacites,
-            RegleAbonnementAgence.Fonctionnalites(_configuration, formuleActive));
+            RegleAbonnementAgence.Fonctionnalites(_configuration, formuleActive),
+            RegleAbonnementAgence.LimiteAnnonces(_configuration, null)!.Value);
     }
 
     private DateOnly AujourdHui() => DateOnly.FromDateTime(_timeProvider.GetUtcNow().UtcDateTime);

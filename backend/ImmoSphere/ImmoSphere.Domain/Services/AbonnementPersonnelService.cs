@@ -176,7 +176,8 @@ public sealed class AbonnementPersonnelService : IAbonnementPersonnelService
             souscription,
             RegleAbonnementAgence.LimiteAnnoncesCompte(_configuration, estMembreAgence: false, formuleActive),
             annoncesPubliees,
-            RegleAbonnementAgence.Fonctionnalites(_configuration, formuleActive));
+            RegleAbonnementAgence.Fonctionnalites(_configuration, formuleActive),
+            RegleAbonnementAgence.LimiteAnnoncesCompte(_configuration, estMembreAgence: false, null)!.Value);
     }
 
     private async Task PayerAsync(

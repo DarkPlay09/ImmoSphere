@@ -19,14 +19,17 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { catchError, concatMap, finalize, forkJoin, from, of, switchMap, toArray } from 'rxjs';
 
 import { AccountSubscriptionStatus } from '../../../agency-management/models/agency-subscription.model';
 import { PersonalSubscriptionService } from '../../../profile/data-access/personal-subscription.service';
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
-import { aiLockGuidanceForRole } from '../../data-access/advertisement-quota';
+import {
+  PremiumFeatureLockComponent,
+  resolvePremiumLockRole,
+} from '../../../../shared/subscription/components/premium-feature-lock/premium-feature-lock.component';
 import { PhotoEditorComponent } from '../../components/photo-editor/photo-editor.component';
 import { PropertyVirtualTourComponent } from '../../../../shared/properties/components/property-virtual-tour/property-virtual-tour.component';
 import {
@@ -47,9 +50,9 @@ const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
   standalone: true,
   imports: [
     ReactiveFormsModule,
-    RouterLink,
     TranslatePipe,
     PhotoEditorComponent,
+    PremiumFeatureLockComponent,
     PropertyVirtualTourComponent,
   ],
   templateUrl: './presentation.component.html',
@@ -108,18 +111,8 @@ export class PresentationComponent implements OnInit {
   readonly canEditPhotos = computed(() => this.draft()?.statutPublication === 'Brouillon');
   /** Vrai si le compte dispose d'un abonnement Premium actif autorisant la retouche IA (A4). */
   readonly aiPhotoEditingAllowed = signal(false);
-  readonly aiLockBannerVisible = signal(false);
   private readonly subscriptionStatus = signal<AccountSubscriptionStatus | null>(null);
-  readonly aiLockGuidance = computed(() => {
-    const status = this.subscriptionStatus();
-    if (status?.isAgencyManager) {
-      return aiLockGuidanceForRole('Agent gestionnaire');
-    }
-    if (status?.isAgencyMember) {
-      return aiLockGuidanceForRole('Agent immobilier');
-    }
-    return aiLockGuidanceForRole('Client');
-  });
+  readonly lockRole = computed(() => resolvePremiumLockRole(this.subscriptionStatus()));
   readonly photoEditor = signal<{
     bienId: number;
     photo: PropertyDraftPhoto;
@@ -206,14 +199,9 @@ export class PresentationComponent implements OnInit {
   }
 
   openPhotoEditor(photo: PropertyDraftPhoto, trigger: HTMLButtonElement): void {
-    if (this.draftId === null || !this.canEditPhotos()) {
+    if (this.draftId === null || !this.canEditPhotos() || !this.aiPhotoEditingAllowed()) {
       return;
     }
-    if (!this.aiPhotoEditingAllowed()) {
-      this.aiLockBannerVisible.set(true);
-      return;
-    }
-    this.aiLockBannerVisible.set(false);
     this.photoEditor.set({ bienId: this.draftId, photo, trigger });
   }
 

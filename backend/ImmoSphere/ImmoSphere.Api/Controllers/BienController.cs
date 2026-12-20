@@ -633,6 +633,9 @@ public class BienController : ControllerBase
             StatutModificationBrouillonBien.Modifie or StatutModificationBrouillonBien.AdressePublieeModifiee => NoContent(),
             StatutModificationBrouillonBien.Introuvable => DraftNotFound(),
             StatutModificationBrouillonBien.Interdit => PropertyNotOwned(),
+            StatutModificationBrouillonBien.BienVendu => Conflict(new ApiError(
+                ApiErrorCodes.BienSoldNotEditable,
+                "Un bien vendu ne peut pas être modifié.")),
             StatutModificationBrouillonBien.TypeBienIntrouvable =>
                 ReferenceNotFound("property_type_not_found", "type de bien"),
             StatutModificationBrouillonBien.TypeTransactionIntrouvable =>

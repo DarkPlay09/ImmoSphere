@@ -87,7 +87,7 @@
 
           <div class="agency-dashboard__card">
             @if (listings().length > 0) {
-              <app-agency-dashboard-listings-table [listings]="listings()" />
+              <app-agency-dashboard-listings-table [listings]="listings()" [isManager]="isManager()" />
             } @else {
               <app-empty-state
                 titleKey="agencyManagement.dashboard.listings.empty.title"

@@ -16,7 +16,7 @@ export const AGENCY_APPOINTMENTS_PAGE_SIZE = 10;
 export const AGENCY_APPOINTMENTS_PENDING_LIMIT = 50;
 
 export interface AgencyAppointmentsQueryOverrides {
-  tab?: AgencyAppointmentTab;
+  tab?: AgencyAppointmentTab | null;
   page?: number;
   pageSize?: number;
 }
@@ -61,7 +61,7 @@ function toParams(
 ): HttpParams {
   const values: Record<string, string | number | null> = {
     q: filters.query.trim() || null,
-    statut: overrides?.tab ?? filters.tab,
+    statut: overrides && 'tab' in overrides ? (overrides.tab ?? null) : filters.tab,
     agent: filters.agentId,
     bien: filters.propertyId,
     periode: filters.period,

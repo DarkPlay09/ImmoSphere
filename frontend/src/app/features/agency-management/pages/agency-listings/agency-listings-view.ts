@@ -1,7 +1,7 @@
 import { COMMERCIAL_STATUS_KEYS, getCommercialStatusLabelKey } from '../../../../shared/properties/models/commercial-status.model';
 import { toLocale } from '../../../../shared/utils/format-rating';
 import { getMonogram } from '../../../../shared/utils/profile-initials';
-import { loadErrorKey as managementLoadErrorKey } from '../../forms/agency-api-errors';
+import { apiErrorCode, loadErrorKey as managementLoadErrorKey } from '../../forms/agency-api-errors';
 import {
   AGENCY_LISTING_TABS,
   AgencyListing,
@@ -18,6 +18,18 @@ export const LISTING_TAB_QUERY_PARAM = 'statut';
 
 /** Libellé du type de transaction « Location » dans le référentiel : son prix est mensuel, sans prix au m². */
 const RENTAL_TRANSACTION = 'location';
+
+/** État commercial d'un bien vendu (non modifiable tant que la vente n'est pas annulée). */
+export const SOLD_COMMERCIAL_STATUS = 'Vendu';
+
+export function isSoldListing(listing: AgencyListing): boolean {
+  return listing.commercialStatus === SOLD_COMMERCIAL_STATUS;
+}
+
+/** Le gestionnaire modifie toute annonce non vendue de son agence ; l'agent simple uniquement les siennes. */
+export function canManageListing(listing: AgencyListing, isManager: boolean): boolean {
+  return (isManager || listing.isOwnListing) && !isSoldListing(listing);
+}
 
 /** Étiquette affichée : clé de traduction et variante de style (BEM). */
 export interface ListingBadge {
@@ -139,6 +151,25 @@ export function emptyStateKeys(filters: AgencyListingsFilters): { title: string;
 /** Message d'un échec de chargement : code de l'espace de gestion traduit, sinon réseau ou serveur. */
 export function loadErrorKey(error: unknown): string {
   return managementLoadErrorKey(error, LISTINGS_KEYS);
+}
+
+/** Code traduit pour l'échec d'une action gestionnaire (réattribution, annulation de vente). */
+export function listingActionErrorKey(error: unknown, fallbackKey: string): string {
+  const code = apiErrorCode(error);
+  switch (code) {
+    case 'AGENCE_MANAGER_REQUIRED':
+      return 'agencyManagement.errors.AGENCE_MANAGER_REQUIRED';
+    case 'AGENT_NOT_IN_AGENCY':
+      return `${LISTINGS_KEYS}.reassign.errors.notInAgency`;
+    case 'AGENT_NOT_ACTIVE':
+      return `${LISTINGS_KEYS}.reassign.errors.notActive`;
+    case 'BIEN_NOT_FOUND':
+      return `${LISTINGS_KEYS}.reassign.errors.notFound`;
+    case 'BIEN_SOLD_ONLY':
+      return `${LISTINGS_KEYS}.cancelSale.errors.notSold`;
+    default:
+      return fallbackKey;
+  }
 }
 
 /** Onglet lu dans l'URL (`?statut=BROUILLON`, liens du tableau de bord), sinon `null` (« Toutes »). */

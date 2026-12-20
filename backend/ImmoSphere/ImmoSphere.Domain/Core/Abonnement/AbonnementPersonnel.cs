@@ -24,7 +24,8 @@ public sealed record AbonnementPersonnel(
     SouscriptionAgence? Souscription,
     int? LimiteAnnonces,
     int AnnoncesPubliees,
-    FonctionnalitesAbonnement Fonctionnalites);
+    FonctionnalitesAbonnement Fonctionnalites,
+    int LimiteGratuite = RegleAbonnementAgence.LimiteGratuiteParDefaut);
 
 /// <summary>Souscription personnelle à créer pour un propriétaire particulier.</summary>
 public sealed record NouvelleSouscriptionPersonnelle(

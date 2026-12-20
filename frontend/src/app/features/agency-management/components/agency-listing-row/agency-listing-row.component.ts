@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
@@ -8,19 +8,20 @@ import { AgencyListing } from '../../models/agency-listings.model';
 import {
   agentFullName,
   agentInitials,
+  canManageListing,
   commercialBadge,
   formatPrice,
   formatShortDate,
   isRental,
+  isSoldListing,
   listingLocation,
   pricePerSquareMeter,
   publicationBadge,
 } from '../../pages/agency-listings/agency-listings-view';
 
 /**
- * Ligne d'une annonce de l'agence (maquette 336:549). « Gérer » ouvre la modification d'une annonce du gestionnaire ;
- * pour l'annonce d'un autre agent, l'action reste visible mais inactive (les autorisations existantes
- * ne permettent qu'à l'annonceur de la modifier). « Voir le bien » ouvre la page publique d'une annonce publiée.
+ * Ligne d'une annonce de l'agence (maquette 336:549). Le gestionnaire modifie toute annonce non vendue
+ * de son agence ; l'agent simple uniquement ses propres annonces. « Voir le bien » ouvre la page publique.
  */
 @Component({
   selector: 'tr[app-agency-listing-row]',
@@ -34,10 +35,17 @@ export class AgencyListingRowComponent {
   private readonly translate = inject(TranslateService);
 
   readonly listing = input.required<AgencyListing>();
+  readonly isManager = input(false);
+  readonly canReassign = input(false);
+
+  readonly reassignRequested = output<AgencyListing>();
+  readonly cancelSaleRequested = output<AgencyListing>();
 
   readonly imageSrc = computed(() => resolveApiImageUrl(this.listing().imageUrl));
   readonly location = computed(() => listingLocation(this.listing()));
   readonly rental = computed(() => isRental(this.listing()));
+  readonly sold = computed(() => isSoldListing(this.listing()));
+  readonly canManage = computed(() => canManageListing(this.listing(), this.isManager()));
   readonly price = computed(() => {
     const price = this.listing().price;
     return price === null ? null : formatPrice(price, this.translate.currentLang());

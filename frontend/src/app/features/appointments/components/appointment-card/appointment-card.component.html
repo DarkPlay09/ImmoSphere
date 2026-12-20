@@ -21,10 +21,17 @@
   </div>
   <div class="appointment-card__content">
     <div class="appointment-card__status">
-      <app-status-badge
-        [labelKey]="statusLabelKey()"
-        [tone]="statusTone()"
-      />
+      @let visual = statusVisual();
+      <span
+        class="appointment-card__status-badge"
+        [attr.data-status]="visual.status"
+        [style.background-color]="visual.background"
+        [style.color]="visual.text"
+        [style.border-color]="visual.border"
+      >
+        <span aria-hidden="true">{{ visual.symbol }}</span>
+        <span>{{ statusLabelKey() | translate }}</span>
+      </span>
     </div>
     <h3 class="appointment-card__title">
       {{ item.titreBien || ('appointments.card.property' | translate) }}
