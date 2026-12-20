@@ -206,6 +206,15 @@ public class BienService : IBienService
             cancellationToken);
     }
 
+    public Task<bool> DeleteListingAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken)
+    {
+        ValidateIdentityAndBienId(identityUserId, bienId);
+        return _repository.DeleteListingAsync(identityUserId, bienId, cancellationToken);
+    }
+
     public Task<bool> DeleteDraftAsync(
         string identityUserId,
         int bienId,

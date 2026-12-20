@@ -499,6 +499,36 @@ public sealed class BienRepositoryTest
     }
 
     [TestMethod]
+    public async Task DeleteListingShouldDeleteOwnedPublishedListingAndPreserveRecordedSales()
+    {
+        await using var context = CreateContext();
+        await SeedDraftDependenciesAsync(context);
+        context.Biens.AddRange(
+            DraftEntity(11, 7, StatutAnnonce.Publiee),
+            DraftEntity(12, 7, StatutAnnonce.Publiee),
+            DraftEntity(13, 8, StatutAnnonce.Publiee));
+        context.Ventes.Add(new VenteEntity
+        {
+            BienId = 12,
+            AcheteurId = 8,
+            VendeurId = 7,
+            DateVente = DateTime.UtcNow
+        });
+        await context.SaveChangesAsync();
+        var repository = CreateRepository(context);
+
+        await Assert.ThrowsExactlyAsync<BienNonPossedeException>(() =>
+            repository.DeleteListingAsync("identity-owner", 13, CancellationToken.None));
+        await Assert.ThrowsExactlyAsync<BienAvecVenteException>(() =>
+            repository.DeleteListingAsync("identity-owner", 12, CancellationToken.None));
+        Assert.IsTrue(await repository.DeleteListingAsync("identity-owner", 11, CancellationToken.None));
+        Assert.IsFalse(await repository.DeleteListingAsync("identity-owner", 11, CancellationToken.None));
+
+        CollectionAssert.AreEquivalent(new[] { 12, 13 }, await context.Biens.Select(b => b.Id).ToArrayAsync());
+        Assert.IsTrue(await context.Ventes.AnyAsync(vente => vente.BienId == 12));
+    }
+
+    [TestMethod]
     public async Task SimpleAgentShouldBeForbiddenFromActingOnColleagueListing()
     {
         await using var context = CreateContext();

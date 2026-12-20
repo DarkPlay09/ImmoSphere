@@ -106,6 +106,7 @@ export class AccountLayoutComponent {
         id: 'properties',
         labelKey: 'myProperties.title',
         route: '/account/properties',
+        iconSrc: 'icons/agency-management/nav-listings.svg',
       },
       ...(!isAgencyOrNotary
         ? [

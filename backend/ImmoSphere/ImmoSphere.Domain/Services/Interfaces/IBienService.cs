@@ -30,6 +30,11 @@ public interface IBienService
         ModificationBrouillonBien modification,
         CancellationToken cancellationToken);
 
+    Task<bool> DeleteListingAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
     Task<bool> DeleteDraftAsync(
         string identityUserId,
         int bienId,

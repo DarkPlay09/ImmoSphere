@@ -1822,7 +1822,33 @@
       "generic": "Für diese Immobilie können derzeit keine Besichtigungen gebucht werden."
     }
   },
+  "propertyDeletion": {
+    "action": "Löschen",
+    "pending": "Wird gelöscht…",
+    "errors": {
+      "generic": "Diese Anzeige konnte nicht gelöscht werden. Versuchen Sie es erneut.",
+      "sale": "Diese Anzeige ist mit einem erfassten Verkauf verknüpft und kann nicht gelöscht werden."
+    },
+    "draft": {
+      "title": "Diesen Entwurf löschen?",
+      "description": "Dieser Entwurf und die eingegebenen Informationen werden endgültig gelöscht.",
+      "confirm": "Entwurf löschen",
+      "untitled": "Entwurf ohne Titel",
+      "success": "Entwurf gelöscht."
+    },
+    "listing": {
+      "title": "Diese Anzeige löschen?",
+      "description": "Diese Anzeige wird endgültig gelöscht und ist auf ImmoSphere nicht mehr sichtbar.",
+      "confirm": "Anzeige löschen",
+      "untitled": "Anzeige ohne Titel",
+      "success": "Anzeige gelöscht."
+    }
+  },
   "myProperties": {
+    "resumeDraft": "Entwurf fortsetzen",
+    "availability": "Verfügbarkeiten",
+    "moreActions": "Weitere Aktionen",
+    "unpublished": "Unveröffentlicht",
     "title": "Meine Anzeigen",
     "subtitle": "Verwalten Sie den Vermarktungsstatus Ihrer Immobilien.",
     "filters": {

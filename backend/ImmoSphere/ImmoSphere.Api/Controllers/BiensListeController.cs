@@ -57,6 +57,12 @@ public sealed class BiensListeController : ControllerBase
                     ? b.TypeTransaction.Libelle
                     : string.Empty,
 
+                ImagePrincipale = b.Images
+                    .OrderBy(image => image.Ordre)
+                    .ThenBy(image => image.Id)
+                    .Select(image => image.Chemin)
+                    .FirstOrDefault(),
+
                 Peb = b.PebBien != null
                     ? b.PebBien.Libelle
                     : null,
