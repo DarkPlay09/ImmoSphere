@@ -11,6 +11,9 @@ public static class AgenceApiValues
     /// <summary>Valeur du paramètre <c>region</c> qui désactive le filtre.</summary>
     public const string ToutesRegions = "all";
 
+    public const string TransactionVente = "sale";
+    public const string TransactionLocation = "rent";
+
     public static readonly IReadOnlyDictionary<string, Region> Regions =
         new Dictionary<string, Region>(StringComparer.OrdinalIgnoreCase)
         {

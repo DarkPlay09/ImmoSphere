@@ -72,8 +72,8 @@ public static class AgenceDtoMapper
         Price = bien.Prix,
         PropertyType = bien.TypeBien,
         TransactionType = string.Equals(bien.TypeTransaction, TypesTransactionBien.Location, StringComparison.OrdinalIgnoreCase)
-            ? "rent"
-            : "sale",
+            ? AgenceApiValues.TransactionLocation
+            : AgenceApiValues.TransactionVente,
         City = bien.Localite,
         PostalCode = string.IsNullOrWhiteSpace(bien.CodePostal) ? null : bien.CodePostal.Trim(),
     };

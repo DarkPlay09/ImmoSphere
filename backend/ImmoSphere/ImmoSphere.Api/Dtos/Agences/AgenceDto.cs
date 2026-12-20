@@ -102,7 +102,7 @@ public class AgenceAvailablePropertyDto
     public string PropertyType { get; init; } = string.Empty;
 
     /// <summary>sale | rent</summary>
-    public string TransactionType { get; init; } = "sale";
+    public string TransactionType { get; init; } = AgenceApiValues.TransactionVente;
 
     public string City { get; init; } = string.Empty;
 
