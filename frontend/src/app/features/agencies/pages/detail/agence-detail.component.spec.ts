@@ -188,6 +188,23 @@ describe('AgenceDetailComponent — éléments optionnels', () => {
     expect(element.textContent).not.toContain('undefined');
   });
 
+  it('n’affiche la description qu’une seule fois lorsque le champ about est absent', async () => {
+    const description = 'Description unique de l’agence.';
+    const { element } = await render({ ...minimal, about: undefined, description });
+
+    const occurrences = (element.textContent ?? '').split(description).length - 1;
+    expect(occurrences).toBe(1);
+    expect(element.querySelector('app-agence-header')?.textContent).not.toContain(description);
+    expect(element.querySelector('.agence-about__text')?.textContent).toContain(description);
+  });
+
+  it('n’affiche aucun bloc « À propos » lorsque la description est vide', async () => {
+    const { element } = await render({ ...minimal, about: undefined, description: '   ', highlights: undefined });
+
+    expect(element.querySelector('app-agence-about')).toBeNull();
+    expect(element.querySelector('.agence-detail__columns--single')).not.toBeNull();
+  });
+
   it('bascule le favori localement au clic', async () => {
     const { element, detectChanges } = await render(complete);
     const favorite = element.querySelector<HTMLButtonElement>('.agence-header__favorite')!;

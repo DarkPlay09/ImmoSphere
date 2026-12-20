@@ -38,8 +38,10 @@
 
         <app-agence-header class="agence-detail__header" [agence]="agence" [reviewSummary]="avisStore.summary()" />
 
-        <div class="agence-detail__columns">
-          <app-agence-about [agence]="agence" />
+        <div class="agence-detail__columns" [class.agence-detail__columns--single]="!hasAbout()">
+          @if (hasAbout()) {
+            <app-agence-about [agence]="agence" />
+          }
           <app-agence-specs [specifications]="agence.specifications" />
         </div>
 

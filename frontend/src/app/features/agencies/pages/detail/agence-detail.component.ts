@@ -5,7 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, catchError, map, of, startWith, switchMap } from 'rxjs';
 
 import { AvisAgenceStore } from '../../../../shared/avis/services/avis-agence.store';
-import { AgenceAboutComponent } from '../../components/agence-about/agence-about.component';
+import { AgenceAboutComponent, hasAgenceAboutContent } from '../../components/agence-about/agence-about.component';
 import { AgenceAvisComponent } from '../../components/agence-avis/agence-avis.component';
 import { AgenceHeaderComponent } from '../../components/agence-header/agence-header.component';
 import { AgenceSoldPropertiesComponent } from '../../components/agence-sold-properties/agence-sold-properties.component';
@@ -65,6 +65,11 @@ export class AgenceDetailComponent {
   readonly agence = computed(() => {
     const state = this.state();
     return state.status === 'found' ? state.agence : null;
+  });
+
+  readonly hasAbout = computed(() => {
+    const agence = this.agence();
+    return agence ? hasAgenceAboutContent(agence) : false;
   });
 
   readonly soldProperties = computed(() => this.agence()?.recentSoldProperties ?? []);

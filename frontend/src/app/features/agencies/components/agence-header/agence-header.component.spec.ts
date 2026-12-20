@@ -39,4 +39,11 @@ describe('AgenceHeaderComponent', () => {
     expect(element.querySelector('.agence-header__badge--founded')).toBeNull();
     expect(element.querySelector('.agence-header__badges')).toBeNull();
   });
+
+  it('n’affiche pas la description de l’agence dans l’en-tête (évite le doublon avec « À propos »)', () => {
+    const element = render(MOCK_AGENCES[0]);
+
+    expect(element.querySelector('.agence-header__description')).toBeNull();
+    expect(element.textContent).not.toContain(MOCK_AGENCES[0].description);
+  });
 });

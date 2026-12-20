@@ -7,7 +7,7 @@ import { Agence } from '../../models/agence.model';
 import { AgenceMailtoPipe } from '../../pipes/agence-mailto.pipe';
 import { AgenceContactComponent } from '../agence-contact/agence-contact.component';
 
-/** En-tête du profil : logo, badges, nom, localisation, description, tags, note et coordonnées. */
+/** En-tête du profil : logo, badges, nom, localisation, tags, note et coordonnées. */
 @Component({
   selector: 'app-agence-header',
   standalone: true,

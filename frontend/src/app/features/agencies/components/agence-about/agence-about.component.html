@@ -8,11 +8,13 @@
     {{ 'agences.detail.aboutTitle' | translate: { name: agence().name } }}
   </h2>
 
-  <div class="agence-about__text">
-    @for (paragraph of paragraphs(); track $index) {
-      <p>{{ paragraph }}</p>
-    }
-  </div>
+  @if (paragraphs().length > 0) {
+    <div class="agence-about__text">
+      @for (paragraph of paragraphs(); track $index) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+  }
 
   @if (agence().highlights?.length) {
     <ul class="agence-about__highlights">

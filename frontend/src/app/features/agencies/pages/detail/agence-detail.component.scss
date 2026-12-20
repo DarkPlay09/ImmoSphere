@@ -139,6 +139,10 @@
     align-items: start;
     gap: 40px;
     margin-top: 48px;
+
+    &--single {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   // BIENS VENDUS RÉCEMMENT (UC37, US 37.2)

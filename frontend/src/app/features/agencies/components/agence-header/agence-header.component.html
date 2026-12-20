@@ -55,8 +55,6 @@
           </span>
         </p>
 
-        <p class="agence-header__description">{{ agence().description }}</p>
-
         @if (agence().tags.length) {
           <ul class="agence-header__tags">
             @for (tag of agence().tags; track tag) {
