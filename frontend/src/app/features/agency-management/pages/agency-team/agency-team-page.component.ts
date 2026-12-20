@@ -16,7 +16,12 @@ import { AgencyProfileStore } from '../../data-access/agency-profile.store';
 import { AgencyTeamMembershipService } from '../../data-access/agency-team-membership.service';
 import { AgencyTeamService } from '../../data-access/agency-team.service';
 import { AgencyTeamFilters, AgencyTeamMember, AgencyTeamRole } from '../../models/agency-team.model';
-import { isCurrentUser, removeErrorKey } from './agency-team-membership-view';
+import {
+  isCurrentUser,
+  listingsToReassignCount,
+  reassignmentMessageKey,
+  removeErrorKey,
+} from './agency-team-membership-view';
 import { emptyStateKeys, loadErrorKey, memberFullName } from './agency-team-view';
 
 /** Délai après la dernière frappe avant d'interroger l'API. */
@@ -80,6 +85,9 @@ export class AgencyTeamPageComponent {
     const member = this.memberToRemove();
     return { name: member ? memberFullName(member) : '', agency: this.agencyName() };
   });
+  readonly listingsToReassign = computed(() => listingsToReassignCount(this.memberToRemove()));
+  readonly reassignmentKey = computed(() => reassignmentMessageKey(this.listingsToReassign()));
+  readonly removalBlocked = computed(() => this.listingsToReassign() > 0);
 
   private readonly addButton = viewChild.required<ElementRef<HTMLButtonElement>>('addButton');
 
@@ -148,7 +156,7 @@ export class AgencyTeamPageComponent {
 
   confirmRemoval(): void {
     const member = this.memberToRemove();
-    if (member === null) {
+    if (member === null || this.removalBlocked()) {
       return;
     }
 

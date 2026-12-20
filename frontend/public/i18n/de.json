@@ -2746,6 +2746,10 @@
         "CANNOT_REMOVE_SELF": "Sie können sich nicht selbst entfernen.",
         "AGENT_HAS_LISTINGS": "Dieser Makler hat noch laufende Anzeigen (Entwürfe oder veröffentlicht) und kann vorerst nicht entfernt werden.",
         "AGENT_NOT_FOUND": "Dieser Makler gehört nicht mehr zum Team."
+      },
+      "reassignmentRequired": {
+        "one": "Dieser Makler hat noch 1 laufende Anzeige: Weisen Sie sie neu zu, bevor Sie ihn aus dem Team entfernen.",
+        "other": "Dieser Makler hat noch {{count}} laufende Anzeigen: Weisen Sie sie neu zu, bevor Sie ihn aus dem Team entfernen."
       }
     },
     "promoteManager": {

@@ -2746,6 +2746,10 @@
         "CANNOT_REMOVE_SELF": "You cannot remove yourself.",
         "AGENT_HAS_LISTINGS": "This agent still has listings in progress (drafts or published) and cannot be removed for now.",
         "AGENT_NOT_FOUND": "This agent is no longer part of the team."
+      },
+      "reassignmentRequired": {
+        "one": "This agent still has 1 active listing: reassign it before removing them from the team.",
+        "other": "This agent still has {{count}} active listings: reassign them before removing them from the team."
       }
     },
     "promoteManager": {

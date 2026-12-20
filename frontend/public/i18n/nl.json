@@ -2747,6 +2747,10 @@
         "CANNOT_REMOVE_SELF": "U kunt uzelf niet verwijderen.",
         "AGENT_HAS_LISTINGS": "Deze makelaar heeft nog lopende advertenties (concepten of gepubliceerd) en kan voorlopig niet worden verwijderd.",
         "AGENT_NOT_FOUND": "Deze makelaar maakt geen deel meer uit van het team."
+      },
+      "reassignmentRequired": {
+        "one": "Deze makelaar heeft nog 1 lopende advertentie: wijs ze opnieuw toe voordat u hem uit het team verwijdert.",
+        "other": "Deze makelaar heeft nog {{count}} lopende advertenties: wijs ze opnieuw toe voordat u hem uit het team verwijdert."
       }
     },
     "promoteManager": {

@@ -2750,6 +2750,10 @@
         "CANNOT_REMOVE_SELF": "Vous ne pouvez pas vous retirer vous-même.",
         "AGENT_HAS_LISTINGS": "Cet agent a encore des annonces en cours (brouillons ou publiées) : il ne peut pas être retiré pour l’instant.",
         "AGENT_NOT_FOUND": "Cet agent ne fait plus partie de l’équipe."
+      },
+      "reassignmentRequired": {
+        "one": "Cet agent a encore 1 annonce en cours : réattribuez-la avant de pouvoir le retirer de l’équipe.",
+        "other": "Cet agent a encore {{count}} annonces en cours : réattribuez-les avant de pouvoir le retirer de l’équipe."
       }
     },
     "promoteManager": {
