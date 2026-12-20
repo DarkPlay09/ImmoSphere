@@ -830,7 +830,17 @@
         "LOCATION": "Location",
         "ESTIMATION": "Estimation",
         "VISITES_VIRTUELLES": "Visites virtuelles 360°",
-        "ACCOMPAGNEMENT_NOTARIAL": "Accompagnement notarial"
+        "ACCOMPAGNEMENT_NOTARIAL": "Accompagnement notarial",
+        "GESTION_LOCATIVE": "Gestion locative",
+        "SYNDIC": "Syndic de copropriété",
+        "COURTAGE_CREDIT": "Courtage en crédit",
+        "HOME_STAGING": "Home staging",
+        "PHOTOS_PRO": "Photos professionnelles",
+        "CERTIFICAT_PEB": "Certificat PEB",
+        "CONSEIL_INVESTISSEMENT": "Conseil en investissement",
+        "VIAGER": "Vente en viager",
+        "ETAT_DES_LIEUX": "État des lieux",
+        "PROMOTION_NEUVE": "Promotion et projets neufs"
       },
       "languages": {
         "fr": "Français",
@@ -2329,7 +2339,9 @@
         "chooseLanguage": "Choisir une langue à ajouter",
         "removeLanguage": "Retirer {{name}}",
         "services": "Services de l’agence",
-        "descriptionHint": "Mise en forme disponible : « ## Titre » pour un titre, une ligne vide pour un nouveau paragraphe, une adresse http(s) pour un lien cliquable, ou un lien YouTube (youtube.com/watch?v=… ou youtu.be/…) seul sur sa ligne pour intégrer une vidéo."
+        "descriptionHint": "Mise en forme disponible : « ## Titre » pour un titre, une ligne vide pour un nouveau paragraphe, une adresse http(s) pour un lien cliquable, ou un lien YouTube (youtube.com/watch?v=… ou youtu.be/…) seul sur sa ligne pour intégrer une vidéo.",
+        "servicesHint": "Choisissez jusqu'à {{max}} services proposés par votre agence.",
+        "servicesLimitReached": "Limite atteinte ({{max}} services maximum). Retirez un service pour en ajouter un autre."
       },
       "logo": {
         "eyebrow": "Présentation publique",
@@ -2396,6 +2408,46 @@
       "ACCOMPAGNEMENT_NOTARIAL": {
         "title": "Accompagnement notarial & Compromis de vente",
         "description": "Suivi direct avec les études notariales jusqu'à l'acte authentique."
+      },
+      "GESTION_LOCATIVE": {
+        "title": "Gestion locative",
+        "description": "Suivi technique, administratif et financier des biens loués."
+      },
+      "SYNDIC": {
+        "title": "Syndic de copropriété",
+        "description": "Gestion des parties communes, assemblées générales et charges."
+      },
+      "COURTAGE_CREDIT": {
+        "title": "Courtage en crédit",
+        "description": "Accompagnement pour comparer et obtenir un financement hypothécaire."
+      },
+      "HOME_STAGING": {
+        "title": "Home staging",
+        "description": "Mise en valeur des espaces pour faciliter le coup de cœur."
+      },
+      "PHOTOS_PRO": {
+        "title": "Photos professionnelles",
+        "description": "Reportage photo haute définition et prises de vue optimisées."
+      },
+      "CERTIFICAT_PEB": {
+        "title": "Certificat PEB",
+        "description": "Coordination des certificats énergétiques et contrôles obligatoires."
+      },
+      "CONSEIL_INVESTISSEMENT": {
+        "title": "Conseil en investissement",
+        "description": "Analyse de rendement locatif et stratégie patrimoniale."
+      },
+      "VIAGER": {
+        "title": "Vente en viager",
+        "description": "Calcul du bouquet et de la rente, accompagnement juridique dédié."
+      },
+      "ETAT_DES_LIEUX": {
+        "title": "État des lieux",
+        "description": "Rédaction d'états des lieux d'entrée et de sortie détaillés."
+      },
+      "PROMOTION_NEUVE": {
+        "title": "Promotion & Projets neufs",
+        "description": "Commercialisation sur plan et accompagnement loi Breyne."
       }
     },
     "errors": {
@@ -2419,7 +2471,8 @@
       "AGENCE_VALUE_UNKNOWN": "Une des valeurs choisies n'est pas reconnue.",
       "AGENCE_LIST_TOO_LONG": "Trop de communes sont renseignées.",
       "AGENCE_LOGO_INVALID": "Le logo doit être une image PNG, JPEG ou WebP.",
-      "AGENCE_LOGO_TOO_LARGE": "Le logo est trop volumineux."
+      "AGENCE_LOGO_TOO_LARGE": "Le logo est trop volumineux.",
+      "AGENCE_SERVICES_LIMIT_EXCEEDED": "Vous ne pouvez sélectionner que 10 services au maximum."
     },
     "reviews": {
       "title": "Avis clients",

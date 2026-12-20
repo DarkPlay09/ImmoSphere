@@ -20,6 +20,16 @@ const SERVICE_KEYS: Record<string, string> = {
   estimation: 'agences.detail.serviceValues.ESTIMATION',
   visitesvirtuelles: 'agences.detail.serviceValues.VISITES_VIRTUELLES',
   accompagnementnotarial: 'agences.detail.serviceValues.ACCOMPAGNEMENT_NOTARIAL',
+  gestionlocative: 'agences.detail.serviceValues.GESTION_LOCATIVE',
+  syndic: 'agences.detail.serviceValues.SYNDIC',
+  courtagecredit: 'agences.detail.serviceValues.COURTAGE_CREDIT',
+  homestaging: 'agences.detail.serviceValues.HOME_STAGING',
+  photospro: 'agences.detail.serviceValues.PHOTOS_PRO',
+  certificatpeb: 'agences.detail.serviceValues.CERTIFICAT_PEB',
+  conseilinvestissement: 'agences.detail.serviceValues.CONSEIL_INVESTISSEMENT',
+  viager: 'agences.detail.serviceValues.VIAGER',
+  etatdeslieux: 'agences.detail.serviceValues.ETAT_DES_LIEUX',
+  promotionneuve: 'agences.detail.serviceValues.PROMOTION_NEUVE',
 };
 
 const LANGUAGE_KEYS: Record<string, string> = {

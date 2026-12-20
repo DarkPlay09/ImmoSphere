@@ -71,25 +71,15 @@
       />
     </div>
 
-    <fieldset class="presentation__block">
-      <legend class="presentation__label">{{ 'agencyManagement.information.presentation.services' | translate }}</legend>
-      <div class="presentation__services">
-        @for (service of services; track service.code) {
-          <button
-            type="button"
-            class="presentation__service"
-            [attr.aria-pressed]="group().controls.services.value.includes(service.code)"
-            [disabled]="group().disabled"
-            (click)="toggle(group().controls.services, service.code)"
-          >
-            <img [src]="service.icon" alt="" width="18" height="18" />
-            <span class="presentation__service-text">
-              <strong>{{ 'agencyManagement.services.' + service.code + '.title' | translate }}</strong>
-              <span>{{ 'agencyManagement.services.' + service.code + '.description' | translate }}</span>
-            </span>
-          </button>
-        }
-      </div>
-    </fieldset>
+    <div class="presentation__block">
+      <app-agency-services-selector
+        [control]="group().controls.services"
+        [maxCount]="limits.servicesMax"
+        [revision]="revision()"
+      />
+      @if (errorKey(group().controls.services); as key) {
+        <span class="presentation__error">{{ key | translate }}</span>
+      }
+    </div>
   </div>
 </app-agency-form-section>

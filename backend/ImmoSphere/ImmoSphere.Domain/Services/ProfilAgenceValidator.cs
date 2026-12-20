@@ -77,6 +77,8 @@ public static partial class ProfilAgenceValidator
         Exiger(profil.Perimetres.Count <= NombreMaxPerimetres, RegleProfilAgence.ListeTropLongue, "Trop de périmètres.");
         Exiger(profil.Perimetres.All(p => p.Length <= LongueurMaxPerimetre),
             RegleProfilAgence.TexteTropLong, "Un périmètre est trop long.");
+        Exiger(profil.Services.Count <= NombreMaxServices, RegleProfilAgence.TropDeServices,
+            $"Une agence peut sélectionner {NombreMaxServices} services au maximum.");
 
         foreach (var (valeurs, referentiel) in new[]
                  {

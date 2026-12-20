@@ -32,6 +32,7 @@ public enum RegleProfilAgence
     AnneeFondationInvalide,
     ValeurInconnue,
     ListeTropLongue,
+    TropDeServices,
     LogoInvalide,
     LogoTropVolumineux,
 }

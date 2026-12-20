@@ -826,7 +826,17 @@
         "LOCATION": "Rentals",
         "ESTIMATION": "Valuation",
         "VISITES_VIRTUELLES": "360° virtual tours",
-        "ACCOMPAGNEMENT_NOTARIAL": "Notarial support"
+        "ACCOMPAGNEMENT_NOTARIAL": "Notarial support",
+        "GESTION_LOCATIVE": "Rental management",
+        "SYNDIC": "Property management (syndic)",
+        "COURTAGE_CREDIT": "Mortgage brokerage",
+        "HOME_STAGING": "Home staging",
+        "PHOTOS_PRO": "Professional photography",
+        "CERTIFICAT_PEB": "EPC energy certificate",
+        "CONSEIL_INVESTISSEMENT": "Investment advisory",
+        "VIAGER": "Life annuity sale",
+        "ETAT_DES_LIEUX": "Inventory of fixtures",
+        "PROMOTION_NEUVE": "New developments"
       },
       "languages": {
         "fr": "French",
@@ -2325,7 +2335,9 @@
         "chooseLanguage": "Choose a language to add",
         "removeLanguage": "Remove {{name}}",
         "services": "Agency services",
-        "descriptionHint": "Available formatting: “## Heading” for a heading, a blank line for a new paragraph, an http(s) URL for a clickable link, or a YouTube link (youtube.com/watch?v=… or youtu.be/…) on its own line to embed a video."
+        "descriptionHint": "Available formatting: “## Heading” for a heading, a blank line for a new paragraph, an http(s) URL for a clickable link, or a YouTube link (youtube.com/watch?v=… or youtu.be/…) on its own line to embed a video.",
+        "servicesHint": "Select up to {{max}} services offered by your agency.",
+        "servicesLimitReached": "Limit reached (maximum {{max}} services). Remove a service before adding another."
       },
       "logo": {
         "eyebrow": "Public presentation",
@@ -2392,6 +2404,46 @@
       "ACCOMPAGNEMENT_NOTARIAL": {
         "title": "Notary support & Sale agreement",
         "description": "Direct follow-up with notaries until the deed of sale."
+      },
+      "GESTION_LOCATIVE": {
+        "title": "Rental management",
+        "description": "Technical, administrative and financial management of rented properties."
+      },
+      "SYNDIC": {
+        "title": "Co-ownership management (syndic)",
+        "description": "Management of common areas, general meetings and shared charges."
+      },
+      "COURTAGE_CREDIT": {
+        "title": "Mortgage brokerage",
+        "description": "Guidance to compare and secure mortgage financing."
+      },
+      "HOME_STAGING": {
+        "title": "Home staging",
+        "description": "Staging interiors to highlight each property's potential."
+      },
+      "PHOTOS_PRO": {
+        "title": "Professional photography",
+        "description": "High-definition real estate photography and staging shots."
+      },
+      "CERTIFICAT_PEB": {
+        "title": "EPC energy certificate",
+        "description": "Coordination of energy certificates and mandatory inspections."
+      },
+      "CONSEIL_INVESTISSEMENT": {
+        "title": "Investment advisory",
+        "description": "Rental yield analysis and long-term property strategy."
+      },
+      "VIAGER": {
+        "title": "Life annuity sale",
+        "description": "Calculation of lump sum and annuity with dedicated guidance."
+      },
+      "ETAT_DES_LIEUX": {
+        "title": "Inventory of fixtures",
+        "description": "Detailed check-in and check-out property condition reports."
+      },
+      "PROMOTION_NEUVE": {
+        "title": "New developments",
+        "description": "Off-plan marketing and Breyne Act buyer support."
       }
     },
     "errors": {
@@ -2415,7 +2467,8 @@
       "AGENCE_VALUE_UNKNOWN": "One of the selected values is not recognised.",
       "AGENCE_LIST_TOO_LONG": "Too many municipalities are listed.",
       "AGENCE_LOGO_INVALID": "The logo must be a PNG, JPEG or WebP image.",
-      "AGENCE_LOGO_TOO_LARGE": "The logo is too large."
+      "AGENCE_LOGO_TOO_LARGE": "The logo is too large.",
+      "AGENCE_SERVICES_LIMIT_EXCEEDED": "You can select up to 10 services at most."
     },
     "reviews": {
       "title": "Customer reviews",

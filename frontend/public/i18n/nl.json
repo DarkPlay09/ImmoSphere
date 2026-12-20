@@ -826,7 +826,17 @@
         "LOCATION": "Verhuur",
         "ESTIMATION": "Schatting",
         "VISITES_VIRTUELLES": "360°-virtuele rondleidingen",
-        "ACCOMPAGNEMENT_NOTARIAL": "Notariële begeleiding"
+        "ACCOMPAGNEMENT_NOTARIAL": "Notariële begeleiding",
+        "GESTION_LOCATIVE": "Verhuurbeheer",
+        "SYNDIC": "Syndicus",
+        "COURTAGE_CREDIT": "Kredietbemiddeling",
+        "HOME_STAGING": "Home staging",
+        "PHOTOS_PRO": "Professionele fotografie",
+        "CERTIFICAT_PEB": "EPC-energiecertificaat",
+        "CONSEIL_INVESTISSEMENT": "Investeringsadvies",
+        "VIAGER": "Verkoop op lijfrente",
+        "ETAT_DES_LIEUX": "Plaatsbeschrijving",
+        "PROMOTION_NEUVE": "Nieuwbouwprojecten"
       },
       "languages": {
         "fr": "Frans",
@@ -2326,7 +2336,9 @@
         "chooseLanguage": "Kies een taal om toe te voegen",
         "removeLanguage": "{{name}} verwijderen",
         "services": "Diensten van het kantoor",
-        "descriptionHint": "Beschikbare opmaak: ‘## Titel’ voor een titel, een lege regel voor een nieuwe alinea, een http(s)-adres voor een klikbare link, of een YouTube-link (youtube.com/watch?v=… of youtu.be/…) op een aparte regel om een video in te sluiten."
+        "descriptionHint": "Beschikbare opmaak: ‘## Titel’ voor een titel, een lege regel voor een nieuwe alinea, een http(s)-adres voor een klikbare link, of een YouTube-link (youtube.com/watch?v=… of youtu.be/…) op een aparte regel om een video in te sluiten.",
+        "servicesHint": "Kies maximaal {{max}} diensten die uw kantoor aanbiedt.",
+        "servicesLimitReached": "Limiet bereikt (maximaal {{max}} diensten). Verwijder een dienst om een andere toe te voegen."
       },
       "logo": {
         "eyebrow": "Openbare voorstelling",
@@ -2393,6 +2405,46 @@
       "ACCOMPAGNEMENT_NOTARIAL": {
         "title": "Notariële begeleiding & Verkoopcompromis",
         "description": "Rechtstreekse opvolging met de notariskantoren tot de authentieke akte."
+      },
+      "GESTION_LOCATIVE": {
+        "title": "Verhuurbeheer",
+        "description": "Technisch, administratief en financieel beheer van verhuurde panden."
+      },
+      "SYNDIC": {
+        "title": "Syndicus",
+        "description": "Beheer van gemeenschappelijke delen, algemene vergaderingen en kosten."
+      },
+      "COURTAGE_CREDIT": {
+        "title": "Kredietbemiddeling",
+        "description": "Begeleiding bij het vergelijken en afsluiten van een hypothecair krediet."
+      },
+      "HOME_STAGING": {
+        "title": "Home staging",
+        "description": "Ruimtes aantrekkelijk inrichten om de verkoop te versnellen."
+      },
+      "PHOTOS_PRO": {
+        "title": "Professionele fotografie",
+        "description": "Hoogwaardige vastgoedfotografie en geoptimaliseerde opnamen."
+      },
+      "CERTIFICAT_PEB": {
+        "title": "EPC-energiecertificaat",
+        "description": "Coördinatie van energiecertificaten en verplichte keuringen."
+      },
+      "CONSEIL_INVESTISSEMENT": {
+        "title": "Investeringsadvies",
+        "description": "Analyse van huurrendement en vastgoedstrategie."
+      },
+      "VIAGER": {
+        "title": "Verkoop op lijfrente",
+        "description": "Berekening van boeket en rente met gespecialiseerde begeleiding."
+      },
+      "ETAT_DES_LIEUX": {
+        "title": "Plaatsbeschrijving",
+        "description": "Gedetailleerde plaatsbeschrijvingen bij intrede en uittrede."
+      },
+      "PROMOTION_NEUVE": {
+        "title": "Nieuwbouwprojecten",
+        "description": "Verkoop op plan en begeleiding volgens de wet-Breyne."
       }
     },
     "errors": {
@@ -2416,7 +2468,8 @@
       "AGENCE_VALUE_UNKNOWN": "Een van de gekozen waarden is onbekend.",
       "AGENCE_LIST_TOO_LONG": "Er zijn te veel gemeenten ingevuld.",
       "AGENCE_LOGO_INVALID": "Het logo moet een PNG-, JPEG- of WebP-afbeelding zijn.",
-      "AGENCE_LOGO_TOO_LARGE": "Het logo is te groot."
+      "AGENCE_LOGO_TOO_LARGE": "Het logo is te groot.",
+      "AGENCE_SERVICES_LIMIT_EXCEEDED": "U kunt maximaal 10 diensten selecteren."
     },
     "reviews": {
       "title": "Klantbeoordelingen",

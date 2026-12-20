@@ -826,7 +826,17 @@
         "LOCATION": "Vermietung",
         "ESTIMATION": "Bewertung",
         "VISITES_VIRTUELLES": "360°-Rundgänge",
-        "ACCOMPAGNEMENT_NOTARIAL": "Notarielle Begleitung"
+        "ACCOMPAGNEMENT_NOTARIAL": "Notarielle Begleitung",
+        "GESTION_LOCATIVE": "Mietverwaltung",
+        "SYNDIC": "Hausverwaltung (Syndikus)",
+        "COURTAGE_CREDIT": "Kreditvermittlung",
+        "HOME_STAGING": "Home Staging",
+        "PHOTOS_PRO": "Professionelle Fotos",
+        "CERTIFICAT_PEB": "Energieausweis (PEB)",
+        "CONSEIL_INVESTISSEMENT": "Anlageberatung",
+        "VIAGER": "Leibrentenverkauf",
+        "ETAT_DES_LIEUX": "Übergabeprotokoll",
+        "PROMOTION_NEUVE": "Neubauprojekte"
       },
       "languages": {
         "fr": "Französisch",
@@ -2325,7 +2335,9 @@
         "chooseLanguage": "Sprache zum Hinzufügen wählen",
         "removeLanguage": "{{name}} entfernen",
         "services": "Leistungen der Agentur",
-        "descriptionHint": "Verfügbare Formatierung: „## Überschrift“ für eine Überschrift, eine Leerzeile für einen neuen Absatz, eine http(s)-Adresse für einen klickbaren Link oder ein YouTube-Link (youtube.com/watch?v=… oder youtu.be/…) allein in einer Zeile, um ein Video einzubetten."
+        "descriptionHint": "Verfügbare Formatierung: „## Überschrift“ für eine Überschrift, eine Leerzeile für einen neuen Absatz, eine http(s)-Adresse für einen klickbaren Link oder ein YouTube-Link (youtube.com/watch?v=… oder youtu.be/…) allein in einer Zeile, um ein Video einzubetten.",
+        "servicesHint": "Wählen Sie bis zu {{max}} Leistungen Ihrer Agentur aus.",
+        "servicesLimitReached": "Limit erreicht (maximal {{max}} Leistungen). Entfernen Sie eine Leistung, um eine andere hinzuzufügen."
       },
       "logo": {
         "eyebrow": "Öffentlicher Auftritt",
@@ -2392,6 +2404,46 @@
       "ACCOMPAGNEMENT_NOTARIAL": {
         "title": "Notarielle Begleitung & Kaufvorvertrag",
         "description": "Direkte Abstimmung mit den Notariaten bis zur Beurkundung."
+      },
+      "GESTION_LOCATIVE": {
+        "title": "Mietverwaltung",
+        "description": "Technische, administrative und finanzielle Betreuung vermieteter Objekte."
+      },
+      "SYNDIC": {
+        "title": "Hausverwaltung (Syndikus)",
+        "description": "Verwaltung von Gemeinschaftsflächen, Eigentümerversammlungen und Nebenkosten."
+      },
+      "COURTAGE_CREDIT": {
+        "title": "Kreditvermittlung",
+        "description": "Unterstützung beim Vergleich und Abschluss einer Immobilienfinanzierung."
+      },
+      "HOME_STAGING": {
+        "title": "Home Staging",
+        "description": "Ansprechende Präsentation der Räume zur Verkaufsförderung."
+      },
+      "PHOTOS_PRO": {
+        "title": "Professionelle Fotos",
+        "description": "Hochauflösende Immobilienfotografie und optimale Aufnahmen."
+      },
+      "CERTIFICAT_PEB": {
+        "title": "Energieausweis (PEB)",
+        "description": "Koordination von Energieausweisen und gesetzlichen Prüfungen."
+      },
+      "CONSEIL_INVESTISSEMENT": {
+        "title": "Anlageberatung",
+        "description": "Renditeanalyse und nachhaltige Vermögensstrategie."
+      },
+      "VIAGER": {
+        "title": "Leibrentenverkauf",
+        "description": "Berechnung von Einmalzahlung und Rente mit fachkundiger Begleitung."
+      },
+      "ETAT_DES_LIEUX": {
+        "title": "Übergabeprotokoll",
+        "description": "Detaillierte Ein- und Auszugsprotokolle für Mietobjekte."
+      },
+      "PROMOTION_NEUVE": {
+        "title": "Neubauprojekte",
+        "description": "Vermarktung ab Plan und Begleitung nach belgischem Breyne-Gesetz."
       }
     },
     "errors": {
@@ -2415,7 +2467,8 @@
       "AGENCE_VALUE_UNKNOWN": "Einer der gewählten Werte ist unbekannt.",
       "AGENCE_LIST_TOO_LONG": "Es sind zu viele Gemeinden angegeben.",
       "AGENCE_LOGO_INVALID": "Das Logo muss ein PNG-, JPEG- oder WebP-Bild sein.",
-      "AGENCE_LOGO_TOO_LARGE": "Das Logo ist zu groß."
+      "AGENCE_LOGO_TOO_LARGE": "Das Logo ist zu groß.",
+      "AGENCE_SERVICES_LIMIT_EXCEEDED": "Sie können höchstens 10 Leistungen auswählen."
     },
     "reviews": {
       "title": "Kundenbewertungen",
