@@ -19,6 +19,7 @@ export interface BienAccueilResponseDto {
 
   typeBien: string;
   typeTransaction: string;
+  imagePrincipale: string | null;
 
   peb: string | null;
 

@@ -22,6 +22,8 @@ public sealed class BienResumeResponseDto
 
     public string TypeTransaction { get; init; } = string.Empty;
 
+    public string? ImagePrincipale { get; init; }
+
     public string? Peb { get; set; }
 
     internal decimal? ConsommationEnergie { get; init; }
