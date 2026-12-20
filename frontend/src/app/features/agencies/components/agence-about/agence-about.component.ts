@@ -3,6 +3,22 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { Agence } from '../../models/agence.model';
 
+/** Extrait les paragraphes non vides à afficher dans « À propos » (`about`, sinon `description`). */
+export function agenceAboutParagraphs(agence: Agence): string[] {
+  const about = (agence.about ?? []).map((paragraph) => paragraph.trim()).filter(Boolean);
+  if (about.length > 0) {
+    return about;
+  }
+
+  const description = agence.description?.trim() ?? '';
+  return description ? [description] : [];
+}
+
+/** Indique si la section « À propos » a au moins un paragraphe ou un point fort à afficher. */
+export function hasAgenceAboutContent(agence: Agence): boolean {
+  return agenceAboutParagraphs(agence).length > 0 || (agence.highlights?.length ?? 0) > 0;
+}
+
 /** Section « À propos » : présentation et encarts. */
 @Component({
   selector: 'app-agence-about',
@@ -15,9 +31,5 @@ import { Agence } from '../../models/agence.model';
 export class AgenceAboutComponent {
   readonly agence = input.required<Agence>();
 
-  /** Paragraphes « À propos » ; à défaut, la description courte. */
-  readonly paragraphs = computed(() => {
-    const { about, description } = this.agence();
-    return about?.length ? about : [description];
-  });
+  readonly paragraphs = computed(() => agenceAboutParagraphs(this.agence()));
 }

@@ -55,12 +55,10 @@
           </span>
         </p>
 
-        <p class="agence-header__description">{{ agence().description }}</p>
-
-        @if (agence().tags.length) {
+        @if (tags().length) {
           <ul class="agence-header__tags">
-            @for (tag of agence().tags; track tag) {
-              <li class="agence-header__tag">{{ tag }}</li>
+            @for (tag of tags(); track tag.fallback) {
+              <li class="agence-header__tag">{{ tag.key ? (tag.key | translate) : tag.fallback }}</li>
             }
           </ul>
         }

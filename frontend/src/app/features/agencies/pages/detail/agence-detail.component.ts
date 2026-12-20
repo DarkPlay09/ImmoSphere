@@ -5,13 +5,14 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, catchError, map, of, startWith, switchMap } from 'rxjs';
 
 import { AvisAgenceStore } from '../../../../shared/avis/services/avis-agence.store';
-import { AgenceAboutComponent } from '../../components/agence-about/agence-about.component';
+import { AgenceAboutComponent, hasAgenceAboutContent } from '../../components/agence-about/agence-about.component';
 import { AgenceAvisComponent } from '../../components/agence-avis/agence-avis.component';
 import { AgenceHeaderComponent } from '../../components/agence-header/agence-header.component';
 import { AgenceSoldPropertiesComponent } from '../../components/agence-sold-properties/agence-sold-properties.component';
 import { AgenceSpecsComponent } from '../../components/agence-specs/agence-specs.component';
 import { AgencesService } from '../../data-access/agences.service';
 import { Agence } from '../../models/agence.model';
+import { hasAgenceSpecifications } from '../../utils/agence-labels';
 
 type AgenceDetailState =
   | { status: 'loading' }
@@ -65,6 +66,16 @@ export class AgenceDetailComponent {
   readonly agence = computed(() => {
     const state = this.state();
     return state.status === 'found' ? state.agence : null;
+  });
+
+  readonly hasAbout = computed(() => {
+    const agence = this.agence();
+    return agence ? hasAgenceAboutContent(agence) : false;
+  });
+
+  readonly hasSpecs = computed(() => {
+    const agence = this.agence();
+    return agence ? hasAgenceSpecifications(agence.specifications) : false;
   });
 
   readonly soldProperties = computed(() => this.agence()?.recentSoldProperties ?? []);
