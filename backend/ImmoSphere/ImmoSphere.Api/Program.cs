@@ -441,14 +441,17 @@ await using (var scope = app.Services.CreateAsyncScope())
         app.Logger.LogInformation("Données immobilières de démonstration initialisées.");
         await ConditionsUtilisationSeeder.SeedAsync(db);
 
-        // Avis de démonstration (UC9) : jamais hors Development.
+        // Avis et données de démonstration locales : jamais hors Development.
         if (app.Environment.IsDevelopment())
         {
+            var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
             await AvisSeeder.SeedDemoAvisAsync(db);
             await VenteSeeder.SeedDemoVentesAsync(db);
             await RendezVousSeeder.SeedDemoRendezVousAsync(db);
             await ModerationSeeder.SeedDemoModerationAsync(db);
             await DemandesProSeeder.SeedDemoDemandesProAsync(db);
+            await DemoProfilesEnrichmentSeeder.SeedAsync(db, userManager);
+            await DemoClientNotaryActivitySeeder.SeedAsync(db);
         }
     }
 }
