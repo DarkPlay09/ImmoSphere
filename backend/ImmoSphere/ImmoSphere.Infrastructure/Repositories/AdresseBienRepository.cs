@@ -8,9 +8,11 @@ namespace ImmoSphere.Infrastructure.Repositories;
 
 public sealed class AdresseBienRepository(ApplicationDbContext db)
 {
-    public Task<BienEntity?> TrouverBienAsync(string identityUserId, int id, CancellationToken token) => db.Biens
-        .SingleOrDefaultAsync(b => b.Id == id && b.Annonceur.IdentityUserId == identityUserId
-            && b.StatutPublication != StatutAnnonce.RetireeParModeration, token);
+    public Task<BienEntity?> TrouverBienAsync(string identityUserId, int id, CancellationToken token) =>
+        DroitsBienQuery.BiensGerables(db, identityUserId)
+            .Include(b => b.EtatVente)
+            .SingleOrDefaultAsync(b => b.Id == id
+                && b.StatutPublication != StatutAnnonce.RetireeParModeration, token);
 
     public async Task<bool> EnregistrerAsync(BienEntity bien, AdresseBelgeBest adresse, CancellationToken token)
     {
@@ -24,7 +26,8 @@ public sealed class AdresseBienRepository(ApplicationDbContext db)
             var adresseActuelle = (await db.Biens.FromSqlInterpolated($"SELECT * FROM bien WHERE id_bien = {bien.Id} FOR UPDATE")
                 .AsNoTracking().ToListAsync(token)).SingleOrDefault();
             if (adresseActuelle is null || adresseActuelle.AnnonceurId != bien.AnnonceurId
-                || adresseActuelle.StatutPublication == StatutAnnonce.RetireeParModeration)
+                || adresseActuelle.StatutPublication == StatutAnnonce.RetireeParModeration
+                || await EstVenduAsync(adresseActuelle.EtatVenteId, token))
                 throw new DbUpdateConcurrencyException("Le bien n’est plus modifiable.");
 
             var entreeActuelle = db.Entry(bien);
@@ -71,4 +74,8 @@ public sealed class AdresseBienRepository(ApplicationDbContext db)
         return adresseModifiee && bien.StatutPublication == StatutAnnonce.Publiee;
     }
 
+    private Task<bool> EstVenduAsync(int? etatVenteId, CancellationToken token) =>
+        etatVenteId is int id
+            ? db.EtatsVente.AsNoTracking().AnyAsync(e => e.Id == id && e.Libelle == EtatsCommerciauxBien.Vendu, token)
+            : Task.FromResult(false);
 }

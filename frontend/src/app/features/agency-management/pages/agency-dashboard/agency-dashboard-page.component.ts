@@ -59,6 +59,7 @@ export class AgencyDashboardPageComponent {
   readonly skeletonCards = SKELETON_CARDS;
   readonly state = signal<DashboardState>({ status: 'loading' });
 
+  readonly isManager = computed(() => this.memberStore.isManager());
   readonly isSimpleAgent = computed(() => this.memberStore.member() !== null && !this.memberStore.isManager());
   readonly agencyName = computed(() => {
     const memberAgency = this.memberStore.member()?.agency;

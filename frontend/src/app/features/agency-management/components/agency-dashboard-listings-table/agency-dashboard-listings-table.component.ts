@@ -9,8 +9,10 @@ import { AgencyListing } from '../../models/agency-listings.model';
 import {
   ListingBadge,
   agentFullName,
+  canManageListing,
   formatPrice,
   isRental,
+  isSoldListing,
   publicationBadge,
 } from '../../pages/agency-listings/agency-listings-view';
 import { shortPersonName } from '../../pages/agency-dashboard/agency-dashboard-view';
@@ -21,6 +23,8 @@ interface DashboardListingRow {
   imageSrc: string | null;
   price: string | null;
   rental: boolean;
+  sold: boolean;
+  canManage: boolean;
   publication: ListingBadge;
   agentShortName: string;
   agentFullName: string;
@@ -28,8 +32,7 @@ interface DashboardListingRow {
 
 /**
  * Aperçu des dernières annonces de l'agence (maquette 336:211) : bien, prix, statut, agent et actions.
- * « Gérer » suit la règle de la page « Mes annonces » : seul l'annonceur peut modifier son annonce.
- * Le menu « ⋮ » n'a pas d'écran dans la maquette : il reste visible mais inactif.
+ * Le gestionnaire peut modifier toute annonce non vendue de son agence ; l'agent simple uniquement les siennes.
  */
 @Component({
   selector: 'app-agency-dashboard-listings-table',
@@ -46,6 +49,7 @@ export class AgencyDashboardListingsTableComponent {
   });
 
   readonly listings = input.required<AgencyListing[]>();
+  readonly isManager = input(false);
 
   readonly rows = computed(() =>
     this.listings().map(
@@ -54,6 +58,8 @@ export class AgencyDashboardListingsTableComponent {
         imageSrc: resolveApiImageUrl(listing.imageUrl),
         price: listing.price === null ? null : formatPrice(listing.price, this.language()),
         rental: isRental(listing),
+        sold: isSoldListing(listing),
+        canManage: canManageListing(listing, this.isManager()),
         publication: publicationBadge(listing),
         agentShortName: shortPersonName(listing.agent.firstName, listing.agent.lastName),
         agentFullName: agentFullName(listing.agent),

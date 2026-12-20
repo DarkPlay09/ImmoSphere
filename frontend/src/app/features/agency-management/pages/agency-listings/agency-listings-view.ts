@@ -19,6 +19,18 @@ export const LISTING_TAB_QUERY_PARAM = 'statut';
 /** Libellé du type de transaction « Location » dans le référentiel : son prix est mensuel, sans prix au m². */
 const RENTAL_TRANSACTION = 'location';
 
+/** État commercial d'un bien vendu (non modifiable tant que la vente n'est pas annulée). */
+export const SOLD_COMMERCIAL_STATUS = 'Vendu';
+
+export function isSoldListing(listing: AgencyListing): boolean {
+  return listing.commercialStatus === SOLD_COMMERCIAL_STATUS;
+}
+
+/** Le gestionnaire modifie toute annonce non vendue de son agence ; l'agent simple uniquement les siennes. */
+export function canManageListing(listing: AgencyListing, isManager: boolean): boolean {
+  return (isManager || listing.isOwnListing) && !isSoldListing(listing);
+}
+
 /** Étiquette affichée : clé de traduction et variante de style (BEM). */
 export interface ListingBadge {
   key: string;

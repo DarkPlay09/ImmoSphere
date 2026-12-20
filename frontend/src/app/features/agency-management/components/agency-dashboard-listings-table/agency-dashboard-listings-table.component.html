@@ -84,7 +84,7 @@
           </td>
           <td>
             <div class="dashboard-listings__actions">
-              @if (row.listing.isOwnListing) {
+              @if (row.canManage) {
                 <a
                   class="dashboard-listings__manage"
                   routerLink="/publier-un-bien"
@@ -96,6 +96,16 @@
                 >
                   {{ 'agencyManagement.listings.actions.manageShort' | translate }}
                 </a>
+              } @else if (row.sold) {
+                <button
+                  type="button"
+                  class="dashboard-listings__manage"
+                  aria-disabled="true"
+                  [attr.aria-label]="'agencyManagement.listings.actions.manageSoldUnavailable' | translate"
+                  [title]="'agencyManagement.listings.actions.manageSoldUnavailable' | translate"
+                >
+                  {{ 'agencyManagement.listings.actions.manageShort' | translate }}
+                </button>
               } @else {
                 <button
                   type="button"

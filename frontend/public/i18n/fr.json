@@ -2851,7 +2851,8 @@
         "manageShort": "Gérer",
         "manage": "Gérer l’annonce « {{title}} »",
         "manageUnavailable": "Gérer : bientôt disponible pour les annonces de {{name}}",
-        "view": "Voir le bien « {{title}} »"
+        "view": "Voir le bien « {{title}} »",
+        "manageSoldUnavailable": "Un bien vendu ne peut pas être modifié tant que la vente n’est pas annulée."
       },
       "pagination": {
         "label": "Pagination des annonces",

@@ -14,6 +14,10 @@ public static class ApiErrorCodes
     public const string AgenceNotFound = "AGENCE_NOT_FOUND";
     public const string BienNotFound = "BIEN_NOT_FOUND";
     public const string PropertyNotOwned = "PROPERTY_NOT_OWNED";
+    public const string BienSoldNotEditable = "BIEN_SOLD_NOT_EDITABLE";
+    public const string BienSoldOnly = "BIEN_SOLD_ONLY";
+    public const string AgentNotInAgency = "AGENT_NOT_IN_AGENCY";
+    public const string AgentNotActive = "AGENT_NOT_ACTIVE";
     public const string InvalidRegion = "INVALID_REGION";
     public const string InvalidSort = "INVALID_SORT";
     public const string InvalidPage = "INVALID_PAGE";

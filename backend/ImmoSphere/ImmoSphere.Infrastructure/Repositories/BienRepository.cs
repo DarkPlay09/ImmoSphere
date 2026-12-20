@@ -241,6 +241,7 @@ public partial class BienRepository : IBienRepository
         CancellationToken cancellationToken)
     {
         BienEntity? entity = await _context.Biens
+            .Include(b => b.EtatVente)
             .SingleOrDefaultAsync(b => b.Id == bienId, cancellationToken);
 
         if (entity is null)
@@ -251,6 +252,11 @@ public partial class BienRepository : IBienRepository
         if (!await DroitsBienQuery.PeutGererBienAsync(_context, identityUserId, entity.AnnonceurId, cancellationToken))
         {
             return StatutModificationBrouillonBien.Interdit;
+        }
+
+        if (entity.EtatVente?.Libelle == EtatsCommerciauxBien.Vendu)
+        {
+            return StatutModificationBrouillonBien.BienVendu;
         }
 
         if (!await _context.TypesBien.AnyAsync(
@@ -571,6 +577,7 @@ public partial class BienRepository : IBienRepository
         CancellationToken cancellationToken)
     {
         BienEntity? entity = await _context.Biens
+            .Include(b => b.EtatVente)
             .Where(b => b.Id == bienId)
             .SingleOrDefaultAsync(cancellationToken);
 
@@ -589,8 +596,9 @@ public partial class BienRepository : IBienRepository
             return StatutPublicationAnnonce.RetireeParModeration;
         }
 
-        if (entity.StatutPublication is not StatutAnnonce.Brouillon
-            and not StatutAnnonce.Retiree)
+        if (entity.EtatVente?.Libelle == EtatsCommerciauxBien.Vendu
+            || entity.StatutPublication is not StatutAnnonce.Brouillon
+                and not StatutAnnonce.Retiree)
         {
             return StatutPublicationAnnonce.EtatInvalide;
         }
@@ -607,6 +615,7 @@ public partial class BienRepository : IBienRepository
         CancellationToken cancellationToken)
     {
         BienEntity? entity = await _context.Biens
+            .Include(b => b.EtatVente)
             .Where(b => b.Id == bienId)
             .SingleOrDefaultAsync(cancellationToken);
 
@@ -620,7 +629,8 @@ public partial class BienRepository : IBienRepository
             return StatutRetraitAnnonce.Interdit;
         }
 
-        if (entity.StatutPublication != StatutAnnonce.Publiee)
+        if (entity.EtatVente?.Libelle == EtatsCommerciauxBien.Vendu
+            || entity.StatutPublication != StatutAnnonce.Publiee)
         {
             return StatutRetraitAnnonce.EtatInvalide;
         }

@@ -66,6 +66,7 @@ export class AgencyListingsPageComponent {
   private readonly route = inject(ActivatedRoute);
 
   readonly pageSize = AGENCY_LISTINGS_PAGE_SIZE;
+  readonly isManager = computed(() => this.memberStore.isManager());
   readonly isSimpleAgent = computed(() => this.memberStore.member() !== null && !this.memberStore.isManager());
   readonly showAgentFilter = computed(() => !this.isSimpleAgent());
   readonly descriptionKey = computed(() =>

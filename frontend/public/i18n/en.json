@@ -2847,7 +2847,8 @@
         "manageShort": "Manage",
         "manage": "Manage the listing “{{title}}”",
         "manageUnavailable": "Manage: coming soon for listings by {{name}}",
-        "view": "View the property “{{title}}”"
+        "view": "View the property “{{title}}”",
+        "manageSoldUnavailable": "A sold property cannot be edited until the sale is cancelled."
       },
       "pagination": {
         "label": "Listings pagination",

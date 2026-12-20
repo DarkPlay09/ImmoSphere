@@ -2848,7 +2848,8 @@
         "manageShort": "Beheren",
         "manage": "Advertentie „{{title}}” beheren",
         "manageUnavailable": "Beheren: binnenkort beschikbaar voor advertenties van {{name}}",
-        "view": "Pand „{{title}}” bekijken"
+        "view": "Pand „{{title}}” bekijken",
+        "manageSoldUnavailable": "Een verkocht pand kan niet worden bewerkt zolang de verkoop niet is geannuleerd."
       },
       "pagination": {
         "label": "Paginering van de advertenties",

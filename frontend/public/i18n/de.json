@@ -2847,7 +2847,8 @@
         "manageShort": "Verwalten",
         "manage": "Inserat „{{title}}“ verwalten",
         "manageUnavailable": "Verwalten: bald verfügbar für Inserate von {{name}}",
-        "view": "Immobilie „{{title}}“ ansehen"
+        "view": "Immobilie „{{title}}“ ansehen",
+        "manageSoldUnavailable": "Eine verkaufte Immobilie kann nicht bearbeitet werden, solange der Verkauf nicht storniert wurde."
       },
       "pagination": {
         "label": "Seitennavigation der Inserate",

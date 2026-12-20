@@ -61,7 +61,7 @@
 
 <td class="listing-row__cell listing-row__cell--end">
   <div class="listing-row__actions">
-    @if (listing().isOwnListing) {
+    @if (canManage()) {
       <a
         class="listing-row__manage"
         [routerLink]="['/publier-un-bien']"
@@ -70,6 +70,16 @@
       >
         {{ 'agencyManagement.listings.actions.manageShort' | translate }}
       </a>
+    } @else if (sold()) {
+      <button
+        type="button"
+        class="listing-row__manage"
+        aria-disabled="true"
+        [attr.aria-label]="'agencyManagement.listings.actions.manageSoldUnavailable' | translate"
+        [title]="'agencyManagement.listings.actions.manageSoldUnavailable' | translate"
+      >
+        {{ 'agencyManagement.listings.actions.manageShort' | translate }}
+      </button>
     } @else {
       <button
         type="button"

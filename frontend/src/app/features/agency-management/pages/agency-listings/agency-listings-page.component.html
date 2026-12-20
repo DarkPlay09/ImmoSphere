@@ -66,7 +66,7 @@
           </thead>
           <tbody>
             @for (listing of listings(); track listing.id) {
-              <tr app-agency-listing-row [listing]="listing"></tr>
+              <tr app-agency-listing-row [listing]="listing" [isManager]="isManager()"></tr>
             }
           </tbody>
         </table>

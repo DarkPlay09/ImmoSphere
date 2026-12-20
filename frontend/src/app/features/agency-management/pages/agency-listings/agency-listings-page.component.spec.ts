@@ -12,7 +12,7 @@ import { AgencyMemberStore } from '../../data-access/agency-member.store';
 import { AgencyListing, AgencyListingsFilters, AgencyListingsPage } from '../../models/agency-listings.model';
 import { AgencyMemberProfile } from '../../models/agency-member-profile.model';
 import { AgencyListingsPageComponent } from './agency-listings-page.component';
-import { listingLocation, pageRange, pricePerSquareMeter } from './agency-listings-view';
+import { canManageListing, listingLocation, pageRange, pricePerSquareMeter } from './agency-listings-view';
 
 const OWN_LISTING: AgencyListing = {
   id: 25,
@@ -210,7 +210,43 @@ describe('AgencyListingsPageComponent', () => {
     expect(rows().length).toBe(2);
   });
 
-  it('ne permet de gérer que ses propres annonces', async () => {
+  it('permet au gestionnaire de gérer toutes les annonces non vendues, mais bloque les biens vendus', async () => {
+    const soldListing: AgencyListing = { ...OWN_LISTING, id: 40, commercialStatus: 'Vendu' };
+    api.getListings.mockReturnValue(of({ ...PAGE, items: [OWN_LISTING, COLLEAGUE_LISTING, soldListing], total: 3 }));
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideTranslateService(),
+        provideRouter([{ path: 'agency/properties', component: AgencyListingsPageComponent }]),
+        { provide: AgencyListingsService, useValue: api },
+        {
+          provide: AgencyListingsOptionsService,
+          useValue: { getOptions: () => of({ agents: [], transactionTypes: [], propertyTypes: [] }) },
+        },
+        {
+          provide: AgencyMemberStore,
+          useValue: {
+            member: signal({ isManager: true, agency: { id: 1, name: 'Immo Meuse' } } as AgencyMemberProfile),
+            isManager: signal(true),
+          },
+        },
+      ],
+    });
+
+    await open();
+
+    expect(rows()[0].querySelector<HTMLAnchorElement>('a.listing-row__manage')?.getAttribute('href')).toBe(
+      '/publier-un-bien?draftId=25',
+    );
+    expect(rows()[1].querySelector<HTMLAnchorElement>('a.listing-row__manage')?.getAttribute('href')).toBe(
+      '/publier-un-bien?draftId=31',
+    );
+    const soldManage = rows()[2].querySelector<HTMLButtonElement>('button.listing-row__manage');
+    expect(soldManage?.getAttribute('aria-disabled')).toBe('true');
+    expect(soldManage?.getAttribute('aria-label')).toContain('agencyManagement.listings.actions.manageSoldUnavailable');
+  });
+
+  it('ne permet à un agent simple de gérer que ses propres annonces', async () => {
     await open();
 
     const ownManage = rows()[0].querySelector<HTMLAnchorElement>('a.listing-row__manage');
@@ -271,5 +307,14 @@ describe('agency-listings-view', () => {
   it('borne l’intervalle affiché à la dernière page', () => {
     expect(pageRange(4, 10, 36)).toEqual({ from: 31, to: 36, total: 36 });
     expect(pageRange(1, 10, 0)).toEqual({ from: 0, to: 0, total: 0 });
+  });
+
+  it('applique les droits de modification selon le rôle et l’état vendu', () => {
+    const sold: AgencyListing = { ...OWN_LISTING, commercialStatus: 'Vendu' };
+    expect(canManageListing(COLLEAGUE_LISTING, true)).toBe(true);
+    expect(canManageListing(COLLEAGUE_LISTING, false)).toBe(false);
+    expect(canManageListing(OWN_LISTING, false)).toBe(true);
+    expect(canManageListing(sold, true)).toBe(false);
+    expect(canManageListing(sold, false)).toBe(false);
   });
 });
