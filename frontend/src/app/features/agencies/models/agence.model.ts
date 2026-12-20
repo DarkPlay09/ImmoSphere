@@ -106,8 +106,8 @@ export interface AgenceSpecifications {
 }
 
 export interface AgenceLanguage {
-  /** Libellé traduit via `navbar.languages.<code>`. */
-  code: 'fr' | 'nl' | 'de' | 'en';
+  /** Libellé traduit via `agences.detail.languages.<code>`. */
+  code: 'fr' | 'nl' | 'de' | 'en' | 'es' | 'it';
   /** Affiche la mention « maternelle ». */
   native?: boolean;
 }

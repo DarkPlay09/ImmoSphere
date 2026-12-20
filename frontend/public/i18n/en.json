@@ -782,11 +782,11 @@
       "websiteAria": "{{site}} (opens in a new tab)",
       "aboutEyebrow": "About the agency",
       "aboutTitle": "About {{name}}",
-      "specsTitle": "Agency specifications",
+      "specsTitle": "Agency services",
       "specs": {
-        "zone": "Main area of activity",
-        "propertyTypes": "Property types handled",
-        "transactionPoles": "Transaction areas",
+        "zone": "Area of activity",
+        "propertyTypes": "Property types",
+        "transactionPoles": "Transaction types offered",
         "languages": "Languages spoken"
       },
       "nativeLanguage": "{{language}} (native)",
@@ -808,6 +808,44 @@
         "title": "Agency not found",
         "text": "This agency does not exist or is no longer listed on ImmoSphere.",
         "back": "Back to the agency list"
+      },
+      "propertyTypeValues": {
+        "APPARTEMENTS": "Apartments",
+        "MAISONS_DE_MAITRE": "Townhouses",
+        "IMMEUBLES_DE_RAPPORT": "Investment properties",
+        "PROJETS_NEUFS": "New developments",
+        "PARKINGS": "Parking and garages",
+        "COMMERCES": "Commercial premises"
+      },
+      "serviceValues": {
+        "VENTE": "Sales",
+        "LOCATION": "Rentals",
+        "ESTIMATION": "Valuation",
+        "VISITES_VIRTUELLES": "360° virtual tours",
+        "ACCOMPAGNEMENT_NOTARIAL": "Notarial support"
+      },
+      "languages": {
+        "fr": "French",
+        "nl": "Dutch",
+        "de": "German",
+        "en": "English",
+        "es": "Spanish",
+        "it": "Italian"
+      },
+      "tagValues": {
+        "PROXIMITE_TRANSPORTS": "Close to public transport",
+        "ISOLATION_RENFORCEE": "Enhanced insulation",
+        "ESPACE_EXTERIEUR": "Outdoor space",
+        "MAISONS": "Houses",
+        "MAISONS_4_FACADES": "Detached houses",
+        "TERRAINS": "Land",
+        "VILLAS": "Villas",
+        "STUDIOS": "Studios",
+        "INVESTISSEMENT": "Investment",
+        "GESTION_LOCATIVE": "Property management",
+        "RESIDENTIEL": "Residential",
+        "NEUF": "New build",
+        "BIENS_EXCEPTION": "Prestige properties"
       }
     }
   },
@@ -2221,17 +2259,17 @@
         "title": "Presentation & Specialities",
         "description": "Public description & Editorial line",
         "characters": "{{count}} / {{max}} characters",
-        "areas": "Areas served & Neighbourhoods covered",
+        "areas": "Areas served",
         "addArea": "+ Add a municipality…",
         "addAreaButton": "Add the municipality",
         "addAreaHint": "Press Enter to add the municipality.",
         "removeArea": "Remove {{name}}",
-        "propertyTypes": "Property types managed",
-        "languages": "Negotiation & reception languages",
+        "propertyTypes": "Property types",
+        "languages": "Languages spoken",
         "addLanguage": "Add",
         "chooseLanguage": "Choose a language to add",
         "removeLanguage": "Remove {{name}}",
-        "services": "Certified services"
+        "services": "Agency services"
       },
       "logo": {
         "eyebrow": "Public presentation",

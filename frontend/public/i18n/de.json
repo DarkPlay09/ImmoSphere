@@ -782,11 +782,11 @@
       "websiteAria": "{{site}} (öffnet in einem neuen Tab)",
       "aboutEyebrow": "Vorstellung der Agentur",
       "aboutTitle": "Über {{name}}",
-      "specsTitle": "Merkmale der Agentur",
+      "specsTitle": "Leistungen der Agentur",
       "specs": {
-        "zone": "Haupttätigkeitsgebiet",
-        "propertyTypes": "Betreute Immobilienarten",
-        "transactionPoles": "Transaktionsbereiche",
+        "zone": "Tätigkeitsgebiet",
+        "propertyTypes": "Immobilienarten",
+        "transactionPoles": "Angebotene Transaktionsarten",
         "languages": "Gesprochene Sprachen"
       },
       "nativeLanguage": "{{language}} (Muttersprache)",
@@ -808,6 +808,44 @@
         "title": "Agentur nicht gefunden",
         "text": "Diese Agentur existiert nicht oder ist nicht mehr auf ImmoSphere gelistet.",
         "back": "Zurück zur Agenturliste"
+      },
+      "propertyTypeValues": {
+        "APPARTEMENTS": "Wohnungen",
+        "MAISONS_DE_MAITRE": "Herrenhäuser",
+        "IMMEUBLES_DE_RAPPORT": "Renditeobjekte",
+        "PROJETS_NEUFS": "Neubauprojekte",
+        "PARKINGS": "Stellplätze und Garagen",
+        "COMMERCES": "Gewerbeflächen"
+      },
+      "serviceValues": {
+        "VENTE": "Verkauf",
+        "LOCATION": "Vermietung",
+        "ESTIMATION": "Bewertung",
+        "VISITES_VIRTUELLES": "360°-Rundgänge",
+        "ACCOMPAGNEMENT_NOTARIAL": "Notarielle Begleitung"
+      },
+      "languages": {
+        "fr": "Französisch",
+        "nl": "Niederländisch",
+        "de": "Deutsch",
+        "en": "Englisch",
+        "es": "Spanisch",
+        "it": "Italienisch"
+      },
+      "tagValues": {
+        "PROXIMITE_TRANSPORTS": "Nähe zu öffentlichen Verkehrsmitteln",
+        "ISOLATION_RENFORCEE": "Verstärkte Wärmedämmung",
+        "ESPACE_EXTERIEUR": "Außenbereich",
+        "MAISONS": "Häuser",
+        "MAISONS_4_FACADES": "Freistehende Häuser",
+        "TERRAINS": "Grundstücke",
+        "VILLAS": "Villen",
+        "STUDIOS": "Studios",
+        "INVESTISSEMENT": "Investment",
+        "GESTION_LOCATIVE": "Mietverwaltung",
+        "RESIDENTIEL": "Wohnimmobilien",
+        "NEUF": "Neubau",
+        "BIENS_EXCEPTION": "Exklusive Immobilien"
       }
     }
   },
@@ -2221,17 +2259,17 @@
         "title": "Vorstellung & Spezialgebiete",
         "description": "Öffentliche Beschreibung & Redaktionelle Linie",
         "characters": "{{count}} / {{max}} Zeichen",
-        "areas": "Tätigkeitsgebiete & Abgedeckte Viertel",
+        "areas": "Tätigkeitsgebiete",
         "addArea": "+ Gemeinde hinzufügen…",
         "addAreaButton": "Gemeinde hinzufügen",
         "addAreaHint": "Drücken Sie die Eingabetaste, um die Gemeinde hinzuzufügen.",
         "removeArea": "{{name}} entfernen",
-        "propertyTypes": "Verwaltete Immobilienarten",
-        "languages": "Verhandlungs- & Empfangssprachen",
+        "propertyTypes": "Immobilienarten",
+        "languages": "Gesprochene Sprachen",
         "addLanguage": "Hinzufügen",
         "chooseLanguage": "Sprache zum Hinzufügen wählen",
         "removeLanguage": "{{name}} entfernen",
-        "services": "Zertifizierte Leistungen"
+        "services": "Leistungen der Agentur"
       },
       "logo": {
         "eyebrow": "Öffentlicher Auftritt",

@@ -101,6 +101,32 @@ public sealed class AgenceRepositoryTest
         Assert.AreEqual(0, agence.BiensVendusRecents.Count);
     }
 
+    [TestMethod]
+    public async Task FindByIdShouldExposeProfileSpecialtiesAsFallbackWhenSpecificationsAreEmpty()
+    {
+        await using var context = CreateContext();
+        context.Agences.Add(new AgenceEntity
+        {
+            Id = 6,
+            Nom = "Immo Profil",
+            Perimetres = ["Liège", "Seraing"],
+            Typologies = ["APPARTEMENTS", "MAISONS_DE_MAITRE"],
+            Services = ["VENTE", "LOCATION"],
+            Langues = ["fr", "en", "es"],
+        });
+        await context.SaveChangesAsync();
+
+        var agence = await new AgenceRepository(context).FindByIdAsync(6);
+
+        Assert.IsNotNull(agence);
+        Assert.AreEqual("Liège, Seraing", agence.Specifications.Zone);
+        Assert.AreEqual("APPARTEMENTS, MAISONS_DE_MAITRE", agence.Specifications.TypesBiens);
+        Assert.AreEqual("VENTE, LOCATION", agence.Specifications.PolesTransaction);
+        CollectionAssert.AreEqual(
+            new[] { "fr", "en", "es" },
+            agence.Specifications.Langues.Select(l => l.Code).ToArray());
+    }
+
     private static ApplicationDbContext CreateContext()
     {
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()

@@ -202,6 +202,10 @@ public class AgenceRepository : IAgenceRepository
             LienPlateforme = a.LienPlateforme,
             Bce = a.Bce,
             AnneeFondation = a.AnneeFondation,
+            Perimetres = a.Perimetres,
+            Typologies = a.Typologies,
+            Langues = a.Langues,
+            Services = a.Services,
 
             Specifications = a.Specifications
                 .OrderBy(s => s.SpecificationId)

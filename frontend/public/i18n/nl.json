@@ -781,11 +781,11 @@
       "websiteAria": "{{site}} (opent in een nieuw tabblad)",
       "aboutEyebrow": "Voorstelling van het kantoor",
       "aboutTitle": "Over {{name}}",
-      "specsTitle": "Specificaties van het kantoor",
+      "specsTitle": "Diensten van het kantoor",
       "specs": {
-        "zone": "Belangrijkste werkgebied",
-        "propertyTypes": "Beheerde vastgoedtypes",
-        "transactionPoles": "Transactiedomeinen",
+        "zone": "Werkgebied",
+        "propertyTypes": "Vastgoedtypes",
+        "transactionPoles": "Aangeboden transactietypes",
         "languages": "Gesproken talen"
       },
       "nativeLanguage": "{{language}} (moedertaal)",
@@ -807,6 +807,45 @@
         "title": "Kantoor niet gevonden",
         "text": "Dit kantoor bestaat niet of staat niet meer op ImmoSphere.",
         "back": "Terug naar de lijst met kantoren"
+      },
+      "servicesLabel": "Diensten bij het pand",
+      "propertyTypeValues": {
+        "APPARTEMENTS": "Appartementen",
+        "MAISONS_DE_MAITRE": "Herenhuizen",
+        "IMMEUBLES_DE_RAPPORT": "Opbrengsteigendommen",
+        "PROJETS_NEUFS": "Nieuwbouwprojecten",
+        "PARKINGS": "Parkings en garages",
+        "COMMERCES": "Handelspanden"
+      },
+      "serviceValues": {
+        "VENTE": "Verkoop",
+        "LOCATION": "Verhuur",
+        "ESTIMATION": "Schatting",
+        "VISITES_VIRTUELLES": "360°-virtuele rondleidingen",
+        "ACCOMPAGNEMENT_NOTARIAL": "Notariële begeleiding"
+      },
+      "languages": {
+        "fr": "Frans",
+        "nl": "Nederlands",
+        "de": "Duits",
+        "en": "Engels",
+        "es": "Spaans",
+        "it": "Italiaans"
+      },
+      "tagValues": {
+        "PROXIMITE_TRANSPORTS": "Nabij openbaar vervoer",
+        "ISOLATION_RENFORCEE": "Versterkte isolatie",
+        "ESPACE_EXTERIEUR": "Buitenruimte",
+        "MAISONS": "Huizen",
+        "MAISONS_4_FACADES": "Open bebouwingen",
+        "TERRAINS": "Gronden",
+        "VILLAS": "Villa’s",
+        "STUDIOS": "Studio’s",
+        "INVESTISSEMENT": "Investering",
+        "GESTION_LOCATIVE": "Verhuurbeheer",
+        "RESIDENTIEL": "Residentieel",
+        "NEUF": "Nieuwbouw",
+        "BIENS_EXCEPTION": "Exclusief vastgoed"
       }
     }
   },
@@ -2221,17 +2260,17 @@
         "title": "Voorstelling & Specialiteiten",
         "description": "Openbare beschrijving & Redactionele lijn",
         "characters": "{{count}} / {{max}} tekens",
-        "areas": "Werkingsgebieden & Gedekte wijken",
+        "areas": "Werkgebieden",
         "addArea": "+ Gemeente toevoegen…",
         "addAreaButton": "Gemeente toevoegen",
         "addAreaHint": "Druk op Enter om de gemeente toe te voegen.",
         "removeArea": "{{name}} verwijderen",
-        "propertyTypes": "Beheerde vastgoedtypes",
-        "languages": "Onderhandelings- & onthaaltalen",
+        "propertyTypes": "Vastgoedtypes",
+        "languages": "Gesproken talen",
         "addLanguage": "Toevoegen",
         "chooseLanguage": "Kies een taal om toe te voegen",
         "removeLanguage": "{{name}} verwijderen",
-        "services": "Gecertificeerde diensten"
+        "services": "Diensten van het kantoor"
       },
       "logo": {
         "eyebrow": "Openbare voorstelling",

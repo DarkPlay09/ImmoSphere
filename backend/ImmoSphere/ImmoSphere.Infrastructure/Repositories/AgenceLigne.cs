@@ -20,6 +20,11 @@ internal sealed class AgenceLigne
     public string? Bce { get; init; }
     public int? AnneeFondation { get; init; }
 
+    public List<string> Perimetres { get; init; } = new();
+    public List<string> Typologies { get; init; } = new();
+    public List<string> Langues { get; init; } = new();
+    public List<string> Services { get; init; } = new();
+
     public List<SpecificationLigne> Specifications { get; init; } = new();
 
     /// <summary>Moyenne des étoiles des avis reçus par les membres ; null sans avis noté.</summary>

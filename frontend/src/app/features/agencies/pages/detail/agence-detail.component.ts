@@ -12,6 +12,7 @@ import { AgenceSoldPropertiesComponent } from '../../components/agence-sold-prop
 import { AgenceSpecsComponent } from '../../components/agence-specs/agence-specs.component';
 import { AgencesService } from '../../data-access/agences.service';
 import { Agence } from '../../models/agence.model';
+import { hasAgenceSpecifications } from '../../utils/agence-labels';
 
 type AgenceDetailState =
   | { status: 'loading' }
@@ -70,6 +71,11 @@ export class AgenceDetailComponent {
   readonly hasAbout = computed(() => {
     const agence = this.agence();
     return agence ? hasAgenceAboutContent(agence) : false;
+  });
+
+  readonly hasSpecs = computed(() => {
+    const agence = this.agence();
+    return agence ? hasAgenceSpecifications(agence.specifications) : false;
   });
 
   readonly soldProperties = computed(() => this.agence()?.recentSoldProperties ?? []);

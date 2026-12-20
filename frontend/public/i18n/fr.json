@@ -784,14 +784,14 @@
       },
       "website": "Site officiel & réseau",
       "websiteAria": "{{site}} (s’ouvre dans un nouvel onglet)",
-      "aboutEyebrow": "Présentation du cabinet",
+      "aboutEyebrow": "Présentation de l’agence",
       "aboutTitle": "À propos de {{name}}",
-      "specsTitle": "Spécifications de l’agence",
+      "specsTitle": "Services de l’agence",
       "specs": {
-        "zone": "Zone d’activité prioritaire",
-        "propertyTypes": "Typologies de biens gérées",
-        "transactionPoles": "Pôles de transaction",
-        "languages": "Langues véhiculées"
+        "zone": "Zone d’activité",
+        "propertyTypes": "Types de biens",
+        "transactionPoles": "Types de transactions proposées",
+        "languages": "Langues parlées"
       },
       "nativeLanguage": "{{language}} (maternelle)",
       "soldProperties": {
@@ -812,6 +812,44 @@
         "title": "Agence introuvable",
         "text": "Cette agence n’existe pas ou n’est plus référencée sur ImmoSphere.",
         "back": "Retour à la liste des agences"
+      },
+      "propertyTypeValues": {
+        "APPARTEMENTS": "Appartements",
+        "MAISONS_DE_MAITRE": "Maisons de maître",
+        "IMMEUBLES_DE_RAPPORT": "Immeubles de rapport",
+        "PROJETS_NEUFS": "Projets neufs",
+        "PARKINGS": "Parkings et garages",
+        "COMMERCES": "Commerces"
+      },
+      "serviceValues": {
+        "VENTE": "Vente",
+        "LOCATION": "Location",
+        "ESTIMATION": "Estimation",
+        "VISITES_VIRTUELLES": "Visites virtuelles 360°",
+        "ACCOMPAGNEMENT_NOTARIAL": "Accompagnement notarial"
+      },
+      "languages": {
+        "fr": "Français",
+        "nl": "Néerlandais",
+        "de": "Allemand",
+        "en": "Anglais",
+        "es": "Espagnol",
+        "it": "Italien"
+      },
+      "tagValues": {
+        "PROXIMITE_TRANSPORTS": "Proximité des transports",
+        "ISOLATION_RENFORCEE": "Isolation renforcée",
+        "ESPACE_EXTERIEUR": "Espace extérieur",
+        "MAISONS": "Maisons",
+        "MAISONS_4_FACADES": "Maisons 4 façades",
+        "TERRAINS": "Terrains",
+        "VILLAS": "Villas",
+        "STUDIOS": "Studios",
+        "INVESTISSEMENT": "Investissement",
+        "GESTION_LOCATIVE": "Gestion locative",
+        "RESIDENTIEL": "Résidentiel",
+        "NEUF": "Neuf",
+        "BIENS_EXCEPTION": "Biens d’exception"
       }
     }
   },
@@ -2225,17 +2263,17 @@
         "title": "Présentation & Spécialités",
         "description": "Description publique & Ligne éditoriale",
         "characters": "{{count}} / {{max}} caractères",
-        "areas": "Périmètres d'intervention & Quartiers couverts",
+        "areas": "Zones d’activité",
         "addArea": "+ Ajouter une commune...",
         "addAreaButton": "Ajouter la commune",
         "addAreaHint": "Appuyez sur Entrée pour ajouter la commune.",
         "removeArea": "Retirer {{name}}",
-        "propertyTypes": "Typologies d'actifs gérés",
-        "languages": "Langues de négociation & d'accueil",
+        "propertyTypes": "Types de biens",
+        "languages": "Langues parlées",
         "addLanguage": "Ajouter",
         "chooseLanguage": "Choisir une langue à ajouter",
         "removeLanguage": "Retirer {{name}}",
-        "services": "Services & Prises en charge certifiées"
+        "services": "Services de l’agence"
       },
       "logo": {
         "eyebrow": "Présentation publique",
