@@ -25,6 +25,8 @@
     </button>
   </div>
 
+  <app-appointment-calendar-legend [statuses]="legendStatuses" />
+
   <div class="agency-calendar__weekdays" aria-hidden="true">
     @for (weekday of weekdays(); track $index) {
       <span>{{ weekday }}</span>
@@ -55,12 +57,18 @@
 
         <div class="agency-calendar__events">
           @for (item of day.appointments.slice(0, 2); track item.id) {
+            @let visual = statusVisual(item);
             <button
               type="button"
               class="agency-calendar__event"
-              [attr.data-status]="statusModifier(item)"
+              [attr.data-status]="visual.status"
+              [style.background-color]="visual.background"
+              [style.color]="visual.text"
+              [style.border-color]="visual.border"
+              [title]="(statusLabelKey(item) | translate) + ' — ' + formatTime(item.dateTimeUtc)"
               (click)="inspect.emit(item)"
             >
+              <span aria-hidden="true">{{ visual.symbol }}</span>
               <strong>{{ formatTime(item.dateTimeUtc) }}</strong>
               <span class="agency-calendar__event-title">
                 {{ item.property.title || ('agencyManagement.appointments.untitledProperty' | translate) }}
@@ -100,7 +108,15 @@
                 </span>
               </div>
               <div class="agency-calendar__day-item-end">
-                <span class="agency-calendar__status" [attr.data-status]="statusModifier(item)">
+                @let visual = statusVisual(item);
+                <span
+                  class="agency-calendar__status"
+                  [attr.data-status]="visual.status"
+                  [style.background-color]="visual.background"
+                  [style.color]="visual.text"
+                  [style.border-color]="visual.border"
+                >
+                  <span aria-hidden="true">{{ visual.symbol }}</span>
                   {{ statusLabelKey(item) | translate }}
                 </span>
                 <button type="button" class="agency-calendar__detail-btn" (click)="inspect.emit(item)">

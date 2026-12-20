@@ -1434,7 +1434,17 @@
       "dayLabel": "{{date}}: {{count}} appointments",
       "selectedDate": "Appointments on {{date}}",
       "more": "+{{count}} more",
-      "empty": "No appointments on this date."
+      "empty": "No appointments on this date.",
+      "legend": {
+        "title": "Legend:",
+        "ariaLabel": "Calendar status legend",
+        "pending": "Pending",
+        "confirmed": "Confirmed",
+        "modified": "Modified",
+        "cancelled": "Cancelled",
+        "refused": "Refused",
+        "past": "Completed"
+      }
     },
     "reschedule": {
       "title": "Reschedule the viewing",
@@ -2978,7 +2988,8 @@
         "refused": "Refused",
         "cancelled": "Cancelled",
         "past": "Past",
-        "expired": "Expired"
+        "expired": "Expired",
+        "modified": "Modified"
       },
       "actions": {
         "addAvailability": "+ Add availability",

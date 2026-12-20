@@ -12,7 +12,10 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { environment } from '../../../../../../environments/environments';
 
-import { StatusBadgeComponent } from '../../../../shared/ui/status-badge/status-badge.component';
+import {
+  getAppointmentStatusVisual,
+  resolveAppointmentVisualStatus,
+} from '../../../../shared/appointments/appointment-status-visual';
 import { ActionButtonComponent } from '../../../../shared/ui/action-button/action-button.component';
 
 import {
@@ -41,7 +44,7 @@ const PROPERTY_TYPES = [
 @Component({
   selector: 'app-appointment-card',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, StatusBadgeComponent, ActionButtonComponent],
+  imports: [RouterLink, TranslatePipe, ActionButtonComponent],
   templateUrl: './appointment-card.component.html',
   styleUrl: './appointment-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -58,6 +61,12 @@ export class AppointmentCardComponent {
     this.hasPendingModification()
       ? 'appointments.reschedule.pending'
       : `appointments.status.${this.status()}`,
+  );
+
+  readonly statusVisual = computed(() =>
+    getAppointmentStatusVisual(
+      resolveAppointmentVisualStatus(this.appointment().statut, this.hasPendingModification()),
+    ),
   );
 
   readonly statusTone = computed(() =>

@@ -1438,7 +1438,17 @@
       "dayLabel": "{{date}} : {{count}} rendez-vous",
       "selectedDate": "Rendez-vous du {{date}}",
       "more": "+{{count}} autres",
-      "empty": "Aucun rendez-vous pour cette date."
+      "empty": "Aucun rendez-vous pour cette date.",
+      "legend": {
+        "title": "Légende :",
+        "ariaLabel": "Légende des statuts du calendrier",
+        "pending": "En attente",
+        "confirmed": "Confirmé",
+        "modified": "Modifié",
+        "cancelled": "Annulé",
+        "refused": "Refusé",
+        "past": "Terminé"
+      }
     },
     "reschedule": {
       "title": "Replanifier la visite",
@@ -2982,7 +2992,8 @@
         "refused": "Refusé",
         "cancelled": "Annulé",
         "past": "Passé",
-        "expired": "Expiré"
+        "expired": "Expiré",
+        "modified": "Modifié"
       },
       "actions": {
         "addAvailability": "+ Ajouter des disponibilités",

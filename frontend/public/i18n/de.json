@@ -1434,7 +1434,17 @@
       "dayLabel": "{{date}}: {{count}} Termine",
       "selectedDate": "Termine am {{date}}",
       "more": "+{{count}} weitere",
-      "empty": "Keine Termine an diesem Datum."
+      "empty": "Keine Termine an diesem Datum.",
+      "legend": {
+        "title": "Legende:",
+        "ariaLabel": "Legende der Kalenderstatus",
+        "pending": "Ausstehend",
+        "confirmed": "Bestätigt",
+        "modified": "Geändert",
+        "cancelled": "Storniert",
+        "refused": "Abgelehnt",
+        "past": "Abgeschlossen"
+      }
     },
     "reschedule": {
       "title": "Besichtigung verschieben",
@@ -2978,7 +2988,8 @@
         "refused": "Abgelehnt",
         "cancelled": "Storniert",
         "past": "Vergangen",
-        "expired": "Abgelaufen"
+        "expired": "Abgelaufen",
+        "modified": "Geändert"
       },
       "actions": {
         "addAvailability": "+ Verfügbarkeiten hinzufügen",

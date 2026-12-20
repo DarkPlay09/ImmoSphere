@@ -3,6 +3,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs';
 
+import {
+  AGENCY_CALENDAR_LEGEND_STATUSES,
+  AppointmentStatusVisual,
+} from '../../../../shared/appointments/appointment-status-visual';
+import { AppointmentCalendarLegendComponent } from '../../../../shared/appointments/components/appointment-calendar-legend/appointment-calendar-legend.component';
 import { toLocale } from '../../../../shared/utils/format-rating';
 import { AgencyAppointmentItem } from '../../models/agency-appointments.model';
 import {
@@ -29,7 +34,7 @@ interface AgencyCalendarDay {
 @Component({
   selector: 'app-agency-appointments-calendar',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, AppointmentCalendarLegendComponent],
   templateUrl: './agency-appointments-calendar.component.html',
   styleUrl: './agency-appointments-calendar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -42,6 +47,7 @@ export class AgencyAppointmentsCalendarComponent {
 
   readonly appointments = input.required<readonly AgencyAppointmentItem[]>();
   readonly inspect = output<AgencyAppointmentItem>();
+  readonly legendStatuses = AGENCY_CALENDAR_LEGEND_STATUSES;
 
   readonly locale = computed(() => toLocale(this.language()));
   readonly todayKey = toBelgiumDayKey(new Date());
@@ -134,8 +140,8 @@ export class AgencyAppointmentsCalendarComponent {
     return formatAppointmentFullDate(isoUtc, this.language());
   }
 
-  statusModifier(item: AgencyAppointmentItem): string {
-    return appointmentStatusBadge(item).modifier;
+  statusVisual(item: AgencyAppointmentItem): AppointmentStatusVisual {
+    return appointmentStatusBadge(item).visual;
   }
 
   statusLabelKey(item: AgencyAppointmentItem): string {

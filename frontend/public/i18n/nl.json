@@ -1435,7 +1435,17 @@
       "dayLabel": "{{date}}: {{count}} afspraken",
       "selectedDate": "Afspraken op {{date}}",
       "more": "+{{count}} meer",
-      "empty": "Geen afspraken op deze datum."
+      "empty": "Geen afspraken op deze datum.",
+      "legend": {
+        "title": "Legende:",
+        "ariaLabel": "Legende van de kalenderstatussen",
+        "pending": "In afwachting",
+        "confirmed": "Bevestigd",
+        "modified": "Gewijzigd",
+        "cancelled": "Geannuleerd",
+        "refused": "Geweigerd",
+        "past": "Afgerond"
+      }
     },
     "reschedule": {
       "title": "Bezichtiging verplaatsen",
@@ -2979,7 +2989,8 @@
         "refused": "Geweigerd",
         "cancelled": "Geannuleerd",
         "past": "Voorbij",
-        "expired": "Verlopen"
+        "expired": "Verlopen",
+        "modified": "Gewijzigd"
       },
       "actions": {
         "addAvailability": "+ Beschikbaarheden toevoegen",

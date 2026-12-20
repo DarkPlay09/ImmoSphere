@@ -6,8 +6,14 @@
   [closeDisabled]="submitting()"
   (closeRequested)="onClose()"
 >
-  <span drawer-eyebrow class="appointment-drawer__pill" [class]="'appointment-drawer__pill--' + badge().modifier">
-    <span class="appointment-drawer__pill-dot" aria-hidden="true"></span>
+  <span
+    drawer-eyebrow
+    class="appointment-drawer__pill"
+    [class]="'appointment-drawer__pill--' + badge().modifier"
+    [style.background-color]="badge().visual.background"
+    [style.color]="badge().visual.text"
+  >
+    <span aria-hidden="true">{{ badge().visual.symbol }}</span>
     {{
       (pending() ? 'agencyManagement.appointments.drawer.pendingEyebrow' : badge().key) | translate
     }}

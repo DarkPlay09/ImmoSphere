@@ -34,8 +34,14 @@
         <span class="request-card__separator" aria-hidden="true">•</span>
         <span class="request-card__time">{{ timeRange() }}</span>
       </div>
-      <span class="request-card__badge" [class]="'request-card__badge--' + badge().modifier">
-        <span class="request-card__dot" aria-hidden="true"></span>
+      @let visual = badge().visual;
+      <span
+        class="request-card__badge"
+        [class]="'request-card__badge--' + badge().modifier"
+        [style.background-color]="visual.background"
+        [style.color]="visual.text"
+      >
+        <span aria-hidden="true">{{ visual.symbol }}</span>
         {{ badge().key | translate }}
       </span>
     </div>

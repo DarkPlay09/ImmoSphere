@@ -1,5 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
 
+import {
+  AppointmentStatusVisual,
+  AppointmentVisualStatus,
+  getAppointmentStatusVisual,
+  resolveAppointmentVisualStatus,
+} from '../../../../shared/appointments/appointment-status-visual';
 import { toLocale } from '../../../../shared/utils/format-rating';
 import { getMonogram } from '../../../../shared/utils/profile-initials';
 import { apiErrorCode, loadErrorKey as managementLoadErrorKey } from '../../forms/agency-api-errors';
@@ -30,7 +36,8 @@ export const APPOINTMENT_STATUS = {
 
 export interface AppointmentStatusBadge {
   key: string;
-  modifier: 'pending' | 'confirmed' | 'refused' | 'cancelled' | 'past';
+  modifier: AppointmentVisualStatus;
+  visual: AppointmentStatusVisual;
 }
 
 export interface RelativeDayLabel {
@@ -150,25 +157,30 @@ export function cardPropertySpecs(
   return parts.join(' · ');
 }
 
-/** Badge de statut d'un rendez-vous. */
+/** Badge de statut d'un rendez-vous, aligné sur la source unique des couleurs du calendrier (KAN-441). */
 export function appointmentStatusBadge(
   appointment: AgencyAppointmentItem,
   nowMs = Date.now(),
 ): AppointmentStatusBadge {
-  switch (appointment.status) {
-    case APPOINTMENT_STATUS.pending:
-      return Date.parse(appointment.dateTimeUtc) <= nowMs
-        ? { key: `${APPOINTMENTS_KEYS}.status.expired`, modifier: 'past' }
-        : { key: `${APPOINTMENTS_KEYS}.status.pending`, modifier: 'pending' };
-    case APPOINTMENT_STATUS.confirmed:
-      return { key: `${APPOINTMENTS_KEYS}.status.confirmed`, modifier: 'confirmed' };
-    case APPOINTMENT_STATUS.refused:
-      return { key: `${APPOINTMENTS_KEYS}.status.refused`, modifier: 'refused' };
-    case APPOINTMENT_STATUS.cancelled:
-      return { key: `${APPOINTMENTS_KEYS}.status.cancelled`, modifier: 'cancelled' };
-    default:
-      return { key: `${APPOINTMENTS_KEYS}.status.past`, modifier: 'past' };
+  const isExpiredPending =
+    appointment.status === APPOINTMENT_STATUS.pending && Date.parse(appointment.dateTimeUtc) <= nowMs;
+  const modifier = resolveAppointmentVisualStatus(
+    appointment.status,
+    appointment.hasPendingModification,
+    isExpiredPending,
+  );
+  const visual = getAppointmentStatusVisual(modifier);
+
+  let key: string;
+  if (modifier === 'modified') {
+    key = `${APPOINTMENTS_KEYS}.status.modified`;
+  } else if (isExpiredPending) {
+    key = `${APPOINTMENTS_KEYS}.status.expired`;
+  } else {
+    key = `${APPOINTMENTS_KEYS}.status.${modifier}`;
   }
+
+  return { key, modifier, visual };
 }
 
 /** Seul l'annonceur du bien peut confirmer ou refuser une demande en attente future (UC11). */

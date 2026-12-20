@@ -30,8 +30,14 @@
 </td>
 
 <td class="appointment-row__cell appointment-row__cell--center">
-  <span class="appointment-row__status" [class]="'appointment-row__status--' + badge().modifier">
-    <span class="appointment-row__dot" aria-hidden="true"></span>
+  @let visual = badge().visual;
+  <span
+    class="appointment-row__status"
+    [class]="'appointment-row__status--' + badge().modifier"
+    [style.background-color]="visual.background"
+    [style.color]="visual.text"
+  >
+    <span aria-hidden="true">{{ visual.symbol }}</span>
     {{ badge().key | translate }}
   </span>
 </td>
