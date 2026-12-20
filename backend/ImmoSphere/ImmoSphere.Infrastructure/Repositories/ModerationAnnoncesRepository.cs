@@ -226,7 +226,8 @@ public sealed class ModerationAnnoncesRepository : IModerationAnnoncesRepository
             new DecisionModeration(motif, nowUtc),
             bien.Titre,
             bien.Annonceur.IdentityUser.Email,
-            bien.Annonceur.Prenom);
+            bien.Annonceur.Prenom,
+            bien.Annonceur.AgenceId);
     }
 
     private static string FormaterReference(int bienId) => $"AN-{bienId:D4}";
