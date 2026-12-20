@@ -42,4 +42,10 @@ public class Agence
 
     /// <summary>Six derniers biens vendus par l'agence, du plus récent au plus ancien (sans prix ni adresse exacte).</summary>
     public IReadOnlyList<BienVenduAgence> BiensVendusRecents { get; set; } = [];
+
+    /// <summary>Six derniers biens publiés à vendre ou à louer par l'agence, du plus récent au plus ancien.</summary>
+    public IReadOnlyList<BienDisponibleAgence> BiensDisponibles { get; set; } = [];
+
+    /// <summary>Membres actifs de l'agence visibles sur sa page publique (sans données privées).</summary>
+    public IReadOnlyList<MembrePublicAgence> EquipePublique { get; set; } = [];
 }

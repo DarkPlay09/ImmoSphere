@@ -64,6 +64,14 @@ public class AgenceDto
     /// <summary>Six derniers biens vendus récemment par l'agence (sans prix ni adresse exacte).</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<AgenceSoldPropertyDto>? RecentSoldProperties { get; init; }
+
+    /// <summary>Six derniers biens publiés à vendre ou à louer par l'agence.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<AgenceAvailablePropertyDto>? AvailableProperties { get; init; }
+
+    /// <summary>Membres actifs de l'agence visibles publiquement (sans adresse e-mail ni donnée privée).</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<AgenceTeamMemberDto>? Team { get; init; }
 }
 
 /// <summary>Aperçu public d'un bien vendu par une agence : photo, titre, type et commune uniquement.</summary>
@@ -77,6 +85,43 @@ public class AgenceSoldPropertyDto
 
     public string PropertyType { get; init; } = string.Empty;
     public string City { get; init; } = string.Empty;
+}
+
+/// <summary>Aperçu public d'un bien actuellement proposé (à vendre ou à louer) par une agence.</summary>
+public class AgenceAvailablePropertyDto
+{
+    public int Id { get; init; }
+    public string Title { get; init; } = string.Empty;
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? ImageUrl { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public decimal? Price { get; init; }
+
+    public string PropertyType { get; init; } = string.Empty;
+
+    /// <summary>sale | rent</summary>
+    public string TransactionType { get; init; } = "sale";
+
+    public string City { get; init; } = string.Empty;
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PostalCode { get; init; }
+}
+
+/// <summary>Membre actif d'une agence exposé publiquement : nom, photo et téléphone professionnel uniquement.</summary>
+public class AgenceTeamMemberDto
+{
+    public int Id { get; init; }
+    public string FirstName { get; init; } = string.Empty;
+    public string LastName { get; init; } = string.Empty;
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? PhotoUrl { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Phone { get; init; }
 }
 
 public class AgenceSpecificationsDto

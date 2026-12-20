@@ -1,4 +1,5 @@
 using ImmoSphere.Domain.Core.Agence;
+using ImmoSphere.Domain.Core.Bien;
 
 namespace ImmoSphere.Api.Dtos.Agences;
 
@@ -45,6 +46,12 @@ public static class AgenceDtoMapper
             RecentSoldProperties = agence.BiensVendusRecents.Count > 0
                 ? agence.BiensVendusRecents.Select(ToSoldPropertyDto).ToList()
                 : null,
+            AvailableProperties = agence.BiensDisponibles.Count > 0
+                ? agence.BiensDisponibles.Select(ToAvailablePropertyDto).ToList()
+                : null,
+            Team = agence.EquipePublique.Count > 0
+                ? agence.EquipePublique.Select(ToTeamMemberDto).ToList()
+                : null,
         };
     }
 
@@ -55,6 +62,29 @@ public static class AgenceDtoMapper
         ImageUrl = bien.ImagePrincipale,
         PropertyType = bien.TypeBien,
         City = bien.Localite,
+    };
+
+    private static AgenceAvailablePropertyDto ToAvailablePropertyDto(BienDisponibleAgence bien) => new()
+    {
+        Id = bien.Id,
+        Title = bien.Titre,
+        ImageUrl = bien.ImagePrincipale,
+        Price = bien.Prix,
+        PropertyType = bien.TypeBien,
+        TransactionType = string.Equals(bien.TypeTransaction, TypesTransactionBien.Location, StringComparison.OrdinalIgnoreCase)
+            ? "rent"
+            : "sale",
+        City = bien.Localite,
+        PostalCode = string.IsNullOrWhiteSpace(bien.CodePostal) ? null : bien.CodePostal.Trim(),
+    };
+
+    private static AgenceTeamMemberDto ToTeamMemberDto(MembrePublicAgence membre) => new()
+    {
+        Id = membre.Id,
+        FirstName = membre.Prenom,
+        LastName = membre.Nom,
+        PhotoUrl = membre.Photo,
+        Phone = membre.Telephone,
     };
 
     public static AgenceSearchResultDto ToDto(AgencePage page) => new()
