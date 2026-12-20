@@ -850,6 +850,14 @@
         "RESIDENTIEL": "Résidentiel",
         "NEUF": "Neuf",
         "BIENS_EXCEPTION": "Biens d’exception"
+      },
+      "availableProperties": {
+        "eyebrow": "Portefeuille actuel",
+        "title": "Biens en vente",
+        "subtitle": "Annonces publiées actuellement proposées par l’agence.",
+        "forSaleBadge": "À vendre",
+        "forRentBadge": "À louer",
+        "perMonth": "/ mois"
       }
     }
   },

@@ -846,6 +846,14 @@
         "RESIDENTIEL": "Wohnimmobilien",
         "NEUF": "Neubau",
         "BIENS_EXCEPTION": "Exklusive Immobilien"
+      },
+      "availableProperties": {
+        "eyebrow": "Aktuelles Portfolio",
+        "title": "Immobilien zum Verkauf",
+        "subtitle": "Veröffentlichte Angebote, die diese Agentur derzeit anbietet.",
+        "forSaleBadge": "Zu verkaufen",
+        "forRentBadge": "Zu vermieten",
+        "perMonth": "/ Monat"
       }
     }
   },

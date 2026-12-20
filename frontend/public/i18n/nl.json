@@ -846,6 +846,14 @@
         "RESIDENTIEL": "Residentieel",
         "NEUF": "Nieuwbouw",
         "BIENS_EXCEPTION": "Exclusief vastgoed"
+      },
+      "availableProperties": {
+        "eyebrow": "Actueel aanbod",
+        "title": "Panden te koop",
+        "subtitle": "Gepubliceerde panden die dit kantoor momenteel aanbiedt.",
+        "forSaleBadge": "Te koop",
+        "forRentBadge": "Te huur",
+        "perMonth": "/ maand"
       }
     }
   },

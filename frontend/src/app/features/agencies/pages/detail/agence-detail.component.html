@@ -53,6 +53,10 @@
           <app-agence-sold-properties class="agence-detail__sold" [properties]="soldProperties()" />
         }
 
+        @if (availableProperties().length > 0) {
+          <app-agence-available-properties class="agence-detail__available" [properties]="availableProperties()" />
+        }
+
         <app-agence-avis class="agence-detail__avis" />
       }
     }

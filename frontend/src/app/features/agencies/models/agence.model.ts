@@ -80,6 +80,8 @@ export interface Agence {
   propertyCount?: number;
   /** Six derniers biens vendus récemment par l'agence (sans prix ni adresse exacte). */
   recentSoldProperties?: AgenceSoldProperty[];
+  /** Six derniers biens publiés à vendre ou à louer par l'agence. */
+  availableProperties?: AgenceAvailableProperty[];
 }
 
 /** Aperçu public d'un bien vendu par une agence : photo, titre, type et commune uniquement. */
@@ -89,6 +91,18 @@ export interface AgenceSoldProperty {
   imageUrl?: string;
   propertyType: string;
   city: string;
+}
+
+/** Aperçu public d'un bien actuellement proposé (à vendre ou à louer) par une agence. */
+export interface AgenceAvailableProperty {
+  id: number;
+  title: string;
+  imageUrl?: string;
+  price?: number;
+  propertyType: string;
+  transactionType: 'sale' | 'rent';
+  city: string;
+  postalCode?: string;
 }
 
 /** Clés alignées sur `footer.regions` des traductions. */

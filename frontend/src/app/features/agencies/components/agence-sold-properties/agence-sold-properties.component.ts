@@ -3,15 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 import { AgenceSoldProperty } from '../../models/agence.model';
-
-const PROPERTY_TYPE_KEYS: Record<string, string> = {
-  maison: 'agences.detail.soldProperties.types.house',
-  appartement: 'agences.detail.soldProperties.types.apartment',
-  studio: 'agences.detail.soldProperties.types.studio',
-  villa: 'agences.detail.soldProperties.types.villa',
-  terrain: 'agences.detail.soldProperties.types.land',
-  commercebureau: 'agences.detail.soldProperties.types.commercial',
-};
+import { resolveListedPropertyTypeKey } from '../../utils/agence-labels';
 
 export interface SoldPropertyCardView {
   readonly id: number;
@@ -23,12 +15,7 @@ export interface SoldPropertyCardView {
 }
 
 export function resolveSoldPropertyTypeKey(propertyType: string): string | null {
-  const normalized = propertyType
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-zA-Z0-9]/g, '')
-    .toLowerCase();
-  return PROPERTY_TYPE_KEYS[normalized] ?? null;
+  return resolveListedPropertyTypeKey(propertyType);
 }
 
 /**

@@ -151,6 +151,12 @@
     margin-top: 64px;
   }
 
+  // BIENS EN VENTE / À LOUER (UC37, KAN-454)
+  &__available {
+    display: block;
+    margin-top: 64px;
+  }
+
   // AVIS (UC9)
   &__avis {
     display: block;

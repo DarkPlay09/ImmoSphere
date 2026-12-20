@@ -6,6 +6,7 @@ import { Observable, catchError, map, of, startWith, switchMap } from 'rxjs';
 
 import { AvisAgenceStore } from '../../../../shared/avis/services/avis-agence.store';
 import { AgenceAboutComponent, hasAgenceAboutContent } from '../../components/agence-about/agence-about.component';
+import { AgenceAvailablePropertiesComponent } from '../../components/agence-available-properties/agence-available-properties.component';
 import { AgenceAvisComponent } from '../../components/agence-avis/agence-avis.component';
 import { AgenceHeaderComponent } from '../../components/agence-header/agence-header.component';
 import { AgenceSoldPropertiesComponent } from '../../components/agence-sold-properties/agence-sold-properties.component';
@@ -25,6 +26,7 @@ type AgenceDetailState =
   standalone: true,
   imports: [
     AgenceAboutComponent,
+    AgenceAvailablePropertiesComponent,
     AgenceAvisComponent,
     AgenceHeaderComponent,
     AgenceSoldPropertiesComponent,
@@ -79,6 +81,8 @@ export class AgenceDetailComponent {
   });
 
   readonly soldProperties = computed(() => this.agence()?.recentSoldProperties ?? []);
+
+  readonly availableProperties = computed(() => this.agence()?.availableProperties ?? []);
 
   constructor() {
     // Charge les avis dès que l'agence est trouvée, et à nouveau si l'identifiant de la route change.

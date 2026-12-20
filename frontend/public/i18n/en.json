@@ -846,6 +846,14 @@
         "RESIDENTIEL": "Residential",
         "NEUF": "New build",
         "BIENS_EXCEPTION": "Prestige properties"
+      },
+      "availableProperties": {
+        "eyebrow": "Current portfolio",
+        "title": "Properties for sale",
+        "subtitle": "Published listings currently offered by this agency.",
+        "forSaleBadge": "For sale",
+        "forRentBadge": "For rent",
+        "perMonth": "/ month"
       }
     }
   },
