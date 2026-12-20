@@ -27,7 +27,15 @@
     "loggingOut": "Logging out...",
     "logoutError": "Unable to log out. Please try again.",
     "openMenu": "Open navigation menu",
-    "closeMenu": "Close navigation menu"
+    "closeMenu": "Close navigation menu",
+    "userMenu": {
+      "openLabel": "Open user menu",
+      "menuLabel": "User menu",
+      "profile": "My profile",
+      "personalSpace": "My personal space",
+      "professionalSpace": "My professional space",
+      "currentSpace": "Current"
+    }
   },
   "publishProperty": {
     "exit": {
@@ -566,6 +574,9 @@
     },
     "register": {
       "bceNumber": "CBE number",
+      "phoneNumber": "Professional phone",
+      "enterpriseNumber": "Company number",
+      "approvalNumber": "Approval number",
       "title": "Create your account",
       "subtitle": "Join ImmoSphere and manage your property journey in just a few clicks.",
       "accountType": "You are…",
@@ -667,7 +678,15 @@
         "password": "The password does not meet all requirements.",
         "mismatch": "Passwords do not match.",
         "conditions": "You must accept the terms to continue.",
-        "server": "An error occurred during registration. Please try again."
+        "server": "An error occurred during registration. Please try again.",
+        "AGENT_GIVEN_NAME_REQUIRED": "First name is required.",
+        "AGENT_NAME_REQUIRED": "Last name is required.",
+        "AGENT_EMAIL_REQUIRED": "Email address is required.",
+        "AGENT_EMAIL_INVALID": "Please enter a valid email address.",
+        "AGENT_PHONE_REQUIRED": "Phone number is required.",
+        "AGENT_PHONE_INVALID": "Please enter a valid phone number.",
+        "AGENT_ENTERPRISE_NUMBER_REQUIRED": "Company number is required.",
+        "AGENT_APPROVAL_NUMBER_REQUIRED": "Approval number is required."
       },
       "verifyEmail": {
         "eyebrow": "Final step",
@@ -762,6 +781,7 @@
       "federia": "Federia member",
       "bce": "CBE: {{bce}}",
       "foundedIn": "Founded in {{year}}",
+      "email": "Professional email",
       "country": "Belgium",
       "contactAgency": "Contact the agency",
       "address": "Head office & reception",
@@ -818,7 +838,17 @@
         "LOCATION": "Rentals",
         "ESTIMATION": "Valuation",
         "VISITES_VIRTUELLES": "360° virtual tours",
-        "ACCOMPAGNEMENT_NOTARIAL": "Notarial support"
+        "ACCOMPAGNEMENT_NOTARIAL": "Notarial support",
+        "GESTION_LOCATIVE": "Rental management",
+        "SYNDIC": "Property management (syndic)",
+        "COURTAGE_CREDIT": "Mortgage brokerage",
+        "HOME_STAGING": "Home staging",
+        "PHOTOS_PRO": "Professional photography",
+        "CERTIFICAT_PEB": "EPC energy certificate",
+        "CONSEIL_INVESTISSEMENT": "Investment advisory",
+        "VIAGER": "Life annuity sale",
+        "ETAT_DES_LIEUX": "Inventory of fixtures",
+        "PROMOTION_NEUVE": "New developments"
       },
       "languages": {
         "fr": "French",
@@ -1316,7 +1346,9 @@
       "givenName": "First name",
       "name": "Last name",
       "email": "Email address",
-      "phoneNumber": "Mobile phone"
+      "phoneNumber": "Mobile phone",
+      "enterpriseNumber": "Company number",
+      "approvalNumber": "Approval number"
     },
     "security": {
       "title": "Security & authentication",
@@ -1641,7 +1673,8 @@
       "comment": "“{{comment}}”",
       "report": "Report",
       "reported": "Reported",
-      "reportedExplanation": "You have already reported this review; it is currently under review."
+      "reportedExplanation": "You have already reported this review; it is currently under review.",
+      "officialReply": "Official reply"
     },
     "list": {
       "empty": "This agency has not received any reviews yet.",
@@ -2058,6 +2091,8 @@
       "errorTitle": "Unable to load the notary profile",
       "notFound": "Notary not found",
       "notFoundDescription": "This notary does not exist or their profile is unavailable.",
+      "verifiedBadge": "Verified notary",
+      "bceBadge": "CBE {{bce}}",
       "choose": "Choose this notary",
       "contact": "Contact the notary",
       "favorite": "Add to favourites",
@@ -2085,6 +2120,27 @@
       "writeReview": "Write a review",
       "noReviews": "This notary has not received any reviews yet.",
       "reviewsUnavailable": "Reviews are unavailable for this notary.",
+      "reviews": {
+        "published": "Your review has been published.",
+        "ratingLabel": "Your rating",
+        "commentLabel": "Your comment",
+        "commentPlaceholder": "Share your experience with this notary...",
+        "cancel": "Cancel",
+        "submit": "Publish review",
+        "reply": "Reply",
+        "editReply": "Edit reply",
+        "replyLabel": "Your official reply",
+        "replyPlaceholder": "Write your reply to this review...",
+        "publishReply": "Publish reply",
+        "errors": {
+          "commentRequired": "Please write a comment before submitting.",
+          "alreadyReviewed": "You have already reviewed this notary.",
+          "notEligible": "Only clients with a confirmed case with this notary can leave a review.",
+          "submitFailed": "Unable to publish your review. Please try again.",
+          "replyRequired": "Please write a reply before publishing.",
+          "replyFailed": "Unable to save your reply. Please try again."
+        }
+      },
       "didYouKnow": "Did you know?",
       "freeChoiceTitle": "Free choice of notary in Belgium",
       "freeChoiceDescription": "Choosing your own notary does not incur additional notarial fees for the same deed. The statutory fees are shared between the notarial offices involved.",
@@ -2317,7 +2373,9 @@
         "chooseLanguage": "Choose a language to add",
         "removeLanguage": "Remove {{name}}",
         "services": "Agency services",
-        "descriptionHint": "Available formatting: “## Heading” for a heading, a blank line for a new paragraph, an http(s) URL for a clickable link, or a YouTube link (youtube.com/watch?v=… or youtu.be/…) on its own line to embed a video."
+        "descriptionHint": "Available formatting: “## Heading” for a heading, a blank line for a new paragraph, an http(s) URL for a clickable link, or a YouTube link (youtube.com/watch?v=… or youtu.be/…) on its own line to embed a video.",
+        "servicesHint": "Select up to {{max}} services offered by your agency.",
+        "servicesLimitReached": "Limit reached (maximum {{max}} services). Remove a service before adding another."
       },
       "logo": {
         "eyebrow": "Public presentation",
@@ -2384,6 +2442,46 @@
       "ACCOMPAGNEMENT_NOTARIAL": {
         "title": "Notary support & Sale agreement",
         "description": "Direct follow-up with notaries until the deed of sale."
+      },
+      "GESTION_LOCATIVE": {
+        "title": "Rental management",
+        "description": "Technical, administrative and financial management of rented properties."
+      },
+      "SYNDIC": {
+        "title": "Co-ownership management (syndic)",
+        "description": "Management of common areas, general meetings and shared charges."
+      },
+      "COURTAGE_CREDIT": {
+        "title": "Mortgage brokerage",
+        "description": "Guidance to compare and secure mortgage financing."
+      },
+      "HOME_STAGING": {
+        "title": "Home staging",
+        "description": "Staging interiors to highlight each property's potential."
+      },
+      "PHOTOS_PRO": {
+        "title": "Professional photography",
+        "description": "High-definition real estate photography and staging shots."
+      },
+      "CERTIFICAT_PEB": {
+        "title": "EPC energy certificate",
+        "description": "Coordination of energy certificates and mandatory inspections."
+      },
+      "CONSEIL_INVESTISSEMENT": {
+        "title": "Investment advisory",
+        "description": "Rental yield analysis and long-term property strategy."
+      },
+      "VIAGER": {
+        "title": "Life annuity sale",
+        "description": "Calculation of lump sum and annuity with dedicated guidance."
+      },
+      "ETAT_DES_LIEUX": {
+        "title": "Inventory of fixtures",
+        "description": "Detailed check-in and check-out property condition reports."
+      },
+      "PROMOTION_NEUVE": {
+        "title": "New developments",
+        "description": "Off-plan marketing and Breyne Act buyer support."
       }
     },
     "errors": {
@@ -2407,7 +2505,8 @@
       "AGENCE_VALUE_UNKNOWN": "One of the selected values is not recognised.",
       "AGENCE_LIST_TOO_LONG": "Too many municipalities are listed.",
       "AGENCE_LOGO_INVALID": "The logo must be a PNG, JPEG or WebP image.",
-      "AGENCE_LOGO_TOO_LARGE": "The logo is too large."
+      "AGENCE_LOGO_TOO_LARGE": "The logo is too large.",
+      "AGENCE_SERVICES_LIMIT_EXCEEDED": "You can select up to 10 services at most."
     },
     "reviews": {
       "title": "Customer reviews",
@@ -3257,7 +3356,9 @@
         "name": "Last name",
         "email": "Professional email address",
         "phone": "Direct phone",
-        "language": "Preferred interface language"
+        "language": "Preferred interface language",
+        "enterpriseNumber": "Company number",
+        "approvalNumber": "Approval number"
       },
       "security": {
         "title": "Account security",
@@ -4502,7 +4603,12 @@
       },
       "actions": {
         "delete": "Delete",
-        "deleteAria": "Delete listing “{{title}}”"
+        "deleteAria": "Delete listing “{{title}}”",
+        "edit": "Edit",
+        "editAria": "Edit listing “{{title}}”",
+        "openAria": "Open listing “{{title}}”",
+        "backToList": "Back to all listings",
+        "adminBarLabel": "Administrator actions for this listing"
       },
       "empty": {
         "title": "No listings",
@@ -4595,5 +4701,49 @@
     "explanation": "This feature requires a Premium subscription.",
     "discoverPremium": "Discover Premium",
     "askManager": "Ask your agency manager to activate the Premium subscription."
+  },
+  "richText": {
+    "editor": {
+      "toolbarLabel": "Formatting toolbar",
+      "floatingToolbarLabel": "Quick selection formatting",
+      "selectionHint": "Selection:",
+      "normal": "Normal",
+      "heading": "Heading",
+      "subheading": "Subheading",
+      "link": "Link",
+      "color": "Color",
+      "normalShortcut": "Normal text (Ctrl+Alt+0)",
+      "headingShortcut": "Heading (Ctrl+Alt+1)",
+      "subheadingShortcut": "Subheading (Ctrl+Alt+2)",
+      "linkShortcut": "Insert link (Ctrl+K)",
+      "colorPaletteLabel": "Accessible color palette",
+      "linkUrlLabel": "Link URL",
+      "linkUrlPlaceholder": "https://example.be or YouTube link...",
+      "linkTextLabel": "Link text (optional)",
+      "linkTextPlaceholder": "Display text (optional)",
+      "cancel": "Cancel",
+      "insertLink": "Insert",
+      "invalidLink": "Please enter a valid http:// or https:// URL.",
+      "helpHint": "Select text and pick a style. Links and YouTube URLs automatically show a preview.",
+      "livePreview": "Live preview"
+    },
+    "preview": {
+      "videoTitle": "Embedded YouTube video",
+      "videoThumbnailAlt": "YouTube video thumbnail",
+      "playVideo": "Play YouTube video",
+      "clickToPlay": "Click to play video"
+    },
+    "colors": {
+      "default": "Black (default)",
+      "primary": "Purple",
+      "plum": "Plum",
+      "navy": "Navy",
+      "blue": "Blue",
+      "teal": "Teal",
+      "green": "Forest green",
+      "amber": "Dark amber",
+      "rust": "Terracotta",
+      "crimson": "Dark red"
+    }
   }
 }

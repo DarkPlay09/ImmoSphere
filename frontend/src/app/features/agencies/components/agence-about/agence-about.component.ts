@@ -1,18 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { RichTextDisplayComponent } from '../../../../shared/rich-text/components/rich-text-display/rich-text-display.component';
+import { parseRichText } from '../../../../shared/rich-text/rich-text.parser';
 import { Agence } from '../../models/agence.model';
-import {
-  AgenceDescriptionSegment,
-  isAllowedYouTubeEmbedUrl,
-  parseAgenceDescription,
-} from '../../utils/agence-description.parser';
-
-export type RenderedDescriptionBlock =
-  | { readonly kind: 'heading'; readonly text: string }
-  | { readonly kind: 'paragraph'; readonly segments: readonly AgenceDescriptionSegment[] }
-  | { readonly kind: 'video'; readonly videoId: string; readonly safeEmbedUrl: SafeResourceUrl };
 
 /** Extrait le texte source à afficher dans « À propos » (`about`, sinon `description`). */
 export function agenceAboutSourceText(agence: Agence): string {
@@ -27,42 +18,21 @@ export function agenceAboutSourceText(agence: Agence): string {
 /** Indique si la section « À propos » a au moins un bloc de description ou un point fort à afficher. */
 export function hasAgenceAboutContent(agence: Agence): boolean {
   const source = agenceAboutSourceText(agence);
-  return parseAgenceDescription(source).length > 0 || (agence.highlights?.length ?? 0) > 0;
+  return parseRichText(source, false).length > 0 || (agence.highlights?.length ?? 0) > 0;
 }
 
-/** Section « À propos » : présentation structurée sans HTML libre et encarts. */
+/** Section « À propos » : présentation structurée (titres, liens, vidéos YouTube) et encarts. */
 @Component({
   selector: 'app-agence-about',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, RichTextDisplayComponent],
   templateUrl: './agence-about.component.html',
   styleUrl: './agence-about.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AgenceAboutComponent {
-  private readonly sanitizer = inject(DomSanitizer);
-
   readonly agence = input.required<Agence>();
 
-  readonly blocks = computed<RenderedDescriptionBlock[]>(() => {
-    const parsed = parseAgenceDescription(agenceAboutSourceText(this.agence()));
-    return parsed.flatMap<RenderedDescriptionBlock>((block) => {
-      if (block.kind !== 'video') {
-        return [block];
-      }
-
-      if (!isAllowedYouTubeEmbedUrl(block.embedUrl)) {
-        return [];
-      }
-
-      return [
-        {
-          kind: 'video',
-          videoId: block.videoId,
-          // URL d'intégration YouTube nocookie construite par le parser après validation stricte de l'identifiant.
-          safeEmbedUrl: this.sanitizer.bypassSecurityTrustResourceUrl(block.embedUrl),
-        },
-      ];
-    });
-  });
+  readonly sourceText = computed(() => agenceAboutSourceText(this.agence()));
+  readonly hasText = computed(() => parseRichText(this.sourceText(), false).length > 0);
 }

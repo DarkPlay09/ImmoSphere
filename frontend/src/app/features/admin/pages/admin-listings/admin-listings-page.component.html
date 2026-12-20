@@ -161,31 +161,44 @@
           </thead>
           <tbody>
             @for (item of listings(); track item.bienId) {
-              <tr class="admin-all-listings__row">
+              <tr
+                class="admin-all-listings__row admin-all-listings__row--clickable"
+                (click)="onRowClick($event, item)"
+              >
                 <th scope="row" class="admin-all-listings__cell admin-all-listings__cell--listing">
-                  <div class="admin-all-listings__listing">
-                    <div class="admin-all-listings__thumb-wrap">
-                      @if (thumbUrl(item); as src) {
-                        <img [src]="src" [alt]="item.titre" class="admin-all-listings__thumb" />
-                      } @else {
-                        <img src="icons/admin/building.svg" alt="" width="20" height="20" aria-hidden="true" />
-                      }
-                    </div>
-                    <div class="admin-all-listings__listing-text">
-                      <span class="admin-all-listings__title">
-                        {{ item.titre || ('admin.allListings.untitled' | translate) }}
-                      </span>
-                      <div class="admin-all-listings__meta-line">
-                        @if (locationText(item); as loc) {
-                          <span class="admin-all-listings__loc">
-                            <img src="icons/admin/pin.svg" alt="" width="8" height="10" aria-hidden="true" />
-                            <span>{{ loc }}</span>
-                          </span>
+                  <a
+                    class="admin-all-listings__listing-link"
+                    [routerLink]="listingRoute(item)"
+                    [queryParams]="listingQueryParams(item)"
+                    [attr.aria-label]="
+                      'admin.allListings.actions.openAria'
+                        | translate: { title: item.titre || item.reference }
+                    "
+                  >
+                    <div class="admin-all-listings__listing">
+                      <div class="admin-all-listings__thumb-wrap">
+                        @if (thumbUrl(item); as src) {
+                          <img [src]="src" [alt]="item.titre" class="admin-all-listings__thumb" />
+                        } @else {
+                          <img src="icons/admin/building.svg" alt="" width="20" height="20" aria-hidden="true" />
                         }
-                        <span class="admin-all-listings__ref">{{ item.reference }}</span>
+                      </div>
+                      <div class="admin-all-listings__listing-text">
+                        <span class="admin-all-listings__title">
+                          {{ item.titre || ('admin.allListings.untitled' | translate) }}
+                        </span>
+                        <div class="admin-all-listings__meta-line">
+                          @if (locationText(item); as loc) {
+                            <span class="admin-all-listings__loc">
+                              <img src="icons/admin/pin.svg" alt="" width="8" height="10" aria-hidden="true" />
+                              <span>{{ loc }}</span>
+                            </span>
+                          }
+                          <span class="admin-all-listings__ref">{{ item.reference }}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </a>
                 </th>
 
                 <td class="admin-all-listings__cell" [attr.data-label]="'admin.allListings.columns.agency' | translate">
@@ -240,17 +253,32 @@
                 </td>
 
                 <td class="admin-all-listings__cell admin-all-listings__cell--actions">
-                  <button
-                    type="button"
-                    class="admin-all-listings__delete-btn"
-                    [attr.aria-label]="
-                      'admin.allListings.actions.deleteAria'
-                        | translate: { title: item.titre || item.reference }
-                    "
-                    (click)="askDelete(item)"
-                  >
-                    {{ 'admin.allListings.actions.delete' | translate }}
-                  </button>
+                  <div class="admin-all-listings__actions-group">
+                    @if (canEdit(item)) {
+                      <a
+                        class="admin-all-listings__edit-btn"
+                        [routerLink]="['/publier-un-bien']"
+                        [queryParams]="{ draftId: item.bienId }"
+                        [attr.aria-label]="
+                          'admin.allListings.actions.editAria'
+                            | translate: { title: item.titre || item.reference }
+                        "
+                      >
+                        {{ 'admin.allListings.actions.edit' | translate }}
+                      </a>
+                    }
+                    <button
+                      type="button"
+                      class="admin-all-listings__delete-btn"
+                      [attr.aria-label]="
+                        'admin.allListings.actions.deleteAria'
+                          | translate: { title: item.titre || item.reference }
+                      "
+                      (click)="askDelete(item)"
+                    >
+                      {{ 'admin.allListings.actions.delete' | translate }}
+                    </button>
+                  </div>
                 </td>
               </tr>
             }

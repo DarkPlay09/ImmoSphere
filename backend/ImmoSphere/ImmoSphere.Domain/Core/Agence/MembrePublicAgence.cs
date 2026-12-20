@@ -9,4 +9,5 @@ public sealed record MembrePublicAgence(
     string Prenom,
     string Nom,
     string? Photo,
-    string? Telephone);
+    string? Telephone,
+    bool EstGestionnaire = false);

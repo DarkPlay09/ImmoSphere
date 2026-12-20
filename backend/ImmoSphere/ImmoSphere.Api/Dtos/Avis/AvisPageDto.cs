@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace ImmoSphere.Api.Dtos.Avis;
 
 /// <summary>
@@ -45,4 +47,16 @@ public class AvisDto
 
     /// <summary><c>true</c> uniquement si l'utilisateur connecté a déjà signalé cet avis ; jamais d'autre information.</summary>
     public bool ReportedByCurrentUser { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public AvisReplyDto? Reply { get; init; }
+}
+
+public class AvisReplyDto
+{
+    public string Text { get; init; } = string.Empty;
+    public DateTime PublishedAt { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public DateTime? ModifiedAt { get; init; }
 }

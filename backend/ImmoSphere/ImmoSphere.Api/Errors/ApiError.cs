@@ -53,6 +53,7 @@ public static class ApiErrorCodes
     public const string AgenceFoundedYearInvalid = "AGENCE_FOUNDED_YEAR_INVALID";
     public const string AgenceValueUnknown = "AGENCE_VALUE_UNKNOWN";
     public const string AgenceListTooLong = "AGENCE_LIST_TOO_LONG";
+    public const string AgenceServicesLimitExceeded = "AGENCE_SERVICES_LIMIT_EXCEEDED";
     public const string AgenceLogoInvalid = "AGENCE_LOGO_INVALID";
     public const string AgenceLogoTooLarge = "AGENCE_LOGO_TOO_LARGE";
     public const string AgentNotFound = "AGENT_NOT_FOUND";

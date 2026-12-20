@@ -1,0 +1,121 @@
+<div class="rich-text-display">
+  @for (block of blocks(); track $index) {
+    @switch (block.kind) {
+      @case ('heading') {
+        <h3 class="rich-text-display__heading">
+          @for (segment of block.segments; track $index) {
+            @if (segment.kind === 'link') {
+              <a
+                class="rich-text-display__link"
+                [href]="segment.href"
+                [style.color]="segment.colorHex"
+                target="_blank"
+                rel="noopener noreferrer"
+              >{{ segment.label }}</a>
+            } @else {
+              <span [style.color]="segment.colorHex">{{ segment.text }}</span>
+            }
+          }
+        </h3>
+      }
+      @case ('subheading') {
+        <h4 class="rich-text-display__subheading">
+          @for (segment of block.segments; track $index) {
+            @if (segment.kind === 'link') {
+              <a
+                class="rich-text-display__link"
+                [href]="segment.href"
+                [style.color]="segment.colorHex"
+                target="_blank"
+                rel="noopener noreferrer"
+              >{{ segment.label }}</a>
+            } @else {
+              <span [style.color]="segment.colorHex">{{ segment.text }}</span>
+            }
+          }
+        </h4>
+      }
+      @case ('paragraph') {
+        <p class="rich-text-display__paragraph">
+          @for (segment of block.segments; track $index) {
+            @if (segment.kind === 'link') {
+              <a
+                class="rich-text-display__link"
+                [href]="segment.href"
+                [style.color]="segment.colorHex"
+                target="_blank"
+                rel="noopener noreferrer"
+              >{{ segment.label }}</a>
+            } @else {
+              <span [style.color]="segment.colorHex">{{ segment.text }}</span>
+            }
+          }
+        </p>
+
+        @if (block.linkPreviews.length > 0) {
+          <div class="rich-text-display__previews">
+            @for (preview of block.linkPreviews; track preview.href) {
+              <a
+                class="rich-text-display__link-card"
+                [href]="preview.href"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="rich-text-display__link-card-icon material-symbols-outlined" aria-hidden="true">
+                  link
+                </span>
+                <span class="rich-text-display__link-card-body">
+                  <strong class="rich-text-display__link-card-domain">{{ preview.domain }}</strong>
+                  <span class="rich-text-display__link-card-url">{{ preview.href }}</span>
+                </span>
+                <span class="rich-text-display__link-card-ext material-symbols-outlined" aria-hidden="true">
+                  open_in_new
+                </span>
+              </a>
+            }
+          </div>
+        }
+      }
+      @case ('video') {
+        <div class="rich-text-display__video">
+          @if (isPlaying(block.videoId)) {
+            @if (safeEmbedUrl(block.embedUrl); as safeUrl) {
+              <iframe
+                class="rich-text-display__video-frame"
+                [src]="safeUrl"
+                [title]="'richText.preview.videoTitle' | translate"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            }
+          } @else {
+            <button
+              type="button"
+              class="rich-text-display__video-card"
+              [attr.aria-label]="'richText.preview.playVideo' | translate"
+              (click)="playVideo(block.videoId)"
+            >
+              <img
+                class="rich-text-display__video-thumb"
+                [src]="block.thumbnailUrl"
+                [alt]="'richText.preview.videoThumbnailAlt' | translate"
+                loading="lazy"
+              />
+              <span class="rich-text-display__video-play" aria-hidden="true">
+                <span class="material-symbols-outlined">play_arrow</span>
+              </span>
+              <span class="rich-text-display__video-meta">
+                <span class="rich-text-display__video-badge">YouTube</span>
+                <span class="rich-text-display__video-hint">
+                  {{ 'richText.preview.clickToPlay' | translate }}
+                </span>
+              </span>
+            </button>
+          }
+        </div>
+      }
+    }
+  }
+</div>

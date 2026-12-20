@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 
@@ -73,7 +74,11 @@ describe('AdminListingsPageComponent', () => {
     };
     TestBed.configureTestingModule({
       imports: [AdminListingsPageComponent],
-      providers: [provideTranslateService(), { provide: AdminListingsApiService, useValue: api }],
+      providers: [
+        provideRouter([]),
+        provideTranslateService(),
+        { provide: AdminListingsApiService, useValue: api },
+      ],
     });
     fixture = TestBed.createComponent(AdminListingsPageComponent);
   });
@@ -160,5 +165,23 @@ describe('AdminListingsPageComponent', () => {
     expect(hasActiveListingFilters(defaultAdminListingsFilters())).toBe(false);
     expect(hasActiveListingFilters({ ...defaultAdminListingsFilters(), signalement: 'non_signalees' })).toBe(true);
     expect(hasActiveListingFilters({ ...defaultAdminListingsFilters(), agenceId: 3 })).toBe(true);
+  });
+
+  it('rend chaque ligne accessible par lien vers l’annonce et propose Modifier uniquement si non vendue', async () => {
+    await render();
+
+    const listingLinks = Array.from(
+      element().querySelectorAll<HTMLAnchorElement>('.admin-all-listings__listing-link'),
+    );
+    expect(listingLinks).toHaveLength(2);
+    expect(listingLinks[0].getAttribute('href')).toBe('/properties/101');
+    expect(listingLinks[1].getAttribute('href')).toBe('/properties/102');
+
+    const editLinks = Array.from(
+      element().querySelectorAll<HTMLAnchorElement>('.admin-all-listings__edit-btn'),
+    );
+    // Seule l'annonce non vendue (101) propose l'action Modifier.
+    expect(editLinks).toHaveLength(1);
+    expect(editLinks[0].getAttribute('href')).toBe('/publier-un-bien?draftId=101');
   });
 });

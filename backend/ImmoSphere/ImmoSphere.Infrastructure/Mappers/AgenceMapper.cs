@@ -51,6 +51,9 @@ internal static class AgenceMapper
             Mail = Vide(ligne.Mail),
             SiteWeb = Vide(ligne.LienPlateforme),
             Bce = Vide(ligne.Bce),
+            NumeroIpi = Vide(ligne.NumeroIpi),
+            Horaires = Vide(ligne.Horaires),
+            FormeJuridique = Vide(ligne.FormeJuridique),
             AnneeFondation = ligne.AnneeFondation,
 
             Tags = specifications
@@ -63,7 +66,7 @@ internal static class AgenceMapper
             {
                 Zone = PremierRenseigne(Valeur(specifications, CleZone), Joindre(ligne.Perimetres)),
                 TypesBiens = PremierRenseigne(Valeur(specifications, CleTypesBiens), Joindre(ligne.Typologies)),
-                PolesTransaction = PremierRenseigne(Valeur(specifications, ClePolesTransaction), Joindre(ligne.Services)),
+                PolesTransaction = PremierRenseigne(Joindre(ligne.Services), Valeur(specifications, ClePolesTransaction)),
                 Langues = languesSpecifications.Count > 0
                     ? languesSpecifications
                     : LanguesDepuisCodes(ligne.Langues),

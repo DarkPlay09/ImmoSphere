@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
 
+import { environment } from '../../../../../../environments/environments';
 import { AdminModerationApiService } from '../../data-access/admin-moderation-api.service';
 import type { ReportedListingDetail } from '../../models/admin-moderation.model';
 import { AdminListingDetailDialogComponent } from './admin-listing-detail-dialog.component';
@@ -97,5 +98,20 @@ describe('AdminListingDetailDialogComponent', () => {
 
     expect(cmp.actionErrorKey()).toBe('admin.moderation.errors.listingAlreadyRemoved');
     expect(cmp.recordedDecision()?.motif).toBe('Déjà retirée');
+  });
+
+  it('résout l’URL relative de l’image du bien via l’origine de l’API dans la modale', () => {
+    api.getReportedListingDetail.mockReturnValueOnce(
+      of({ ...LISTING_DETAIL, imageUrl: '/images/properties/demo/maison.png' }),
+    );
+    fixture.componentInstance.loadDetail();
+    fixture.detectChanges();
+
+    const img = (fixture.nativeElement as HTMLElement).querySelector<HTMLImageElement>(
+      '.listing-detail__thumb',
+    );
+    expect(img?.getAttribute('src')).toBe(
+      `${environment.apiUrl}/images/properties/demo/maison.png`,
+    );
   });
 });

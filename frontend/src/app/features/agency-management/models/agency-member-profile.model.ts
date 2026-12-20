@@ -25,6 +25,8 @@ export interface AgencyMemberProfile {
   phoneNumber: string | null;
   photoUrl: string | null;
   isManager: boolean;
+  enterpriseNumber?: string | null;
+  approvalNumber?: string | null;
   agency: AgencyMemberAgency;
   stats: AgencyMemberStats;
 }

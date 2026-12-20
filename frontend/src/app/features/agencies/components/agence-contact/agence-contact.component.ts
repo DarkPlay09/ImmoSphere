@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { Agence } from '../../models/agence.model';
+import { AgenceMailtoPipe } from '../../pipes/agence-mailto.pipe';
 
-/** Bandeau des coordonnées : adresse, téléphone, horaires, site web. */
+/** Bandeau des coordonnées : adresse, téléphone, e-mail professionnel, horaires, site web. */
 @Component({
   selector: 'app-agence-contact',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, AgenceMailtoPipe],
   templateUrl: './agence-contact.component.html',
   styleUrl: './agence-contact.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

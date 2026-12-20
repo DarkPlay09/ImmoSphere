@@ -40,6 +40,11 @@
                 {{ 'agences.detail.foundedIn' | translate: { year } }}
               </li>
             }
+            @if (agence().legalForm; as legalForm) {
+              <li class="agence-header__badge agence-header__badge--legal">
+                {{ 'agencyManagement.legalForms.' + legalForm | translate }}
+              </li>
+            }
           </ul>
         }
 

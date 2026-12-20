@@ -27,7 +27,15 @@
     "loggingOut": "Abmeldung läuft...",
     "logoutError": "Abmeldung fehlgeschlagen. Bitte erneut versuchen.",
     "openMenu": "Navigationsmenü öffnen",
-    "closeMenu": "Navigationsmenü schließen"
+    "closeMenu": "Navigationsmenü schließen",
+    "userMenu": {
+      "openLabel": "Benutzermenü öffnen",
+      "menuLabel": "Benutzermenü",
+      "profile": "Mein Profil",
+      "personalSpace": "Mein persönlicher Bereich",
+      "professionalSpace": "Mein beruflicher Bereich",
+      "currentSpace": "Aktiv"
+    }
   },
   "publishProperty": {
     "exit": {
@@ -566,6 +574,9 @@
     },
     "register": {
       "bceNumber": "ZDU-Nummer",
+      "phoneNumber": "Berufliche Telefonnummer",
+      "enterpriseNumber": "Unternehmensnummer",
+      "approvalNumber": "Zulassungsnummer",
       "title": "Konto erstellen",
       "subtitle": "Werden Sie Teil von ImmoSphere und verwalten Sie Ihr Immobilienvorhaben mit wenigen Klicks.",
       "accountType": "Sie sind…",
@@ -667,7 +678,15 @@
         "password": "Das Passwort erfüllt nicht alle Anforderungen.",
         "mismatch": "Die Passwörter stimmen nicht überein.",
         "conditions": "Sie müssen die Bedingungen akzeptieren, um fortzufahren.",
-        "server": "Bei der Registrierung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+        "server": "Bei der Registrierung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+        "AGENT_GIVEN_NAME_REQUIRED": "Der Vorname ist erforderlich.",
+        "AGENT_NAME_REQUIRED": "Der Nachname ist erforderlich.",
+        "AGENT_EMAIL_REQUIRED": "Die E-Mail-Adresse ist erforderlich.",
+        "AGENT_EMAIL_INVALID": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+        "AGENT_PHONE_REQUIRED": "Die Telefonnummer ist erforderlich.",
+        "AGENT_PHONE_INVALID": "Bitte geben Sie eine gültige Telefonnummer ein.",
+        "AGENT_ENTERPRISE_NUMBER_REQUIRED": "Die Unternehmensnummer ist erforderlich.",
+        "AGENT_APPROVAL_NUMBER_REQUIRED": "Die Zulassungsnummer ist erforderlich."
       },
       "verifyEmail": {
         "eyebrow": "Letzter Schritt",
@@ -762,6 +781,7 @@
       "federia": "Federia-Mitglied",
       "bce": "ZDU: {{bce}}",
       "foundedIn": "Gegründet {{year}}",
+      "email": "Berufliche E-Mail",
       "country": "Belgien",
       "contactAgency": "Agentur kontaktieren",
       "address": "Hauptsitz & Empfang",
@@ -818,7 +838,17 @@
         "LOCATION": "Vermietung",
         "ESTIMATION": "Bewertung",
         "VISITES_VIRTUELLES": "360°-Rundgänge",
-        "ACCOMPAGNEMENT_NOTARIAL": "Notarielle Begleitung"
+        "ACCOMPAGNEMENT_NOTARIAL": "Notarielle Begleitung",
+        "GESTION_LOCATIVE": "Mietverwaltung",
+        "SYNDIC": "Hausverwaltung (Syndikus)",
+        "COURTAGE_CREDIT": "Kreditvermittlung",
+        "HOME_STAGING": "Home Staging",
+        "PHOTOS_PRO": "Professionelle Fotos",
+        "CERTIFICAT_PEB": "Energieausweis (PEB)",
+        "CONSEIL_INVESTISSEMENT": "Anlageberatung",
+        "VIAGER": "Leibrentenverkauf",
+        "ETAT_DES_LIEUX": "Übergabeprotokoll",
+        "PROMOTION_NEUVE": "Neubauprojekte"
       },
       "languages": {
         "fr": "Französisch",
@@ -1316,7 +1346,9 @@
       "givenName": "Vorname",
       "name": "Nachname",
       "email": "E-Mail-Adresse",
-      "phoneNumber": "Mobiltelefon"
+      "phoneNumber": "Mobiltelefon",
+      "enterpriseNumber": "Unternehmensnummer",
+      "approvalNumber": "Zulassungsnummer"
     },
     "security": {
       "title": "Sicherheit & Authentifizierung",
@@ -1641,7 +1673,8 @@
       "comment": "„{{comment}}“",
       "report": "Melden",
       "reported": "Gemeldet",
-      "reportedExplanation": "Sie haben diese Bewertung bereits gemeldet; sie wird derzeit geprüft."
+      "reportedExplanation": "Sie haben diese Bewertung bereits gemeldet; sie wird derzeit geprüft.",
+      "officialReply": "Offizielle Antwort"
     },
     "list": {
       "empty": "Diese Agentur hat noch keine Bewertungen erhalten.",
@@ -2058,6 +2091,8 @@
       "errorTitle": "Das Notarprofil konnte nicht geladen werden",
       "notFound": "Notar nicht gefunden",
       "notFoundDescription": "Dieser Notar existiert nicht oder sein Profil ist nicht verfügbar.",
+      "verifiedBadge": "Verifizierter Notar",
+      "bceBadge": "ZDU {{bce}}",
       "choose": "Diesen Notar wählen",
       "contact": "Notar kontaktieren",
       "favorite": "Zu Favoriten hinzufügen",
@@ -2085,6 +2120,27 @@
       "writeReview": "Bewertung abgeben",
       "noReviews": "Dieser Notar hat noch keine Bewertungen erhalten.",
       "reviewsUnavailable": "Für diesen Notar sind keine Bewertungen verfügbar.",
+      "reviews": {
+        "published": "Ihre Bewertung wurde veröffentlicht.",
+        "ratingLabel": "Ihre Bewertung",
+        "commentLabel": "Ihr Kommentar",
+        "commentPlaceholder": "Teilen Sie Ihre Erfahrung mit diesem Notar...",
+        "cancel": "Abbrechen",
+        "submit": "Bewertung veröffentlichen",
+        "reply": "Antworten",
+        "editReply": "Antwort bearbeiten",
+        "replyLabel": "Ihre offizielle Antwort",
+        "replyPlaceholder": "Verfassen Sie Ihre Antwort auf diese Bewertung...",
+        "publishReply": "Antwort veröffentlichen",
+        "errors": {
+          "commentRequired": "Bitte schreiben Sie einen Kommentar.",
+          "alreadyReviewed": "Sie haben diesen Notar bereits bewertet.",
+          "notEligible": "Nur Klienten mit einer bestätigten Zusammenarbeit können eine Bewertung abgeben.",
+          "submitFailed": "Ihre Bewertung konnte nicht veröffentlicht werden. Bitte versuchen Sie es erneut.",
+          "replyRequired": "Bitte geben Sie eine Antwort ein.",
+          "replyFailed": "Ihre Antwort konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+        }
+      },
       "didYouKnow": "Wussten Sie schon?",
       "freeChoiceTitle": "Freie Notarwahl in Belgien",
       "freeChoiceDescription": "Die Wahl eines eigenen Notars verursacht für dieselbe Urkunde keine zusätzlichen Notarhonorare. Die gesetzlichen Honorare werden zwischen den beteiligten Notariaten aufgeteilt.",
@@ -2317,7 +2373,9 @@
         "chooseLanguage": "Sprache zum Hinzufügen wählen",
         "removeLanguage": "{{name}} entfernen",
         "services": "Leistungen der Agentur",
-        "descriptionHint": "Verfügbare Formatierung: „## Überschrift“ für eine Überschrift, eine Leerzeile für einen neuen Absatz, eine http(s)-Adresse für einen klickbaren Link oder ein YouTube-Link (youtube.com/watch?v=… oder youtu.be/…) allein in einer Zeile, um ein Video einzubetten."
+        "descriptionHint": "Verfügbare Formatierung: „## Überschrift“ für eine Überschrift, eine Leerzeile für einen neuen Absatz, eine http(s)-Adresse für einen klickbaren Link oder ein YouTube-Link (youtube.com/watch?v=… oder youtu.be/…) allein in einer Zeile, um ein Video einzubetten.",
+        "servicesHint": "Wählen Sie bis zu {{max}} Leistungen Ihrer Agentur aus.",
+        "servicesLimitReached": "Limit erreicht (maximal {{max}} Leistungen). Entfernen Sie eine Leistung, um eine andere hinzuzufügen."
       },
       "logo": {
         "eyebrow": "Öffentlicher Auftritt",
@@ -2384,6 +2442,46 @@
       "ACCOMPAGNEMENT_NOTARIAL": {
         "title": "Notarielle Begleitung & Kaufvorvertrag",
         "description": "Direkte Abstimmung mit den Notariaten bis zur Beurkundung."
+      },
+      "GESTION_LOCATIVE": {
+        "title": "Mietverwaltung",
+        "description": "Technische, administrative und finanzielle Betreuung vermieteter Objekte."
+      },
+      "SYNDIC": {
+        "title": "Hausverwaltung (Syndikus)",
+        "description": "Verwaltung von Gemeinschaftsflächen, Eigentümerversammlungen und Nebenkosten."
+      },
+      "COURTAGE_CREDIT": {
+        "title": "Kreditvermittlung",
+        "description": "Unterstützung beim Vergleich und Abschluss einer Immobilienfinanzierung."
+      },
+      "HOME_STAGING": {
+        "title": "Home Staging",
+        "description": "Ansprechende Präsentation der Räume zur Verkaufsförderung."
+      },
+      "PHOTOS_PRO": {
+        "title": "Professionelle Fotos",
+        "description": "Hochauflösende Immobilienfotografie und optimale Aufnahmen."
+      },
+      "CERTIFICAT_PEB": {
+        "title": "Energieausweis (PEB)",
+        "description": "Koordination von Energieausweisen und gesetzlichen Prüfungen."
+      },
+      "CONSEIL_INVESTISSEMENT": {
+        "title": "Anlageberatung",
+        "description": "Renditeanalyse und nachhaltige Vermögensstrategie."
+      },
+      "VIAGER": {
+        "title": "Leibrentenverkauf",
+        "description": "Berechnung von Einmalzahlung und Rente mit fachkundiger Begleitung."
+      },
+      "ETAT_DES_LIEUX": {
+        "title": "Übergabeprotokoll",
+        "description": "Detaillierte Ein- und Auszugsprotokolle für Mietobjekte."
+      },
+      "PROMOTION_NEUVE": {
+        "title": "Neubauprojekte",
+        "description": "Vermarktung ab Plan und Begleitung nach belgischem Breyne-Gesetz."
       }
     },
     "errors": {
@@ -2407,7 +2505,8 @@
       "AGENCE_VALUE_UNKNOWN": "Einer der gewählten Werte ist unbekannt.",
       "AGENCE_LIST_TOO_LONG": "Es sind zu viele Gemeinden angegeben.",
       "AGENCE_LOGO_INVALID": "Das Logo muss ein PNG-, JPEG- oder WebP-Bild sein.",
-      "AGENCE_LOGO_TOO_LARGE": "Das Logo ist zu groß."
+      "AGENCE_LOGO_TOO_LARGE": "Das Logo ist zu groß.",
+      "AGENCE_SERVICES_LIMIT_EXCEEDED": "Sie können höchstens 10 Leistungen auswählen."
     },
     "reviews": {
       "title": "Kundenbewertungen",
@@ -3257,7 +3356,9 @@
         "name": "Nachname",
         "email": "Berufliche E-Mail-Adresse",
         "phone": "Direkte Telefonnummer",
-        "language": "Bevorzugte Sprache der Oberfläche"
+        "language": "Bevorzugte Sprache der Oberfläche",
+        "enterpriseNumber": "Unternehmensnummer",
+        "approvalNumber": "Zulassungsnummer"
       },
       "security": {
         "title": "Kontosicherheit",
@@ -4502,7 +4603,12 @@
       },
       "actions": {
         "delete": "Löschen",
-        "deleteAria": "Inserat „{{title}}“ löschen"
+        "deleteAria": "Inserat „{{title}}“ löschen",
+        "edit": "Bearbeiten",
+        "editAria": "Inserat „{{title}}“ bearbeiten",
+        "openAria": "Inserat „{{title}}“ öffnen",
+        "backToList": "Zurück zu allen Inseraten",
+        "adminBarLabel": "Administratoraktionen für dieses Inserat"
       },
       "empty": {
         "title": "Keine Inserate",
@@ -4595,5 +4701,49 @@
     "explanation": "Diese Funktion erfordert ein Premium-Abonnement.",
     "discoverPremium": "Premium entdecken",
     "askManager": "Bitten Sie den Leiter Ihrer Agentur, das Premium-Abonnement zu aktivieren."
+  },
+  "richText": {
+    "editor": {
+      "toolbarLabel": "Formatierungsleiste",
+      "floatingToolbarLabel": "Schnellformatierung für die Auswahl",
+      "selectionHint": "Auswahl:",
+      "normal": "Normal",
+      "heading": "Überschrift",
+      "subheading": "Unterüberschrift",
+      "link": "Link",
+      "color": "Farbe",
+      "normalShortcut": "Normaler Text (Strg+Alt+0)",
+      "headingShortcut": "Überschrift (Strg+Alt+1)",
+      "subheadingShortcut": "Unterüberschrift (Strg+Alt+2)",
+      "linkShortcut": "Link einfügen (Strg+K)",
+      "colorPaletteLabel": "Barrierefreie Farbpalette",
+      "linkUrlLabel": "Link-Adresse",
+      "linkUrlPlaceholder": "https://beispiel.be oder YouTube-Link...",
+      "linkTextLabel": "Linktext (optional)",
+      "linkTextPlaceholder": "Anzeigetext (optional)",
+      "cancel": "Abbrechen",
+      "insertLink": "Einfügen",
+      "invalidLink": "Bitte geben Sie eine gültige http://- oder https://-Adresse ein.",
+      "helpHint": "Markieren Sie Text und wählen Sie den Stil. Links und YouTube-Videos zeigen automatisch eine Vorschau.",
+      "livePreview": "Live-Vorschau"
+    },
+    "preview": {
+      "videoTitle": "Eingebettetes YouTube-Video",
+      "videoThumbnailAlt": "Vorschaubild des YouTube-Videos",
+      "playVideo": "YouTube-Video abspielen",
+      "clickToPlay": "Zum Abspielen klicken"
+    },
+    "colors": {
+      "default": "Schwarz (Standard)",
+      "primary": "Violett",
+      "plum": "Pflaume",
+      "navy": "Marineblau",
+      "blue": "Blau",
+      "teal": "Petrol",
+      "green": "Waldgrün",
+      "amber": "Dunkelgelb",
+      "rust": "Terrakotta",
+      "crimson": "Dunkelrot"
+    }
   }
 }

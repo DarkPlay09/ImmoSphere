@@ -10,6 +10,11 @@ public class RegisterException : Exception
 
     public class BceUnavailableException(string message) : RegisterException(message) { }
 
+    public class InvalidFieldException(string code, string message) : RegisterException(message)
+    {
+        public string Code { get; } = code;
+    }
+
     public class EmailAlreadyExistsException : RegisterException
     {
         public EmailAlreadyExistsException(string message) : base(message)

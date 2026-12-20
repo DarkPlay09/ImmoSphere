@@ -1,0 +1,177 @@
+<section class="notary-reviews">
+  <span class="notary-reviews__eyebrow">
+    {{ 'notaries.detail.reviewsEyebrow' | translate }}
+  </span>
+
+  <div class="notary-reviews__heading">
+    <div>
+      <h2>{{ 'notaries.detail.reviewsTitle' | translate }}</h2>
+      <p>{{ 'notaries.detail.reviewsDescription' | translate }}</p>
+    </div>
+
+    @if (!isOwnProfile()) {
+      <app-action-button
+        labelKey="notaries.detail.writeReview"
+        variant="secondary"
+        size="sm"
+        [disabled]="!canReview()"
+        (actionRequested)="openReviewForm()"
+      />
+    }
+  </div>
+
+  @if (reviewSuccess()) {
+    <app-alert
+      titleKey="notaries.detail.reviews.published"
+      tone="success"
+      [dismissible]="true"
+      (dismissed)="reviewSuccess.set(false)"
+    />
+  }
+
+  @if (formOpen()) {
+    <form class="notary-reviews__form" (submit)="$event.preventDefault(); submitReview()">
+      <fieldset class="notary-reviews__stars">
+        <legend>{{ 'notaries.detail.reviews.ratingLabel' | translate }}</legend>
+        <div class="notary-reviews__star-buttons">
+          @for (value of stars; track value) {
+            <button
+              type="button"
+              class="notary-reviews__star-btn"
+              [class.notary-reviews__star-btn--active]="value <= rating()"
+              [attr.aria-pressed]="value === rating()"
+              [attr.aria-label]="value + ' / 5'"
+              (click)="rating.set(value)"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">star</span>
+            </button>
+          }
+        </div>
+      </fieldset>
+
+      <label class="notary-reviews__label" for="notary-review-comment">
+        {{ 'notaries.detail.reviews.commentLabel' | translate }}
+      </label>
+      <textarea
+        id="notary-review-comment"
+        class="notary-reviews__textarea"
+        rows="4"
+        maxlength="1000"
+        [value]="comment()"
+        [placeholder]="'notaries.detail.reviews.commentPlaceholder' | translate"
+        (input)="onCommentInput($event)"
+      ></textarea>
+
+      @if (reviewErrorKey(); as errKey) {
+        <app-alert [titleKey]="errKey" tone="danger" />
+      }
+
+      <div class="notary-reviews__form-actions">
+        <button type="button" class="notary-reviews__btn-cancel" (click)="cancelReviewForm()">
+          {{ 'notaries.detail.reviews.cancel' | translate }}
+        </button>
+        <button
+          type="submit"
+          class="notary-reviews__btn-submit"
+          [disabled]="submittingReview()"
+        >
+          {{ 'notaries.detail.reviews.submit' | translate }}
+        </button>
+      </div>
+    </form>
+  }
+
+  @if (reviewSummary(); as summary) {
+    <app-avis-summary
+      [summary]="summary"
+      noRatingKey="notaries.detail.noReviews"
+    />
+  }
+
+  <app-public-avis-report-host
+    #reportHost
+    (reported)="markReported($event)"
+    (unavailable)="reviewsChanged.emit()"
+  />
+
+  @if (displayReviews(); as list) {
+    @for (review of list; track review.id) {
+      <div class="notary-reviews__item">
+        <app-avis-card
+          [avis]="review"
+          (reportRequested)="reportHost.openFor($event)"
+        />
+
+        @if (isOwnProfile()) {
+          @if (activeReplyAvisId() === review.id) {
+            <form
+              class="notary-reviews__reply-form"
+              (submit)="$event.preventDefault(); submitReply(review.id)"
+            >
+              <label
+                class="notary-reviews__label"
+                [attr.for]="'notary-reply-' + review.id"
+              >
+                {{ 'notaries.detail.reviews.replyLabel' | translate }}
+              </label>
+              <textarea
+                [id]="'notary-reply-' + review.id"
+                class="notary-reviews__textarea"
+                rows="3"
+                maxlength="2000"
+                [value]="replyText()"
+                [placeholder]="'notaries.detail.reviews.replyPlaceholder' | translate"
+                (input)="onReplyInput($event)"
+              ></textarea>
+
+              @if (replyErrorKey(); as rErr) {
+                <app-alert [titleKey]="rErr" tone="danger" />
+              }
+
+              <div class="notary-reviews__form-actions">
+                <button type="button" class="notary-reviews__btn-cancel" (click)="cancelReplyForm()">
+                  {{ 'notaries.detail.reviews.cancel' | translate }}
+                </button>
+                <button
+                  type="submit"
+                  class="notary-reviews__btn-submit"
+                  [disabled]="submittingReply()"
+                >
+                  {{ 'notaries.detail.reviews.publishReply' | translate }}
+                </button>
+              </div>
+            </form>
+          } @else {
+            <div class="notary-reviews__reply-trigger">
+              <button
+                type="button"
+                class="notary-reviews__btn-reply"
+                (click)="openReplyForm(review)"
+              >
+                {{
+                  (review.reply
+                    ? 'notaries.detail.reviews.editReply'
+                    : 'notaries.detail.reviews.reply') | translate
+                }}
+              </button>
+            </div>
+          }
+        }
+      </div>
+    } @empty {
+      <section class="notary-reviews__empty">
+        <app-empty-state
+          titleKey="notaries.detail.noReviews"
+          [descriptionKey]="null"
+          [compact]="true"
+        />
+      </section>
+    }
+  } @else {
+    <section class="notary-reviews__empty">
+      <p class="notary-reviews__muted">
+        {{ 'notaries.detail.reviewsUnavailable' | translate }}
+      </p>
+    </section>
+  }
+</section>

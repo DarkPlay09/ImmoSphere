@@ -8,7 +8,10 @@
       spaceLabelKey="account.space"
       [profileName]="profile().name"
       [menuExpanded]="sidebarOpen()"
+      [logoutPending]="logoutPending()"
+      [logoutFailed]="logoutFailed()"
       (menuToggleRequested)="toggleSidebar()"
+      (logoutRequested)="logout()"
     />
     <app-management-sidebar
       management-sidebar

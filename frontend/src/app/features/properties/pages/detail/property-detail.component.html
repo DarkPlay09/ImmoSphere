@@ -19,6 +19,66 @@
           <span aria-hidden="true">/</span>
           <span aria-current="page">{{ currentState.property.titre }}</span>
         </nav>
+
+        @if (isAdmin()) {
+          <section
+            class="property-detail__admin-bar"
+            [attr.aria-label]="'admin.allListings.actions.adminBarLabel' | translate"
+          >
+            <a class="property-detail__admin-back" routerLink="/admin/listings">
+              {{ 'admin.allListings.actions.backToList' | translate }}
+            </a>
+            <div class="property-detail__admin-actions">
+              @if (currentState.property.etatCommercial !== 'Vendu') {
+                <a
+                  class="property-detail__admin-edit"
+                  [routerLink]="['/publier-un-bien']"
+                  [queryParams]="{ draftId: currentState.property.id }"
+                >
+                  {{ 'admin.allListings.actions.edit' | translate }}
+                </a>
+              }
+              <button
+                type="button"
+                class="property-detail__admin-delete"
+                (click)="askAdminDelete()"
+              >
+                {{ 'admin.allListings.actions.delete' | translate }}
+              </button>
+            </div>
+          </section>
+
+          <app-confirm-dialog
+            variant="danger"
+            titleKey="admin.allListings.deleteDialog.title"
+            descriptionKey="admin.allListings.deleteDialog.description"
+            [descriptionParams]="{ title: currentState.property.titre, ref: '#' + currentState.property.id }"
+            confirmLabelKey="admin.allListings.deleteDialog.confirm"
+            cancelLabelKey="admin.actions.cancel"
+            loadingLabelKey="admin.allListings.deleteDialog.submitting"
+            [open]="deleteDialogOpen()"
+            [loading]="deleting()"
+            (confirmed)="confirmAdminDelete(currentState.property.id)"
+            (cancelled)="cancelAdminDelete()"
+          >
+            <label class="property-detail__dialog-label" for="property-detail-admin-delete-reason">
+              {{ 'admin.allListings.deleteDialog.reasonLabel' | translate }}
+            </label>
+            <textarea
+              id="property-detail-admin-delete-reason"
+              class="property-detail__dialog-textarea"
+              rows="3"
+              [value]="deleteReason()"
+              [placeholder]="'admin.allListings.deleteDialog.reasonPlaceholder' | translate"
+              (input)="onDeleteReasonInput($event)"
+            ></textarea>
+            @if (deleteErrorKey(); as errKey) {
+              <div class="property-detail__dialog-error" role="alert">
+                <app-alert [titleKey]="errKey" tone="danger" />
+              </div>
+            }
+          </app-confirm-dialog>
+        }
         <div class="property-detail__content">
           <app-property-gallery
             [images]="currentState.property.images"

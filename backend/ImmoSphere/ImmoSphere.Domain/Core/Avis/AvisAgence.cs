@@ -15,4 +15,7 @@ public class AvisAgence
 
     /// <summary>Date de publication en UTC.</summary>
     public DateTime DatePublication { get; init; }
+
+    /// <summary>Réponse officielle éventuelle du professionnel évalué.</summary>
+    public ReponseAvis? Reponse { get; init; }
 }

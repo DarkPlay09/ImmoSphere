@@ -27,7 +27,15 @@
     "loggingOut": "Bezig met uitloggen...",
     "logoutError": "Uitloggen mislukt. Probeer opnieuw.",
     "openMenu": "Navigatiemenu openen",
-    "closeMenu": "Navigatiemenu sluiten"
+    "closeMenu": "Navigatiemenu sluiten",
+    "userMenu": {
+      "openLabel": "Gebruikersmenu openen",
+      "menuLabel": "Gebruikersmenu",
+      "profile": "Mijn profiel",
+      "personalSpace": "Mijn persoonlijke ruimte",
+      "professionalSpace": "Mijn professionele ruimte",
+      "currentSpace": "Actief"
+    }
   },
   "publishProperty": {
     "exit": {
@@ -566,6 +574,9 @@
     },
     "register": {
       "bceNumber": "KBO-nummer",
+      "phoneNumber": "Professioneel telefoonnummer",
+      "enterpriseNumber": "Ondernemingsnummer",
+      "approvalNumber": "Erkenningsnummer",
       "title": "Maak uw account aan",
       "subtitle": "Word lid van ImmoSphere en beheer uw vastgoedtraject in enkele klikken.",
       "accountType": "U bent…",
@@ -667,7 +678,15 @@
         "password": "Het wachtwoord voldoet niet aan alle vereisten.",
         "mismatch": "Wachtwoorden komen niet overeen.",
         "conditions": "U moet de voorwaarden accepteren om door te gaan.",
-        "server": "Er is een fout opgetreden tijdens het registreren. Probeer het nog eens."
+        "server": "Er is een fout opgetreden tijdens het registreren. Probeer het nog eens.",
+        "AGENT_GIVEN_NAME_REQUIRED": "Voornaam is verplicht.",
+        "AGENT_NAME_REQUIRED": "Achternaam is verplicht.",
+        "AGENT_EMAIL_REQUIRED": "E-mailadres is verplicht.",
+        "AGENT_EMAIL_INVALID": "Voer een geldig e-mailadres in.",
+        "AGENT_PHONE_REQUIRED": "Telefoonnummer is verplicht.",
+        "AGENT_PHONE_INVALID": "Voer een geldig telefoonnummer in.",
+        "AGENT_ENTERPRISE_NUMBER_REQUIRED": "Ondernemingsnummer is verplicht.",
+        "AGENT_APPROVAL_NUMBER_REQUIRED": "Erkenningsnummer is verplicht."
       },
       "verifyEmail": {
         "eyebrow": "Laatste stap",
@@ -761,6 +780,7 @@
       "federia": "Lid van Federia",
       "bce": "KBO: {{bce}}",
       "foundedIn": "Opgericht in {{year}}",
+      "email": "Professioneel e-mailadres",
       "country": "België",
       "contactAgency": "Kantoor contacteren",
       "address": "Hoofdkantoor & onthaal",
@@ -818,7 +838,17 @@
         "LOCATION": "Verhuur",
         "ESTIMATION": "Schatting",
         "VISITES_VIRTUELLES": "360°-virtuele rondleidingen",
-        "ACCOMPAGNEMENT_NOTARIAL": "Notariële begeleiding"
+        "ACCOMPAGNEMENT_NOTARIAL": "Notariële begeleiding",
+        "GESTION_LOCATIVE": "Verhuurbeheer",
+        "SYNDIC": "Syndicus",
+        "COURTAGE_CREDIT": "Kredietbemiddeling",
+        "HOME_STAGING": "Home staging",
+        "PHOTOS_PRO": "Professionele fotografie",
+        "CERTIFICAT_PEB": "EPC-energiecertificaat",
+        "CONSEIL_INVESTISSEMENT": "Investeringsadvies",
+        "VIAGER": "Verkoop op lijfrente",
+        "ETAT_DES_LIEUX": "Plaatsbeschrijving",
+        "PROMOTION_NEUVE": "Nieuwbouwprojecten"
       },
       "languages": {
         "fr": "Frans",
@@ -1317,7 +1347,9 @@
       "givenName": "Voornaam",
       "name": "Achternaam",
       "email": "E-mailadres",
-      "phoneNumber": "Mobiele telefoon"
+      "phoneNumber": "Mobiele telefoon",
+      "enterpriseNumber": "Ondernemingsnummer",
+      "approvalNumber": "Erkenningsnummer"
     },
     "security": {
       "title": "Beveiliging & authenticatie",
@@ -1642,7 +1674,8 @@
       "comment": "“{{comment}}”",
       "report": "Melden",
       "reported": "Gemeld",
-      "reportedExplanation": "U heeft deze beoordeling al gemeld; deze wordt momenteel onderzocht."
+      "reportedExplanation": "U heeft deze beoordeling al gemeld; deze wordt momenteel onderzocht.",
+      "officialReply": "Officieel antwoord"
     },
     "list": {
       "empty": "Dit kantoor heeft nog geen beoordelingen ontvangen.",
@@ -2059,6 +2092,8 @@
       "errorTitle": "Het profiel van de notaris kon niet worden geladen",
       "notFound": "Notaris niet gevonden",
       "notFoundDescription": "Deze notaris bestaat niet of het profiel is niet beschikbaar.",
+      "verifiedBadge": "Geverifieerde notaris",
+      "bceBadge": "KBO {{bce}}",
       "choose": "Kies deze notaris",
       "contact": "Contacteer de notaris",
       "favorite": "Toevoegen aan favorieten",
@@ -2086,6 +2121,27 @@
       "writeReview": "Schrijf een beoordeling",
       "noReviews": "Deze notaris heeft nog geen beoordelingen ontvangen.",
       "reviewsUnavailable": "Beoordelingen zijn niet beschikbaar voor deze notaris.",
+      "reviews": {
+        "published": "Uw beoordeling is gepubliceerd.",
+        "ratingLabel": "Uw score",
+        "commentLabel": "Uw reactie",
+        "commentPlaceholder": "Deel uw ervaring met deze notaris...",
+        "cancel": "Annuleren",
+        "submit": "Beoordeling publiceren",
+        "reply": "Antwoorden",
+        "editReply": "Antwoord bewerken",
+        "replyLabel": "Uw officieel antwoord",
+        "replyPlaceholder": "Schrijf uw antwoord op deze beoordeling...",
+        "publishReply": "Antwoord publiceren",
+        "errors": {
+          "commentRequired": "Schrijf eerst een reactie voordat u publiceert.",
+          "alreadyReviewed": "U heeft deze notaris al beoordeeld.",
+          "notEligible": "Alleen klanten met een bevestigd dossier bij deze notaris kunnen een beoordeling plaatsen.",
+          "submitFailed": "Uw beoordeling kon niet worden gepubliceerd. Probeer opnieuw.",
+          "replyRequired": "Vul eerst uw antwoord in.",
+          "replyFailed": "Uw antwoord kon niet worden opgeslagen. Probeer opnieuw."
+        }
+      },
       "didYouKnow": "Wist u dat?",
       "freeChoiceTitle": "Vrije keuze van notaris in België",
       "freeChoiceDescription": "Een eigen notaris kiezen brengt voor dezelfde akte geen extra notarishonoraria met zich mee. De wettelijke honoraria worden verdeeld tussen de betrokken notariskantoren.",
@@ -2318,7 +2374,9 @@
         "chooseLanguage": "Kies een taal om toe te voegen",
         "removeLanguage": "{{name}} verwijderen",
         "services": "Diensten van het kantoor",
-        "descriptionHint": "Beschikbare opmaak: ‘## Titel’ voor een titel, een lege regel voor een nieuwe alinea, een http(s)-adres voor een klikbare link, of een YouTube-link (youtube.com/watch?v=… of youtu.be/…) op een aparte regel om een video in te sluiten."
+        "descriptionHint": "Beschikbare opmaak: ‘## Titel’ voor een titel, een lege regel voor een nieuwe alinea, een http(s)-adres voor een klikbare link, of een YouTube-link (youtube.com/watch?v=… of youtu.be/…) op een aparte regel om een video in te sluiten.",
+        "servicesHint": "Kies maximaal {{max}} diensten die uw kantoor aanbiedt.",
+        "servicesLimitReached": "Limiet bereikt (maximaal {{max}} diensten). Verwijder een dienst om een andere toe te voegen."
       },
       "logo": {
         "eyebrow": "Openbare voorstelling",
@@ -2385,6 +2443,46 @@
       "ACCOMPAGNEMENT_NOTARIAL": {
         "title": "Notariële begeleiding & Verkoopcompromis",
         "description": "Rechtstreekse opvolging met de notariskantoren tot de authentieke akte."
+      },
+      "GESTION_LOCATIVE": {
+        "title": "Verhuurbeheer",
+        "description": "Technisch, administratief en financieel beheer van verhuurde panden."
+      },
+      "SYNDIC": {
+        "title": "Syndicus",
+        "description": "Beheer van gemeenschappelijke delen, algemene vergaderingen en kosten."
+      },
+      "COURTAGE_CREDIT": {
+        "title": "Kredietbemiddeling",
+        "description": "Begeleiding bij het vergelijken en afsluiten van een hypothecair krediet."
+      },
+      "HOME_STAGING": {
+        "title": "Home staging",
+        "description": "Ruimtes aantrekkelijk inrichten om de verkoop te versnellen."
+      },
+      "PHOTOS_PRO": {
+        "title": "Professionele fotografie",
+        "description": "Hoogwaardige vastgoedfotografie en geoptimaliseerde opnamen."
+      },
+      "CERTIFICAT_PEB": {
+        "title": "EPC-energiecertificaat",
+        "description": "Coördinatie van energiecertificaten en verplichte keuringen."
+      },
+      "CONSEIL_INVESTISSEMENT": {
+        "title": "Investeringsadvies",
+        "description": "Analyse van huurrendement en vastgoedstrategie."
+      },
+      "VIAGER": {
+        "title": "Verkoop op lijfrente",
+        "description": "Berekening van boeket en rente met gespecialiseerde begeleiding."
+      },
+      "ETAT_DES_LIEUX": {
+        "title": "Plaatsbeschrijving",
+        "description": "Gedetailleerde plaatsbeschrijvingen bij intrede en uittrede."
+      },
+      "PROMOTION_NEUVE": {
+        "title": "Nieuwbouwprojecten",
+        "description": "Verkoop op plan en begeleiding volgens de wet-Breyne."
       }
     },
     "errors": {
@@ -2408,7 +2506,8 @@
       "AGENCE_VALUE_UNKNOWN": "Een van de gekozen waarden is onbekend.",
       "AGENCE_LIST_TOO_LONG": "Er zijn te veel gemeenten ingevuld.",
       "AGENCE_LOGO_INVALID": "Het logo moet een PNG-, JPEG- of WebP-afbeelding zijn.",
-      "AGENCE_LOGO_TOO_LARGE": "Het logo is te groot."
+      "AGENCE_LOGO_TOO_LARGE": "Het logo is te groot.",
+      "AGENCE_SERVICES_LIMIT_EXCEEDED": "U kunt maximaal 10 diensten selecteren."
     },
     "reviews": {
       "title": "Klantbeoordelingen",
@@ -3258,7 +3357,9 @@
         "name": "Achternaam",
         "email": "Professioneel e-mailadres",
         "phone": "Rechtstreeks telefoonnummer",
-        "language": "Voorkeurstaal van de interface"
+        "language": "Voorkeurstaal van de interface",
+        "enterpriseNumber": "Ondernemingsnummer",
+        "approvalNumber": "Erkenningsnummer"
       },
       "security": {
         "title": "Accountbeveiliging",
@@ -4503,7 +4604,12 @@
       },
       "actions": {
         "delete": "Verwijderen",
-        "deleteAria": "Advertentie ‘{{title}}’ verwijderen"
+        "deleteAria": "Advertentie ‘{{title}}’ verwijderen",
+        "edit": "Bewerken",
+        "editAria": "Advertentie ‘{{title}}’ bewerken",
+        "openAria": "Advertentie ‘{{title}}’ openen",
+        "backToList": "Terug naar alle advertenties",
+        "adminBarLabel": "Beheerdersacties voor deze advertentie"
       },
       "empty": {
         "title": "Geen advertenties",
@@ -4596,5 +4702,49 @@
     "explanation": "Deze functie vereist een Premium-abonnement.",
     "discoverPremium": "Ontdek Premium",
     "askManager": "Vraag de beheerder van uw kantoor om het Premium-abonnement te activeren."
+  },
+  "richText": {
+    "editor": {
+      "toolbarLabel": "Opmaakbalk",
+      "floatingToolbarLabel": "Snelle opmaak voor selectie",
+      "selectionHint": "Selectie:",
+      "normal": "Normaal",
+      "heading": "Titel",
+      "subheading": "Subtitel",
+      "link": "Link",
+      "color": "Kleur",
+      "normalShortcut": "Normale tekst (Ctrl+Alt+0)",
+      "headingShortcut": "Titel (Ctrl+Alt+1)",
+      "subheadingShortcut": "Subtitel (Ctrl+Alt+2)",
+      "linkShortcut": "Link invoegen (Ctrl+K)",
+      "colorPaletteLabel": "Toegankelijk kleurenpalet",
+      "linkUrlLabel": "Linkadres",
+      "linkUrlPlaceholder": "https://voorbeeld.be of YouTube-link...",
+      "linkTextLabel": "Linktekst (optioneel)",
+      "linkTextPlaceholder": "Weergavetekst (optioneel)",
+      "cancel": "Annuleren",
+      "insertLink": "Invoegen",
+      "invalidLink": "Voer een geldig http://- of https://-adres in.",
+      "helpHint": "Selecteer tekst en kies een stijl. Links en YouTube-video's tonen automatisch een voorbeeld.",
+      "livePreview": "Live voorbeeld"
+    },
+    "preview": {
+      "videoTitle": "Ingesloten YouTube-video",
+      "videoThumbnailAlt": "Miniatuur van de YouTube-video",
+      "playVideo": "YouTube-video afspelen",
+      "clickToPlay": "Klik om de video af te spelen"
+    },
+    "colors": {
+      "default": "Zwart (standaard)",
+      "primary": "Paars",
+      "plum": "Pruim",
+      "navy": "Marineblauw",
+      "blue": "Blauw",
+      "teal": "Groenblauw",
+      "green": "Bosgroen",
+      "amber": "Donkeramber",
+      "rust": "Terracotta",
+      "crimson": "Donkerrood"
+    }
   }
 }

@@ -8,5 +8,7 @@ public class RegisterRequestDto
     public string Password { get; set; } = string.Empty;
     public string AccountType { get; set; } = string.Empty;
     public string? BceNumber { get; set; }
+    public string? PhoneNumber { get; set; }
+    public string? ApprovalNumber { get; set; }
     public bool Conditions { get; set; }
 }

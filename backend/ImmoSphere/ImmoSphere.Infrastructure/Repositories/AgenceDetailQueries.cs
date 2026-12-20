@@ -105,7 +105,8 @@ internal static class AgenceDetailQueries
                 m.Prenom.Trim(),
                 m.Nom.Trim(),
                 NormaliserOptionnel(m.PhotoProfil),
-                NormaliserOptionnel(m.Telephone)))
+                NormaliserOptionnel(m.Telephone),
+                m.EstGestionnaire))
             .ToList();
     }
 

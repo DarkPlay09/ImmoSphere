@@ -404,6 +404,21 @@ public partial class BienRepository : IBienRepository
             await _context.SaveChangesAsync(cancellationToken);
         }
 
+        if (await DroitsBienQuery.EstAdministrateurAsync(_context, identityUserId, cancellationToken))
+        {
+            int? agenceId = await _context.Utilisateurs
+                .AsNoTracking()
+                .Where(u => u.Id == entity.AnnonceurId)
+                .Select(u => u.AgenceId)
+                .SingleOrDefaultAsync(cancellationToken);
+
+            _logger.LogInformation(
+                "Annonce {BienId} modifiée par l'administrateur {AdminId} (agence {AgenceId}).",
+                bienId,
+                identityUserId,
+                agenceId);
+        }
+
         return adresseModifiee && statutPublication == StatutAnnonce.Publiee
             ? StatutModificationBrouillonBien.AdressePublieeModifiee
             : StatutModificationBrouillonBien.Modifie;

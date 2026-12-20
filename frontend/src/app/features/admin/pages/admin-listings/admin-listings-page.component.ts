@@ -7,6 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {
   Observable,
@@ -62,6 +63,7 @@ interface Notice {
   selector: 'app-admin-listings-page',
   standalone: true,
   imports: [
+    RouterLink,
     TranslatePipe,
     AlertComponent,
     ConfirmDialogComponent,
@@ -75,6 +77,7 @@ interface Notice {
 })
 export class AdminListingsPageComponent {
   private readonly api = inject(AdminListingsApiService);
+  private readonly router = inject(Router);
   private readonly translate = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -240,6 +243,33 @@ export class AdminListingsPageComponent {
 
   thumbUrl(item: AdminListingSummary): string | null {
     return resolveListingThumb(item.imageUrl);
+  }
+
+  listingRoute(item: AdminListingSummary): readonly (string | number)[] {
+    return item.etat === 'brouillon' || item.etat === 'retiree'
+      ? ['/publier-un-bien']
+      : ['/properties', item.bienId];
+  }
+
+  listingQueryParams(item: AdminListingSummary): Record<string, number> | null {
+    return item.etat === 'brouillon' || item.etat === 'retiree'
+      ? { draftId: item.bienId }
+      : null;
+  }
+
+  canEdit(item: AdminListingSummary): boolean {
+    return item.etat !== 'vendu';
+  }
+
+  onRowClick(event: MouseEvent, item: AdminListingSummary): void {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('a, button, input, select, textarea')) {
+      return;
+    }
+
+    void this.router.navigate(this.listingRoute(item), {
+      queryParams: this.listingQueryParams(item) ?? undefined,
+    });
   }
 
   locationText(item: AdminListingSummary): string {

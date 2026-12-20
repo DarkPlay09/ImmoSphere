@@ -18,9 +18,7 @@
             <p class="terms-page__date">{{ 'terms.publishedOn' | translate: { date: date } }}</p>
           }
           <article class="terms-page__content">
-            @for (paragraph of paragraphs(); track $index) {
-              <p>{{ paragraph }}</p>
-            }
+            <app-rich-text-display [content]="content()" [allowColors]="true" />
           </article>
         }
         @case ('error') {

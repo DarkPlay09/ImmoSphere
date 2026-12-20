@@ -26,6 +26,7 @@ const USED_KEYS = [
   'avis.card.report',
   'avis.card.reported',
   'avis.card.reportedExplanation',
+  'avis.card.officialReply',
   'avis.list.empty',
   'avis.list.shown',
   'avis.list.shownOne',
