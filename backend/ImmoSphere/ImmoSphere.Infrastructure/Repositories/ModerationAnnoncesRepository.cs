@@ -230,7 +230,7 @@ public sealed class ModerationAnnoncesRepository : IModerationAnnoncesRepository
             bien.Annonceur.AgenceId);
     }
 
-    private static string FormaterReference(int bienId) => $"AN-{bienId:D4}";
+    internal static string FormaterReference(int bienId) => $"AN-{bienId:D4}";
 
     private static DateTimeOffset ToUtcOffset(DateTime dt) =>
         new(DateTime.SpecifyKind(dt, DateTimeKind.Utc));

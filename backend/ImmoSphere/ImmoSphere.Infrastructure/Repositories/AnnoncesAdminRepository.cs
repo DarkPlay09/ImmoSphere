@@ -65,7 +65,7 @@ public sealed class AnnoncesAdminRepository : IAnnoncesAdminRepository
             string annonceurNom = estAgence ? x.AgenceNom! : $"{x.AnnonceurPrenom} {x.AnnonceurNom}".Trim();
             return new AnnonceAdminResume(
                 x.Id,
-                $"AN-{x.Id:D4}",
+                ModerationAnnoncesRepository.FormaterReference(x.Id),
                 x.Titre,
                 x.Localite,
                 x.CodePostal,
