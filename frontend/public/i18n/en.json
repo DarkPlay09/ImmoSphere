@@ -3075,6 +3075,44 @@
         "description": "The request from {{client}} for \"{{property}}\" will move to \"Refused\" status and the availability slot will be released. This action cannot be undone.",
         "confirm": "Refuse request",
         "cancel": "Keep request"
+      },
+      "availability": {
+        "title": "My availabilities",
+        "subtitle": "Add visit slots on your listings and manage your free slots.",
+        "loadingListings": "Loading your listings…",
+        "noOwnListings": "You have no eligible active listing to add availabilities to.",
+        "propertyLabel": "Listing",
+        "dateLabel": "Date",
+        "startTimeLabel": "Start time",
+        "durationLabel": "Duration",
+        "durationMinutes": "{{minutes}} min",
+        "slotPreview": "Slot to create: {{start}} – {{end}}",
+        "submit": "Add slot",
+        "submitting": "Adding…",
+        "created": "The availability slot has been added.",
+        "deleted": "The free slot has been deleted.",
+        "slotsTitle": "Your slots for this listing",
+        "openFullCalendar": "Full calendar",
+        "loadingSlots": "Loading slots…",
+        "emptySlots": "No slot recorded for this period.",
+        "deleteSlot": "Delete",
+        "deleteSlotLabel": "Delete the free slot on {{date}} ({{time}})",
+        "slotState": {
+          "free": "Free",
+          "booked": "Booked",
+          "past": "Past"
+        },
+        "errors": {
+          "overlap": "This slot overlaps with an existing slot or appointment in your schedule.",
+          "inPast": "Cannot add a slot in the past.",
+          "invalidDuration": "Duration must be between 15 and 120 minutes.",
+          "invalidTime": "The selected time is invalid.",
+          "propertyUnavailable": "This listing cannot accept visit slots right now.",
+          "slotBooked": "A booked slot cannot be deleted.",
+          "forbidden": "You can only manage availabilities on your own listings.",
+          "loadListings": "Unable to load your listings.",
+          "generic": "Unable to process availability. Please try again."
+        }
       }
     },
     "dashboard": {

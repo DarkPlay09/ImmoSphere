@@ -19,10 +19,11 @@ public sealed class GestionDisponibilitesRepository(
         DateOnly dateFin,
         CancellationToken cancellationToken = default)
     {
-        await using var transaction =
-            await context.Database.BeginTransactionAsync(
+        await using var transaction = context.Database.IsRelational()
+            ? await context.Database.BeginTransactionAsync(
                 IsolationLevel.ReadCommitted,
-                cancellationToken);
+                cancellationToken)
+            : null;
 
         var (statut, bien) = await ChargerBienAsync(
             identityUserId,
@@ -133,7 +134,10 @@ public sealed class GestionDisponibilitesRepository(
                 && bien.StatutPublication == StatutAnnonce.Publiee,
             resumes);
 
-        await transaction.CommitAsync(cancellationToken);
+        if (transaction is not null)
+        {
+            await transaction.CommitAsync(cancellationToken);
+        }
 
         return new(
             StatutGestionDisponibilite.Consulte,
@@ -148,10 +152,11 @@ public sealed class GestionDisponibilitesRepository(
         TimeOnly heureFin,
         CancellationToken cancellationToken = default)
     {
-        await using var transaction =
-            await context.Database.BeginTransactionAsync(
+        await using var transaction = context.Database.IsRelational()
+            ? await context.Database.BeginTransactionAsync(
                 IsolationLevel.ReadCommitted,
-                cancellationToken);
+                cancellationToken)
+            : null;
 
         var (statut, bien) = await ChargerBienAsync(
             identityUserId,
@@ -184,7 +189,7 @@ public sealed class GestionDisponibilitesRepository(
         }
 
         var conflit = await VerifierConflitsAsync(
-            bienId,
+            bien.AnnonceurId,
             plage,
             cancellationToken: cancellationToken);
 
@@ -226,7 +231,10 @@ public sealed class GestionDisponibilitesRepository(
 
         await context.SaveChangesAsync(cancellationToken);
 
-        await transaction.CommitAsync(cancellationToken);
+        if (transaction is not null)
+        {
+            await transaction.CommitAsync(cancellationToken);
+        }
 
         return new(
             StatutGestionDisponibilite.Cree,
@@ -261,16 +269,21 @@ public sealed class GestionDisponibilitesRepository(
                 null);
         }
 
-        var biensVerrouilles = await context.Biens
-            .FromSqlInterpolated(
-                $"""
-                 SELECT *
-                 FROM bien
-                 WHERE id_bien = {bienId}
-                 FOR UPDATE
-                 """)
-            .AsNoTracking()
-            .ToListAsync(cancellationToken);
+        var biensVerrouilles = context.Database.IsRelational()
+            ? await context.Biens
+                .FromSqlInterpolated(
+                    $"""
+                     SELECT *
+                     FROM bien
+                     WHERE id_bien = {bienId}
+                     FOR UPDATE
+                     """)
+                .AsNoTracking()
+                .ToListAsync(cancellationToken)
+            : await context.Biens
+                .AsNoTracking()
+                .Where(b => b.Id == bienId)
+                .ToListAsync(cancellationToken);
 
         var bienVerrouille = biensVerrouilles.SingleOrDefault();
 
@@ -323,10 +336,11 @@ public sealed class GestionDisponibilitesRepository(
         int creneauId,
         CancellationToken cancellationToken = default)
     {
-        await using var transaction =
-            await context.Database.BeginTransactionAsync(
+        await using var transaction = context.Database.IsRelational()
+            ? await context.Database.BeginTransactionAsync(
                 IsolationLevel.ReadCommitted,
-                cancellationToken);
+                cancellationToken)
+            : null;
 
         var (statut, bien) = await ChargerBienAsync(
             identityUserId,
@@ -390,14 +404,17 @@ public sealed class GestionDisponibilitesRepository(
 
         await context.SaveChangesAsync(cancellationToken);
 
-        await transaction.CommitAsync(cancellationToken);
+        if (transaction is not null)
+        {
+            await transaction.CommitAsync(cancellationToken);
+        }
 
         return new(StatutGestionDisponibilite.Supprime);
     }
 
     private async Task<ResultatGestionDisponibilite>
         VerifierConflitsAsync(
-            int bienId,
+            int annonceurId,
             PlageHoraireVisite plage,
             int? creneauExcluId = null,
             CancellationToken cancellationToken = default)
@@ -405,7 +422,8 @@ public sealed class GestionDisponibilitesRepository(
         var creneaux = await context.Disponibilites
             .AsNoTracking()
             .Where(c =>
-                c.BienId == bienId
+                c.Bien != null
+                && c.Bien.AnnonceurId == annonceurId
                 && c.Date <= plage.Date
                 && (
                     creneauExcluId == null
@@ -478,9 +496,9 @@ public sealed class GestionDisponibilitesRepository(
         }
 
         var occupations =
-            await OccupationCreneaux.ChargerAsync(
+            await OccupationCreneaux.ChargerPourAnnonceurAsync(
                 context,
-                bienId,
+                annonceurId,
                 cancellationToken);
 
         if (OccupationCreneaux.Chevauche(
@@ -504,10 +522,11 @@ public sealed class GestionDisponibilitesRepository(
     TimeOnly heureFin,
     CancellationToken cancellationToken = default)
 {
-    await using var transaction =
-        await context.Database.BeginTransactionAsync(
+    await using var transaction = context.Database.IsRelational()
+        ? await context.Database.BeginTransactionAsync(
             IsolationLevel.ReadCommitted,
-            cancellationToken);
+            cancellationToken)
+        : null;
 
     var (statut, bien) = await ChargerBienAsync(
         identityUserId,
@@ -551,7 +570,7 @@ public sealed class GestionDisponibilitesRepository(
     }
 
     var conflit = await VerifierConflitsAsync(
-        bienId,
+        bien.AnnonceurId,
         plage,
         creneauExcluId: ancienCreneau.Id,
         cancellationToken: cancellationToken);
@@ -602,7 +621,10 @@ public sealed class GestionDisponibilitesRepository(
 
     if (horairesIdentiques)
     {
-        await transaction.CommitAsync(cancellationToken);
+        if (transaction is not null)
+        {
+            await transaction.CommitAsync(cancellationToken);
+        }
 
         return new(
             StatutGestionDisponibilite.Modifie,
@@ -633,7 +655,10 @@ public sealed class GestionDisponibilitesRepository(
 
     await context.SaveChangesAsync(cancellationToken);
 
-    await transaction.CommitAsync(cancellationToken);
+    if (transaction is not null)
+    {
+        await transaction.CommitAsync(cancellationToken);
+    }
 
     return new(
         StatutGestionDisponibilite.Modifie,
@@ -772,16 +797,20 @@ public sealed class GestionDisponibilitesRepository(
     int creneauId,
     CancellationToken cancellationToken)
 {
-    var creneaux = await context.Disponibilites
-        .FromSqlInterpolated(
-            $"""
-             SELECT *
-             FROM disponibilite
-             WHERE id_disponibilite = {creneauId}
-               AND id_bien = {bienId}
-             FOR UPDATE
-             """)
-        .ToListAsync(cancellationToken);
+    var creneaux = context.Database.IsRelational()
+        ? await context.Disponibilites
+            .FromSqlInterpolated(
+                $"""
+                 SELECT *
+                 FROM disponibilite
+                 WHERE id_disponibilite = {creneauId}
+                   AND id_bien = {bienId}
+                 FOR UPDATE
+                 """)
+            .ToListAsync(cancellationToken)
+        : await context.Disponibilites
+            .Where(c => c.Id == creneauId && c.BienId == bienId)
+            .ToListAsync(cancellationToken);
 
     var creneau = creneaux.SingleOrDefault();
 

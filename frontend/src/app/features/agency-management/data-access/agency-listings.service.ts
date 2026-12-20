@@ -7,6 +7,7 @@ import { AgencyListingsFilters, AgencyListingsPage } from '../models/agency-list
 
 /** Nombre d'annonces par page (l'API accepte 50 au plus). */
 export const AGENCY_LISTINGS_PAGE_SIZE = 10;
+const OWN_LISTINGS_MAX_PAGE_SIZE = 50;
 
 /**
  * Annonces de l'agence du gestionnaire connecté (UC26, US 26.3). Aucun identifiant d'agence n'est envoyé :
@@ -20,6 +21,15 @@ export class AgencyListingsService {
   getListings(filters: AgencyListingsFilters): Observable<AgencyListingsPage> {
     return this.http.get<AgencyListingsPage>(this.apiUrl, {
       params: toParams(filters),
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  /** Charge les annonces récentes (jusqu'à 50) afin de sélectionner ses propres biens éligibles. */
+  getOwnListings(): Observable<AgencyListingsPage> {
+    const params = new HttpParams().set('page', 1).set('pageSize', OWN_LISTINGS_MAX_PAGE_SIZE);
+    return this.http.get<AgencyListingsPage>(this.apiUrl, {
+      params,
       withCredentials: environment.authSessionCookiesEnabled,
     });
   }

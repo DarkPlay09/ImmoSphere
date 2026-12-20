@@ -3079,6 +3079,44 @@
         "description": "La demande de {{client}} pour « {{property}} » passera à l’état « Refusé » et le créneau de disponibilité sera libéré. Cette action ne peut pas être annulée.",
         "confirm": "Refuser la demande",
         "cancel": "Garder la demande"
+      },
+      "availability": {
+        "title": "Mes disponibilités",
+        "subtitle": "Ajoutez des créneaux de visite sur vos annonces et gérez vos créneaux libres.",
+        "loadingListings": "Chargement de vos annonces…",
+        "noOwnListings": "Vous n’avez aucune annonce active éligible pour ajouter des disponibilités.",
+        "propertyLabel": "Annonce concernée",
+        "dateLabel": "Date",
+        "startTimeLabel": "Heure de début",
+        "durationLabel": "Durée",
+        "durationMinutes": "{{minutes}} min",
+        "slotPreview": "Créneau créé : {{start}} – {{end}}",
+        "submit": "Ajouter ce créneau",
+        "submitting": "Ajout…",
+        "created": "Le créneau de disponibilité a bien été ajouté.",
+        "deleted": "Le créneau libre a bien été supprimé.",
+        "slotsTitle": "Vos créneaux pour cette annonce",
+        "openFullCalendar": "Calendrier complet",
+        "loadingSlots": "Chargement des créneaux…",
+        "emptySlots": "Aucun créneau enregistré sur cette période.",
+        "deleteSlot": "Supprimer",
+        "deleteSlotLabel": "Supprimer le créneau libre du {{date}} ({{time}})",
+        "slotState": {
+          "free": "Libre",
+          "booked": "Pris",
+          "past": "Passé"
+        },
+        "errors": {
+          "overlap": "Ce créneau chevauche un créneau ou un rendez-vous déjà existant dans votre agenda.",
+          "inPast": "Impossible d’ajouter un créneau dans le passé.",
+          "invalidDuration": "La durée doit être comprise entre 15 et 120 minutes.",
+          "invalidTime": "L’horaire saisi est invalide.",
+          "propertyUnavailable": "Cette annonce ne permet pas l’ajout de créneaux actuellement.",
+          "slotBooked": "Un créneau déjà réservé ne peut pas être supprimé.",
+          "forbidden": "Vous ne pouvez gérer que les disponibilités de vos propres annonces.",
+          "loadListings": "Impossible de charger vos annonces.",
+          "generic": "Impossible de traiter la disponibilité. Réessayez."
+        }
       }
     },
     "dashboard": {

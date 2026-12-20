@@ -3075,6 +3075,44 @@
         "description": "Die Anfrage von {{client}} für „{{property}}“ erhält den Status „Abgelehnt“ und das Zeitfenster wird wieder freigegeben. Diese Aktion kann nicht rückgängig gemacht werden.",
         "confirm": "Anfrage ablehnen",
         "cancel": "Anfrage behalten"
+      },
+      "availability": {
+        "title": "Meine Verfügbarkeiten",
+        "subtitle": "Fügen Sie Besichtigungszeitfenster für Ihre Inserate hinzu und verwalten Sie freie Termine.",
+        "loadingListings": "Ihre Inserate werden geladen…",
+        "noOwnListings": "Sie haben kein aktives Inserat, für das Verfügbarkeiten hinzugefügt werden können.",
+        "propertyLabel": "Inserat",
+        "dateLabel": "Datum",
+        "startTimeLabel": "Startzeit",
+        "durationLabel": "Dauer",
+        "durationMinutes": "{{minutes}} Min.",
+        "slotPreview": "Zeitfenster: {{start}} – {{end}}",
+        "submit": "Zeitfenster hinzufügen",
+        "submitting": "Wird hinzugefügt…",
+        "created": "Das Verfügbarkeitszeitfenster wurde hinzugefügt.",
+        "deleted": "Das freie Zeitfenster wurde gelöscht.",
+        "slotsTitle": "Ihre Zeitfenster für dieses Inserat",
+        "openFullCalendar": "Vollständiger Kalender",
+        "loadingSlots": "Zeitfenster werden geladen…",
+        "emptySlots": "Kein Zeitfenster in diesem Zeitraum.",
+        "deleteSlot": "Löschen",
+        "deleteSlotLabel": "Freies Zeitfenster am {{date}} ({{time}}) löschen",
+        "slotState": {
+          "free": "Frei",
+          "booked": "Gebucht",
+          "past": "Vergangen"
+        },
+        "errors": {
+          "overlap": "Dieses Zeitfenster überschneidet sich mit einem bestehenden Zeitfenster oder Termin in Ihrem Kalender.",
+          "inPast": "Ein Zeitfenster in der Vergangenheit kann nicht hinzugefügt werden.",
+          "invalidDuration": "Die Dauer muss zwischen 15 und 120 Minuten liegen.",
+          "invalidTime": "Die eingegebene Uhrzeit ist ungültig.",
+          "propertyUnavailable": "Für dieses Inserat können derzeit keine Zeitfenster hinzugefügt werden.",
+          "slotBooked": "Ein bereits gebuchtes Zeitfenster kann nicht gelöscht werden.",
+          "forbidden": "Sie können nur Verfügbarkeiten für Ihre eigenen Inserate verwalten.",
+          "loadListings": "Ihre Inserate konnten nicht geladen werden.",
+          "generic": "Die Verfügbarkeit konnte nicht verarbeitet werden. Bitte erneut versuchen."
+        }
       }
     },
     "dashboard": {

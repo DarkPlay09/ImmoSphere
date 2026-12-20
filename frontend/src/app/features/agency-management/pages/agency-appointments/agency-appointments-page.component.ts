@@ -11,6 +11,7 @@ import { AgencyAppointmentDrawerComponent } from '../../components/agency-appoin
 import { AgencyAppointmentRequestCardComponent } from '../../components/agency-appointment-request-card/agency-appointment-request-card.component';
 import { AgencyAppointmentRowComponent } from '../../components/agency-appointment-row/agency-appointment-row.component';
 import { AgencyAppointmentsFiltersComponent } from '../../components/agency-appointments-filters/agency-appointments-filters.component';
+import { AgencyAvailabilityDrawerComponent } from '../../components/agency-availability-drawer/agency-availability-drawer.component';
 import { AgencyRefuseAppointmentDialogComponent } from '../../components/agency-refuse-appointment-dialog/agency-refuse-appointment-dialog.component';
 import {
   AGENCY_APPOINTMENTS_PAGE_SIZE,
@@ -77,6 +78,7 @@ const NO_COUNTS: AgencyAppointmentsCounts = {
     AgencyAppointmentRequestCardComponent,
     AgencyAppointmentRowComponent,
     AgencyAppointmentDrawerComponent,
+    AgencyAvailabilityDrawerComponent,
     AgencyRefuseAppointmentDialogComponent,
   ],
   templateUrl: './agency-appointments-page.component.html',
@@ -121,6 +123,7 @@ export class AgencyAppointmentsPageComponent {
   readonly actionErrorKey = signal<string | null>(null);
   /** Demande dont le refus attend la confirmation du gestionnaire (I1). */
   readonly refusalCandidate = signal<AgencyAppointmentItem | null>(null);
+  readonly availabilityDrawerOpen = signal(false);
 
   readonly pendingItems = computed(() => this.loaded()?.pendingItems ?? []);
   readonly tableItems = computed(() => this.loaded()?.tablePage.items ?? []);
@@ -192,6 +195,14 @@ export class AgencyAppointmentsPageComponent {
 
   retry(): void {
     this.attempt.update((value) => value + 1);
+  }
+
+  openAvailabilityDrawer(): void {
+    this.availabilityDrawerOpen.set(true);
+  }
+
+  closeAvailabilityDrawer(): void {
+    this.availabilityDrawerOpen.set(false);
   }
 
   openDrawer(appointment: AgencyAppointmentItem): void {

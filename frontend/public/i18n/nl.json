@@ -3076,6 +3076,44 @@
         "description": "De aanvraag van {{client}} voor \"{{property}}\" krijgt de status \"Geweigerd\" en het tijdslot komt opnieuw vrij. Deze actie kan niet ongedaan worden gemaakt.",
         "confirm": "Aanvraag weigeren",
         "cancel": "Aanvraag behouden"
+      },
+      "availability": {
+        "title": "Mijn beschikbaarheden",
+        "subtitle": "Voeg bezoektijdsloten toe aan uw advertenties en beheer uw vrije tijdsloten.",
+        "loadingListings": "Uw advertenties worden geladen…",
+        "noOwnListings": "U hebt geen actieve advertentie waarvoor beschikbaarheden kunnen worden toegevoegd.",
+        "propertyLabel": "Advertentie",
+        "dateLabel": "Datum",
+        "startTimeLabel": "Startuur",
+        "durationLabel": "Duur",
+        "durationMinutes": "{{minutes}} min",
+        "slotPreview": "Tijdslot: {{start}} – {{end}}",
+        "submit": "Tijdslot toevoegen",
+        "submitting": "Bezig met toevoegen…",
+        "created": "Het beschikbaarheidstijdslot is toegevoegd.",
+        "deleted": "Het vrije tijdslot is verwijderd.",
+        "slotsTitle": "Uw tijdsloten voor deze advertentie",
+        "openFullCalendar": "Volledige kalender",
+        "loadingSlots": "Tijdsloten worden geladen…",
+        "emptySlots": "Geen tijdsloten gevonden in deze periode.",
+        "deleteSlot": "Verwijderen",
+        "deleteSlotLabel": "Vrij tijdslot op {{date}} ({{time}}) verwijderen",
+        "slotState": {
+          "free": "Vrij",
+          "booked": "Geboekt",
+          "past": "Voorbij"
+        },
+        "errors": {
+          "overlap": "Dit tijdslot overlapt met een bestaand tijdslot of een afspraak in uw agenda.",
+          "inPast": "Een tijdslot in het verleden kan niet worden toegevoegd.",
+          "invalidDuration": "De duur moet tussen 15 en 120 minuten liggen.",
+          "invalidTime": "Het opgegeven uur is ongeldig.",
+          "propertyUnavailable": "Voor deze advertentie kunnen momenteel geen tijdsloten worden toegevoegd.",
+          "slotBooked": "Een geboekt tijdslot kan niet worden verwijderd.",
+          "forbidden": "U kunt alleen beschikbaarheden beheren voor uw eigen advertenties.",
+          "loadListings": "Kan uw advertenties niet laden.",
+          "generic": "Kan de beschikbaarheid niet verwerken. Probeer opnieuw."
+        }
       }
     },
     "dashboard": {
