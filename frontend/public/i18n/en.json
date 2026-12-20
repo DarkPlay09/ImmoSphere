@@ -2896,6 +2896,23 @@
           "notFound": "This listing could not be found in your agency.",
           "generic": "Unable to change the assigned agent. Please try again."
         }
+      },
+      "cancelSale": {
+        "trigger": "Cancel sale",
+        "triggerLabel": "Cancel the sale of “{{title}}”",
+        "title": "Cancel sale",
+        "description": "Do you want to put the property “{{title}}” back on the market?",
+        "consequenceAvailable": "The property returns to “For sale” status and becomes visible again in public search.",
+        "consequenceEditable": "All its details and photos are kept and the listing becomes editable again.",
+        "consequenceHistory": "The previous sale and any associated review remain in history.",
+        "cancel": "Back",
+        "confirm": "Confirm cancellation",
+        "submitting": "Cancelling…",
+        "success": "The sale has been cancelled: the property is available again.",
+        "errors": {
+          "notSold": "Only a property currently marked as sold can have its sale cancelled.",
+          "generic": "Unable to cancel the sale. Please try again."
+        }
       }
     },
     "appointments": {

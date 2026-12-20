@@ -56,6 +56,31 @@ internal static class DroitsBienQuery
             .AnyAsync(id => id == agenceId, cancellationToken);
     }
 
+    /// <summary>
+    /// Vrai si le bien appartient à une agence et que l'utilisateur n'est pas gestionnaire de cette agence.
+    /// Empêche un agent simple d'annuler une vente en contournant l'endpoint gestionnaire.
+    /// </summary>
+    internal static async Task<bool> EstBienAgenceHorsGestionnaireAsync(
+        ApplicationDbContext db,
+        string identityUserId,
+        int annonceurId,
+        CancellationToken cancellationToken)
+    {
+        int? agenceId = await db.Utilisateurs
+            .AsNoTracking()
+            .Where(u => u.Id == annonceurId)
+            .Select(u => u.AgenceId)
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (agenceId is not int idAgence)
+        {
+            return false;
+        }
+
+        return !await AgencesDuGestionnaire(db, identityUserId)
+            .AnyAsync(id => id == idAgence, cancellationToken);
+    }
+
     private static IQueryable<int> AgencesDuGestionnaire(ApplicationDbContext db, string identityUserId) =>
         db.Utilisateurs
             .Where(u => u.IdentityUserId == identityUserId

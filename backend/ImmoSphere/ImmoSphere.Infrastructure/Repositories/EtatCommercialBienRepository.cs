@@ -92,6 +92,13 @@ public sealed class EtatCommercialBienRepository(
         await context.Entry(bien)
             .Reference(b => b.EtatVente)
             .LoadAsync(cancellationToken);
+
+        // Un bien vendu d'une agence ne peut être remis en vente que par le gestionnaire (KAN-436).
+        if (bien.EtatVente?.Libelle == EtatsCommerciauxBien.Vendu
+            && await DroitsBienQuery.EstBienAgenceHorsGestionnaireAsync(context, identityUserId, bien.AnnonceurId, cancellationToken))
+        {
+            return new ResultatChangementEtatBien(StatutChangementEtatBien.Interdit);
+        }
         
         await context.Entry(bien)
             .Reference(b => b.TypeTransaction)

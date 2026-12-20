@@ -1,5 +1,6 @@
 using ImmoSphere.Domain.Core.Agence;
 using ImmoSphere.Domain.Core.Bien;
+using ImmoSphere.Infrastructure.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace ImmoSphere.Infrastructure.Repositories;
@@ -112,5 +113,64 @@ public sealed partial class AnnoncesAgenceRepository
         {
             notification.DestinataireId = nouvelAgentId;
         }
+    }
+
+    public async Task<StatutAnnulationVenteAgence> AnnulerVenteAsync(
+        int agenceId,
+        int bienId,
+        int? auteurId,
+        DateTime maintenantUtc,
+        CancellationToken cancellationToken)
+    {
+        var agentsIds = AgentsAgenceQuery.Agents(_db, agenceId).Select(u => u.Id);
+
+        var bien = await _db.Biens
+            .Include(b => b.EtatVente)
+            .Where(b => b.Id == bienId && agentsIds.Contains(b.AnnonceurId))
+            .SingleOrDefaultAsync(cancellationToken);
+
+        if (bien is null)
+        {
+            return StatutAnnulationVenteAgence.AnnonceIntrouvable;
+        }
+
+        if (bien.EtatVente?.Libelle != EtatsCommerciauxBien.Vendu)
+        {
+            return StatutAnnulationVenteAgence.BienNonVendu;
+        }
+
+        var etatDisponible = await _db.EtatsVente
+            .SingleOrDefaultAsync(e => e.Libelle == EtatsCommerciauxBien.Disponible, cancellationToken);
+
+        if (etatDisponible is null)
+        {
+            return StatutAnnulationVenteAgence.EtatReferenceIntrouvable;
+        }
+
+        var ancienneDateFinOption = bien.DateFinOption;
+
+        // Décision D1 : le bien repasse à « Disponible » (affiché « À vendre ») ;
+        // les données, photos, ventes historiques et avis ne sont pas supprimés.
+        bien.EtatVenteId = etatDisponible.Id;
+        bien.EtatVente = etatDisponible;
+        bien.DateFinOption = null;
+        bien.EtatCommercialModifieLeUtc = maintenantUtc;
+
+        if (auteurId is int idAuteur)
+        {
+            _db.HistoriquesEtatsCommerciauxBiens.Add(new HistoriqueEtatCommercialBienEntity
+            {
+                BienId = bien.Id,
+                AuteurId = idAuteur,
+                AncienEtat = EtatsCommerciauxBien.Vendu,
+                NouvelEtat = EtatsCommerciauxBien.Disponible,
+                AncienneDateFinOption = ancienneDateFinOption,
+                NouvelleDateFinOption = null,
+                ModifieLeUtc = maintenantUtc,
+            });
+        }
+
+        await _db.SaveChangesAsync(cancellationToken);
+        return StatutAnnulationVenteAgence.Annulee;
     }
 }

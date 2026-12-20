@@ -78,6 +78,7 @@
                 [isManager]="isManager()"
                 [canReassign]="canReassign()"
                 (reassignRequested)="openReassignDialog($event)"
+                (cancelSaleRequested)="openCancelSaleDialog($event)"
               ></tr>
             }
           </tbody>
@@ -100,4 +101,12 @@
   [errorKey]="actionErrorKey()"
   (confirmed)="onReassignConfirmed($event)"
   (cancelled)="closeReassignDialog()"
+/>
+
+<app-agency-cancel-sale-dialog
+  [listing]="cancelSaleCandidate()"
+  [submitting]="actionBusy()"
+  [errorKey]="actionErrorKey()"
+  (confirmed)="onCancelSaleConfirmed($event)"
+  (cancelled)="closeCancelSaleDialog()"
 />

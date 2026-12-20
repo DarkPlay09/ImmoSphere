@@ -57,7 +57,11 @@ const EMPTY_PAGE: AgencyListingsPage = { ...PAGE, items: [], total: 0 };
 
 describe('AgencyListingsPageComponent', () => {
   let harness: RouterTestingHarness;
-  let api: { getListings: ReturnType<typeof vi.fn>; reassignAgent: ReturnType<typeof vi.fn> };
+  let api: {
+    getListings: ReturnType<typeof vi.fn>;
+    reassignAgent: ReturnType<typeof vi.fn>;
+    cancelSale: ReturnType<typeof vi.fn>;
+  };
 
   const element = (): HTMLElement => harness.routeNativeElement as HTMLElement;
   const rows = (): HTMLTableRowElement[] => Array.from(element().querySelectorAll<HTMLTableRowElement>('tbody tr'));
@@ -78,7 +82,11 @@ describe('AgencyListingsPageComponent', () => {
   };
 
   beforeEach(() => {
-    api = { getListings: vi.fn(() => of(PAGE)), reassignAgent: vi.fn(() => of(undefined)) };
+    api = {
+      getListings: vi.fn(() => of(PAGE)),
+      reassignAgent: vi.fn(() => of(undefined)),
+      cancelSale: vi.fn(() => of(undefined)),
+    };
     const options = {
       getOptions: () =>
         of({
@@ -348,6 +356,42 @@ describe('AgencyListingsPageComponent', () => {
 
     expect(api.reassignAgent).toHaveBeenCalledWith(25, 11);
     expect(element().textContent).toContain('agencyManagement.listings.reassign.success');
+  });
+
+  it('permet au gestionnaire d’annuler la vente d’un bien vendu et masque l’action pour l’agent simple', async () => {
+    const soldListing: AgencyListing = { ...OWN_LISTING, id: 40, commercialStatus: 'Vendu' };
+    api.getListings.mockReturnValue(of({ ...PAGE, items: [soldListing], total: 1 }));
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideTranslateService(),
+        provideRouter([{ path: 'agency/properties', component: AgencyListingsPageComponent }]),
+        { provide: AgencyListingsService, useValue: api },
+        {
+          provide: AgencyListingsOptionsService,
+          useValue: { getOptions: () => of({ agents: [], activeAgents: [], transactionTypes: [], propertyTypes: [] }) },
+        },
+        {
+          provide: AgencyMemberStore,
+          useValue: {
+            member: signal({ isManager: true, agency: { id: 1, name: 'Immo Meuse' } } as AgencyMemberProfile),
+            isManager: signal(true),
+          },
+        },
+      ],
+    });
+
+    await open();
+
+    rows()[0].querySelector<HTMLButtonElement>('.listing-row__cancel-sale')!.click();
+    harness.detectChanges();
+    element().querySelector<HTMLButtonElement>('.cancel-sale-dialog__btn--confirm')!.click();
+    harness.detectChanges();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+
+    expect(api.cancelSale).toHaveBeenCalledWith(40);
+    expect(element().textContent).toContain('agencyManagement.listings.cancelSale.success');
   });
 });
 

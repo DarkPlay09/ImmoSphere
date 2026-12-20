@@ -16,4 +16,10 @@ public interface IAnnoncesAgenceService
         int bienId,
         int nouvelAgentId,
         CancellationToken cancellationToken);
+
+    /// <summary>Annule la vente d'un bien vendu de l'agence (gestionnaire uniquement).</summary>
+    Task<StatutAnnulationVenteAgence> AnnulerVenteAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
 }

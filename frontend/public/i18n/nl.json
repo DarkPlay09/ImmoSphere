@@ -2897,6 +2897,23 @@
           "notFound": "Deze advertentie is niet gevonden in uw kantoor.",
           "generic": "Kan de verantwoordelijke makelaar niet wijzigen. Probeer opnieuw."
         }
+      },
+      "cancelSale": {
+        "trigger": "Verkoop annuleren",
+        "triggerLabel": "Verkoop van het pand „{{title}}” annuleren",
+        "title": "Verkoop annuleren",
+        "description": "Wilt u het pand „{{title}}” opnieuw te koop aanbieden?",
+        "consequenceAvailable": "Het pand krijgt opnieuw de status ‘Te koop’ en wordt weer zichtbaar in de openbare zoekopdracht.",
+        "consequenceEditable": "Alle gegevens en foto’s blijven behouden en de advertentie kan opnieuw worden bewerkt.",
+        "consequenceHistory": "De vorige verkoop en een eventuele beoordeling blijven bewaard in de geschiedenis.",
+        "cancel": "Terug",
+        "confirm": "Annulering bevestigen",
+        "submitting": "Bezig met annuleren…",
+        "success": "De verkoop is geannuleerd: het pand staat opnieuw te koop.",
+        "errors": {
+          "notSold": "Alleen voor een pand dat momenteel verkocht is, kan de verkoop worden geannuleerd.",
+          "generic": "Kan de verkoop niet annuleren. Probeer opnieuw."
+        }
       }
     },
     "appointments": {

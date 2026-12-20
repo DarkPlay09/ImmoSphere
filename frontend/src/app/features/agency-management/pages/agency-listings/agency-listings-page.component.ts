@@ -7,6 +7,7 @@ import { Observable, Subject, catchError, debounceTime, distinctUntilChanged, ma
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
+import { AgencyCancelSaleDialogComponent } from '../../components/agency-cancel-sale-dialog/agency-cancel-sale-dialog.component';
 import { AgencyListingRowComponent } from '../../components/agency-listing-row/agency-listing-row.component';
 import { AgencyListingsFiltersComponent } from '../../components/agency-listings-filters/agency-listings-filters.component';
 import { AgencyListingsPaginationComponent } from '../../components/agency-listings-pagination/agency-listings-pagination.component';
@@ -59,6 +60,7 @@ const NO_INDICATORS = { active: 0, underOption: 0, drafts: 0, soldThisQuarter: 0
     AgencyListingsPaginationComponent,
     AgencyListingsStatsComponent,
     AgencyReassignAgentDialogComponent,
+    AgencyCancelSaleDialogComponent,
   ],
   templateUrl: './agency-listings-page.component.html',
   styleUrl: './agency-listings-page.component.scss',
@@ -82,6 +84,7 @@ export class AgencyListingsPageComponent {
   readonly canReassign = computed(() => this.isManager() && this.activeAgents().length > 0);
 
   readonly reassignCandidate = signal<AgencyListing | null>(null);
+  readonly cancelSaleCandidate = signal<AgencyListing | null>(null);
   readonly actionBusy = signal(false);
   readonly actionErrorKey = signal<string | null>(null);
   readonly actionSuccessKey = signal<string | null>(null);
@@ -208,6 +211,42 @@ export class AgencyListingsPageComponent {
         error: (error: unknown) => {
           this.actionBusy.set(false);
           this.actionErrorKey.set(listingActionErrorKey(error, 'agencyManagement.listings.reassign.errors.generic'));
+        },
+      });
+  }
+
+  openCancelSaleDialog(listing: AgencyListing): void {
+    this.actionErrorKey.set(null);
+    this.actionSuccessKey.set(null);
+    this.cancelSaleCandidate.set(listing);
+  }
+
+  closeCancelSaleDialog(): void {
+    if (!this.actionBusy()) {
+      this.cancelSaleCandidate.set(null);
+      this.actionErrorKey.set(null);
+    }
+  }
+
+  onCancelSaleConfirmed(listing: AgencyListing): void {
+    if (this.actionBusy()) {
+      return;
+    }
+    this.actionBusy.set(true);
+    this.actionErrorKey.set(null);
+    this.api
+      .cancelSale(listing.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.actionBusy.set(false);
+          this.cancelSaleCandidate.set(null);
+          this.actionSuccessKey.set('agencyManagement.listings.cancelSale.success');
+          this.retry();
+        },
+        error: (error: unknown) => {
+          this.actionBusy.set(false);
+          this.actionErrorKey.set(listingActionErrorKey(error, 'agencyManagement.listings.cancelSale.errors.generic'));
         },
       });
   }

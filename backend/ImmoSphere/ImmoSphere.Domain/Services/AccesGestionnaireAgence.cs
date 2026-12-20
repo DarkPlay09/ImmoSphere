@@ -18,6 +18,13 @@ public static class AccesGestionnaireAgence
     public static async Task<int> GetAgenceIdAsync(
         IGestionAgenceRepository repository,
         string identityUserId,
+        CancellationToken cancellationToken) =>
+        (await GetGestionnaireAsync(repository, identityUserId, cancellationToken)).AgenceId;
+
+    /// <summary>Renvoie l'agence et l'identifiant métier du gestionnaire connecté.</summary>
+    public static async Task<(int AgenceId, int? UtilisateurId)> GetGestionnaireAsync(
+        IGestionAgenceRepository repository,
+        string identityUserId,
         CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(identityUserId);
@@ -28,7 +35,8 @@ public static class AccesGestionnaireAgence
             throw new AgenceManagerRequiredException();
         }
 
-        return gestionnaire.AgenceId ?? throw new AgenceNonRattacheeException();
+        int agenceId = gestionnaire.AgenceId ?? throw new AgenceNonRattacheeException();
+        return (agenceId, gestionnaire.UtilisateurId);
     }
 
     /// <summary>

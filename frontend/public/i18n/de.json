@@ -2896,6 +2896,23 @@
           "notFound": "Dieses Inserat wurde in Ihrer Agentur nicht gefunden.",
           "generic": "Der zuständige Makler konnte nicht geändert werden. Bitte erneut versuchen."
         }
+      },
+      "cancelSale": {
+        "trigger": "Verkauf stornieren",
+        "triggerLabel": "Verkauf der Immobilie „{{title}}“ stornieren",
+        "title": "Verkauf stornieren",
+        "description": "Möchten Sie die Immobilie „{{title}}“ wieder zum Verkauf anbieten?",
+        "consequenceAvailable": "Die Immobilie erhält wieder den Status „Zu verkaufen“ und erscheint erneut in der öffentlichen Suche.",
+        "consequenceEditable": "Alle Angaben und Fotos bleiben erhalten und das Inserat ist wieder bearbeitbar.",
+        "consequenceHistory": "Der vorherige Verkauf und eine eventuelle Bewertung bleiben im Verlauf erhalten.",
+        "cancel": "Zurück",
+        "confirm": "Stornierung bestätigen",
+        "submitting": "Wird storniert…",
+        "success": "Der Verkauf wurde storniert: Die Immobilie steht wieder zum Verkauf.",
+        "errors": {
+          "notSold": "Nur für eine aktuell verkaufte Immobilie kann der Verkauf storniert werden.",
+          "generic": "Der Verkauf konnte nicht storniert werden. Bitte erneut versuchen."
+        }
       }
     },
     "appointments": {

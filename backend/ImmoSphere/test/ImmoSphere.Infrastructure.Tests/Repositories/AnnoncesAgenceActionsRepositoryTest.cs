@@ -81,6 +81,81 @@ public sealed class AnnoncesAgenceActionsRepositoryTest
             await repo.ReattribuerAgentAsync(2, 100, 5, CancellationToken.None));
     }
 
+    [TestMethod]
+    public async Task AnnulerVente_RemetBienDisponibleConserveVenteEtAvisEtRetireDeVendusRecents()
+    {
+        await using var db = CreerBase();
+        SemerContexte(db);
+        var acheteur = new UtilisateurEntity { Id = 88, IdentityUserId = "id-acheteur", Nom = "Dupont", Prenom = "Marie" };
+        db.Users.Add(new ApplicationUser { Id = "id-acheteur", EmailConfirmed = true });
+        db.Utilisateurs.Add(acheteur);
+        db.Biens.Add(new BienEntity
+        {
+            Id = 200,
+            AnnonceurId = 2,
+            TypeBienId = 1,
+            TypeTransactionId = 1,
+            StatutPublication = StatutAnnonce.Publiee,
+            EtatVenteId = 2,
+            Titre = "Villa vendue",
+            Prix = 350_000m,
+            DatePublication = new DateTime(2026, 10, 1, 0, 0, 0, DateTimeKind.Utc),
+            EtatCommercialModifieLeUtc = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc)
+        });
+        db.Images.Add(new ImageEntity { Id = 10, BienId = 200, Chemin = "img/villa.jpg", Ordre = 0, TexteAlternatif = "Façade" });
+        db.Ventes.Add(new VenteEntity { Id = 500, BienId = 200, AcheteurId = 88, VendeurId = 2, DateVente = new DateTime(2026, 11, 1, 0, 0, 0, DateTimeKind.Utc) });
+        db.Avis.Add(new AvisEntity { Id = 600, VenteId = 500, NbEtoiles = 5, Libelle = "Super suivi", DatePublication = new DateTime(2026, 11, 2, 0, 0, 0, DateTimeKind.Utc) });
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var agenceRepo = new AgenceRepository(db);
+        var agenceAvant = await agenceRepo.FindByIdAsync(1, CancellationToken.None);
+        Assert.IsNotNull(agenceAvant);
+        Assert.IsTrue(agenceAvant.BiensVendusRecents.Any(b => b.Id == 200));
+
+        var repo = new AnnoncesAgenceRepository(db);
+        var maintenant = new DateTime(2026, 12, 20, 12, 0, 0, DateTimeKind.Utc);
+        var statut = await repo.AnnulerVenteAsync(1, 200, 1, maintenant, CancellationToken.None);
+
+        Assert.AreEqual(StatutAnnulationVenteAgence.Annulee, statut);
+        var bien = await db.Biens.Include(b => b.EtatVente).SingleAsync(b => b.Id == 200);
+        Assert.AreEqual(EtatsCommerciauxBien.Disponible, bien.EtatVente?.Libelle);
+        Assert.AreEqual(StatutAnnonce.Publiee, bien.StatutPublication);
+        Assert.AreEqual(1, await db.Images.CountAsync(i => i.BienId == 200));
+        Assert.AreEqual(1, await db.Ventes.CountAsync(v => v.Id == 500));
+        Assert.AreEqual(1, await db.Avis.CountAsync(a => a.Id == 600));
+        Assert.AreEqual(1, await db.HistoriquesEtatsCommerciauxBiens.CountAsync(h => h.BienId == 200 && h.AncienEtat == EtatsCommerciauxBien.Vendu && h.NouvelEtat == EtatsCommerciauxBien.Disponible));
+
+        var agenceApres = await agenceRepo.FindByIdAsync(1, CancellationToken.None);
+        Assert.IsNotNull(agenceApres);
+        Assert.IsFalse(agenceApres.BiensVendusRecents.Any(b => b.Id == 200));
+        Assert.IsTrue(agenceApres.BiensDisponibles.Any(b => b.Id == 200));
+
+        // Une revente ultérieure du même bien reste possible (aucune contrainte d'unicité sur BienId).
+        db.Ventes.Add(new VenteEntity { Id = 501, BienId = 200, AcheteurId = 88, VendeurId = 2, DateVente = maintenant.AddDays(10) });
+        await db.SaveChangesAsync();
+        Assert.AreEqual(2, await db.Ventes.CountAsync(v => v.BienId == 200));
+    }
+
+    [TestMethod]
+    public async Task AnnulerVente_RefuseBienNonVenduOuHorsAgence()
+    {
+        await using var db = CreerBase();
+        SemerContexte(db);
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var repo = new AnnoncesAgenceRepository(db);
+        var maintenant = new DateTime(2026, 12, 20, 12, 0, 0, DateTimeKind.Utc);
+
+        Assert.AreEqual(
+            StatutAnnulationVenteAgence.BienNonVendu,
+            await repo.AnnulerVenteAsync(1, 100, 1, maintenant, CancellationToken.None));
+        Assert.AreEqual(
+            StatutAnnulationVenteAgence.AnnonceIntrouvable,
+            await repo.AnnulerVenteAsync(2, 100, 1, maintenant, CancellationToken.None));
+    }
+
     private static ApplicationDbContext CreerBase() => new(new DbContextOptionsBuilder<ApplicationDbContext>()
         .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
 

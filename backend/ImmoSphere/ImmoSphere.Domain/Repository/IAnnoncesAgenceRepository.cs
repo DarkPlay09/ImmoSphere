@@ -22,4 +22,12 @@ public interface IAnnoncesAgenceRepository
         int bienId,
         int nouvelAgentId,
         CancellationToken cancellationToken);
+
+    /// <summary>Annule la vente d'un bien vendu de l'agence : repasse à « Disponible » sans supprimer ventes ni avis.</summary>
+    Task<StatutAnnulationVenteAgence> AnnulerVenteAsync(
+        int agenceId,
+        int bienId,
+        int? auteurId,
+        DateTime maintenantUtc,
+        CancellationToken cancellationToken);
 }

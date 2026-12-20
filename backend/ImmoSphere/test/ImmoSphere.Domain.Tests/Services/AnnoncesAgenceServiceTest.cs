@@ -156,6 +156,19 @@ public sealed class AnnoncesAgenceServiceTest
         Assert.AreEqual((AgenceId, 100, AgentDeLAgence), _annonces.Reattribution);
     }
 
+    [TestMethod]
+    public async Task AnnulerVenteShouldRequireManagerAndValidId()
+    {
+        await Assert.ThrowsExactlyAsync<AgenceManagerRequiredException>(
+            () => _service.AnnulerVenteAsync(AgentSimple, 100, CancellationToken.None));
+        await Assert.ThrowsExactlyAsync<ProfilAgenceInvalideException>(
+            () => _service.AnnulerVenteAsync(Gestionnaire, 0, CancellationToken.None));
+
+        var statut = await _service.AnnulerVenteAsync(Gestionnaire, 100, CancellationToken.None);
+        Assert.AreEqual(StatutAnnulationVenteAgence.Annulee, statut);
+        Assert.AreEqual((AgenceId, 100, 10), _annonces.AnnulationVente);
+    }
+
     private sealed class FixedTimeProvider(DateTimeOffset maintenant) : TimeProvider
     {
         public override DateTimeOffset GetUtcNow() => maintenant;
@@ -168,6 +181,7 @@ public sealed class AnnoncesAgenceServiceTest
         public ContexteAnnoncesAgence? Contexte { get; private set; }
         public RechercheAnnoncesAgence? Recherche { get; private set; }
         public (int AgenceId, int BienId, int AgentId)? Reattribution { get; private set; }
+        public (int AgenceId, int BienId, int? AuteurId)? AnnulationVente { get; private set; }
 
         public Task<bool> IsAgentOfAgenceAsync(int agenceId, int agentId, CancellationToken cancellationToken)
         {
@@ -188,6 +202,13 @@ public sealed class AnnoncesAgenceServiceTest
         {
             Reattribution = (agenceId, bienId, nouvelAgentId);
             return Task.FromResult(StatutReattributionAnnonceAgence.Reattribuee);
+        }
+
+        public Task<StatutAnnulationVenteAgence> AnnulerVenteAsync(
+            int agenceId, int bienId, int? auteurId, DateTime maintenantUtc, CancellationToken cancellationToken)
+        {
+            AnnulationVente = (agenceId, bienId, auteurId);
+            return Task.FromResult(StatutAnnulationVenteAgence.Annulee);
         }
     }
 

@@ -39,6 +39,7 @@ export class AgencyListingRowComponent {
   readonly canReassign = input(false);
 
   readonly reassignRequested = output<AgencyListing>();
+  readonly cancelSaleRequested = output<AgencyListing>();
 
   readonly imageSrc = computed(() => resolveApiImageUrl(this.listing().imageUrl));
   readonly location = computed(() => listingLocation(this.listing()));

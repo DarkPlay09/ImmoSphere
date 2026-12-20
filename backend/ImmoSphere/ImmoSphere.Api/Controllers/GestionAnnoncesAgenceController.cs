@@ -64,4 +64,31 @@ public class GestionAnnoncesAgenceController : GestionAgenceControllerBase
                 _ => throw new InvalidOperationException("Statut de réattribution inattendu."),
             };
         });
+
+    [HttpPost("{bienId:int}/annuler-vente")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status404NotFound)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status409Conflict)]
+    public Task<IActionResult> AnnulerVente(
+        int bienId,
+        CancellationToken cancellationToken) =>
+        ExecuteAsync(async identityUserId =>
+        {
+            var statut = await _service.AnnulerVenteAsync(identityUserId, bienId, cancellationToken);
+            return statut switch
+            {
+                StatutAnnulationVenteAgence.Annulee => NoContent(),
+                StatutAnnulationVenteAgence.AnnonceIntrouvable =>
+                    NotFound(new ApiError(ApiErrorCodes.BienNotFound, "Annonce introuvable dans cette agence.")),
+                StatutAnnulationVenteAgence.BienNonVendu =>
+                    Conflict(new ApiError(ApiErrorCodes.BienSoldOnly, "Seul un bien à l'état vendu peut voir sa vente annulée.")),
+                StatutAnnulationVenteAgence.EtatReferenceIntrouvable =>
+                    StatusCode(StatusCodes.Status500InternalServerError,
+                        new ApiError("COMMERCIAL_STATUS_NOT_CONFIGURED", "L'état commercial disponible n'est pas configuré.")),
+                _ => throw new InvalidOperationException("Statut d'annulation de vente inattendu."),
+            };
+        });
 }

@@ -31,6 +31,14 @@ export class AgencyListingsService {
       { withCredentials: environment.authSessionCookiesEnabled },
     );
   }
+
+  cancelSale(listingId: number): Observable<void> {
+    return this.http.post<void>(
+      `${this.apiUrl}/${listingId}/annuler-vente`,
+      {},
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
 }
 
 function toParams(filters: AgencyListingsFilters): HttpParams {

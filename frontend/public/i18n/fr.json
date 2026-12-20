@@ -2900,6 +2900,23 @@
           "notFound": "Cette annonce est introuvable dans votre agence.",
           "generic": "Impossible de modifier l’agent responsable. Réessayez."
         }
+      },
+      "cancelSale": {
+        "trigger": "Annuler la vente",
+        "triggerLabel": "Annuler la vente du bien « {{title}} »",
+        "title": "Annuler la vente",
+        "description": "Voulez-vous remettre le bien « {{title}} » en vente ?",
+        "consequenceAvailable": "Le bien repasse à l’état « À vendre » et redevient visible dans la recherche publique.",
+        "consequenceEditable": "Toutes ses données et photos sont conservées et l’annonce redevient modifiable.",
+        "consequenceHistory": "La vente précédente et son éventuel avis sont conservés dans l’historique.",
+        "cancel": "Retour",
+        "confirm": "Confirmer l’annulation",
+        "submitting": "Annulation…",
+        "success": "La vente a été annulée : le bien est de nouveau à vendre.",
+        "errors": {
+          "notSold": "Seul un bien actuellement vendu peut voir sa vente annulée.",
+          "generic": "Impossible d’annuler la vente. Réessayez."
+        }
       }
     },
     "appointments": {

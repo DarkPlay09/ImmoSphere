@@ -81,6 +81,16 @@
         {{ 'agencyManagement.listings.actions.manageShort' | translate }}
       </a>
     } @else if (sold()) {
+      @if (isManager()) {
+        <button
+          type="button"
+          class="listing-row__cancel-sale"
+          [attr.aria-label]="'agencyManagement.listings.cancelSale.triggerLabel' | translate: { title: listing().title }"
+          (click)="cancelSaleRequested.emit(listing())"
+        >
+          {{ 'agencyManagement.listings.cancelSale.trigger' | translate }}
+        </button>
+      }
       <button
         type="button"
         class="listing-row__manage"

@@ -1,0 +1,54 @@
+<app-modal
+  size="sm"
+  titleKey="agencyManagement.listings.cancelSale.title"
+  [open]="listing() !== null"
+  [closeDisabled]="submitting()"
+  (closeRequested)="cancelled.emit()"
+>
+  @if (listing(); as item) {
+    <div class="cancel-sale-dialog">
+      <p class="cancel-sale-dialog__intro">
+        {{
+          'agencyManagement.listings.cancelSale.description'
+            | translate: { title: item.title || ('agencyManagement.listings.untitled' | translate) }
+        }}
+      </p>
+
+      @if (errorKey(); as key) {
+        <div role="alert">
+          <app-alert [titleKey]="key" tone="danger" />
+        </div>
+      }
+
+      <ul class="cancel-sale-dialog__consequences">
+        <li>{{ 'agencyManagement.listings.cancelSale.consequenceAvailable' | translate }}</li>
+        <li>{{ 'agencyManagement.listings.cancelSale.consequenceEditable' | translate }}</li>
+        <li>{{ 'agencyManagement.listings.cancelSale.consequenceHistory' | translate }}</li>
+      </ul>
+    </div>
+  }
+
+  <div modal-footer class="cancel-sale-dialog__footer">
+    <button
+      type="button"
+      class="cancel-sale-dialog__btn cancel-sale-dialog__btn--cancel"
+      [disabled]="submitting()"
+      (click)="cancelled.emit()"
+    >
+      {{ 'agencyManagement.listings.cancelSale.cancel' | translate }}
+    </button>
+    <button
+      type="button"
+      class="cancel-sale-dialog__btn cancel-sale-dialog__btn--confirm"
+      data-modal-initial-focus
+      [disabled]="submitting()"
+      (click)="confirm()"
+    >
+      {{
+        (submitting()
+          ? 'agencyManagement.listings.cancelSale.submitting'
+          : 'agencyManagement.listings.cancelSale.confirm') | translate
+      }}
+    </button>
+  </div>
+</app-modal>
