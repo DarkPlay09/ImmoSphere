@@ -64,7 +64,7 @@ describe('MyProfileComponent', () => {
     user.set({ ...initialUser, role: 'Administrateur' });
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('app-notary-profile')).toBeNull();
-    expect(fixture.nativeElement.querySelector('app-notary-verification')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-notary-verification')).toBeNull();
   });
 
   it('affiche le rappel vert uniquement pour un compte notaire vérifié, même sans adresse', () => {

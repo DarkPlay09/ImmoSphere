@@ -16,7 +16,6 @@ import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { FilterTabsComponent } from '../../../../shared/ui/filter-tabs/filter-tabs.component';
 import { SectionCardComponent } from '../../../../shared/ui/section-card/section-card.component';
 
-import { NotaryVerificationComponent } from '../../components/notary-verification/notary-verification.component';
 import { NotaryProfileComponent } from '../../components/notary-profile/notary-profile.component';
 
 type ProfileField = 'givenName' | 'name' | 'email' | 'phoneNumber';
@@ -33,7 +32,6 @@ type ProfileField = 'givenName' | 'name' | 'email' | 'phoneNumber';
     FilterTabsComponent,
     SectionCardComponent,
     NotaryProfileComponent,
-    NotaryVerificationComponent,
   ],
   templateUrl: './my-profile.component.html',
   styleUrl: './my-profile.component.scss',
