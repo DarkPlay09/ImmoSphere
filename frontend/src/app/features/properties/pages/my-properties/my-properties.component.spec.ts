@@ -1,9 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
 import { PropertyCommercialStatusApiService } from '../../data-access/property-commercial-status-api.service';
+import { PropertyDeleteComponent } from '../../components/property-delete/property-delete.component';
 import { MyPropertiesComponent } from './my-properties.component';
 
 describe('MyPropertiesComponent', () => {
@@ -11,6 +13,7 @@ describe('MyPropertiesComponent', () => {
   let component: MyPropertiesComponent;
 
   const api = {
+    deleteProperty: vi.fn(() => of(void 0)),
     getMyProperties: vi.fn(() =>
       of([
         {
@@ -69,7 +72,31 @@ describe('MyPropertiesComponent', () => {
     const element = fixture.nativeElement as HTMLElement;
 
     expect(element.querySelectorAll('.my-properties__edit-link')).toHaveLength(2);
-    expect(element.querySelectorAll('app-action-button')).toHaveLength(1);
+    expect(element.querySelectorAll('.my-properties__identity--link')).toHaveLength(1);
+    expect(element.querySelector('.my-properties__identity--link')?.getAttribute('href')).toBe('/properties/18');
+
+    const stateButton = element.querySelector<HTMLButtonElement>('.my-properties__commercial-button');
+    expect(stateButton?.getAttribute('aria-describedby')).toBe('property-state-18');
+    expect(element.querySelector('#property-state-18')?.textContent?.trim())
+      .toBe('propertyCommercialStatus.descriptions.available');
+  });
+
+  it('supprime uniquement après confirmation et actualise les compteurs', () => {
+    const [draft, listing] = fixture.debugElement.queryAll(By.directive(PropertyDeleteComponent))
+      .map((element) => element.componentInstance as PropertyDeleteComponent);
+
+    draft.show();
+    draft.cancel();
+    expect(api.deleteProperty).not.toHaveBeenCalled();
+
+    listing.show();
+    listing.confirm();
+
+    expect(api.deleteProperty).toHaveBeenCalledExactlyOnceWith(18, false);
+    expect(component.totalCount()).toBe(1);
+    expect(component.publishedCount()).toBe(0);
+    expect(component.draftCount()).toBe(1);
+    expect(component.deletedMessage()).toBe('propertyDeletion.listing.success');
   });
 
   it('affiche la photo principale et conserve l’icône par défaut sans photo', () => {
@@ -78,7 +105,8 @@ describe('MyPropertiesComponent', () => {
     const image = cards[0].querySelector<HTMLImageElement>('.my-properties__icon img');
 
     expect(image?.src).toContain('/uploads/biens/17/maison.jpg');
-    expect(image?.alt).toBe('Brouillon de maison');
+    expect(image?.alt).toBe('');
+    expect(cards[0].querySelector('h3')?.textContent?.trim()).toBe('Brouillon de maison');
     expect(cards[1].querySelector('.my-properties__icon .material-symbols-outlined')).not.toBeNull();
   });
 

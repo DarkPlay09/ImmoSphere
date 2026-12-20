@@ -299,6 +299,7 @@
               [disabled]="saving() || confirmationAdresse().statut === 'verification'"
               (click)="saveDraft(false)"
             >
+              <span class="material-symbols-outlined" aria-hidden="true">save</span>
               {{
                 (saving() && !continuing()
                   ? 'publishProperty.actions.saving'

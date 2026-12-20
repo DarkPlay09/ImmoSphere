@@ -1,5 +1,8 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { PropertyDeleteComponent } from '../../../properties/components/property-delete/property-delete.component';
+import { PropertyCommercialStatusApiService } from '../../../properties/data-access/property-commercial-status-api.service';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
@@ -61,6 +64,7 @@ describe('PublicationComponent', () => {
     ),
   };
   const router = { navigate: vi.fn(() => Promise.resolve(true)) };
+  const deletionApi = { deleteProperty: vi.fn(() => of(void 0)) };
 
   beforeEach(async () => {
     vi.clearAllMocks();
@@ -76,6 +80,7 @@ describe('PublicationComponent', () => {
         },
         { provide: Router, useValue: router },
         { provide: PublishPropertyApiService, useValue: publishApi },
+        { provide: PropertyCommercialStatusApiService, useValue: deletionApi },
         { provide: AuthApiService, useValue: authApi },
         { provide: AuthSessionService, useValue: session },
       ],
@@ -90,6 +95,16 @@ describe('PublicationComponent', () => {
     expect(component.form.controls.prix.value).toBe(395000);
     expect(component.form.controls.phoneNumber.value).toBe('+32 4 123 45 67');
     expect(component.completeness()).toEqual(completeness);
+  });
+
+  it('revient aux annonces après la suppression confirmée du brouillon', () => {
+    const deletion = fixture.debugElement.query(By.directive(PropertyDeleteComponent))
+      .componentInstance as PropertyDeleteComponent;
+    deletion.show();
+    deletion.confirm();
+
+    expect(deletionApi.deleteProperty).toHaveBeenCalledExactlyOnceWith(42, true);
+    expect(router.navigate).toHaveBeenCalledWith(['/account/properties'], { info: 'draft-deleted' });
   });
 
   it('enregistre le prix en conservant le reste du brouillon', () => {
