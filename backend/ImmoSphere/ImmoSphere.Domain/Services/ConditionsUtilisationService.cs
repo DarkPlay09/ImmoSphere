@@ -45,7 +45,10 @@ public sealed class ConditionsUtilisationService : IConditionsUtilisationService
         CancellationToken cancellationToken = default)
     {
         var admin = await _accesService.ExigerAccesAsync(currentIdentityUserId, cancellationToken);
-        var textes = ValidationTextesMultilingues.Nettoyer(contenus, ReglesConditionsUtilisation.LongueurMaxContenu);
+        var sanitized = contenus?.ToDictionary(
+            kv => kv.Key,
+            kv => RichTextSanitizer.Sanitize(kv.Value, allowColors: true));
+        var textes = ValidationTextesMultilingues.Nettoyer(sanitized, ReglesConditionsUtilisation.LongueurMaxContenu);
         ExigerTexteFrancais(textes);
 
         return await _repository.EnregistrerBrouillonAsync(admin.Id, textes, _timeProvider.GetUtcNow(), cancellationToken);

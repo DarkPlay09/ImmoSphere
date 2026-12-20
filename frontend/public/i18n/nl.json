@@ -4702,5 +4702,49 @@
     "explanation": "Deze functie vereist een Premium-abonnement.",
     "discoverPremium": "Ontdek Premium",
     "askManager": "Vraag de beheerder van uw kantoor om het Premium-abonnement te activeren."
+  },
+  "richText": {
+    "editor": {
+      "toolbarLabel": "Opmaakbalk",
+      "floatingToolbarLabel": "Snelle opmaak voor selectie",
+      "selectionHint": "Selectie:",
+      "normal": "Normaal",
+      "heading": "Titel",
+      "subheading": "Subtitel",
+      "link": "Link",
+      "color": "Kleur",
+      "normalShortcut": "Normale tekst (Ctrl+Alt+0)",
+      "headingShortcut": "Titel (Ctrl+Alt+1)",
+      "subheadingShortcut": "Subtitel (Ctrl+Alt+2)",
+      "linkShortcut": "Link invoegen (Ctrl+K)",
+      "colorPaletteLabel": "Toegankelijk kleurenpalet",
+      "linkUrlLabel": "Linkadres",
+      "linkUrlPlaceholder": "https://voorbeeld.be of YouTube-link...",
+      "linkTextLabel": "Linktekst (optioneel)",
+      "linkTextPlaceholder": "Weergavetekst (optioneel)",
+      "cancel": "Annuleren",
+      "insertLink": "Invoegen",
+      "invalidLink": "Voer een geldig http://- of https://-adres in.",
+      "helpHint": "Selecteer tekst en kies een stijl. Links en YouTube-video's tonen automatisch een voorbeeld.",
+      "livePreview": "Live voorbeeld"
+    },
+    "preview": {
+      "videoTitle": "Ingesloten YouTube-video",
+      "videoThumbnailAlt": "Miniatuur van de YouTube-video",
+      "playVideo": "YouTube-video afspelen",
+      "clickToPlay": "Klik om de video af te spelen"
+    },
+    "colors": {
+      "default": "Zwart (standaard)",
+      "primary": "Paars",
+      "plum": "Pruim",
+      "navy": "Marineblauw",
+      "blue": "Blauw",
+      "teal": "Groenblauw",
+      "green": "Bosgroen",
+      "amber": "Donkeramber",
+      "rust": "Terracotta",
+      "crimson": "Donkerrood"
+    }
   }
 }

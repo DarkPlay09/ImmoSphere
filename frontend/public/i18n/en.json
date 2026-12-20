@@ -4701,5 +4701,49 @@
     "explanation": "This feature requires a Premium subscription.",
     "discoverPremium": "Discover Premium",
     "askManager": "Ask your agency manager to activate the Premium subscription."
+  },
+  "richText": {
+    "editor": {
+      "toolbarLabel": "Formatting toolbar",
+      "floatingToolbarLabel": "Quick selection formatting",
+      "selectionHint": "Selection:",
+      "normal": "Normal",
+      "heading": "Heading",
+      "subheading": "Subheading",
+      "link": "Link",
+      "color": "Color",
+      "normalShortcut": "Normal text (Ctrl+Alt+0)",
+      "headingShortcut": "Heading (Ctrl+Alt+1)",
+      "subheadingShortcut": "Subheading (Ctrl+Alt+2)",
+      "linkShortcut": "Insert link (Ctrl+K)",
+      "colorPaletteLabel": "Accessible color palette",
+      "linkUrlLabel": "Link URL",
+      "linkUrlPlaceholder": "https://example.be or YouTube link...",
+      "linkTextLabel": "Link text (optional)",
+      "linkTextPlaceholder": "Display text (optional)",
+      "cancel": "Cancel",
+      "insertLink": "Insert",
+      "invalidLink": "Please enter a valid http:// or https:// URL.",
+      "helpHint": "Select text and pick a style. Links and YouTube URLs automatically show a preview.",
+      "livePreview": "Live preview"
+    },
+    "preview": {
+      "videoTitle": "Embedded YouTube video",
+      "videoThumbnailAlt": "YouTube video thumbnail",
+      "playVideo": "Play YouTube video",
+      "clickToPlay": "Click to play video"
+    },
+    "colors": {
+      "default": "Black (default)",
+      "primary": "Purple",
+      "plum": "Plum",
+      "navy": "Navy",
+      "blue": "Blue",
+      "teal": "Teal",
+      "green": "Forest green",
+      "amber": "Dark amber",
+      "rust": "Terracotta",
+      "crimson": "Dark red"
+    }
   }
 }

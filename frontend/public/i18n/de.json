@@ -4701,5 +4701,49 @@
     "explanation": "Diese Funktion erfordert ein Premium-Abonnement.",
     "discoverPremium": "Premium entdecken",
     "askManager": "Bitten Sie den Leiter Ihrer Agentur, das Premium-Abonnement zu aktivieren."
+  },
+  "richText": {
+    "editor": {
+      "toolbarLabel": "Formatierungsleiste",
+      "floatingToolbarLabel": "Schnellformatierung für die Auswahl",
+      "selectionHint": "Auswahl:",
+      "normal": "Normal",
+      "heading": "Überschrift",
+      "subheading": "Unterüberschrift",
+      "link": "Link",
+      "color": "Farbe",
+      "normalShortcut": "Normaler Text (Strg+Alt+0)",
+      "headingShortcut": "Überschrift (Strg+Alt+1)",
+      "subheadingShortcut": "Unterüberschrift (Strg+Alt+2)",
+      "linkShortcut": "Link einfügen (Strg+K)",
+      "colorPaletteLabel": "Barrierefreie Farbpalette",
+      "linkUrlLabel": "Link-Adresse",
+      "linkUrlPlaceholder": "https://beispiel.be oder YouTube-Link...",
+      "linkTextLabel": "Linktext (optional)",
+      "linkTextPlaceholder": "Anzeigetext (optional)",
+      "cancel": "Abbrechen",
+      "insertLink": "Einfügen",
+      "invalidLink": "Bitte geben Sie eine gültige http://- oder https://-Adresse ein.",
+      "helpHint": "Markieren Sie Text und wählen Sie den Stil. Links und YouTube-Videos zeigen automatisch eine Vorschau.",
+      "livePreview": "Live-Vorschau"
+    },
+    "preview": {
+      "videoTitle": "Eingebettetes YouTube-Video",
+      "videoThumbnailAlt": "Vorschaubild des YouTube-Videos",
+      "playVideo": "YouTube-Video abspielen",
+      "clickToPlay": "Zum Abspielen klicken"
+    },
+    "colors": {
+      "default": "Schwarz (Standard)",
+      "primary": "Violett",
+      "plum": "Pflaume",
+      "navy": "Marineblau",
+      "blue": "Blau",
+      "teal": "Petrol",
+      "green": "Waldgrün",
+      "amber": "Dunkelgelb",
+      "rust": "Terrakotta",
+      "crimson": "Dunkelrot"
+    }
   }
 }

@@ -4705,5 +4705,49 @@
     "explanation": "Cette fonctionnalité nécessite un abonnement Premium.",
     "discoverPremium": "Découvrir Premium",
     "askManager": "Demandez au gestionnaire de votre agence d’activer l’abonnement Premium."
+  },
+  "richText": {
+    "editor": {
+      "toolbarLabel": "Barre de mise en forme",
+      "floatingToolbarLabel": "Mise en forme rapide de la sélection",
+      "selectionHint": "Sélection :",
+      "normal": "Normal",
+      "heading": "Titre",
+      "subheading": "Sous-titre",
+      "link": "Lien",
+      "color": "Couleur",
+      "normalShortcut": "Texte normal (Ctrl+Alt+0)",
+      "headingShortcut": "Titre (Ctrl+Alt+1)",
+      "subheadingShortcut": "Sous-titre (Ctrl+Alt+2)",
+      "linkShortcut": "Insérer un lien (Ctrl+K)",
+      "colorPaletteLabel": "Palette de couleurs accessibles",
+      "linkUrlLabel": "Adresse du lien",
+      "linkUrlPlaceholder": "https://exemple.be ou lien YouTube...",
+      "linkTextLabel": "Texte du lien (optionnel)",
+      "linkTextPlaceholder": "Texte affiché (optionnel)",
+      "cancel": "Annuler",
+      "insertLink": "Insérer",
+      "invalidLink": "Veuillez saisir une adresse http:// ou https:// valide.",
+      "helpHint": "Sélectionnez un texte puis choisissez son style. Les liens et vidéos YouTube affichent un aperçu automatique.",
+      "livePreview": "Aperçu en direct"
+    },
+    "preview": {
+      "videoTitle": "Vidéo YouTube intégrée",
+      "videoThumbnailAlt": "Vignette de la vidéo YouTube",
+      "playVideo": "Lancer la vidéo YouTube",
+      "clickToPlay": "Cliquez pour lire la vidéo"
+    },
+    "colors": {
+      "default": "Noir (défaut)",
+      "primary": "Violet",
+      "plum": "Prune",
+      "navy": "Bleu marine",
+      "blue": "Bleu",
+      "teal": "Sarcelle",
+      "green": "Vert forêt",
+      "amber": "Ambre",
+      "rust": "Terracotta",
+      "crimson": "Rouge sombre"
+    }
   }
 }

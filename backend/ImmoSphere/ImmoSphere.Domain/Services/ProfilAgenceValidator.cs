@@ -29,7 +29,7 @@ public static partial class ProfilAgenceValidator
             Mail = Nettoyer(saisie.Mail),
             SiteWeb = Nettoyer(saisie.SiteWeb),
             Horaires = Nettoyer(saisie.Horaires),
-            Description = Nettoyer(saisie.Description),
+            Description = RichTextSanitizer.Sanitize(saisie.Description, allowColors: false),
             Perimetres = NettoyerListe(saisie.Perimetres),
             Typologies = NettoyerListe(saisie.Typologies),
             Langues = NettoyerListe(saisie.Langues),

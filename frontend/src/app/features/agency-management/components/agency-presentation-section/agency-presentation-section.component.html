@@ -7,24 +7,18 @@
     <div class="presentation__block presentation__block--first">
       <div class="presentation__label-row">
         <label for="agency-description">{{ 'agencyManagement.information.presentation.description' | translate }}</label>
-        <span class="presentation__counter" id="agency-description-counter" aria-live="polite">
-          {{
-            'agencyManagement.information.presentation.characters'
-              | translate: { count: group().controls.description.value.length, max: limits.descriptionMaxLength }
-          }}
-        </span>
       </div>
-      <textarea
-        id="agency-description"
-        rows="4"
-        formControlName="description"
-        [attr.maxlength]="limits.descriptionMaxLength"
-        [attr.aria-invalid]="!!errorKey(group().controls.description)"
-        aria-describedby="agency-description-counter agency-description-hint"
-      ></textarea>
-      <p class="presentation__hint" id="agency-description-hint">
-        {{ 'agencyManagement.information.presentation.descriptionHint' | translate }}
-      </p>
+      <app-rich-text-editor
+        inputId="agency-description"
+        [rows]="5"
+        [maxLength]="limits.descriptionMaxLength"
+        [allowColors]="false"
+        [disabled]="group().disabled"
+        [invalid]="!!errorKey(group().controls.description)"
+        [value]="group().controls.description.value"
+        (valueChange)="onDescriptionChange($event)"
+        (blurred)="onDescriptionBlur()"
+      />
       @if (errorKey(group().controls.description); as key) {
         <span class="presentation__error">{{ key | translate }}</span>
       }
