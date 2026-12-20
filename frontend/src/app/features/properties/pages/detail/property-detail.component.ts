@@ -1,10 +1,10 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { CurrencyPipe, ViewportScroller } from '@angular/common';
+import { CurrencyPipe, Location, ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { catchError, distinctUntilChanged, EMPTY, map, of, startWith, Subject, switchMap, tap } from 'rxjs';
+import { catchError, distinctUntilChanged, EMPTY, filter, map, of, startWith, Subject, switchMap, tap } from 'rxjs';
 
 import { AdminListingsApiService } from '../../../admin/data-access/admin-listings-api.service';
 import { moderationErrorKey } from '../../../admin/pages/admin-moderation-view';
@@ -29,6 +29,7 @@ import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/confirm-dialog.component';
 import type { PropertySearchApiItem } from '../../../../shared/properties/models/property-search-api.model';
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
+import { isPropertyDetailUrl, propertyBreadcrumbLabel } from './property-detail-breadcrumb';
 
 type PropertyDetailState =
   | { status: 'loading' }
@@ -40,6 +41,7 @@ type PropertyDetailState =
 const LOADING_STATE: PropertyDetailState = {
   status: 'loading',
 };
+const DEFAULT_BREADCRUMB = { url: '/properties', label: 'propertyDetail.page.properties' };
 
 @Component({
   selector: 'app-property-detail',
@@ -73,6 +75,7 @@ export class PropertyDetailComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly location = inject(Location);
   private readonly propertyDetailApi = inject(PropertyDetailApiService);
   private readonly viewportScroller = inject(ViewportScroller);
   protected readonly resolveApiImageUrl = resolveApiImageUrl;
@@ -85,6 +88,33 @@ export class PropertyDetailComponent {
   readonly deleteReason = signal('');
   readonly deleting = signal(false);
   readonly deleteErrorKey = signal<string | null>(null);
+
+  protected readonly breadcrumb = signal(DEFAULT_BREADCRUMB);
+  protected readonly breadcrumbLink = computed(() => this.router.parseUrl(this.breadcrumb().url));
+
+  constructor() {
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      takeUntilDestroyed(),
+    ).subscribe((event) => {
+      const state = this.location.getState() as { propertyOrigin?: string } | null;
+      const stored = state?.propertyOrigin;
+      const previous = this.router.lastSuccessfulNavigation()?.previousNavigation?.finalUrl;
+      const source = typeof stored === 'string' && stored.startsWith('/') && !stored.startsWith('//')
+        ? this.router.parseUrl(stored)
+        : previous;
+
+      const label = source ? propertyBreadcrumbLabel(source) : null;
+      const origin = source && label
+        ? { url: this.router.serializeUrl(source), label }
+        : source && isPropertyDetailUrl(source) ? this.breadcrumb() : DEFAULT_BREADCRUMB;
+
+      this.breadcrumb.set(origin);
+      if (stored !== origin.url) {
+        this.location.replaceState(event.urlAfterRedirects, '', { ...state, propertyOrigin: origin.url });
+      }
+    });
+  }
 
   readonly state = toSignal(
     this.route.paramMap.pipe(
