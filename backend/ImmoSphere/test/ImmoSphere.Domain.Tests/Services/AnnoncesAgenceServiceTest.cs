@@ -143,6 +143,19 @@ public sealed class AnnoncesAgenceServiceTest
             () => _service.ListAnnoncesAsync(AgentSansAgence, SansFiltre, CancellationToken.None));
     }
 
+    [TestMethod]
+    public async Task ReattribuerAgentShouldRequireManagerAndValidIds()
+    {
+        await Assert.ThrowsExactlyAsync<AgenceManagerRequiredException>(
+            () => _service.ReattribuerAgentAsync(AgentSimple, 100, AgentDeLAgence, CancellationToken.None));
+        await Assert.ThrowsExactlyAsync<ProfilAgenceInvalideException>(
+            () => _service.ReattribuerAgentAsync(Gestionnaire, 0, AgentDeLAgence, CancellationToken.None));
+
+        var statut = await _service.ReattribuerAgentAsync(Gestionnaire, 100, AgentDeLAgence, CancellationToken.None);
+        Assert.AreEqual(StatutReattributionAnnonceAgence.Reattribuee, statut);
+        Assert.AreEqual((AgenceId, 100, AgentDeLAgence), _annonces.Reattribution);
+    }
+
     private sealed class FixedTimeProvider(DateTimeOffset maintenant) : TimeProvider
     {
         public override DateTimeOffset GetUtcNow() => maintenant;
@@ -154,6 +167,7 @@ public sealed class AnnoncesAgenceServiceTest
         public (int AgenceId, int AgentId)? AgentVerifie { get; private set; }
         public ContexteAnnoncesAgence? Contexte { get; private set; }
         public RechercheAnnoncesAgence? Recherche { get; private set; }
+        public (int AgenceId, int BienId, int AgentId)? Reattribution { get; private set; }
 
         public Task<bool> IsAgentOfAgenceAsync(int agenceId, int agentId, CancellationToken cancellationToken)
         {
@@ -167,6 +181,13 @@ public sealed class AnnoncesAgenceServiceTest
             (Contexte, Recherche) = (contexte, recherche);
             return Task.FromResult(new PageAnnoncesAgence(
                 [], 0, recherche.Page, recherche.TaillePage, CompteursAnnoncesAgence.Aucun, IndicateursAnnoncesAgence.Aucun));
+        }
+
+        public Task<StatutReattributionAnnonceAgence> ReattribuerAgentAsync(
+            int agenceId, int bienId, int nouvelAgentId, CancellationToken cancellationToken)
+        {
+            Reattribution = (agenceId, bienId, nouvelAgentId);
+            return Task.FromResult(StatutReattributionAnnonceAgence.Reattribuee);
         }
     }
 

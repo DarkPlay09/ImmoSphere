@@ -15,4 +15,11 @@ public interface IAnnoncesAgenceRepository
         ContexteAnnoncesAgence contexte,
         RechercheAnnoncesAgence recherche,
         CancellationToken cancellationToken);
+
+    /// <summary>Réattribue une annonce de l'agence à un agent actif de la même agence.</summary>
+    Task<StatutReattributionAnnonceAgence> ReattribuerAgentAsync(
+        int agenceId,
+        int bienId,
+        int nouvelAgentId,
+        CancellationToken cancellationToken);
 }

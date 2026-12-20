@@ -2881,6 +2881,25 @@
       "errors": {
         "load": "Impossible de charger les annonces. Réessayez.",
         "network": "Connexion au serveur impossible. Réessayez."
+      },
+      "reassign": {
+        "trigger": "Changer",
+        "triggerLabel": "Changer l’agent responsable de « {{title}} »",
+        "title": "Changer l’agent responsable",
+        "description": "Choisissez le nouvel agent responsable de l’annonce « {{title}} » (actuellement gérée par {{agent}}).",
+        "selectLabel": "Agent responsable",
+        "appointmentsNote": "Les rendez-vous déjà pris ou en attente restent valides. Les nouvelles demandes et notifications iront au nouvel agent.",
+        "noActiveAgents": "Aucun agent actif n’est disponible dans votre agence.",
+        "cancel": "Annuler",
+        "confirm": "Confirmer la réattribution",
+        "submitting": "Réattribution…",
+        "success": "L’agent responsable de l’annonce a bien été modifié.",
+        "errors": {
+          "notInAgency": "L’agent sélectionné n’appartient pas à votre agence.",
+          "notActive": "L’agent sélectionné n’est pas encore actif.",
+          "notFound": "Cette annonce est introuvable dans votre agence.",
+          "generic": "Impossible de modifier l’agent responsable. Réessayez."
+        }
       }
     },
     "appointments": {

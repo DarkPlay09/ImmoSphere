@@ -52,6 +52,16 @@
   <span class="listing-row__agent">
     <app-avatar class="listing-row__avatar" [name]="agentName()" [initials]="agentInitials()" [imageSrc]="agentPhoto()" />
     <span class="listing-row__agent-name">{{ agentName() }}</span>
+    @if (canReassign()) {
+      <button
+        type="button"
+        class="listing-row__reassign"
+        [attr.aria-label]="'agencyManagement.listings.reassign.triggerLabel' | translate: { title: listing().title }"
+        (click)="reassignRequested.emit(listing())"
+      >
+        {{ 'agencyManagement.listings.reassign.trigger' | translate }}
+      </button>
+    }
   </span>
 </td>
 

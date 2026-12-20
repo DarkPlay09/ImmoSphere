@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
@@ -36,6 +36,9 @@ export class AgencyListingRowComponent {
 
   readonly listing = input.required<AgencyListing>();
   readonly isManager = input(false);
+  readonly canReassign = input(false);
+
+  readonly reassignRequested = output<AgencyListing>();
 
   readonly imageSrc = computed(() => resolveApiImageUrl(this.listing().imageUrl));
   readonly location = computed(() => listingLocation(this.listing()));

@@ -224,6 +224,28 @@ $state-colors: (
     white-space: nowrap;
   }
 
+  &__reassign {
+    padding: 2px 8px;
+    border: 1px solid rgba(82, 20, 83, 0.25);
+    border-radius: $badge-radius;
+    background: #ffffff;
+    color: form.$primary;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      background: form.$readonly-background;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
   &__actions {
     display: inline-flex;
     gap: 4px;

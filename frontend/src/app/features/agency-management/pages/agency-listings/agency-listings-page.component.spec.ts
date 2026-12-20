@@ -57,7 +57,7 @@ const EMPTY_PAGE: AgencyListingsPage = { ...PAGE, items: [], total: 0 };
 
 describe('AgencyListingsPageComponent', () => {
   let harness: RouterTestingHarness;
-  let api: { getListings: ReturnType<typeof vi.fn> };
+  let api: { getListings: ReturnType<typeof vi.fn>; reassignAgent: ReturnType<typeof vi.fn> };
 
   const element = (): HTMLElement => harness.routeNativeElement as HTMLElement;
   const rows = (): HTMLTableRowElement[] => Array.from(element().querySelectorAll<HTMLTableRowElement>('tbody tr'));
@@ -78,11 +78,15 @@ describe('AgencyListingsPageComponent', () => {
   };
 
   beforeEach(() => {
-    api = { getListings: vi.fn(() => of(PAGE)) };
+    api = { getListings: vi.fn(() => of(PAGE)), reassignAgent: vi.fn(() => of(undefined)) };
     const options = {
       getOptions: () =>
         of({
           agents: [
+            { id: 8, label: 'Noah Lambert' },
+            { id: 11, label: 'Claire Renard' },
+          ],
+          activeAgents: [
             { id: 8, label: 'Noah Lambert' },
             { id: 11, label: 'Claire Renard' },
           ],
@@ -289,6 +293,61 @@ describe('AgencyListingsPageComponent', () => {
       'agencyManagement.listings.descriptionAgent',
     );
     expect(element().querySelector('#agency-listings-agent')).toBeNull();
+    expect(element().querySelector('.listing-row__reassign')).toBeNull();
+  });
+
+  it('permet au gestionnaire de réattribuer une annonce à un autre agent actif', async () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        provideTranslateService(),
+        provideRouter([{ path: 'agency/properties', component: AgencyListingsPageComponent }]),
+        { provide: AgencyListingsService, useValue: api },
+        {
+          provide: AgencyListingsOptionsService,
+          useValue: {
+            getOptions: () =>
+              of({
+                agents: [
+                  { id: 8, label: 'Noah Lambert' },
+                  { id: 11, label: 'Claire Renard' },
+                ],
+                activeAgents: [
+                  { id: 8, label: 'Noah Lambert' },
+                  { id: 11, label: 'Claire Renard' },
+                ],
+                transactionTypes: [],
+                propertyTypes: [],
+              }),
+          },
+        },
+        {
+          provide: AgencyMemberStore,
+          useValue: {
+            member: signal({ isManager: true, agency: { id: 1, name: 'Immo Meuse' } } as AgencyMemberProfile),
+            isManager: signal(true),
+          },
+        },
+      ],
+    });
+
+    await open();
+
+    rows()[0].querySelector<HTMLButtonElement>('.listing-row__reassign')!.click();
+    harness.detectChanges();
+
+    const select = element().querySelector<HTMLSelectElement>('#reassign-agent-select')!;
+    select.value = '11';
+    select.dispatchEvent(new Event('change'));
+    harness.detectChanges();
+
+    element().querySelector<HTMLButtonElement>('.reassign-dialog__btn--confirm')!.click();
+    harness.detectChanges();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+
+    expect(api.reassignAgent).toHaveBeenCalledWith(25, 11);
+    expect(element().textContent).toContain('agencyManagement.listings.reassign.success');
   });
 });
 

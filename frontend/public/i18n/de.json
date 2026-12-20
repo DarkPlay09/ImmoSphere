@@ -2877,6 +2877,25 @@
       "errors": {
         "load": "Die Inserate konnten nicht geladen werden. Bitte erneut versuchen.",
         "network": "Keine Verbindung zum Server. Bitte erneut versuchen."
+      },
+      "reassign": {
+        "trigger": "Ändern",
+        "triggerLabel": "Zuständigen Makler für „{{title}}“ ändern",
+        "title": "Zuständigen Makler ändern",
+        "description": "Wählen Sie den neuen zuständigen Makler für das Inserat „{{title}}“ (derzeit verwaltet von {{agent}}).",
+        "selectLabel": "Zuständiger Makler",
+        "appointmentsNote": "Bestehende und ausstehende Termine bleiben gültig. Neue Besichtigungsanfragen und Benachrichtigungen gehen an den neuen Makler.",
+        "noActiveAgents": "In Ihrer Agentur ist kein aktiver Makler verfügbar.",
+        "cancel": "Abbrechen",
+        "confirm": "Neuzuweisung bestätigen",
+        "submitting": "Wird zugewiesen…",
+        "success": "Der zuständige Makler des Inserats wurde geändert.",
+        "errors": {
+          "notInAgency": "Der ausgewählte Makler gehört nicht zu Ihrer Agentur.",
+          "notActive": "Der ausgewählte Makler ist noch nicht aktiv.",
+          "notFound": "Dieses Inserat wurde in Ihrer Agentur nicht gefunden.",
+          "generic": "Der zuständige Makler konnte nicht geändert werden. Bitte erneut versuchen."
+        }
       }
     },
     "appointments": {

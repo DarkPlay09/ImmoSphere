@@ -37,4 +37,31 @@ public class GestionAnnoncesAgenceController : GestionAgenceControllerBase
             var page = await _service.ListAnnoncesAsync(identityUserId, filtres, cancellationToken);
             return Ok(AnnoncesAgenceDtoMapper.ToDto(page));
         });
+
+    [HttpPut("{bienId:int}/agent")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status404NotFound)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status409Conflict)]
+    public Task<IActionResult> ReattribuerAgent(
+        int bienId,
+        [FromBody] ReattribuerAgentAnnonceRequestDto request,
+        CancellationToken cancellationToken) =>
+        ExecuteAsync(async identityUserId =>
+        {
+            var statut = await _service.ReattribuerAgentAsync(identityUserId, bienId, request.AgentId, cancellationToken);
+            return statut switch
+            {
+                StatutReattributionAnnonceAgence.Reattribuee => NoContent(),
+                StatutReattributionAnnonceAgence.AnnonceIntrouvable =>
+                    NotFound(new ApiError(ApiErrorCodes.BienNotFound, "Annonce introuvable dans cette agence.")),
+                StatutReattributionAnnonceAgence.AgentHorsAgence =>
+                    BadRequest(new ApiError(ApiErrorCodes.AgentNotInAgency, "L'agent choisi n'appartient pas à cette agence.")),
+                StatutReattributionAnnonceAgence.AgentInactif =>
+                    Conflict(new ApiError(ApiErrorCodes.AgentNotActive, "L'agent choisi n'est pas encore actif.")),
+                _ => throw new InvalidOperationException("Statut de réattribution inattendu."),
+            };
+        });
 }

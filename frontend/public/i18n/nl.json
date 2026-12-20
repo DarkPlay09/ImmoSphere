@@ -2878,6 +2878,25 @@
       "errors": {
         "load": "De advertenties konden niet worden geladen. Probeer opnieuw.",
         "network": "Geen verbinding met de server. Probeer opnieuw."
+      },
+      "reassign": {
+        "trigger": "Wijzigen",
+        "triggerLabel": "Verantwoordelijke makelaar voor „{{title}}” wijzigen",
+        "title": "Verantwoordelijke makelaar wijzigen",
+        "description": "Kies de nieuwe verantwoordelijke makelaar voor de advertentie „{{title}}” (momenteel beheerd door {{agent}}).",
+        "selectLabel": "Verantwoordelijke makelaar",
+        "appointmentsNote": "Bestaande en openstaande afspraken blijven geldig. Nieuwe bezoekaanvragen en meldingen gaan naar de nieuwe makelaar.",
+        "noActiveAgents": "Er is geen actieve makelaar beschikbaar in uw kantoor.",
+        "cancel": "Annuleren",
+        "confirm": "Toewijzing bevestigen",
+        "submitting": "Bezig met toewijzen…",
+        "success": "De verantwoordelijke makelaar van de advertentie is gewijzigd.",
+        "errors": {
+          "notInAgency": "De gekozen makelaar behoort niet tot uw kantoor.",
+          "notActive": "De gekozen makelaar is nog niet actief.",
+          "notFound": "Deze advertentie is niet gevonden in uw kantoor.",
+          "generic": "Kan de verantwoordelijke makelaar niet wijzigen. Probeer opnieuw."
+        }
       }
     },
     "appointments": {

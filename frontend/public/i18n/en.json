@@ -2877,6 +2877,25 @@
       "errors": {
         "load": "Unable to load the listings. Please try again.",
         "network": "Unable to reach the server. Please try again."
+      },
+      "reassign": {
+        "trigger": "Change",
+        "triggerLabel": "Change the assigned agent for “{{title}}”",
+        "title": "Change assigned agent",
+        "description": "Choose the new assigned agent for the listing “{{title}}” (currently handled by {{agent}}).",
+        "selectLabel": "Assigned agent",
+        "appointmentsNote": "Existing and pending appointments remain valid. New visit requests and notifications will go to the new agent.",
+        "noActiveAgents": "No active agent is available in your agency.",
+        "cancel": "Cancel",
+        "confirm": "Confirm reassignment",
+        "submitting": "Reassigning…",
+        "success": "The listing's assigned agent has been updated.",
+        "errors": {
+          "notInAgency": "The selected agent does not belong to your agency.",
+          "notActive": "The selected agent is not active yet.",
+          "notFound": "This listing could not be found in your agency.",
+          "generic": "Unable to change the assigned agent. Please try again."
+        }
       }
     },
     "appointments": {

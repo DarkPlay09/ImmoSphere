@@ -68,6 +68,9 @@ public sealed record AnnoncesAgenceCountsDto(int All, int Published, int Drafts,
 
 public sealed record AnnoncesAgenceIndicatorsDto(int Active, int UnderOption, int Drafts, int SoldThisQuarter);
 
+/// <summary>Corps de <c>PUT /api/gestion/agence/annonces/{bienId}/agent</c>.</summary>
+public sealed record ReattribuerAgentAnnonceRequestDto(int AgentId);
+
 public static class AnnoncesAgenceDtoMapper
 {
     public static AnnoncesAgenceResponseDto ToDto(PageAnnoncesAgence page) => new(

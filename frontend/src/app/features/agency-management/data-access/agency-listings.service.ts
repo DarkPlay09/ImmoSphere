@@ -23,6 +23,14 @@ export class AgencyListingsService {
       withCredentials: environment.authSessionCookiesEnabled,
     });
   }
+
+  reassignAgent(listingId: number, agentId: number): Observable<void> {
+    return this.http.put<void>(
+      `${this.apiUrl}/${listingId}/agent`,
+      { agentId },
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
 }
 
 function toParams(filters: AgencyListingsFilters): HttpParams {

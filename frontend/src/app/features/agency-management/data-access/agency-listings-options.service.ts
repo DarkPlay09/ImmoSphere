@@ -10,11 +10,12 @@ import { AgencyTeamService } from './agency-team.service';
 /** Choix des listes déroulantes de la page des annonces. */
 export interface AgencyListingsOptions {
   agents: AgencyListingsOption[];
+  activeAgents: AgencyListingsOption[];
   transactionTypes: AgencyListingsOption[];
   propertyTypes: AgencyListingsOption[];
 }
 
-const NO_OPTIONS: AgencyListingsOptions = { agents: [], transactionTypes: [], propertyTypes: [] };
+const NO_OPTIONS: AgencyListingsOptions = { agents: [], activeAgents: [], transactionTypes: [], propertyTypes: [] };
 
 /**
  * Agents de l'équipe (même API que la page Équipe) et référentiels publics des types de transaction et de bien.
@@ -36,6 +37,9 @@ export class AgencyListingsOptionsService {
     }).pipe(
       map(({ members, references }) => ({
         agents: members.map((member) => ({ id: member.id, label: memberFullName(member) })),
+        activeAgents: members
+          .filter((member) => member.status === 'ACTIF')
+          .map((member) => ({ id: member.id, label: memberFullName(member) })),
         transactionTypes: references.typesTransactions.map(toOption),
         propertyTypes: references.typesBiens.map(toOption),
       })),

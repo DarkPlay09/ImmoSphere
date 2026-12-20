@@ -51,6 +51,23 @@ public sealed class AnnoncesAgenceService : IAnnoncesAgenceService
         return await _annoncesRepository.ListAnnoncesAsync(contexte, recherche, cancellationToken);
     }
 
+    public async Task<StatutReattributionAnnonceAgence> ReattribuerAgentAsync(
+        string identityUserId,
+        int bienId,
+        int nouvelAgentId,
+        CancellationToken cancellationToken)
+    {
+        int agenceId = await AccesGestionnaireAgence.GetAgenceIdAsync(
+            _gestionRepository, identityUserId, cancellationToken);
+
+        if (bienId <= 0 || nouvelAgentId <= 0)
+        {
+            throw new ProfilAgenceInvalideException(RegleProfilAgence.ValeurInconnue, "Identifiant invalide.");
+        }
+
+        return await _annoncesRepository.ReattribuerAgentAsync(agenceId, bienId, nouvelAgentId, cancellationToken);
+    }
+
     private static RechercheAnnoncesAgence Valider(FiltresAnnoncesAgence filtres) => new(
         NormaliserTexte(filtres.Texte),
         IdentifiantPositif(filtres.AgentId),

@@ -138,5 +138,13 @@ public sealed class GestionAnnoncesAgenceControllerTest
                 [annonce], 13, 2, 6, new CompteursAnnoncesAgence(13, 4, 3, 2, 1), new IndicateursAnnoncesAgence(4, 1, 3, 1));
             return Erreur is null ? Task.FromResult(page) : Task.FromException<PageAnnoncesAgence>(Erreur);
         }
+
+        public StatutReattributionAnnonceAgence StatutReattribution { get; set; } = StatutReattributionAnnonceAgence.Reattribuee;
+
+        public Task<StatutReattributionAnnonceAgence> ReattribuerAgentAsync(
+            string identityUserId, int bienId, int nouvelAgentId, CancellationToken cancellationToken) =>
+            Erreur is null
+                ? Task.FromResult(StatutReattribution)
+                : Task.FromException<StatutReattributionAnnonceAgence>(Erreur);
     }
 }

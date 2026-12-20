@@ -1,0 +1,71 @@
+<app-modal
+  size="sm"
+  titleKey="agencyManagement.listings.reassign.title"
+  [open]="listing() !== null"
+  [closeDisabled]="submitting()"
+  (closeRequested)="cancelled.emit()"
+>
+  @if (listing(); as item) {
+    <div class="reassign-dialog">
+      <p class="reassign-dialog__intro">
+        {{
+          'agencyManagement.listings.reassign.description'
+            | translate: { title: item.title || ('agencyManagement.listings.untitled' | translate), agent: currentAgentName() }
+        }}
+      </p>
+
+      @if (errorKey(); as key) {
+        <div role="alert">
+          <app-alert [titleKey]="key" tone="danger" />
+        </div>
+      }
+
+      @if (activeAgents().length === 0) {
+        <p class="reassign-dialog__empty">{{ 'agencyManagement.listings.reassign.noActiveAgents' | translate }}</p>
+      } @else {
+        <div class="reassign-dialog__field">
+          <label class="reassign-dialog__label" for="reassign-agent-select">
+            {{ 'agencyManagement.listings.reassign.selectLabel' | translate }}
+          </label>
+          <select
+            id="reassign-agent-select"
+            class="reassign-dialog__select"
+            data-modal-initial-focus
+            [value]="selectedAgentId() ?? ''"
+            [disabled]="submitting()"
+            (change)="onAgentChange($event)"
+          >
+            @for (agent of activeAgents(); track agent.id) {
+              <option [value]="agent.id">{{ agent.label }}</option>
+            }
+          </select>
+        </div>
+
+        <p class="reassign-dialog__note">{{ 'agencyManagement.listings.reassign.appointmentsNote' | translate }}</p>
+      }
+    </div>
+  }
+
+  <div modal-footer class="reassign-dialog__footer">
+    <button
+      type="button"
+      class="reassign-dialog__btn reassign-dialog__btn--cancel"
+      [disabled]="submitting()"
+      (click)="cancelled.emit()"
+    >
+      {{ 'agencyManagement.listings.reassign.cancel' | translate }}
+    </button>
+    <button
+      type="button"
+      class="reassign-dialog__btn reassign-dialog__btn--confirm"
+      [disabled]="!canSubmit()"
+      (click)="submit()"
+    >
+      {{
+        (submitting()
+          ? 'agencyManagement.listings.reassign.submitting'
+          : 'agencyManagement.listings.reassign.confirm') | translate
+      }}
+    </button>
+  </div>
+</app-modal>

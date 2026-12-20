@@ -28,6 +28,12 @@
     (sortChange)="onSortChange($event)"
   />
 
+  @if (actionSuccessKey(); as key) {
+    <div aria-live="polite">
+      <app-alert [titleKey]="key" tone="success" />
+    </div>
+  }
+
   <section class="agency-listings__card" aria-live="polite" [attr.aria-busy]="loading()">
     @if (loading()) {
       <app-loading-state labelKey="agencyManagement.listings.loading" [compact]="true" />
@@ -66,7 +72,13 @@
           </thead>
           <tbody>
             @for (listing of listings(); track listing.id) {
-              <tr app-agency-listing-row [listing]="listing" [isManager]="isManager()"></tr>
+              <tr
+                app-agency-listing-row
+                [listing]="listing"
+                [isManager]="isManager()"
+                [canReassign]="canReassign()"
+                (reassignRequested)="openReassignDialog($event)"
+              ></tr>
             }
           </tbody>
         </table>
@@ -80,3 +92,12 @@
     }
   </section>
 </div>
+
+<app-agency-reassign-agent-dialog
+  [listing]="reassignCandidate()"
+  [activeAgents]="activeAgents()"
+  [submitting]="actionBusy()"
+  [errorKey]="actionErrorKey()"
+  (confirmed)="onReassignConfirmed($event)"
+  (cancelled)="closeReassignDialog()"
+/>
