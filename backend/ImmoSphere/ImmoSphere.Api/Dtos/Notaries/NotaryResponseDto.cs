@@ -17,7 +17,10 @@ public sealed record NotaryResponseDto(
     string? Description,
     bool IsIdentityVerified = false,
     bool IsBceValidated = false,
-    bool IsVerified = false)
+    bool IsVerified = false,
+    string? Phone = null,
+    string? ImageUrl = null,
+    string? BceNumber = null)
 {
     // Ces propriétés ne sont renseignées que pour le détail du notaire.
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

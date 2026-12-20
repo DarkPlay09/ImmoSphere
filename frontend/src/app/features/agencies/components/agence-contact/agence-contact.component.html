@@ -20,6 +20,18 @@
     </div>
   }
 
+  @if (agence().email; as email) {
+    <div class="agence-contact__item">
+      <span class="agence-contact__icon material-symbols-outlined" aria-hidden="true">mail</span>
+      <div>
+        <p class="agence-contact__label">{{ 'agences.detail.email' | translate }}</p>
+        <p class="agence-contact__value">
+          <a class="agence-contact__link" [href]="email | agenceMailto">{{ email }}</a>
+        </p>
+      </div>
+    </div>
+  }
+
   @if (agence().openingHours?.length) {
     <div class="agence-contact__item">
       <span class="agence-contact__icon material-symbols-outlined" aria-hidden="true">schedule</span>
@@ -37,6 +49,14 @@
             }
           </p>
         }
+      </div>
+    </div>
+  } @else if (agence().openingHoursText; as hoursText) {
+    <div class="agence-contact__item">
+      <span class="agence-contact__icon material-symbols-outlined" aria-hidden="true">schedule</span>
+      <div>
+        <p class="agence-contact__label">{{ 'agences.detail.hours' | translate }}</p>
+        <p class="agence-contact__value">{{ hoursText }}</p>
       </div>
     </div>
   }

@@ -18,6 +18,9 @@ internal sealed class AgenceLigne
     public string? Mail { get; init; }
     public string? LienPlateforme { get; init; }
     public string? Bce { get; init; }
+    public string? NumeroIpi { get; init; }
+    public string? Horaires { get; init; }
+    public string? FormeJuridique { get; init; }
     public int? AnneeFondation { get; init; }
 
     public List<string> Perimetres { get; init; } = new();

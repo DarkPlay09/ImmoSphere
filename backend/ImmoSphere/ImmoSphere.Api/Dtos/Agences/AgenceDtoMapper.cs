@@ -25,6 +25,9 @@ public static class AgenceDtoMapper
             Email = agence.Mail,
             Website = agence.SiteWeb,
             Bce = agence.Bce,
+            IpiNumber = agence.NumeroIpi,
+            OpeningHoursText = agence.Horaires,
+            LegalForm = agence.FormeJuridique,
             FoundedYear = agence.AnneeFondation,
             Tags = agence.Tags.ToList(),
             Specifications = new AgenceSpecificationsDto
@@ -85,6 +88,7 @@ public static class AgenceDtoMapper
         LastName = membre.Nom,
         PhotoUrl = membre.Photo,
         Phone = membre.Telephone,
+        IsManager = membre.EstGestionnaire ? true : null,
     };
 
     public static AgenceSearchResultDto ToDto(AgencePage page) => new()

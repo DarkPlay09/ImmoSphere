@@ -12,6 +12,7 @@ export interface PublicTeamMemberCardView {
   readonly photoSrc: string | null;
   readonly phone: string | null;
   readonly phoneHref: string | null;
+  readonly roleKey: string;
 }
 
 export function buildPhoneHref(phone: string | undefined): string | null {
@@ -54,6 +55,9 @@ export class AgenceTeamComponent {
         photoSrc: failed.has(member.id) ? null : resolveApiImageUrl(member.photoUrl ?? null),
         phone,
         phoneHref: buildPhoneHref(phone ?? undefined),
+        roleKey: member.isManager
+          ? 'management.roles.agencyManager'
+          : 'management.roles.agencyAgent',
       };
     });
   });

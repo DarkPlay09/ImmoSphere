@@ -51,6 +51,9 @@ internal static class AgenceMapper
             Mail = Vide(ligne.Mail),
             SiteWeb = Vide(ligne.LienPlateforme),
             Bce = Vide(ligne.Bce),
+            NumeroIpi = Vide(ligne.NumeroIpi),
+            Horaires = Vide(ligne.Horaires),
+            FormeJuridique = Vide(ligne.FormeJuridique),
             AnneeFondation = ligne.AnneeFondation,
 
             Tags = specifications

@@ -21,7 +21,9 @@ export class NotariesApiService {
 
   // Récupération de tous les notaires
   getAllNotaries() {
-    return this.http.get<NotaryDirectoryState['items']>(`${environment.apiUrl}/api/notaries`);
+    return this.http
+      .get<NotaryDirectoryState['items']>(`${environment.apiUrl}/api/notaries`)
+      .pipe(map((items) => items.map((item) => this.normalizeMedia(item))));
   }
 
   /** Recherche les notaires vérifiés selon les critères renseignés. */
@@ -34,9 +36,11 @@ export class NotariesApiService {
       }
     }
 
-    return this.http.get<NotaryDirectoryState['items']>(`${environment.apiUrl}/api/notaries/search`, {
-      params,
-    });
+    return this.http
+      .get<NotaryDirectoryState['items']>(`${environment.apiUrl}/api/notaries/search`, {
+        params,
+      })
+      .pipe(map((items) => items.map((item) => this.normalizeMedia(item))));
   }
 
   /** Récupère toutes les provinces du référentiel partagé. */
@@ -46,9 +50,16 @@ export class NotariesApiService {
 
   // Récupération d'un notaire par son identifiant
   getNotaryById(id: string): Observable<NotaryDetail> {
-    return this.http.get<NotaryDetail>(
-      `${environment.apiUrl}/api/notaries/${id}`
-    );
+    return this.http
+      .get<NotaryDetail>(`${environment.apiUrl}/api/notaries/${id}`)
+      .pipe(map((item) => this.normalizeMedia(item)));
+  }
+
+  private normalizeMedia<T extends { imageUrl?: string | null }>(item: T): T {
+    return {
+      ...item,
+      imageUrl: resolveApiImageUrl(item.imageUrl ?? null),
+    };
   }
 
   // Envoi d'une demande d'association au notaire.

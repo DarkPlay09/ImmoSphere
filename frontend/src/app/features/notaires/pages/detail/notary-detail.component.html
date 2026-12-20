@@ -52,6 +52,21 @@
             size="xl"
           />
           <div class="notary-detail__identity-content">
+            @if (n.isVerified || n.bceNumber) {
+              <ul class="notary-detail__badges">
+                @if (n.isVerified) {
+                  <li class="notary-detail__badge notary-detail__badge--verified">
+                    <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+                    {{ 'notaries.detail.verifiedBadge' | translate }}
+                  </li>
+                }
+                @if (n.bceNumber; as bce) {
+                  <li class="notary-detail__badge">
+                    {{ 'notaries.detail.bceBadge' | translate: { bce } }}
+                  </li>
+                }
+              </ul>
+            }
             <h1>{{ n.fullName }}</h1>
             @if (n.officeName) {
               <strong class="notary-detail__office">

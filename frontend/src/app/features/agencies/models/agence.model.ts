@@ -45,13 +45,17 @@ export interface Agence {
   bce?: string;
   /** AgenceEntity.AnneeFondation : facultative, omise par l'API si elle n'est pas renseignée. */
   foundedYear?: number;
-  /** Absent de AgenceEntity : numéro d'agrément IPI (« Agréée IPI N° 508.914 »). */
+  /** Forme juridique (SRL, SA, etc.). */
+  legalForm?: string;
+  /** Numéro d'agrément IPI (« Agréée IPI N° 508.914 »). */
   ipiNumber?: string;
   /** Absent de AgenceEntity : badge « Membre Federia ». */
   federiaMember?: boolean;
 
-  /** Absent de AgenceEntity : horaires d'ouverture (bloc coordonnées du profil). */
+  /** Absent de AgenceEntity : horaires structurés (bloc coordonnées du profil). */
   openingHours?: AgenceOpeningHours[];
+  /** Horaires déclarés dans l'espace de gestion (texte libre). */
+  openingHoursText?: string;
 
   /** Absent de AgenceEntity : tags de la carte et de l'en-tête (« Vente », « Location »…). */
   tags: string[];
@@ -114,6 +118,7 @@ export interface AgenceTeamMember {
   lastName: string;
   photoUrl?: string;
   phone?: string;
+  isManager?: boolean;
 }
 
 /** Clés alignées sur `footer.regions` des traductions. */

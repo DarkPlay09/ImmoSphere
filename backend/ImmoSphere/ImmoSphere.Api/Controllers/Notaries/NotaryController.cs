@@ -138,6 +138,8 @@ public class NotaryController : ControllerBase
     {
         return new NotaryResponseDto(
             n.Id, n.FullName, n.Province, n.Languages, n.Email,
-            n.Street, n.Number, n.Box, n.PostalCode, n.City, n.Description, n.IsIdentityVerified, n.IsBceValidated, n.IsVerified);
+            n.Street, n.Number, n.Box, n.PostalCode, n.City, n.Description,
+            n.IsIdentityVerified, n.IsBceValidated, n.IsVerified,
+            n.Phone, n.ImageUrl, n.BceNumber);
     }
 }

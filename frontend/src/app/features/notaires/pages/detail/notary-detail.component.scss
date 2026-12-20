@@ -109,6 +109,37 @@
     --management-radius-md: 12px;
   }
 
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: #f5f2f9;
+    color: #4f434c;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+
+    .material-symbols-outlined {
+      font-size: 15px;
+    }
+
+    &--verified {
+      background: #e9e3ca;
+      color: #521453;
+    }
+  }
+
   &__identity-content {
     display: flex;
     min-width: 0;

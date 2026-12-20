@@ -107,4 +107,24 @@ public sealed class AgenceDtoMapperTest
         var secondMemberProps = team[1].EnumerateObject().Select(p => p.Name).OrderBy(n => n).ToArray();
         CollectionAssert.AreEqual(new[] { "firstName", "id", "lastName" }, secondMemberProps);
     }
+
+    [TestMethod]
+    public void PublicProfileShouldExposeIpiHoursLegalFormAndManagerRole()
+    {
+        var agence = new Agence
+        {
+            Id = 2,
+            Nom = "Immo Meuse",
+            NumeroIpi = "IPI-501201",
+            Horaires = "Lun-Ven 9h-18h",
+            FormeJuridique = "SRL",
+            EquipePublique = [new MembrePublicAgence(1, "Noah", "Lambert", null, null, EstGestionnaire: true)],
+        };
+
+        var dto = AgenceDtoMapper.ToDto(agence);
+        Assert.AreEqual("IPI-501201", dto.IpiNumber);
+        Assert.AreEqual("Lun-Ven 9h-18h", dto.OpeningHoursText);
+        Assert.AreEqual("SRL", dto.LegalForm);
+        Assert.AreEqual(true, dto.Team![0].IsManager);
+    }
 }
