@@ -189,50 +189,27 @@
   </div>
 
   <div drawer-footer class="appointment-drawer__footer">
-    @if (pending()) {
+    @if (pending() && treatable()) {
       <div class="appointment-drawer__cta-row">
-        @if (treatable()) {
-          <button
-            type="button"
-            class="appointment-drawer__btn appointment-drawer__btn--confirm"
-            [disabled]="submitting()"
-            data-drawer-initial-focus
-            (click)="onConfirm()"
-          >
-            <img src="icons/agency-appointments/confirm-visit.svg" alt="" width="15" height="16.667" />
-            <span>{{ 'agencyManagement.appointments.drawer.confirmCta' | translate }}</span>
-          </button>
-          <button
-            type="button"
-            class="appointment-drawer__btn appointment-drawer__btn--refuse"
-            [disabled]="submitting()"
-            (click)="onRefuse()"
-          >
-            <img src="icons/agency-appointments/refuse-visit.svg" alt="" width="10.5" height="10.5" />
-            <span>{{ 'agencyManagement.appointments.drawer.refuseCta' | translate }}</span>
-          </button>
-        } @else {
-          <button
-            type="button"
-            class="appointment-drawer__btn appointment-drawer__btn--confirm"
-            aria-disabled="true"
-            [attr.aria-label]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
-            [title]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
-          >
-            <img src="icons/agency-appointments/confirm-visit.svg" alt="" width="15" height="16.667" />
-            <span>{{ 'agencyManagement.appointments.drawer.confirmCta' | translate }}</span>
-          </button>
-          <button
-            type="button"
-            class="appointment-drawer__btn appointment-drawer__btn--refuse"
-            aria-disabled="true"
-            [attr.aria-label]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
-            [title]="'agencyManagement.appointments.actions.reservedToAgent' | translate: { name: agentName() }"
-          >
-            <img src="icons/agency-appointments/refuse-visit.svg" alt="" width="10.5" height="10.5" />
-            <span>{{ 'agencyManagement.appointments.drawer.refuseCta' | translate }}</span>
-          </button>
-        }
+        <button
+          type="button"
+          class="appointment-drawer__btn appointment-drawer__btn--confirm"
+          [disabled]="submitting()"
+          data-drawer-initial-focus
+          (click)="onConfirm()"
+        >
+          <img src="icons/agency-appointments/confirm-visit.svg" alt="" width="15" height="16.667" />
+          <span>{{ 'agencyManagement.appointments.drawer.confirmCta' | translate }}</span>
+        </button>
+        <button
+          type="button"
+          class="appointment-drawer__btn appointment-drawer__btn--refuse"
+          [disabled]="submitting()"
+          (click)="onRefuse()"
+        >
+          <img src="icons/agency-appointments/refuse-visit.svg" alt="" width="10.5" height="10.5" />
+          <span>{{ 'agencyManagement.appointments.drawer.refuseCta' | translate }}</span>
+        </button>
       </div>
     }
 

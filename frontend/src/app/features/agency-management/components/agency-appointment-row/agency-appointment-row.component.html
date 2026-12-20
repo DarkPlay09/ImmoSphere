@@ -45,23 +45,25 @@
     >
       {{ 'agencyManagement.appointments.actions.detail' | translate }}
     </button>
-    <button
-      type="button"
-      class="appointment-row__action appointment-row__action--muted"
-      aria-disabled="true"
-      [attr.aria-label]="'agencyManagement.appointments.actions.rescheduleUnavailable' | translate"
-      [title]="'agencyManagement.appointments.actions.rescheduleUnavailable' | translate"
-    >
-      {{ 'agencyManagement.appointments.actions.reschedule' | translate }}
-    </button>
-    <button
-      type="button"
-      class="appointment-row__action appointment-row__action--icon"
-      aria-disabled="true"
-      [attr.aria-label]="'agencyManagement.appointments.actions.cancelUnavailable' | translate"
-      [title]="'agencyManagement.appointments.actions.cancelUnavailable' | translate"
-    >
-      <img src="icons/agency-appointments/cancel.svg" alt="" width="10.5" height="10.5" />
-    </button>
+    @if (appointment().isOwnListing) {
+      <button
+        type="button"
+        class="appointment-row__action appointment-row__action--muted"
+        aria-disabled="true"
+        [attr.aria-label]="'agencyManagement.appointments.actions.rescheduleUnavailable' | translate"
+        [title]="'agencyManagement.appointments.actions.rescheduleUnavailable' | translate"
+      >
+        {{ 'agencyManagement.appointments.actions.reschedule' | translate }}
+      </button>
+      <button
+        type="button"
+        class="appointment-row__action appointment-row__action--icon"
+        aria-disabled="true"
+        [attr.aria-label]="'agencyManagement.appointments.actions.cancelUnavailable' | translate"
+        [title]="'agencyManagement.appointments.actions.cancelUnavailable' | translate"
+      >
+        <img src="icons/agency-appointments/cancel.svg" alt="" width="10.5" height="10.5" />
+      </button>
+    }
   </div>
 </td>

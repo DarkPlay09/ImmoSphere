@@ -225,18 +225,16 @@ describe('AgencyAppointmentsPageComponent', () => {
     expect(element().querySelector('app-agency-appointment-drawer')).toBeNull();
   });
 
-  it('n’active Confirmer et Refuser que pour les biens du gestionnaire et appelle l’API existante', async () => {
+  it('n’affiche Confirmer et Refuser que pour les biens du gestionnaire et appelle l’API existante', async () => {
     await open();
 
     const cards = element().querySelectorAll('app-agency-appointment-request-card');
     const ownConfirm = cards[0].querySelector<HTMLButtonElement>('.request-card__btn--confirm')!;
-    const colleagueConfirm = cards[1].querySelector<HTMLButtonElement>('.request-card__btn--confirm')!;
+    const colleagueConfirm = cards[1].querySelector<HTMLButtonElement>('.request-card__btn--confirm');
 
     expect(ownConfirm.getAttribute('aria-disabled')).toBeNull();
-    expect(colleagueConfirm.getAttribute('aria-disabled')).toBe('true');
-
-    colleagueConfirm.click();
-    expect(api.acceptAppointment).not.toHaveBeenCalled();
+    expect(colleagueConfirm).toBeNull();
+    expect(cards[1].querySelector('.request-card__readonly')).not.toBeNull();
 
     ownConfirm.click();
     harness.detectChanges();
@@ -279,12 +277,10 @@ describe('AgencyAppointmentsPageComponent', () => {
       expect(api.refuseAppointment).not.toHaveBeenCalled();
     });
 
-    it('n’ouvre pas la confirmation pour la demande d’un collègue', async () => {
+    it('n’affiche aucun bouton de refus pour la demande d’un collègue (lecture seule)', async () => {
       await open();
       const card = element().querySelectorAll('app-agency-appointment-request-card')[1];
-      card.querySelector<HTMLButtonElement>('.request-card__btn--refuse')!.click();
-      harness.detectChanges();
-
+      expect(card.querySelector('.request-card__btn--refuse')).toBeNull();
       expect(refuseDialog().appointment()).toBeNull();
     });
   });
@@ -311,7 +307,7 @@ describe('AgencyAppointmentsPageComponent', () => {
     expect(api.getAppointments.mock.calls.at(-1)![0]).toEqual(expect.objectContaining({ tab: 'PASSES' }));
   });
 
-  it('ouvre le tiroir de détail et désactive les actions pour un autre agent', async () => {
+  it('ouvre le tiroir de détail en lecture seule (sans boutons d’action) pour un autre agent', async () => {
     await open();
 
     const cards = element().querySelectorAll('app-agency-appointment-request-card');
@@ -321,7 +317,22 @@ describe('AgencyAppointmentsPageComponent', () => {
     const drawer = element().querySelector('app-agency-appointment-drawer');
     expect(drawer).not.toBeNull();
     expect(drawer?.textContent).toContain('Marie Delvaux');
-    expect(drawer?.querySelector('.appointment-drawer__btn--confirm')?.getAttribute('aria-disabled')).toBe('true');
+    expect(drawer?.querySelector('.appointment-drawer__btn--confirm')).toBeNull();
+    expect(drawer?.querySelector('.appointment-drawer__btn--refuse')).toBeNull();
+    expect(drawer?.querySelector('.appointment-drawer__consequences-notice')).not.toBeNull();
+  });
+
+  it('permet de basculer vers la vue calendrier des rendez-vous', async () => {
+    await open();
+
+    const viewButtons = element().querySelectorAll<HTMLButtonElement>('.agency-appointments__view-btn');
+    viewButtons[1].click();
+    harness.detectChanges();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+
+    expect(element().querySelector('app-agency-appointments-calendar')).not.toBeNull();
+    expect(api.getAppointments.mock.calls.at(-1)![1]).toEqual(expect.objectContaining({ tab: null }));
   });
 
   it('affiche l’état vide quand l’agence n’a aucun rendez-vous, puis recharge après une erreur', async () => {
