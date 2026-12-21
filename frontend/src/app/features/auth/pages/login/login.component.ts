@@ -9,6 +9,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { merge } from 'rxjs';
 
 
 
@@ -65,7 +66,8 @@ export class LoginComponent {
   });
 
   constructor() {
-    this.form.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+    const { email, password } = this.form.controls;
+    merge(email.valueChanges, password.valueChanges).pipe(takeUntilDestroyed()).subscribe(() => {
       this.integrationNoticeVisible.set(false);
       this.serverErrorKey.set(null);
     });

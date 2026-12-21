@@ -194,6 +194,18 @@
     font-size: 12px;
   }
 
+  &__alert {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid #fda29b;
+    border-radius: 10px;
+    background: #fef3f2;
+    color: #912018;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+  }
+
   &__notice {
     margin: 0;
     padding: 12px 14px;
