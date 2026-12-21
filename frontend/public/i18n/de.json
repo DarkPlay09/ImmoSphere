@@ -4729,11 +4729,17 @@
     "removeFilter": "Filter {{label}} entfernen"
   },
   "accountDashboard": {
-    "eyebrow": "Kundenbereich",
     "title": "Übersicht",
-    "welcome": "Hallo {{name}}",
+    "welcome": "Hallo {{name}}! Hier finden Sie Ihre Immobilienaktivitäten im Überblick.",
+    "subtitle": "Hier finden Sie Ihre Favoriten, anstehenden Besichtigungen und Anzeigen.",
+    "stats": {
+      "viewFavorites": "Favoriten ansehen",
+      "loading": "Wird geladen…",
+      "error": "Daten nicht verfügbar",
+      "comingSoon": "Demnächst verfügbar"
+    },
+    "eyebrow": "Kundenbereich",
     "welcomeDefault": "Willkommen",
-    "subtitle": "Behalten Sie Ihre Immobilienaktivitäten, bevorstehenden Besichtigungen und Anzeigen auf dem belgischen Immobilienmarkt im Blick.",
     "appointments": {
       "title": "Meine nächsten Termine",
       "viewAll": "Alle Termine anzeigen"

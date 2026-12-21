@@ -4729,11 +4729,17 @@
     "removeFilter": "Remove filter {{label}}"
   },
   "accountDashboard": {
-    "eyebrow": "Customer area",
     "title": "Dashboard",
-    "welcome": "Hello {{name}}",
+    "welcome": "Hello {{name}}! Here’s an overview of your property activity.",
+    "subtitle": "Find your favorites, upcoming visits and listings here.",
+    "stats": {
+      "viewFavorites": "View my favorites",
+      "loading": "Loading…",
+      "error": "Data unavailable",
+      "comingSoon": "Coming soon"
+    },
+    "eyebrow": "Customer area",
     "welcomeDefault": "Welcome",
-    "subtitle": "Keep track of your property activity, upcoming visits and listings on the Belgian real estate market.",
     "appointments": {
       "title": "My upcoming appointments",
       "viewAll": "View full schedule"

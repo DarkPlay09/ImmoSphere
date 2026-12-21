@@ -1,23 +1,66 @@
 ﻿
 <div class="account-dashboard">
-  <header class="account-dashboard__header">
-    <span class="account-dashboard__eyebrow">
-      <span class="account-dashboard__dot" aria-hidden="true"></span>
-      {{ 'accountDashboard.eyebrow' | translate }}
-    </span>
+  <div>
+    <app-management-page-header
+      titleKey="accountDashboard.title"
+      [descriptionKey]="
+      store.firstName()
+        ? 'accountDashboard.welcome'
+        : 'accountDashboard.subtitle'
+    "
+      [descriptionParams]="{ name: store.firstName() ?? '' }"
+    >
+      <app-action-button
+        management-page-actions
+        labelKey="accountDashboard.actions.search"
+        iconSrc="icons/agency-listings/search.svg"
+        (actionRequested)="searchProperties()"
+      />
+    </app-management-page-header>
 
-    <h1 class="account-dashboard__title">
-      @if (store.firstName(); as firstName) {
-        {{ 'accountDashboard.welcome' | translate: { name: firstName } }}
-      } @else {
-        {{ 'accountDashboard.welcomeDefault' | translate }}
+    <div class="account-dashboard__stats account-dashboard__stats--overview">
+
+      @for (card of cards; track card.route) {
+
+        @let state = card.status();
+        @let failed = state === 'error';
+        @let loading = state === 'idle' || state === 'loading';
+
+        <app-stat-card
+          [labelKey]="card.label"
+          [iconSrc]="card.icon"
+          [iconTone]="card.tone"
+
+          [value]="state === 'ready' ? card.count() : '—'"
+
+          [detailKey]="
+          failed
+            ? 'accountDashboard.stats.error'
+            : loading
+              ? 'accountDashboard.stats.loading'
+              : null
+        "
+
+          [detailTone]="failed ? 'danger' : 'neutral'"
+
+          [actionLabelKey]="failed ? 'ui.alert.retry' : card.action"
+          [actionRoute]="failed ? null : card.route"
+
+          (actionRequested)="card.retry()"
+        />
+
       }
-    </h1>
 
-    <p class="account-dashboard__subtitle">
-      {{ 'accountDashboard.subtitle' | translate }}
-    </p>
-  </header>
+      <app-stat-card
+        labelKey="account.navigation.cases"
+        iconSrc="icons/notary-case-information/notarial-case.svg"
+        iconTone="neutral"
+        value="—"
+        detailKey="accountDashboard.stats.comingSoon"
+      />
+
+    </div>
+  </div>
 
   @if (cancellationSuccess()) {
     <app-alert

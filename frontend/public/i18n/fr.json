@@ -4733,11 +4733,17 @@
     "removeFilter": "Supprimer le filtre {{label}}"
   },
   "accountDashboard": {
-    "eyebrow": "Espace client",
     "title": "Tableau de bord",
-    "welcome": "Bonjour {{name}}",
+    "welcome": "Bonjour {{name}} ! Voici un aperçu de votre activité immobilière.",
+    "subtitle": "Retrouvez vos favoris, vos prochaines visites et vos annonces.",
+    "stats": {
+      "viewFavorites": "Voir mes favoris",
+      "loading": "Chargement…",
+      "error": "Données indisponibles",
+      "comingSoon": "Bientôt disponible"
+    },
+    "eyebrow": "Espace client",
     "welcomeDefault": "Bienvenue",
-    "subtitle": "Retrouvez votre activité immobilière, vos prochaines visites et vos annonces sur le marché immobilier belge.",
     "appointments": {
       "title": "Mes prochains rendez-vous",
       "viewAll": "Voir l'agenda complet"

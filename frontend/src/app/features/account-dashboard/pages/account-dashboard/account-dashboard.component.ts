@@ -1,6 +1,11 @@
 ﻿import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+
+import { ManagementPageHeaderComponent } from '../../../../layout/management/management-page-header/management-page-header.component';
+
+import { PropertyFavoritesStore } from '../../../../shared/properties/data-access/property-favorites.store';
+
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { AppointmentCardComponent } from '../../../appointments/components/appointment-card/appointment-card.component';
@@ -31,6 +36,7 @@ import { RecentPropertyViewsComponent } from '../../components/recent-property-v
     ActionButtonComponent,
     EmptyStateComponent,
     LoadingStateComponent,
+    ManagementPageHeaderComponent,
     RecentPropertyViewsComponent,
   ],
   providers: [AccountDashboardStore],
@@ -40,6 +46,42 @@ import { RecentPropertyViewsComponent } from '../../components/recent-property-v
 })
 export class AccountDashboardComponent {
   readonly store = inject(AccountDashboardStore);
+
+  private readonly favorites = inject(PropertyFavoritesStore);
+  private readonly router = inject(Router);
+
+  readonly cards = [
+    {
+      label: 'myFavorites.title',
+      icon: 'icons/property-detail/favorite.svg',
+      tone: 'primary',
+      status: this.favorites.status,
+      count: this.favorites.count,
+      action: 'accountDashboard.stats.viewFavorites',
+      route: '/account/favorites',
+      retry: () => this.favorites.retryLoad(),
+    },
+    {
+      label: 'accountDashboard.appointments.title',
+      icon: 'icons/agency-management/nav-appointments.svg',
+      tone: 'warning',
+      status: this.store.appointmentsStatus,
+      count: this.store.upcomingCount,
+      action: 'accountDashboard.appointments.viewAll',
+      route: '/account/appointments',
+      retry: () => this.store.refreshAppointments(),
+    },
+    {
+      label: 'myProperties.title',
+      icon: 'icons/agency-management/nav-listings.svg',
+      tone: 'success',
+      status: this.store.propertiesStatus,
+      count: this.store.totalPropertiesCount,
+      action: 'accountDashboard.properties.viewAll',
+      route: '/account/properties',
+      retry: () => this.store.refreshProperties(),
+    },
+  ] as const;
 
   readonly selectedAppointment = signal<Appointment | null>(null);
 
@@ -62,5 +104,9 @@ export class AccountDashboardComponent {
     this.closeAppointment();
     this.cancellationSuccess.set(true);
     this.store.refreshAppointments();
+  }
+
+  searchProperties(): void {
+    void this.router.navigate(['/properties']);
   }
 }

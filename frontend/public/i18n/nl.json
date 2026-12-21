@@ -4730,11 +4730,17 @@
     "removeFilter": "Filter {{label}} verwijderen"
   },
   "accountDashboard": {
-    "eyebrow": "Klantenzone",
     "title": "Dashboard",
-    "welcome": "Hallo {{name}}",
+    "welcome": "Hallo {{name}}! Hier vind je een overzicht van je vastgoedactiviteiten.",
+    "subtitle": "Hier vind je je favorieten, geplande bezoeken en advertenties.",
+    "stats": {
+      "viewFavorites": "Mijn favorieten bekijken",
+      "loading": "Laden…",
+      "error": "Gegevens niet beschikbaar",
+      "comingSoon": "Binnenkort beschikbaar"
+    },
+    "eyebrow": "Klantenzone",
     "welcomeDefault": "Welkom",
-    "subtitle": "Volg uw vastgoedactiviteiten, geplande bezoeken en advertenties op de Belgische vastgoedmarkt.",
     "appointments": {
       "title": "Mijn volgende afspraken",
       "viewAll": "Volledige agenda bekijken"

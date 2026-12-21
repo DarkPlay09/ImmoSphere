@@ -14,55 +14,6 @@
   color: var(--management-text, #1b1b20);
   font-family: Manrope, Inter, sans-serif;
 
-  &__header {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  &__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 4px 12px;
-
-    border-radius: 9999px;
-    background: var(--management-active, #e9e3ca);
-    color: var(--management-primary, #521453);
-
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 16px;
-    letter-spacing: 0.33px;
-    text-transform: uppercase;
-  }
-
-  &__dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: currentColor;
-  }
-
-  &__title {
-    margin: 0;
-
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 38px;
-    letter-spacing: -0.5px;
-  }
-
-  &__subtitle {
-    max-width: 650px;
-    margin: 0;
-
-    color: var(--management-muted, #4f434c);
-    font-size: 14px;
-    line-height: 24px;
-  }
-
   &__section {
     display: flex;
     flex-direction: column;
@@ -142,6 +93,10 @@
     > * {
       min-width: 0;
     }
+  }
+
+  &__stats--overview {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   &__publish {
@@ -237,6 +192,12 @@
 
   &__publish a:focus-visible {
     outline-color: #fff;
+  }
+}
+
+@container (max-width: 960px) {
+  .account-dashboard__stats--overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
