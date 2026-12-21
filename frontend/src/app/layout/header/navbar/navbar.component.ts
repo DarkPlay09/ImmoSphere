@@ -31,9 +31,6 @@ export class NavbarComponent {
   readonly isLoggedIn = this.session.isAuthenticated;
   readonly isLoggingOut = signal(false);
   readonly logoutFailed = signal(false);
-  readonly accountRoute = computed(() =>
-    this.session.user()?.role === 'Administrateur' ? '/admin' : '/account',
-  );
 
   // Menu mobile
   readonly isMobileMenuOpen = signal(false);
@@ -54,9 +51,7 @@ export class NavbarComponent {
     );
   });
 
-  readonly favoritesDisabled = computed(
-    () => this.favoritesLoading() || (this.isLoggedIn() && this.favoritesReady()),
-  );
+  readonly favoritesDisabled = computed(() => this.favoritesLoading());
 
   readonly favoritesLabelKey = computed(() => {
     if (this.favoritesLoading()) {
@@ -71,11 +66,7 @@ export class NavbarComponent {
       return 'favorites.openLogin';
     }
 
-    if (this.favoritesStore.status() === 'error') {
-      return 'favorites.retryLoad';
-    }
-
-    return 'favorites.pagePending';
+    return this.favoritesReady() ? 'favorites.openPage' : 'myFavorites.title';
   });
 
   // Gestion du menu mobile
@@ -137,6 +128,7 @@ export class NavbarComponent {
   }
 
   // Favoris
+
   onFavoritesRequested(): void {
     if (this.favoritesDisabled()) {
       return;
@@ -147,13 +139,8 @@ export class NavbarComponent {
       return;
     }
 
-    if (!this.isLoggedIn()) {
-      void this.router.navigate(['/login']);
-      return;
-    }
+    this.closeMobileMenu();
 
-    if (this.favoritesStore.status() === 'error') {
-      this.favoritesStore.retryLoad();
-    }
+    void this.router.navigate(['/account', 'favorites']);
   }
 }

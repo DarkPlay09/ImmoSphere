@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
 
@@ -78,5 +78,14 @@ describe('PropertyTypeComponent', () => {
     });
     expect(component.savedDraftId()).toBe(42);
     expect(component.saveSucceeded()).toBe(true);
+  });
+
+  it('crée le brouillon avant d’ouvrir l’étape choisie dans la barre', () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const element = fixture.nativeElement as HTMLElement;
+    element.querySelectorAll<HTMLButtonElement>('.stepper__item')[3].click();
+
+    expect(publishApi.createDraft).toHaveBeenCalledOnce();
+    expect(navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'presentation']);
   });
 });

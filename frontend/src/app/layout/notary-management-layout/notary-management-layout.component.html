@@ -6,8 +6,14 @@
     management-header
     spaceLabelKey="management.spaces.notary"
     [profileName]="userName()"
+    roleKey="management.roles.notary"
     [menuExpanded]="sidebarOpen()"
+    [interactiveProfile]="!isPreview"
+    [showLogout]="!isPreview"
+    [logoutPending]="logoutPending()"
+    [logoutFailed]="logoutFailed()"
     (menuToggleRequested)="toggleSidebar()"
+    (logoutRequested)="logout()"
   />
 
   <app-management-sidebar

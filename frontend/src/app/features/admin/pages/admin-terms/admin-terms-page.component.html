@@ -66,13 +66,17 @@
           }
         </div>
 
-        <div class="admin-terms__preview-body">{{ publishedPreviewText() }}</div>
+        <div class="admin-terms__preview-body">
+          <app-rich-text-display [content]="publishedPreviewText()" [allowColors]="true" />
+        </div>
       </section>
     } @else {
       @if (state().publiee) {
         <details class="admin-terms__published-details">
           <summary>{{ 'admin.terms.publishedPreviewTitle' | translate }}</summary>
-          <div class="admin-terms__preview-body">{{ publishedPreviewText() }}</div>
+          <div class="admin-terms__preview-body">
+          <app-rich-text-display [content]="publishedPreviewText()" [allowColors]="true" />
+        </div>
         </details>
       }
 
@@ -108,15 +112,16 @@
         >
           <label class="admin-terms__label" for="admin-terms-text">{{ 'admin.terms.textLabel' | translate }}</label>
           <p class="admin-terms__hint" id="admin-terms-hint">{{ 'admin.terms.textHint' | translate }}</p>
-          <textarea
-            id="admin-terms-text"
-            class="admin-terms__textarea"
-            rows="18"
-            aria-describedby="admin-terms-hint"
+          <app-rich-text-editor
+            inputId="admin-terms-text"
+            [rows]="14"
             [maxLength]="maxLength"
+            [allowColors]="true"
+            [disabled]="busy()"
+            [describedBy]="'admin-terms-hint'"
             [value]="activeText()"
-            (input)="onTextInput($event)"
-          ></textarea>
+            (valueChange)="onTextChange($event)"
+          />
         </div>
 
         <div aria-live="polite">

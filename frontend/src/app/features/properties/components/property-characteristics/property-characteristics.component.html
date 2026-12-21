@@ -20,6 +20,7 @@
                 @if (item.pebRating; as rating) {
                   <app-peb-badge
                     [rating]="rating"
+                    [prefix]="item.pebPrefix ?? 'PEB'"
                     size="medium"
                   />
                 } @else if (item.valueKey) {

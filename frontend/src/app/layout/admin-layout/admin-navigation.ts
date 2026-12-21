@@ -73,6 +73,12 @@ export const ADMIN_NAVIGATION_SECTIONS: readonly ManagementSidebarSection[] = [
         iconSrc: `${ICONS}/nav-users.svg`,
       },
       {
+        id: 'all-listings',
+        labelKey: 'admin.navigation.allListings',
+        route: `${ADMIN_ROOT}/listings`,
+        iconSrc: `${ICONS}/building.svg`,
+      },
+      {
         id: 'reported-listings',
         labelKey: 'admin.navigation.reportedListings',
         route: `${ADMIN_ROOT}/reported-listings`,

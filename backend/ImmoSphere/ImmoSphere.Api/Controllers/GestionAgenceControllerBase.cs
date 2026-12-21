@@ -63,6 +63,7 @@ public abstract class GestionAgenceControllerBase : ControllerBase
         RegleProfilAgence.SiteWebInvalide => ApiErrorCodes.AgenceWebsiteInvalid,
         RegleProfilAgence.AnneeFondationInvalide => ApiErrorCodes.AgenceFoundedYearInvalid,
         RegleProfilAgence.ListeTropLongue => ApiErrorCodes.AgenceListTooLong,
+        RegleProfilAgence.TropDeServices => ApiErrorCodes.AgenceServicesLimitExceeded,
         RegleProfilAgence.LogoInvalide => ApiErrorCodes.AgenceLogoInvalid,
         RegleProfilAgence.LogoTropVolumineux => ApiErrorCodes.AgenceLogoTooLarge,
         _ => ApiErrorCodes.AgenceValueUnknown,

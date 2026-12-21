@@ -13,7 +13,7 @@ namespace ImmoSphere.Infrastructure.Repositories;
 /// les demandes traitées viennent de <c>decision_demande_pro</c>. Les trois sources sont réunies en SQL
 /// (UNION ALL) pour filtrer, trier et paginer côté base.
 /// </summary>
-public sealed partial class DemandesProRepository : IDemandesProRepository
+public sealed partial class DemandesProRepository : IDemandesProRepository, IAgencyRequestRepository
 {
     private const string StatutEnAttente = "EN_ATTENTE";
 

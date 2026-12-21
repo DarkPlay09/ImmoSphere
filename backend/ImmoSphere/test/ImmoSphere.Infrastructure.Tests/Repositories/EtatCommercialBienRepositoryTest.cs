@@ -31,8 +31,23 @@ public sealed class EtatCommercialBienRepositoryTest
             Id = 1,
             Libelle = "Vente"
         });
+        var draftWithPhotos = Listing(11, 7, StatutAnnonce.Brouillon);
+        draftWithPhotos.Images.Add(new ImageEntity
+        {
+            Id = 101,
+            Chemin = "/uploads/biens/11/facade.jpg",
+            Ordre = 2,
+            TexteAlternatif = "Façade"
+        });
+        draftWithPhotos.Images.Add(new ImageEntity
+        {
+            Id = 102,
+            Chemin = "/uploads/biens/11/salon.jpg",
+            Ordre = 1,
+            TexteAlternatif = "Salon"
+        });
         context.Biens.AddRange(
-            Listing(11, 7, StatutAnnonce.Brouillon),
+            draftWithPhotos,
             Listing(12, 7, StatutAnnonce.Publiee),
             Listing(13, 7, StatutAnnonce.Retiree),
             Listing(14, 7, StatutAnnonce.RetireeParModeration),
@@ -48,6 +63,10 @@ public sealed class EtatCommercialBienRepositoryTest
         CollectionAssert.AreEquivalent(
             new[] { 11, 12, 13, 14 },
             listings.Select(listing => listing.Id).ToArray());
+        Assert.AreEqual(
+            "/uploads/biens/11/salon.jpg",
+            listings.Single(listing => listing.Id == 11).ImagePrincipale);
+        Assert.IsNull(listings.Single(listing => listing.Id == 12).ImagePrincipale);
     }
 
     [TestMethod]

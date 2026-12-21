@@ -5,7 +5,10 @@
     [profileName]="userName()"
     [roleKey]="roleKey()"
     [menuExpanded]="sidebarOpen()"
+    [logoutPending]="logoutPending()"
+    [logoutFailed]="logoutFailed()"
     (menuToggleRequested)="toggleSidebar()"
+    (logoutRequested)="logout()"
   />
   <app-management-sidebar
     management-sidebar

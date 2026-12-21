@@ -11,6 +11,7 @@ interface SummaryFact {
   readonly labelKey: string;
   readonly icon?: string;
   readonly pebRating?: string;
+  readonly pebPrefix?: 'PEB' | 'EPC';
   readonly value?: string;
   readonly valueKey?: string;
   readonly valueParams?: Readonly<Record<string, string | number>>;
@@ -248,7 +249,8 @@ export class PropertySummaryComponent {
     return {
       labelKey: 'propertyDetail.summary.facts.peb',
       pebRating: peb,
-      ...(consumption > 0
+      pebPrefix: property.region === 'flanders' ? 'EPC' : 'PEB',
+      ...(typeof consumption === 'number' && consumption > 0
         ? {
             valueKey: 'propertyDetail.values.energyConsumption',
             valueParams: { value: consumption },

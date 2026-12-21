@@ -3,9 +3,14 @@ import { ChangeDetectionStrategy, Component, computed, input, output, signal } f
 import { TranslatePipe } from '@ngx-translate/core';
 
 import {
+  AppointmentStatusVisual,
+  getAppointmentStatusVisual,
+  resolveAppointmentVisualStatus,
+} from '../../../../shared/appointments/appointment-status-visual';
+import { AppointmentCalendarLegendComponent } from '../../../../shared/appointments/components/appointment-calendar-legend/appointment-calendar-legend.component';
+import {
   Appointment,
   getAppointmentDayKey,
-  getAppointmentStatus,
 } from '../../models/appointment.model';
 
 interface CalendarDay {
@@ -19,7 +24,7 @@ interface CalendarDay {
 @Component({
   selector: 'app-appointment-calendar',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, AppointmentCalendarLegendComponent],
   templateUrl: './appointment-calendar.component.html',
   styleUrl: './appointment-calendar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -137,7 +142,9 @@ export class AppointmentCalendarComponent {
     }).format(date);
   }
 
-  getStatus(appointment: Appointment) {
-    return getAppointmentStatus(appointment.statut);
+  getVisual(appointment: Appointment): AppointmentStatusVisual {
+    return getAppointmentStatusVisual(
+      resolveAppointmentVisualStatus(appointment.statut, Boolean(appointment.modificationEnAttente)),
+    );
   }
 }

@@ -13,5 +13,6 @@ public enum StatutModificationBrouillonBien
     TypeConfigurationIntrouvable,
     ProvinceIntrouvable,
     TypeChauffageIntrouvable,
-    AdressePublieeModifiee
+    AdressePublieeModifiee,
+    BienVendu
 }

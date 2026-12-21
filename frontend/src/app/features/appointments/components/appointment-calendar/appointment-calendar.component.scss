@@ -146,26 +146,21 @@
     min-width: 0;
     padding: 5px 6px;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
+    border: 1px solid transparent;
     border-radius: 4px;
-    background: #f1e8f4;
-    color: #521453;
     font-size: 10px;
     line-height: 16px;
-
-    &[data-status='confirmed'] {
-      background: #e5f5eb;
-      color: #21633f;
-    }
-
-    &[data-status='pending'] {
-      background: #eae5cc;
-      color: #716533;
-    }
 
     strong {
       flex-shrink: 0;
     }
+  }
+
+  &__event-symbol {
+    flex-shrink: 0;
+    font-weight: 700;
+    line-height: 1;
   }
 
   &__event-title {

@@ -42,4 +42,11 @@ export class PropertyCommercialStatusApiService {
       withCredentials: true,
     });
   }
+
+  deleteProperty(propertyId: number, draft: boolean) {
+    const suffix = draft ? '/brouillon' : '';
+    return this.http.delete<void>(`${this.baseUrl}/${propertyId}${suffix}`, {
+      withCredentials: true,
+    });
+  }
 }

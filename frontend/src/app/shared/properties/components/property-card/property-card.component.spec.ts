@@ -95,4 +95,31 @@ describe('PropertyCardComponent', () => {
 
     expect(navigate).toHaveBeenCalledWith(['/login']);
   });
+
+  it('affiche EPC sur une petite fiche située en Flandre', () => {
+    fixture.componentRef.setInput('property', {
+      ...property,
+      region: 'flanders',
+      peb: 'B',
+    });
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('.peb-badge')?.textContent)
+      .toContain('EPC B');
+  });
+
+  it('place le bouton favori en dehors du lien de navigation', () => {
+    fixture.componentRef.setInput('favoritesEnabled', true);
+    fixture.detectChanges();
+
+    const card: HTMLElement = fixture.nativeElement;
+
+    const link = card.querySelector('.property-card__link');
+    const favorite = card.querySelector('app-property-favorite-button');
+
+    expect(link).not.toBeNull();
+    expect(favorite).not.toBeNull();
+    expect(link?.contains(favorite)).toBe(false);
+    expect(link?.getAttribute('href')).toBe('/properties/1');
+  });
 });

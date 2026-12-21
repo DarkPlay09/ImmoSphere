@@ -67,31 +67,67 @@ public sealed class ModerationAnnoncesService : IModerationAnnoncesService
         CancellationToken cancellationToken = default)
     {
         var admin = await _accesService.ExigerAccesAsync(currentIdentityUserId, cancellationToken);
+        string motifValide = ValidationModerationAdmin.ValiderMotifObligatoire(
+            motif,
+            RegleModerationInvalide.MotifObligatoire);
+
+        var resultat = await ExecuterRetraitAsync(
+            admin.Id,
+            bienId,
+            motifValide,
+            traiterDejaRetireeCommeNotFound: false,
+            cancellationToken);
+
+        return resultat.Decision;
+    }
+
+    public async Task<ResultatRetraitAnnonceAdmin> RetirerAnnonceSansSignalementAsync(
+        string currentIdentityUserId,
+        int bienId,
+        string? motif,
+        CancellationToken cancellationToken = default)
+    {
+        var admin = await _accesService.ExigerAccesAsync(currentIdentityUserId, cancellationToken);
+        string motifValide = ValiderMotifFacultatif(motif);
+        return await ExecuterRetraitAsync(
+            admin.Id,
+            bienId,
+            motifValide,
+            traiterDejaRetireeCommeNotFound: true,
+            cancellationToken);
+    }
+
+    private async Task<ResultatRetraitAnnonceAdmin> ExecuterRetraitAsync(
+        int adminId,
+        int bienId,
+        string motifValide,
+        bool traiterDejaRetireeCommeNotFound,
+        CancellationToken cancellationToken)
+    {
         if (bienId <= 0)
         {
             throw new ModerationNotFoundException(RessourceModeration.Annonce, "Annonce introuvable.");
         }
 
-        string motifValide = ValidationModerationAdmin.ValiderMotifObligatoire(
-            motif,
-            RegleModerationInvalide.MotifObligatoire);
-
         var sortie = await _repository.RetirerAnnonceAsync(
             bienId,
-            admin.Id,
+            adminId,
             motifValide,
             _timeProvider.GetUtcNow(),
             cancellationToken);
 
-        switch (sortie.Resultat)
+        if (sortie.Resultat == ResultatRetraitAnnonce.AnnonceIntrouvable
+            || (sortie.Resultat == ResultatRetraitAnnonce.DejaRetiree && traiterDejaRetireeCommeNotFound))
         {
-            case ResultatRetraitAnnonce.AnnonceIntrouvable:
-                throw new ModerationNotFoundException(RessourceModeration.Annonce, "Annonce introuvable.");
-            case ResultatRetraitAnnonce.DejaRetiree:
-                throw new ModerationConflitException(
-                    ConflitModeration.AnnonceDejaRetiree,
-                    "Cette annonce a déjà été retirée par la modération.",
-                    sortie.Decision);
+            throw new ModerationNotFoundException(RessourceModeration.Annonce, "Annonce introuvable.");
+        }
+
+        if (sortie.Resultat == ResultatRetraitAnnonce.DejaRetiree)
+        {
+            throw new ModerationConflitException(
+                ConflitModeration.AnnonceDejaRetiree,
+                "Cette annonce a déjà été retirée par la modération.",
+                sortie.Decision);
         }
 
         if (!string.IsNullOrWhiteSpace(sortie.EmailAnnonceur))
@@ -103,7 +139,25 @@ public sealed class ModerationAnnoncesService : IModerationAnnoncesService
                 motifValide);
         }
 
-        return sortie.Decision!;
+        return new ResultatRetraitAnnonceAdmin(adminId, bienId, sortie.AgenceId, sortie.Decision!);
+    }
+
+    private static string ValiderMotifFacultatif(string? motif)
+    {
+        string nettoye = (motif ?? string.Empty).Trim();
+        if (nettoye.Length == 0)
+        {
+            return ReglesAnnoncesAdmin.MotifSuppressionDirecte;
+        }
+
+        if (nettoye.Length > ReglesModerationAdmin.LongueurMaxMotif)
+        {
+            throw new ModerationValidationException(
+                RegleModerationInvalide.TexteTropLong,
+                $"Le texte ne peut pas dépasser {ReglesModerationAdmin.LongueurMaxMotif} caractères.");
+        }
+
+        return nettoye;
     }
 
     private static StatutAnnonceModeration ParserStatut(string? raw) =>

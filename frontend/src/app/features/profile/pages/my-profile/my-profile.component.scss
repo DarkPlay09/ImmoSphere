@@ -106,6 +106,8 @@
   }
   &__actions {
     display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
     justify-content: flex-end;
   }
 
@@ -150,6 +152,8 @@
   }
 
   &__password-button {
+    box-sizing: border-box;
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;

@@ -38,13 +38,27 @@
 
         <app-agence-header class="agence-detail__header" [agence]="agence" [reviewSummary]="avisStore.summary()" />
 
-        <div class="agence-detail__columns">
-          <app-agence-about [agence]="agence" />
-          <app-agence-specs [specifications]="agence.specifications" />
-        </div>
+        @if (hasAbout() || hasSpecs()) {
+          <div class="agence-detail__columns" [class.agence-detail__columns--single]="!hasAbout() || !hasSpecs()">
+            @if (hasAbout()) {
+              <app-agence-about [agence]="agence" />
+            }
+            @if (hasSpecs()) {
+              <app-agence-specs [specifications]="agence.specifications" />
+            }
+          </div>
+        }
 
         @if (soldProperties().length > 0) {
           <app-agence-sold-properties class="agence-detail__sold" [properties]="soldProperties()" />
+        }
+
+        @if (availableProperties().length > 0) {
+          <app-agence-available-properties class="agence-detail__available" [properties]="availableProperties()" />
+        }
+
+        @if (teamMembers().length > 0) {
+          <app-agence-team class="agence-detail__team" [agencyName]="agence.name" [members]="teamMembers()" />
         }
 
         <app-agence-avis class="agence-detail__avis" />

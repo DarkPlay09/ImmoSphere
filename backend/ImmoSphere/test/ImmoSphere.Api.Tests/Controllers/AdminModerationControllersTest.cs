@@ -208,6 +208,8 @@ public sealed class AdminModerationControllersTest
             Error is not null ? throw Error : throw new NotImplementedException();
         public Task<DecisionModeration> RetirerAnnonceAsync(string id, int bid, string? m, CancellationToken ct = default) =>
             Error is not null ? throw Error : Task.FromResult(new DecisionModeration(m ?? "", NowUtc));
+        public Task<ResultatRetraitAnnonceAdmin> RetirerAnnonceSansSignalementAsync(string id, int bid, string? m, CancellationToken ct = default) =>
+            Error is not null ? throw Error : Task.FromResult(new ResultatRetraitAnnonceAdmin(1, bid, null, new DecisionModeration(m ?? "", NowUtc)));
     }
 
     private sealed class StubReviewsService : IModerationAvisService

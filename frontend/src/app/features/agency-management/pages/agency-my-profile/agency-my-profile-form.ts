@@ -20,6 +20,8 @@ export interface PersonalValue {
   givenName: string;
   name: string;
   phoneNumber: string;
+  enterpriseNumber: string;
+  approvalNumber: string;
   language: LanguageCode;
 }
 
@@ -41,13 +43,31 @@ export const EMPTY_PASSWORD: PasswordValue = {
   confirmation: '',
 };
 
+function nonBlankValidator(control: AbstractControl): ValidationErrors | null {
+  const value = String(control.value ?? '');
+  return value.trim().length > 0 ? null : { required: true };
+}
+
 export function createPersonalForm(): PersonalForm {
   return new FormGroup({
-    givenName: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    name: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+    givenName: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, nonBlankValidator],
+    }),
+    name: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, nonBlankValidator],
+    }),
     phoneNumber: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.pattern(PHONE_NUMBER_PATTERN)],
+      validators: [Validators.required, nonBlankValidator, Validators.pattern(PHONE_NUMBER_PATTERN)],
+    }),
+    enterpriseNumber: new FormControl('', {
+      nonNullable: true,
+    }),
+    approvalNumber: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, nonBlankValidator],
     }),
     language: new FormControl<LanguageCode>('fr', {
       nonNullable: true,
@@ -76,13 +96,15 @@ export function personalValueOf(
     givenName: member.givenName,
     name: member.name,
     phoneNumber: member.phoneNumber ?? '',
+    enterpriseNumber: member.enterpriseNumber ?? '',
+    approvalNumber: member.approvalNumber ?? '',
     language,
   };
 }
 
 /** Coordonnées comparées après nettoyage des espaces : retaper la même valeur n'est pas une modification. */
 export function sameIdentity(a: PersonalValue, b: PersonalValue): boolean {
-  return (['givenName', 'name', 'phoneNumber'] as const).every(
+  return (['givenName', 'name', 'phoneNumber', 'enterpriseNumber', 'approvalNumber'] as const).every(
     (key) => a[key].trim() === b[key].trim(),
   );
 }
@@ -101,6 +123,8 @@ export function trimPersonalValue(value: PersonalValue): PersonalValue {
     givenName: value.givenName.trim(),
     name: value.name.trim(),
     phoneNumber: value.phoneNumber.trim(),
+    enterpriseNumber: value.enterpriseNumber.trim(),
+    approvalNumber: value.approvalNumber.trim(),
   };
 }
 
@@ -111,6 +135,8 @@ export function personalRequest(value: PersonalValue, email: string): UpdateProf
     name: value.name,
     email,
     phoneNumber: value.phoneNumber || null,
+    enterpriseNumber: value.enterpriseNumber || null,
+    approvalNumber: value.approvalNumber || null,
   };
 }
 

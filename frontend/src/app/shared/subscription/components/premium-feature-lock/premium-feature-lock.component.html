@@ -1,0 +1,42 @@
+<span class="premium-lock" (focusout)="onHostFocusOut($event)">
+  <button
+    #triggerButton
+    type="button"
+    class="premium-lock__trigger"
+    [class.premium-lock__trigger--inline]="variant() === 'inline'"
+    [attr.aria-label]="ariaLabelKey() | translate"
+    [attr.aria-expanded]="open()"
+    [attr.aria-describedby]="descriptionId"
+    (pointerdown)="onPointerDown()"
+    (focus)="onTriggerFocus()"
+    (click)="onTriggerClick()"
+  >
+    <span class="material-symbols-outlined premium-lock__icon" aria-hidden="true">lock</span>
+  </button>
+
+  <div
+    class="premium-lock__popover"
+    [class.premium-lock__popover--start]="align() === 'start'"
+    [hidden]="!open()"
+    role="region"
+    [attr.aria-label]="'subscriptionLock.popoverLabel' | translate"
+  >
+    <p [id]="descriptionId" class="premium-lock__text">
+      {{ 'subscriptionLock.explanation' | translate }}
+    </p>
+
+    @if (isAgent()) {
+      <p class="premium-lock__agent-note">
+        {{ 'subscriptionLock.askManager' | translate }}
+      </p>
+    } @else if (useActionEvent()) {
+      <button type="button" class="premium-lock__cta" (click)="onDiscoverClick()">
+        {{ 'subscriptionLock.discoverPremium' | translate }}
+      </button>
+    } @else if (subscriptionRoute(); as route) {
+      <a class="premium-lock__cta" [routerLink]="route" (click)="open.set(false)">
+        {{ 'subscriptionLock.discoverPremium' | translate }}
+      </a>
+    }
+  </div>
+</span>

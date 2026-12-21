@@ -46,12 +46,15 @@ public sealed class BienRechercheResume
 
     public string? Peb { get; init; }
 
+    public decimal? ConsommationEnergie { get; init; }
+
     
     // ========================================
     // CARACTERISTIQUES
     // ========================================
 
     public decimal? SurfaceHabitable { get; init; }
+    public decimal? SurfaceTerrain { get; init; }
 
     public int? NombreChambres { get; init; }
 

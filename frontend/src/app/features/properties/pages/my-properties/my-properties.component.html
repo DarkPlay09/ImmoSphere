@@ -3,6 +3,11 @@
     titleKey="myProperties.title"
     descriptionKey="myProperties.subtitle"
   />
+  <div role="status">
+    @if (deletedMessage(); as message) {
+      <app-alert [titleKey]="message" tone="success" />
+    }
+  </div>
   @if (loading()) {
     <div class="my-properties__empty" role="status">
       {{ 'propertyCommercialStatus.loading' | translate }}
@@ -73,80 +78,144 @@
     </div>
     <div class="my-properties__list">
       @for (property of filteredProperties(); track property.id) {
-        <article class="my-properties__card">
-          <div class="my-properties__identity">
+        @let published = property.statutPublication === 'Publiee';
+        @let draft = property.statutPublication === 'Brouillon';
+        @let title = property.titre.trim() || ((draft ? 'propertyDeletion.draft.untitled' : 'propertyDeletion.listing.untitled') | translate);
+        @let description = statusDescriptionKey(property.etatCommercial);
+        <article class="my-properties__card" [class.my-properties__card--published]="published">
+          <ng-template #identity>
             <div class="my-properties__icon">
-              <span class="material-symbols-outlined" aria-hidden="true">home</span>
+              @if (imageUrl(property); as image) {
+                @if (!failedImageIds().has(property.id)) {
+                  <img [src]="image" alt="" loading="lazy" (error)="markImageAsFailed(property.id)" />
+                } @else {
+                  <span class="material-symbols-outlined" aria-hidden="true">home</span>
+                }
+              } @else {
+                <span class="material-symbols-outlined" aria-hidden="true">home</span>
+              }
             </div>
             <div class="my-properties__information">
-              <app-status-badge
-                [labelKey]="publicationLabelKey(property)"
-                [tone]="property.statutPublication === 'Publiee' ? 'success' : 'neutral'"
-              />
-              <h3>{{ property.titre }}</h3>
-              <span>{{ property.localite }}</span>
+              <div class="my-properties__metadata">
+                <app-status-badge
+                  [labelKey]="publicationLabelKey(property)"
+                  [tone]="published ? 'success' : 'neutral'"
+                />
+                @if (property.localite) {
+                  <span>{{ property.localite }}</span>
+                }
+                @if (published) {
+                  <app-status-badge
+                    class="my-properties__mobile-badge"
+                    [labelKey]="getStatusLabelKey(property.etatCommercial)"
+                    [tone]="getStatusTone(property.etatCommercial)"
+                  />
+                }
+              </div>
+              <h3 [attr.title]="title">{{ title }}</h3>
               @if (property.prix !== null) {
-                <strong>
-                  {{ property.prix | currency: 'EUR' : 'symbol' : '1.0-2' }}
-                </strong>
+                <strong>{{ property.prix | currency: 'EUR' : 'symbol' : '1.0-2' }}</strong>
+              } @else if (draft) {
+                <small>{{ 'myProperties.unpublished' | translate }}</small>
               }
             </div>
-          </div>
-          <div class="my-properties__commercial">
-            @if (property.statutPublication === 'Publiee') {
-              <span>{{ 'myProperties.commercialStatus' | translate }}</span>
-              <app-status-badge
-                [labelKey]="getStatusLabelKey(property.etatCommercial)"
-                [tone]="getStatusTone(property.etatCommercial)"
-                size="md"
-              />
-              @if (property.etatCommercial === 'Sous option' && property.dateFinOption) {
-                <small>
-                  {{ 'propertyCommercialStatus.selection.optionEndDate' | translate }}
-                  : {{ property.dateFinOption }}
-                </small>
-              }
-            }
-          </div>
-          <div class="my-properties__actions">
-            @if (property.statutPublication === 'Publiee') {
-              <app-action-button
-                labelKey="propertyCommercialStatus.title"
-                variant="secondary"
-                size="sm"
-                [fullWidth]="true"
-                (actionRequested)="openCommercialStatus(property.id)"
-              />
-            }
+          </ng-template>
+
+          @if (published) {
+            <a
+              class="my-properties__identity my-properties__identity--link"
+              [routerLink]="['/properties', property.id]"
+              [attr.aria-label]="('myProperties.viewProperty' | translate) + ' — ' + title"
+            >
+              <ng-container [ngTemplateOutlet]="identity" />
+              <span class="material-symbols-outlined my-properties__chevron" aria-hidden="true">chevron_right</span>
+            </a>
+          } @else {
+            <div class="my-properties__identity">
+              <ng-container [ngTemplateOutlet]="identity" />
+            </div>
+          }
+
+          <div
+            class="my-properties__actions"
+            (keydown.escape)="closeActions($event, property.id, moreActions)"
+          >
             <a
               class="my-properties__edit-link"
+              [class.my-properties__edit-link--primary]="published || draft"
               [routerLink]="['/publier-un-bien']"
               [queryParams]="{ draftId: property.id }"
             >
               <span class="material-symbols-outlined" aria-hidden="true">edit</span>
-              {{ 'myProperties.editProperty' | translate }}
+              {{ (draft ? 'myProperties.resumeDraft' : 'myProperties.editProperty') | translate }}
             </a>
-            @if (property.statutPublication === 'Publiee') {
-              <a class="my-properties__link" [routerLink]="['/properties', property.id]">
-                {{ 'myProperties.viewProperty' | translate }}
-                <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
-              </a>
-            }
-            @if (
-              property.statutPublication === 'Brouillon'
-              || property.statutPublication === 'Publiee'
-              || property.statutPublication === 'Retiree'
-              ) {
-              <a
-                class="my-properties__availability-link"
-                [routerLink]="['/account/properties', property.id, 'disponibilites']"
-              >
-    <span class="material-symbols-outlined" aria-hidden="true">
-      calendar_month
-    </span>
-                {{ 'propertyAvailability.manage' | translate }}
-              </a>
-            }
+            <button
+              #moreActions
+              type="button"
+              class="my-properties__more"
+              [attr.aria-expanded]="expandedActionsId() === property.id"
+              [attr.aria-controls]="'property-actions-' + property.id"
+              (click)="toggleActions(property.id)"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">more_horiz</span>
+              {{ 'myProperties.moreActions' | translate }}
+            </button>
+            <div
+              class="my-properties__secondary"
+              [class.my-properties__secondary--open]="expandedActionsId() === property.id"
+              [id]="'property-actions-' + property.id"
+            >
+              @if (published) {
+                <div class="my-properties__commercial">
+                  <span class="my-properties__commercial-label">{{ 'myProperties.commercialStatus' | translate }}</span>
+                  <button
+                    class="my-properties__commercial-button"
+                    type="button"
+                    [attr.data-tone]="getStatusTone(property.etatCommercial)"
+                    [attr.aria-label]="('myProperties.commercialStatus' | translate) + ' — ' + (getStatusLabelKey(property.etatCommercial) | translate)"
+                    [attr.aria-describedby]="description ? 'property-state-' + property.id : null"
+                    (click)="openCommercialStatus(property.id)"
+                  >
+                    <span class="material-symbols-outlined my-properties__tag" aria-hidden="true">sell</span>
+                    <span class="my-properties__mobile-label">{{ 'myProperties.commercialStatus' | translate }} · </span>
+                    <span class="my-properties__state-dot" aria-hidden="true"></span>
+                    {{ getStatusLabelKey(property.etatCommercial) | translate }}
+                    <span class="material-symbols-outlined my-properties__chevron" aria-hidden="true">expand_more</span>
+                  </button>
+                  @if (description) {
+                    <span class="my-properties__state-tooltip" [id]="'property-state-' + property.id" role="tooltip">
+                      {{ description | translate }}
+                      @if (property.etatCommercial === 'Sous option' && property.dateFinOption) {
+                        <br />
+                        {{ 'propertyCommercialStatus.selection.optionEndDate' | translate }} · {{ property.dateFinOption }}
+                      }
+                    </span>
+                  }
+                </div>
+              }
+              @if (published || draft || property.statutPublication === 'Retiree') {
+                <a
+                  class="my-properties__availability-link"
+                  [routerLink]="['/account/properties', property.id, 'disponibilites']"
+                  [attr.title]="'propertyAvailability.manage' | translate"
+                  [attr.aria-label]="'propertyAvailability.manage' | translate"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
+                  <span class="my-properties__desktop-label">{{ 'myProperties.availability' | translate }}</span>
+                  <span class="my-properties__mobile-label">{{ 'propertyAvailability.manage' | translate }}</span>
+                </a>
+              }
+              <app-property-delete
+                class="my-properties__delete"
+                [expandCompactOnMobile]="published"
+                [propertyId]="property.id"
+                [title]="property.titre"
+                [locality]="property.localite"
+                [draft]="draft"
+                [compact]="true"
+                (deleted)="onPropertyDeleted(property)"
+              />
+            </div>
           </div>
         </article>
       } @empty {

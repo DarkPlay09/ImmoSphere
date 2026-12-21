@@ -59,7 +59,7 @@ public class FavoriRepository : IFavoriRepository
                     && f.BienId == bienId,
                 cancellationToken);
     }
-
+    
     public async Task AddAsync(
         int utilisateurId,
         int bienId,
@@ -67,8 +67,16 @@ public class FavoriRepository : IFavoriRepository
     {
         await _context.Database.ExecuteSqlInterpolatedAsync(
             $"""
-             INSERT INTO favori (id_utilisateur, id_bien)
-             VALUES ({utilisateurId}, {bienId})
+             INSERT INTO favori (
+                 id_utilisateur,
+                 id_bien,
+                 date_ajout_utc
+             )
+             VALUES (
+                 {utilisateurId},
+                 {bienId},
+                 statement_timestamp()
+             )
              ON CONFLICT (id_utilisateur, id_bien)
              DO NOTHING
              """,

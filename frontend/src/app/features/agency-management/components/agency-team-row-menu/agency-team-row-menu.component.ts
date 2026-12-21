@@ -43,8 +43,11 @@ export class AgencyTeamRowMenuComponent {
   readonly removable = input(true);
   /** Faux pour un agent déjà gestionnaire. */
   readonly promotable = input(true);
+  /** Vrai uniquement pour un autre gestionnaire de la même agence (N4 / D1). */
+  readonly demotable = input(false);
   readonly removeRequested = output<void>();
   readonly promoteRequested = output<void>();
+  readonly demoteRequested = output<void>();
 
   readonly open = signal(false);
   /** Position fixe sous le bouton : le tableau défile horizontalement et rognerait un menu absolu. */
@@ -82,6 +85,14 @@ export class AgencyTeamRowMenuComponent {
     }
     this.close(true);
     this.promoteRequested.emit();
+  }
+
+  demote(): void {
+    if (!this.demotable()) {
+      return;
+    }
+    this.close(true);
+    this.demoteRequested.emit();
   }
 
   onMenuKeydown(event: KeyboardEvent): void {

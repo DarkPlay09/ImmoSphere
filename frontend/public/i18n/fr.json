@@ -1,4 +1,52 @@
 {
+  "agencyRequest": {
+    "title": "Demander la création d’une agence",
+    "intro": "Tous les champs sont obligatoires. L’accusé de réception sera envoyé à",
+    "agency": "Agence immobilière",
+    "name": "Nom de l’agence",
+    "bce": "Numéro d’entreprise (BCE)",
+    "email": "E-mail de l’agence",
+    "phone": "Téléphone de l’agence",
+    "address": "Adresse du siège",
+    "street": "Rue",
+    "number": "Numéro et boîte",
+    "postalCode": "Code postal",
+    "city": "Localité",
+    "proofs": "Justificatifs",
+    "hint": "Joignez un justificatif de l’activité de l’agence, par exemple un extrait BCE. De 1 à 3 fichiers PDF, JPG ou PNG, 5 Mo maximum par fichier.",
+    "add": "Ajouter un justificatif",
+    "remove": "Retirer",
+    "replace": "Remplacer",
+    "accept": "J’accepte les",
+    "terms": "conditions d’utilisation",
+    "submit": "Envoyer la demande",
+    "cancel": "Annuler",
+    "leave": "Quitter le formulaire ? Les informations saisies et les fichiers joints seront perdus.",
+    "required": "Ce champ est obligatoire.",
+    "long": "La valeur saisie est trop longue.",
+    "invalidbce": "Vérifiez les 10 chiffres du numéro BCE.",
+    "invalidphone": "Indiquez un téléphone de 8 à 15 chiffres.",
+    "invalidemail": "Saisissez une adresse e-mail valide.",
+    "invalidpostalCode": "Indiquez un code postal belge à 4 chiffres.",
+    "invalidFile": "Fichier refusé. Maximum 3 fichiers PDF, JPG ou PNG valides de 5 Mo chacun.",
+    "missing": "Ajoutez au moins un justificatif.",
+    "check": "Éléments à vérifier",
+    "duplicate": "Ce numéro BCE est déjà lié à une agence ou à une demande en cours. Contactez le support.",
+    "restricted": "La création d’une agence est réservée aux agents immobiliers.",
+    "failed": "Une erreur est survenue. Veuillez réessayer.",
+    "retry": "Réessayer",
+    "member": "Vous êtes déjà rattaché à l’agence",
+    "pending": "En attente d’examen",
+    "success": "Demande enregistrée",
+    "mailFailed": "L’accusé de réception n’a pas pu être envoyé. Conservez votre référence.",
+    "sent": "Accusé de réception envoyé à",
+    "back": "Retour au profil",
+    "loading": "Vérification de votre profil…",
+    "invalidname": "Ce champ est obligatoire.",
+    "invalidstreet": "Ce champ est obligatoire.",
+    "invalidcity": "Ce champ est obligatoire.",
+    "invalidnumber": "Ce champ est obligatoire."
+  },
   "navbar": {
     "account": "Mon compte",
     "mySpace": "Mon espace",
@@ -27,9 +75,27 @@
     "loggingOut": "Déconnexion...",
     "logoutError": "Impossible de se déconnecter. Réessayez.",
     "openMenu": "Ouvrir le menu de navigation",
-    "closeMenu": "Fermer le menu de navigation"
+    "closeMenu": "Fermer le menu de navigation",
+    "userMenu": {
+      "openLabel": "Ouvrir le menu utilisateur",
+      "menuLabel": "Menu utilisateur",
+      "profile": "Mon profil",
+      "personalSpace": "Mon espace personnel",
+      "professionalSpace": "Mon espace professionnel",
+      "currentSpace": "Actuel"
+    }
   },
   "publishProperty": {
+    "exit": {
+      "title": "Quitter la publication ?",
+      "description": "Si tu quittes sans enregistrer, tes modifications locales seront supprimées.",
+      "stay": "Rester",
+      "discard": "Quitter sans enregistrer",
+      "save": "Enregistrer et quitter",
+      "titleLabel": "Titre du brouillon",
+      "titlePlaceholder": "Donne un titre à ton annonce",
+      "error": "L’enregistrement a échoué. Vérifie les informations ou réessaie."
+    },
     "photoEditor": {
       "title": "ImmoSphere Studio",
       "comparison": "Comparaison avant validation",
@@ -85,11 +151,7 @@
         "contemporain": "Contemporain"
       },
       "lockedLabel": "Retouche photo IA réservée à l’abonnement Premium",
-      "premiumRequired": "Un abonnement Premium actif est requis pour utiliser la retouche photo par IA.",
-      "premiumLockedTitle": "Fonctionnalité réservée à l’abonnement Premium",
-      "premiumLockedManager": "Passez à la formule Premium (10 € / mois) pour modifier les photos par IA et publier des annonces illimitées.",
-      "premiumLockedAgent": "La retouche photo par IA est réservée aux agences abonnées à Premium. Contactez le gestionnaire de votre agence.",
-      "premiumLockedOwner": "Passez à la formule Premium (10 € / mois) pour modifier vos photos par IA et publier des annonces illimitées."
+      "premiumRequired": "Un abonnement Premium actif est requis pour utiliser la retouche photo par IA."
     },
     "progress": {
       "label": "Étapes de publication",
@@ -166,11 +228,13 @@
     "actions": {
       "cancel": "Annuler",
       "save": "Enregistrer le brouillon",
+      "savePublished": "Enregistrer",
       "saving": "Enregistrement...",
       "continue": "Continuer vers la localisation",
       "retry": "Réessayer"
     },
     "states": {
+      "changesSaved": "Toutes les modifications ont été enregistrées.",
       "loading": "Chargement des types de biens...",
       "loadError": "Impossible de charger les choix disponibles.",
       "saved": "Votre brouillon a bien été enregistré.",
@@ -180,10 +244,11 @@
       "addressConfirmation": {
         "enregistree": "Adresse confirmée et enregistrée",
         "saveError": "Le brouillon est enregistré. L’adresse confirmée n’a pas pu être enregistrée. Réessayez.",
-        "verify": "Vérifier l’adresse",
+        "showSuggestions": "Voir les adresses suggérées",
+        "boxNumber": "Boîte {{number}}",
         "verification": "Vérification en cours…",
         "confirmee": "Adresse vérifiée",
-        "ambigue": "Plusieurs adresses correspondent. Choisissez la bonne.",
+        "ambigue": "Plusieurs adresses correspondent à votre saisie.",
         "choices": "Adresses correspondantes",
         "introuvable": "Adresse introuvable. Vérifiez la rue, le numéro et le code postal.",
         "coordonneesIndisponibles": "Les coordonnées de cette adresse sont indisponibles. Vérifiez la saisie ou réessayez plus tard.",
@@ -298,16 +363,36 @@
       "peb": {
         "title": "Performance énergétique (PEB)",
         "subtitle": "Certificat PEB / EPC officiel délivré par un certificateur agréé",
-        "region": "Région Wallonne",
+        "regions": {
+          "wallonia": "Région wallonne",
+          "brussels": "Région de Bruxelles-Capitale",
+          "flanders": "Région flamande"
+        },
+        "addressRequired": "Renseignez d’abord l’adresse du bien pour afficher l’échelle énergétique applicable.",
         "class": "Classe énergétique officielle",
-        "selected": "Label sélectionné",
+        "selected": "Label calculé automatiquement",
         "consumption": "Consommation d'énergie primaire",
         "number": "Numéro unique de certificat PEB",
         "file": "Joindre le certificat",
         "filePlaceholder": "Sélectionner un certificat PDF",
         "fileHint": "Fichier PDF de 10 Mo maximum",
-        "legalTitle": "Rappel légal :",
-        "legalText": "Renseignez les informations figurant sur votre certificat énergétique. L'indice énergétique et le code unique sont requis lors de la publication."
+        "legalTitle": "Publication :",
+        "legalText": "Si vous renseignez une consommation, un numéro de certificat ou un fichier PEB, indiquez aussi le type de chauffage pour publier l’annonce."
+      },
+      "documents": {
+        "title": "Documents additionnels",
+        "subtitle": "Ajoutez des plans, certificats ou autres documents utiles à votre annonce.",
+        "add": "Sélectionner des documents PDF",
+        "uploading": "Ajout en cours...",
+        "hint": "Jusqu’à 20 fichiers PDF de 10 Mo maximum chacun",
+        "delete": "Supprimer {{name}}",
+        "errors": {
+          "limit": "Vous pouvez ajouter au maximum 20 documents additionnels.",
+          "format": "Les documents additionnels doivent être des fichiers PDF.",
+          "size": "Chaque document additionnel ne peut pas dépasser 10 Mo.",
+          "upload": "Impossible d’ajouter ces documents. Réessayez.",
+          "delete": "Impossible de supprimer ce document. Réessayez."
+        }
       },
       "actions": {
         "back": "Retour à la localisation",
@@ -317,6 +402,7 @@
         "positiveSurface": "Saisissez une surface supérieure à zéro.",
         "year": "Saisissez une année de construction valide.",
         "consumption": "Saisissez une consommation énergétique valide.",
+        "heatingRequired": "Le type de chauffage est obligatoire lorsqu’un PEB est renseigné.",
         "pebFormat": "Le certificat PEB doit être un fichier PDF.",
         "pebSize": "Le certificat PEB ne peut pas dépasser 10 Mo.",
         "negativeSurface": "La surface ne peut pas être négative.",
@@ -340,12 +426,12 @@
       "optional": "Facultatif",
       "information": {
         "title": "Informations de présentation",
-        "adTitle": "Titre de l'annonce *",
+        "adTitle": "Titre de l'annonce",
         "adTitlePlaceholder": "Ex. Maison familiale lumineuse avec jardin à Liège",
         "adTitleHint": "Choisissez un titre clair qui présente les principaux atouts de votre bien."
       },
       "description": {
-        "title": "Description du bien *",
+        "title": "Description du bien",
         "placeholder": "Décrivez les espaces, les équipements et les particularités de votre bien...",
         "tipTitle": "Conseil de rédaction :",
         "tip": "Décrivez les espaces, les équipements et les particularités de votre propriété (orientation, rénovations récentes, rangements)."
@@ -362,11 +448,13 @@
         "main": "Photo principale",
         "setMain": "Définir comme principale",
         "photo": "Photo du bien",
+        "rename": "Renommer la photo",
         "delete": "Supprimer la photo"
       },
       "tour": {
         "title": "Visite virtuelle 360°",
         "exclusive": "Exclusivité ImmoSphere",
+        "exclusiveTooltip": "Cette fonctionnalité gratuite est intégrée directement à ImmoSphere : aucun site externe ni lien supplémentaire n’est nécessaire.",
         "subtitle": "Permettez aux visiteurs de découvrir votre bien à distance grâce à des vues panoramiques interactives, pièce par pièce.",
         "interactive": "360° interactif",
         "benefitExplore": "Explorer les pièces à 360° en immersion totale",
@@ -383,7 +471,7 @@
       },
       "errors": {
         "required": "Ce champ est obligatoire.",
-        "description": "La description doit contenir au moins 20 caractères.",
+        "description": "La description ne peut pas dépasser 5 000 caractères.",
         "photoLimit": "Vous pouvez ajouter au maximum 20 photos hors IA.",
         "photoFormat": "Les photos doivent être au format JPG, PNG ou WebP.",
         "photoSize": "Chaque photo doit peser au maximum 10 Mo.",
@@ -405,7 +493,7 @@
       "required": "Requis",
       "price": {
         "title": "Prix du bien",
-        "label": "Prix demandé *",
+        "label": "Prix demandé",
         "hint": "Indiquez le montant net vendeur ou hors frais notariaux d'acquisition.",
         "error": "Saisissez un prix supérieur à zéro."
       },
@@ -416,7 +504,7 @@
         "email": "Adresse e-mail",
         "phone": "Numéro de téléphone",
         "phonePlaceholder": "+32 470 12 34 56",
-        "phoneRequired": "Le numéro de téléphone est requis pour publier.",
+        "contactRequired": "Renseignez une adresse e-mail ou un numéro de téléphone pour publier.",
         "phoneInvalid": "Saisissez un numéro de téléphone valide.",
         "notProvided": "Non renseigné",
         "notice": "Votre numéro n'est jamais affiché publiquement. Les demandes sont transmises via la plateforme."
@@ -429,7 +517,7 @@
           "typeBien": "Type de bien",
           "typeTransaction": "Type de transaction",
           "titre": "Titre de l'annonce",
-          "description": "Description du bien",
+          "description": "Description du bien (20 caractères minimum)",
           "adresse": {
             "rue": "Rue",
             "numero": "Numéro de l'adresse",
@@ -438,9 +526,11 @@
           },
           "prix": "Prix demandé",
           "surface": "Surface habitable ou surface du terrain",
+          "typeChauffage": "Type de chauffage (requis lorsqu’un PEB est renseigné)",
           "contact": {
             "email": "Adresse e-mail du contact",
-            "telephone": "Numéro de téléphone du contact"
+            "telephone": "Numéro de téléphone du contact",
+            "moyen": "Adresse e-mail ou numéro de téléphone du contact"
           },
           "photos": "Au moins une photo"
         }
@@ -537,6 +627,9 @@
     },
     "register": {
       "bceNumber": "Numéro BCE",
+      "phoneNumber": "Téléphone professionnel",
+      "enterpriseNumber": "Numéro d'entreprise",
+      "approvalNumber": "Numéro d'agrément",
       "title": "Créez votre compte",
       "subtitle": "Rejoignez ImmoSphere et centralisez votre parcours immobilier en quelques clics.",
       "accountType": "Vous êtes…",
@@ -582,7 +675,15 @@
         "password": "Le mot de passe ne respecte pas tous les critères.",
         "mismatch": "Les mots de passe ne correspondent pas.",
         "conditions": "Vous devez accepter les conditions pour continuer.",
-        "server": "Une erreur est survenue lors de l'inscription. Veuillez réessayer."
+        "server": "Une erreur est survenue lors de l'inscription. Veuillez réessayer.",
+        "AGENT_GIVEN_NAME_REQUIRED": "Le prénom est obligatoire.",
+        "AGENT_NAME_REQUIRED": "Le nom est obligatoire.",
+        "AGENT_EMAIL_REQUIRED": "L'adresse e-mail est obligatoire.",
+        "AGENT_EMAIL_INVALID": "L'adresse e-mail est invalide.",
+        "AGENT_PHONE_REQUIRED": "Le numéro de téléphone est obligatoire.",
+        "AGENT_PHONE_INVALID": "Veuillez saisir un numéro de téléphone valide.",
+        "AGENT_ENTERPRISE_NUMBER_REQUIRED": "Le numéro d'entreprise est obligatoire.",
+        "AGENT_APPROVAL_NUMBER_REQUIRED": "Le numéro d'agrément est obligatoire."
       }
     },
     "forgotPassword": {
@@ -733,6 +834,7 @@
       "federia": "Membre Federia",
       "bce": "BCE : {{bce}}",
       "foundedIn": "Fondée en {{year}}",
+      "email": "E-mail professionnel",
       "country": "Belgique",
       "contactAgency": "Contacter l’agence",
       "address": "Siège & accueil",
@@ -747,14 +849,14 @@
       },
       "website": "Site officiel & réseau",
       "websiteAria": "{{site}} (s’ouvre dans un nouvel onglet)",
-      "aboutEyebrow": "Présentation du cabinet",
+      "aboutEyebrow": "Présentation de l’agence",
       "aboutTitle": "À propos de {{name}}",
-      "specsTitle": "Spécifications de l’agence",
+      "specsTitle": "Services de l’agence",
       "specs": {
-        "zone": "Zone d’activité prioritaire",
-        "propertyTypes": "Typologies de biens gérées",
-        "transactionPoles": "Pôles de transaction",
-        "languages": "Langues véhiculées"
+        "zone": "Zone d’activité",
+        "propertyTypes": "Types de biens",
+        "transactionPoles": "Types de transactions proposées",
+        "languages": "Langues parlées"
       },
       "nativeLanguage": "{{language}} (maternelle)",
       "soldProperties": {
@@ -775,7 +877,70 @@
         "title": "Agence introuvable",
         "text": "Cette agence n’existe pas ou n’est plus référencée sur ImmoSphere.",
         "back": "Retour à la liste des agences"
-      }
+      },
+      "propertyTypeValues": {
+        "APPARTEMENTS": "Appartements",
+        "MAISONS_DE_MAITRE": "Maisons de maître",
+        "IMMEUBLES_DE_RAPPORT": "Immeubles de rapport",
+        "PROJETS_NEUFS": "Projets neufs",
+        "PARKINGS": "Parkings et garages",
+        "COMMERCES": "Commerces"
+      },
+      "serviceValues": {
+        "VENTE": "Vente",
+        "LOCATION": "Location",
+        "ESTIMATION": "Estimation",
+        "VISITES_VIRTUELLES": "Visites virtuelles 360°",
+        "ACCOMPAGNEMENT_NOTARIAL": "Accompagnement notarial",
+        "GESTION_LOCATIVE": "Gestion locative",
+        "SYNDIC": "Syndic de copropriété",
+        "COURTAGE_CREDIT": "Courtage en crédit",
+        "HOME_STAGING": "Home staging",
+        "PHOTOS_PRO": "Photos professionnelles",
+        "CERTIFICAT_PEB": "Certificat PEB",
+        "CONSEIL_INVESTISSEMENT": "Conseil en investissement",
+        "VIAGER": "Vente en viager",
+        "ETAT_DES_LIEUX": "État des lieux",
+        "PROMOTION_NEUVE": "Promotion et projets neufs"
+      },
+      "languages": {
+        "fr": "Français",
+        "nl": "Néerlandais",
+        "de": "Allemand",
+        "en": "Anglais",
+        "es": "Espagnol",
+        "it": "Italien"
+      },
+      "tagValues": {
+        "PROXIMITE_TRANSPORTS": "Proximité des transports",
+        "ISOLATION_RENFORCEE": "Isolation renforcée",
+        "ESPACE_EXTERIEUR": "Espace extérieur",
+        "MAISONS": "Maisons",
+        "MAISONS_4_FACADES": "Maisons 4 façades",
+        "TERRAINS": "Terrains",
+        "VILLAS": "Villas",
+        "STUDIOS": "Studios",
+        "INVESTISSEMENT": "Investissement",
+        "GESTION_LOCATIVE": "Gestion locative",
+        "RESIDENTIEL": "Résidentiel",
+        "NEUF": "Neuf",
+        "BIENS_EXCEPTION": "Biens d’exception"
+      },
+      "availableProperties": {
+        "eyebrow": "Portefeuille actuel",
+        "title": "Biens en vente",
+        "subtitle": "Annonces publiées actuellement proposées par l’agence.",
+        "forSaleBadge": "À vendre",
+        "forRentBadge": "À louer",
+        "perMonth": "/ mois"
+      },
+      "team": {
+        "eyebrow": "Interlocuteurs dédiés",
+        "title": "L’équipe {{name}}",
+        "subtitle": "Les conseillers immobiliers actifs au sein de cette agence.",
+        "callAria": "Appeler {{name}} au {{phone}}"
+      },
+      "videoTitle": "Vidéo de présentation de l’agence"
     }
   },
   "home": {
@@ -896,6 +1061,14 @@
     }
   },
   "propertyDetail": {
+    "similar": {
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {{page}}",
+      "fallbackTitle": "Autres biens",
+      "title": "Biens similaires",
+      "bedrooms": "{{count}} ch."
+    },
     "page": {
       "loadingTitle": "Chargement du bien",
       "loadingText": "Les informations de l’annonce arrivent dans un instant.",
@@ -957,6 +1130,7 @@
       "title": "Visite immersive 360°",
       "description": "Explorez les volumes et l’agencement depuis chez vous.",
       "roomsTitle": "Pièces du bien",
+      "renameRoom": "Renommer cette pièce",
       "loadingView": "Chargement de la pièce...",
       "enableGyroscope": "Activer le mouvement du téléphone",
       "disableGyroscope": "Désactiver le mouvement du téléphone",
@@ -968,9 +1142,7 @@
     },
     "loanSimulation": {
       "title": "Simulation de prêt",
-      "description": "Estimez vos mensualités et découvrez les taux hypothécaires disponibles en Belgique.",
-      "action": "Simuler mon prêt",
-      "disclaimer": "Gratuit, indicatif et sans engagement."
+      "description": "Estimez prochainement votre mensualité pour ce bien."
     },
     "location": {
       "title": "Localisation & Quartier",
@@ -993,11 +1165,20 @@
       "empty": "Débit estimé non disponible pour ce bien."
     },
     "energyCertificate": {
-      "title": "Certificat Énergétique (PEB Wallonie)",
+      "title": "Certificat énergétique",
+      "titles": {
+        "wallonia": "Certificat énergétique (PEB Wallonie)",
+        "brussels": "Certificat énergétique (PEB Bruxelles)",
+        "flanders": "Certificat énergétique (EPC Flandre)"
+      },
       "certificateNumber": "Numéro de certificat : {{number}}",
       "ratingLabel": "Classe énergétique {{rating}}",
       "specificConsumption": "Consommation spécifique",
-      "consumptionUnavailable": "Consommation énergétique exacte non renseignée."
+      "consumptionUnavailable": "Consommation énergétique exacte non renseignée.",
+      "unavailable": "Le PEB n’est pas renseigné pour ce bien.",
+      "documentLabel": "Certificat PEB",
+      "downloadDocument": "Télécharger le certificat",
+      "documentUnavailable": "Aucun certificat PEB disponible"
     },
     "agent": {
       "title": "Agent du bien",
@@ -1046,6 +1227,7 @@
     "values": {
       "area": "{{value}} m²",
       "energyConsumption": "{{value}} kWh/m²/an",
+      "notProvided": "Non renseigné",
       "yes": "Oui",
       "no": "Non"
     },
@@ -1092,6 +1274,12 @@
         "fireplace": "Cheminée"
       },
       "additionalTitle": "Informations complémentaires"
+    },
+    "additionalDocuments": {
+      "title": "Documents additionnels",
+      "subtitle": "Consultez et téléchargez les documents liés à ce bien.",
+      "download": "Télécharger",
+      "downloadLabel": "Télécharger {{name}}"
     }
   },
   "faq": {
@@ -1215,11 +1403,23 @@
       "saving": "Enregistrement…",
       "saved": "Vos informations personnelles ont été mises à jour."
     },
+    "emailChange": {
+      "sent": "Un code a été envoyé à votre nouvelle adresse. Votre adresse de connexion actuelle reste active jusqu’à la confirmation.",
+      "code": "Code reçu par e-mail",
+      "confirm": "Confirmer et enregistrer",
+      "resend": "Renvoyer le code",
+      "required": "Saisissez les six chiffres du code reçu par e-mail.",
+      "invalidCode": "Le code est invalide ou expiré. Vérifiez-le ou demandez un nouveau code.",
+      "sendFailed": "Le code n’a pas pu être envoyé. Réessayez dans quelques instants.",
+      "rateLimited": "Trop de demandes de code. Réessayez dans quelques minutes."
+    },
     "fields": {
       "givenName": "Prénom",
       "name": "Nom",
       "email": "Adresse e-mail",
-      "phoneNumber": "Téléphone mobile"
+      "phoneNumber": "Téléphone mobile",
+      "enterpriseNumber": "Numéro d'entreprise",
+      "approvalNumber": "Numéro d'agrément"
     },
     "security": {
       "title": "Sécurité & Authentification",
@@ -1241,7 +1441,10 @@
   "account": {
     "space": "Espace personnel",
     "navigation": {
-      "personal": "Mon espace"
+      "activity": "Mon activité",
+      "project": "Mon projet immobilier",
+      "cases": "Mes dossiers notariaux",
+      "simulator": "Droits d’enregistrement"
     },
     "authentication": {
       "title": "Connexion requise",
@@ -1333,7 +1536,17 @@
       "dayLabel": "{{date}} : {{count}} rendez-vous",
       "selectedDate": "Rendez-vous du {{date}}",
       "more": "+{{count}} autres",
-      "empty": "Aucun rendez-vous pour cette date."
+      "empty": "Aucun rendez-vous pour cette date.",
+      "legend": {
+        "title": "Légende :",
+        "ariaLabel": "Légende des statuts du calendrier",
+        "pending": "En attente",
+        "confirmed": "Confirmé",
+        "modified": "Modifié",
+        "cancelled": "Annulé",
+        "refused": "Refusé",
+        "past": "Terminé"
+      }
     },
     "reschedule": {
       "title": "Replanifier la visite",
@@ -1534,7 +1747,8 @@
       "comment": "« {{comment}} »",
       "report": "Signaler",
       "reported": "Signalé",
-      "reportedExplanation": "Vous avez déjà signalé cet avis ; il est en cours d’examen."
+      "reportedExplanation": "Vous avez déjà signalé cet avis ; il est en cours d’examen.",
+      "officialReply": "Réponse officielle"
     },
     "list": {
       "empty": "Cette agence n’a pas encore reçu d’avis.",
@@ -1721,7 +1935,33 @@
       "generic": "Ce bien ne permet actuellement aucune réservation de visite."
     }
   },
+  "propertyDeletion": {
+    "action": "Supprimer",
+    "pending": "Suppression en cours…",
+    "errors": {
+      "generic": "Impossible de supprimer cette annonce. Réessayez.",
+      "sale": "Cette annonce est liée à une vente enregistrée et ne peut pas être supprimée."
+    },
+    "draft": {
+      "title": "Supprimer ce brouillon ?",
+      "description": "Ce brouillon et les informations que vous avez saisies seront supprimés définitivement.",
+      "confirm": "Supprimer le brouillon",
+      "untitled": "Brouillon sans titre",
+      "success": "Brouillon supprimé."
+    },
+    "listing": {
+      "title": "Supprimer cette annonce ?",
+      "description": "Cette annonce sera supprimée définitivement et ne sera plus visible sur ImmoSphere.",
+      "confirm": "Supprimer l’annonce",
+      "untitled": "Annonce sans titre",
+      "success": "Annonce supprimée."
+    }
+  },
   "myProperties": {
+    "resumeDraft": "Reprendre le brouillon",
+    "availability": "Disponibilités",
+    "moreActions": "Plus d’actions",
+    "unpublished": "Non publiée",
     "title": "Mes annonces",
     "subtitle": "Consultez et gérez l’état commercial de vos biens.",
     "filters": {
@@ -1925,6 +2165,8 @@
       "errorTitle": "Impossible de charger le profil du notaire",
       "notFound": "Notaire introuvable",
       "notFoundDescription": "Ce notaire n’existe pas ou son profil n’est pas disponible.",
+      "verifiedBadge": "Notaire vérifié",
+      "bceBadge": "BCE {{bce}}",
       "choose": "Choisir ce notaire",
       "contact": "Contacter le notaire",
       "favorite": "Ajouter aux favoris",
@@ -1952,6 +2194,27 @@
       "writeReview": "Donner mon avis",
       "noReviews": "Ce notaire n’a pas encore reçu d’avis.",
       "reviewsUnavailable": "Les avis ne sont pas disponibles pour ce notaire.",
+      "reviews": {
+        "published": "Votre avis a bien été publié.",
+        "ratingLabel": "Votre note",
+        "commentLabel": "Votre commentaire",
+        "commentPlaceholder": "Partagez votre expérience avec ce notaire...",
+        "cancel": "Annuler",
+        "submit": "Publier mon avis",
+        "reply": "Répondre",
+        "editReply": "Modifier la réponse",
+        "replyLabel": "Votre réponse officielle",
+        "replyPlaceholder": "Rédigez votre réponse à cet avis...",
+        "publishReply": "Publier la réponse",
+        "errors": {
+          "commentRequired": "Veuillez rédiger un commentaire avant de publier.",
+          "alreadyReviewed": "Vous avez déjà publié un avis pour ce notaire.",
+          "notEligible": "Seuls les clients ayant une relation confirmée avec ce notaire peuvent laisser un avis.",
+          "submitFailed": "Impossible de publier votre avis. Réessayez.",
+          "replyRequired": "Veuillez saisir votre réponse avant de publier.",
+          "replyFailed": "Impossible d'enregistrer votre réponse. Réessayez."
+        }
+      },
       "didYouKnow": "Le saviez-vous ?",
       "freeChoiceTitle": "Libre choix du notaire en Belgique",
       "freeChoiceDescription": "Faire appel à son propre notaire n’engendre aucun honoraire supplémentaire pour un même acte. Les honoraires légaux sont partagés entre les études notariales intervenantes.",
@@ -2104,7 +2367,7 @@
         "EN_ATTENTE": "En attente"
       },
       "actions": {
-        "view": "Voir le profil de {{name}} (bientôt disponible)",
+        "view": "Aperçu du profil de {{name}}",
         "edit": "Modifier {{name}} (bientôt disponible)",
         "more": "Autres actions pour {{name}}"
       },
@@ -2173,17 +2436,20 @@
         "title": "Présentation & Spécialités",
         "description": "Description publique & Ligne éditoriale",
         "characters": "{{count}} / {{max}} caractères",
-        "areas": "Périmètres d'intervention & Quartiers couverts",
+        "areas": "Zones d’activité",
         "addArea": "+ Ajouter une commune...",
         "addAreaButton": "Ajouter la commune",
         "addAreaHint": "Appuyez sur Entrée pour ajouter la commune.",
         "removeArea": "Retirer {{name}}",
-        "propertyTypes": "Typologies d'actifs gérés",
-        "languages": "Langues de négociation & d'accueil",
+        "propertyTypes": "Types de biens",
+        "languages": "Langues parlées",
         "addLanguage": "Ajouter",
         "chooseLanguage": "Choisir une langue à ajouter",
         "removeLanguage": "Retirer {{name}}",
-        "services": "Services & Prises en charge certifiées"
+        "services": "Services de l’agence",
+        "descriptionHint": "Mise en forme disponible : « ## Titre » pour un titre, une ligne vide pour un nouveau paragraphe, une adresse http(s) pour un lien cliquable, ou un lien YouTube (youtube.com/watch?v=… ou youtu.be/…) seul sur sa ligne pour intégrer une vidéo.",
+        "servicesHint": "Choisissez jusqu'à {{max}} services proposés par votre agence.",
+        "servicesLimitReached": "Limite atteinte ({{max}} services maximum). Retirez un service pour en ajouter un autre."
       },
       "logo": {
         "eyebrow": "Présentation publique",
@@ -2250,6 +2516,46 @@
       "ACCOMPAGNEMENT_NOTARIAL": {
         "title": "Accompagnement notarial & Compromis de vente",
         "description": "Suivi direct avec les études notariales jusqu'à l'acte authentique."
+      },
+      "GESTION_LOCATIVE": {
+        "title": "Gestion locative",
+        "description": "Suivi technique, administratif et financier des biens loués."
+      },
+      "SYNDIC": {
+        "title": "Syndic de copropriété",
+        "description": "Gestion des parties communes, assemblées générales et charges."
+      },
+      "COURTAGE_CREDIT": {
+        "title": "Courtage en crédit",
+        "description": "Accompagnement pour comparer et obtenir un financement hypothécaire."
+      },
+      "HOME_STAGING": {
+        "title": "Home staging",
+        "description": "Mise en valeur des espaces pour faciliter le coup de cœur."
+      },
+      "PHOTOS_PRO": {
+        "title": "Photos professionnelles",
+        "description": "Reportage photo haute définition et prises de vue optimisées."
+      },
+      "CERTIFICAT_PEB": {
+        "title": "Certificat PEB",
+        "description": "Coordination des certificats énergétiques et contrôles obligatoires."
+      },
+      "CONSEIL_INVESTISSEMENT": {
+        "title": "Conseil en investissement",
+        "description": "Analyse de rendement locatif et stratégie patrimoniale."
+      },
+      "VIAGER": {
+        "title": "Vente en viager",
+        "description": "Calcul du bouquet et de la rente, accompagnement juridique dédié."
+      },
+      "ETAT_DES_LIEUX": {
+        "title": "État des lieux",
+        "description": "Rédaction d'états des lieux d'entrée et de sortie détaillés."
+      },
+      "PROMOTION_NEUVE": {
+        "title": "Promotion & Projets neufs",
+        "description": "Commercialisation sur plan et accompagnement loi Breyne."
       }
     },
     "errors": {
@@ -2273,7 +2579,8 @@
       "AGENCE_VALUE_UNKNOWN": "Une des valeurs choisies n'est pas reconnue.",
       "AGENCE_LIST_TOO_LONG": "Trop de communes sont renseignées.",
       "AGENCE_LOGO_INVALID": "Le logo doit être une image PNG, JPEG ou WebP.",
-      "AGENCE_LOGO_TOO_LARGE": "Le logo est trop volumineux."
+      "AGENCE_LOGO_TOO_LARGE": "Le logo est trop volumineux.",
+      "AGENCE_SERVICES_LIMIT_EXCEEDED": "Vous ne pouvez sélectionner que 10 services au maximum."
     },
     "reviews": {
       "title": "Avis clients",
@@ -2507,7 +2814,7 @@
       "capacities": {
         "title": "Capacités de publication & Portefeuille actif",
         "description": "Vue synthétique de l’utilisation opérationnelle de votre compte agence.",
-        "note": "La limite d’annonces dépend de la formule de votre agence ; les brouillons comptent aussi lors de la création d’une annonce."
+        "note": "Seules les annonces publiées actives comptent dans la limite (les brouillons, biens vendus ou loués et annonces archivées sont exclus)."
       },
       "listings": {
         "label": "Diffusion active",
@@ -2516,9 +2823,12 @@
         "caption": "Annonces publiées simultanées",
         "progressLabel": "Annonces publiées par rapport à la limite de la formule",
         "usage": "{{count}} sur {{limit}} annonces de votre formule",
-        "full": "Limite atteinte : vous ne pouvez plus publier de nouvelle annonce avec cette formule.",
-        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais votre formule n’en autorise que {{limit}}. Aucune nouvelle annonce ne peut être publiée tant que vous n’êtes pas repassé sous la limite ou n’avez pas choisi une formule plus grande.",
-        "unlimited": "Annonces publiées illimitées (formule Premium)"
+        "full": "Limite atteinte : la publication de nouvelles annonces est bloquée. Passez à Premium pour publier sans limite.",
+        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais la publication de nouvelles annonces est bloquée (limite gratuite : {{limit}}). Passez à Premium pour publier sans limite.",
+        "unlimited": "Annonces publiées illimitées (formule Premium)",
+        "activeWithLimit": "Annonces actives : {{count}} sur {{limit}}",
+        "activeUnlimited": "Annonces actives : {{count}} (illimitées)",
+        "upgradeCta": "Passer à Premium"
       },
       "team": {
         "label": "Équipe",
@@ -2601,6 +2911,25 @@
         "aiIncluded": "Modification d’images par IA incluse",
         "aiLocked": "Modification d’images par IA réservée au Premium",
         "virtualTourFree": "Visites virtuelles à 360° gratuites pour tous"
+      },
+      "comparison": {
+        "title": "Comparatif : Sans abonnement vs Premium",
+        "description": "Retrouvez en un coup d’œil les différences réelles entre l’utilisation gratuite et la formule Premium.",
+        "currentBadge": "Actuel",
+        "upgradeAction": "Passer à Premium",
+        "virtualTour360": "Visites virtuelles à 360° gratuites pour tous",
+        "free": {
+          "title": "Sans abonnement",
+          "price": "Gratuit",
+          "listings": "Jusqu’à {{limit}} annonces actives simultanées",
+          "aiEditing": "Modification d’images par IA non incluse"
+        },
+        "premium": {
+          "title": "Premium",
+          "price": "10 € / mois",
+          "listings": "Annonces actives illimitées",
+          "aiEditing": "Modification d’images par IA incluse"
+        }
       }
     },
     "addAgent": {
@@ -2660,6 +2989,10 @@
         "CANNOT_REMOVE_SELF": "Vous ne pouvez pas vous retirer vous-même.",
         "AGENT_HAS_LISTINGS": "Cet agent a encore des annonces en cours (brouillons ou publiées) : il ne peut pas être retiré pour l’instant.",
         "AGENT_NOT_FOUND": "Cet agent ne fait plus partie de l’équipe."
+      },
+      "reassignmentRequired": {
+        "one": "Cet agent a encore 1 annonce en cours : réattribuez-la avant de pouvoir le retirer de l’équipe.",
+        "other": "Cet agent a encore {{count}} annonces en cours : réattribuez-les avant de pouvoir le retirer de l’équipe."
       }
     },
     "promoteManager": {
@@ -2677,6 +3010,31 @@
         "network": "Connexion au serveur impossible. Vérifiez votre connexion, puis réessayez.",
         "server": "L’opération a échoué. Réessayez."
       }
+    },
+    "demoteManager": {
+      "menuItem": "Retirer le rôle de gestionnaire",
+      "title": "Retirer le rôle de gestionnaire ?",
+      "description": "{{name}} deviendra simple agent immobilier au sein de {{agency}}. La personne reste dans l’équipe et conserve toutes ses annonces.",
+      "confirm": "Retirer le rôle de gestionnaire",
+      "demoting": "Modification en cours...",
+      "success": "{{name}} est désormais simple agent immobilier.",
+      "errors": {
+        "AGENCE_LAST_MANAGER": "Impossible de retirer ce rôle : l’agence doit conserver au moins un gestionnaire.",
+        "CANNOT_REMOVE_SELF": "Vous ne pouvez pas retirer votre propre rôle de gestionnaire.",
+        "AGENT_NOT_MANAGER": "Ce membre n’a plus le rôle de gestionnaire.",
+        "AGENT_NOT_IN_AGENCY": "Vous ne pouvez pas modifier un membre d’une autre agence.",
+        "AGENT_NOT_FOUND": "Cet agent n’est plus dans votre équipe."
+      }
+    },
+    "memberPreview": {
+      "title": "Aperçu — {{name}}",
+      "agency": "Agence",
+      "email": "E-mail professionnel",
+      "phone": "Téléphone professionnel",
+      "listings": "Annonces actives",
+      "services": "Services de l’agence",
+      "notProvided": "Non renseigné",
+      "close": "Fermer"
     },
     "listings": {
       "title": "Mes annonces",
@@ -2741,7 +3099,8 @@
         "manageShort": "Gérer",
         "manage": "Gérer l’annonce « {{title}} »",
         "manageUnavailable": "Gérer : bientôt disponible pour les annonces de {{name}}",
-        "view": "Voir le bien « {{title}} »"
+        "view": "Voir le bien « {{title}} »",
+        "manageSoldUnavailable": "Un bien vendu ne peut pas être modifié tant que la vente n’est pas annulée."
       },
       "pagination": {
         "label": "Pagination des annonces",
@@ -2770,6 +3129,42 @@
       "errors": {
         "load": "Impossible de charger les annonces. Réessayez.",
         "network": "Connexion au serveur impossible. Réessayez."
+      },
+      "reassign": {
+        "trigger": "Changer",
+        "triggerLabel": "Changer l’agent responsable de « {{title}} »",
+        "title": "Changer l’agent responsable",
+        "description": "Choisissez le nouvel agent responsable de l’annonce « {{title}} » (actuellement gérée par {{agent}}).",
+        "selectLabel": "Agent responsable",
+        "appointmentsNote": "Les rendez-vous déjà pris ou en attente restent valides. Les nouvelles demandes et notifications iront au nouvel agent.",
+        "noActiveAgents": "Aucun agent actif n’est disponible dans votre agence.",
+        "cancel": "Annuler",
+        "confirm": "Confirmer la réattribution",
+        "submitting": "Réattribution…",
+        "success": "L’agent responsable de l’annonce a bien été modifié.",
+        "errors": {
+          "notInAgency": "L’agent sélectionné n’appartient pas à votre agence.",
+          "notActive": "L’agent sélectionné n’est pas encore actif.",
+          "notFound": "Cette annonce est introuvable dans votre agence.",
+          "generic": "Impossible de modifier l’agent responsable. Réessayez."
+        }
+      },
+      "cancelSale": {
+        "trigger": "Annuler la vente",
+        "triggerLabel": "Annuler la vente du bien « {{title}} »",
+        "title": "Annuler la vente",
+        "description": "Voulez-vous remettre le bien « {{title}} » en vente ?",
+        "consequenceAvailable": "Le bien repasse à l’état « À vendre » et redevient visible dans la recherche publique.",
+        "consequenceEditable": "Toutes ses données et photos sont conservées et l’annonce redevient modifiable.",
+        "consequenceHistory": "La vente précédente et son éventuel avis sont conservés dans l’historique.",
+        "cancel": "Retour",
+        "confirm": "Confirmer l’annulation",
+        "submitting": "Annulation…",
+        "success": "La vente a été annulée : le bien est de nouveau à vendre.",
+        "errors": {
+          "notSold": "Seul un bien actuellement vendu peut voir sa vente annulée.",
+          "generic": "Impossible d’annuler la vente. Réessayez."
+        }
       }
     },
     "appointments": {
@@ -2835,7 +3230,8 @@
         "refused": "Refusé",
         "cancelled": "Annulé",
         "past": "Passé",
-        "expired": "Expiré"
+        "expired": "Expiré",
+        "modified": "Modifié"
       },
       "actions": {
         "addAvailability": "+ Ajouter des disponibilités",
@@ -2932,6 +3328,44 @@
         "description": "La demande de {{client}} pour « {{property}} » passera à l’état « Refusé » et le créneau de disponibilité sera libéré. Cette action ne peut pas être annulée.",
         "confirm": "Refuser la demande",
         "cancel": "Garder la demande"
+      },
+      "availability": {
+        "title": "Mes disponibilités",
+        "subtitle": "Ajoutez des créneaux de visite sur vos annonces et gérez vos créneaux libres.",
+        "loadingListings": "Chargement de vos annonces…",
+        "noOwnListings": "Vous n’avez aucune annonce active éligible pour ajouter des disponibilités.",
+        "propertyLabel": "Annonce concernée",
+        "dateLabel": "Date",
+        "startTimeLabel": "Heure de début",
+        "durationLabel": "Durée",
+        "durationMinutes": "{{minutes}} min",
+        "slotPreview": "Créneau créé : {{start}} – {{end}}",
+        "submit": "Ajouter ce créneau",
+        "submitting": "Ajout…",
+        "created": "Le créneau de disponibilité a bien été ajouté.",
+        "deleted": "Le créneau libre a bien été supprimé.",
+        "slotsTitle": "Vos créneaux pour cette annonce",
+        "openFullCalendar": "Calendrier complet",
+        "loadingSlots": "Chargement des créneaux…",
+        "emptySlots": "Aucun créneau enregistré sur cette période.",
+        "deleteSlot": "Supprimer",
+        "deleteSlotLabel": "Supprimer le créneau libre du {{date}} ({{time}})",
+        "slotState": {
+          "free": "Libre",
+          "booked": "Pris",
+          "past": "Passé"
+        },
+        "errors": {
+          "overlap": "Ce créneau chevauche un créneau ou un rendez-vous déjà existant dans votre agenda.",
+          "inPast": "Impossible d’ajouter un créneau dans le passé.",
+          "invalidDuration": "La durée doit être comprise entre 15 et 120 minutes.",
+          "invalidTime": "L’horaire saisi est invalide.",
+          "propertyUnavailable": "Cette annonce ne permet pas l’ajout de créneaux actuellement.",
+          "slotBooked": "Un créneau déjà réservé ne peut pas être supprimé.",
+          "forbidden": "Vous ne pouvez gérer que les disponibilités de vos propres annonces.",
+          "loadListings": "Impossible de charger vos annonces.",
+          "generic": "Impossible de traiter la disponibilité. Réessayez."
+        }
       }
     },
     "dashboard": {
@@ -2989,6 +3423,20 @@
           "actions": "Actions"
         },
         "moreUnavailable": "Bientôt disponible",
+        "menu": {
+          "view": "Voir l’annonce",
+          "edit": "Modifier",
+          "reassign": "Changer l’agent responsable",
+          "unpublish": "Dépublier l’annonce",
+          "cancelSale": "Annuler la vente"
+        },
+        "unpublishDialog": {
+          "title": "Dépublier cette annonce ?",
+          "description": "L’annonce « {{title}} » ne sera plus visible publiquement sur ImmoSphere. Vous pourrez la republier ultérieurement.",
+          "confirm": "Dépublier",
+          "submitting": "Dépublication...",
+          "success": "L’annonce a été dépubliée."
+        },
         "empty": {
           "title": "Aucune annonce pour le moment",
           "description": "Les annonces créées par les agents de votre agence apparaîtront ici.",
@@ -3021,7 +3469,9 @@
         "name": "Nom",
         "email": "Adresse e-mail professionnelle",
         "phone": "Téléphone direct",
-        "language": "Langue d’interface préférée"
+        "language": "Langue d’interface préférée",
+        "enterpriseNumber": "Numéro d'entreprise",
+        "approvalNumber": "Numéro d'agrément"
       },
       "security": {
         "title": "Sécurité du compte",
@@ -3592,6 +4042,7 @@
       "proRequests": "Demandes pro",
       "moderation": "Modération",
       "users": "Utilisateurs",
+      "allListings": "Toutes les annonces",
       "reportedListings": "Annonces signalées",
       "reportedReviews": "Avis signalés",
       "platform": "Gestion de la plateforme",
@@ -4134,7 +4585,8 @@
         "notFound": "Cette demande est introuvable.",
         "alreadyProcessed": "Cette demande a déjà été traitée par un autre administrateur.",
         "reasonRequired": "Le motif du refus est obligatoire.",
-        "documentNotFound": "Ce justificatif est introuvable."
+        "documentNotFound": "Ce justificatif est introuvable.",
+        "agencyCreationConflict": "Impossible de créer cette agence : le demandeur est déjà rattaché à une agence ou ce numéro BCE est déjà utilisé."
       }
     },
     "faq": {
@@ -4223,6 +4675,77 @@
         "frenchRequired": "Le texte français est obligatoire.",
         "noDraft": "Aucun brouillon à publier."
       }
+    },
+    "allListings": {
+      "title": "Toutes les annonces",
+      "subtitle": "Recherchez et gérez l’ensemble des annonces de la plateforme, même sans signalement préalable.",
+      "filtersLabel": "Filtres de toutes les annonces",
+      "searchLabel": "Rechercher une annonce",
+      "searchPlaceholder": "Rechercher par titre, référence, commune ou agence...",
+      "stateFilterLabel": "Filtrer par état du bien",
+      "agencyFilterLabel": "Filtrer par agence",
+      "reportsFilterLabel": "Filtrer selon les signalements",
+      "allAgencies": "Toutes les agences",
+      "resetFilters": "Réinitialiser",
+      "loading": "Chargement des annonces…",
+      "tableLabel": "Tableau de toutes les annonces",
+      "untitled": "Annonce sans titre",
+      "noDate": "Non publiée",
+      "noReports": "Aucun",
+      "columns": {
+        "listing": "Annonce",
+        "agency": "Agence / Annonceur",
+        "state": "État",
+        "date": "Date",
+        "reports": "Signalements",
+        "actions": "Actions"
+      },
+      "states": {
+        "tous": "Tous les états",
+        "publiee": "Publiée",
+        "brouillon": "Brouillon",
+        "sous_option": "Sous option",
+        "vendu": "Vendu",
+        "loue": "Loué",
+        "archive": "Archivée",
+        "retiree": "Retirée"
+      },
+      "reportsFilter": {
+        "tous": "Signalées ou non",
+        "signalees": "Signalées uniquement",
+        "non_signalees": "Non signalées uniquement"
+      },
+      "actions": {
+        "delete": "Supprimer",
+        "deleteAria": "Supprimer l’annonce « {{title}} »",
+        "edit": "Modifier",
+        "editAria": "Modifier l’annonce « {{title}} »",
+        "openAria": "Ouvrir l’annonce « {{title}} »",
+        "backToList": "Retour à toutes les annonces",
+        "adminBarLabel": "Actions administrateur sur l’annonce"
+      },
+      "empty": {
+        "title": "Aucune annonce",
+        "description": "Aucune annonce n’est actuellement présente sur la plateforme.",
+        "searchTitle": "Aucun résultat",
+        "searchDescription": "Aucune annonce ne correspond à vos critères de recherche."
+      },
+      "deleteDialog": {
+        "title": "Supprimer définitivement l’annonce ?",
+        "description": "Vous êtes sur le point de supprimer l’annonce « {{title}} » ({{ref}}).",
+        "permanentWarning": "Cette suppression est définitive : l’annonce sera retirée immédiatement de la plateforme et l’annonceur en sera informé.",
+        "reasonLabel": "Motif de suppression (facultatif)",
+        "reasonPlaceholder": "Précisez la raison du retrait administratif...",
+        "confirm": "Supprimer définitivement",
+        "submitting": "Suppression…"
+      },
+      "notices": {
+        "deleted": "L’annonce « {{title}} » a été supprimée."
+      }
+    },
+    "profile": {
+      "title": "Mon profil",
+      "description": "Gérez vos informations personnelles."
     }
   },
   "terms": {
@@ -4263,43 +4786,191 @@
     "zone": "Zone de recherche",
     "removeFilter": "Supprimer le filtre {{label}}"
   },
-  "mortgageSimulator": {
-    "title": "Simulation de prêt",
-    "subtitle": "Préparez le financement de votre futur bien.",
-    "propertyPrice": "Prix de vente",
-    "invalidPrice": "Le prix du bien est indisponible.",
-    "financing": "Votre financement",
-    "downPayment": "Apport personnel",
-    "downPaymentShare": "{{percent}} du prix du bien",
-    "invalidDownPayment": "L’apport doit être compris entre 0 € et le prix du bien.",
-    "borrowedAmount": "Montant à emprunter",
-    "duration": "Durée du crédit",
-    "years": "{{count}} ans",
-    "months": "mois",
-    "month": "mois",
-    "invalidDuration": "Saisissez une durée entre {{min}} et {{max}} mois entiers.",
-    "rateTitle": "Votre taux hypothécaire",
-    "loading": "Récupération des taux hypothécaires...",
-    "rateError": "Impossible de récupérer les taux",
-    "rateErrorDescription": "Le service est temporairement indisponible.",
-    "retry": "Réessayer",
-    "belgianAverage": "Taux moyen du marché belge",
-    "statisticalRate": "Référence statistique, non contractuelle",
-    "annualRate": "Taux annuel de référence",
-    "fixation": "Fixation initiale du taux supérieure à {{years}} ans.",
-    "referenceMonth": "Période de référence",
-    "source": "Source",
-    "staleTitle": "Dernier taux connu",
-    "staleDescription": "Les données n’ont pas pu être actualisées.",
-    "bankRatesUnavailable": "Les taux individuels des banques ne sont pas encore disponibles.",
-    "breakdown": "Répartition du remboursement",
-    "principal": "Capital emprunté",
-    "interest": "Total des intérêts",
-    "noLoan": "Aucun emprunt nécessaire.",
-    "totalRepayment": "Montant total remboursé",
-    "disclaimer": "Simulation indicative supposant un taux constant sur toute la durée du prêt. Elle ne constitue pas une offre de crédit et ne comprend pas les frais de notaire, les assurances ni les frais de dossier.",
-    "reset": "Réinitialiser la simulation",
-    "monthlyPayment": "Votre mensualité estimée",
-    "estimate": "Simulation indicative et sans engagement"
+  "accountDashboard": {
+    "title": "Tableau de bord",
+    "welcome": "Bonjour {{name}} ! Voici un aperçu de votre activité immobilière.",
+    "subtitle": "Retrouvez vos favoris, vos prochaines visites et vos annonces.",
+    "stats": {
+      "viewFavorites": "Voir mes favoris",
+      "loading": "Chargement…",
+      "error": "Données indisponibles",
+      "comingSoon": "Bientôt disponible"
+    },
+    "eyebrow": "Espace client",
+    "welcomeDefault": "Bienvenue",
+    "appointments": {
+      "title": "Mes prochains rendez-vous",
+      "emptyTitle": "Aucune visite à venir",
+      "viewAll": "Voir l'agenda complet"
+    },
+    "properties": {
+      "viewAll": "Gérer mes annonces",
+      "published": "Annonces publiées",
+      "drafts": "Brouillons",
+      "withdrawn": "Annonces retirées",
+      "emptyTitle": "Vous n'avez aucune annonce",
+      "emptyDescription": "Vos annonces immobilières apparaîtront ici."
+    },
+    "actions": {
+      "search": "Rechercher un bien"
+    },
+    "publish": {
+      "label": "Espace propriétaire",
+      "title": "Vous souhaitez vendre ou louer un bien ?",
+      "description": "Publiez votre annonce immobilière et gérez vos demandes de visite depuis votre espace personnel.",
+      "action": "Publier un bien"
+    },
+    "history": {
+      "title": "Dernières consultations",
+      "clear": "Effacer l'historique",
+      "emptyTitle": "Aucune consultation récente",
+      "emptyDescription": "Les annonces que vous consultez apparaîtront ici.",
+      "error": "Impossible de charger certaines annonces consultées.",
+      "viewedAt": "Consulté le {{date}}"
+    }
+  },
+  "acquisitionSimulator": {
+    "title": "Simulateur de droits d'enregistrement",
+    "description": "Estimez les droits d'enregistrement liés à votre prochain achat immobilier en Belgique.",
+    "back": "Retour au tableau de bord",
+    "dashboard": {
+      "label": "Outil d'acquisition",
+      "title": "Simulateur de droits d'enregistrement",
+      "description": "Estimez les droits d'enregistrement et les avantages fiscaux régionaux pour votre prochain achat.",
+      "action": "Lancer le calcul"
+    },
+    "form": {
+      "title": "Votre projet immobilier",
+      "price": "Prix d'achat",
+      "region": "Région du bien",
+      "selectRegion": "Sélectionnez une région",
+      "referenceDate": "Date de référence fiscale",
+      "eligible": "Je remplis les conditions du régime fiscal avantageux.",
+      "eligibleDescription": "Les conditions varient selon la région et votre situation. Faites confirmer votre éligibilité par votre notaire.",
+      "automatic": "Calcul automatique après modification des paramètres."
+    },
+    "regions": {
+      "wallonia": "Wallonie",
+      "brussels": "Bruxelles-Capitale",
+      "flanders": "Flandre"
+    },
+    "result": {
+      "title": "Votre estimation",
+      "registrationFees": "Droits d'enregistrement",
+      "rate": "Taux appliqué",
+      "standardRate": "Taux normal",
+      "taxableAmount": "Base imposable",
+      "allowance": "Abattement",
+      "savings": "Économie fiscale",
+      "subtotal": "Budget partiel d'acquisition",
+      "sources": "Sources et période fiscale",
+      "source": "Source officielle",
+      "rulesUntil": "Barèmes pris en charge jusqu'au"
+    },
+    "loading": "Calcul en cours…",
+    "empty": {
+      "title": "Préparez votre simulation",
+      "description": "Renseignez le prix d'achat et la région du bien pour obtenir une estimation."
+    },
+    "errors": {
+      "invalidPrice": "Veuillez saisir un prix valide, entre 0,01 € et 100 000 000 €.",
+      "invalidParameters": "Les paramètres de simulation sont invalides.",
+      "unsupportedDate": "Les barèmes fiscaux ne sont pas disponibles pour cette date.",
+      "unavailable": "Le simulateur est temporairement indisponible."
+    },
+    "information": {
+      "title": "À propos de cette estimation",
+      "description": "Simulation indicative pour un logement existant soumis aux droits d'enregistrement. Le prix est supposé correspondre à la base imposable avant abattement. Les honoraires, la TVA, les frais administratifs, les frais de crédit et les réductions complémentaires ne sont pas inclus.",
+      "notaryLink": "Consulter les simulateurs de Notaire.be"
+    }
+  },
+  "myFavorites": {
+    "eyebrow": "Espace client",
+    "title": "Mes favoris",
+    "subtitle": "Retrouvez les biens que vous avez enregistrés.",
+    "savedCount": "{{count}} bien(s) sauvegardé(s)",
+    "resultsCount": "{{count}} bien(s) enregistré(s)",
+    "sort": {
+      "label": "Trier par :",
+      "default": "Par défaut",
+      "priceAsc": "Prix croissant",
+      "priceDesc": "Prix décroissant"
+    },
+    "view": {
+      "label": "Mode d'affichage",
+      "grid": "Grille",
+      "list": "Liste"
+    },
+    "states": {
+      "loading": "Chargement de vos favoris...",
+      "error": "Impossible de charger vos favoris.",
+      "empty": "Vous n'avez aucun favori",
+      "emptyDescription": "Enregistrez les biens qui vous intéressent pour les retrouver ici."
+    },
+    "actions": {
+      "browse": "Rechercher un bien"
+    }
+  },
+  "subscriptionLock": {
+    "ariaLabel": "Fonctionnalité réservée à l’abonnement Premium",
+    "popoverLabel": "Explication de la fonctionnalité verrouillée",
+    "explanation": "Cette fonctionnalité nécessite un abonnement Premium.",
+    "discoverPremium": "Découvrir Premium",
+    "askManager": "Demandez au gestionnaire de votre agence d’activer l’abonnement Premium."
+  },
+  "richText": {
+    "editor": {
+      "toolbarLabel": "Barre de mise en forme",
+      "floatingToolbarLabel": "Mise en forme rapide de la sélection",
+      "selectionHint": "Sélection :",
+      "normal": "Normal",
+      "heading": "Titre",
+      "subheading": "Sous-titre",
+      "link": "Lien",
+      "color": "Couleur",
+      "normalShortcut": "Texte normal (Ctrl+Alt+0)",
+      "headingShortcut": "Titre (Ctrl+Alt+1)",
+      "subheadingShortcut": "Sous-titre (Ctrl+Alt+2)",
+      "linkShortcut": "Insérer un lien (Ctrl+K)",
+      "colorPaletteLabel": "Palette de couleurs accessibles",
+      "linkUrlLabel": "Adresse du lien",
+      "linkUrlPlaceholder": "https://exemple.be ou lien YouTube...",
+      "linkTextLabel": "Texte du lien (optionnel)",
+      "linkTextPlaceholder": "Texte affiché (optionnel)",
+      "cancel": "Annuler",
+      "insertLink": "Insérer",
+      "invalidLink": "Veuillez saisir une adresse http:// ou https:// valide.",
+      "helpHint": "Sélectionnez un texte puis choisissez son style. Les liens et vidéos YouTube affichent un aperçu automatique.",
+      "livePreview": "Aperçu en direct",
+      "bold": "Gras",
+      "boldShortcut": "Gras (Ctrl+B)",
+      "italic": "Italique",
+      "italicShortcut": "Italique (Ctrl+I)"
+    },
+    "preview": {
+      "videoTitle": "Vidéo YouTube intégrée",
+      "videoThumbnailAlt": "Vignette de la vidéo YouTube",
+      "playVideo": "Lancer la vidéo YouTube",
+      "clickToPlay": "Cliquez pour lire la vidéo"
+    },
+    "colors": {
+      "default": "Noir (défaut)",
+      "primary": "Violet",
+      "plum": "Prune",
+      "navy": "Bleu marine",
+      "blue": "Bleu",
+      "teal": "Sarcelle",
+      "green": "Vert forêt",
+      "amber": "Ambre",
+      "rust": "Terracotta",
+      "crimson": "Rouge sombre"
+    }
+  },
+  "propertyCard": {
+    "sale": "À VENDRE",
+    "rent": "À LOUER",
+    "perMonth": "/ mois",
+    "bedrooms": "ch.",
+    "bathrooms": "sdb"
   }
 }

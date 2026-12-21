@@ -1,0 +1,121 @@
+$primary: #521453;
+$primary-hover: #6c2d6b;
+$surface: #ffffff;
+$surface-soft: #f5f2f9;
+$border: #d9c8db;
+$text: #1b1b20;
+$text-muted: #4f434c;
+
+.premium-lock {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid $border;
+    border-radius: 8px;
+    background: $surface-soft;
+    color: $primary;
+    cursor: pointer;
+
+    &:hover {
+      background: #ece3f0;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+
+    &--inline {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+    }
+  }
+
+  &__icon {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  &__trigger--inline &__icon {
+    font-size: 15px;
+  }
+
+  &__popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: max-content;
+    max-width: min(270px, calc(100vw - 32px));
+    padding: 12px 14px;
+    border: 1px solid $border;
+    border-radius: 10px;
+    background: $surface;
+    box-shadow: 0 8px 24px rgba(42, 19, 42, 0.14);
+    text-align: left;
+
+    &[hidden] {
+      display: none;
+    }
+
+    &--start {
+      right: auto;
+      left: 0;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    color: $text;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+
+  &__agent-note {
+    margin: 0;
+    color: $text-muted;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 17px;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: $primary;
+    color: #ffffff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover {
+      background: $primary-hover;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+  }
+}

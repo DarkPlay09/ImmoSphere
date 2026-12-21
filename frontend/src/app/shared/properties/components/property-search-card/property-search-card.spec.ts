@@ -92,6 +92,18 @@ describe('PropertySearchCardComponent', () => {
     expect(emit).toHaveBeenCalledWith(property.id);
   });
 
+  it('affiche EPC sur une carte de recherche située en Flandre', () => {
+    fixture.componentRef.setInput('property', {
+      ...property,
+      region: 'flanders',
+      peb: 'B',
+    });
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('.peb-badge')?.textContent)
+      .toContain('EPC B');
+  });
+
   // ==========================================
   // IDENTIFICATION DE L'ANNONCEUR
   // ==========================================

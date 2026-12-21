@@ -110,6 +110,27 @@ describe('PublishPropertyApiService', () => {
     request.flush({ url: '/uploads/peb/certificat.pdf' });
   });
 
+  it('charge, ajoute et supprime les documents additionnels', () => {
+    service.getAdditionalDocuments(42).subscribe();
+    httpMock.expectOne(`${environment.apiUrl}/api/biens/42/brouillon/documents-additionnels`).flush([]);
+
+    const file = new File(['%PDF-1.7'], 'plan.pdf', { type: 'application/pdf' });
+    service.uploadAdditionalDocument(42, file).subscribe();
+    const upload = httpMock.expectOne(
+      `${environment.apiUrl}/api/biens/42/brouillon/documents-additionnels`,
+    );
+    expect(upload.request.method).toBe('POST');
+    expect((upload.request.body as FormData).get('fichier')).toBe(file);
+    upload.flush({ id: 1, nom: 'plan.pdf', chemin: '/documents/plan.pdf' });
+
+    service.deleteAdditionalDocument(42, 1).subscribe();
+    const deletion = httpMock.expectOne(
+      `${environment.apiUrl}/api/biens/42/brouillon/documents-additionnels/1`,
+    );
+    expect(deletion.request.method).toBe('DELETE');
+    deletion.flush(null);
+  });
+
   it('enregistre l’adresse vérifiée avec son identifiant BeSt et la langue', () => {
     service.enregistrerAdresse(42, 'best/adresse/1', 'nl').subscribe();
 
@@ -167,6 +188,14 @@ describe('PublishPropertyApiService', () => {
   });
 
   it('gère la photo principale, l’ordre et la suppression', () => {
+    service.renamePhoto(42, 3, 'Salon rénové').subscribe();
+    const renameRequest = httpMock.expectOne(
+      `${environment.apiUrl}/api/biens/42/brouillon/photos/3/texte-alternatif`,
+    );
+    expect(renameRequest.request.method).toBe('PUT');
+    expect(renameRequest.request.body).toEqual({ texteAlternatif: 'Salon rénové' });
+    renameRequest.flush(null);
+
     service.setMainPhoto(42, 3).subscribe();
     const mainRequest = httpMock.expectOne(
       `${environment.apiUrl}/api/biens/42/brouillon/photos/3/principale`,
@@ -189,7 +218,7 @@ describe('PublishPropertyApiService', () => {
     deleteRequest.flush(null);
   });
 
-  it('charge, ajoute et supprime les vues 360°', () => {
+  it('charge, ajoute, renomme et supprime les vues 360°', () => {
     service.getTours(42).subscribe();
     const getRequest = httpMock.expectOne(`${environment.apiUrl}/api/biens/42/brouillon/vues-360`);
     getRequest.flush([]);
@@ -202,6 +231,14 @@ describe('PublishPropertyApiService', () => {
       'Salon à 360 degrés',
     );
     postRequest.flush({ id: 4, libelle: 'Salon', url: '/360/salon.jpg', ordre: 0 });
+
+    service.renameTour(42, 4, 'Salon principal').subscribe();
+    const renameRequest = httpMock.expectOne(
+      `${environment.apiUrl}/api/biens/42/brouillon/vues-360/4/libelle`,
+    );
+    expect(renameRequest.request.method).toBe('PUT');
+    expect(renameRequest.request.body).toEqual({ libelle: 'Salon principal' });
+    renameRequest.flush(null);
 
     service.deleteTour(42, 4).subscribe();
     const deleteRequest = httpMock.expectOne(

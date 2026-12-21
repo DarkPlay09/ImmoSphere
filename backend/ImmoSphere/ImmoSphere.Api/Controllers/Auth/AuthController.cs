@@ -85,9 +85,13 @@ public class AuthController : ControllerBase
         {
             _logger.LogInformation("Nouvelle requête : Inscription");
             await _registerService.CreateUserAsync(request.Name, request.GivenName, request.Email, request.Password,
-                request.AccountType, request.Conditions, request.BceNumber);
+                request.AccountType, request.Conditions, request.BceNumber, request.PhoneNumber, request.ApprovalNumber);
             _logger.LogInformation("Utilisateur crée, mail envoyé. Fin de processus (code 200)");
             return Ok(new { message = "Register success" });
+        }
+        catch (RegisterException.InvalidFieldException e)
+        {
+            return BadRequest(new { code = e.Code, message = e.Message });
         }
         catch (RegisterException.InvalidBceException e)
         {
@@ -401,6 +405,14 @@ public class AuthController : ControllerBase
         if (account == null)
             return Unauthorized();
 
+        var navigationContext = await userRepository.GetUserNavigationContextAsync(
+            userId,
+            cancellationToken);
+
+        var professionalNumbers = await userRepository.GetAgentProfessionalNumbersAsync(
+            userId,
+            cancellationToken);
+
         return Ok(new
         {
             id = userId,
@@ -409,7 +421,11 @@ public class AuthController : ControllerBase
             name = profil?.Nom,
             phoneNumber = account.Value.PhoneNumber,
             role = account.Value.Role,
-            isVerified = account.Value.IsVerified
+            isVerified = account.Value.IsVerified,
+            photoUrl = navigationContext.PhotoUrl,
+            hasAgency = navigationContext.HasAgency,
+            enterpriseNumber = professionalNumbers.EnterpriseNumber,
+            approvalNumber = professionalNumbers.ApprovalNumber
         });
     }
 

@@ -88,8 +88,9 @@ describe('PropertyEnergyCertificateComponent', () => {
       caracteristiques: {
         ...PROPERTY.caracteristiques,
         numeroPeb: '',
-        consommationEnergie: 0,
+        consommationEnergie: null,
       },
+      peb: '',
     });
     fixture.detectChanges();
 
@@ -97,6 +98,25 @@ describe('PropertyEnergyCertificateComponent', () => {
 
     expect(element.querySelector('.energy-certificate__header p')).toBeNull();
     expect(element.querySelector('.energy-certificate__metrics')).toBeNull();
+    expect(element.querySelector('.energy-certificate__scale')).toBeNull();
+    expect(element.querySelector('app-peb-badge')).toBeNull();
+    expect(element.querySelector('.energy-certificate__unavailable')).not.toBeNull();
+    expect(element.querySelector('.energy-certificate__document-unavailable')).not.toBeNull();
+  });
+
+  it('propose le téléchargement du certificat PEB lorsqu’il est disponible', () => {
+    fixture.componentRef.setInput('property', {
+      ...PROPERTY,
+      documentPeb: 'https://api.immosphere.test/uploads/peb/certificat.pdf',
+    });
+    fixture.detectChanges();
+
+    const link = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>(
+      '.energy-certificate__document a',
+    );
+
+    expect(link?.href).toBe('https://api.immosphere.test/uploads/peb/certificat.pdf');
+    expect(link?.getAttribute('download')).toBe('certificat-peb.pdf');
   });
 
   // ==========================================
@@ -178,7 +198,7 @@ describe('PropertyEnergyCertificateComponent', () => {
   // DONNÉES INDISPONIBLES
   // ==========================================
 
-  it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY])(
+  it.each([0, Number.NaN, Number.POSITIVE_INFINITY])(
     'masque le repère pour une consommation non exploitable : %s',
     (consumption) => {
       fixture.componentRef.setInput('property', {
@@ -201,11 +221,29 @@ describe('PropertyEnergyCertificateComponent', () => {
     },
   );
 
+  it('affiche le repère A++ pour une consommation wallonne négative', () => {
+    fixture.componentRef.setInput('property', {
+      ...PROPERTY,
+      peb: 'B',
+      caracteristiques: {
+        ...PROPERTY.caracteristiques,
+        consommationEnergie: -1,
+      },
+    });
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.rating()).toBe('A++');
+    expect(fixture.componentInstance.marker()).toEqual({ rating: 'A++', position: 50 });
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('.energy-certificate__marker-arrow'),
+    ).not.toBeNull();
+  });
+
   // ==========================================
   // COHÉRENCE DU CERTIFICAT
   // ==========================================
 
-  it('masque le repère lorsque la consommation et la classe diffèrent', () => {
+  it('recalcule le repère et le label lorsque la classe enregistrée ne correspond plus à la région', () => {
     fixture.componentRef.setInput('property', {
       ...PROPERTY,
 
@@ -214,50 +252,130 @@ describe('PropertyEnergyCertificateComponent', () => {
 
     fixture.detectChanges();
 
-    expect(fixture.componentInstance.marker()).toBeNull();
+    expect(fixture.componentInstance.marker()?.rating).toBe('B');
+    expect(fixture.componentInstance.rating()).toBe('B');
+    expect(
+      (fixture.nativeElement as HTMLElement).querySelector('.energy-certificate__marker-arrow'),
+    ).not.toBeNull();
   });
 
   // ==========================================
   // VALIDATION GÉOGRAPHIQUE
   // ==========================================
 
-  it.each(['Liège', 'Hainaut', 'Namur', 'Luxembourg', 'Brabant wallon'])(
-    'affiche l’échelle pour la province %s',
-    (province) => {
+  it.each([
+    { region: 'wallonia', count: 9, title: 'propertyDetail.energyCertificate.titles.wallonia' },
+    { region: 'brussels', count: 18, title: 'propertyDetail.energyCertificate.titles.brussels' },
+    { region: 'flanders', count: 7, title: 'propertyDetail.energyCertificate.titles.flanders' },
+  ] as const)(
+    'affiche l’échelle $region correspondant à l’adresse',
+    ({ region, count, title }) => {
       fixture.componentRef.setInput('property', {
         ...PROPERTY,
-
-        province,
+        region,
       });
 
       fixture.detectChanges();
 
       expect(fixture.componentInstance.canDisplayScale()).toBe(true);
+      expect(fixture.componentInstance.scale()).toHaveLength(count);
+      expect(fixture.componentInstance.titleKey()).toBe(title);
+      expect(
+        (fixture.nativeElement as HTMLElement).querySelectorAll(
+          '.energy-certificate__scale-step',
+        ),
+      ).toHaveLength(count);
     },
   );
 
-  it.each(['Anvers', 'Limbourg', 'Bruxelles', ''])(
-    'masque l’échelle wallonne pour la province %s',
-    (province) => {
+  it.each([
+    { region: 'wallonia', rating: 'B', consumption: 142, color: '#65a30d' },
+    { region: 'brussels', rating: 'C-', consumption: 140, color: '#d2ad00' },
+    { region: 'flanders', rating: 'E', consumption: 450, color: '#f97316' },
+  ] as const)(
+    'affiche une flèche colorée sur la classe active pour le barème $region',
+    ({ region, rating, consumption, color }) => {
       fixture.componentRef.setInput('property', {
         ...PROPERTY,
-
-        province,
+        region,
+        peb: rating,
+        caracteristiques: {
+          ...PROPERTY.caracteristiques,
+          consommationEnergie: consumption,
+        },
       });
-
       fixture.detectChanges();
 
-      expect(fixture.componentInstance.canDisplayScale()).toBe(false);
-
-      expect(fixture.componentInstance.marker()).toBeNull();
-
       const element = fixture.nativeElement as HTMLElement;
+      const marker = element.querySelector('.energy-certificate__marker');
+      const activeStep = marker?.closest<HTMLElement>('.energy-certificate__scale-step');
 
-      expect(element.querySelector('.energy-certificate__scale')).toBeNull();
-
-      expect(element.querySelector('.energy-certificate__metrics')).not.toBeNull();
+      expect(marker?.querySelector('.energy-certificate__marker-arrow')).not.toBeNull();
+      expect(activeStep?.style.getPropertyValue('--peb-color')).toBe(color);
+      expect(activeStep?.querySelector('.energy-certificate__scale-range')).not.toBeNull();
     },
   );
+
+  it('masque l’échelle lorsque l’adresse ne permet pas de déterminer la région', () => {
+    fixture.componentRef.setInput('property', {
+      ...PROPERTY,
+      codePostal: 0,
+      localite: '',
+      province: '',
+      region: null,
+    });
+
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.canDisplayScale()).toBe(false);
+
+    expect(fixture.componentInstance.marker()).toBeNull();
+
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('.energy-certificate__scale')).toBeNull();
+
+    expect(element.querySelector('.energy-certificate__metrics')).not.toBeNull();
+  });
+
+  it('utilise les seuils bruxellois pour positionner le repère', () => {
+    fixture.componentRef.setInput('property', {
+      ...PROPERTY,
+      region: 'brussels',
+      peb: 'C-',
+      caracteristiques: { ...PROPERTY.caracteristiques, consommationEnergie: 140 },
+    });
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.marker()?.rating).toBe('C-');
+    expect(fixture.componentInstance.marker()?.position).toBeCloseTo(((140 - 132) / 18) * 100);
+  });
+
+  it('reconnaît une consommation nulle comme un score bruxellois A+', () => {
+    fixture.componentRef.setInput('property', {
+      ...PROPERTY,
+      region: 'brussels',
+      peb: 'A+',
+      caracteristiques: { ...PROPERTY.caracteristiques, consommationEnergie: 0 },
+    });
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.hasConsumption()).toBe(true);
+    expect(fixture.componentInstance.marker()).toEqual({ rating: 'A+', position: 0 });
+  });
+
+  it('utilise les seuils flamands pour positionner le repère', () => {
+    fixture.componentRef.setInput('property', {
+      ...PROPERTY,
+      region: 'flanders',
+      peb: 'E',
+      caracteristiques: { ...PROPERTY.caracteristiques, consommationEnergie: 450 },
+    });
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.marker()?.rating).toBe('E');
+    expect(fixture.componentInstance.marker()?.position).toBe(50);
+  });
 
   // ==========================================
   // REPÈRE SANS CONSOMMATION ÉNERGÉTIQUE

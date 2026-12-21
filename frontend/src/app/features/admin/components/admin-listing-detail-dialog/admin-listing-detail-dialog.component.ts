@@ -13,6 +13,7 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs';
 
+import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/confirm-dialog.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
@@ -72,6 +73,7 @@ export class AdminListingDetailDialogComponent implements OnInit {
   );
 
   readonly listingTitle = computed(() => this.detail()?.titre ?? '');
+  readonly resolvedImageUrl = computed(() => resolveApiImageUrl(this.detail()?.imageUrl ?? null));
   readonly locationLabel = computed(() => {
     const d = this.detail();
     return d ? formatLocation(d.localite, d.codePostal) : '';

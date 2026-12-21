@@ -125,6 +125,12 @@
 
       </div>
 
+      @if (serverErrorKey(); as errKey) {
+        <p class="login__alert" role="alert">
+          {{ errKey | translate : serverErrorParams() }}
+        </p>
+      }
+
       <label class="login__remember">
 
         <input
@@ -146,12 +152,6 @@
 
         <span aria-hidden="true">→</span>
       </button>
-
-      @if (serverErrorKey(); as errKey) {
-        <p class="login__error" role="alert">
-          {{ errKey | translate : serverErrorParams() }}
-        </p>
-      }
 
       @if (integrationNoticeVisible()) {
         <p class="login__notice" role="status">

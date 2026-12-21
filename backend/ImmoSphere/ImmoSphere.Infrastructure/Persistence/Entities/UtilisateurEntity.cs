@@ -12,6 +12,8 @@ public class UtilisateurEntity
     public string IdentityUserId { get; set; } = string.Empty;
     public ApplicationUser IdentityUser { get; set; } = null!;
     public string? NotaryBceNumber { get; set; }
+    public string? NumeroEntreprise { get; set; }
+    public string? NumeroAgrement { get; set; }
     public string? Telephone { get; set; }
     public string? PhotoProfil { get; set; }
     public DateTime? DateInscription { get; set; }
@@ -35,7 +37,8 @@ public class UtilisateurEntity
     public ICollection<FaqEntity> Faqs { get; set; } = new List<FaqEntity>();
 
     public ICollection<FavoriEntity> Favoris { get; set; } = new List<FavoriEntity>();
-
+    
+    public ICollection<HistoriqueConsultationBienEntity> HistoriqueConsultations { get; set; } = new List<HistoriqueConsultationBienEntity>();
 
     public ICollection<AgenceAdministrateurEntity> AgencesAdministrees { get; set; } = new List<AgenceAdministrateurEntity>();
 }

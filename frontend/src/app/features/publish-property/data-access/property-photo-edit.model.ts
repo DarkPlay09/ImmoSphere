@@ -17,6 +17,7 @@ export type PhotoEditRequest =
     ));
 
 export interface PhotoEditStatus {
+  localPreview?: Blob;
   id: string;
   statut: 'EnAttente' | 'EnCours' | 'Terminee' | 'Echouee' | 'Acceptee';
   apercuExpireLeUtc: string | null;

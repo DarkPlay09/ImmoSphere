@@ -12,21 +12,16 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { environment } from '../../../../../../environments/environments';
 
-import { StatusBadgeComponent } from '../../../../shared/ui/status-badge/status-badge.component';
+import {
+  getAppointmentStatusVisual,
+  resolveAppointmentVisualStatus,
+} from '../../../../shared/appointments/appointment-status-visual';
 import { ActionButtonComponent } from '../../../../shared/ui/action-button/action-button.component';
 
 import {
   Appointment,
   getAppointmentStatus,
 } from '../../models/appointment.model';
-
-const STATUS_TONES = {
-  pending: 'warning',
-  confirmed: 'success',
-  refused: 'danger',
-  cancelled: 'neutral',
-  unknown: 'neutral',
-} as const;
 
 const PROPERTY_TYPES = [
   'maison',
@@ -41,7 +36,7 @@ const PROPERTY_TYPES = [
 @Component({
   selector: 'app-appointment-card',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, StatusBadgeComponent, ActionButtonComponent],
+  imports: [RouterLink, TranslatePipe, ActionButtonComponent],
   templateUrl: './appointment-card.component.html',
   styleUrl: './appointment-card.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -60,8 +55,10 @@ export class AppointmentCardComponent {
       : `appointments.status.${this.status()}`,
   );
 
-  readonly statusTone = computed(() =>
-    this.hasPendingModification() ? 'warning' : STATUS_TONES[this.status()],
+  readonly statusVisual = computed(() =>
+    getAppointmentStatusVisual(
+      resolveAppointmentVisualStatus(this.appointment().statut, this.hasPendingModification()),
+    ),
   );
 
   readonly detailsLabelKey = computed(() =>

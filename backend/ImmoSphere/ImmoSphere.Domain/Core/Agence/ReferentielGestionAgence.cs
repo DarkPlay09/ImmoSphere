@@ -11,6 +11,7 @@ public static class ReferentielGestionAgence
     public const int LongueurMaxDescription = 2000;
     public const int NombreMaxPerimetres = 30;
     public const int LongueurMaxPerimetre = 60;
+    public const int NombreMaxServices = 10;
     public const int AnneeFondationMin = 1800;
 
     public static readonly IReadOnlySet<string> Regions =
@@ -27,5 +28,21 @@ public static class ReferentielGestionAgence
         new HashSet<string>(["fr", "nl", "de", "en", "es", "it"]);
 
     public static readonly IReadOnlySet<string> Services = new HashSet<string>(
-        ["VENTE", "LOCATION", "ESTIMATION", "VISITES_VIRTUELLES", "ACCOMPAGNEMENT_NOTARIAL"]);
+    [
+        "VENTE",
+        "LOCATION",
+        "ESTIMATION",
+        "VISITES_VIRTUELLES",
+        "ACCOMPAGNEMENT_NOTARIAL",
+        "GESTION_LOCATIVE",
+        "SYNDIC",
+        "COURTAGE_CREDIT",
+        "HOME_STAGING",
+        "PHOTOS_PRO",
+        "CERTIFICAT_PEB",
+        "CONSEIL_INVESTISSEMENT",
+        "VIAGER",
+        "ETAT_DES_LIEUX",
+        "PROMOTION_NEUVE",
+    ]);
 }

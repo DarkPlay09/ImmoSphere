@@ -12,7 +12,9 @@ public sealed record ProfilAgentResponseDto(
     string? PhotoUrl,
     bool IsManager,
     ProfilAgentAgencyDto Agency,
-    ProfilAgentStatsDto Stats);
+    ProfilAgentStatsDto Stats,
+    string? EnterpriseNumber = null,
+    string? ApprovalNumber = null);
 
 /// <summary>Agence de l'agent : nom, numéro IPI de l'agence et logo.</summary>
 public sealed record ProfilAgentAgencyDto(int Id, string Name, string? IpiNumber, string? LogoUrl);
@@ -38,5 +40,7 @@ public static class ProfilAgentDtoMapper
             profil.Statistiques.AnnoncesActives,
             profil.Statistiques.VisitesCeMois,
             profil.Statistiques.NoteMoyenne,
-            profil.Statistiques.NombreAvis));
+            profil.Statistiques.NombreAvis),
+        profil.Identite.NumeroEntreprise,
+        profil.Identite.NumeroAgrement);
 }

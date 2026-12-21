@@ -61,6 +61,7 @@ public sealed class BestAddressGeocoderTest
         CollectionAssert.AreEqual(new[] { "rue-2", "rue-1", "rue-3" },
             suggestions.Select(rue => rue.IdentifiantRueBest).ToArray());
         Assert.AreEqual("Fernelmont", suggestions[1].Commune);
+        Assert.AreEqual("Namur", suggestions[1].Province);
         Assert.AreEqual("Autre commune", suggestions[2].Commune);
 
         var nouvelleSaisie = await new BestAddressGeocoder(http, cache).SuggererRuesAsync("5380", "Rue");
@@ -96,6 +97,7 @@ public sealed class BestAddressGeocoderTest
         Assert.AreEqual(new AdresseBelgeBest("geodata.wallonie.be/id/Address/123/1", "Rue du Trou du Sart",
             "10", null, "5380", "Bierwart", "Fernelmont", new BuildingCoordinates(50.53674370062747, 4.96914489035885)),
             resultat.AdresseConfirmee);
+        Assert.AreEqual("Namur", resultat.AdresseConfirmee?.Province);
         Assert.IsFalse(QueryHelpers.ParseQuery(handler.RequestUri!.Query).ContainsKey("firstOfBuilding"));
     }
 

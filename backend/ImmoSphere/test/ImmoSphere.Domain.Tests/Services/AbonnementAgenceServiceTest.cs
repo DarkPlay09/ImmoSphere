@@ -67,6 +67,7 @@ public sealed class AbonnementAgenceServiceTest
         var abonnement = await _service.GetAbonnementAsync(Gestionnaire, CancellationToken.None);
 
         Assert.IsNull(abonnement.LimiteAnnonces);
+        Assert.AreEqual(2, abonnement.LimiteGratuite);
         Assert.IsTrue(abonnement.FonctionnalitesEffectives.AnnoncesIllimitees);
         Assert.IsTrue(abonnement.FonctionnalitesEffectives.RetouchePhotoIa);
         Assert.IsTrue(abonnement.FonctionnalitesEffectives.Visites360);

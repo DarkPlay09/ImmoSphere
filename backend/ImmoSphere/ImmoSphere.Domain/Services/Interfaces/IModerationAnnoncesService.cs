@@ -23,4 +23,10 @@ public interface IModerationAnnoncesService
         int bienId,
         string? motif,
         CancellationToken cancellationToken = default);
+
+    Task<ResultatRetraitAnnonceAdmin> RetirerAnnonceSansSignalementAsync(
+        string currentIdentityUserId,
+        int bienId,
+        string? motif,
+        CancellationToken cancellationToken = default);
 }

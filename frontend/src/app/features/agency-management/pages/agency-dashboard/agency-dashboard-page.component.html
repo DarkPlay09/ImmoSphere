@@ -85,9 +85,17 @@
             </a>
           </div>
 
+          @if (actionSuccessKey(); as successKey) {
+            <app-alert [titleKey]="successKey" tone="success" />
+          }
+
           <div class="agency-dashboard__card">
             @if (listings().length > 0) {
-              <app-agency-dashboard-listings-table [listings]="listings()" />
+              <app-agency-dashboard-listings-table
+                [listings]="listings()"
+                [isManager]="isManager()"
+                (actionSelected)="onListingAction($event)"
+              />
             } @else {
               <app-empty-state
                 titleKey="agencyManagement.dashboard.listings.empty.title"
@@ -101,3 +109,37 @@
     }
   </div>
 </div>
+
+<app-agency-reassign-agent-dialog
+  [listing]="reassignCandidate()"
+  [activeAgents]="activeAgents()"
+  [submitting]="actionBusy()"
+  [errorKey]="actionErrorKey()"
+  (confirmed)="confirmReassign($event)"
+  (cancelled)="closeListingDialogs()"
+/>
+
+<app-agency-cancel-sale-dialog
+  [listing]="cancelSaleCandidate()"
+  [submitting]="actionBusy()"
+  [errorKey]="actionErrorKey()"
+  (confirmed)="confirmCancelSale($event)"
+  (cancelled)="closeListingDialogs()"
+/>
+
+<app-confirm-dialog
+  variant="danger"
+  titleKey="agencyManagement.dashboard.listings.unpublishDialog.title"
+  descriptionKey="agencyManagement.dashboard.listings.unpublishDialog.description"
+  confirmLabelKey="agencyManagement.dashboard.listings.unpublishDialog.confirm"
+  loadingLabelKey="agencyManagement.dashboard.listings.unpublishDialog.submitting"
+  [open]="unpublishCandidate() !== null"
+  [descriptionParams]="unpublishParams()"
+  [loading]="actionBusy()"
+  (confirmed)="confirmUnpublish()"
+  (cancelled)="closeListingDialogs()"
+>
+  @if (actionErrorKey(); as key) {
+    <app-alert [titleKey]="key" tone="danger" />
+  }
+</app-confirm-dialog>

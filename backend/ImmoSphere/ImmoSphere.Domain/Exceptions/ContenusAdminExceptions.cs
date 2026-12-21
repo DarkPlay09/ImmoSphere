@@ -2,6 +2,9 @@ using ImmoSphere.Domain.Core.Admin;
 
 namespace ImmoSphere.Domain.Exceptions;
 
+public sealed class CreationAgenceImpossibleException()
+    : Exception("Vérifiez le compte de l’agent, son rattachement et la disponibilité du numéro BCE.");
+
 /// <summary>Ressources gérées par l'administrateur hors modération (UC 36, 38, 39).</summary>
 public enum RessourceContenuAdmin
 {

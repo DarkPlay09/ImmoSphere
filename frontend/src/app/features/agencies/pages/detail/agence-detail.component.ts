@@ -5,13 +5,16 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, catchError, map, of, startWith, switchMap } from 'rxjs';
 
 import { AvisAgenceStore } from '../../../../shared/avis/services/avis-agence.store';
-import { AgenceAboutComponent } from '../../components/agence-about/agence-about.component';
+import { AgenceAboutComponent, hasAgenceAboutContent } from '../../components/agence-about/agence-about.component';
+import { AgenceAvailablePropertiesComponent } from '../../components/agence-available-properties/agence-available-properties.component';
 import { AgenceAvisComponent } from '../../components/agence-avis/agence-avis.component';
 import { AgenceHeaderComponent } from '../../components/agence-header/agence-header.component';
 import { AgenceSoldPropertiesComponent } from '../../components/agence-sold-properties/agence-sold-properties.component';
 import { AgenceSpecsComponent } from '../../components/agence-specs/agence-specs.component';
+import { AgenceTeamComponent } from '../../components/agence-team/agence-team.component';
 import { AgencesService } from '../../data-access/agences.service';
 import { Agence } from '../../models/agence.model';
+import { hasAgenceSpecifications } from '../../utils/agence-labels';
 
 type AgenceDetailState =
   | { status: 'loading' }
@@ -24,10 +27,12 @@ type AgenceDetailState =
   standalone: true,
   imports: [
     AgenceAboutComponent,
+    AgenceAvailablePropertiesComponent,
     AgenceAvisComponent,
     AgenceHeaderComponent,
     AgenceSoldPropertiesComponent,
     AgenceSpecsComponent,
+    AgenceTeamComponent,
     RouterLink,
     TranslatePipe,
   ],
@@ -67,7 +72,21 @@ export class AgenceDetailComponent {
     return state.status === 'found' ? state.agence : null;
   });
 
+  readonly hasAbout = computed(() => {
+    const agence = this.agence();
+    return agence ? hasAgenceAboutContent(agence) : false;
+  });
+
+  readonly hasSpecs = computed(() => {
+    const agence = this.agence();
+    return agence ? hasAgenceSpecifications(agence.specifications) : false;
+  });
+
   readonly soldProperties = computed(() => this.agence()?.recentSoldProperties ?? []);
+
+  readonly availableProperties = computed(() => this.agence()?.availableProperties ?? []);
+
+  readonly teamMembers = computed(() => this.agence()?.team ?? []);
 
   constructor() {
     // Charge les avis dès que l'agence est trouvée, et à nouveau si l'identifiant de la route change.

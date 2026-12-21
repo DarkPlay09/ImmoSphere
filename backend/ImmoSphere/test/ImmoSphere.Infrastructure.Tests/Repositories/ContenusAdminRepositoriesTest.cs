@@ -23,6 +23,43 @@ public sealed class ContenusAdminRepositoriesTest
     private static readonly DateTimeOffset NowUtc = new(2026, 12, 9, 10, 0, 0, TimeSpan.Zero);
 
     [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task OnlyAcceptedAgencyRequestsGrantManagementAccess(bool accepted)
+    {
+        await using var db = await CreateSeededContextAsync();
+        var request = await db.DemandesCreationAgence.SingleAsync();
+        request.ConditionsAccepteesUtc = NowUtc.UtcDateTime;
+        request.NumeroBce = "0999999922";
+        request.Email = "contact@example.test";
+        var user = await db.Utilisateurs.SingleAsync(u => u.Id == request.UtilisateurId);
+        db.Roles.AddRange(new IdentityRole(RoleNames.AgentImmobilier) { Id = "agent" },
+            new IdentityRole(RoleNames.AgentGestionnaire) { Id = "manager" });
+        db.UserRoles.Add(new IdentityUserRole<string> { UserId = user.IdentityUserId, RoleId = "agent" });
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var repo = new DemandesProRepository(db);
+        var reference = new ReferenceDemandePro(TypeDemandePro.CreationAgence, "10");
+        var decision = new DecisionDemandePro(accepted ? StatutDemandePro.Acceptee : StatutDemandePro.Refusee,
+            accepted ? null : "Refus", NowUtc);
+        await repo.DeciderAsync(reference, 1, decision);
+        db.ChangeTracker.Clear();
+        var replay = await repo.DeciderAsync(reference, 1, decision);
+        Assert.AreEqual(ResultatDecisionDemandePro.DejaTraitee, replay.Resultat);
+        var profile = await db.Utilisateurs.Include(u => u.Agence).SingleAsync(u => u.Id == user.Id);
+        Assert.AreEqual(accepted, profile.AgenceId.HasValue);
+        Assert.AreEqual(accepted, await db.UserRoles.AnyAsync(r => r.UserId == user.IdentityUserId && r.RoleId == "manager"));
+        Assert.AreEqual(accepted ? 1 : 0, await db.Agences.CountAsync());
+        Assert.AreEqual(accepted, await db.AgencesAdministrateurs.AnyAsync(a =>
+            a.UtilisateurId == user.Id && a.AgenceId == profile.AgenceId));
+        if (!accepted) return;
+        Assert.AreEqual(request.NumeroBce, profile.NumeroEntreprise);
+        Assert.AreEqual(request.Nom, profile.Agence!.Nom);
+        Assert.AreEqual(request.Email, profile.Agence.Mail);
+    }
+
+    [TestMethod]
     public async Task ProRequestsRepositoryShouldListFilterDecideAndPreventDoubleProcessing()
     {
         await using var db = await CreateSeededContextAsync();
@@ -68,6 +105,48 @@ public sealed class ContenusAdminRepositoriesTest
         Assert.AreEqual(0, await repo.CountEnAttenteAsync());
         var accepted = await repo.ListAsync(new RechercheDemandesPro(null, StatutDemandePro.Acceptee, 1, 10));
         Assert.AreEqual(2, accepted.Total);
+    }
+
+    [TestMethod]
+    public async Task GetDetailShouldSupportAgencyContactColumnsAndProcessedStatus()
+    {
+        await using var db = await CreateSeededContextAsync();
+        db.DemandesCreationAgence.Add(new DemandeCreationAgenceEntity
+        {
+            Id = 11,
+            Nom = "Agence Contact UC28",
+            Rue = "Rue de la Loi",
+            Numero = "16",
+            CodePostal = "1000",
+            Localite = "Bruxelles",
+            Email = "pro@agence-uc28.test",
+            Telephone = "+32 2 111 22 33",
+            NumeroBce = "0811222333",
+            UtilisateurId = 2,
+            DateDemandeUtc = NowUtc.UtcDateTime,
+            ConditionsAccepteesUtc = NowUtc.UtcDateTime,
+        });
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var repo = new DemandesProRepository(db);
+
+        // Demande UC28 avec colonnes d'adresse/contact renseignées (N1).
+        var uc28Detail = await repo.GetDetailAsync(new ReferenceDemandePro(TypeDemandePro.CreationAgence, "11"));
+        Assert.IsNotNull(uc28Detail);
+        Assert.AreEqual("pro@agence-uc28.test", uc28Detail.DemandeurEmail);
+        Assert.AreEqual("+32 2 111 22 33", uc28Detail.DemandeurTelephone);
+        Assert.AreEqual("Rue de la Loi 16 · pro@agence-uc28.test · +32 2 111 22 33", uc28Detail.Description);
+        Assert.AreEqual(StatutDemandePro.EnAttente, uc28Detail.Resume.Statut);
+
+        // Demande historique sans rue (seeder UC39) puis marquée déjà traitée : retourne le statut et la décision.
+        var legacyRef = new ReferenceDemandePro(TypeDemandePro.CreationAgence, "10");
+        await repo.DeciderAsync(legacyRef, 1, new DecisionDemandePro(StatutDemandePro.Acceptee, null, NowUtc));
+        var processedDetail = await repo.GetDetailAsync(legacyRef);
+        Assert.IsNotNull(processedDetail);
+        Assert.AreEqual(StatutDemandePro.Acceptee, processedDetail.Resume.Statut);
+        Assert.IsNotNull(processedDetail.Decision);
+        Assert.AreEqual("Nouvelle agence", processedDetail.Description);
     }
 
     [TestMethod]

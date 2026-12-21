@@ -13,6 +13,12 @@ public class DemandeCreationAgenceEntity
     public string? CodePostal { get; set; }
     public string? NumeroBce { get; set; }
 
+    public string? Rue { get; set; }
+    public string? Numero { get; set; }
+    public string? Telephone { get; set; }
+    public string? Email { get; set; }
+    public DateTime? ConditionsAccepteesUtc { get; set; }
+
     // Relations EF Core (choix à vérifier contre le MLD Looping)
     public int? UtilisateurId { get; set; }
     public UtilisateurEntity? Utilisateur { get; set; }

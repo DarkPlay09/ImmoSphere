@@ -12,6 +12,9 @@ export interface UpdateProfileRequest {
   name: string;
   email: string;
   phoneNumber: string | null;
+  enterpriseNumber?: string | null;
+  approvalNumber?: string | null;
+  emailChangeCode?: string;
 }
 
 /** Changement de mot de passe depuis un profil (`POST /api/profile/password`). */
@@ -68,6 +71,12 @@ export class AuthApiService {
   // Modification du profil
   updateProfile(data: UpdateProfileRequest) {
     return this.http.put<AuthenticatedUser>(`${environment.apiUrl}/api/profile/update`, data, {
+      withCredentials: true,
+    });
+  }
+
+  requestEmailChange(email: string) {
+    return this.http.post<void>(`${environment.apiUrl}/api/profile/email-change`, { email }, {
       withCredentials: true,
     });
   }

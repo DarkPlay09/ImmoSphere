@@ -9,7 +9,8 @@
 
 .navbar {
   position: relative;
-  z-index: 10;
+  // Les menus de navigation doivent passer au-dessus de la barre de recherche (100).
+  z-index: 110;
   background-color: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(6px);
   box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);

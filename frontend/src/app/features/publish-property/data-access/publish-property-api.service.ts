@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import { environment } from '../../../../../environments/environments';
 import type { AdresseBest, LangueAdresse } from '../../../shared/adresses/data-access/adresse-api.service';
+import type { BelgiumRegion } from '../../../shared/notaries/models/property-map-tiem.model';
 import type { PhotoEditRequest, PhotoEditStatus } from './property-photo-edit.model';
 
 export interface CreatePropertyDraftRequest {
@@ -61,6 +62,7 @@ export interface UpdatePropertyDraftRequest {
 export interface PropertyDraftDetail extends UpdatePropertyDraftRequest {
   id: number;
   statutPublication: 'Brouillon' | 'Publiee' | 'Retiree' | 'RetireeParModeration';
+  region?: BelgiumRegion | null;
   cheminPeb?: string | null;
   identifiantAdresseBest?: string | null;
 }
@@ -83,6 +85,15 @@ export interface PropertyDraftTour {
   url: string;
   ordre: number;
   texteAlternatif: string;
+}
+
+export interface PropertyDraftDocument {
+  id: number;
+  nom: string;
+  chemin: string;
+  typeMime: string;
+  tailleOctets: number;
+  ordre: number;
 }
 
 export interface PropertyDraftCompleteness {
@@ -132,6 +143,29 @@ export class PublishPropertyApiService {
     });
   }
 
+  getAdditionalDocuments(id: number): Observable<PropertyDraftDocument[]> {
+    return this.http.get<PropertyDraftDocument[]>(`${this.apiUrl}/${id}/brouillon/documents-additionnels`, {
+      withCredentials: environment.authSessionCookiesEnabled,
+    });
+  }
+
+  uploadAdditionalDocument(id: number, file: File): Observable<PropertyDraftDocument> {
+    const formData = new FormData();
+    formData.append('fichier', file);
+    return this.http.post<PropertyDraftDocument>(
+      `${this.apiUrl}/${id}/brouillon/documents-additionnels`,
+      formData,
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
+
+  deleteAdditionalDocument(id: number, documentId: number): Observable<void> {
+    return this.http.delete<void>(
+      `${this.apiUrl}/${id}/brouillon/documents-additionnels/${documentId}`,
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
+
   getPhotos(id: number): Observable<PropertyDraftPhoto[]> {
     return this.http.get<PropertyDraftPhoto[]>(`${this.apiUrl}/${id}/brouillon/photos`, {
       withCredentials: environment.authSessionCookiesEnabled,
@@ -154,6 +188,14 @@ export class PublishPropertyApiService {
     });
   }
 
+  renamePhoto(id: number, photoId: number, alternativeText: string): Observable<void> {
+    return this.http.put<void>(
+      `${this.apiUrl}/${id}/brouillon/photos/${photoId}/texte-alternatif`,
+      { texteAlternatif: alternativeText },
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
+
   startPhotoEdit(id: number, photoId: number, request: PhotoEditRequest): Observable<PhotoEditStatus> {
     return this.http.post<PhotoEditStatus>(this.photoEditsUrl(id, photoId), request, {
       withCredentials: environment.authSessionCookiesEnabled,
@@ -173,7 +215,28 @@ export class PublishPropertyApiService {
     });
   }
 
-  acceptPhotoEdit(id: number, photoId: number, editId: string): Observable<PropertyDraftPhoto> {
+  protected generateLocalEdit(file: File, request: PhotoEditRequest) {
+    const body = new FormData();
+    body.append('fichier', file);
+    for (const [key, value] of Object.entries(request)) {
+      if (typeof value === 'string') body.append(key, value);
+    }
+    return this.http.post<{ proof: string; content: string; contentType: string }>(
+      `${this.apiUrl}/retouches-ia/locales`, body,
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
+
+  acceptPhotoEdit(id: number, photoId: number, editId: string, preview?: Blob): Observable<PropertyDraftPhoto> {
+    if (preview) {
+      const body = new FormData();
+      body.append('fichier', preview, 'retouche');
+      body.append('proof', editId);
+      return this.http.post<PropertyDraftPhoto>(
+        `${this.photoEditsUrl(id, photoId)}/accepter-locale`, body,
+        { withCredentials: environment.authSessionCookiesEnabled },
+      );
+    }
     return this.http.post<PropertyDraftPhoto>(
       `${this.photoEditUrl(id, photoId, editId)}/accepter`,
       {},
@@ -223,6 +286,14 @@ export class PublishPropertyApiService {
     return this.http.delete<void>(`${this.apiUrl}/${id}/brouillon/vues-360/${tourId}`, {
       withCredentials: environment.authSessionCookiesEnabled,
     });
+  }
+
+  renameTour(id: number, tourId: number, label: string): Observable<void> {
+    return this.http.put<void>(
+      `${this.apiUrl}/${id}/brouillon/vues-360/${tourId}/libelle`,
+      { libelle: label },
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
   }
 
   getCompleteness(id: number): Observable<PropertyDraftCompleteness> {

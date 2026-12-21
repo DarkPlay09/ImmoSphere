@@ -1,0 +1,263 @@
+<div class="rich-editor" [class.rich-editor--invalid]="invalid()">
+  <div
+    class="rich-editor__toolbar"
+    role="toolbar"
+    [attr.aria-label]="'richText.editor.toolbarLabel' | translate"
+  >
+    <div class="rich-editor__group">
+      <button
+        type="button"
+        class="rich-editor__tool"
+        [class.rich-editor__tool--active]="activeStyle() === 'normal'"
+        [attr.aria-pressed]="activeStyle() === 'normal'"
+        [disabled]="disabled()"
+        [title]="'richText.editor.normalShortcut' | translate"
+        (click)="applyStyle('normal')"
+      >
+        {{ 'richText.editor.normal' | translate }}
+      </button>
+
+      <button
+        type="button"
+        class="rich-editor__tool"
+        [class.rich-editor__tool--active]="activeStyle() === 'heading'"
+        [attr.aria-pressed]="activeStyle() === 'heading'"
+        [disabled]="disabled()"
+        [title]="'richText.editor.headingShortcut' | translate"
+        (click)="applyStyle('heading')"
+      >
+        {{ 'richText.editor.heading' | translate }}
+      </button>
+
+      <button
+        type="button"
+        class="rich-editor__tool"
+        [class.rich-editor__tool--active]="activeStyle() === 'subheading'"
+        [attr.aria-pressed]="activeStyle() === 'subheading'"
+        [disabled]="disabled()"
+        [title]="'richText.editor.subheadingShortcut' | translate"
+        (click)="applyStyle('subheading')"
+      >
+        {{ 'richText.editor.subheading' | translate }}
+      </button>
+    </div>
+
+    <div class="rich-editor__group">
+      <button
+        type="button"
+        class="rich-editor__tool"
+        [class.rich-editor__tool--active]="activeBold()"
+        [attr.aria-pressed]="activeBold()"
+        [disabled]="disabled()"
+        [title]="'richText.editor.boldShortcut' | translate"
+        (mousedown)="$event.preventDefault()"
+        (click)="toggleInline('bold')"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">format_bold</span>
+        <span>{{ 'richText.editor.bold' | translate }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="rich-editor__tool"
+        [class.rich-editor__tool--active]="activeItalic()"
+        [attr.aria-pressed]="activeItalic()"
+        [disabled]="disabled()"
+        [title]="'richText.editor.italicShortcut' | translate"
+        (mousedown)="$event.preventDefault()"
+        (click)="toggleInline('italic')"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">format_italic</span>
+        <span>{{ 'richText.editor.italic' | translate }}</span>
+      </button>
+    </div>
+
+    <div class="rich-editor__group">
+      <button
+        type="button"
+        class="rich-editor__tool"
+        [class.rich-editor__tool--active]="linkBarOpen()"
+        [attr.aria-pressed]="linkBarOpen()"
+        [disabled]="disabled()"
+        [title]="'richText.editor.linkShortcut' | translate"
+        (click)="openLinkBar()"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">link</span>
+        <span>{{ 'richText.editor.link' | translate }}</span>
+      </button>
+
+      @if (allowColors()) {
+        <button
+          type="button"
+          class="rich-editor__tool"
+          [class.rich-editor__tool--active]="colorMenuOpen()"
+          [attr.aria-expanded]="colorMenuOpen()"
+          [attr.aria-pressed]="colorMenuOpen()"
+          [disabled]="disabled()"
+          (click)="toggleColorMenu()"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+          <span>{{ 'richText.editor.color' | translate }}</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (hasSelection() && !disabled() && !linkBarOpen()) {
+    <div
+      class="rich-editor__floating"
+      role="toolbar"
+      [attr.aria-label]="'richText.editor.floatingToolbarLabel' | translate"
+    >
+      <span class="rich-editor__floating-hint">{{ 'richText.editor.selectionHint' | translate }}</span>
+      <button
+        type="button"
+        class="rich-editor__floating-btn"
+        [attr.aria-pressed]="activeStyle() === 'normal'"
+        (mousedown)="$event.preventDefault()"
+        (click)="applyStyle('normal')"
+      >
+        {{ 'richText.editor.normal' | translate }}
+      </button>
+      <button
+        type="button"
+        class="rich-editor__floating-btn"
+        [attr.aria-pressed]="activeStyle() === 'heading'"
+        (mousedown)="$event.preventDefault()"
+        (click)="applyStyle('heading')"
+      >
+        {{ 'richText.editor.heading' | translate }}
+      </button>
+      <button
+        type="button"
+        class="rich-editor__floating-btn"
+        [attr.aria-pressed]="activeStyle() === 'subheading'"
+        (mousedown)="$event.preventDefault()"
+        (click)="applyStyle('subheading')"
+      >
+        {{ 'richText.editor.subheading' | translate }}
+      </button>
+      <button
+        type="button"
+        class="rich-editor__floating-btn"
+        [attr.aria-pressed]="activeBold()"
+        (mousedown)="$event.preventDefault()"
+        (click)="toggleInline('bold')"
+      >
+        {{ 'richText.editor.bold' | translate }}
+      </button>
+      <button
+        type="button"
+        class="rich-editor__floating-btn"
+        [attr.aria-pressed]="activeItalic()"
+        (mousedown)="$event.preventDefault()"
+        (click)="toggleInline('italic')"
+      >
+        {{ 'richText.editor.italic' | translate }}
+      </button>
+      <button
+        type="button"
+        class="rich-editor__floating-btn"
+        [attr.aria-pressed]="linkBarOpen()"
+        (mousedown)="$event.preventDefault()"
+        (click)="openLinkBar()"
+      >
+        {{ 'richText.editor.link' | translate }}
+      </button>
+    </div>
+  }
+
+  @if (allowColors() && colorMenuOpen()) {
+    <div
+      class="rich-editor__palette"
+      role="group"
+      [attr.aria-label]="'richText.editor.colorPaletteLabel' | translate"
+    >
+      @for (color of colors; track color.code) {
+        <button
+          type="button"
+          class="rich-editor__swatch"
+          [title]="color.labelKey | translate"
+          (mousedown)="$event.preventDefault()"
+          (click)="applyColor(color.code)"
+        >
+          <span
+            class="rich-editor__swatch-dot"
+            [style.background-color]="color.hex"
+            aria-hidden="true"
+          ></span>
+          <span>{{ color.labelKey | translate }}</span>
+        </button>
+      }
+    </div>
+  }
+
+  @if (linkBarOpen()) {
+    <div class="rich-editor__link-bar">
+      <div class="rich-editor__link-inputs">
+        <input
+          type="url"
+          class="rich-editor__link-input"
+          [value]="linkUrl()"
+          [placeholder]="'richText.editor.linkUrlPlaceholder' | translate"
+          [attr.aria-label]="'richText.editor.linkUrlLabel' | translate"
+          (input)="onLinkUrlInput($event)"
+        />
+        <input
+          type="text"
+          class="rich-editor__link-input"
+          [value]="linkLabel()"
+          [placeholder]="'richText.editor.linkTextPlaceholder' | translate"
+          [attr.aria-label]="'richText.editor.linkTextLabel' | translate"
+          (input)="onLinkLabelInput($event)"
+        />
+      </div>
+      <div class="rich-editor__link-actions">
+        <button type="button" class="rich-editor__link-cancel" (click)="closeLinkBar()">
+          {{ 'richText.editor.cancel' | translate }}
+        </button>
+        <button type="button" class="rich-editor__link-insert" (click)="confirmLink()">
+          {{ 'richText.editor.insertLink' | translate }}
+        </button>
+      </div>
+      @if (linkErrorKey(); as err) {
+        <p class="rich-editor__link-error" role="alert">{{ err | translate }}</p>
+      }
+    </div>
+  }
+
+  <textarea
+    #editorTextarea
+    class="rich-editor__textarea"
+    [id]="inputId()"
+    [rows]="rows()"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [attr.maxlength]="maxLength()"
+    [disabled]="disabled()"
+    [attr.aria-invalid]="invalid()"
+    [attr.aria-describedby]="describedBy()"
+    (input)="onInput($event)"
+    (select)="onSelectionChange()"
+    (click)="onSelectionChange()"
+    (keyup)="onSelectionChange()"
+    (keydown)="onKeydown($event)"
+    (blur)="blurred.emit()"
+  ></textarea>
+
+  <div class="rich-editor__footer">
+    <span class="rich-editor__hint">{{ 'richText.editor.helpHint' | translate }}</span>
+    <span class="rich-editor__counter" aria-live="polite">
+      {{ charCount() }} / {{ maxLength() }}
+    </span>
+  </div>
+
+  @if (hasContent()) {
+    <div class="rich-editor__preview">
+      <span class="rich-editor__preview-title">
+        {{ 'richText.editor.livePreview' | translate }}
+      </span>
+      <app-rich-text-display [content]="value()" [allowColors]="allowColors()" />
+    </div>
+  }
+</div>

@@ -1,13 +1,20 @@
 <div class="my-profile">
   <div class="my-profile__heading">
     <span class="my-profile__space">
-      <span class="material-symbols-outlined" aria-hidden="true">person</span>
-      {{ 'account.space' | translate }}
+      <span class="material-symbols-outlined" aria-hidden="true">{{
+        isAdmin() ? 'admin_panel_settings' : 'person'
+      }}</span>
+      {{ (isAdmin() ? 'management.spaces.admin' : 'account.space') | translate }}
     </span>
-    <app-management-page-header titleKey="profile.title" descriptionKey="profile.description" />
+    <app-management-page-header
+      [titleKey]="isAdmin() ? 'admin.profile.title' : 'profile.title'"
+      [descriptionKey]="isAdmin() ? 'admin.profile.description' : 'profile.description'"
+    />
   </div>
 
-  <app-filter-tabs [tabs]="tabs" selected="personal" labelKey="profile.title" />
+  @if (!isAdmin()) {
+    <app-filter-tabs [tabs]="tabs" selected="personal" labelKey="profile.title" />
+  }
 
   <app-section-card
     titleKey="profile.personal.title"
@@ -65,6 +72,7 @@
               type="email"
               formControlName="email"
               autocomplete="email"
+              (input)="resetEmailConfirmation()"
               required
               [attr.aria-invalid]="showError('email')"
               [attr.aria-describedby]="showError('email') ? 'profile-email-error' : null"
@@ -85,6 +93,7 @@
               type="tel"
               formControlName="phoneNumber"
               autocomplete="tel"
+              [required]="isAgent()"
               placeholder="+32 471 00 00 00"
               [attr.aria-invalid]="showError('phoneNumber')"
               [attr.aria-describedby]="showError('phoneNumber') ? 'profile-phone-error' : null"
@@ -96,7 +105,63 @@
             }}</span>
           }
         </div>
+        @if (isAgent()) {
+          <div class="my-profile__field">
+            <label for="profile-enterprise-number">{{ 'profile.fields.enterpriseNumber' | translate }}</label>
+            <input
+              id="profile-enterprise-number"
+              type="text"
+              formControlName="enterpriseNumber"
+              maxlength="64"
+              placeholder="BE0123.456.789"
+              [attr.aria-invalid]="showError('enterpriseNumber')"
+              [attr.aria-describedby]="
+                showError('enterpriseNumber') ? 'profile-enterprise-number-error' : null
+              "
+            />
+            @if (showError('enterpriseNumber')) {
+              <span class="my-profile__error" id="profile-enterprise-number-error">{{
+                validationError('enterpriseNumber') | translate
+              }}</span>
+            }
+          </div>
+          <div class="my-profile__field">
+            <label for="profile-approval-number">{{ 'profile.fields.approvalNumber' | translate }}</label>
+            <input
+              id="profile-approval-number"
+              type="text"
+              formControlName="approvalNumber"
+              required
+              placeholder="IPI-501234"
+              [attr.aria-invalid]="showError('approvalNumber')"
+              [attr.aria-describedby]="
+                showError('approvalNumber') ? 'profile-approval-number-error' : null
+              "
+            />
+            @if (showError('approvalNumber')) {
+              <span class="my-profile__error" id="profile-approval-number-error">{{
+                validationError('approvalNumber') | translate
+              }}</span>
+            }
+          </div>
+        }
       </div>
+      @if (pendingEmail()) {
+        <app-alert titleKey="profile.emailChange.sent" tone="neutral" />
+        <div class="my-profile__field">
+          <label for="profile-email-code">{{ 'profile.emailChange.code' | translate }}</label>
+          <input
+            id="profile-email-code"
+            type="text"
+            [formControl]="emailChangeCode"
+            inputmode="numeric"
+            maxlength="6"
+            autocomplete="one-time-code"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+        </div>
+      }
       @if (saved()) {
         <app-alert titleKey="profile.personal.saved" tone="success" />
       }
@@ -104,9 +169,19 @@
         <app-alert [titleKey]="key" tone="danger" />
       }
       <div class="my-profile__actions">
+        @if (pendingEmail()) {
+          <app-action-button
+            type="button"
+            labelKey="profile.emailChange.resend"
+            variant="secondary"
+            size="lg"
+            [disabled]="saving()"
+            (actionRequested)="save(true)"
+          />
+        }
         <app-action-button
           type="submit"
-          labelKey="profile.personal.save"
+          [labelKey]="pendingEmail() ? 'profile.emailChange.confirm' : 'profile.personal.save'"
           loadingLabelKey="profile.personal.saving"
           iconSrc="icons/profile/save.svg"
           [loading]="saving()"
@@ -116,12 +191,17 @@
     </form>
   </app-section-card>
 
-  @if (currentUser()?.role === 'Notaire') {
-    <app-notary-profile [user]="currentUser()!" />
+  @if (isAgent()) {
+    <app-section-card titleKey="agencyRequest.agency" [divided]="true">
+      <a class="my-profile__password-button" routerLink="/account/profile/agency-request">
+        <span class="material-symbols-outlined" aria-hidden="true">domain_add</span>
+        {{ 'agencyRequest.title' | translate }}
+      </a>
+    </app-section-card>
   }
 
-  @if (currentUser()?.role === 'Administrateur') {
-    <app-notary-verification />
+  @if (currentUser()?.role === 'Notaire') {
+    <app-notary-profile [user]="currentUser()!" />
   }
 
   <app-section-card titleKey="profile.security.title" iconSrc="icons/faq/lock.svg" [divided]="true">

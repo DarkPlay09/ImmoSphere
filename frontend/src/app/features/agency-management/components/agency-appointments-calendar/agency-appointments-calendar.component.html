@@ -1,0 +1,132 @@
+<div class="agency-calendar">
+  <div class="agency-calendar__header">
+    <div class="agency-calendar__nav">
+      <button
+        type="button"
+        class="agency-calendar__nav-btn"
+        [attr.aria-label]="'appointments.calendar.previous' | translate"
+        (click)="changeMonth(-1)"
+      >
+        <img src="icons/agency-appointments/chevron-left.svg" alt="" width="6" height="10" />
+      </button>
+      <h2 class="agency-calendar__month" aria-live="polite">{{ monthLabel() }}</h2>
+      <button
+        type="button"
+        class="agency-calendar__nav-btn agency-calendar__nav-btn--next"
+        [attr.aria-label]="'appointments.calendar.next' | translate"
+        (click)="changeMonth(1)"
+      >
+        <img src="icons/agency-appointments/chevron-left.svg" alt="" width="6" height="10" />
+      </button>
+    </div>
+
+    <button type="button" class="agency-calendar__today-btn" (click)="goToToday()">
+      {{ 'appointments.calendar.today' | translate }}
+    </button>
+  </div>
+
+  <app-appointment-calendar-legend [statuses]="legendStatuses" />
+
+  <div class="agency-calendar__weekdays" aria-hidden="true">
+    @for (weekday of weekdays(); track $index) {
+      <span>{{ weekday }}</span>
+    }
+  </div>
+
+  <div class="agency-calendar__grid">
+    @for (day of days(); track day.key) {
+      <div
+        class="agency-calendar__cell"
+        [class.agency-calendar__cell--outside]="!day.currentMonth"
+        [class.agency-calendar__cell--today]="day.key === todayKey"
+        [class.agency-calendar__cell--selected]="selectedDay() === day.key"
+      >
+        <button
+          type="button"
+          class="agency-calendar__day-btn"
+          [disabled]="!day.currentMonth"
+          [attr.aria-pressed]="selectedDay() === day.key"
+          [attr.aria-label]="'appointments.calendar.dayLabel' | translate: { date: day.label, count: day.appointments.length }"
+          (click)="selectDay(day.key)"
+        >
+          <span class="agency-calendar__day-number">{{ day.number }}</span>
+          @if (day.appointments.length > 0) {
+            <span class="agency-calendar__day-count">{{ day.appointments.length }}</span>
+          }
+        </button>
+
+        <div class="agency-calendar__events">
+          @for (item of day.appointments.slice(0, 2); track item.id) {
+            @let visual = statusVisual(item);
+            <button
+              type="button"
+              class="agency-calendar__event"
+              [attr.data-status]="visual.status"
+              [style.background-color]="visual.background"
+              [style.color]="visual.text"
+              [style.border-color]="visual.border"
+              [title]="(statusLabelKey(item) | translate) + ' — ' + formatTime(item.dateTimeUtc)"
+              (click)="inspect.emit(item)"
+            >
+              <span aria-hidden="true">{{ visual.symbol }}</span>
+              <strong>{{ formatTime(item.dateTimeUtc) }}</strong>
+              <span class="agency-calendar__event-title">
+                {{ item.property.title || ('agencyManagement.appointments.untitledProperty' | translate) }}
+              </span>
+            </button>
+          }
+          @if (day.appointments.length > 2) {
+            <button type="button" class="agency-calendar__more" (click)="selectDay(day.key)">
+              {{ 'appointments.calendar.more' | translate: { count: day.appointments.length - 2 } }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (selectedDay(); as dayKey) {
+    <section class="agency-calendar__day-panel" aria-live="polite">
+      <div class="agency-calendar__day-panel-head">
+        <h3>{{ selectedDayAppointments().length > 0 ? formatFullDate(selectedDayAppointments()[0].dateTimeUtc) : dayKey }}</h3>
+        <button type="button" class="agency-calendar__clear-btn" (click)="selectedDay.set(null)">
+          {{ 'appointments.calendar.allDays' | translate }}
+        </button>
+      </div>
+
+      @if (selectedDayAppointments().length === 0) {
+        <p class="agency-calendar__day-empty">{{ 'appointments.calendar.empty' | translate }}</p>
+      } @else {
+        <ul class="agency-calendar__day-list" role="list">
+          @for (item of selectedDayAppointments(); track item.id) {
+            <li class="agency-calendar__day-item">
+              <div class="agency-calendar__day-item-main">
+                <strong>{{ formatTimeRange(item) }}</strong>
+                <span>{{ item.property.title || ('agencyManagement.appointments.untitledProperty' | translate) }}</span>
+                <span class="agency-calendar__day-item-meta">
+                  {{ clientName(item) }} · {{ agentName(item) }}
+                </span>
+              </div>
+              <div class="agency-calendar__day-item-end">
+                @let visual = statusVisual(item);
+                <span
+                  class="agency-calendar__status"
+                  [attr.data-status]="visual.status"
+                  [style.background-color]="visual.background"
+                  [style.color]="visual.text"
+                  [style.border-color]="visual.border"
+                >
+                  <span aria-hidden="true">{{ visual.symbol }}</span>
+                  {{ statusLabelKey(item) | translate }}
+                </span>
+                <button type="button" class="agency-calendar__detail-btn" (click)="inspect.emit(item)">
+                  {{ 'agencyManagement.appointments.actions.detail' | translate }}
+                </button>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+</div>

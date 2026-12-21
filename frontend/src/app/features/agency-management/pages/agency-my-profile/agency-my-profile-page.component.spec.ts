@@ -18,6 +18,8 @@ const MEMBER: AgencyMemberProfile = {
   phoneNumber: '+3242205870',
   photoUrl: null,
   isManager: false,
+  enterpriseNumber: 'BE0451.829.304',
+  approvalNumber: 'IPI-501201',
   agency: { id: 3, name: 'Horizon Immo Liège', ipiNumber: '508.214', logoUrl: null },
   stats: { activeListings: 24, visitsThisMonth: 42, averageRating: 4.9, reviewCount: 12 },
 };
@@ -117,6 +119,8 @@ describe('AgencyMyProfilePageComponent', () => {
       name: 'Dupont',
       email: MEMBER.email,
       phoneNumber: '+32 471 23 45 67',
+      enterpriseNumber: 'BE0451.829.304',
+      approvalNumber: 'IPI-501201',
     });
     expect(api.changePassword).not.toHaveBeenCalled();
     expect(element().querySelector('app-alert[tone="success"]')).not.toBeNull();
@@ -124,15 +128,21 @@ describe('AgencyMyProfilePageComponent', () => {
     expect(TestBed.inject(AgencyMemberStore).member()?.phoneNumber).toBe('+32 471 23 45 67');
   });
 
-  it('refuse un prénom vide et un téléphone mal formé, avec un message sous chaque champ', () => {
-    type('agency-profile-given-name', '');
+  it('refuse un prénom vide, un agrément vide et un téléphone mal formé', () => {
+    type('agency-profile-given-name', '   ');
     type('agency-profile-phone', '12');
+    type('agency-profile-enterprise-number', '  ');
+    type('agency-profile-approval-number', '');
     submit();
 
     expect(api.updateProfile).not.toHaveBeenCalled();
     expect(element().querySelector('#agency-profile-given-name-error')).not.toBeNull();
     expect(element().querySelector('#agency-profile-phone-error')).not.toBeNull();
+    expect(element().querySelector('#agency-profile-enterprise-number-error')).toBeNull();
+    expect(element().querySelector('#agency-profile-approval-number-error')).not.toBeNull();
     expect(input('agency-profile-phone').getAttribute('aria-invalid')).toBe('true');
+    expect(input('agency-profile-enterprise-number').getAttribute('aria-invalid')).toBe('false');
+    expect(input('agency-profile-approval-number').getAttribute('aria-invalid')).toBe('true');
   });
 
   it('change le mot de passe sans toucher aux coordonnées, puis vide les champs', () => {

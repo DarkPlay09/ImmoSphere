@@ -1,0 +1,295 @@
+﻿
+<div class="acquisition-simulator">
+  <header class="acquisition-simulator__header">
+    <a
+      class="acquisition-simulator__back"
+      routerLink="/account/dashboard"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">
+        arrow_back
+      </span>
+      {{ 'acquisitionSimulator.back' | translate }}
+    </a>
+
+    <h1>{{ 'acquisitionSimulator.title' | translate }}</h1>
+
+    <p>{{ 'acquisitionSimulator.description' | translate }}</p>
+  </header>
+
+  <div class="acquisition-simulator__grid">
+    <section
+      class="acquisition-simulator__panel"
+      aria-labelledby="acquisition-input-title"
+    >
+      <h2 id="acquisition-input-title">
+        {{ 'acquisitionSimulator.form.title' | translate }}
+      </h2>
+
+      <div class="acquisition-simulator__field">
+        <label for="acquisition-price">
+          {{ 'acquisitionSimulator.form.price' | translate }}
+        </label>
+
+        <div class="acquisition-simulator__input-wrapper">
+          <input
+            #priceInput
+            id="acquisition-price"
+            type="number"
+            min="0.01"
+            max="100000000"
+            step="0.01"
+            inputmode="decimal"
+            placeholder="300000"
+            [value]="purchasePrice() ?? ''"
+            [attr.aria-invalid]="purchasePrice() !== null && !priceValid()"
+            (input)="setPrice(priceInput.value)"
+          />
+
+          <span aria-hidden="true">€</span>
+        </div>
+
+        @if (purchasePrice() !== null && !priceValid()) {
+          <small class="acquisition-simulator__field-error">
+            {{ 'acquisitionSimulator.errors.invalidPrice' | translate }}
+          </small>
+        }
+      </div>
+
+      <div class="acquisition-simulator__field">
+        <label for="acquisition-region">
+          {{ 'acquisitionSimulator.form.region' | translate }}
+        </label>
+
+        <select
+          #regionInput
+          id="acquisition-region"
+          [value]="region()"
+          (change)="setRegion(regionInput.value)"
+        >
+          <option value="" disabled>
+            {{ 'acquisitionSimulator.form.selectRegion' | translate }}
+          </option>
+
+          @for (item of regions; track item) {
+            <option [value]="item">
+              {{ ('acquisitionSimulator.regions.' + item) | translate }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="acquisition-simulator__field">
+        <label for="acquisition-date">
+          {{ 'acquisitionSimulator.form.referenceDate' | translate }}
+        </label>
+
+        <input
+          #dateInput
+          id="acquisition-date"
+          type="date"
+          [value]="referenceDate()"
+          (change)="referenceDate.set(dateInput.value)"
+        />
+      </div>
+
+      <label class="acquisition-simulator__checkbox">
+        <input
+          #eligibilityInput
+          type="checkbox"
+          [checked]="eligibleForReducedRegime()"
+          (change)="eligibleForReducedRegime.set(eligibilityInput.checked)"
+        />
+
+        <span>
+          <strong>
+            {{ 'acquisitionSimulator.form.eligible' | translate }}
+          </strong>
+
+          <small>
+            {{ 'acquisitionSimulator.form.eligibleDescription' | translate }}
+          </small>
+        </span>
+      </label>
+
+      <p class="acquisition-simulator__automatic">
+        <span class="material-symbols-outlined" aria-hidden="true">
+          sync
+        </span>
+
+        {{ 'acquisitionSimulator.form.automatic' | translate }}
+      </p>
+    </section>
+
+    <section
+      class="acquisition-simulator__panel"
+      aria-labelledby="acquisition-result-title"
+      [attr.aria-busy]="loading()"
+    >
+      <h2 id="acquisition-result-title">
+        {{ 'acquisitionSimulator.result.title' | translate }}
+      </h2>
+
+      @if (loading()) {
+        <div
+          class="acquisition-simulator__state"
+          role="status"
+        >
+          <span class="acquisition-simulator__spinner"></span>
+
+          <p>{{ 'acquisitionSimulator.loading' | translate }}</p>
+        </div>
+      } @else if (errorKey(); as error) {
+        <div
+          class="acquisition-simulator__state"
+          role="alert"
+        >
+          <span class="material-symbols-outlined">
+            error_outline
+          </span>
+
+          <p>{{ error | translate }}</p>
+
+          <button
+            type="button"
+            class="acquisition-simulator__button"
+            (click)="retry()"
+          >
+            {{ 'ui.alert.retry' | translate }}
+          </button>
+        </div>
+      } @else if (result(); as simulation) {
+        @let locale = 'propertyDetail.appointment.locale' | translate;
+
+        <div class="acquisition-simulator__highlight">
+          <span>
+            {{ 'acquisitionSimulator.result.registrationFees' | translate }}
+          </span>
+
+          <strong>
+            {{ formatCurrency(simulation.registrationFees, locale) }}
+          </strong>
+        </div>
+
+        <dl class="acquisition-simulator__details">
+          <div>
+            <dt>{{ 'acquisitionSimulator.form.price' | translate }}</dt>
+            <dd>{{ formatCurrency(simulation.purchasePrice, locale) }}</dd>
+          </div>
+
+          <div>
+            <dt>{{ 'acquisitionSimulator.result.rate' | translate }}</dt>
+            <dd>{{ formatPercentage(simulation.registrationRate, locale) }}</dd>
+          </div>
+
+          <div>
+            <dt>{{ 'acquisitionSimulator.result.standardRate' | translate }}</dt>
+            <dd>{{ formatPercentage(simulation.standardRate, locale) }}</dd>
+          </div>
+
+          <div>
+            <dt>{{ 'acquisitionSimulator.result.taxableAmount' | translate }}</dt>
+            <dd>{{ formatCurrency(simulation.taxableAmount, locale) }}</dd>
+          </div>
+
+          <div>
+            <dt>{{ 'acquisitionSimulator.result.allowance' | translate }}</dt>
+            <dd>{{ formatCurrency(simulation.allowance, locale) }}</dd>
+          </div>
+
+          <div class="acquisition-simulator__savings">
+            <dt>{{ 'acquisitionSimulator.result.savings' | translate }}</dt>
+            <dd>{{ formatCurrency(simulation.taxSavings, locale) }}</dd>
+          </div>
+        </dl>
+
+        <div class="acquisition-simulator__total">
+          <span>{{ 'acquisitionSimulator.result.subtotal' | translate }}</span>
+
+          <strong>
+            {{ formatCurrency(simulation.subtotal, locale) }}
+          </strong>
+        </div>
+
+        <div class="acquisition-simulator__chart" aria-hidden="true">
+          <div
+            class="acquisition-simulator__chart-price"
+            [style.width.%]="purchaseShare()"
+          ></div>
+
+          <div class="acquisition-simulator__chart-fees"></div>
+        </div>
+
+        <div class="acquisition-simulator__legend">
+          <span>
+            <i class="acquisition-simulator__legend-price"></i>
+            {{ 'acquisitionSimulator.form.price' | translate }}
+          </span>
+
+          <span>
+            <i class="acquisition-simulator__legend-fees"></i>
+            {{ 'acquisitionSimulator.result.registrationFees' | translate }}
+          </span>
+        </div>
+
+        <div class="acquisition-simulator__sources">
+          <h3>{{ 'acquisitionSimulator.result.sources' | translate }}</h3>
+
+          <p>
+            {{ 'acquisitionSimulator.result.rulesUntil' | translate }}
+            <time [attr.datetime]="simulation.rulesVerifiedUntil">
+              {{ simulation.rulesVerifiedUntil }}
+            </time>
+          </p>
+
+          @for (source of simulation.sourceUrls; track source; let i = $index) {
+            <a
+              [href]="source"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ 'acquisitionSimulator.result.source' | translate }} {{ i + 1 }}
+
+              <span class="material-symbols-outlined" aria-hidden="true">
+                open_in_new
+              </span>
+            </a>
+          }
+        </div>
+      } @else {
+        <div class="acquisition-simulator__state">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            calculate
+          </span>
+
+          <h3>{{ 'acquisitionSimulator.empty.title' | translate }}</h3>
+
+          <p>{{ 'acquisitionSimulator.empty.description' | translate }}</p>
+        </div>
+      }
+    </section>
+  </div>
+
+  <aside class="acquisition-simulator__information">
+    <span class="material-symbols-outlined" aria-hidden="true">
+      info
+    </span>
+
+    <div>
+      <h3>{{ 'acquisitionSimulator.information.title' | translate }}</h3>
+
+      <p>{{ 'acquisitionSimulator.information.description' | translate }}</p>
+
+      <a
+        href="https://www.notaire.be/calculateurs"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ 'acquisitionSimulator.information.notaryLink' | translate }}
+
+        <span class="material-symbols-outlined" aria-hidden="true">
+          open_in_new
+        </span>
+      </a>
+    </div>
+  </aside>
+</div>

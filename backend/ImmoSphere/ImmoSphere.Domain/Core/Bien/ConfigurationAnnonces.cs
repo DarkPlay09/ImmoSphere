@@ -15,6 +15,9 @@ public sealed class ConfigurationAnnonces
     public long TaillePebMaximumOctets { get; set; } = 10 * 1024 * 1024;
     public string RepertoireVues360 { get; set; } = "uploads/biens-360";
     public string RepertoirePeb { get; set; } = "uploads/peb";
+    public int NombreDocumentsAdditionnelsMaximum { get; set; } = 20;
+    public long TailleDocumentAdditionnelMaximumOctets { get; set; } = 10 * 1024 * 1024;
+    public string RepertoireDocumentsAdditionnels { get; set; } = "uploads/documents-biens";
     public Dictionary<string, int> LimitesParAbonnement { get; set; } =
         new(StringComparer.OrdinalIgnoreCase);
 }

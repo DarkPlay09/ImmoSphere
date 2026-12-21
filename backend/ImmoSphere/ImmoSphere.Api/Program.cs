@@ -19,6 +19,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Threading.RateLimiting;
 
@@ -202,6 +203,17 @@ builder.Services.AddRateLimiter(options =>
         )
     );
 
+    options.AddPolicy("changement-adresse-email", context => RateLimitPartition.GetFixedWindowLimiter(
+        partitionKey: context.User.FindFirst(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)?.Value
+            ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        factory: _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 5,
+            Window = TimeSpan.FromMinutes(5),
+            QueueLimit = 0,
+            AutoReplenishment = true
+        }));
+
     // Changement de mot de passe depuis le profil : limite les essais du mot de passe actuel (par compte).
     options.AddPolicy("changement-mot-de-passe", context => RateLimitPartition.GetFixedWindowLimiter(
         partitionKey: context.User.FindFirst(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)?.Value
@@ -246,7 +258,9 @@ builder.Services.AddScoped<INotariesRepository, NotariesRepository>();
 builder.Services.AddScoped<INotaryAssociationRepository, NotaryAssociationRepository>();
 builder.Services.AddScoped<INotaryCaseRepository, NotaryCaseRepository>();
 builder.Services.AddScoped<INotaryProfileRepository, NotaryProfileRepository>();
+builder.Services.AddScoped<INotaryReviewsRepository, NotaryReviewsRepository>();
 builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
+builder.Services.AddScoped<IHistoriqueConsultationBienRepository, HistoriqueConsultationBienRepository>();
 builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
 builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
 builder.Services.AddScoped<IRendezVousService, RendezVousService>();
@@ -256,6 +270,7 @@ builder.Services.AddScoped<IProfilAgentRepository, ProfilAgentRepository>();
 builder.Services.AddScoped<IMotDePasseRepository, MotDePasseRepository>();
 builder.Services.AddScoped<IEquipeAgenceRepository, EquipeAgenceRepository>();
 builder.Services.AddScoped<IRattachementAgentRepository, RattachementAgentRepository>();
+builder.Services.AddScoped<IRetraitRoleGestionnaireRepository, RetraitRoleGestionnaireRepository>();
 builder.Services.AddScoped<IAvisGestionAgenceRepository, AvisGestionAgenceRepository>();
 builder.Services.AddScoped<ISignalementAvisRepository, SignalementAvisRepository>();
 builder.Services.AddScoped<IAbonnementAgenceRepository, AbonnementAgenceRepository>();
@@ -288,7 +303,10 @@ builder.Services.AddScoped<IAdministrateurRepository, AdministrateurRepository>(
 builder.Services.AddScoped<IVerificationSuspensionRepository, VerificationSuspensionRepository>();
 builder.Services.AddScoped<IModerationUtilisateursRepository, ModerationUtilisateursRepository>();
 builder.Services.AddScoped<IModerationAnnoncesRepository, ModerationAnnoncesRepository>();
+builder.Services.AddScoped<IAnnoncesAdminRepository, AnnoncesAdminRepository>();
 builder.Services.AddScoped<IModerationAvisRepository, ModerationAvisRepository>();
+builder.Services.AddScoped<IAgencyRequestRepository, DemandesProRepository>();
+builder.Services.AddScoped<IAgencyRequestService, AgencyRequestService>();
 builder.Services.AddScoped<IDemandesProRepository, DemandesProRepository>();
 builder.Services.AddScoped<IFaqAdminRepository, FaqAdminRepository>();
 builder.Services.AddScoped<IConditionsUtilisationRepository, ConditionsUtilisationRepository>();
@@ -298,6 +316,7 @@ builder.Services.AddScoped<ITableauDeBordAdminRepository, TableauDeBordAdminRepo
 // Inscription des services
 // ==========================================
 //                          Interface, Classe qui l'implémente
+builder.Services.AddScoped<INotaryReviewsService, NotaryReviewsService>();
 builder.Services.AddScoped<IBienService, BienService>();
 builder.Services.AddScoped<IBienPhotoService, BienPhotoService>();
 builder.Services.AddScoped<IBienMediaService, BienMediaService>();
@@ -309,6 +328,7 @@ builder.Services.AddHttpClient<IBceRepository, BceRepository>(client =>
     client.Timeout = TimeSpan.FromSeconds(10);
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddScoped<IEmailConfirmationService, EmailConfirmationService>();
+builder.Services.AddScoped<EmailChangeCodeService>();
 builder.Services.AddScoped<IAgenceService, AgenceService>();
 builder.Services.AddScoped<IAvisService, AvisService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
@@ -319,6 +339,7 @@ builder.Services.AddScoped<INotaryCaseService, NotaryCaseService>();
 builder.Services.AddScoped<INotaryDocumentEmailService, NotaryDocumentEmailService>();
 builder.Services.AddScoped<INotaryProfileService, NotaryProfileService>();
 builder.Services.AddScoped<IFavoriService, FavoriService>();
+builder.Services.AddScoped<IHistoriqueConsultationBienService, HistoriqueConsultationBienService>();
 builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
 builder.Services.AddScoped<IUpdateProfileService, UpdateProfileService>();
 builder.Services.AddScoped<IEtatCommercialBienService, EtatCommercialBienService>();
@@ -328,6 +349,7 @@ builder.Services.AddScoped<IEquipeAgenceService, EquipeAgenceService>();
 builder.Services.AddScoped<IRattachementAgentService, RattachementAgentService>();
 builder.Services.AddScoped<INotificationEquipeAgence, NotificationEquipeAgenceService>();
 builder.Services.AddScoped<IPromotionGestionnaireService, PromotionGestionnaireService>();
+builder.Services.AddScoped<IRetraitRoleGestionnaireService, RetraitRoleGestionnaireService>();
 builder.Services.AddScoped<IAvisGestionAgenceService, AvisGestionAgenceService>();
 builder.Services.AddScoped<ISignalementAvisService, SignalementAvisService>();
 builder.Services.AddScoped<IAbonnementAgenceService, AbonnementAgenceService>();
@@ -345,6 +367,7 @@ builder.Services.AddScoped<INotificationAdminService, NotificationAdminService>(
 builder.Services.AddScoped<INotificationModerationService, NotificationModerationService>();
 builder.Services.AddScoped<IModerationUtilisateursService, ModerationUtilisateursService>();
 builder.Services.AddScoped<IModerationAnnoncesService, ModerationAnnoncesService>();
+builder.Services.AddScoped<IAnnoncesAdminService, AnnoncesAdminService>();
 builder.Services.AddScoped<IModerationAvisService, ModerationAvisService>();
 builder.Services.AddScoped<IDemandesProService, DemandesProService>();
 builder.Services.AddScoped<INotificationDemandesProService, NotificationDemandesProService>();
@@ -407,6 +430,20 @@ await using (var scope = app.Services.CreateAsyncScope())
     var db = services.GetRequiredService<ApplicationDbContext>();
     var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
 
+    // 0. En développement uniquement, applique les migrations EF Core en attente
+    // afin d'éviter les décalages de schéma locaux (ex. colonnes ajoutées sur DemandesCreationAgence).
+    if (app.Environment.IsDevelopment() && db.Database.IsRelational())
+    {
+        var pendingMigrations = (await db.Database.GetPendingMigrationsAsync()).ToList();
+        if (pendingMigrations.Count > 0)
+        {
+            await db.Database.MigrateAsync();
+            app.Logger.LogInformation(
+                "Migrations EF Core appliquées en développement : {Migrations}",
+                string.Join(", ", pendingMigrations));
+        }
+    }
+
     // 1. Toujours créer les rôles manquants (idempotent).
     await IdentitySeeder.SeedRolesAsync(roleManager);
     app.Logger.LogInformation("Rôles Identity initialisés.");
@@ -437,14 +474,17 @@ await using (var scope = app.Services.CreateAsyncScope())
         app.Logger.LogInformation("Données immobilières de démonstration initialisées.");
         await ConditionsUtilisationSeeder.SeedAsync(db);
 
-        // Avis de démonstration (UC9) : jamais hors Development.
+        // Avis et données de démonstration locales : jamais hors Development.
         if (app.Environment.IsDevelopment())
         {
+            var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
             await AvisSeeder.SeedDemoAvisAsync(db);
             await VenteSeeder.SeedDemoVentesAsync(db);
             await RendezVousSeeder.SeedDemoRendezVousAsync(db);
             await ModerationSeeder.SeedDemoModerationAsync(db);
             await DemandesProSeeder.SeedDemoDemandesProAsync(db);
+            await DemoProfilesEnrichmentSeeder.SeedAsync(db, userManager);
+            await DemoClientNotaryActivitySeeder.SeedAsync(db);
         }
     }
 }

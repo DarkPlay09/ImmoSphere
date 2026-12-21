@@ -1,4 +1,7 @@
 using System.Data;
+using ImmoSphere.Domain.Exceptions;
+using ImmoSphere.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
 using ImmoSphere.Domain.Core.Admin;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -69,7 +72,7 @@ public sealed partial class DemandesProRepository
         }
 
         var demandeur = reference.Type == TypeDemandePro.CreationAgence
-            ? await AppliquerDecisionAgenceAsync(reference, cancellationToken)
+            ? await AppliquerDecisionAgenceAsync(reference, decision.Statut, cancellationToken)
             : await AppliquerDecisionNotaireAsync(reference, decision.Statut, cancellationToken);
         if (demandeur is null)
         {
@@ -113,11 +116,9 @@ public sealed partial class DemandesProRepository
             demandeur.EntiteNom);
     }
 
-    /// <summary>
-    /// Le modèle ne contient aucun indicateur « agence confirmée » : la décision est seulement enregistrée (règle 9).
-    /// </summary>
     private async Task<DemandeurDecision?> AppliquerDecisionAgenceAsync(
         ReferenceDemandePro reference,
+        StatutDemandePro statut,
         CancellationToken cancellationToken)
     {
         int id = int.Parse(reference.Reference);
@@ -125,9 +126,52 @@ public sealed partial class DemandesProRepository
             .Include(d => d.Utilisateur).ThenInclude(u => u!.IdentityUser)
             .FirstOrDefaultAsync(d => d.Id == id, cancellationToken);
 
-        return demande is null
-            ? null
-            : new DemandeurDecision(demande.Utilisateur, demande.Nom, demande.Localite, demande.CodePostal, demande.DateDemandeUtc);
+        if (demande is null) return null;
+
+        // Les anciennes fiches de démonstration UC39 ne sont pas des dépôts UC28.
+        if (statut == StatutDemandePro.Acceptee && demande.ConditionsAccepteesUtc != null)
+            await CreerAgenceAsync(demande, cancellationToken);
+
+        return new DemandeurDecision(demande.Utilisateur, demande.Nom, demande.Localite, demande.CodePostal, demande.DateDemandeUtc);
+    }
+
+    private async Task CreerAgenceAsync(DemandeCreationAgenceEntity demande, CancellationToken ct)
+    {
+        var agent = demande.Utilisateur;
+        var bce = demande.NumeroBce;
+        if (agent is null || agent.AgenceId != null || string.IsNullOrEmpty(bce)
+            || await _db.AgencesAdministrateurs.AnyAsync(a => a.UtilisateurId == agent.Id, ct)
+            || await _db.Agences.AnyAsync(a => a.Bce != null &&
+                a.Bce.ToUpper().Replace("BE", "").Replace(".", "").Replace(" ", "").Replace("-", "") == bce, ct))
+            throw new CreationAgenceImpossibleException();
+
+        var roles = await (from ur in _db.UserRoles
+                           join role in _db.Roles on ur.RoleId equals role.Id
+                           where ur.UserId == agent.IdentityUserId
+                           select role.Name).ToListAsync(ct);
+        if (!roles.Contains(RoleNames.AgentGestionnaire))
+        {
+            if (!roles.Contains(RoleNames.AgentImmobilier)) throw new CreationAgenceImpossibleException();
+            var roleId = await _db.Roles.Where(r => r.Name == RoleNames.AgentGestionnaire)
+                .Select(r => r.Id).SingleAsync(ct);
+            _db.UserRoles.Add(new IdentityUserRole<string> { UserId = agent.IdentityUserId, RoleId = roleId });
+        }
+
+        var agence = new AgenceEntity
+        {
+            Nom = demande.Nom,
+            Description = demande.Description,
+            Bce = bce,
+            Rue = demande.Rue,
+            Numero = demande.Numero,
+            CodePostal = demande.CodePostal,
+            Localite = demande.Localite,
+            Mail = demande.Email,
+            NumeroTel = demande.Telephone
+        };
+        agent.Agence = agence;
+        agent.NumeroEntreprise = bce;
+        _db.AgencesAdministrateurs.Add(new AgenceAdministrateurEntity { Agence = agence, Utilisateur = agent });
     }
 
     /// <summary>Accepter rend le notaire vérifié ; refuser clôt sa demande (comme le flux de vérification existant).</summary>
@@ -153,24 +197,73 @@ public sealed partial class DemandesProRepository
     private async Task<DemandeLue?> LireAgenceAsync(ReferenceDemandePro reference, CancellationToken cancellationToken)
     {
         int id = int.Parse(reference.Reference);
-        return await _db.DemandesCreationAgence.AsNoTracking()
+        var row = await _db.DemandesCreationAgence.AsNoTracking()
             .Where(d => d.Id == id)
-            .Select(d => new DemandeLue(
-                new DemandeProResume(
-                    TypeDemandePro.CreationAgence,
-                    reference.Reference,
-                    d.Utilisateur != null ? d.Utilisateur.Prenom : string.Empty,
-                    d.Utilisateur != null ? d.Utilisateur.Nom : string.Empty,
-                    d.Nom,
-                    d.Localite,
-                    d.CodePostal,
-                    d.DateDemandeUtc == null ? null : new DateTimeOffset(d.DateDemandeUtc.Value, TimeSpan.Zero),
-                    StatutDemandePro.EnAttente),
-                d.Utilisateur != null ? d.Utilisateur.IdentityUser.Email : null,
-                d.Utilisateur != null ? d.Utilisateur.Telephone : null,
+            .Select(d => new
+            {
+                Prenom = d.Utilisateur != null ? d.Utilisateur.Prenom : string.Empty,
+                NomUtilisateur = d.Utilisateur != null ? d.Utilisateur.Nom : string.Empty,
+                d.Nom,
+                d.Localite,
+                d.CodePostal,
+                d.DateDemandeUtc,
+                EmailUtilisateur = d.Utilisateur != null ? d.Utilisateur.IdentityUser.Email : null,
+                TelephoneUtilisateur = d.Utilisateur != null ? d.Utilisateur.Telephone : null,
+                d.Email,
+                d.Telephone,
+                d.Rue,
+                d.Numero,
                 d.Description,
-                d.NumeroBce))
+                d.NumeroBce,
+            })
             .FirstOrDefaultAsync(cancellationToken);
+
+        if (row is null)
+        {
+            return null;
+        }
+
+        string? description = FormatAgenceDescription(row.Rue, row.Numero, row.Email, row.Telephone, row.Description);
+        DateTimeOffset? dateDemande = row.DateDemandeUtc is DateTime dt
+            ? new DateTimeOffset(DateTime.SpecifyKind(dt, DateTimeKind.Utc))
+            : null;
+
+        return new DemandeLue(
+            new DemandeProResume(
+                TypeDemandePro.CreationAgence,
+                reference.Reference,
+                row.Prenom,
+                row.NomUtilisateur,
+                row.Nom,
+                row.Localite,
+                row.CodePostal,
+                dateDemande,
+                StatutDemandePro.EnAttente),
+            row.Email ?? row.EmailUtilisateur,
+            row.Telephone ?? row.TelephoneUtilisateur,
+            description,
+            row.NumeroBce);
+    }
+
+    private static string? FormatAgenceDescription(
+        string? rue,
+        string? numero,
+        string? email,
+        string? telephone,
+        string? description)
+    {
+        if (string.IsNullOrWhiteSpace(rue))
+        {
+            return description;
+        }
+
+        var parts = new List<string>(3);
+        string adresse = string.Join(' ', new[] { rue.Trim(), numero?.Trim() }.Where(s => !string.IsNullOrWhiteSpace(s)));
+        if (!string.IsNullOrWhiteSpace(adresse)) parts.Add(adresse);
+        if (!string.IsNullOrWhiteSpace(email)) parts.Add(email.Trim());
+        if (!string.IsNullOrWhiteSpace(telephone)) parts.Add(telephone.Trim());
+
+        return parts.Count > 0 ? string.Join(" · ", parts) : description;
     }
 
     private async Task<DemandeLue?> LireNotaireAsync(ReferenceDemandePro reference, CancellationToken cancellationToken)

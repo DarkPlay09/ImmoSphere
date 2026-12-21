@@ -5,6 +5,8 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { map } from 'rxjs';
 
 import type { LanguageCode } from '../../../../core/i18n/language.model';
+import { RichTextDisplayComponent } from '../../../../shared/rich-text/components/rich-text-display/rich-text-display.component';
+import { RichTextEditorComponent } from '../../../../shared/rich-text/components/rich-text-editor/rich-text-editor.component';
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/confirm-dialog.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
@@ -29,7 +31,15 @@ export const TERMS_MAX_LENGTH = 50000;
 @Component({
   selector: 'app-admin-terms-page',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, AlertComponent, ConfirmDialogComponent, LoadingStateComponent],
+  imports: [
+    RouterLink,
+    TranslatePipe,
+    AlertComponent,
+    ConfirmDialogComponent,
+    LoadingStateComponent,
+    RichTextEditorComponent,
+    RichTextDisplayComponent,
+  ],
   templateUrl: './admin-terms-page.component.html',
   styleUrl: './admin-terms-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -108,7 +118,10 @@ export class AdminTermsPageComponent implements OnInit {
   }
 
   onTextInput(event: Event): void {
-    const text = (event.target as HTMLTextAreaElement).value;
+    this.onTextChange((event.target as HTMLTextAreaElement).value);
+  }
+
+  onTextChange(text: string): void {
     const language = this.activeLanguage();
     this.form.update((current) => ({ ...current, [language]: text }));
     this.dirty.set(true);

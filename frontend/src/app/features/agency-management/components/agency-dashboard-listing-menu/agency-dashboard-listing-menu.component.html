@@ -1,0 +1,50 @@
+<button
+  #trigger
+  type="button"
+  class="listing-menu__trigger"
+  aria-haspopup="menu"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="open() ? menuId : null"
+  [attr.aria-disabled]="hasActions() ? null : 'true'"
+  [attr.aria-label]="'agencyManagement.dashboard.listings.more' | translate: { title: listing().title }"
+  [title]="'agencyManagement.dashboard.listings.more' | translate: { title: listing().title }"
+  (click)="toggle()"
+>
+  <img src="icons/agency-dashboard/more.svg" alt="" width="3" height="12" />
+</button>
+
+@if (open()) {
+  <div
+    #list
+    class="listing-menu__list"
+    role="menu"
+    [id]="menuId"
+    [style.top.px]="position().top"
+    [style.right.px]="position().right"
+    (keydown)="onMenuKeydown($event)"
+  >
+    @for (action of actions(); track action.id) {
+      @if (action.routerLink) {
+        <a
+          role="menuitem"
+          class="listing-menu__item"
+          [routerLink]="action.routerLink"
+          [queryParams]="action.queryParams ?? null"
+          (click)="onNavigate()"
+        >
+          {{ action.labelKey | translate }}
+        </a>
+      } @else {
+        <button
+          type="button"
+          role="menuitem"
+          class="listing-menu__item"
+          [class.listing-menu__item--danger]="action.danger"
+          (click)="select(action.id)"
+        >
+          {{ action.labelKey | translate }}
+        </button>
+      }
+    }
+  </div>
+}

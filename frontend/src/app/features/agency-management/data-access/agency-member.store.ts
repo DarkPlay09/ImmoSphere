@@ -23,7 +23,12 @@ export class AgencyMemberStore {
   }
 
   /** Reporte les coordonnées confirmées par l'API après un enregistrement du profil. */
-  updateIdentity(identity: Pick<AgencyMemberProfile, 'givenName' | 'name' | 'phoneNumber'>): void {
+  updateIdentity(
+    identity: Pick<
+      AgencyMemberProfile,
+      'givenName' | 'name' | 'phoneNumber' | 'enterpriseNumber' | 'approvalNumber'
+    >,
+  ): void {
     this.memberState.update((member) => (member ? { ...member, ...identity } : member));
   }
 

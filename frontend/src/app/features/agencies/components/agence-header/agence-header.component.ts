@@ -5,9 +5,10 @@ import { AvisRatingBadgeComponent } from '../../../../shared/avis/components/avi
 import { AvisSummary } from '../../../../shared/avis/models/avis.model';
 import { Agence } from '../../models/agence.model';
 import { AgenceMailtoPipe } from '../../pipes/agence-mailto.pipe';
+import { resolveAgenceTagKey } from '../../utils/agence-labels';
 import { AgenceContactComponent } from '../agence-contact/agence-contact.component';
 
-/** En-tête du profil : logo, badges, nom, localisation, description, tags, note et coordonnées. */
+/** En-tête du profil : logo, badges, nom, localisation, tags, note et coordonnées. */
 @Component({
   selector: 'app-agence-header',
   standalone: true,
@@ -25,9 +26,13 @@ export class AgenceHeaderComponent {
   readonly initial = computed(() => this.agence().name.charAt(0).toUpperCase());
 
   readonly hasBadges = computed(() => {
-    const { ipiNumber, federiaMember, bce, foundedYear } = this.agence();
-    return Boolean(ipiNumber || federiaMember || bce || foundedYear);
+    const { ipiNumber, federiaMember, bce, foundedYear, legalForm } = this.agence();
+    return Boolean(ipiNumber || federiaMember || bce || foundedYear || legalForm);
   });
+
+  readonly tags = computed(() =>
+    this.agence().tags.map((fallback) => ({ key: resolveAgenceTagKey(fallback), fallback })),
+  );
 
   /** Favori local, comme sur la carte d'un bien : non persisté tant que les favoris ne sont pas branchés. */
   readonly isFavorite = signal(false);

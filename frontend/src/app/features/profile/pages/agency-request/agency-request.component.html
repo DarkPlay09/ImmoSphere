@@ -1,0 +1,157 @@
+<app-management-page-header titleKey="agencyRequest.title" />
+@if (status(); as state) {
+  @if (state.agency || state.reference) {
+    <app-section-card>
+      @if (state.agency) {
+        <p>
+          {{ 'agencyRequest.member' | translate }} <strong>{{ state.agency }}</strong>
+        </p>
+      } @else {
+        <div role="status">
+          @if (state.emailSent != null) {
+            <h2>{{ 'agencyRequest.success' | translate }}</h2>
+          }
+          <strong>{{ 'agencyRequest.pending' | translate }} · #{{ state.reference }}</strong>
+          <p>{{ state.sentAt | date: 'dd/MM/yyyy HH:mm' }}</p>
+          @if (state.emailSent === false) {
+            <p class="error">{{ 'agencyRequest.mailFailed' | translate }}</p>
+          } @else if (state.emailSent) {
+            <p>{{ 'agencyRequest.sent' | translate }} {{ user()?.email }}</p>
+          }
+        </div>
+      }
+    </app-section-card>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <p>
+        {{ 'agencyRequest.intro' | translate }} <strong>{{ user()?.email }}</strong>
+      </p>
+      <fieldset [disabled]="saving()">
+        @for (section of sections; track section.title) {
+          <app-section-card [titleKey]="'agencyRequest.' + section.title" [divided]="true">
+            <div class="grid">
+              @for (key of section.fields; track key) {
+                @let control = form.controls[key];
+                @let invalid = control.invalid && (control.touched || control.dirty);
+                <div class="field">
+                  <label [for]="key">{{ 'agencyRequest.' + key | translate }}</label>
+                  <input
+                    [id]="key"
+                    [formControlName]="key"
+                    required
+                    [type]="key === 'email' ? 'email' : key === 'phone' ? 'tel' : 'text'"
+                    [attr.inputmode]="key === 'postalCode' ? 'numeric' : null"
+                    [attr.aria-invalid]="invalid"
+                    [attr.aria-describedby]="invalid ? key + '-error' : null"
+                    [placeholder]="key === 'bce' ? 'BE 0XXX.XXX.XXX' : ''"
+                  />
+                  @if (invalid) {
+                    <span class="error" [id]="key + '-error'">
+                      {{
+                        'agencyRequest.' +
+                          (control.hasError('required')
+                            ? 'required'
+                            : control.hasError('maxlength')
+                              ? 'long'
+                              : 'invalid' + key) | translate
+                      }}
+                    </span>
+                  }
+                </div>
+              }
+            </div>
+          </app-section-card>
+        }
+        <app-section-card titleKey="agencyRequest.proofs" [divided]="true">
+          <p>{{ 'agencyRequest.hint' | translate }}</p>
+          @for (file of files(); track $index; let i = $index) {
+            <div class="file">
+              <strong>{{ file.name }}</strong>
+              <input
+                hidden
+                type="file"
+                #replacement
+                accept=".pdf,.jpg,.jpeg,.png"
+                (change)="select(replacement, i)"
+              />
+              <button type="button" (click)="replacement.click()">
+                {{ 'agencyRequest.replace' | translate }}
+              </button>
+              <button type="button" (click)="remove(i)">
+                {{ 'agencyRequest.remove' | translate }}
+              </button>
+            </div>
+          }
+          @if (files().length < 3) {
+            <input
+              type="file"
+              #picker
+              hidden
+              multiple
+              accept=".pdf,.jpg,.jpeg,.png"
+              (change)="select(picker)"
+            />
+            <button type="button" class="upload" (click)="picker.click()">
+              <span class="material-symbols-outlined" aria-hidden="true">upload_file</span>
+              {{ 'agencyRequest.add' | translate }}
+            </button>
+          }
+          @if (fileError() || (attempted() && !files().length)) {
+            <p role="alert" class="error">
+              {{ 'agencyRequest.' + (fileError() ? 'invalidFile' : 'missing') | translate }}
+            </p>
+          }
+        </app-section-card>
+        <div>
+          <div class="terms">
+            <input id="accepted" type="checkbox" formControlName="accepted" required />
+            <div>
+              <label for="accepted">{{ 'agencyRequest.accept' | translate }}</label>
+              <a routerLink="/conditions-utilisation" target="_blank" rel="noopener">{{
+                'agencyRequest.terms' | translate
+              }}</a>
+            </div>
+          </div>
+          @if (attempted() && form.controls.accepted.invalid) {
+            <span class="error">{{ 'agencyRequest.required' | translate }}</span>
+          }
+        </div>
+      </fieldset>
+      @if (attempted() && (form.invalid || !files().length)) {
+        <div role="alert" class="error">
+          {{ 'agencyRequest.check' | translate }}
+          @for (section of sections; track section.title) {
+            @for (key of section.fields; track key) {
+              @if (form.controls[key].invalid) {
+                <span> · {{ 'agencyRequest.' + key | translate }}</span>
+              }
+            }
+          }
+          @if (!files().length) {
+            <span> · {{ 'agencyRequest.proofs' | translate }}</span>
+          }
+          @if (form.controls.accepted.invalid) {
+            <span> · {{ 'agencyRequest.terms' | translate }}</span>
+          }
+        </div>
+      }
+      @if (error()) {
+        <p role="alert" class="error">{{ 'agencyRequest.' + error() | translate }}</p>
+      }
+      <div class="actions">
+        <a routerLink="/account/profile">{{ 'agencyRequest.cancel' | translate }}</a>
+        <app-action-button type="submit" labelKey="agencyRequest.submit" [loading]="saving()" />
+      </div>
+    </form>
+  }
+} @else if (error()) {
+  <p role="alert">{{ 'agencyRequest.' + error() | translate }}</p>
+  @if (error() === 'failed') {
+    <app-action-button labelKey="agencyRequest.retry" (actionRequested)="load()" />
+  }
+} @else {
+  <p role="status">{{ 'agencyRequest.loading' | translate }}</p>
+}
+@if (!status() || status()?.reference || status()?.agency) {
+  <a routerLink="/account/profile">{{ 'agencyRequest.back' | translate }}</a>
+}

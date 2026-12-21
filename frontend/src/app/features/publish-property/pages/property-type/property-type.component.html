@@ -1,10 +1,18 @@
 <main class="publish-page">
   <nav class="stepper" [attr.aria-label]="'publishProperty.progress.label' | translate">
     @for (step of steps; track step; let index = $index) {
-      <div class="stepper__item" [class.stepper__item--active]="index === 0">
+      <button
+        type="button"
+        class="stepper__item"
+        [disabled]="index === 0 || loading() || saving() || selectedPropertyTypeId() === null || selectedTransactionId() === null"
+        [attr.aria-current]="index === 0 ? 'step' : null"
+        [attr.aria-label]="'publishProperty.progress.' + step | translate"
+        (click)="goToStep(step)"
+        [class.stepper__item--active]="index === 0"
+      >
         <span class="stepper__number">{{ index + 1 }}</span>
         <span class="stepper__label">{{ 'publishProperty.progress.' + step | translate }}</span>
-      </div>
+      </button>
       @if (index < steps.length - 1) {
         <span class="stepper__line" aria-hidden="true"></span>
       }
@@ -154,7 +162,7 @@
       @if (saveSucceeded()) {
         <p class="form-message form-message--success" role="status">
           <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
-          {{ 'publishProperty.states.saved' | translate }}
+          {{ 'publishProperty.states.changesSaved' | translate }}
         </p>
       } @else if (quotaLimit(); as limit) {
         <div class="form-message form-message--error" role="alert">
@@ -179,9 +187,6 @@
       }
 
       <footer class="publish-form__actions">
-        <button type="button" class="button button--cancel" (click)="cancel()">
-          {{ 'publishProperty.actions.cancel' | translate }}
-        </button>
         <div>
           <button
             type="button"
@@ -189,8 +194,9 @@
             [disabled]="saving()"
             (click)="saveDraft(false)"
           >
+            <span class="material-symbols-outlined" aria-hidden="true">save</span>
             {{
-              (saving() ? 'publishProperty.actions.saving' : 'publishProperty.actions.save')
+              (saving() ? 'publishProperty.actions.saving' : saveLabelKey())
                 | translate
             }}
           </button>

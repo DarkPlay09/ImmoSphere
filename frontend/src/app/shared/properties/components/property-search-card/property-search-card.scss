@@ -1,5 +1,5 @@
 :host {
-  display: block;
+  display: grid;
   width: 100%;
   min-width: 0;
   container-type: inline-size;
@@ -369,6 +369,7 @@
 @container (max-width: 590px) {
   .search-card {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
 
     &__media {
       min-height: 220px;
@@ -378,9 +379,17 @@
       padding: 14px;
     }
 
-    &__title,
-    &__description {
+    &__title {
       white-space: normal;
+    }
+
+    &__description {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     &__features {

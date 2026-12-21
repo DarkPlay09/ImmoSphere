@@ -59,7 +59,9 @@ export class PropertyFavoriteButtonComponent {
     return this.isFavorite() ? 'favorites.remove' : 'favorites.add';
   });
 
+
   toggleFavorite(event: MouseEvent): void {
+    event.preventDefault();
     event.stopPropagation();
 
     if (this.isDisabled()) {
@@ -83,4 +85,5 @@ export class PropertyFavoriteButtonComponent {
 
     this.store.toggleFavorite(this.propertyId());
   }
+
 }

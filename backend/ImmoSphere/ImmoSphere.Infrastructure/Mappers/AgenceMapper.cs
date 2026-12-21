@@ -21,7 +21,7 @@ internal static class AgenceMapper
     /// <summary>Description au format « fr*, nl, en » : codes séparés par des virgules, « * » = langue maternelle.</summary>
     public const string CleLangues = "LANGUES";
 
-    private static readonly HashSet<string> CodesLangues = ["fr", "nl", "de", "en"];
+    private static readonly HashSet<string> CodesLangues = ["fr", "nl", "de", "en", "es", "it"];
 
     private static readonly HashSet<string> Cles =
         new([CleZone, CleTypesBiens, ClePolesTransaction, CleLangues], StringComparer.OrdinalIgnoreCase);
@@ -31,6 +31,8 @@ internal static class AgenceMapper
         var specifications = ligne.Specifications
             .Where(s => !string.IsNullOrWhiteSpace(s.Titre))
             .ToList();
+
+        var languesSpecifications = Langues(Valeur(specifications, CleLangues));
 
         return new Agence
         {
@@ -49,6 +51,9 @@ internal static class AgenceMapper
             Mail = Vide(ligne.Mail),
             SiteWeb = Vide(ligne.LienPlateforme),
             Bce = Vide(ligne.Bce),
+            NumeroIpi = Vide(ligne.NumeroIpi),
+            Horaires = Vide(ligne.Horaires),
+            FormeJuridique = Vide(ligne.FormeJuridique),
             AnneeFondation = ligne.AnneeFondation,
 
             Tags = specifications
@@ -59,10 +64,12 @@ internal static class AgenceMapper
 
             Specifications = new AgenceSpecifications
             {
-                Zone = Valeur(specifications, CleZone),
-                TypesBiens = Valeur(specifications, CleTypesBiens),
-                PolesTransaction = Valeur(specifications, ClePolesTransaction),
-                Langues = Langues(Valeur(specifications, CleLangues)),
+                Zone = PremierRenseigne(Valeur(specifications, CleZone), Joindre(ligne.Perimetres)),
+                TypesBiens = PremierRenseigne(Valeur(specifications, CleTypesBiens), Joindre(ligne.Typologies)),
+                PolesTransaction = PremierRenseigne(Joindre(ligne.Services), Valeur(specifications, ClePolesTransaction)),
+                Langues = languesSpecifications.Count > 0
+                    ? languesSpecifications
+                    : LanguesDepuisCodes(ligne.Langues),
             },
 
             Note = NoteMoyenne.Arrondir(ligne.Note),
@@ -72,6 +79,12 @@ internal static class AgenceMapper
     }
 
     private static string? Vide(string? valeur) => string.IsNullOrWhiteSpace(valeur) ? null : valeur.Trim();
+
+    private static string PremierRenseigne(string prioritaire, string repli) =>
+        string.IsNullOrWhiteSpace(prioritaire) ? repli : prioritaire;
+
+    private static string Joindre(IEnumerable<string> valeurs) =>
+        string.Join(", ", valeurs.Where(v => !string.IsNullOrWhiteSpace(v)).Select(v => v.Trim()).Distinct());
 
     private static string Valeur(IEnumerable<SpecificationLigne> specifications, string cle) =>
         specifications
@@ -89,5 +102,13 @@ internal static class AgenceMapper
             })
             .Where(langue => CodesLangues.Contains(langue.Code))
             .DistinctBy(langue => langue.Code)
+            .ToList();
+
+    private static List<AgenceLangue> LanguesDepuisCodes(IEnumerable<string> codes) =>
+        codes
+            .Select(code => code.Trim().ToLowerInvariant())
+            .Where(CodesLangues.Contains)
+            .Distinct()
+            .Select(code => new AgenceLangue { Code = code, Maternelle = false })
             .ToList();
 }

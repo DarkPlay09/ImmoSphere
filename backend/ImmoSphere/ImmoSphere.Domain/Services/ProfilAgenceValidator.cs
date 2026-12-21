@@ -29,7 +29,7 @@ public static partial class ProfilAgenceValidator
             Mail = Nettoyer(saisie.Mail),
             SiteWeb = Nettoyer(saisie.SiteWeb),
             Horaires = Nettoyer(saisie.Horaires),
-            Description = Nettoyer(saisie.Description),
+            Description = RichTextSanitizer.Sanitize(saisie.Description, allowColors: false),
             Perimetres = NettoyerListe(saisie.Perimetres),
             Typologies = NettoyerListe(saisie.Typologies),
             Langues = NettoyerListe(saisie.Langues),
@@ -77,6 +77,8 @@ public static partial class ProfilAgenceValidator
         Exiger(profil.Perimetres.Count <= NombreMaxPerimetres, RegleProfilAgence.ListeTropLongue, "Trop de périmètres.");
         Exiger(profil.Perimetres.All(p => p.Length <= LongueurMaxPerimetre),
             RegleProfilAgence.TexteTropLong, "Un périmètre est trop long.");
+        Exiger(profil.Services.Count <= NombreMaxServices, RegleProfilAgence.TropDeServices,
+            $"Une agence peut sélectionner {NombreMaxServices} services au maximum.");
 
         foreach (var (valeurs, referentiel) in new[]
                  {

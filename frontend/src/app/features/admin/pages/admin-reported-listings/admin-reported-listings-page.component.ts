@@ -6,8 +6,11 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable, Subject, catchError, debounceTime, distinctUntilChanged, map, of, switchMap, tap } from 'rxjs';
+
+import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-state.component';
@@ -47,6 +50,7 @@ interface Announcement {
   selector: 'app-admin-reported-listings-page',
   standalone: true,
   imports: [
+    RouterLink,
     TranslatePipe,
     AlertComponent,
     EmptyStateComponent,
@@ -60,6 +64,7 @@ interface Announcement {
 })
 export class AdminReportedListingsPageComponent {
   private readonly api = inject(AdminModerationApiService);
+  private readonly router = inject(Router);
   private readonly translate = inject(TranslateService);
 
   readonly queryText = signal('');
@@ -154,6 +159,31 @@ export class AdminReportedListingsPageComponent {
       params: { title: event.title },
     });
     this.retry();
+  }
+
+  thumbUrl(item: ReportedListingSummary): string | null {
+    return resolveApiImageUrl(item.imageUrl);
+  }
+
+  listingRoute(item: ReportedListingSummary): readonly (string | number)[] {
+    return item.statut === 'retiree'
+      ? ['/publier-un-bien']
+      : ['/properties', item.bienId];
+  }
+
+  listingQueryParams(item: ReportedListingSummary): Record<string, number> | null {
+    return item.statut === 'retiree' ? { draftId: item.bienId } : null;
+  }
+
+  onRowClick(event: MouseEvent, item: ReportedListingSummary): void {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('a, button, input, select, textarea')) {
+      return;
+    }
+
+    void this.router.navigate(this.listingRoute(item), {
+      queryParams: this.listingQueryParams(item) ?? undefined,
+    });
   }
 
   locationText(item: ReportedListingSummary): string {

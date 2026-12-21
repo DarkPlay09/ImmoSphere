@@ -10,7 +10,7 @@ public class Bien
     public int CodePostal { get; set; }
     public string Localite { get; set; }
     public int AnneeConstruction { get; set; }
-    public double ConsEnergie { get; set; }
+    public double? ConsEnergie { get; set; }
     public string NumPeb { get; set; }
     public string? CheminPeb { get; set; }
     public double Prix { get; set; }
@@ -55,6 +55,7 @@ public class Bien
 
     public IList<ImageBien> Images { get; set; } = new List<ImageBien>();
     public IList<Vue360Bien> Vues360 { get; set; } = new List<Vue360Bien>();
+    public IReadOnlyList<DocumentAdditionnelBrouillon> DocumentsAdditionnels { get; set; } = [];
     public IReadOnlyList<CouvertureInternetBien> CouvertureInternet { get; set; } = [];
     public IList<RendezVous>  RendezVous { get; set; }
     public IList<Disponibilite>  Disponibilites { get; set; }

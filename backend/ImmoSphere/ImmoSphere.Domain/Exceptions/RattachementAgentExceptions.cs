@@ -30,6 +30,16 @@ public enum ConflitEquipeAgence
     RetraitDeSoiMeme,
     AnnoncesEnCours,
     DejaGestionnaire,
+    NonGestionnaire,
+}
+
+/// <summary>L'agent ciblé appartient à une autre agence : accès interdit (403).</summary>
+public class AgentAutreAgenceInterditException : Exception
+{
+    public AgentAutreAgenceInterditException()
+        : base("Vous ne pouvez pas modifier le rôle d'un membre d'une autre agence.")
+    {
+    }
 }
 
 /// <summary>Ajout ou retrait refusé par une règle de l'équipe (réponse 409).</summary>

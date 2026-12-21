@@ -102,6 +102,7 @@ export function fieldOfErrorCode(form: AgencyInformationForm, code: string): Abs
     AGENCE_EMAIL_INVALID: form.controls.contact.controls.email,
     AGENCE_WEBSITE_INVALID: form.controls.contact.controls.website,
     AGENCE_DESCRIPTION_TOO_LONG: form.controls.presentation.controls.description,
+    AGENCE_SERVICES_LIMIT_EXCEEDED: form.controls.presentation.controls.services,
   };
   return fields[code] ?? null;
 }

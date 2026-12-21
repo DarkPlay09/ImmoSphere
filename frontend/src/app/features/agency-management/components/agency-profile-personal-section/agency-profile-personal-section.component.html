@@ -91,6 +91,7 @@
           type="tel"
           formControlName="phoneNumber"
           autocomplete="tel"
+          required
           placeholder="+32 4 220 58 70"
           [attr.aria-invalid]="errorKey('phoneNumber') !== null"
           [attr.aria-describedby]="errorKey('phoneNumber') ? 'agency-profile-phone-error' : null"
@@ -98,6 +99,50 @@
       </div>
       @if (errorKey('phoneNumber'); as key) {
         <span class="profile-card__error" id="agency-profile-phone-error">{{
+          key | translate
+        }}</span>
+      }
+    </div>
+
+    <div class="profile-card__field">
+      <label for="agency-profile-enterprise-number">{{
+        'agencyManagement.myProfile.fields.enterpriseNumber' | translate
+      }}</label>
+      <input
+        id="agency-profile-enterprise-number"
+        type="text"
+        formControlName="enterpriseNumber"
+        maxlength="64"
+        placeholder="BE0123.456.789"
+        [attr.aria-invalid]="errorKey('enterpriseNumber') !== null"
+        [attr.aria-describedby]="
+          errorKey('enterpriseNumber') ? 'agency-profile-enterprise-number-error' : null
+        "
+      />
+      @if (errorKey('enterpriseNumber'); as key) {
+        <span class="profile-card__error" id="agency-profile-enterprise-number-error">{{
+          key | translate
+        }}</span>
+      }
+    </div>
+
+    <div class="profile-card__field">
+      <label for="agency-profile-approval-number">{{
+        'agencyManagement.myProfile.fields.approvalNumber' | translate
+      }}</label>
+      <input
+        id="agency-profile-approval-number"
+        type="text"
+        formControlName="approvalNumber"
+        required
+        placeholder="IPI-501234"
+        [attr.aria-invalid]="errorKey('approvalNumber') !== null"
+        [attr.aria-describedby]="
+          errorKey('approvalNumber') ? 'agency-profile-approval-number-error' : null
+        "
+      />
+      @if (errorKey('approvalNumber'); as key) {
+        <span class="profile-card__error" id="agency-profile-approval-number-error">{{
           key | translate
         }}</span>
       }

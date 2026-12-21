@@ -241,6 +241,7 @@ public partial class BienRepository : IBienRepository
         CancellationToken cancellationToken)
     {
         BienEntity? entity = await _context.Biens
+            .Include(b => b.EtatVente)
             .SingleOrDefaultAsync(b => b.Id == bienId, cancellationToken);
 
         if (entity is null)
@@ -251,6 +252,11 @@ public partial class BienRepository : IBienRepository
         if (!await DroitsBienQuery.PeutGererBienAsync(_context, identityUserId, entity.AnnonceurId, cancellationToken))
         {
             return StatutModificationBrouillonBien.Interdit;
+        }
+
+        if (entity.EtatVente?.Libelle == EtatsCommerciauxBien.Vendu)
+        {
+            return StatutModificationBrouillonBien.BienVendu;
         }
 
         if (!await _context.TypesBien.AnyAsync(
@@ -398,20 +404,50 @@ public partial class BienRepository : IBienRepository
             await _context.SaveChangesAsync(cancellationToken);
         }
 
+        if (await DroitsBienQuery.EstAdministrateurAsync(_context, identityUserId, cancellationToken))
+        {
+            int? agenceId = await _context.Utilisateurs
+                .AsNoTracking()
+                .Where(u => u.Id == entity.AnnonceurId)
+                .Select(u => u.AgenceId)
+                .SingleOrDefaultAsync(cancellationToken);
+
+            _logger.LogInformation(
+                "Annonce {BienId} modifiée par l'administrateur {AdminId} (agence {AgenceId}).",
+                bienId,
+                identityUserId,
+                agenceId);
+        }
+
         return adresseModifiee && statutPublication == StatutAnnonce.Publiee
             ? StatutModificationBrouillonBien.AdressePublieeModifiee
             : StatutModificationBrouillonBien.Modifie;
     }
 
-    public async Task<bool> DeleteDraftAsync(
+    public Task<bool> DeleteDraftAsync(
         string identityUserId,
         int bienId,
+        CancellationToken cancellationToken) =>
+        DeleteAsync(identityUserId, bienId, draftOnly: true, cancellationToken);
+
+    public Task<bool> DeleteListingAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken) =>
+        DeleteAsync(identityUserId, bienId, draftOnly: false, cancellationToken);
+
+    private async Task<bool> DeleteAsync(
+        string identityUserId,
+        int bienId,
+        bool draftOnly,
         CancellationToken cancellationToken)
     {
         BienEntity? entity = await _context.Biens
             .Include(b => b.Images)
             .Include(b => b.Vues360)
+            .Include(b => b.DocumentsAdditionnels)
             .Include(b => b.RendezVous)
+                .ThenInclude(r => r.DemandesModification)
             .Include(b => b.Disponibilites)
             .Include(b => b.Favoris)
             .Include(b => b.InformationsAnnexes)
@@ -427,13 +463,21 @@ public partial class BienRepository : IBienRepository
             throw new BienNonPossedeException();
         }
 
-        if (entity.StatutPublication != StatutAnnonce.Brouillon)
+        if (draftOnly && entity.StatutPublication != StatutAnnonce.Brouillon)
         {
             return false;
         }
 
+        if (await _context.Ventes.AnyAsync(vente => vente.BienId == bienId, cancellationToken))
+        {
+            throw new BienAvecVenteException();
+        }
+
+        _context.DemandesModificationRendezVous.RemoveRange(
+            entity.RendezVous.SelectMany(rendezVous => rendezVous.DemandesModification).ToArray());
         _context.Images.RemoveRange(entity.Images);
         _context.Vues360.RemoveRange(entity.Vues360);
+        _context.DocumentsAdditionnelsBiens.RemoveRange(entity.DocumentsAdditionnels);
         _context.RendezVous.RemoveRange(entity.RendezVous);
         _context.Disponibilites.RemoveRange(entity.Disponibilites);
         _context.Favoris.RemoveRange(entity.Favoris);
@@ -443,14 +487,23 @@ public partial class BienRepository : IBienRepository
 
         string[] photoPaths = entity.Images
             .Select(image => image.Chemin)
+            .Where(IsUploadedAsset)
             .ToArray();
         string[] assetPaths = entity.Vues360
             .Select(vue => vue.Chemin)
+            .Concat(entity.DocumentsAdditionnels.Select(document => document.Chemin))
             .Append(entity.CheminPeb)
-            .Where(path => !string.IsNullOrWhiteSpace(path))
-            .Cast<string>()
+            .OfType<string>()
+            .Where(IsUploadedAsset)
             .ToArray();
-        await _context.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await _context.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            return false;
+        }
 
         if (_photoStorage is not null)
         {
@@ -458,7 +511,7 @@ public partial class BienRepository : IBienRepository
             {
                 try
                 {
-                    await _photoStorage.DeleteAsync(path, cancellationToken);
+                    await _photoStorage.DeleteAsync(path, CancellationToken.None);
                 }
                 catch (Exception exception)
                     when (exception is IOException
@@ -479,7 +532,7 @@ public partial class BienRepository : IBienRepository
             {
                 try
                 {
-                    await _assetStorage.DeleteAsync(path, cancellationToken);
+                    await _assetStorage.DeleteAsync(path, CancellationToken.None);
                 }
                 catch (Exception exception)
                     when (exception is IOException or UnauthorizedAccessException)
@@ -491,6 +544,10 @@ public partial class BienRepository : IBienRepository
 
         return true;
     }
+
+    private static bool IsUploadedAsset(string path) =>
+        path.StartsWith('/') && !path.StartsWith("//", StringComparison.Ordinal)
+        && !path.StartsWith("/images/properties/demo/", StringComparison.OrdinalIgnoreCase);
 
     public Task<DonneesCompletudeBrouillon?> GetDraftCompletenessDataAsync(
         string identityUserId,
@@ -513,6 +570,11 @@ public partial class BienRepository : IBienRepository
                 Prix = b.Prix,
                 SurfaceHabitable = b.SurfaceHab,
                 SurfaceTerrain = b.SurfaceTerrain,
+                ConsommationEnergie = b.ConsEnergie,
+                NumeroPeb = b.NumPeb,
+                CheminPeb = b.CheminPeb,
+                PebBienId = b.PebBienId,
+                TypeChauffageId = b.TypeChauffageId,
                 EmailAnnonceur = b.Annonceur.IdentityUser.Email,
                 TelephoneAnnonceur = b.Annonceur.Telephone,
                 NombrePhotos = b.Images.Count
@@ -544,6 +606,11 @@ public partial class BienRepository : IBienRepository
                 Prix = b.Prix,
                 SurfaceHabitable = b.SurfaceHab,
                 SurfaceTerrain = b.SurfaceTerrain,
+                ConsommationEnergie = b.ConsEnergie,
+                NumeroPeb = b.NumPeb,
+                CheminPeb = b.CheminPeb,
+                PebBienId = b.PebBienId,
+                TypeChauffageId = b.TypeChauffageId,
                 EmailAnnonceur = b.Annonceur.IdentityUser.Email,
                 TelephoneAnnonceur = b.Annonceur.Telephone,
                 NombrePhotos = b.Images.Count
@@ -558,6 +625,7 @@ public partial class BienRepository : IBienRepository
         CancellationToken cancellationToken)
     {
         BienEntity? entity = await _context.Biens
+            .Include(b => b.EtatVente)
             .Where(b => b.Id == bienId)
             .SingleOrDefaultAsync(cancellationToken);
 
@@ -576,8 +644,9 @@ public partial class BienRepository : IBienRepository
             return StatutPublicationAnnonce.RetireeParModeration;
         }
 
-        if (entity.StatutPublication is not StatutAnnonce.Brouillon
-            and not StatutAnnonce.Retiree)
+        if (entity.EtatVente?.Libelle == EtatsCommerciauxBien.Vendu
+            || entity.StatutPublication is not StatutAnnonce.Brouillon
+                and not StatutAnnonce.Retiree)
         {
             return StatutPublicationAnnonce.EtatInvalide;
         }
@@ -594,6 +663,7 @@ public partial class BienRepository : IBienRepository
         CancellationToken cancellationToken)
     {
         BienEntity? entity = await _context.Biens
+            .Include(b => b.EtatVente)
             .Where(b => b.Id == bienId)
             .SingleOrDefaultAsync(cancellationToken);
 
@@ -607,7 +677,8 @@ public partial class BienRepository : IBienRepository
             return StatutRetraitAnnonce.Interdit;
         }
 
-        if (entity.StatutPublication != StatutAnnonce.Publiee)
+        if (entity.EtatVente?.Libelle == EtatsCommerciauxBien.Vendu
+            || entity.StatutPublication != StatutAnnonce.Publiee)
         {
             return StatutRetraitAnnonce.EtatInvalide;
         }
@@ -683,7 +754,7 @@ public partial class BienRepository : IBienRepository
     // ==========================================
     // RECHERCHE DES BIENS
     // ==========================================
-
+    
     public async Task<IReadOnlyList<BienRechercheResume>> GetMyFavoritesAsync(
         string identityUserId,
         CancellationToken cancellationToken,
@@ -701,26 +772,32 @@ public partial class BienRepository : IBienRepository
                 "Aucun profil utilisateur associé à ce compte.");
         }
 
-        var favoriIds = _context.Favoris
-            .Where(f => f.UtilisateurId == utilisateurId.Value)
-            .Select(f => f.BienId);
+        var favoris = _context.Favoris
+            .AsNoTracking()
+            .Where(f => f.UtilisateurId == utilisateurId.Value);
 
         var query = _context.Biens
             .AsNoTracking()
-            .Where(b => b.StatutPublication == StatutAnnonce.Publiee
-                && favoriIds.Contains(b.Id));
+            .Where(b => b.StatutPublication == StatutAnnonce.Publiee);
 
         if (withoutActiveNotaryAssociation)
         {
-            // Une association en attente ou acceptée bloque une nouvelle demande pour ce client.
             query = query.Where(b => !_context.NotaryAssociations.Any(a =>
-                a.UtilisateurId == utilisateurId.Value && a.BienId == b.Id &&
+                a.UtilisateurId == utilisateurId.Value &&
+                a.BienId == b.Id &&
                 (a.StatusId == NotaryAssociationStatuses.Pending ||
                  a.StatusId == NotaryAssociationStatuses.Accepted)));
         }
 
-        return await query
-            .OrderBy(b => b.Id)
+        var orderedFavorites =
+            from favori in favoris
+            join bien in query on favori.BienId equals bien.Id
+            orderby favori.DateAjoutUtc.HasValue descending,
+                favori.DateAjoutUtc descending,
+                bien.Id ascending
+            select bien;
+
+        return await orderedFavorites
             .Select(ToSearchResume)
             .ToListAsync(cancellationToken);
     }
@@ -816,8 +893,10 @@ public partial class BienRepository : IBienRepository
             Peb = b.PebBien != null
                 ? b.PebBien.Libelle
                 : null,
+            ConsommationEnergie = b.ConsEnergie,
 
             SurfaceHabitable = b.SurfaceHab,
+            SurfaceTerrain = b.SurfaceTerrain,
             NombreChambres = b.NbChambres,
             NombreSallesDeBain = b.NbSdb,
 
@@ -1044,6 +1123,9 @@ public partial class BienRepository : IBienRepository
 
             // Panoramas publics, dans l'ordre de la visite 360°
             .Include(b => b.Vues360.OrderBy(vue => vue.Ordre))
+
+            // Documents publics, dans l'ordre choisi lors de la publication
+            .Include(b => b.DocumentsAdditionnels.OrderBy(document => document.Ordre))
 
             // Rendez-vous et leur statut
             .Include(b => b.RendezVous)

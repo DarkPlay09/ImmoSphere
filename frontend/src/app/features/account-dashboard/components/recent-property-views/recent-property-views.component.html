@@ -1,0 +1,84 @@
+﻿<app-section-card titleKey="accountDashboard.history.title">
+
+  <ng-container section-card-actions>
+
+    @if (history.count() > 0) {
+
+      <app-action-button
+        labelKey="accountDashboard.history.clear"
+        iconSrc="icons/agency-management/delete.svg"
+        variant="ghost"
+        size="sm"
+        [disabled]="history.status() === 'loading'"
+        (actionRequested)="clear()"
+      />
+
+    }
+
+  </ng-container>
+
+  @if (loading()) {
+
+    <app-loading-state />
+
+  } @else {
+
+    @if (hasError()) {
+
+      <app-alert
+        titleKey="accountDashboard.history.error"
+        tone="danger"
+      >
+        <app-action-button
+          alert-actions
+          labelKey="ui.alert.retry"
+          variant="secondary"
+          (actionRequested)="retry()"
+        />
+      </app-alert>
+
+    }
+
+    @if (items().length > 0) {
+
+      <div class="recent-views__grid">
+
+        @for (item of items(); track item.entry.propertyId) {
+
+          <figure>
+
+            <app-property-card
+              [property]="item.property"
+              [favoritesEnabled]="true"
+            />
+
+            <figcaption>
+              <time [attr.datetime]="item.entry.viewedAt">
+                {{
+                  'accountDashboard.history.viewedAt'
+                    | translate: {
+                    date: formatDate(item.entry.viewedAt)
+                  }
+                }}
+              </time>
+            </figcaption>
+
+          </figure>
+
+        }
+
+      </div>
+
+    } @else if (!hasError()) {
+
+      <app-empty-state
+        titleKey="accountDashboard.history.emptyTitle"
+        descriptionKey="accountDashboard.history.emptyDescription"
+        [compact]="true"
+      />
+
+    }
+
+  }
+
+</app-section-card>

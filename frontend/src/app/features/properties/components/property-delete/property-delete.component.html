@@ -1,0 +1,54 @@
+<button
+  type="button"
+  class="delete-trigger"
+  [class.delete-trigger--compact]="compact()"
+  [class.delete-trigger--menu]="expandCompactOnMobile()"
+  [attr.aria-label]="compact() ? (copy() + '.confirm' | translate) : null"
+  [attr.title]="compact() ? (copy() + '.confirm' | translate) : null"
+  [disabled]="disabled()"
+  (click)="show()"
+>
+  <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+  <span class="delete-trigger__label">
+    {{ (compact() ? copy() + '.confirm' : triggerKey()) | translate }}
+  </span>
+</button>
+
+<app-modal
+  class="delete-dialog"
+  [open]="open()"
+  [titleKey]="copy() + '.title'"
+  [descriptionKey]="copy() + '.description'"
+  [showClose]="false"
+  [closeOnBackdrop]="false"
+  [closeDisabled]="pending()"
+  (closeRequested)="cancel()"
+  size="sm"
+>
+  <span modal-icon class="delete-icon material-symbols-outlined" aria-hidden="true">delete</span>
+  <span modal-eyebrow class="delete-identity">
+    {{ title()?.trim() || (copy() + '.untitled' | translate) }}
+    @if (locality()?.trim(); as city) {
+      · {{ city }}
+    }
+  </span>
+  @if (errorKey(); as error) {
+    <p class="delete-error" role="alert">{{ error | translate }}</p>
+  }
+  <app-action-button
+    modal-footer
+    data-modal-initial-focus
+    labelKey="ui.confirmDialog.cancel"
+    variant="ghost"
+    [disabled]="pending()"
+    (actionRequested)="cancel()"
+  />
+  <app-action-button
+    modal-footer
+    [labelKey]="copy() + '.confirm'"
+    loadingLabelKey="propertyDeletion.pending"
+    variant="danger"
+    [loading]="pending()"
+    (actionRequested)="confirm()"
+  />
+</app-modal>

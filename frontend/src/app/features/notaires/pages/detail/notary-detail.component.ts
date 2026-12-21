@@ -38,8 +38,7 @@ import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-sta
 
 import { AvisStarsComponent } from '../../../../shared/avis/components/avis-stars/avis-stars.component';
 import { AvisRatingBadgeComponent } from '../../../../shared/avis/components/avis-rating-badge/avis-rating-badge.component';
-import { AvisSummaryComponent } from '../../../../shared/avis/components/avis-summary/avis-summary.component';
-import { AvisCardComponent } from '../../../../shared/avis/components/avis-card/avis-card.component';
+import { NotaryReviewsSectionComponent } from '../../components/notary-reviews-section/notary-reviews-section.component';
 
 import { NotaryLocationMapComponent } from '../../components/notary-location-map/notary-location-map.component';
 
@@ -62,8 +61,7 @@ import { catchError, map, of, startWith, switchMap } from 'rxjs';
     EmptyStateComponent,
     AvisStarsComponent,
     AvisRatingBadgeComponent,
-    AvisSummaryComponent,
-    AvisCardComponent,
+    NotaryReviewsSectionComponent,
     NotaryLocationMapComponent,
     NotaryAssociationModalComponent,
     NotaryAssociationSuccessModalComponent,
@@ -171,9 +169,24 @@ export class NotaryDetailComponent {
     };
   });
 
+  private readonly detailRevision = signal(0);
+  private readonly detailRequest = computed(() => ({
+    id: this.notaryId(),
+    revision: this.detailRevision(),
+  }));
+
+  readonly isOwnNotaryProfile = computed(() => {
+    const id = this.notaryId();
+    return Boolean(id) && this.authSession.user()?.id === id;
+  });
+
+  reloadNotary(): void {
+    this.detailRevision.update((n) => n + 1);
+  }
+
   readonly state = toSignal(
-    toObservable(this.notaryId).pipe(
-      switchMap((id) => {
+    toObservable(this.detailRequest).pipe(
+      switchMap(({ id }) => {
         if (!id) {
           return of<NotaryDetailState>({
             status: 'not-found',

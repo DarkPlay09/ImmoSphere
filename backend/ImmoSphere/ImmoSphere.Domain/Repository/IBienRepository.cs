@@ -47,6 +47,11 @@ public interface IBienRepository
         ModificationBrouillonBien modification,
         CancellationToken cancellationToken);
 
+    Task<bool> DeleteListingAsync(
+        string identityUserId,
+        int bienId,
+        CancellationToken cancellationToken);
+
     Task<bool> DeleteDraftAsync(
         string identityUserId,
         int bienId,
@@ -83,5 +88,7 @@ public interface IBienRepository
     /// <summary>
     /// Recherche les biens visibles et publiés avec filtres, tri et pagination.
     /// </summary>
+    Task<IReadOnlyList<BienRechercheResume>> GetSimilarAsync(int id, CancellationToken cancellationToken, bool sameTransactionOnly = false, int? page = null);
+
     Task<ResultatRechercheBiens> SearchAsync(CriteresRechercheBiens criteres, CancellationToken cancellationToken);
 }

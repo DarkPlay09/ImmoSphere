@@ -41,6 +41,12 @@
     @include form.caption;
   }
 
+  &__hint {
+    margin: 0;
+    @include form.caption;
+    line-height: 18px;
+  }
+
   textarea {
     @include form.input;
     min-height: 100px;

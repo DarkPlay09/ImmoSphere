@@ -1,4 +1,5 @@
 using System.Linq.Expressions;
+using ImmoSphere.Domain.Core.Avis;
 using ImmoSphere.Domain.Core.Notaries;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Infrastructure.Identity;
@@ -33,7 +34,72 @@ public class NotariesRepository : INotariesRepository
                 .ThenInclude(a => a.Auteur)
             .AsSplitQuery());
 
-        return notaries.SingleOrDefault();
+        var notary = notaries.SingleOrDefault();
+        if (notary is null || notary.Reviews.Count == 0)
+        {
+            return notary;
+        }
+
+        var avisIds = notary.Reviews.Select(r => r.Id).ToArray();
+        var repliesByAvisId = await _context.ReponsesAvis
+            .AsNoTracking()
+            .Where(r => avisIds.Contains(r.AvisId))
+            .Select(r => new
+            {
+                r.AvisId,
+                r.Texte,
+                NomAuteur = (r.Auteur.Prenom + " " + r.Auteur.Nom).Trim(),
+                r.DatePublication,
+                r.DateModification,
+            })
+            .ToDictionaryAsync(
+                r => r.AvisId,
+                r => new ReponseAvis(
+                    r.Texte,
+                    r.NomAuteur,
+                    AvisMapper.EnUtc(r.DatePublication),
+                    r.DateModification is { } modified ? AvisMapper.EnUtc(modified) : null));
+
+        if (repliesByAvisId.Count == 0)
+        {
+            return notary;
+        }
+
+        var enrichedReviews = notary.Reviews
+            .Select(r => repliesByAvisId.TryGetValue(r.Id, out var reply)
+                ? new AvisAgence
+                {
+                    Id = r.Id,
+                    NomAuteur = r.NomAuteur,
+                    Note = r.Note,
+                    Commentaire = r.Commentaire,
+                    DatePublication = r.DatePublication,
+                    Reponse = reply,
+                }
+                : r)
+            .ToList();
+
+        return new Notary
+        {
+            Id = notary.Id,
+            FullName = notary.FullName,
+            Province = notary.Province,
+            Languages = notary.Languages,
+            Email = notary.Email,
+            Phone = notary.Phone,
+            ImageUrl = notary.ImageUrl,
+            BceNumber = notary.BceNumber,
+            Street = notary.Street,
+            Number = notary.Number,
+            Box = notary.Box,
+            PostalCode = notary.PostalCode,
+            City = notary.City,
+            IsVerified = notary.IsVerified,
+            IsIdentityVerified = notary.IsIdentityVerified,
+            IsBceValidated = notary.IsBceValidated,
+            Description = notary.Description,
+            Reviews = enrichedReviews,
+        };
     }
 
     public async Task<IReadOnlyList<Notary>> SearchNotariesAsync(string? name, string? city,

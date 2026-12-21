@@ -4,7 +4,6 @@
   computed,
   DestroyRef,
   inject,
-  OnInit,
   signal,
 } from '@angular/core';
 
@@ -24,10 +23,11 @@ import { ActionButtonComponent } from '../../shared/ui/action-button/action-butt
 import { AlertComponent } from '../../shared/ui/alert/alert.component';
 import { LoadingStateComponent } from '../../shared/ui/loading-state/loading-state.component';
 
-import type {
-  ManagementSidebarProfile,
-  ManagementSidebarSection,
-} from '../management/models/management-sidebar.model';
+import { PropertyFavoritesStore } from '../../shared/properties/data-access/property-favorites.store';
+
+import { accountNavigationFor } from './account-navigation';
+
+import type { ManagementSidebarProfile } from '../management/models/management-sidebar.model';
 
 @Component({
   selector: 'app-account-layout',
@@ -52,6 +52,8 @@ export class AccountLayoutComponent {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
 
+  private readonly favoritesStore = inject(PropertyFavoritesStore);
+
   readonly session = inject(AuthSessionService);
 
   readonly sidebarOpen = signal(false);
@@ -67,55 +69,9 @@ export class AccountLayoutComponent {
     editLabelKey: 'profile.edit',
   }));
 
-  readonly sections = computed<readonly ManagementSidebarSection[]>(() => {
-    const role = this.session.user()?.role;
-    const isAgencyOrNotary =
-      role === 'Agent immobilier' || role === 'Agent gestionnaire' || role === 'Notaire';
-
-    const links = [
-      {
-        id: 'appointments',
-        labelKey: 'appointments.title',
-        route: '/account/appointments',
-        iconSrc: 'icons/property-detail/calendar.svg',
-      },
-      {
-        id: 'reviews',
-        labelKey: 'mesAvis.menu',
-        route: '/account/reviews',
-        iconSrc: 'icons/property-detail/star.svg',
-      },
-      {
-        id: 'profile',
-        labelKey: 'profile.title',
-        route: '/account/profile',
-        iconSrc: 'icons/faq/category-account.svg',
-      },
-      {
-        id: 'properties',
-        labelKey: 'myProperties.title',
-        route: '/account/properties',
-      },
-      ...(!isAgencyOrNotary
-        ? [
-            {
-              id: 'subscription',
-              labelKey: 'agencyManagement.subscription.title',
-              route: '/account/subscription',
-              iconSrc: 'icons/agency-subscription/plans.svg',
-            },
-          ]
-        : []),
-    ];
-
-    return [
-      {
-        id: 'personal',
-        titleKey: 'account.navigation.personal',
-        links,
-      },
-    ];
-  });
+  readonly sections = computed(() =>
+    accountNavigationFor(this.session.user()?.role, this.favoritesStore.count()),
+  );
 
   constructor() {
     if (this.session.status() === 'idle') {

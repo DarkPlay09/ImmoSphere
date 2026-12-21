@@ -1,0 +1,103 @@
+<section class="subscription-comparison" aria-labelledby="subscription-comparison-title">
+  <div class="subscription-comparison__header">
+    <h2 id="subscription-comparison-title" class="subscription-comparison__title">
+      {{ 'agencyManagement.subscription.comparison.title' | translate }}
+    </h2>
+    <p class="subscription-comparison__description">
+      {{ 'agencyManagement.subscription.comparison.description' | translate }}
+    </p>
+  </div>
+
+  <div class="subscription-comparison__grid">
+    <article
+      class="subscription-comparison__column"
+      [class.subscription-comparison__column--current]="!isPremiumActive()"
+    >
+      <div class="subscription-comparison__column-top">
+        <div>
+          <h3 class="subscription-comparison__plan-name">
+            {{ 'agencyManagement.subscription.comparison.free.title' | translate }}
+          </h3>
+          <p class="subscription-comparison__price">
+            {{ 'agencyManagement.subscription.comparison.free.price' | translate }}
+          </p>
+        </div>
+        @if (!isPremiumActive()) {
+          <span class="subscription-comparison__badge">
+            {{ 'agencyManagement.subscription.comparison.currentBadge' | translate }}
+          </span>
+        }
+      </div>
+
+      <ul class="subscription-comparison__list">
+        <li class="subscription-comparison__item">
+          <span class="material-symbols-outlined subscription-comparison__icon" aria-hidden="true">check_circle</span>
+          <span>
+            {{ 'agencyManagement.subscription.comparison.free.listings' | translate: { limit: freeLimit() } }}
+          </span>
+        </li>
+        <li class="subscription-comparison__item subscription-comparison__item--muted">
+          <app-premium-feature-lock
+            [role]="lockRole()"
+            variant="inline"
+            align="start"
+            [useActionEvent]="true"
+            ariaLabelKey="agencyManagement.subscription.comparison.free.aiEditing"
+            (discoverClicked)="upgradeRequested.emit()"
+          />
+          <span>{{ 'agencyManagement.subscription.comparison.free.aiEditing' | translate }}</span>
+        </li>
+        <li class="subscription-comparison__item">
+          <span class="material-symbols-outlined subscription-comparison__icon" aria-hidden="true">360</span>
+          <span>{{ 'agencyManagement.subscription.comparison.virtualTour360' | translate }}</span>
+        </li>
+      </ul>
+    </article>
+
+    <article
+      class="subscription-comparison__column subscription-comparison__column--premium"
+      [class.subscription-comparison__column--current]="isPremiumActive()"
+    >
+      <div class="subscription-comparison__column-top">
+        <div>
+          <h3 class="subscription-comparison__plan-name">
+            {{ 'agencyManagement.subscription.comparison.premium.title' | translate }}
+          </h3>
+          <p class="subscription-comparison__price">
+            {{ 'agencyManagement.subscription.comparison.premium.price' | translate }}
+          </p>
+        </div>
+        @if (isPremiumActive()) {
+          <span class="subscription-comparison__badge subscription-comparison__badge--premium">
+            {{ 'agencyManagement.subscription.comparison.currentBadge' | translate }}
+          </span>
+        }
+      </div>
+
+      <ul class="subscription-comparison__list">
+        <li class="subscription-comparison__item">
+          <span class="material-symbols-outlined subscription-comparison__icon" aria-hidden="true">check_circle</span>
+          <span>{{ 'agencyManagement.subscription.comparison.premium.listings' | translate }}</span>
+        </li>
+        <li class="subscription-comparison__item">
+          <span class="material-symbols-outlined subscription-comparison__icon" aria-hidden="true">auto_fix_high</span>
+          <span>{{ 'agencyManagement.subscription.comparison.premium.aiEditing' | translate }}</span>
+        </li>
+        <li class="subscription-comparison__item">
+          <span class="material-symbols-outlined subscription-comparison__icon" aria-hidden="true">360</span>
+          <span>{{ 'agencyManagement.subscription.comparison.virtualTour360' | translate }}</span>
+        </li>
+      </ul>
+
+      @if (!isPremiumActive()) {
+        <button
+          type="button"
+          class="subscription-comparison__cta"
+          (click)="upgradeRequested.emit()"
+        >
+          {{ 'agencyManagement.subscription.comparison.upgradeAction' | translate }}
+        </button>
+      }
+    </article>
+  </div>
+</section>

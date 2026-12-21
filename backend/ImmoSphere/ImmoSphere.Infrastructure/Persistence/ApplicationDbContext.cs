@@ -17,6 +17,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<ImageEntity> Images => Set<ImageEntity>();
     public DbSet<RetouchePhotoIaEntity> RetouchesPhotoIa => Set<RetouchePhotoIaEntity>();
     public DbSet<Vue360Entity> Vues360 => Set<Vue360Entity>();
+    public DbSet<DocumentAdditionnelBienEntity> DocumentsAdditionnelsBiens => Set<DocumentAdditionnelBienEntity>();
     public DbSet<EtatEntity> Etats => Set<EtatEntity>();
     public DbSet<EtatVenteEntity> EtatsVente => Set<EtatVenteEntity>();
     public DbSet<UtilisateurEntity> Utilisateurs => Set<UtilisateurEntity>();
@@ -49,6 +50,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<FaqTraductionEntity> TraductionsFaq => Set<FaqTraductionEntity>();
     public DbSet<CategorieFaqEntity> CategoriesFaq => Set<CategorieFaqEntity>();
     public DbSet<FavoriEntity> Favoris => Set<FavoriEntity>();
+    public DbSet<HistoriqueConsultationBienEntity> HistoriquesConsultationsBiens => Set<HistoriqueConsultationBienEntity>();
     public DbSet<AgenceAdministrateurEntity> AgencesAdministrateurs => Set<AgenceAdministrateurEntity>();
     public DbSet<AgenceSpecificationEntity> AgencesSpecifications => Set<AgenceSpecificationEntity>();
     public DbSet<BienInformationAnnexeEntity> BiensInformationsAnnexes => Set<BienInformationAnnexeEntity>();

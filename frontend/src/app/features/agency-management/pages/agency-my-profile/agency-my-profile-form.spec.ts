@@ -4,6 +4,7 @@ import {
   EMPTY_PASSWORD,
   PersonalValue,
   createPasswordForm,
+  createPersonalForm,
   passwordFieldErrorKey,
   passwordServerError,
   personalRequest,
@@ -16,21 +17,31 @@ const VALUE: PersonalValue = {
   givenName: 'Thomas',
   name: 'Dupont',
   phoneNumber: '',
+  enterpriseNumber: 'BE0451.829.304',
+  approvalNumber: 'IPI-501201',
   language: 'fr',
 };
 
 describe('agency-my-profile-form', () => {
+  it('accepte un membre sans numéro d’entreprise', () => {
+    const form = createPersonalForm();
+    form.setValue({ ...VALUE, phoneNumber: '+32470112233', enterpriseNumber: '' });
+    expect(form.valid).toBe(true);
+  });
+
   it('ignore les espaces autour des valeurs pour décider s’il y a une modification', () => {
     expect(sameIdentity(VALUE, { ...VALUE, givenName: ' Thomas ' })).toBe(true);
     expect(samePersonalValue(VALUE, { ...VALUE, language: 'nl' })).toBe(false);
   });
 
-  it('envoie un téléphone vide comme null et l’e-mail enregistré', () => {
+  it('envoie un téléphone vide comme null, les numéros pro et l’e-mail enregistré', () => {
     expect(personalRequest(VALUE, 'thomas@horizon.be')).toEqual({
       givenName: 'Thomas',
       name: 'Dupont',
       email: 'thomas@horizon.be',
       phoneNumber: null,
+      enterpriseNumber: 'BE0451.829.304',
+      approvalNumber: 'IPI-501201',
     });
   });
 

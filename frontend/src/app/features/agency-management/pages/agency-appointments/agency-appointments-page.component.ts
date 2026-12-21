@@ -10,7 +10,9 @@ import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loadi
 import { AgencyAppointmentDrawerComponent } from '../../components/agency-appointment-drawer/agency-appointment-drawer.component';
 import { AgencyAppointmentRequestCardComponent } from '../../components/agency-appointment-request-card/agency-appointment-request-card.component';
 import { AgencyAppointmentRowComponent } from '../../components/agency-appointment-row/agency-appointment-row.component';
+import { AgencyAppointmentsCalendarComponent } from '../../components/agency-appointments-calendar/agency-appointments-calendar.component';
 import { AgencyAppointmentsFiltersComponent } from '../../components/agency-appointments-filters/agency-appointments-filters.component';
+import { AgencyAvailabilityDrawerComponent } from '../../components/agency-availability-drawer/agency-availability-drawer.component';
 import { AgencyRefuseAppointmentDialogComponent } from '../../components/agency-refuse-appointment-dialog/agency-refuse-appointment-dialog.component';
 import {
   AGENCY_APPOINTMENTS_PAGE_SIZE,
@@ -76,7 +78,9 @@ const NO_COUNTS: AgencyAppointmentsCounts = {
     AgencyAppointmentsFiltersComponent,
     AgencyAppointmentRequestCardComponent,
     AgencyAppointmentRowComponent,
+    AgencyAppointmentsCalendarComponent,
     AgencyAppointmentDrawerComponent,
+    AgencyAvailabilityDrawerComponent,
     AgencyRefuseAppointmentDialogComponent,
   ],
   templateUrl: './agency-appointments-page.component.html',
@@ -121,6 +125,8 @@ export class AgencyAppointmentsPageComponent {
   readonly actionErrorKey = signal<string | null>(null);
   /** Demande dont le refus attend la confirmation du gestionnaire (I1). */
   readonly refusalCandidate = signal<AgencyAppointmentItem | null>(null);
+  readonly availabilityDrawerOpen = signal(false);
+  readonly viewMode = signal<'list' | 'calendar'>('list');
 
   readonly pendingItems = computed(() => this.loaded()?.pendingItems ?? []);
   readonly tableItems = computed(() => this.loaded()?.tablePage.items ?? []);
@@ -142,7 +148,11 @@ export class AgencyAppointmentsPageComponent {
 
   private readonly typedQueries = new Subject<string>();
   private readonly attempt = signal(0);
-  private readonly request = computed(() => ({ filters: this.filters(), attempt: this.attempt() }));
+  private readonly request = computed(() => ({
+    filters: this.filters(),
+    viewMode: this.viewMode(),
+    attempt: this.attempt(),
+  }));
 
   constructor() {
     this.typedQueries
@@ -152,10 +162,16 @@ export class AgencyAppointmentsPageComponent {
     toObservable(this.request)
       .pipe(
         tap(() => this.startLoading()),
-        switchMap(({ filters }) => this.load(filters)),
+        switchMap(({ filters, viewMode }) => this.load(filters, viewMode)),
         takeUntilDestroyed(),
       )
       .subscribe((result) => this.showResult(result));
+  }
+
+  setViewMode(mode: 'list' | 'calendar'): void {
+    if (this.viewMode() !== mode) {
+      this.viewMode.set(mode);
+    }
   }
 
   onTabChange(tab: AgencyAppointmentTab): void {
@@ -192,6 +208,14 @@ export class AgencyAppointmentsPageComponent {
 
   retry(): void {
     this.attempt.update((value) => value + 1);
+  }
+
+  openAvailabilityDrawer(): void {
+    this.availabilityDrawerOpen.set(true);
+  }
+
+  closeAvailabilityDrawer(): void {
+    this.availabilityDrawerOpen.set(false);
   }
 
   openDrawer(appointment: AgencyAppointmentItem): void {
@@ -257,7 +281,16 @@ export class AgencyAppointmentsPageComponent {
     this.filters.update((current) => ({ ...current, ...change, page: 1 }));
   }
 
-  private load(filters: AgencyAppointmentsFilters): Observable<AppointmentsResult> {
+  private load(filters: AgencyAppointmentsFilters, viewMode: 'list' | 'calendar'): Observable<AppointmentsResult> {
+    if (viewMode === 'calendar') {
+      return this.api
+        .getAppointments(filters, { tab: null, page: 1, pageSize: AGENCY_APPOINTMENTS_PENDING_LIMIT })
+        .pipe(
+          map((tablePage): AppointmentsResult => ({ data: { pendingItems: [], tablePage } })),
+          catchError((error: unknown) => of<AppointmentsResult>({ errorKey: loadErrorKey(error) })),
+        );
+    }
+
     const request$ =
       filters.tab === 'A_TRAITER'
         ? forkJoin({

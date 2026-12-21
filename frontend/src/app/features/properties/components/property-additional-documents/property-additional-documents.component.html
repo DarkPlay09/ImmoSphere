@@ -1,0 +1,39 @@
+<section class="documents" aria-labelledby="additional-documents-title">
+  <header class="documents__header">
+    <span class="documents__header-icon material-symbols-outlined" aria-hidden="true">folder_open</span>
+    <div>
+      <h2 id="additional-documents-title">
+        {{ 'propertyDetail.additionalDocuments.title' | translate }}
+      </h2>
+      <p>{{ 'propertyDetail.additionalDocuments.subtitle' | translate }}</p>
+    </div>
+  </header>
+
+  <ul class="documents__list">
+    @for (document of documents(); track document.id) {
+      <li>
+        <a
+          class="documents__link"
+          [href]="document.chemin"
+          [attr.download]="document.nom"
+          [attr.aria-label]="
+            'propertyDetail.additionalDocuments.downloadLabel'
+              | translate: { name: document.nom }
+          "
+        >
+          <span class="documents__file-icon material-symbols-outlined" aria-hidden="true">
+            description
+          </span>
+          <span class="documents__details">
+            <strong>{{ document.nom }}</strong>
+            <small>{{ formatSize(document.tailleOctets) }}</small>
+          </span>
+          <span class="documents__download">
+            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+            <span>{{ 'propertyDetail.additionalDocuments.download' | translate }}</span>
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+</section>

@@ -185,6 +185,70 @@ public class UserRepository : IUserRepository
         return (user.Email, profile?.Telephone ?? user.PhoneNumber, role, isVerified);
     }
 
+    public async Task<(string? PhotoUrl, bool HasAgency)> GetUserNavigationContextAsync(
+        string identityUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var context = await _context.Utilisateurs
+            .AsNoTracking()
+            .Where(u => u.IdentityUserId == identityUserId)
+            .Select(u => new
+            {
+                u.PhotoProfil,
+                HasAgency = u.AgenceId != null
+            })
+            .FirstOrDefaultAsync(cancellationToken);
+
+        return context is null
+            ? (null, false)
+            : (context.PhotoProfil, context.HasAgency);
+    }
+
+    public async Task<(string? EnterpriseNumber, string? ApprovalNumber)> GetAgentProfessionalNumbersAsync(
+        string identityUserId,
+        CancellationToken cancellationToken = default)
+    {
+        var numbers = await _context.Utilisateurs
+            .AsNoTracking()
+            .Where(u => u.IdentityUserId == identityUserId)
+            .Select(u => new { u.NumeroEntreprise, u.NumeroAgrement })
+            .FirstOrDefaultAsync(cancellationToken);
+
+        return numbers is null
+            ? (null, null)
+            : (numbers.NumeroEntreprise, numbers.NumeroAgrement);
+    }
+
+    public async Task UpdateAgentProfessionalNumbersAsync(
+        string identityUserId,
+        string? phoneNumber,
+        string? enterpriseNumber,
+        string? approvalNumber,
+        CancellationToken cancellationToken = default)
+    {
+        var profil = await _context.Utilisateurs
+            .FirstOrDefaultAsync(u => u.IdentityUserId == identityUserId, cancellationToken);
+        if (profil is null)
+        {
+            return;
+        }
+
+        if (phoneNumber is not null)
+        {
+            profil.Telephone = phoneNumber;
+            var user = await _userManager.FindByIdAsync(identityUserId);
+            if (user is not null && user.PhoneNumber != phoneNumber)
+            {
+                user.PhoneNumber = phoneNumber;
+                await _userManager.UpdateAsync(user);
+            }
+        }
+
+        profil.NumeroEntreprise = enterpriseNumber;
+        profil.NumeroAgrement = approvalNumber;
+        await _context.SaveChangesAsync(cancellationToken);
+    }
+
     public async Task<bool> IsEmailAvailableAsync(
         string userId,
         string email)
@@ -261,7 +325,7 @@ public class UserRepository : IUserRepository
             if (string.IsNullOrWhiteSpace(emailChangeToken))
             {
                 throw new InvalidInformationsExeption(
-                    "La nouvelle adresse e-mail doit être confirmée.");
+                    "La nouvelle adresse e-mail doit être confirmée.", "EMAIL_CHANGE_CONFIRMATION_REQUIRED");
             }
 
             // Dans ImmoSphere, le UserName correspond à l'e-mail
@@ -311,7 +375,7 @@ public class UserRepository : IUserRepository
         if (result.Errors.Any(e => e.Code == "InvalidToken"))
         {
             throw new InvalidInformationsExeption(
-                "Le jeton de confirmation est invalide.");
+                "Le jeton de confirmation est invalide ou expiré.", "EMAIL_CHANGE_INVALID_TOKEN");
         }
 
         throw new InvalidOperationException(

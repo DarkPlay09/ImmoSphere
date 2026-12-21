@@ -154,15 +154,22 @@ describe('AgencyDashboardPageComponent', () => {
     expect(colleague.getAttribute('aria-disabled')).toBe('true');
   });
 
-  it('explique « Autres actions » inactif par une info-bulle reliée au bouton (I4)', async () => {
+  it('ouvre le menu « Autres actions » d’une annonce publiée et propose Voir, Modifier et Dépublier', async () => {
     await open();
 
-    const more = element().querySelector<HTMLButtonElement>('.dashboard-listings__more')!;
-    const hint = element().querySelector(`#${more.getAttribute('aria-describedby')}`);
-    expect(more.getAttribute('aria-disabled')).toBe('true');
-    expect(more.hasAttribute('title')).toBe(false);
-    expect(hint?.getAttribute('role')).toBe('tooltip');
-    expect(hint?.textContent).toContain('agencyManagement.dashboard.listings.moreUnavailable');
+    const trigger = element().querySelector<HTMLButtonElement>('.listing-menu__trigger')!;
+    expect(trigger.getAttribute('aria-haspopup')).toBe('menu');
+    expect(trigger.getAttribute('aria-disabled')).toBeNull();
+
+    trigger.click();
+    harness.detectChanges();
+
+    const items = Array.from(element().querySelectorAll<HTMLElement>('.listing-menu__item')).map((el) =>
+      el.textContent?.trim(),
+    );
+    expect(items).toContain('agencyManagement.dashboard.listings.menu.view');
+    expect(items).toContain('agencyManagement.dashboard.listings.menu.edit');
+    expect(items).toContain('agencyManagement.dashboard.listings.menu.unpublish');
   });
 
   it('affiche des compteurs à 0 et des messages vides pour une agence sans données', async () => {

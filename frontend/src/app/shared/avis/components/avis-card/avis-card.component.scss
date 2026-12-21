@@ -73,6 +73,30 @@
     overflow-wrap: anywhere;
   }
 
+  &__reply {
+    margin-top: 8px;
+    padding: 12px 16px;
+    border-left: 3px solid $primary;
+    border-radius: 0 8px 8px 0;
+    background: #f5f2f9;
+  }
+
+  &__reply-label {
+    display: block;
+    margin-bottom: 4px;
+    color: $primary;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  &__reply-text {
+    margin: 0;
+    color: $text;
+    font-size: 14px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+  }
+
   &__footer {
     display: flex;
     justify-content: flex-end;

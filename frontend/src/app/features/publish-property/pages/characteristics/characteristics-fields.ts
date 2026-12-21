@@ -9,6 +9,7 @@ export const CHARACTERISTICS_VALIDATED_FIELDS: readonly ValidatedField[] = [
   { controlName: 'surfaceTerrasse', labelKey: `${KEYS}.surfaces.terrace`, messageKey: `${KEYS}.errors.negativeSurface` },
   { controlName: 'surfaceJardin', labelKey: `${KEYS}.surfaces.garden`, messageKey: `${KEYS}.errors.negativeSurface` },
   { controlName: 'anneeConstruction', labelKey: `${KEYS}.condition.year`, messageKey: `${KEYS}.errors.year` },
+  { controlName: 'typeChauffageId', labelKey: `${KEYS}.condition.heating`, messageKey: `${KEYS}.errors.heatingRequired` },
   { controlName: 'consommationEnergie', labelKey: `${KEYS}.peb.consumption`, messageKey: `${KEYS}.errors.consumption` },
   { controlName: 'numeroPeb', labelKey: `${KEYS}.peb.number`, messageKey: `${KEYS}.errors.pebNumberLength` },
 ];

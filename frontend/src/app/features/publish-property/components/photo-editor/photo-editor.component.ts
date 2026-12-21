@@ -79,13 +79,13 @@ export class PhotoEditorComponent {
     'salle-de-bain',
     'bureau',
   ];
-  readonly styles: readonly { id: PhotoEditStyle; colors: readonly [string, string, string] }[] = [
-    { id: 'moderne', colors: ['#ebe2d8', '#b69b83', '#5b5855'] },
-    { id: 'scandinave', colors: ['#f5eedb', '#c5ad8c', '#889575'] },
-    { id: 'industriel', colors: ['#dac5ad', '#985333', '#45403b'] },
-    { id: 'minimaliste', colors: ['#f2ede4', '#d2c7b6', '#a69d91'] },
-    { id: 'classique', colors: ['#eaddc1', '#9c7951', '#526164'] },
-    { id: 'contemporain', colors: ['#e9d8c8', '#a27b68', '#6b7064'] },
+  readonly styles: readonly { id: PhotoEditStyle; image: string }[] = [
+    { id: 'moderne', image: '/images/photo-editor/styles/moderne.jpg' },
+    { id: 'scandinave', image: '/images/photo-editor/styles/scandinave.jpg' },
+    { id: 'industriel', image: '/images/photo-editor/styles/industriel.jpg' },
+    { id: 'minimaliste', image: '/images/photo-editor/styles/minimaliste.jpg' },
+    { id: 'classique', image: '/images/photo-editor/styles/classique.jpg' },
+    { id: 'contemporain', image: '/images/photo-editor/styles/contemporain.jpg' },
   ];
 
   readonly mode = signal<'guide' | 'avance'>('guide');
@@ -196,8 +196,10 @@ export class PhotoEditorComponent {
 
     this.saving.set(true);
     this.error.set(null);
-    this.api
-      .acceptPhotoEdit(this.bienId(), this.photo().id, task.id)
+    const acceptance = task.localPreview
+      ? this.api.acceptPhotoEdit(this.bienId(), this.photo().id, task.id, task.localPreview)
+      : this.api.acceptPhotoEdit(this.bienId(), this.photo().id, task.id);
+    acceptance
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.saving.set(false)),
@@ -236,6 +238,7 @@ export class PhotoEditorComponent {
         ),
         switchMap((status) => {
           this.task.set(status);
+          if (status.localPreview) return of(status.localPreview);
           if (status.statut !== 'Terminee' || !status.apercuUrl) {
             throw new Error('Photo edit failed.');
           }

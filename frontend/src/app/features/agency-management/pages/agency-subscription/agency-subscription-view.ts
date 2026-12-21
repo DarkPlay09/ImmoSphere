@@ -9,6 +9,8 @@ export const SUBSCRIPTION_KEYS = 'agencyManagement.subscription';
 
 const PERCENT = 100;
 const MONTHLY_DURATION_DAYS = 30;
+/** Valeur de repli alignée sur `RegleAbonnementAgence.LimiteGratuiteParDefaut` si absente du payload. */
+export const DEFAULT_FREE_LISTING_LIMIT = 2;
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const CANCEL_CONFLICT_CODES = new Set(['SUBSCRIPTION_ALREADY_CANCELLED', 'NO_ACTIVE_SUBSCRIPTION']);
 
@@ -114,4 +116,15 @@ export function usagePercent({ publishedListingsCount, listingLimit }: AgencySub
     return 0;
   }
   return Math.min(PERCENT, Math.round((publishedListingsCount / listingLimit) * PERCENT));
+}
+
+/** Limite gratuite réelle issue du backend (ou de la limite active si l'agence est déjà en gratuit). */
+export function freeListingLimitOf(subscription: AgencySubscription): number {
+  if (typeof subscription.freeListingLimit === 'number' && subscription.freeListingLimit > 0) {
+    return subscription.freeListingLimit;
+  }
+  if (subscription.listingLimit !== null && subscription.listingLimit > 0) {
+    return subscription.listingLimit;
+  }
+  return DEFAULT_FREE_LISTING_LIMIT;
 }

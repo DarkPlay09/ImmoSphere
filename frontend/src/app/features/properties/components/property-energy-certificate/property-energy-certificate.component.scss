@@ -68,9 +68,10 @@
   &__scale {
     display: grid;
 
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--peb-step-count, 9), minmax(0, 1fr));
 
     gap: 4px;
+
   }
 
   &__scale-step {
@@ -129,7 +130,7 @@
 
     border-radius: 5px;
 
-    background: #521453;
+    background: var(--peb-color, #521453);
 
     color: #ffffff;
 
@@ -148,7 +149,7 @@
     width: 0;
     height: 0;
 
-    border-top: 6px solid #521453;
+    border-top: 6px solid var(--peb-color, #521453);
     border-right: 5px solid transparent;
     border-left: 5px solid transparent;
   }
@@ -251,9 +252,9 @@
 
     box-sizing: border-box;
 
-    border-top: 2px solid #521453;
-    border-right: 2px solid #521453;
-    border-left: 2px solid #521453;
+    border-top: 2px solid var(--peb-color, #521453);
+    border-right: 2px solid var(--peb-color, #521453);
+    border-left: 2px solid var(--peb-color, #521453);
   }
 
   &__consumption-unavailable {
@@ -263,6 +264,69 @@
 
     font-size: 12px;
     line-height: 18px;
+  }
+
+  &__unavailable {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #f5f2f9;
+    color: #6b6269;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__document {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid #e8dfe8;
+    border-radius: 8px;
+    background: #fbf8fc;
+
+    a,
+    &-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    &-label {
+      color: #4f434c;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    a {
+      color: #741b75;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #741b75;
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+    }
+
+    .material-symbols-outlined {
+      font-size: 20px;
+    }
+  }
+
+  &__document-unavailable {
+    color: #6b6269;
+    font-size: 13px;
+    line-height: 20px;
+    text-align: right;
   }
 }
 
@@ -278,6 +342,15 @@
 
     &__metrics {
       grid-template-columns: 1fr;
+    }
+
+    &__document {
+      align-items: flex-start;
+      flex-direction: column;
+
+      &-unavailable {
+        text-align: left;
+      }
     }
 
     &__scale {
