@@ -69,12 +69,8 @@ export const routes: Routes = [
       ),
   },
   {
-    path: 'login',
-    loadComponent: () =>
-      import('./features/auth/pages/login/login.component').then((m) => m.LoginComponent),
-  },
-  {
     path: 'account',
+    canActivateChild: [authenticatedGuard],
     loadComponent: () =>
       import('./layout/account-layout/account-layout.component').then(
         (m) => m.AccountLayoutComponent,
@@ -87,7 +83,6 @@ export const routes: Routes = [
       },
       {
         path: 'dashboard',
-        canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/account-dashboard/pages/account-dashboard/account-dashboard.component').then(
             (m) => m.AccountDashboardComponent,
@@ -96,7 +91,6 @@ export const routes: Routes = [
 
       {
         path: 'acquisition-simulator',
-        canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/acquisition-simulator/components/acquisition-simulator/acquisition-simulator.component').then(
             (m) => m.AcquisitionSimulatorComponent,
@@ -105,7 +99,6 @@ export const routes: Routes = [
 
       {
         path: 'profile/agency-request',
-        canActivate: [authenticatedGuard],
         canDeactivate: [(page: { canLeave(): boolean }) => page.canLeave()],
         loadComponent: () =>
           import('./features/profile/pages/agency-request/agency-request.component').then(
@@ -157,7 +150,6 @@ export const routes: Routes = [
 
       {
         path: 'favorites',
-        canActivate: [authenticatedGuard],
         loadComponent: () =>
           import('./features/favorites/pages/my-favorites/my-favorites.component').then(
             (m) => m.MyFavoritesComponent,
