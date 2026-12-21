@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { CurrencyPipe, Location, ViewportScroller } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -26,6 +26,7 @@ import { PropertyVirtualTourComponent } from '../../../../shared/properties/comp
 import { AvisBienStore } from '../../../../shared/avis/services/avis-bien.store';
 import { PropertyGalleryComponent } from '../../components/property-gallery/property-gallery.component';
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
+import { PropertyViewHistoryService } from '../../data-access/property-view-history.service';
 import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/confirm-dialog.component';
 import type { PropertySearchApiItem } from '../../../../shared/properties/models/property-search-api.model';
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
@@ -92,7 +93,19 @@ export class PropertyDetailComponent {
   protected readonly breadcrumb = signal(DEFAULT_BREADCRUMB);
   protected readonly breadcrumbLink = computed(() => this.router.parseUrl(this.breadcrumb().url));
 
+  private readonly history = inject(PropertyViewHistoryService);
+  private readonly viewedId = computed(() => {
+    const state = this.state();
+    return state.status === 'success' ? state.property.id : null;
+  });
+
   constructor() {
+    effect(() => {
+      const id = this.viewedId();
+      const user = this.history.activeUserId();
+      if (user && id !== null) this.history.record(id);
+    });
+
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
       takeUntilDestroyed(),

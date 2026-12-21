@@ -103,7 +103,7 @@
       @if (descriptionKey(); as description) {
 
         <p class="management-page-header__description">
-          {{ description | translate }}
+          {{ description | translate: descriptionParams() }}
         </p>
 
       }

@@ -1441,7 +1441,10 @@
   "account": {
     "space": "Espace personnel",
     "navigation": {
-      "personal": "Mon espace"
+      "activity": "Mon activité",
+      "project": "Mon projet immobilier",
+      "cases": "Mes dossiers notariaux",
+      "simulator": "Droits d’enregistrement"
     },
     "authentication": {
       "title": "Connexion requise",
@@ -4783,6 +4786,104 @@
     "zone": "Zone de recherche",
     "removeFilter": "Supprimer le filtre {{label}}"
   },
+  "accountDashboard": {
+    "title": "Tableau de bord",
+    "welcome": "Bonjour {{name}} ! Voici un aperçu de votre activité immobilière.",
+    "subtitle": "Retrouvez vos favoris, vos prochaines visites et vos annonces.",
+    "stats": {
+      "viewFavorites": "Voir mes favoris",
+      "loading": "Chargement…",
+      "error": "Données indisponibles",
+      "comingSoon": "Bientôt disponible"
+    },
+    "eyebrow": "Espace client",
+    "welcomeDefault": "Bienvenue",
+    "appointments": {
+      "title": "Mes prochains rendez-vous",
+      "emptyTitle": "Aucune visite à venir",
+      "viewAll": "Voir l'agenda complet"
+    },
+    "properties": {
+      "viewAll": "Gérer mes annonces",
+      "published": "Annonces publiées",
+      "drafts": "Brouillons",
+      "withdrawn": "Annonces retirées",
+      "emptyTitle": "Vous n'avez aucune annonce",
+      "emptyDescription": "Vos annonces immobilières apparaîtront ici."
+    },
+    "actions": {
+      "search": "Rechercher un bien"
+    },
+    "publish": {
+      "label": "Espace propriétaire",
+      "title": "Vous souhaitez vendre ou louer un bien ?",
+      "description": "Publiez votre annonce immobilière et gérez vos demandes de visite depuis votre espace personnel.",
+      "action": "Publier un bien"
+    },
+    "history": {
+      "title": "Dernières consultations",
+      "clear": "Effacer l'historique",
+      "emptyTitle": "Aucune consultation récente",
+      "emptyDescription": "Les annonces que vous consultez apparaîtront ici.",
+      "error": "Impossible de charger certaines annonces consultées.",
+      "viewedAt": "Consulté le {{date}}"
+    }
+  },
+  "acquisitionSimulator": {
+    "title": "Simulateur de droits d'enregistrement",
+    "description": "Estimez les droits d'enregistrement liés à votre prochain achat immobilier en Belgique.",
+    "back": "Retour au tableau de bord",
+    "dashboard": {
+      "label": "Outil d'acquisition",
+      "title": "Simulateur de droits d'enregistrement",
+      "description": "Estimez les droits d'enregistrement et les avantages fiscaux régionaux pour votre prochain achat.",
+      "action": "Lancer le calcul"
+    },
+    "form": {
+      "title": "Votre projet immobilier",
+      "price": "Prix d'achat",
+      "region": "Région du bien",
+      "selectRegion": "Sélectionnez une région",
+      "referenceDate": "Date de référence fiscale",
+      "eligible": "Je remplis les conditions du régime fiscal avantageux.",
+      "eligibleDescription": "Les conditions varient selon la région et votre situation. Faites confirmer votre éligibilité par votre notaire.",
+      "automatic": "Calcul automatique après modification des paramètres."
+    },
+    "regions": {
+      "wallonia": "Wallonie",
+      "brussels": "Bruxelles-Capitale",
+      "flanders": "Flandre"
+    },
+    "result": {
+      "title": "Votre estimation",
+      "registrationFees": "Droits d'enregistrement",
+      "rate": "Taux appliqué",
+      "standardRate": "Taux normal",
+      "taxableAmount": "Base imposable",
+      "allowance": "Abattement",
+      "savings": "Économie fiscale",
+      "subtotal": "Budget partiel d'acquisition",
+      "sources": "Sources et période fiscale",
+      "source": "Source officielle",
+      "rulesUntil": "Barèmes pris en charge jusqu'au"
+    },
+    "loading": "Calcul en cours…",
+    "empty": {
+      "title": "Préparez votre simulation",
+      "description": "Renseignez le prix d'achat et la région du bien pour obtenir une estimation."
+    },
+    "errors": {
+      "invalidPrice": "Veuillez saisir un prix valide, entre 0,01 € et 100 000 000 €.",
+      "invalidParameters": "Les paramètres de simulation sont invalides.",
+      "unsupportedDate": "Les barèmes fiscaux ne sont pas disponibles pour cette date.",
+      "unavailable": "Le simulateur est temporairement indisponible."
+    },
+    "information": {
+      "title": "À propos de cette estimation",
+      "description": "Simulation indicative pour un logement existant soumis aux droits d'enregistrement. Le prix est supposé correspondre à la base imposable avant abattement. Les honoraires, la TVA, les frais administratifs, les frais de crédit et les réductions complémentaires ne sont pas inclus.",
+      "notaryLink": "Consulter les simulateurs de Notaire.be"
+    }
+  },
   "myFavorites": {
     "eyebrow": "Espace client",
     "title": "Mes favoris",
@@ -4864,5 +4965,12 @@
       "rust": "Terracotta",
       "crimson": "Rouge sombre"
     }
+  },
+  "propertyCard": {
+    "sale": "À VENDRE",
+    "rent": "À LOUER",
+    "perMonth": "/ mois",
+    "bedrooms": "ch.",
+    "bathrooms": "sdb"
   }
 }

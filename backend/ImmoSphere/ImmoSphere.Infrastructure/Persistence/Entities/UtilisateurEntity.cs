@@ -37,7 +37,8 @@ public class UtilisateurEntity
     public ICollection<FaqEntity> Faqs { get; set; } = new List<FaqEntity>();
 
     public ICollection<FavoriEntity> Favoris { get; set; } = new List<FavoriEntity>();
-
+    
+    public ICollection<HistoriqueConsultationBienEntity> HistoriqueConsultations { get; set; } = new List<HistoriqueConsultationBienEntity>();
 
     public ICollection<AgenceAdministrateurEntity> AgencesAdministrees { get; set; } = new List<AgenceAdministrateurEntity>();
 }

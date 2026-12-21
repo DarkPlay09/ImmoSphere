@@ -1437,7 +1437,10 @@
   "account": {
     "space": "Persönlicher Bereich",
     "navigation": {
-      "personal": "Mein Konto"
+      "activity": "Meine Aktivitäten",
+      "project": "Mein Immobilienprojekt",
+      "cases": "Meine Notarakten",
+      "simulator": "Registrierungsgebühren"
     },
     "authentication": {
       "title": "Anmeldung erforderlich",
@@ -4779,6 +4782,105 @@
     "zone": "Suchgebiet",
     "removeFilter": "Filter {{label}} entfernen"
   },
+  "accountDashboard": {
+    "title": "Übersicht",
+    "welcome": "Hallo {{name}}! Hier finden Sie Ihre Immobilienaktivitäten im Überblick.",
+    "subtitle": "Hier finden Sie Ihre Favoriten, anstehenden Besichtigungen und Anzeigen.",
+    "stats": {
+      "viewFavorites": "Favoriten ansehen",
+      "loading": "Wird geladen…",
+      "error": "Daten nicht verfügbar",
+      "comingSoon": "Demnächst verfügbar"
+    },
+    "eyebrow": "Kundenbereich",
+    "welcomeDefault": "Willkommen",
+    "appointments": {
+      "title": "Meine nächsten Termine",
+      "emptyTitle": "Keine anstehenden Besichtigungen",
+      "viewAll": "Alle Termine anzeigen"
+    },
+    "properties": {
+      "viewAll": "Meine Anzeigen verwalten",
+      "published": "Veröffentlichte Anzeigen",
+      "drafts": "Entwürfe",
+      "withdrawn": "Zurückgezogene Anzeigen",
+      "emptyTitle": "Sie haben keine Anzeigen",
+      "emptyDescription": "Ihre Immobilienanzeigen werden hier angezeigt."
+    },
+    "actions": {
+      "search": "Immobilie suchen"
+    },
+    "publish": {
+      "label": "Eigentümerbereich",
+      "title": "Möchten Sie eine Immobilie verkaufen oder vermieten?",
+      "description": "Veröffentlichen Sie Ihre Immobilienanzeige und verwalten Sie Besichtigungsanfragen in Ihrem persönlichen Bereich.",
+      "action": "Immobilie inserieren"
+    },
+    "history": {
+      "title": "Zuletzt angesehene Immobilien",
+      "clear": "Verlauf löschen",
+      "emptyTitle": "Keine zuletzt angesehenen Immobilien",
+      "emptyDescription": "Angesehene Immobilien werden hier angezeigt.",
+      "error": "Einige zuletzt angesehene Immobilien konnten nicht geladen werden.",
+      "perMonth": "/Monat",
+      "viewedAt": "Angesehen am {{date}}"
+    }
+  },
+  "acquisitionSimulator": {
+    "title": "Rechner für Registrierungsgebühren",
+    "description": "Schätzen Sie die Registrierungsgebühren für Ihren nächsten Immobilienkauf in Belgien.",
+    "back": "Zurück zur Übersicht",
+    "dashboard": {
+      "label": "Immobilienkauf",
+      "title": "Rechner für Registrierungsgebühren",
+      "description": "Schätzen Sie die Registrierungsgebühren und regionalen Steuervorteile für Ihren nächsten Kauf.",
+      "action": "Berechnung starten"
+    },
+    "form": {
+      "title": "Ihr Immobilienprojekt",
+      "price": "Kaufpreis",
+      "region": "Region der Immobilie",
+      "selectRegion": "Region auswählen",
+      "referenceDate": "Steuerlicher Stichtag",
+      "eligible": "Ich erfülle die Voraussetzungen für die Steuervergünstigung.",
+      "eligibleDescription": "Die Voraussetzungen unterscheiden sich je nach Region und persönlicher Situation. Lassen Sie Ihren Anspruch vom Notar bestätigen.",
+      "automatic": "Automatische Berechnung bei Änderung der Parameter."
+    },
+    "regions": {
+      "wallonia": "Wallonien",
+      "brussels": "Region Brüssel-Hauptstadt",
+      "flanders": "Flandern"
+    },
+    "result": {
+      "title": "Ihre Schätzung",
+      "registrationFees": "Registrierungsgebühren",
+      "rate": "Angewandter Steuersatz",
+      "standardRate": "Regulärer Steuersatz",
+      "taxableAmount": "Bemessungsgrundlage",
+      "allowance": "Steuerfreibetrag",
+      "savings": "Steuerersparnis",
+      "subtotal": "Teilbudget für den Kauf",
+      "sources": "Quellen und Steuerzeitraum",
+      "source": "Offizielle Quelle",
+      "rulesUntil": "Unterstützte Steuerregeln bis"
+    },
+    "loading": "Berechnung läuft…",
+    "empty": {
+      "title": "Bereiten Sie Ihre Simulation vor",
+      "description": "Geben Sie den Kaufpreis und die Region der Immobilie ein."
+    },
+    "errors": {
+      "invalidPrice": "Geben Sie einen gültigen Preis zwischen 0,01 € und 100.000.000 € ein.",
+      "invalidParameters": "Die Simulationsparameter sind ungültig.",
+      "unsupportedDate": "Für dieses Datum sind keine Steuerregeln verfügbar.",
+      "unavailable": "Der Rechner ist vorübergehend nicht verfügbar."
+    },
+    "information": {
+      "title": "Über diese Schätzung",
+      "description": "Unverbindliche Schätzung für eine bestehende Wohnimmobilie, die den Registrierungsgebühren unterliegt. Der Preis gilt als Bemessungsgrundlage vor Freibeträgen. Notarkosten, Mehrwertsteuer, Verwaltungskosten, Kreditkosten und zusätzliche Ermäßigungen sind nicht enthalten.",
+      "notaryLink": "Rechner von Notaire.be ansehen"
+    }
+  },
   "myFavorites": {
     "eyebrow": "Kundenbereich",
     "title": "Meine Favoriten",
@@ -4860,5 +4962,12 @@
       "rust": "Terrakotta",
       "crimson": "Dunkelrot"
     }
+  },
+  "propertyCard": {
+    "sale": "ZU VERKAUFEN",
+    "rent": "ZU VERMIETEN",
+    "perMonth": "/Monat",
+    "bedrooms": "Schlafz.",
+    "bathrooms": "Bad"
   }
 }

@@ -1330,6 +1330,31 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.ToTable("favori", (string)null);
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.HistoriqueConsultationBienEntity", b =>
+                {
+                    b.Property<int>("UtilisateurId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_utilisateur");
+
+                    b.Property<int>("BienId")
+                        .HasColumnType("integer")
+                        .HasColumnName("id_bien");
+
+                    b.Property<DateTime>("ConsulteLeUtc")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("consulte_le_utc");
+
+                    b.HasKey("UtilisateurId", "BienId");
+
+                    b.HasIndex("BienId");
+
+                    b.HasIndex("UtilisateurId", "ConsulteLeUtc", "BienId")
+                        .IsDescending(false, true, false)
+                        .HasDatabaseName("ix_historique_consultation_recent");
+
+                    b.ToTable("historique_consultation_bien", (string)null);
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.HistoriqueEtatCommercialBienEntity", b =>
                 {
                     b.Property<long>("Id")
@@ -3048,6 +3073,25 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Utilisateur");
                 });
 
+            modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.HistoriqueConsultationBienEntity", b =>
+                {
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.BienEntity", "Bien")
+                        .WithMany("HistoriqueConsultations")
+                        .HasForeignKey("BienId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Utilisateur")
+                        .WithMany("HistoriqueConsultations")
+                        .HasForeignKey("UtilisateurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Bien");
+
+                    b.Navigation("Utilisateur");
+                });
+
             modelBuilder.Entity("ImmoSphere.Infrastructure.Persistence.Entities.HistoriqueEtatCommercialBienEntity", b =>
                 {
                     b.HasOne("ImmoSphere.Infrastructure.Persistence.Entities.UtilisateurEntity", "Auteur")
@@ -3497,6 +3541,8 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
 
                     b.Navigation("Favoris");
 
+                    b.Navigation("HistoriqueConsultations");
+
                     b.Navigation("HistoriqueEtatsCommerciaux");
 
                     b.Navigation("Images");
@@ -3623,6 +3669,8 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Navigation("Faqs");
 
                     b.Navigation("Favoris");
+
+                    b.Navigation("HistoriqueConsultations");
 
                     b.Navigation("RendezVousProposes");
 

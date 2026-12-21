@@ -50,6 +50,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<FaqTraductionEntity> TraductionsFaq => Set<FaqTraductionEntity>();
     public DbSet<CategorieFaqEntity> CategoriesFaq => Set<CategorieFaqEntity>();
     public DbSet<FavoriEntity> Favoris => Set<FavoriEntity>();
+    public DbSet<HistoriqueConsultationBienEntity> HistoriquesConsultationsBiens => Set<HistoriqueConsultationBienEntity>();
     public DbSet<AgenceAdministrateurEntity> AgencesAdministrateurs => Set<AgenceAdministrateurEntity>();
     public DbSet<AgenceSpecificationEntity> AgencesSpecifications => Set<AgenceSpecificationEntity>();
     public DbSet<BienInformationAnnexeEntity> BiensInformationsAnnexes => Set<BienInformationAnnexeEntity>();

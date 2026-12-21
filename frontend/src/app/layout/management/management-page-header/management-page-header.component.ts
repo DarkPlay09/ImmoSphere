@@ -26,6 +26,8 @@ export class ManagementPageHeaderComponent {
 
   readonly descriptionKey = input<string | null>(null);
 
+  readonly descriptionParams = input<Record<string, string | number>>({});
+
   // ==========================================
   // NAVIGATION
   // ==========================================
