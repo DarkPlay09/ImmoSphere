@@ -3407,6 +3407,20 @@
           "actions": "Acties"
         },
         "moreUnavailable": "Binnenkort beschikbaar",
+        "menu": {
+          "view": "Advertentie bekijken",
+          "edit": "Bewerken",
+          "reassign": "Verantwoordelijke makelaar wijzigen",
+          "unpublish": "Advertentie depubliceren",
+          "cancelSale": "Verkoop annuleren"
+        },
+        "unpublishDialog": {
+          "title": "Deze advertentie depubliceren?",
+          "description": "De advertentie ‘{{title}}’ zal niet langer publiek zichtbaar zijn op ImmoSphere. U kunt deze later opnieuw publiceren.",
+          "confirm": "Depubliceren",
+          "submitting": "Bezig met depubliceren...",
+          "success": "De advertentie werd gedepubliceerd."
+        },
         "empty": {
           "title": "Nog geen advertenties",
           "description": "Advertenties van de makelaars van uw kantoor verschijnen hier.",

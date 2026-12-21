@@ -3406,6 +3406,20 @@
           "actions": "Actions"
         },
         "moreUnavailable": "Coming soon",
+        "menu": {
+          "view": "View listing",
+          "edit": "Edit",
+          "reassign": "Change assigned agent",
+          "unpublish": "Unpublish listing",
+          "cancelSale": "Cancel sale"
+        },
+        "unpublishDialog": {
+          "title": "Unpublish this listing?",
+          "description": "The listing “{{title}}” will no longer be publicly visible on ImmoSphere. You can republish it later.",
+          "confirm": "Unpublish",
+          "submitting": "Unpublishing...",
+          "success": "The listing has been unpublished."
+        },
         "empty": {
           "title": "No listings yet",
           "description": "Listings created by your agency’s agents will appear here.",

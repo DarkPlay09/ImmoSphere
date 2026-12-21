@@ -3410,6 +3410,20 @@
           "actions": "Actions"
         },
         "moreUnavailable": "Bientôt disponible",
+        "menu": {
+          "view": "Voir l’annonce",
+          "edit": "Modifier",
+          "reassign": "Changer l’agent responsable",
+          "unpublish": "Dépublier l’annonce",
+          "cancelSale": "Annuler la vente"
+        },
+        "unpublishDialog": {
+          "title": "Dépublier cette annonce ?",
+          "description": "L’annonce « {{title}} » ne sera plus visible publiquement sur ImmoSphere. Vous pourrez la republier ultérieurement.",
+          "confirm": "Dépublier",
+          "submitting": "Dépublication...",
+          "success": "L’annonce a été dépubliée."
+        },
         "empty": {
           "title": "Aucune annonce pour le moment",
           "description": "Les annonces créées par les agents de votre agence apparaîtront ici.",

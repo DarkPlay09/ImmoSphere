@@ -3406,6 +3406,20 @@
           "actions": "Aktionen"
         },
         "moreUnavailable": "Demnächst verfügbar",
+        "menu": {
+          "view": "Inserat ansehen",
+          "edit": "Bearbeiten",
+          "reassign": "Zuständigen Makler ändern",
+          "unpublish": "Veröffentlichung zurückziehen",
+          "cancelSale": "Verkauf stornieren"
+        },
+        "unpublishDialog": {
+          "title": "Dieses Inserat zurückziehen?",
+          "description": "Das Inserat „{{title}}“ ist auf ImmoSphere nicht mehr öffentlich sichtbar. Sie können es später erneut veröffentlichen.",
+          "confirm": "Zurückziehen",
+          "submitting": "Wird zurückgezogen...",
+          "success": "Das Inserat wurde zurückgezogen."
+        },
         "empty": {
           "title": "Noch keine Anzeigen",
           "description": "Von den Maklern Ihrer Agentur erstellte Anzeigen erscheinen hier.",

@@ -1,0 +1,78 @@
+@use '../../styles/agency-form' as form;
+
+.listing-menu {
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover:not([aria-disabled='true']) {
+      background: #f5f2f9;
+    }
+
+    &[aria-disabled='true'] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__list {
+    position: fixed;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    min-width: 220px;
+    max-width: calc(100vw - 16px);
+    padding: 6px;
+    border: 1px solid #e4dde9;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(27, 27, 32, 0.14);
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: form.$text;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: #f5f2f9;
+      color: form.$primary;
+      outline: none;
+    }
+
+    &--danger {
+      color: form.$danger;
+
+      &:hover,
+      &:focus-visible {
+        background: #fef2f2;
+        color: form.$danger;
+      }
+    }
+  }
+}

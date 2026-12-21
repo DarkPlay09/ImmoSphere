@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -6,6 +6,8 @@ import { map } from 'rxjs';
 
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 import { AgencyListing } from '../../models/agency-listings.model';
+import { AgencyDashboardListingMenuComponent } from '../agency-dashboard-listing-menu/agency-dashboard-listing-menu.component';
+import { DashboardListingActionId } from '../agency-dashboard-listing-menu/agency-dashboard-listing-menu.utils';
 import {
   ListingBadge,
   agentFullName,
@@ -34,10 +36,15 @@ interface DashboardListingRow {
  * Aperçu des dernières annonces de l'agence (maquette 336:211) : bien, prix, statut, agent et actions.
  * Le gestionnaire peut modifier toute annonce non vendue de son agence ; l'agent simple uniquement les siennes.
  */
+export interface DashboardListingActionEvent {
+  readonly action: DashboardListingActionId;
+  readonly listing: AgencyListing;
+}
+
 @Component({
   selector: 'app-agency-dashboard-listings-table',
   standalone: true,
-  imports: [RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, AgencyDashboardListingMenuComponent],
   templateUrl: './agency-dashboard-listings-table.component.html',
   styleUrl: './agency-dashboard-listings-table.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,6 +57,7 @@ export class AgencyDashboardListingsTableComponent {
 
   readonly listings = input.required<AgencyListing[]>();
   readonly isManager = input(false);
+  readonly actionSelected = output<DashboardListingActionEvent>();
 
   readonly rows = computed(() =>
     this.listings().map(

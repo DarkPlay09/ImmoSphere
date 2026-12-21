@@ -49,6 +49,15 @@ export class AgencyListingsService {
       { withCredentials: environment.authSessionCookiesEnabled },
     );
   }
+
+  /** Retire une annonce publiée de la publication via l'endpoint existant POST /api/biens/{id}/retirer (N5 / D2). */
+  unpublishListing(listingId: number): Observable<void> {
+    return this.http.post<void>(
+      `${environment.apiUrl}/api/biens/${listingId}/retirer`,
+      {},
+      { withCredentials: environment.authSessionCookiesEnabled },
+    );
+  }
 }
 
 function toParams(filters: AgencyListingsFilters): HttpParams {
