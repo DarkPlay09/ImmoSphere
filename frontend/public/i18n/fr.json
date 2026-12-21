@@ -4533,7 +4533,8 @@
         "notFound": "Cette demande est introuvable.",
         "alreadyProcessed": "Cette demande a déjà été traitée par un autre administrateur.",
         "reasonRequired": "Le motif du refus est obligatoire.",
-        "documentNotFound": "Ce justificatif est introuvable."
+        "documentNotFound": "Ce justificatif est introuvable.",
+        "agencyCreationConflict": "Impossible de créer cette agence : le demandeur est déjà rattaché à une agence ou ce numéro BCE est déjà utilisé."
       }
     },
     "faq": {

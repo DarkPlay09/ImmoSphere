@@ -4529,7 +4529,8 @@
         "notFound": "This request cannot be found.",
         "alreadyProcessed": "This request has already been processed by another administrator.",
         "reasonRequired": "A reason for rejection is required.",
-        "documentNotFound": "This supporting document cannot be found."
+        "documentNotFound": "This supporting document cannot be found.",
+        "agencyCreationConflict": "Unable to create this agency: the requester already belongs to an agency or this BCE number is already in use."
       }
     },
     "faq": {

@@ -4530,7 +4530,8 @@
         "notFound": "Deze aanvraag werd niet gevonden.",
         "alreadyProcessed": "Deze aanvraag werd al door een andere beheerder behandeld.",
         "reasonRequired": "Een reden van weigering is verplicht.",
-        "documentNotFound": "Dit bewijsstuk werd niet gevonden."
+        "documentNotFound": "Dit bewijsstuk werd niet gevonden.",
+        "agencyCreationConflict": "Dit kantoor kan niet worden aangemaakt: de aanvrager behoort al tot een kantoor of dit KBO-nummer is al in gebruik."
       }
     },
     "faq": {
