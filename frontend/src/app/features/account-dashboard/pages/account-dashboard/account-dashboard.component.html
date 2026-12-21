@@ -162,44 +162,38 @@
 
   <app-recent-property-views />
 
-  <section
-    class="account-dashboard__section"
-    aria-labelledby="dashboard-properties-title"
+  <app-section-card
+    class="account-dashboard__properties"
+    titleKey="myProperties.title"
+    iconSrc="icons/agency-management/nav-listings.svg"
   >
-    <div class="account-dashboard__section-header">
-      <div class="account-dashboard__section-heading">
-        <h2 id="dashboard-properties-title">
-          {{ 'myProperties.title' | translate }}
-        </h2>
 
-        @if (store.propertiesStatus() === 'ready') {
-          <span class="account-dashboard__count">
-            {{ store.totalPropertiesCount() }}
-          </span>
-        }
-      </div>
+    <a
+      section-card-actions
+      class="account-dashboard__section-link"
+      routerLink="/account/properties"
+    >
+      {{ 'accountDashboard.properties.viewAll' | translate }}
 
-      <a
-        class="account-dashboard__section-link"
-        routerLink="/account/properties"
+      <span
+        class="material-symbols-outlined"
+        aria-hidden="true"
       >
-        {{ 'accountDashboard.properties.viewAll' | translate }}
-        <span class="material-symbols-outlined" aria-hidden="true">
-          arrow_forward
-        </span>
-      </a>
-    </div>
+      arrow_forward
+    </span>
+    </a>
 
     @switch (store.propertiesStatus()) {
-      @case ('idle') {
-        <app-loading-state />
-      }
 
+      @case ('idle')
       @case ('loading') {
+
         <app-loading-state />
+
       }
 
       @case ('error') {
+
         <app-alert
           titleKey="myProperties.errors.loading"
           tone="danger"
@@ -211,12 +205,17 @@
             (actionRequested)="store.refreshProperties()"
           />
         </app-alert>
+
       }
 
       @case ('ready') {
+
         @if (store.totalPropertiesCount() > 0) {
+
           <div class="account-dashboard__stats">
+
             <app-stat-card
+              [summary]="true"
               labelKey="accountDashboard.properties.published"
               [value]="store.publishedCount()"
               iconSrc="icons/agency-dashboard/stat-active.svg"
@@ -224,6 +223,7 @@
             />
 
             <app-stat-card
+              [summary]="true"
               labelKey="accountDashboard.properties.drafts"
               [value]="store.draftCount()"
               iconSrc="icons/agency-dashboard/stat-drafts.svg"
@@ -231,22 +231,40 @@
             />
 
             <app-stat-card
+              [summary]="true"
               labelKey="accountDashboard.properties.withdrawn"
               [value]="store.withdrawnCount()"
               iconSrc="icons/notary-client-detail/archive.svg"
               iconTone="warning"
             />
+
           </div>
+
         } @else {
+
           <app-empty-state
             titleKey="accountDashboard.properties.emptyTitle"
             descriptionKey="accountDashboard.properties.emptyDescription"
-            iconSrc="icons/agency-management/nav-listings.svg"
-          />
+            [compact]="true"
+          >
+
+            <a
+              empty-state-actions
+              class="account-dashboard__button"
+              routerLink="/publier-un-bien"
+            >
+              {{ 'accountDashboard.publish.action' | translate }}
+            </a>
+
+          </app-empty-state>
+
         }
+
       }
+
     }
-  </section>
+
+  </app-section-card>
 
 
   <section

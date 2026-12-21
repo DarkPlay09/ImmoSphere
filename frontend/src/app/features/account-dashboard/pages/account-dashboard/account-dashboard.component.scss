@@ -14,52 +14,6 @@
   color: var(--management-text, #1b1b20);
   font-family: Manrope, Inter, sans-serif;
 
-  &__section {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    min-width: 0;
-  }
-
-  &__section-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  &__section-heading {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    h2 {
-      margin: 0;
-      font-size: 21px;
-      font-weight: 700;
-      line-height: 30px;
-      letter-spacing: -0.25px;
-    }
-  }
-
-  &__count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 24px;
-    height: 24px;
-    padding: 0 6px;
-    box-sizing: border-box;
-
-    border-radius: 9999px;
-    background: var(--management-primary, #521453);
-    color: #fff;
-
-    font-size: 12px;
-    font-weight: 700;
-  }
-
   &__section-link {
     display: inline-flex;
     align-items: center;
@@ -205,6 +159,10 @@
   .account-dashboard {
     gap: 32px;
 
+    &__properties &__stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     &__publish {
       flex-direction: column;
       align-items: flex-start;
@@ -216,22 +174,6 @@
 @container (max-width: 480px) {
   .account-dashboard {
     gap: 28px;
-
-    &__title {
-      font-size: 24px;
-      line-height: 32px;
-    }
-
-    &__section-heading h2 {
-      font-size: 18px;
-      line-height: 26px;
-    }
-
-    &__section-header {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-    }
 
     &__stats {
       grid-template-columns: minmax(0, 1fr);
