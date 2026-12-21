@@ -165,6 +165,7 @@ public sealed class RendezVousAgenceRepository : IRendezVousAgenceRepository
             Prix = r.Bien != null ? r.Bien.Prix : null,
             SurfaceHabitable = r.Bien != null ? r.Bien.SurfaceHab : null,
             Peb = r.Bien != null && r.Bien.PebBien != null ? r.Bien.PebBien.Libelle : null,
+            ConsommationEnergie = r.Bien != null ? r.Bien.ConsEnergie : null,
             TypeTransaction = r.Bien != null ? r.Bien.TypeTransaction.Libelle : string.Empty,
             ClientPrenom = r.ProposePar != null ? r.ProposePar.Prenom : string.Empty,
             ClientNom = r.ProposePar != null ? r.ProposePar.Nom : string.Empty,
@@ -193,7 +194,11 @@ public sealed class RendezVousAgenceRepository : IRendezVousAgenceRepository
             ligne.Localite,
             ligne.Prix,
             ligne.SurfaceHabitable,
-            ligne.Peb,
+            ClassePerformanceEnergetique.Calculer(
+                null,
+                ligne.ConsommationEnergie is decimal consommation ? (double)consommation : null,
+                ligne.Peb,
+                ligne.CodePostal),
             ligne.TypeTransaction),
         new ClientRendezVousAgence(
             ligne.ClientPrenom,
@@ -271,6 +276,7 @@ public sealed class RendezVousAgenceRepository : IRendezVousAgenceRepository
         public decimal? Prix { get; init; }
         public decimal? SurfaceHabitable { get; init; }
         public string? Peb { get; init; }
+        public decimal? ConsommationEnergie { get; init; }
         public string TypeTransaction { get; init; } = string.Empty;
         public string ClientPrenom { get; init; } = string.Empty;
         public string ClientNom { get; init; } = string.Empty;

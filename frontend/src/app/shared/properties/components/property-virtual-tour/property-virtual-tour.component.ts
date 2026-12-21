@@ -8,6 +8,7 @@ import {
   OnDestroy,
   TemplateRef,
   input,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
@@ -34,10 +35,12 @@ export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
   private readonly viewportScroller = inject(ViewportScroller);
 
   readonly views = input.required<readonly Property360View[]>();
-  readonly variant = input<'detail' | 'showcase'>('detail');
+  readonly variant = input<'detail' | 'showcase' | 'editor'>('detail');
   readonly propertyId = input<number | null>(null);
   readonly showcaseTitle = input('');
   readonly showcaseSummary = input<TemplateRef<unknown> | null>(null);
+  readonly savingViewOrders = input<ReadonlySet<number>>(new Set<number>());
+  readonly viewRenamed = output<{ ordre: number; libelle: string }>();
   readonly orderedViews = computed(() => [...this.views()].sort((a, b) => a.ordre - b.ordre));
   readonly selectedViewIndex = signal(0);
   readonly selectedView = computed(() => this.orderedViews()[this.selectedViewIndex()]);
@@ -133,6 +136,14 @@ export class PropertyVirtualTourComponent implements AfterViewInit, OnDestroy {
     if (viewCount > 1) {
       void this.selectView((this.selectedViewIndex() + 1) % viewCount);
     }
+  }
+
+  renameView(view: Property360View, inputElement: HTMLInputElement): void {
+    const libelle = inputElement.value.trim();
+    inputElement.value = libelle || view.libelle;
+    if (!libelle || libelle === view.libelle) return;
+
+    this.viewRenamed.emit({ ordre: view.ordre, libelle });
   }
 
   toggleFullscreen(): void {

@@ -97,10 +97,13 @@
   [open]="memberToRemove() !== null"
   [descriptionParams]="removalParams()"
   [loading]="removing()"
+  [confirmDisabled]="removalBlocked()"
   (confirmed)="confirmRemoval()"
   (cancelled)="cancelRemoval()"
 >
-  @if (removeErrorKey(); as key) {
-    <app-alert [titleKey]="key" tone="danger" role="alert" />
+  @if (reassignmentKey(); as key) {
+    <app-alert [titleKey]="key" [titleParams]="{ count: listingsToReassign() }" tone="danger" />
+  } @else if (removeErrorKey(); as key) {
+    <app-alert [titleKey]="key" tone="danger" />
   }
 </app-confirm-dialog>

@@ -40,7 +40,7 @@ public sealed class BienMapperTest
             bien.DatePublication);
         Assert.IsTrue(bien.AdresseConfidentielle);
         Assert.AreEqual("Maison", bien.TypeBien);
-        Assert.AreEqual("B", bien.Peb);
+        Assert.AreEqual("C", bien.Peb);
         Assert.AreEqual("Vente", bien.TypeTransaction);
         Assert.AreEqual("Bon état", bien.Etat);
         Assert.AreEqual("Disponible", bien.EtatVente);
@@ -87,6 +87,7 @@ public sealed class BienMapperTest
         Assert.AreEqual(string.Empty, bien.Rue);
         Assert.AreEqual(0, bien.Numero);
         Assert.AreEqual(0, bien.CodePostal);
+        Assert.IsNull(bien.ConsEnergie);
         Assert.AreEqual(0d, bien.Prix);
         Assert.IsFalse(bien.Garage);
         Assert.AreEqual(StatutAnnonce.Brouillon, bien.StatutPublication);

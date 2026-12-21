@@ -1,0 +1,225 @@
+@use '../../styles/agency-form' as form;
+
+.availability-drawer {
+  &__subtitle {
+    margin: 4px 0 0;
+    color: form.$text-muted;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid rgba(211, 194, 205, 0.35);
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    @media (max-width: 480px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__field {
+    @include form.field;
+
+    input,
+    select {
+      @include form.input;
+    }
+  }
+
+  &__preview {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: form.$radius;
+    background: form.$field-background;
+    color: form.$primary;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__submit {
+    padding: 11px 16px;
+    border: 0;
+    border-radius: form.$radius;
+    background: form.$primary;
+    color: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: form.$primary-container;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__slots {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__slots-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+
+    h3 {
+      margin: 0;
+      color: form.$text;
+      font-size: 15px;
+      font-weight: 600;
+    }
+  }
+
+  &__full-calendar {
+    color: form.$primary;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    padding: 14px;
+    border-radius: form.$radius;
+    background: form.$field-background;
+    color: form.$text-muted;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: form.$radius;
+    background: form.$field-background;
+  }
+
+  &__item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  &__item-date {
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__item-time {
+    color: form.$text-muted;
+    font-size: 12px;
+  }
+
+  &__item-client {
+    color: form.$primary;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  &__item-actions {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+
+    &--free {
+      background: #e5f5eb;
+      color: #1c5737;
+    }
+
+    &--booked {
+      background: #f1e2f4;
+      color: form.$primary;
+    }
+
+    &--past {
+      background: #eae7ee;
+      color: form.$text-muted;
+    }
+  }
+
+  &__delete {
+    padding: 4px 8px;
+    border: 1px solid rgba(186, 26, 26, 0.35);
+    border-radius: 6px;
+    background: #ffffff;
+    color: form.$danger;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: #fff5f5;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+}

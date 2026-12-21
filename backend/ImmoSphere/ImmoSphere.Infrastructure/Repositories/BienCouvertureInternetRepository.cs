@@ -66,8 +66,8 @@ public sealed partial class BienCouvertureInternetRepository(ApplicationDbContex
                 != (adresse.Rue, adresse.Numero, adresse.Boite, adresse.CodePostal, adresse.Localite)
             || (bien.IdentifiantAdresseBest, bien.AdresseLatitude, bien.AdresseLongitude)
                 != (adresse.IdentifiantBest, adresse.Latitude, adresse.Longitude)
-            || (identityUserId is not null && !await context.Utilisateurs.AnyAsync(
-                u => u.Id == bien.AnnonceurId && u.IdentityUserId == identityUserId, cancellationToken)))
+            || (identityUserId is not null && !await DroitsBienQuery.PeutGererBienAsync(
+                context, identityUserId, bien.AnnonceurId, cancellationToken)))
         {
             return false;
         }

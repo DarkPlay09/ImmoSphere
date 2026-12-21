@@ -1,8 +1,13 @@
 <main class="publish-page">
   <nav class="stepper" [attr.aria-label]="'publishProperty.progress.label' | translate">
     @for (step of steps; track step; let index = $index) {
-      <div
+      <button
+        type="button"
         class="stepper__item"
+        [disabled]="index === 3 || loading() || saving() || uploadingPhotos() || uploadingTour()"
+        [attr.aria-current]="index === 3 ? 'step' : null"
+        [attr.aria-label]="'publishProperty.progress.' + step | translate"
+        (click)="goToStep(step)"
         [class.stepper__item--complete]="index < 3"
         [class.stepper__item--active]="index === 3"
       >
@@ -10,7 +15,7 @@
           {{ index < 3 ? 'check' : index + 1 }}
         </span>
         <span class="stepper__label">{{ 'publishProperty.progress.' + step | translate }}</span>
-      </div>
+      </button>
       @if (index < steps.length - 1) {
         <span class="stepper__line" [class.stepper__line--complete]="index < 3"></span>
       }
@@ -51,7 +56,6 @@
                 </h2>
               </div>
             </div>
-            <small>* {{ 'publishProperty.presentationStep.required' | translate }}</small>
           </div>
 
           <label class="field">
@@ -71,11 +75,6 @@
               <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span>
               {{ 'publishProperty.presentationStep.information.adTitleHint' | translate }}
             </small>
-            @if (hasError('titre', 'required')) {
-              <small class="field__error">{{
-                'publishProperty.presentationStep.errors.required' | translate
-              }}</small>
-            }
           </label>
         </section>
 
@@ -109,7 +108,7 @@
                 {{ 'publishProperty.presentationStep.description.tip' | translate }}</span
               >
             </small>
-            @if (hasError('description', 'required') || hasError('description', 'minlength')) {
+            @if (hasError('description', 'maxlength')) {
               <small class="field__error">{{
                 'publishProperty.presentationStep.errors.description' | translate
               }}</small>
@@ -176,7 +175,7 @@
                 <article
                   class="media-card"
                   [class.media-card--main]="index === 0"
-                  draggable="true"
+                  [draggable]="editingPhotoId() !== photo.id"
                   (dragstart)="startPhotoDrag(photo.id)"
                   (dragover)="$event.preventDefault()"
                   (drop)="dropPhoto(photo.id)"
@@ -199,35 +198,59 @@
                       {{ 'propertyDetail.gallery.virtualStaging' | translate }}
                     </span>
                   }
-                  <span class="media-card__label" [class.media-card__label--editable]="canEditPhotos()">{{
-                    photo.texteAlternatif ||
-                      ('publishProperty.presentationStep.photos.photo' | translate)
-                  }}</span>
-                  @if (canEditPhotos()) {
-                    <button
-                      #editPhotoButton
-                      type="button"
-                      class="icon-action icon-action--edit"
-                      [class.icon-action--locked]="!aiPhotoEditingAllowed()"
-                      [attr.aria-haspopup]="aiPhotoEditingAllowed() ? 'dialog' : null"
-                      [attr.aria-label]="
-                        (aiPhotoEditingAllowed()
-                          ? 'publishProperty.photoEditor.open'
-                          : 'publishProperty.photoEditor.lockedLabel'
-                        ) | translate
-                      "
-                      [title]="
-                        (aiPhotoEditingAllowed()
-                          ? 'publishProperty.photoEditor.open'
-                          : 'publishProperty.photoEditor.lockedLabel'
-                        ) | translate
-                      "
-                      (click)="openPhotoEditor(photo, editPhotoButton)"
-                    >
-                      <span class="material-symbols-outlined" aria-hidden="true">{{
-                        aiPhotoEditingAllowed() ? 'auto_fix_high' : 'lock'
-                      }}</span>
-                    </button>
+                  <div
+                    class="media-card__label-shell"
+                    [class.media-card__label-shell--editable]="canEditPhotos()"
+                    [class.media-card__label-shell--two-actions]="canRetouchPhotos()"
+                  >
+                    @if (editingPhotoId() === photo.id) {
+                      <input
+                        class="media-card__label-input"
+                        [id]="'photo-label-' + photo.id"
+                        type="text"
+                        maxlength="300"
+                        [value]="editedPhotoLabel()"
+                        [attr.aria-label]="'publishProperty.presentationStep.photos.rename' | translate"
+                        (input)="updateEditedPhotoLabel($any($event.target).value)"
+                        (blur)="savePhotoLabel(photo)"
+                        (keydown.enter)="$event.preventDefault(); $any($event.target).blur()"
+                        (keydown.escape)="cancelPhotoRename(); $any($event.target).blur()"
+                      />
+                    } @else {
+                      <button
+                        type="button"
+                        class="media-card__label"
+                        [disabled]="!canEditPhotos()"
+                        [attr.aria-label]="'publishProperty.presentationStep.photos.rename' | translate"
+                        [title]="canEditPhotos() ? ('publishProperty.presentationStep.photos.rename' | translate) : null"
+                        (click)="startPhotoRename(photo)"
+                      >{{
+                        photo.texteAlternatif ||
+                          ('publishProperty.presentationStep.photos.photo' | translate)
+                      }}</button>
+                    }
+                  </div>
+                  @if (canRetouchPhotos()) {
+                    @if (aiPhotoEditingAllowed()) {
+                      <button
+                        #editPhotoButton
+                        type="button"
+                        class="icon-action icon-action--edit"
+                        aria-haspopup="dialog"
+                        [attr.aria-label]="'publishProperty.photoEditor.open' | translate"
+                        [title]="'publishProperty.photoEditor.open' | translate"
+                        (click)="openPhotoEditor(photo, editPhotoButton)"
+                      >
+                        <span class="material-symbols-outlined" aria-hidden="true">auto_fix_high</span>
+                      </button>
+                    } @else {
+                      <app-premium-feature-lock
+                        class="photo-lock"
+                        [role]="lockRole()"
+                        variant="icon"
+                        ariaLabelKey="publishProperty.photoEditor.lockedLabel"
+                      />
+                    }
                   }
                   <button
                     type="button"
@@ -240,20 +263,6 @@
                   </button>
                 </article>
               }
-            </div>
-          }
-          @if (aiLockBannerVisible()) {
-            <div class="premium-lock-notice" role="status">
-              <span class="material-symbols-outlined" aria-hidden="true">lock</span>
-              <div class="premium-lock-notice__body">
-                <strong>{{ 'publishProperty.photoEditor.premiumLockedTitle' | translate }}</strong>
-                <p>{{ aiLockGuidance().messageKey | translate }}</p>
-                @if (aiLockGuidance().actionRoute; as route) {
-                  <a class="premium-lock-notice__link" [routerLink]="route">
-                    {{ aiLockGuidance().actionLabelKey! | translate }}
-                  </a>
-                }
-              </div>
             </div>
           }
         </section>
@@ -269,19 +278,34 @@
                 'publishProperty.presentationStep.optional' | translate
               }}</span>
             </div>
-            <span class="exclusive-badge">
+            <span
+              class="exclusive-badge"
+              tabindex="0"
+              aria-describedby="virtual-tour-exclusive-tooltip"
+            >
               <span class="material-symbols-outlined" aria-hidden="true">verified</span>
               {{ 'publishProperty.presentationStep.tour.exclusive' | translate }}
+              <span
+                id="virtual-tour-exclusive-tooltip"
+                class="exclusive-badge__tooltip"
+                role="tooltip"
+              >
+                {{ 'publishProperty.presentationStep.tour.exclusiveTooltip' | translate }}
+              </span>
             </span>
           </div>
           <p>{{ 'publishProperty.presentationStep.tour.subtitle' | translate }}</p>
 
           <div class="tour-card__content">
-            <div class="tour-preview">
-              <span class="material-symbols-outlined" aria-hidden="true">360</span>
-              <strong>{{ 'publishProperty.presentationStep.tour.interactive' | translate }}</strong>
-            </div>
-            <div class="tour-copy">
+            @if (tours().length === 0) {
+              <div class="tour-preview">
+                <span class="material-symbols-outlined" aria-hidden="true">360</span>
+                <strong>{{
+                  'publishProperty.presentationStep.tour.interactive' | translate
+                }}</strong>
+              </div>
+            }
+            <div class="tour-copy" [class.tour-copy--wide]="tours().length > 0">
               <ul>
                 <li>
                   <span class="material-symbols-outlined">explore</span
@@ -316,6 +340,13 @@
           </div>
 
           @if (tours().length > 0) {
+            <app-property-virtual-tour
+              class="tour-viewer"
+              variant="editor"
+              [views]="tourViews()"
+              [savingViewOrders]="renamingTourOrders()"
+              (viewRenamed)="renameTour($event)"
+            />
             <div class="tour-list">
               @for (tour of tours(); track tour.id) {
                 <article class="tour-item">
@@ -335,20 +366,6 @@
               }
             </div>
           }
-          @if (aiLockBannerVisible()) {
-            <div class="premium-lock-notice" role="status">
-              <span class="material-symbols-outlined" aria-hidden="true">lock</span>
-              <div class="premium-lock-notice__body">
-                <strong>{{ 'publishProperty.photoEditor.premiumLockedTitle' | translate }}</strong>
-                <p>{{ aiLockGuidance().messageKey | translate }}</p>
-                @if (aiLockGuidance().actionRoute; as route) {
-                  <a class="premium-lock-notice__link" [routerLink]="route">
-                    {{ aiLockGuidance().actionLabelKey! | translate }}
-                  </a>
-                }
-              </div>
-            </div>
-          }
         </section>
 
         @if (mediaErrorKey()) {
@@ -366,15 +383,12 @@
         @if (saveSucceeded()) {
           <p class="feedback feedback--success" role="status">
             <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
-            {{ 'publishProperty.presentationStep.states.saved' | translate }}
+            {{ 'publishProperty.states.changesSaved' | translate }}
           </p>
         }
 
         <footer class="form-actions">
           <div class="form-actions__left">
-            <button type="button" class="button button--ghost" (click)="cancel()">
-              {{ 'publishProperty.actions.cancel' | translate }}
-            </button>
             <button type="button" class="button button--back" (click)="backToCharacteristics()">
               <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
               {{ 'publishProperty.presentationStep.actions.back' | translate }}
@@ -384,7 +398,7 @@
             <button type="submit" class="button button--secondary" [disabled]="saving()">
               <span class="material-symbols-outlined" aria-hidden="true">save</span>
               {{
-                (saving() ? 'publishProperty.actions.saving' : 'publishProperty.actions.save')
+                (saving() ? 'publishProperty.actions.saving' : saveLabelKey())
                   | translate
               }}
             </button>

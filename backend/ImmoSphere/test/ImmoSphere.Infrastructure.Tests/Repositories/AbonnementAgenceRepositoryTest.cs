@@ -79,6 +79,28 @@ public sealed class AbonnementAgenceRepositoryTest
     }
 
     [TestMethod]
+    public async Task ActiveListingsCountShouldExcludeRentedAndModeratedAndMatchQuotaWithoutSubscription()
+    {
+        await using var context = await CreateSeededContextAsync();
+        context.EtatsVente.Add(new EtatVenteEntity { Id = 4, Libelle = EtatsCommerciauxBien.Loue });
+        context.Biens.AddRange(
+            Bien(107, AgentId, StatutAnnonce.Publiee, etatVenteId: 4),
+            Bien(108, GestionnaireId, StatutAnnonce.RetireeParModeration, etatVenteId: 1));
+        await context.SaveChangesAsync();
+
+        var dateSansAbonnement = new DateOnly(2028, 1, 1);
+        var capacites = await new AbonnementAgenceRepository(context).GetCapacitesAsync(AgenceId, CancellationToken.None);
+        var quotaGestionnaire = await new BienRepository(context, NullLogger<BienRepository>.Instance)
+            .GetPublicationQuotaDataAsync($"user-{GestionnaireId}", dateSansAbonnement, CancellationToken.None);
+        var quotaAgent = await new BienRepository(context, NullLogger<BienRepository>.Instance)
+            .GetPublicationQuotaDataAsync($"user-{AgentId}", dateSansAbonnement, CancellationToken.None);
+
+        Assert.AreEqual(2, capacites.AnnoncesPubliees);
+        Assert.AreEqual(new DonneesQuotaPublicationAnnonce(true, 2, null), quotaGestionnaire);
+        Assert.AreEqual(new DonneesQuotaPublicationAnnonce(true, 2, null), quotaAgent);
+    }
+
+    [TestMethod]
     public async Task PublicationQuotaOfAnUnknownUserShouldBeNull()
     {
         await using var context = await CreateSeededContextAsync();

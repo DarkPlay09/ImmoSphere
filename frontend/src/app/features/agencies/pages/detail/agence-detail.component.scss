@@ -139,10 +139,26 @@
     align-items: start;
     gap: 40px;
     margin-top: 48px;
+
+    &--single {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   // BIENS VENDUS RÉCEMMENT (UC37, US 37.2)
   &__sold {
+    display: block;
+    margin-top: 64px;
+  }
+
+  // BIENS EN VENTE / À LOUER (UC37, KAN-454)
+  &__available {
+    display: block;
+    margin-top: 64px;
+  }
+
+  // ÉQUIPE DE L'AGENCE (UC37, KAN-447)
+  &__team {
     display: block;
     margin-top: 64px;
   }

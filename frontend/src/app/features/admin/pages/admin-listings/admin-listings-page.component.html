@@ -1,0 +1,337 @@
+<div class="admin-all-listings">
+  <header class="admin-all-listings__header">
+    <h1>{{ 'admin.allListings.title' | translate }}</h1>
+    <p>{{ 'admin.allListings.subtitle' | translate }}</p>
+  </header>
+
+  <section class="admin-all-listings__console" [attr.aria-label]="'admin.allListings.filtersLabel' | translate">
+    <div class="admin-all-listings__search-box">
+      <img src="icons/admin/search.svg" alt="" width="15" height="15" aria-hidden="true" />
+      <label class="admin-all-listings__sr-only" for="admin-all-listings-search">
+        {{ 'admin.allListings.searchLabel' | translate }}
+      </label>
+      <input
+        id="admin-all-listings-search"
+        type="search"
+        class="admin-all-listings__search-input"
+        [value]="queryText()"
+        [placeholder]="'admin.allListings.searchPlaceholder' | translate"
+        (input)="onSearchInput($event)"
+      />
+    </div>
+
+    <div class="admin-all-listings__filters">
+      <div class="admin-all-listings__select-wrap">
+        <label class="admin-all-listings__sr-only" for="admin-all-listings-state">
+          {{ 'admin.allListings.stateFilterLabel' | translate }}
+        </label>
+        <select
+          id="admin-all-listings-state"
+          class="admin-all-listings__select"
+          [value]="filters().etat"
+          (change)="onStateChange($event)"
+        >
+          @for (state of states; track state) {
+            <option [value]="state">{{ 'admin.allListings.states.' + state | translate }}</option>
+          }
+        </select>
+        <img
+          class="admin-all-listings__select-chevron"
+          src="icons/admin/chevron-down.svg"
+          alt=""
+          width="9"
+          height="6"
+          aria-hidden="true"
+        />
+      </div>
+
+      <div class="admin-all-listings__select-wrap">
+        <label class="admin-all-listings__sr-only" for="admin-all-listings-agency">
+          {{ 'admin.allListings.agencyFilterLabel' | translate }}
+        </label>
+        <select
+          id="admin-all-listings-agency"
+          class="admin-all-listings__select"
+          [value]="filters().agenceId ?? ''"
+          (change)="onAgencyChange($event)"
+        >
+          <option value="">{{ 'admin.allListings.allAgencies' | translate }}</option>
+          @for (agency of agencies(); track agency.id) {
+            <option [value]="agency.id">{{ agency.nom }}</option>
+          }
+        </select>
+        <img
+          class="admin-all-listings__select-chevron"
+          src="icons/admin/chevron-down.svg"
+          alt=""
+          width="9"
+          height="6"
+          aria-hidden="true"
+        />
+      </div>
+
+      <div class="admin-all-listings__select-wrap">
+        <label class="admin-all-listings__sr-only" for="admin-all-listings-reports">
+          {{ 'admin.allListings.reportsFilterLabel' | translate }}
+        </label>
+        <select
+          id="admin-all-listings-reports"
+          class="admin-all-listings__select"
+          [value]="filters().signalement"
+          (change)="onReportFilterChange($event)"
+        >
+          @for (opt of reportFilters; track opt) {
+            <option [value]="opt">{{ 'admin.allListings.reportsFilter.' + opt | translate }}</option>
+          }
+        </select>
+        <img
+          class="admin-all-listings__select-chevron"
+          src="icons/admin/chevron-down.svg"
+          alt=""
+          width="9"
+          height="6"
+          aria-hidden="true"
+        />
+      </div>
+
+      <button
+        type="button"
+        class="admin-all-listings__reset-btn"
+        [disabled]="!hasActiveFilters()"
+        (click)="resetFilters()"
+      >
+        <img src="icons/admin/reset.svg" alt="" width="11" height="11" aria-hidden="true" />
+        <span>{{ 'admin.allListings.resetFilters' | translate }}</span>
+      </button>
+    </div>
+  </section>
+
+  @if (announcement(); as notice) {
+    <app-alert
+      [titleKey]="notice.key"
+      [titleParams]="notice.params"
+      tone="success"
+      [dismissible]="true"
+      (dismissed)="announcement.set(null)"
+    />
+  }
+
+  <section class="admin-all-listings__table-card" aria-live="polite" [attr.aria-busy]="loading()">
+    @if (loading()) {
+      <app-loading-state labelKey="admin.allListings.loading" [compact]="true" />
+    } @else if (errorKey(); as key) {
+      <div class="admin-all-listings__error">
+        <app-alert [titleKey]="key" tone="danger" />
+        <button type="button" class="admin-all-listings__retry-btn" (click)="retry()">
+          {{ 'admin.actions.retry' | translate }}
+        </button>
+      </div>
+    } @else if (listings().length === 0) {
+      <app-empty-state
+        [titleKey]="
+          hasActiveFilters()
+            ? 'admin.allListings.empty.searchTitle'
+            : 'admin.allListings.empty.title'
+        "
+        [descriptionKey]="
+          hasActiveFilters()
+            ? 'admin.allListings.empty.searchDescription'
+            : 'admin.allListings.empty.description'
+        "
+        [compact]="true"
+      />
+    } @else {
+      <div
+        class="admin-all-listings__scroll"
+        role="region"
+        tabindex="0"
+        [attr.aria-label]="'admin.allListings.tableLabel' | translate"
+      >
+        <table class="admin-all-listings__table">
+          <caption class="admin-all-listings__sr-only">{{ 'admin.allListings.tableLabel' | translate }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ 'admin.allListings.columns.listing' | translate }}</th>
+              <th scope="col">{{ 'admin.allListings.columns.agency' | translate }}</th>
+              <th scope="col" class="admin-all-listings__th--center">{{ 'admin.allListings.columns.state' | translate }}</th>
+              <th scope="col">{{ 'admin.allListings.columns.date' | translate }}</th>
+              <th scope="col" class="admin-all-listings__th--center">{{ 'admin.allListings.columns.reports' | translate }}</th>
+              <th scope="col" class="admin-all-listings__th--end">{{ 'admin.allListings.columns.actions' | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of listings(); track item.bienId) {
+              <tr
+                class="admin-all-listings__row admin-all-listings__row--clickable"
+                (click)="onRowClick($event, item)"
+              >
+                <th scope="row" class="admin-all-listings__cell admin-all-listings__cell--listing">
+                  <a
+                    class="admin-all-listings__listing-link"
+                    [routerLink]="listingRoute(item)"
+                    [queryParams]="listingQueryParams(item)"
+                    [attr.aria-label]="
+                      'admin.allListings.actions.openAria'
+                        | translate: { title: item.titre || item.reference }
+                    "
+                  >
+                    <div class="admin-all-listings__listing">
+                      <div class="admin-all-listings__thumb-wrap">
+                        @if (thumbUrl(item); as src) {
+                          <img [src]="src" [alt]="item.titre" class="admin-all-listings__thumb" />
+                        } @else {
+                          <img src="icons/admin/building.svg" alt="" width="20" height="20" aria-hidden="true" />
+                        }
+                      </div>
+                      <div class="admin-all-listings__listing-text">
+                        <span class="admin-all-listings__title">
+                          {{ item.titre || ('admin.allListings.untitled' | translate) }}
+                        </span>
+                        <div class="admin-all-listings__meta-line">
+                          @if (locationText(item); as loc) {
+                            <span class="admin-all-listings__loc">
+                              <img src="icons/admin/pin.svg" alt="" width="8" height="10" aria-hidden="true" />
+                              <span>{{ loc }}</span>
+                            </span>
+                          }
+                          <span class="admin-all-listings__ref">{{ item.reference }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </th>
+
+                <td class="admin-all-listings__cell" [attr.data-label]="'admin.allListings.columns.agency' | translate">
+                  <div class="admin-all-listings__advertiser">
+                    <span class="admin-all-listings__advertiser-name">{{ item.annonceurNom }}</span>
+                    <span
+                      class="admin-all-listings__advertiser-badge"
+                      [class.admin-all-listings__advertiser-badge--agency]="item.typeAnnonceur === 'agence'"
+                    >
+                      {{ 'admin.reportedListings.advertiserTypes.' + item.typeAnnonceur | translate }}
+                    </span>
+                  </div>
+                </td>
+
+                <td
+                  class="admin-all-listings__cell admin-all-listings__cell--center"
+                  [attr.data-label]="'admin.allListings.columns.state' | translate"
+                >
+                  <span [class]="'admin-all-listings__state-pill admin-all-listings__state-pill--' + item.etat">
+                    {{ 'admin.allListings.states.' + item.etat | translate }}
+                  </span>
+                </td>
+
+                <td
+                  class="admin-all-listings__cell admin-all-listings__cell--date"
+                  [attr.data-label]="'admin.allListings.columns.date' | translate"
+                >
+                  {{ dateTime(item.datePublicationUtc) ?? ('admin.allListings.noDate' | translate) }}
+                </td>
+
+                <td
+                  class="admin-all-listings__cell admin-all-listings__cell--center"
+                  [attr.data-label]="'admin.allListings.columns.reports' | translate"
+                >
+                  @if (item.nombreSignalements > 0) {
+                    <span class="admin-all-listings__count-pill admin-all-listings__count-pill--reported">
+                      <img src="icons/admin/flag-danger.svg" alt="" width="9" height="10" aria-hidden="true" />
+                      <span>
+                        {{
+                          (item.nombreSignalements === 1
+                            ? 'admin.moderation.reportsCountSingle'
+                            : 'admin.moderation.reportsCountPlural')
+                            | translate: { count: item.nombreSignalements }
+                        }}
+                      </span>
+                    </span>
+                  } @else {
+                    <span class="admin-all-listings__count-pill">
+                      {{ 'admin.allListings.noReports' | translate }}
+                    </span>
+                  }
+                </td>
+
+                <td class="admin-all-listings__cell admin-all-listings__cell--actions">
+                  <div class="admin-all-listings__actions-group">
+                    @if (canEdit(item)) {
+                      <a
+                        class="admin-all-listings__edit-btn"
+                        [routerLink]="['/publier-un-bien']"
+                        [queryParams]="{ draftId: item.bienId }"
+                        [attr.aria-label]="
+                          'admin.allListings.actions.editAria'
+                            | translate: { title: item.titre || item.reference }
+                        "
+                      >
+                        {{ 'admin.allListings.actions.edit' | translate }}
+                      </a>
+                    }
+                    <button
+                      type="button"
+                      class="admin-all-listings__delete-btn"
+                      [attr.aria-label]="
+                        'admin.allListings.actions.deleteAria'
+                          | translate: { title: item.titre || item.reference }
+                      "
+                      (click)="askDelete(item)"
+                    >
+                      {{ 'admin.allListings.actions.delete' | translate }}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (pageData().totalPages > 1) {
+        <div class="admin-all-listings__pagination">
+          <app-pagination
+            [page]="pageData().page"
+            [pageSize]="pageData().pageSize"
+            [totalItems]="pageData().totalCount"
+            [pageSizeOptions]="[10, 20, 50]"
+            [loading]="loading()"
+            (paginationChange)="onPaginationChange($event)"
+          />
+        </div>
+      }
+    }
+  </section>
+</div>
+
+<app-confirm-dialog
+  variant="danger"
+  titleKey="admin.allListings.deleteDialog.title"
+  descriptionKey="admin.allListings.deleteDialog.description"
+  [descriptionParams]="deleteDialogParams()"
+  confirmLabelKey="admin.allListings.deleteDialog.confirm"
+  cancelLabelKey="admin.actions.cancel"
+  loadingLabelKey="admin.allListings.deleteDialog.submitting"
+  [open]="listingToDelete() !== null"
+  [loading]="deleting()"
+  (confirmed)="confirmDelete()"
+  (cancelled)="cancelDelete()"
+>
+  <p class="admin-all-listings__dialog-note">
+    {{ 'admin.allListings.deleteDialog.permanentWarning' | translate }}
+  </p>
+  <label class="admin-all-listings__dialog-label" for="admin-all-listings-delete-reason">
+    {{ 'admin.allListings.deleteDialog.reasonLabel' | translate }}
+  </label>
+  <textarea
+    id="admin-all-listings-delete-reason"
+    class="admin-all-listings__dialog-textarea"
+    rows="3"
+    [value]="deleteReason()"
+    [placeholder]="'admin.allListings.deleteDialog.reasonPlaceholder' | translate"
+    (input)="onReasonInput($event)"
+  ></textarea>
+  @if (deleteErrorKey(); as errKey) {
+    <div class="admin-all-listings__dialog-error" role="alert">
+      <app-alert [titleKey]="errKey" tone="danger" />
+    </div>
+  }
+</app-confirm-dialog>

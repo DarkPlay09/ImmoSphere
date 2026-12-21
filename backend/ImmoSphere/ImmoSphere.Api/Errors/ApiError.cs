@@ -14,6 +14,10 @@ public static class ApiErrorCodes
     public const string AgenceNotFound = "AGENCE_NOT_FOUND";
     public const string BienNotFound = "BIEN_NOT_FOUND";
     public const string PropertyNotOwned = "PROPERTY_NOT_OWNED";
+    public const string BienSoldNotEditable = "BIEN_SOLD_NOT_EDITABLE";
+    public const string BienSoldOnly = "BIEN_SOLD_ONLY";
+    public const string AgentNotInAgency = "AGENT_NOT_IN_AGENCY";
+    public const string AgentNotActive = "AGENT_NOT_ACTIVE";
     public const string InvalidRegion = "INVALID_REGION";
     public const string InvalidSort = "INVALID_SORT";
     public const string InvalidPage = "INVALID_PAGE";
@@ -49,6 +53,7 @@ public static class ApiErrorCodes
     public const string AgenceFoundedYearInvalid = "AGENCE_FOUNDED_YEAR_INVALID";
     public const string AgenceValueUnknown = "AGENCE_VALUE_UNKNOWN";
     public const string AgenceListTooLong = "AGENCE_LIST_TOO_LONG";
+    public const string AgenceServicesLimitExceeded = "AGENCE_SERVICES_LIMIT_EXCEEDED";
     public const string AgenceLogoInvalid = "AGENCE_LOGO_INVALID";
     public const string AgenceLogoTooLarge = "AGENCE_LOGO_TOO_LARGE";
     public const string AgentNotFound = "AGENT_NOT_FOUND";
@@ -89,6 +94,7 @@ public static class ApiErrorCodes
     public const string InvalidSuspensionDuration = "INVALID_SUSPENSION_DURATION";
     public const string InvalidModerationFilter = "INVALID_MODERATION_FILTER";
     public const string ProRequestNotFound = "PRO_REQUEST_NOT_FOUND";
+    public const string AgencyCreationConflict = "AGENCY_CREATION_CONFLICT";
     public const string ProRequestAlreadyProcessed = "PRO_REQUEST_ALREADY_PROCESSED";
     public const string RejectionReasonRequired = "REJECTION_REASON_REQUIRED";
     public const string SupportingDocumentNotFound = "SUPPORTING_DOCUMENT_NOT_FOUND";

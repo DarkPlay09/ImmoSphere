@@ -75,10 +75,10 @@
 
     <p class="agence-card__description">{{ agence().description }}</p>
 
-    @if (agence().tags.length) {
+    @if (tags().length) {
       <ul class="agence-card__tags">
-        @for (tag of agence().tags; track tag) {
-          <li class="agence-card__tag">{{ tag }}</li>
+        @for (tag of tags(); track tag.fallback) {
+          <li class="agence-card__tag">{{ tag.key ? (tag.key | translate) : tag.fallback }}</li>
         }
       </ul>
     }

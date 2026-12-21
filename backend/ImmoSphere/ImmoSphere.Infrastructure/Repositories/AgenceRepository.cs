@@ -12,7 +12,6 @@ namespace ImmoSphere.Infrastructure.Repositories;
 
 public class AgenceRepository : IAgenceRepository
 {
-    private const int NombreMaxBiensVendusRecents = 6;
     private static readonly char[] SeparateursLocalisation = [' ', ','];
 
     private static readonly MethodInfo StringCompare =
@@ -56,38 +55,10 @@ public class AgenceRepository : IAgenceRepository
         }
 
         Agence agence = AgenceMapper.AgenceToDomain(ligne);
-        agence.BiensVendusRecents = await ListBiensVendusRecentsAsync(id, cancellationToken);
+        agence.BiensVendusRecents = await AgenceDetailQueries.ListBiensVendusRecentsAsync(_context, id, cancellationToken);
+        agence.BiensDisponibles = await AgenceDetailQueries.ListBiensDisponiblesAsync(_context, id, cancellationToken);
+        agence.EquipePublique = await AgenceDetailQueries.ListEquipePubliqueAsync(_context, id, cancellationToken);
         return agence;
-    }
-
-    private async Task<IReadOnlyList<BienVenduAgence>> ListBiensVendusRecentsAsync(
-        int agenceId,
-        CancellationToken cancellationToken)
-    {
-        return await _context.Biens
-            .AsNoTracking()
-            .Where(b =>
-                b.Annonceur.AgenceId == agenceId
-                && b.StatutPublication != StatutAnnonce.Brouillon
-                && b.StatutPublication != StatutAnnonce.RetireeParModeration
-                && b.EtatVente != null
-                && b.EtatVente.Libelle == EtatsCommerciauxBien.Vendu)
-            // PostgreSQL place les NULL en tête d'un tri décroissant : les biens datés passent d'abord.
-            .OrderBy(b => (b.EtatCommercialModifieLeUtc ?? b.DatePublication) == null)
-            .ThenByDescending(b => b.EtatCommercialModifieLeUtc ?? b.DatePublication)
-            .ThenByDescending(b => b.Id)
-            .Take(NombreMaxBiensVendusRecents)
-            .Select(b => new BienVenduAgence(
-                b.Id,
-                b.Titre ?? string.Empty,
-                b.Images
-                    .OrderBy(i => i.Ordre)
-                    .ThenBy(i => i.Id)
-                    .Select(i => i.Chemin)
-                    .FirstOrDefault(),
-                b.TypeBien != null ? b.TypeBien.Libelle : string.Empty,
-                b.Localite ?? string.Empty))
-            .ToListAsync(cancellationToken);
     }
 
     public Task<bool> ExistsAsync(int id, CancellationToken cancellationToken = default)
@@ -201,7 +172,14 @@ public class AgenceRepository : IAgenceRepository
             Mail = a.Mail,
             LienPlateforme = a.LienPlateforme,
             Bce = a.Bce,
+            NumeroIpi = a.NumeroIpi,
+            Horaires = a.Horaires,
+            FormeJuridique = a.FormeJuridique,
             AnneeFondation = a.AnneeFondation,
+            Perimetres = a.Perimetres,
+            Typologies = a.Typologies,
+            Langues = a.Langues,
+            Services = a.Services,
 
             Specifications = a.Specifications
                 .OrderBy(s => s.SpecificationId)

@@ -1,5 +1,6 @@
 ﻿import { Property } from '../../../shared/properties/models/property.model';
 import type { CommercialStatus } from '../../../shared/properties/models/commercial-status.model';
+import type { BelgiumRegion } from '../../../shared/notaries/models/property-map-tiem.model';
 
 /**
  * Format JSON renvoyé par GET /api/accueil/biens.
@@ -14,9 +15,11 @@ export interface BienAccueilResponseDto {
 
   localite: string;
   codePostal: string;
+  region?: BelgiumRegion | null;
 
   typeBien: string;
   typeTransaction: string;
+  imagePrincipale: string | null;
 
   peb: string | null;
 

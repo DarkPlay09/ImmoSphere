@@ -1,0 +1,73 @@
+@use '../../styles/agency-form' as form;
+
+.cancel-sale-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__intro {
+    margin: 0;
+    color: form.$text-muted;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__consequences {
+    margin: 0;
+    padding: 12px 14px 12px 28px;
+    border-radius: form.$radius;
+    background: form.$field-background;
+    color: form.$text;
+    font-size: 13px;
+    line-height: 19px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+    width: 100%;
+  }
+
+  &__btn {
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: form.$radius;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &--cancel {
+      border-color: rgba(79, 67, 76, 0.25);
+      background: #ffffff;
+      color: form.$text-muted;
+
+      &:hover:not(:disabled) {
+        background: form.$field-background;
+      }
+    }
+
+    &--confirm {
+      background: form.$primary;
+      color: #ffffff;
+
+      &:hover:not(:disabled) {
+        background: form.$primary-container;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include form.focus-ring;
+    }
+  }
+}

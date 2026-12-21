@@ -1,8 +1,9 @@
-
-<a
-  class="property-card"
-  [routerLink]="['/properties', property().id]"
->
+<article class="property-card">
+  <a
+    class="property-card__link"
+    [routerLink]="['/properties', property().id]"
+    [attr.aria-label]="property().title"
+  ></a>
 
   <div class="property-card__media">
 
@@ -28,7 +29,11 @@
     <div class="property-card__top-right">
 
       @if (property().peb; as peb) {
-        <app-peb-badge [rating]="peb" size="medium" />
+        <app-peb-badge
+          [rating]="peb"
+          [prefix]="property().region === 'flanders' ? 'EPC' : 'PEB'"
+          size="medium"
+        />
       }
 
       @if (favoritesEnabled()) {
@@ -117,4 +122,4 @@
 
   </div>
 
-</a>
+</article>

@@ -14,7 +14,9 @@ public sealed record IdentiteAgent(
     bool EmailVerifie,
     string? Telephone,
     string? Photo,
-    bool EstGestionnaire);
+    bool EstGestionnaire,
+    string? NumeroEntreprise = null,
+    string? NumeroAgrement = null);
 
 /// <summary>Agence de rattachement, telle que l'affiche la page « Informations de l'agence ».</summary>
 public sealed record AgenceDeLAgent(int Id, string Nom, string? NumeroIpi, string? Logo);

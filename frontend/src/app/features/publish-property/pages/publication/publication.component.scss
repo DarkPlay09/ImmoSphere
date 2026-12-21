@@ -25,6 +25,24 @@
 }
 
 .stepper__item {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+
+  &:enabled {
+    cursor: pointer;
+  }
+
+  &:enabled:hover {
+    color: #521453;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #6c2d6b;
+    outline-offset: 4px;
+  }
+
   display: grid;
   justify-items: center;
   flex: 0 0 auto;
@@ -242,13 +260,22 @@
 
 .contact-grid {
   display: grid;
+  align-items: start;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
 .contact-field {
   display: grid;
+  align-content: start;
   gap: 7px;
+}
+
+.contact-field__message {
+  display: block;
+  min-height: 18px;
+  font-size: 12px;
+  line-height: 18px;
 }
 
 .contact-field > span,
@@ -444,7 +471,6 @@
   font-size: 18px;
 }
 
-.button--ghost,
 .button--back {
   background: transparent;
   color: #655961;
@@ -504,4 +530,7 @@
   .button {
     width: 100%;
   }
+}
+.publication-delete {
+  margin-top: 12px;
 }

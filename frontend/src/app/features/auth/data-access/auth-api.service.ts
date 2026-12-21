@@ -12,6 +12,8 @@ export interface UpdateProfileRequest {
   name: string;
   email: string;
   phoneNumber: string | null;
+  enterpriseNumber?: string | null;
+  approvalNumber?: string | null;
 }
 
 /** Changement de mot de passe depuis un profil (`POST /api/profile/password`). */

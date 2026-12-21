@@ -56,6 +56,7 @@ function buildProperty(
     statutPublication,
     etatCommercial: null,
     dateFinOption: null,
+    imagePrincipale: null,
   };
 }
 

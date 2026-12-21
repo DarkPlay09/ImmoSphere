@@ -1,0 +1,173 @@
+<app-drawer
+  class="availability-drawer"
+  [open]="open()"
+  side="end"
+  titleKey="agencyManagement.appointments.availability.title"
+  [closeDisabled]="submitting() || deletingId() !== null"
+  (closeRequested)="onClose()"
+>
+  <p modal-description class="availability-drawer__subtitle">
+    {{ 'agencyManagement.appointments.availability.subtitle' | translate }}
+  </p>
+
+  <div class="availability-drawer__body">
+    <div aria-live="polite">
+      @if (successKey(); as key) {
+        <app-alert [titleKey]="key" tone="success" />
+      }
+      @if (errorKey(); as key) {
+        <div role="alert">
+          <app-alert [titleKey]="key" tone="danger" />
+        </div>
+      }
+    </div>
+
+    @if (listingsLoading()) {
+      <app-loading-state labelKey="agencyManagement.appointments.availability.loadingListings" [compact]="true" />
+    } @else if (ownListings().length === 0) {
+      <p class="availability-drawer__empty">
+        {{ 'agencyManagement.appointments.availability.noOwnListings' | translate }}
+      </p>
+    } @else {
+      <form class="availability-drawer__form" (submit)="onSubmit($event)">
+        <div class="availability-drawer__field">
+          <label for="agency-slot-property">{{ 'agencyManagement.appointments.availability.propertyLabel' | translate }}</label>
+          <select
+            id="agency-slot-property"
+            data-drawer-initial-focus
+            [value]="selectedPropertyId() ?? ''"
+            [disabled]="submitting()"
+            (change)="onPropertyChange($event)"
+          >
+            @for (listing of ownListings(); track listing.id) {
+              <option [value]="listing.id">
+                {{ listing.title || ('agencyManagement.listings.untitled' | translate) }}
+                @if (listing.city) {
+                  — {{ listing.city }}
+                }
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="availability-drawer__field">
+          <label for="agency-slot-date">{{ 'agencyManagement.appointments.availability.dateLabel' | translate }}</label>
+          <input
+            id="agency-slot-date"
+            type="date"
+            [min]="todayKey"
+            [value]="date()"
+            [disabled]="submitting()"
+            required
+            (input)="onDateChange($event)"
+          />
+        </div>
+
+        <div class="availability-drawer__row">
+          <div class="availability-drawer__field">
+            <label for="agency-slot-start">{{ 'agencyManagement.appointments.availability.startTimeLabel' | translate }}</label>
+            <input
+              id="agency-slot-start"
+              type="time"
+              [value]="startTime()"
+              [disabled]="submitting()"
+              required
+              (input)="onStartTimeChange($event)"
+            />
+          </div>
+
+          <div class="availability-drawer__field">
+            <label for="agency-slot-duration">{{ 'agencyManagement.appointments.availability.durationLabel' | translate }}</label>
+            <select
+              id="agency-slot-duration"
+              [value]="durationMinutes()"
+              [disabled]="submitting()"
+              (change)="onDurationChange($event)"
+            >
+              @for (minutes of durationOptions; track minutes) {
+                <option [value]="minutes">
+                  {{ 'agencyManagement.appointments.availability.durationMinutes' | translate: { minutes } }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+
+        @if (computedEndTime(); as endTime) {
+          <p class="availability-drawer__preview">
+            {{
+              'agencyManagement.appointments.availability.slotPreview'
+                | translate: { start: startTime(), end: endTime }
+            }}
+          </p>
+        }
+
+        <button type="submit" class="availability-drawer__submit" [disabled]="!canSubmit()">
+          {{
+            (submitting()
+              ? 'agencyManagement.appointments.availability.submitting'
+              : 'agencyManagement.appointments.availability.submit') | translate
+          }}
+        </button>
+      </form>
+
+      <section class="availability-drawer__slots" aria-labelledby="agency-slots-heading">
+        <div class="availability-drawer__slots-head">
+          <h3 id="agency-slots-heading">{{ 'agencyManagement.appointments.availability.slotsTitle' | translate }}</h3>
+          @if (selectedPropertyId(); as propertyId) {
+            <a
+              class="availability-drawer__full-calendar"
+              [routerLink]="['/account/properties', propertyId, 'disponibilites']"
+            >
+              {{ 'agencyManagement.appointments.availability.openFullCalendar' | translate }}
+            </a>
+          }
+        </div>
+
+        @if (slotsLoading()) {
+          <app-loading-state labelKey="agencyManagement.appointments.availability.loadingSlots" [compact]="true" />
+        } @else if (visibleSlots().length === 0) {
+          <p class="availability-drawer__empty">
+            {{ 'agencyManagement.appointments.availability.emptySlots' | translate }}
+          </p>
+        } @else {
+          <ul class="availability-drawer__list" role="list">
+            @for (item of visibleSlots(); track item.slot.id) {
+              <li class="availability-drawer__item">
+                <div class="availability-drawer__item-info">
+                  <span class="availability-drawer__item-date">{{ item.slot.date }}</span>
+                  <span class="availability-drawer__item-time">{{ item.timeRange }}</span>
+                  @if (item.slot.nomClient; as client) {
+                    <span class="availability-drawer__item-client">{{ client }}</span>
+                  }
+                </div>
+                <div class="availability-drawer__item-actions">
+                  <span
+                    class="availability-drawer__badge"
+                    [class]="'availability-drawer__badge--' + item.category"
+                  >
+                    {{ 'agencyManagement.appointments.availability.slotState.' + item.category | translate }}
+                  </span>
+                  @if (item.category === 'free' && item.slot.peutSupprimer) {
+                    <button
+                      type="button"
+                      class="availability-drawer__delete"
+                      [disabled]="deletingId() === item.slot.id"
+                      [attr.aria-label]="
+                        'agencyManagement.appointments.availability.deleteSlotLabel'
+                          | translate: { date: item.slot.date, time: item.timeRange }
+                      "
+                      (click)="deleteSlot(item.slot)"
+                    >
+                      {{ 'agencyManagement.appointments.availability.deleteSlot' | translate }}
+                    </button>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    }
+  </div>
+</app-drawer>

@@ -154,10 +154,18 @@ button[aria-pressed='true'] {
   padding-block: 0.35rem;
 }
 
-.studio__options {
+.studio__options,
+.studio__style-options {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.45rem;
+}
+
+.studio__options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.studio__style-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .studio__options button {
@@ -173,15 +181,80 @@ button[aria-pressed='true'] {
   color: var(--studio-accent);
 }
 
-.studio__swatches {
-  display: flex;
-  gap: 0.18rem;
+.studio__style-options button {
+  position: relative;
+  display: block;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  padding: 0;
+  border-color: var(--studio-border);
+  background: #312c30;
+  color: #fff;
 }
 
-.studio__swatches span {
-  width: 0.75rem;
-  height: 0.75rem;
+.studio__style-options button::after {
+  position: absolute;
+  inset: 30% 0 0;
+  background: linear-gradient(transparent, rgb(20 14 19 / 78%));
+  content: '';
+  pointer-events: none;
+}
+
+.studio__style-options button[aria-pressed='true'] {
+  border-color: var(--studio-accent);
+  background: #312c30;
+  color: #fff;
+  box-shadow: 0 0 0 1px var(--studio-accent);
+}
+
+.studio__style-options img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 180ms ease;
+}
+
+.studio__style-options button:hover img {
+  transform: scale(1.035);
+}
+
+.studio__style-label {
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0.65rem;
+  inset-block-end: 0.55rem;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 90%);
+  white-space: nowrap;
+}
+
+.studio__style-check {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0.45rem;
+  inset-inline-end: 0.45rem;
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
   border-radius: 50%;
+  background: var(--studio-accent);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+  font-size: 1rem;
+  opacity: 0;
+  transform: scale(0.75);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+.studio__style-options button[aria-pressed='true'] .studio__style-check {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .studio__hint,
@@ -259,8 +332,23 @@ button[aria-pressed='true'] {
 }
 
 @media (max-width: 600px) {
-  .studio__options {
+  .studio__options,
+  .studio__style-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .studio__style-options {
+    gap: 0.6rem;
+  }
+
+  .studio__style-options button {
+    min-height: 5.25rem;
+  }
+
+  .studio__style-label {
+    inset-inline: 0.55rem;
+    inset-block-end: 0.45rem;
+    font-size: 0.8rem;
   }
 
   .studio__footer button {

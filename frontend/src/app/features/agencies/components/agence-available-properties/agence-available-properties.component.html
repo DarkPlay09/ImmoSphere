@@ -1,0 +1,79 @@
+<section class="agence-available" aria-labelledby="agence-available-title">
+  <div class="agence-available__heading">
+    <span class="agence-available__eyebrow">
+      <span class="material-symbols-outlined" aria-hidden="true">real_estate_agent</span>
+      {{ 'agences.detail.availableProperties.eyebrow' | translate }}
+    </span>
+    <h2 id="agence-available-title" class="agence-available__title">
+      {{ 'agences.detail.availableProperties.title' | translate }}
+    </h2>
+    <p class="agence-available__subtitle">
+      {{ 'agences.detail.availableProperties.subtitle' | translate }}
+    </p>
+  </div>
+
+  <ul class="agence-available__grid">
+    @for (card of cards(); track card.id) {
+      <li class="agence-available__item">
+        <article class="agence-available__card">
+          <a
+            class="agence-available__link"
+            [routerLink]="['/properties', card.id]"
+            [attr.aria-label]="card.title"
+          ></a>
+
+          <div class="agence-available__media">
+            @if (card.imageSrc; as src) {
+              <img class="agence-available__image" [src]="src" [alt]="card.title" loading="lazy" />
+            } @else {
+              <div class="agence-available__placeholder" aria-hidden="true">
+                <span class="material-symbols-outlined">home</span>
+              </div>
+            }
+
+            <span
+              class="agence-available__badge"
+              [class.agence-available__badge--rent]="card.isRent"
+            >
+              {{
+                (card.isRent
+                  ? 'agences.detail.availableProperties.forRentBadge'
+                  : 'agences.detail.availableProperties.forSaleBadge') | translate
+              }}
+            </span>
+          </div>
+
+          <div class="agence-available__body">
+            @if (card.formattedPrice; as price) {
+              <p class="agence-available__price">
+                {{ price }}
+                @if (card.isRent) {
+                  <span class="agence-available__period">
+                    {{ 'agences.detail.availableProperties.perMonth' | translate }}
+                  </span>
+                }
+              </p>
+            }
+
+            @if (card.typeKey || card.propertyType) {
+              <span class="agence-available__type">
+                {{ card.typeKey ? (card.typeKey | translate) : card.propertyType }}
+              </span>
+            }
+
+            <h3 class="agence-available__card-title">{{ card.title }}</h3>
+
+            @if (card.location) {
+              <p class="agence-available__city">
+                <span class="material-symbols-outlined agence-available__city-icon" aria-hidden="true">
+                  location_on
+                </span>
+                <span>{{ card.location }}</span>
+              </p>
+            }
+          </div>
+        </article>
+      </li>
+    }
+  </ul>
+</section>

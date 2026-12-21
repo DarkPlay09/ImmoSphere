@@ -24,6 +24,9 @@ public class Agence
     public string? Mail { get; set; }
     public string? SiteWeb { get; set; }
     public string? Bce { get; set; }
+    public string? NumeroIpi { get; set; }
+    public string? Horaires { get; set; }
+    public string? FormeJuridique { get; set; }
 
     /// <summary>Année de fondation ; null si l'agence ne l'a pas renseignée (champ facultatif).</summary>
     public int? AnneeFondation { get; set; }
@@ -42,4 +45,10 @@ public class Agence
 
     /// <summary>Six derniers biens vendus par l'agence, du plus récent au plus ancien (sans prix ni adresse exacte).</summary>
     public IReadOnlyList<BienVenduAgence> BiensVendusRecents { get; set; } = [];
+
+    /// <summary>Six derniers biens publiés à vendre ou à louer par l'agence, du plus récent au plus ancien.</summary>
+    public IReadOnlyList<BienDisponibleAgence> BiensDisponibles { get; set; } = [];
+
+    /// <summary>Membres actifs de l'agence visibles sur sa page publique (sans données privées).</summary>
+    public IReadOnlyList<MembrePublicAgence> EquipePublique { get; set; } = [];
 }

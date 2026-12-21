@@ -92,6 +92,13 @@ public sealed class EtatCommercialBienRepository(
         await context.Entry(bien)
             .Reference(b => b.EtatVente)
             .LoadAsync(cancellationToken);
+
+        // Un bien vendu d'une agence ne peut être remis en vente que par le gestionnaire (KAN-436).
+        if (bien.EtatVente?.Libelle == EtatsCommerciauxBien.Vendu
+            && await DroitsBienQuery.EstBienAgenceHorsGestionnaireAsync(context, identityUserId, bien.AnnonceurId, cancellationToken))
+        {
+            return new ResultatChangementEtatBien(StatutChangementEtatBien.Interdit);
+        }
         
         await context.Entry(bien)
             .Reference(b => b.TypeTransaction)
@@ -220,7 +227,12 @@ public sealed class EtatCommercialBienRepository(
                 EtatVente = b.EtatVente != null
                     ? b.EtatVente.Libelle
                     : null,
-                b.DateFinOption
+                b.DateFinOption,
+                ImagePrincipale = b.Images
+                    .OrderBy(image => image.Ordre)
+                    .ThenBy(image => image.Id)
+                    .Select(image => image.Chemin)
+                    .FirstOrDefault()
             })
             .ToListAsync(cancellationToken);
 
@@ -233,7 +245,8 @@ public sealed class EtatCommercialBienRepository(
                 b.TypeTransaction,
                 b.StatutPublication.ToString(),
                 EtatsCommerciauxBien.Normaliser(b.EtatVente),
-                b.DateFinOption))
+                b.DateFinOption,
+                b.ImagePrincipale))
             .ToArray();
     }
     

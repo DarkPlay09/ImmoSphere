@@ -41,6 +41,9 @@ public sealed class BienDetailResponseDto
     public IReadOnlyList<Vue360ResponseDto> Vues360 { get; init; }
         = Array.Empty<Vue360ResponseDto>();
 
+    public IReadOnlyList<DocumentAdditionnelResponseDto> DocumentsAdditionnels { get; init; }
+        = Array.Empty<DocumentAdditionnelResponseDto>();
+
     public IReadOnlyList<CouvertureInternetBienResponseDto> CouvertureInternet { get; init; } = [];
 
     public CaracteristiquesBienResponseDto Caracteristiques { get; init; } = new();

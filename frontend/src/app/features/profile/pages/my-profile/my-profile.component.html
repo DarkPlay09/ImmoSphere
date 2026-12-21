@@ -85,6 +85,7 @@
               type="tel"
               formControlName="phoneNumber"
               autocomplete="tel"
+              [required]="isAgent()"
               placeholder="+32 471 00 00 00"
               [attr.aria-invalid]="showError('phoneNumber')"
               [attr.aria-describedby]="showError('phoneNumber') ? 'profile-phone-error' : null"
@@ -96,6 +97,46 @@
             }}</span>
           }
         </div>
+        @if (isAgent()) {
+          <div class="my-profile__field">
+            <label for="profile-enterprise-number">{{ 'profile.fields.enterpriseNumber' | translate }}</label>
+            <input
+              id="profile-enterprise-number"
+              type="text"
+              formControlName="enterpriseNumber"
+              maxlength="64"
+              placeholder="BE0123.456.789"
+              [attr.aria-invalid]="showError('enterpriseNumber')"
+              [attr.aria-describedby]="
+                showError('enterpriseNumber') ? 'profile-enterprise-number-error' : null
+              "
+            />
+            @if (showError('enterpriseNumber')) {
+              <span class="my-profile__error" id="profile-enterprise-number-error">{{
+                validationError('enterpriseNumber') | translate
+              }}</span>
+            }
+          </div>
+          <div class="my-profile__field">
+            <label for="profile-approval-number">{{ 'profile.fields.approvalNumber' | translate }}</label>
+            <input
+              id="profile-approval-number"
+              type="text"
+              formControlName="approvalNumber"
+              required
+              placeholder="IPI-501234"
+              [attr.aria-invalid]="showError('approvalNumber')"
+              [attr.aria-describedby]="
+                showError('approvalNumber') ? 'profile-approval-number-error' : null
+              "
+            />
+            @if (showError('approvalNumber')) {
+              <span class="my-profile__error" id="profile-approval-number-error">{{
+                validationError('approvalNumber') | translate
+              }}</span>
+            }
+          </div>
+        }
       </div>
       @if (saved()) {
         <app-alert titleKey="profile.personal.saved" tone="success" />
@@ -116,12 +157,17 @@
     </form>
   </app-section-card>
 
-  @if (currentUser()?.role === 'Notaire') {
-    <app-notary-profile [user]="currentUser()!" />
+  @if (isAgent()) {
+    <app-section-card titleKey="agencyRequest.agency" [divided]="true">
+      <a class="my-profile__password-button" routerLink="/account/profile/agency-request">
+        <span class="material-symbols-outlined" aria-hidden="true">domain_add</span>
+        {{ 'agencyRequest.title' | translate }}
+      </a>
+    </app-section-card>
   }
 
-  @if (currentUser()?.role === 'Administrateur') {
-    <app-notary-verification />
+  @if (currentUser()?.role === 'Notaire') {
+    <app-notary-profile [user]="currentUser()!" />
   }
 
   <app-section-card titleKey="profile.security.title" iconSrc="icons/faq/lock.svg" [divided]="true">

@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../../../environments/environments';
 
 import { PropertyFavoriteIds, PropertyFavoriteStatus } from '../models/property-favorite.model';
+import type { PropertySearchApiItem } from '../models/property-search-api.model';
 
 @Injectable({
   providedIn: 'root',
@@ -13,9 +14,16 @@ export class PropertyFavoritesApiService {
   private readonly http = inject(HttpClient);
 
   private readonly apiUrl = `${environment.apiUrl}/api/favoris`;
+  private readonly propertiesApiUrl = `${environment.apiUrl}/api/biens`;
 
   getFavorites(): Observable<PropertyFavoriteIds> {
     return this.http.get<PropertyFavoriteIds>(this.apiUrl, {
+      withCredentials: true,
+    });
+  }
+
+  getFavoriteProperties(): Observable<PropertySearchApiItem[]> {
+    return this.http.get<PropertySearchApiItem[]>(`${this.propertiesApiUrl}/favoris`, {
       withCredentials: true,
     });
   }

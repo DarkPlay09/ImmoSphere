@@ -58,6 +58,8 @@ export class AgencyMyProfileSaver {
           givenName: user.givenName ?? identity.givenName,
           name: user.name ?? identity.name,
           phoneNumber: user.phoneNumber ?? null,
+          enterpriseNumber: user.enterpriseNumber ?? identity.enterpriseNumber,
+          approvalNumber: user.approvalNumber ?? identity.approvalNumber,
         });
       }),
       map((): SavedPart => 'identity'),

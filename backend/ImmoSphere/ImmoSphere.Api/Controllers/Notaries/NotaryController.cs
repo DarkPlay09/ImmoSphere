@@ -1,3 +1,4 @@
+using System.IdentityModel.Tokens.Jwt;
 using ImmoSphere.Api.Dtos.Avis;
 using ImmoSphere.Api.Dtos.Notaries;
 using ImmoSphere.Domain.Core.Notaries;
@@ -14,11 +15,16 @@ public class NotaryController : ControllerBase
 {
     private readonly INotariesService _service;
     private readonly ILogger<NotaryController> _logger;
+    private readonly ISignalementAvisService? _signalementService;
 
-    public NotaryController(INotariesService service, ILogger<NotaryController> logger)
+    public NotaryController(
+        INotariesService service,
+        ILogger<NotaryController> logger,
+        ISignalementAvisService? signalementService = null)
     {
         _service = service;
         _logger = logger;
+        _signalementService = signalementService;
     }
 
     /**
@@ -105,6 +111,12 @@ public class NotaryController : ControllerBase
                 return NotFound();
             }
 
+            var avisSignales = _signalementService is null || notary.Reviews.Count == 0
+                ? null
+                : await _signalementService.GetAvisSignalesParUtilisateurAsync(
+                    User?.FindFirst(JwtRegisteredClaimNames.Sub)?.Value,
+                    notary.Reviews.Select(a => a.Id).ToArray());
+
             var summary = notary.GetReviewSummary();
             var response = ToResponse(notary) with
             {
@@ -117,8 +129,9 @@ public class NotaryController : ControllerBase
                         Count = niveau.Nombre
                     }).ToList()),
                 Reviews = notary.Reviews
-                    .Select(avis => AvisDtoMapper.ToDto(avis))
-                    .ToList()            };
+                    .Select(avis => AvisDtoMapper.ToDto(avis, avisSignales))
+                    .ToList()
+            };
 
             return Ok(response);
         }
@@ -138,6 +151,8 @@ public class NotaryController : ControllerBase
     {
         return new NotaryResponseDto(
             n.Id, n.FullName, n.Province, n.Languages, n.Email,
-            n.Street, n.Number, n.Box, n.PostalCode, n.City, n.Description, n.IsIdentityVerified, n.IsBceValidated, n.IsVerified);
+            n.Street, n.Number, n.Box, n.PostalCode, n.City, n.Description,
+            n.IsIdentityVerified, n.IsBceValidated, n.IsVerified,
+            n.Phone, n.ImageUrl, n.BceNumber);
     }
 }

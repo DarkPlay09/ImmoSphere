@@ -20,8 +20,8 @@
     } @else if (detail(); as item) {
       <section class="listing-detail__card">
         <div class="listing-detail__media">
-          @if (item.imageUrl) {
-            <img [src]="item.imageUrl" [alt]="item.titre" class="listing-detail__thumb" />
+          @if (resolvedImageUrl(); as src) {
+            <img [src]="src" [alt]="item.titre" class="listing-detail__thumb" />
           } @else {
             <div class="listing-detail__thumb-placeholder" aria-hidden="true">
               <img src="icons/admin/building.svg" alt="" width="24" height="24" />

@@ -9,6 +9,9 @@ public class Notary
     public string Province { get; init; } = string.Empty;
     public IReadOnlyList<string> Languages { get; init; } = Array.Empty<string>();
     public string Email { get; init; } = string.Empty;
+    public string? Phone { get; init; }
+    public string? ImageUrl { get; init; }
+    public string? BceNumber { get; init; }
     public string? Street { get; init; }
     public string? Number { get; init; }
     public string? Box { get; init; }

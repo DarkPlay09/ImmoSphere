@@ -313,6 +313,18 @@ $amber-dot: #635f4b;
     align-items: center;
   }
 
+  &__readonly {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: form.$readonly-background;
+    color: form.$text-muted;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
   &__btn {
     display: inline-flex;
     gap: 6px;

@@ -89,4 +89,7 @@ public sealed partial class BestAddressGeocoder
     private sealed record RueBest(string? Id, string? Status, NomMultilingue? Name, EntiteNommee? IsAssignedBy);
 }
 
-public sealed record SuggestionRueBest(string IdentifiantRueBest, string Rue, string CodePostal, string? Commune);
+public sealed record SuggestionRueBest(string IdentifiantRueBest, string Rue, string CodePostal, string? Commune)
+{
+    public string? Province => ReferentielCommunes.TrouverProvince(null, Commune, CodePostal);
+}

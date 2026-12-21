@@ -12,6 +12,8 @@ public class UtilisateurEntity
     public string IdentityUserId { get; set; } = string.Empty;
     public ApplicationUser IdentityUser { get; set; } = null!;
     public string? NotaryBceNumber { get; set; }
+    public string? NumeroEntreprise { get; set; }
+    public string? NumeroAgrement { get; set; }
     public string? Telephone { get; set; }
     public string? PhotoProfil { get; set; }
     public DateTime? DateInscription { get; set; }

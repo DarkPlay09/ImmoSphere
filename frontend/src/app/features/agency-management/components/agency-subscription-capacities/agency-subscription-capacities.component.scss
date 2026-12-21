@@ -4,10 +4,12 @@
 $card-radius: 12px;
 $capacity-shadow: 0 2px 4px rgba(42, 19, 42, 0.04);
 $secondary-background: #f0edf4;
-$team-icon-background: #e9e3ca;
 $listings-icon-background: rgba(82, 20, 83, 0.1);
+$callout-background: #fdf6fb;
+$callout-border: #d9b8d9;
+$callout-over-background: #fef2f2;
+$callout-over-border: #f5c2c7;
 
-// Bloc 2 (336:6461) : titre 18 px, trois colonnes de cartes séparées de 16 px.
 .subscription-capacities {
   display: flex;
   flex-direction: column;
@@ -31,7 +33,7 @@ $listings-icon-background: rgba(82, 20, 83, 0.1);
 
   &__cards {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
 
@@ -60,10 +62,6 @@ $listings-icon-background: rgba(82, 20, 83, 0.1);
     height: 40px;
     border-radius: form.$radius;
     background: $listings-icon-background;
-
-    &--team {
-      background: $team-icon-background;
-    }
   }
 
   &__card-label {
@@ -76,9 +74,9 @@ $listings-icon-background: rgba(82, 20, 83, 0.1);
   &__card-value {
     margin: 0;
     color: form.$text;
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 700;
-    line-height: 32px;
+    line-height: 28px;
     letter-spacing: -0.24px;
   }
 
@@ -93,7 +91,7 @@ $listings-icon-background: rgba(82, 20, 83, 0.1);
 
   &__progress {
     height: 8px;
-    margin-top: 30px;
+    margin-top: 18px;
     overflow: hidden;
     border-radius: 9999px;
     background: $secondary-background;
@@ -105,21 +103,58 @@ $listings-icon-background: rgba(82, 20, 83, 0.1);
     border-radius: 9999px;
     background: form.$primary;
 
+    &--full {
+      background: #9a3412;
+    }
+
     &--over {
       background: form.$danger;
     }
   }
 
-  &__quota-message {
-    margin: 8px 0 0;
-    color: form.$text-muted;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 18px;
+  &__quota-callout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid $callout-border;
+    border-radius: form.$radius;
+    background: $callout-background;
 
     &--over {
-      color: form.$danger;
-      font-weight: 600;
+      border-color: $callout-over-border;
+      background: $callout-over-background;
+    }
+  }
+
+  &__quota-message {
+    margin: 0;
+    color: form.$text;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+  }
+
+  &__upgrade-btn {
+    padding: 8px 14px;
+    border: 0;
+    border-radius: form.$radius;
+    background: form.$primary;
+    color: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: #6c2d6b;
+    }
+
+    &:focus-visible {
+      outline: 2px solid form.$primary;
+      outline-offset: 2px;
     }
   }
 
@@ -128,12 +163,12 @@ $listings-icon-background: rgba(82, 20, 83, 0.1);
     display: flex;
     gap: 4px;
     align-items: center;
-    margin: 5.5px 0 0;
+    margin: 8px 0 0;
     @include form.caption;
   }
 
   &__unlimited {
-    margin-top: 16px;
+    margin-top: 14px;
     color: form.$primary;
     font-weight: 600;
   }
@@ -154,7 +189,7 @@ $listings-icon-background: rgba(82, 20, 83, 0.1);
     li {
       display: flex;
       gap: 8px;
-      align-items: flex-start;
+      align-items: center;
       color: form.$text;
       font-size: 13px;
       font-weight: 500;
@@ -184,12 +219,14 @@ $listings-icon-background: rgba(82, 20, 83, 0.1);
       flex-shrink: 0;
     }
   }
-
 }
 
-// Mobile : une carte par ligne.
 @media (max-width: 700px) {
   .subscription-capacities__cards {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .subscription-capacities__upgrade-btn {
+    width: 100%;
   }
 }

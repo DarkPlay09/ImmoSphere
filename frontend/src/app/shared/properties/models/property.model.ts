@@ -1,5 +1,6 @@
 import { PebRating } from './peb-rating.model';
 import type { CommercialStatus } from './commercial-status.model';
+import type { BelgiumRegion } from '../../notaries/models/property-map-tiem.model';
 
 export interface Property {
   id: number;
@@ -9,6 +10,7 @@ export interface Property {
   address?: string;
   city: string;
   postalCode: string;
+  region?: BelgiumRegion | null;
   addressVisibility: AddressVisibility;
 
   imageUrl: string;

@@ -1,0 +1,53 @@
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f5f2f9;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  &__title {
+    color: #4f434c;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+  }
+
+  &__item {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    padding: 3px 9px;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    max-width: 100%;
+  }
+
+  &__symbol {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  &__label {
+    overflow-wrap: anywhere;
+  }
+}

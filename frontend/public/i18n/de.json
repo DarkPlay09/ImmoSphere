@@ -1,4 +1,52 @@
 {
+  "agencyRequest": {
+    "title": "Gründung einer Agentur beantragen",
+    "intro": "Alle Felder sind Pflichtfelder. Die Bestätigung geht an",
+    "agency": "Immobilienagentur",
+    "name": "Name der Agentur",
+    "bce": "Unternehmensnummer (ZDU)",
+    "email": "E-Mail der Agentur",
+    "phone": "Telefon der Agentur",
+    "address": "Firmensitz",
+    "street": "Straße",
+    "number": "Hausnummer und Zusatz",
+    "postalCode": "Postleitzahl",
+    "city": "Ort",
+    "proofs": "Nachweise",
+    "hint": "Fügen Sie einen Tätigkeitsnachweis bei, z. B. einen Registerauszug. 1 bis 3 PDF-, JPG- oder PNG-Dateien, je maximal 5 MB.",
+    "add": "Nachweis hinzufügen",
+    "remove": "Entfernen",
+    "replace": "Ersetzen",
+    "accept": "Ich akzeptiere die",
+    "terms": "Nutzungsbedingungen",
+    "submit": "Antrag senden",
+    "cancel": "Abbrechen",
+    "leave": "Formular verlassen? Eingaben und Anhänge gehen verloren.",
+    "required": "Pflichtfeld.",
+    "long": "Die Eingabe ist zu lang.",
+    "invalidbce": "Prüfen Sie die 10 Ziffern der Unternehmensnummer.",
+    "invalidphone": "Geben Sie 8 bis 15 Ziffern ein.",
+    "invalidemail": "Geben Sie eine gültige E-Mail-Adresse ein.",
+    "invalidpostalCode": "Geben Sie eine vierstellige belgische Postleitzahl ein.",
+    "invalidFile": "Datei abgelehnt. Maximal 3 gültige PDF-, JPG- oder PNG-Dateien mit je 5 MB.",
+    "missing": "Fügen Sie mindestens einen Nachweis hinzu.",
+    "check": "Bitte prüfen",
+    "duplicate": "Diese Nummer gehört bereits zu einer Agentur oder einem offenen Antrag. Bitte kontaktieren Sie den Support.",
+    "restricted": "Nur Immobilienmakler können eine Agentur beantragen.",
+    "failed": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+    "retry": "Erneut versuchen",
+    "member": "Sie gehören bereits zu",
+    "pending": "Prüfung ausstehend",
+    "success": "Antrag eingegangen",
+    "mailFailed": "Die Bestätigung konnte nicht gesendet werden. Bewahren Sie Ihre Referenz auf.",
+    "sent": "Bestätigung gesendet an",
+    "back": "Zurück zum Profil",
+    "loading": "Profil wird geprüft…",
+    "invalidname": "Pflichtfeld.",
+    "invalidstreet": "Pflichtfeld.",
+    "invalidcity": "Pflichtfeld.",
+    "invalidnumber": "Pflichtfeld."
+  },
   "navbar": {
     "account": "Mein Konto",
     "mySpace": "Mein Bereich",
@@ -27,9 +75,27 @@
     "loggingOut": "Abmeldung läuft...",
     "logoutError": "Abmeldung fehlgeschlagen. Bitte erneut versuchen.",
     "openMenu": "Navigationsmenü öffnen",
-    "closeMenu": "Navigationsmenü schließen"
+    "closeMenu": "Navigationsmenü schließen",
+    "userMenu": {
+      "openLabel": "Benutzermenü öffnen",
+      "menuLabel": "Benutzermenü",
+      "profile": "Mein Profil",
+      "personalSpace": "Mein persönlicher Bereich",
+      "professionalSpace": "Mein beruflicher Bereich",
+      "currentSpace": "Aktiv"
+    }
   },
   "publishProperty": {
+    "exit": {
+      "title": "Inserat verlassen?",
+      "description": "Wenn du ohne Speichern gehst, werden deine lokalen Änderungen verworfen.",
+      "stay": "Bleiben",
+      "discard": "Ohne Speichern verlassen",
+      "save": "Speichern und verlassen",
+      "titleLabel": "Titel des Entwurfs",
+      "titlePlaceholder": "Gib deinem Inserat einen Titel",
+      "error": "Speichern fehlgeschlagen. Prüfe deine Angaben oder versuche es erneut."
+    },
     "photoEditor": {
       "title": "ImmoSphere Studio",
       "comparison": "Vergleich vor dem Speichern",
@@ -85,11 +151,7 @@
         "contemporain": "Zeitgenössisch"
       },
       "lockedLabel": "KI-Fotobearbeitung ist dem Premium-Abonnement vorbehalten",
-      "premiumRequired": "Für die KI-Fotobearbeitung ist ein aktives Premium-Abonnement erforderlich.",
-      "premiumLockedTitle": "Premium-Funktion",
-      "premiumLockedManager": "Wechseln Sie zum Premium-Tarif (10 € / Monat), um Fotos mit KI zu bearbeiten und unbegrenzt Anzeigen zu veröffentlichen.",
-      "premiumLockedAgent": "Die KI-Fotobearbeitung ist Agenturen mit Premium-Abonnement vorbehalten. Kontaktieren Sie den Leiter Ihrer Agentur.",
-      "premiumLockedOwner": "Wechseln Sie zum Premium-Tarif (10 € / Monat), um Ihre Fotos mit KI zu bearbeiten und unbegrenzt Anzeigen zu veröffentlichen."
+      "premiumRequired": "Für die KI-Fotobearbeitung ist ein aktives Premium-Abonnement erforderlich."
     },
     "progress": {
       "label": "Veröffentlichungsschritte",
@@ -162,11 +224,13 @@
     "actions": {
       "cancel": "Abbrechen",
       "save": "Entwurf speichern",
+      "savePublished": "Speichern",
       "saving": "Speichern...",
       "continue": "Weiter zum Standort",
       "retry": "Erneut versuchen"
     },
     "states": {
+      "changesSaved": "Alle Änderungen wurden gespeichert.",
       "loading": "Immobilientypen werden geladen...",
       "loadError": "Die verfügbaren Optionen konnten nicht geladen werden.",
       "saved": "Ihr Entwurf wurde gespeichert.",
@@ -176,10 +240,11 @@
       "addressConfirmation": {
         "enregistree": "Bestätigte Adresse gespeichert",
         "saveError": "Der Entwurf wurde gespeichert. Die bestätigte Adresse konnte nicht gespeichert werden. Versuchen Sie es erneut.",
-        "verify": "Adresse prüfen",
+        "showSuggestions": "Adressvorschläge anzeigen",
+        "boxNumber": "Wohnung {{number}}",
         "verification": "Adresse wird geprüft…",
         "confirmee": "Adresse bestätigt",
-        "ambigue": "Mehrere Adressen stimmen überein. Wählen Sie die richtige aus.",
+        "ambigue": "Mehrere Adressen entsprechen Ihrer Eingabe.",
         "choices": "Passende Adressen",
         "introuvable": "Adresse nicht gefunden. Prüfen Sie Straße, Hausnummer und Postleitzahl.",
         "coordonneesIndisponibles": "Für diese Adresse sind keine Koordinaten verfügbar. Prüfen Sie die Eingabe oder versuchen Sie es später erneut.",
@@ -294,16 +359,36 @@
       "peb": {
         "title": "Energieeffizienz (PEB/EPC)",
         "subtitle": "Offizieller Energieausweis eines zugelassenen Gutachters",
-        "region": "Wallonische Region",
+        "regions": {
+          "wallonia": "Wallonische Region",
+          "brussels": "Region Brüssel-Hauptstadt",
+          "flanders": "Flämische Region"
+        },
+        "addressRequired": "Geben Sie zuerst die Adresse der Immobilie ein, um die geltende Energieskala anzuzeigen.",
         "class": "Offizielle Energieklasse",
-        "selected": "Ausgewähltes Label",
+        "selected": "Automatisch berechnetes Label",
         "consumption": "Primärenergieverbrauch",
         "number": "Eindeutige Zertifikatsnummer",
         "file": "Zertifikat anhängen",
         "filePlaceholder": "PDF-Zertifikat auswählen",
         "fileHint": "PDF-Datei bis 10 MB",
-        "legalTitle": "Rechtlicher Hinweis:",
-        "legalText": "Tragen Sie die Angaben Ihres Energieausweises ein. Energiekennwert und eindeutiger Code sind für die Veröffentlichung erforderlich."
+        "legalTitle": "Veröffentlichung:",
+        "legalText": "Wenn Sie den Energieverbrauch, eine Zertifikatsnummer oder eine Zertifikatsdatei angeben, wählen Sie für die Veröffentlichung auch die Heizungsart aus."
+      },
+      "documents": {
+        "title": "Zusätzliche Dokumente",
+        "subtitle": "Fügen Sie Pläne, Bescheinigungen oder andere nützliche Dokumente zur Anzeige hinzu.",
+        "add": "PDF-Dokumente auswählen",
+        "uploading": "Dokumente werden hinzugefügt...",
+        "hint": "Bis zu 20 PDF-Dateien mit jeweils maximal 10 MB",
+        "delete": "{{name}} löschen",
+        "errors": {
+          "limit": "Sie können maximal 20 zusätzliche Dokumente hinzufügen.",
+          "format": "Zusätzliche Dokumente müssen PDF-Dateien sein.",
+          "size": "Jedes zusätzliche Dokument darf maximal 10 MB groß sein.",
+          "upload": "Diese Dokumente konnten nicht hinzugefügt werden. Versuchen Sie es erneut.",
+          "delete": "Dieses Dokument konnte nicht gelöscht werden. Versuchen Sie es erneut."
+        }
       },
       "actions": {
         "back": "Zurück zum Standort",
@@ -313,6 +398,7 @@
         "positiveSurface": "Geben Sie eine Fläche größer als null ein.",
         "year": "Geben Sie ein gültiges Baujahr ein.",
         "consumption": "Geben Sie einen gültigen Energieverbrauch ein.",
+        "heatingRequired": "Die Heizungsart ist erforderlich, wenn ein Energieausweis angegeben wird.",
         "pebFormat": "Der Energieausweis muss eine PDF-Datei sein.",
         "pebSize": "Der Energieausweis darf nicht größer als 10 MB sein.",
         "negativeSurface": "Die Fläche darf nicht negativ sein.",
@@ -336,12 +422,12 @@
       "optional": "Optional",
       "information": {
         "title": "Präsentationsangaben",
-        "adTitle": "Titel der Anzeige *",
+        "adTitle": "Titel der Anzeige",
         "adTitlePlaceholder": "Z. B. Helles Familienhaus mit Garten in Lüttich",
         "adTitleHint": "Wählen Sie einen klaren Titel, der die wichtigsten Vorzüge hervorhebt."
       },
       "description": {
-        "title": "Beschreibung der Immobilie *",
+        "title": "Beschreibung der Immobilie",
         "placeholder": "Beschreiben Sie Räume, Ausstattung und Besonderheiten...",
         "tipTitle": "Schreibtipp:",
         "tip": "Beschreiben Sie Räume, Ausstattung und Besonderheiten (Ausrichtung, Renovierungen, Stauraum)."
@@ -358,11 +444,13 @@
         "main": "Hauptfoto",
         "setMain": "Als Hauptfoto festlegen",
         "photo": "Foto der Immobilie",
+        "rename": "Foto umbenennen",
         "delete": "Foto löschen"
       },
       "tour": {
         "title": "Virtueller 360°-Rundgang",
         "exclusive": "Exklusiv bei ImmoSphere",
+        "exclusiveTooltip": "Diese kostenlose Funktion ist direkt in ImmoSphere integriert: Es ist weder eine externe Website noch ein zusätzlicher Link erforderlich.",
         "subtitle": "Lassen Sie Besucher Ihre Immobilie aus der Ferne über interaktive Panoramabilder entdecken.",
         "interactive": "Interaktiv 360°",
         "benefitExplore": "Räume immersiv in 360° erkunden",
@@ -379,7 +467,7 @@
       },
       "errors": {
         "required": "Dieses Feld ist erforderlich.",
-        "description": "Die Beschreibung muss mindestens 20 Zeichen enthalten.",
+        "description": "Die Beschreibung darf höchstens 5.000 Zeichen enthalten.",
         "photoLimit": "Sie können maximal 20 Fotos ohne KI hinzufügen.",
         "photoFormat": "Fotos müssen im JPG-, PNG- oder WebP-Format vorliegen.",
         "photoSize": "Jedes Foto darf maximal 10 MB groß sein.",
@@ -401,7 +489,7 @@
       "required": "Erforderlich",
       "price": {
         "title": "Immobilienpreis",
-        "label": "Angebotspreis *",
+        "label": "Angebotspreis",
         "hint": "Geben Sie den Nettobetrag für den Verkäufer ohne Notarkosten an.",
         "error": "Geben Sie einen Preis größer als null ein."
       },
@@ -412,7 +500,7 @@
         "email": "E-Mail-Adresse",
         "phone": "Telefonnummer",
         "phonePlaceholder": "+32 470 12 34 56",
-        "phoneRequired": "Zum Veröffentlichen ist eine Telefonnummer erforderlich.",
+        "contactRequired": "Geben Sie zum Veröffentlichen eine E-Mail-Adresse oder Telefonnummer an.",
         "phoneInvalid": "Geben Sie eine gültige Telefonnummer ein.",
         "notProvided": "Nicht angegeben",
         "notice": "Ihre Telefonnummer wird nie öffentlich angezeigt. Anfragen werden über die Plattform weitergeleitet."
@@ -425,7 +513,7 @@
           "typeBien": "Immobilientyp",
           "typeTransaction": "Transaktionstyp",
           "titre": "Anzeigentitel",
-          "description": "Immobilienbeschreibung",
+          "description": "Immobilienbeschreibung (mindestens 20 Zeichen)",
           "adresse": {
             "rue": "Straße",
             "numero": "Hausnummer",
@@ -434,9 +522,11 @@
           },
           "prix": "Angebotspreis",
           "surface": "Wohn- oder Grundstücksfläche",
+          "typeChauffage": "Heizungsart (erforderlich, wenn ein Energieausweis angegeben wird)",
           "contact": {
             "email": "Kontakt-E-Mail",
-            "telephone": "Kontakttelefonnummer"
+            "telephone": "Kontakttelefonnummer",
+            "moyen": "Kontakt-E-Mail-Adresse oder Telefonnummer"
           },
           "photos": "Mindestens ein Foto"
         }
@@ -533,6 +623,9 @@
     },
     "register": {
       "bceNumber": "ZDU-Nummer",
+      "phoneNumber": "Berufliche Telefonnummer",
+      "enterpriseNumber": "Unternehmensnummer",
+      "approvalNumber": "Zulassungsnummer",
       "title": "Konto erstellen",
       "subtitle": "Werden Sie Teil von ImmoSphere und verwalten Sie Ihr Immobilienvorhaben mit wenigen Klicks.",
       "accountType": "Sie sind…",
@@ -634,7 +727,15 @@
         "password": "Das Passwort erfüllt nicht alle Anforderungen.",
         "mismatch": "Die Passwörter stimmen nicht überein.",
         "conditions": "Sie müssen die Bedingungen akzeptieren, um fortzufahren.",
-        "server": "Bei der Registrierung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+        "server": "Bei der Registrierung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+        "AGENT_GIVEN_NAME_REQUIRED": "Der Vorname ist erforderlich.",
+        "AGENT_NAME_REQUIRED": "Der Nachname ist erforderlich.",
+        "AGENT_EMAIL_REQUIRED": "Die E-Mail-Adresse ist erforderlich.",
+        "AGENT_EMAIL_INVALID": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+        "AGENT_PHONE_REQUIRED": "Die Telefonnummer ist erforderlich.",
+        "AGENT_PHONE_INVALID": "Bitte geben Sie eine gültige Telefonnummer ein.",
+        "AGENT_ENTERPRISE_NUMBER_REQUIRED": "Die Unternehmensnummer ist erforderlich.",
+        "AGENT_APPROVAL_NUMBER_REQUIRED": "Die Zulassungsnummer ist erforderlich."
       },
       "verifyEmail": {
         "eyebrow": "Letzter Schritt",
@@ -729,6 +830,7 @@
       "federia": "Federia-Mitglied",
       "bce": "ZDU: {{bce}}",
       "foundedIn": "Gegründet {{year}}",
+      "email": "Berufliche E-Mail",
       "country": "Belgien",
       "contactAgency": "Agentur kontaktieren",
       "address": "Hauptsitz & Empfang",
@@ -745,11 +847,11 @@
       "websiteAria": "{{site}} (öffnet in einem neuen Tab)",
       "aboutEyebrow": "Vorstellung der Agentur",
       "aboutTitle": "Über {{name}}",
-      "specsTitle": "Merkmale der Agentur",
+      "specsTitle": "Leistungen der Agentur",
       "specs": {
-        "zone": "Haupttätigkeitsgebiet",
-        "propertyTypes": "Betreute Immobilienarten",
-        "transactionPoles": "Transaktionsbereiche",
+        "zone": "Tätigkeitsgebiet",
+        "propertyTypes": "Immobilienarten",
+        "transactionPoles": "Angebotene Transaktionsarten",
         "languages": "Gesprochene Sprachen"
       },
       "nativeLanguage": "{{language}} (Muttersprache)",
@@ -771,7 +873,70 @@
         "title": "Agentur nicht gefunden",
         "text": "Diese Agentur existiert nicht oder ist nicht mehr auf ImmoSphere gelistet.",
         "back": "Zurück zur Agenturliste"
-      }
+      },
+      "propertyTypeValues": {
+        "APPARTEMENTS": "Wohnungen",
+        "MAISONS_DE_MAITRE": "Herrenhäuser",
+        "IMMEUBLES_DE_RAPPORT": "Renditeobjekte",
+        "PROJETS_NEUFS": "Neubauprojekte",
+        "PARKINGS": "Stellplätze und Garagen",
+        "COMMERCES": "Gewerbeflächen"
+      },
+      "serviceValues": {
+        "VENTE": "Verkauf",
+        "LOCATION": "Vermietung",
+        "ESTIMATION": "Bewertung",
+        "VISITES_VIRTUELLES": "360°-Rundgänge",
+        "ACCOMPAGNEMENT_NOTARIAL": "Notarielle Begleitung",
+        "GESTION_LOCATIVE": "Mietverwaltung",
+        "SYNDIC": "Hausverwaltung (Syndikus)",
+        "COURTAGE_CREDIT": "Kreditvermittlung",
+        "HOME_STAGING": "Home Staging",
+        "PHOTOS_PRO": "Professionelle Fotos",
+        "CERTIFICAT_PEB": "Energieausweis (PEB)",
+        "CONSEIL_INVESTISSEMENT": "Anlageberatung",
+        "VIAGER": "Leibrentenverkauf",
+        "ETAT_DES_LIEUX": "Übergabeprotokoll",
+        "PROMOTION_NEUVE": "Neubauprojekte"
+      },
+      "languages": {
+        "fr": "Französisch",
+        "nl": "Niederländisch",
+        "de": "Deutsch",
+        "en": "Englisch",
+        "es": "Spanisch",
+        "it": "Italienisch"
+      },
+      "tagValues": {
+        "PROXIMITE_TRANSPORTS": "Nähe zu öffentlichen Verkehrsmitteln",
+        "ISOLATION_RENFORCEE": "Verstärkte Wärmedämmung",
+        "ESPACE_EXTERIEUR": "Außenbereich",
+        "MAISONS": "Häuser",
+        "MAISONS_4_FACADES": "Freistehende Häuser",
+        "TERRAINS": "Grundstücke",
+        "VILLAS": "Villen",
+        "STUDIOS": "Studios",
+        "INVESTISSEMENT": "Investment",
+        "GESTION_LOCATIVE": "Mietverwaltung",
+        "RESIDENTIEL": "Wohnimmobilien",
+        "NEUF": "Neubau",
+        "BIENS_EXCEPTION": "Exklusive Immobilien"
+      },
+      "availableProperties": {
+        "eyebrow": "Aktuelles Portfolio",
+        "title": "Immobilien zum Verkauf",
+        "subtitle": "Veröffentlichte Angebote, die diese Agentur derzeit anbietet.",
+        "forSaleBadge": "Zu verkaufen",
+        "forRentBadge": "Zu vermieten",
+        "perMonth": "/ Monat"
+      },
+      "team": {
+        "eyebrow": "Ihre Ansprechpartner",
+        "title": "Das Team von {{name}}",
+        "subtitle": "Die aktiven Immobilienberater dieser Agentur.",
+        "callAria": "{{name}} unter {{phone}} anrufen"
+      },
+      "videoTitle": "Vorstellungsvideo der Agentur"
     }
   },
   "home": {
@@ -892,6 +1057,14 @@
     }
   },
   "propertyDetail": {
+    "similar": {
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite",
+      "page": "Seite {{page}}",
+      "fallbackTitle": "Weitere Immobilien",
+      "title": "Ähnliche Immobilien",
+      "bedrooms": "{{count}} Sz."
+    },
     "page": {
       "loadingTitle": "Immobilie wird geladen",
       "loadingText": "Die Informationen zur Anzeige sind in Kürze verfügbar.",
@@ -953,6 +1126,7 @@
       "title": "Immersive 360°-Besichtigung",
       "description": "Erkunden Sie Räume und Aufteilung von zu Hause aus.",
       "roomsTitle": "Räume der Immobilie",
+      "renameRoom": "Diesen Raum umbenennen",
       "loadingView": "Raum wird geladen...",
       "enableGyroscope": "Handybewegung aktivieren",
       "disableGyroscope": "Handybewegung deaktivieren",
@@ -987,11 +1161,20 @@
       "empty": "Für diese Immobilie liegt keine Geschwindigkeitsschätzung vor."
     },
     "energyCertificate": {
-      "title": "Energiezertifikat (wallonischer PEB)",
+      "title": "Energiezertifikat",
+      "titles": {
+        "wallonia": "Energiezertifikat (wallonischer PEB)",
+        "brussels": "Energiezertifikat (Brüsseler PEB)",
+        "flanders": "Energiezertifikat (flämisches EPC)"
+      },
       "certificateNumber": "Zertifikatsnummer: {{number}}",
       "ratingLabel": "Energieklasse {{rating}}",
       "specificConsumption": "Spezifischer Energieverbrauch",
-      "consumptionUnavailable": "Genauer Energieverbrauch nicht angegeben."
+      "consumptionUnavailable": "Genauer Energieverbrauch nicht angegeben.",
+      "unavailable": "Für diese Immobilie wurden keine Energieausweisdaten angegeben.",
+      "documentLabel": "Energiezertifikat",
+      "downloadDocument": "Zertifikat herunterladen",
+      "documentUnavailable": "Kein Energiezertifikat verfügbar"
     },
     "agent": {
       "title": "Immobilienmakler",
@@ -1040,6 +1223,7 @@
     "values": {
       "area": "{{value}} m²",
       "energyConsumption": "{{value}} kWh/m²/Jahr",
+      "notProvided": "Nicht angegeben",
       "yes": "Ja",
       "no": "Nein"
     },
@@ -1086,6 +1270,12 @@
         "fireplace": "Kamin"
       },
       "additionalTitle": "Zusätzliche Informationen"
+    },
+    "additionalDocuments": {
+      "title": "Zusätzliche Dokumente",
+      "subtitle": "Dokumente zu dieser Immobilie ansehen und herunterladen.",
+      "download": "Herunterladen",
+      "downloadLabel": "{{name}} herunterladen"
     }
   },
   "faq": {
@@ -1213,7 +1403,9 @@
       "givenName": "Vorname",
       "name": "Nachname",
       "email": "E-Mail-Adresse",
-      "phoneNumber": "Mobiltelefon"
+      "phoneNumber": "Mobiltelefon",
+      "enterpriseNumber": "Unternehmensnummer",
+      "approvalNumber": "Zulassungsnummer"
     },
     "security": {
       "title": "Sicherheit & Authentifizierung",
@@ -1327,7 +1519,17 @@
       "dayLabel": "{{date}}: {{count}} Termine",
       "selectedDate": "Termine am {{date}}",
       "more": "+{{count}} weitere",
-      "empty": "Keine Termine an diesem Datum."
+      "empty": "Keine Termine an diesem Datum.",
+      "legend": {
+        "title": "Legende:",
+        "ariaLabel": "Legende der Kalenderstatus",
+        "pending": "Ausstehend",
+        "confirmed": "Bestätigt",
+        "modified": "Geändert",
+        "cancelled": "Storniert",
+        "refused": "Abgelehnt",
+        "past": "Abgeschlossen"
+      }
     },
     "reschedule": {
       "title": "Besichtigung verschieben",
@@ -1528,7 +1730,8 @@
       "comment": "„{{comment}}“",
       "report": "Melden",
       "reported": "Gemeldet",
-      "reportedExplanation": "Sie haben diese Bewertung bereits gemeldet; sie wird derzeit geprüft."
+      "reportedExplanation": "Sie haben diese Bewertung bereits gemeldet; sie wird derzeit geprüft.",
+      "officialReply": "Offizielle Antwort"
     },
     "list": {
       "empty": "Diese Agentur hat noch keine Bewertungen erhalten.",
@@ -1715,7 +1918,33 @@
       "generic": "Für diese Immobilie können derzeit keine Besichtigungen gebucht werden."
     }
   },
+  "propertyDeletion": {
+    "action": "Löschen",
+    "pending": "Wird gelöscht…",
+    "errors": {
+      "generic": "Diese Anzeige konnte nicht gelöscht werden. Versuchen Sie es erneut.",
+      "sale": "Diese Anzeige ist mit einem erfassten Verkauf verknüpft und kann nicht gelöscht werden."
+    },
+    "draft": {
+      "title": "Diesen Entwurf löschen?",
+      "description": "Dieser Entwurf und die eingegebenen Informationen werden endgültig gelöscht.",
+      "confirm": "Entwurf löschen",
+      "untitled": "Entwurf ohne Titel",
+      "success": "Entwurf gelöscht."
+    },
+    "listing": {
+      "title": "Diese Anzeige löschen?",
+      "description": "Diese Anzeige wird endgültig gelöscht und ist auf ImmoSphere nicht mehr sichtbar.",
+      "confirm": "Anzeige löschen",
+      "untitled": "Anzeige ohne Titel",
+      "success": "Anzeige gelöscht."
+    }
+  },
   "myProperties": {
+    "resumeDraft": "Entwurf fortsetzen",
+    "availability": "Verfügbarkeiten",
+    "moreActions": "Weitere Aktionen",
+    "unpublished": "Unveröffentlicht",
     "title": "Meine Anzeigen",
     "subtitle": "Verwalten Sie den Vermarktungsstatus Ihrer Immobilien.",
     "filters": {
@@ -1919,6 +2148,8 @@
       "errorTitle": "Das Notarprofil konnte nicht geladen werden",
       "notFound": "Notar nicht gefunden",
       "notFoundDescription": "Dieser Notar existiert nicht oder sein Profil ist nicht verfügbar.",
+      "verifiedBadge": "Verifizierter Notar",
+      "bceBadge": "ZDU {{bce}}",
       "choose": "Diesen Notar wählen",
       "contact": "Notar kontaktieren",
       "favorite": "Zu Favoriten hinzufügen",
@@ -1946,6 +2177,27 @@
       "writeReview": "Bewertung abgeben",
       "noReviews": "Dieser Notar hat noch keine Bewertungen erhalten.",
       "reviewsUnavailable": "Für diesen Notar sind keine Bewertungen verfügbar.",
+      "reviews": {
+        "published": "Ihre Bewertung wurde veröffentlicht.",
+        "ratingLabel": "Ihre Bewertung",
+        "commentLabel": "Ihr Kommentar",
+        "commentPlaceholder": "Teilen Sie Ihre Erfahrung mit diesem Notar...",
+        "cancel": "Abbrechen",
+        "submit": "Bewertung veröffentlichen",
+        "reply": "Antworten",
+        "editReply": "Antwort bearbeiten",
+        "replyLabel": "Ihre offizielle Antwort",
+        "replyPlaceholder": "Verfassen Sie Ihre Antwort auf diese Bewertung...",
+        "publishReply": "Antwort veröffentlichen",
+        "errors": {
+          "commentRequired": "Bitte schreiben Sie einen Kommentar.",
+          "alreadyReviewed": "Sie haben diesen Notar bereits bewertet.",
+          "notEligible": "Nur Klienten mit einer bestätigten Zusammenarbeit können eine Bewertung abgeben.",
+          "submitFailed": "Ihre Bewertung konnte nicht veröffentlicht werden. Bitte versuchen Sie es erneut.",
+          "replyRequired": "Bitte geben Sie eine Antwort ein.",
+          "replyFailed": "Ihre Antwort konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+        }
+      },
       "didYouKnow": "Wussten Sie schon?",
       "freeChoiceTitle": "Freie Notarwahl in Belgien",
       "freeChoiceDescription": "Die Wahl eines eigenen Notars verursacht für dieselbe Urkunde keine zusätzlichen Notarhonorare. Die gesetzlichen Honorare werden zwischen den beteiligten Notariaten aufgeteilt.",
@@ -2167,17 +2419,20 @@
         "title": "Vorstellung & Spezialgebiete",
         "description": "Öffentliche Beschreibung & Redaktionelle Linie",
         "characters": "{{count}} / {{max}} Zeichen",
-        "areas": "Tätigkeitsgebiete & Abgedeckte Viertel",
+        "areas": "Tätigkeitsgebiete",
         "addArea": "+ Gemeinde hinzufügen…",
         "addAreaButton": "Gemeinde hinzufügen",
         "addAreaHint": "Drücken Sie die Eingabetaste, um die Gemeinde hinzuzufügen.",
         "removeArea": "{{name}} entfernen",
-        "propertyTypes": "Verwaltete Immobilienarten",
-        "languages": "Verhandlungs- & Empfangssprachen",
+        "propertyTypes": "Immobilienarten",
+        "languages": "Gesprochene Sprachen",
         "addLanguage": "Hinzufügen",
         "chooseLanguage": "Sprache zum Hinzufügen wählen",
         "removeLanguage": "{{name}} entfernen",
-        "services": "Zertifizierte Leistungen"
+        "services": "Leistungen der Agentur",
+        "descriptionHint": "Verfügbare Formatierung: „## Überschrift“ für eine Überschrift, eine Leerzeile für einen neuen Absatz, eine http(s)-Adresse für einen klickbaren Link oder ein YouTube-Link (youtube.com/watch?v=… oder youtu.be/…) allein in einer Zeile, um ein Video einzubetten.",
+        "servicesHint": "Wählen Sie bis zu {{max}} Leistungen Ihrer Agentur aus.",
+        "servicesLimitReached": "Limit erreicht (maximal {{max}} Leistungen). Entfernen Sie eine Leistung, um eine andere hinzuzufügen."
       },
       "logo": {
         "eyebrow": "Öffentlicher Auftritt",
@@ -2244,6 +2499,46 @@
       "ACCOMPAGNEMENT_NOTARIAL": {
         "title": "Notarielle Begleitung & Kaufvorvertrag",
         "description": "Direkte Abstimmung mit den Notariaten bis zur Beurkundung."
+      },
+      "GESTION_LOCATIVE": {
+        "title": "Mietverwaltung",
+        "description": "Technische, administrative und finanzielle Betreuung vermieteter Objekte."
+      },
+      "SYNDIC": {
+        "title": "Hausverwaltung (Syndikus)",
+        "description": "Verwaltung von Gemeinschaftsflächen, Eigentümerversammlungen und Nebenkosten."
+      },
+      "COURTAGE_CREDIT": {
+        "title": "Kreditvermittlung",
+        "description": "Unterstützung beim Vergleich und Abschluss einer Immobilienfinanzierung."
+      },
+      "HOME_STAGING": {
+        "title": "Home Staging",
+        "description": "Ansprechende Präsentation der Räume zur Verkaufsförderung."
+      },
+      "PHOTOS_PRO": {
+        "title": "Professionelle Fotos",
+        "description": "Hochauflösende Immobilienfotografie und optimale Aufnahmen."
+      },
+      "CERTIFICAT_PEB": {
+        "title": "Energieausweis (PEB)",
+        "description": "Koordination von Energieausweisen und gesetzlichen Prüfungen."
+      },
+      "CONSEIL_INVESTISSEMENT": {
+        "title": "Anlageberatung",
+        "description": "Renditeanalyse und nachhaltige Vermögensstrategie."
+      },
+      "VIAGER": {
+        "title": "Leibrentenverkauf",
+        "description": "Berechnung von Einmalzahlung und Rente mit fachkundiger Begleitung."
+      },
+      "ETAT_DES_LIEUX": {
+        "title": "Übergabeprotokoll",
+        "description": "Detaillierte Ein- und Auszugsprotokolle für Mietobjekte."
+      },
+      "PROMOTION_NEUVE": {
+        "title": "Neubauprojekte",
+        "description": "Vermarktung ab Plan und Begleitung nach belgischem Breyne-Gesetz."
       }
     },
     "errors": {
@@ -2267,7 +2562,8 @@
       "AGENCE_VALUE_UNKNOWN": "Einer der gewählten Werte ist unbekannt.",
       "AGENCE_LIST_TOO_LONG": "Es sind zu viele Gemeinden angegeben.",
       "AGENCE_LOGO_INVALID": "Das Logo muss ein PNG-, JPEG- oder WebP-Bild sein.",
-      "AGENCE_LOGO_TOO_LARGE": "Das Logo ist zu groß."
+      "AGENCE_LOGO_TOO_LARGE": "Das Logo ist zu groß.",
+      "AGENCE_SERVICES_LIMIT_EXCEEDED": "Sie können höchstens 10 Leistungen auswählen."
     },
     "reviews": {
       "title": "Kundenbewertungen",
@@ -2501,7 +2797,7 @@
       "capacities": {
         "title": "Veröffentlichungskapazität & aktives Portfolio",
         "description": "Überblick über die Nutzung Ihres Agenturkontos.",
-        "note": "Die Inseratsgrenze hängt vom Tarif Ihrer Agentur ab; Entwürfe zählen beim Erstellen eines Inserats ebenfalls mit."
+        "note": "Nur aktive veröffentlichte Inserate zählen für das Limit (Entwürfe, verkaufte oder vermietete Immobilien und archivierte Inserate sind ausgeschlossen)."
       },
       "listings": {
         "label": "Aktive Verbreitung",
@@ -2510,9 +2806,12 @@
         "caption": "Gleichzeitig veröffentlichte Inserate",
         "progressLabel": "Veröffentlichte Inserate im Verhältnis zur Tarifgrenze",
         "usage": "{{count}} von {{limit}} Inseraten Ihres Tarifs",
-        "full": "Limit erreicht: Mit diesem Tarif können Sie keine neue Anzeige mehr veröffentlichen.",
-        "over": "Limit überschritten: Ihre {{count}} veröffentlichten Anzeigen bleiben online, Ihr Tarif erlaubt jedoch nur {{limit}}. Neue Anzeigen können erst wieder veröffentlicht werden, wenn Sie unter dem Limit liegen oder einen größeren Tarif wählen.",
-        "unlimited": "Unbegrenzte veröffentlichte Anzeigen (Premium-Tarif)"
+        "full": "Limit erreicht: Die Veröffentlichung neuer Anzeigen ist gesperrt. Wechseln Sie zu Premium, um unbegrenzt zu veröffentlichen.",
+        "over": "Limit überschritten: Ihre {{count}} veröffentlichten Anzeigen bleiben online, aber die Veröffentlichung neuer Anzeigen ist gesperrt (kostenloses Limit: {{limit}}). Wechseln Sie zu Premium, um unbegrenzt zu veröffentlichen.",
+        "unlimited": "Unbegrenzte veröffentlichte Anzeigen (Premium-Tarif)",
+        "activeWithLimit": "Aktive Anzeigen: {{count}} von {{limit}}",
+        "activeUnlimited": "Aktive Anzeigen: {{count}} (unbegrenzt)",
+        "upgradeCta": "Zu Premium wechseln"
       },
       "team": {
         "label": "Team",
@@ -2595,6 +2894,25 @@
         "aiIncluded": "KI-Bildbearbeitung inklusive",
         "aiLocked": "KI-Bildbearbeitung nur mit Premium",
         "virtualTourFree": "360°-Rundgänge kostenlos für alle"
+      },
+      "comparison": {
+        "title": "Vergleich: Ohne Abonnement vs. Premium",
+        "description": "Alle tatsächlichen Unterschiede zwischen der kostenlosen Nutzung und dem Premium-Tarif auf einen Blick.",
+        "currentBadge": "Aktuell",
+        "upgradeAction": "Zu Premium wechseln",
+        "virtualTour360": "360°-Rundgänge kostenlos für alle",
+        "free": {
+          "title": "Ohne Abonnement",
+          "price": "Kostenlos",
+          "listings": "Bis zu {{limit}} aktive Anzeigen gleichzeitig",
+          "aiEditing": "KI-Bildbearbeitung nicht enthalten"
+        },
+        "premium": {
+          "title": "Premium",
+          "price": "10 € / Monat",
+          "listings": "Unbegrenzte aktive Anzeigen",
+          "aiEditing": "KI-Bildbearbeitung inklusive"
+        }
       }
     },
     "addAgent": {
@@ -2654,6 +2972,10 @@
         "CANNOT_REMOVE_SELF": "Sie können sich nicht selbst entfernen.",
         "AGENT_HAS_LISTINGS": "Dieser Makler hat noch laufende Anzeigen (Entwürfe oder veröffentlicht) und kann vorerst nicht entfernt werden.",
         "AGENT_NOT_FOUND": "Dieser Makler gehört nicht mehr zum Team."
+      },
+      "reassignmentRequired": {
+        "one": "Dieser Makler hat noch 1 laufende Anzeige: Weisen Sie sie neu zu, bevor Sie ihn aus dem Team entfernen.",
+        "other": "Dieser Makler hat noch {{count}} laufende Anzeigen: Weisen Sie sie neu zu, bevor Sie ihn aus dem Team entfernen."
       }
     },
     "promoteManager": {
@@ -2735,7 +3057,8 @@
         "manageShort": "Verwalten",
         "manage": "Inserat „{{title}}“ verwalten",
         "manageUnavailable": "Verwalten: bald verfügbar für Inserate von {{name}}",
-        "view": "Immobilie „{{title}}“ ansehen"
+        "view": "Immobilie „{{title}}“ ansehen",
+        "manageSoldUnavailable": "Eine verkaufte Immobilie kann nicht bearbeitet werden, solange der Verkauf nicht storniert wurde."
       },
       "pagination": {
         "label": "Seitennavigation der Inserate",
@@ -2764,6 +3087,42 @@
       "errors": {
         "load": "Die Inserate konnten nicht geladen werden. Bitte erneut versuchen.",
         "network": "Keine Verbindung zum Server. Bitte erneut versuchen."
+      },
+      "reassign": {
+        "trigger": "Ändern",
+        "triggerLabel": "Zuständigen Makler für „{{title}}“ ändern",
+        "title": "Zuständigen Makler ändern",
+        "description": "Wählen Sie den neuen zuständigen Makler für das Inserat „{{title}}“ (derzeit verwaltet von {{agent}}).",
+        "selectLabel": "Zuständiger Makler",
+        "appointmentsNote": "Bestehende und ausstehende Termine bleiben gültig. Neue Besichtigungsanfragen und Benachrichtigungen gehen an den neuen Makler.",
+        "noActiveAgents": "In Ihrer Agentur ist kein aktiver Makler verfügbar.",
+        "cancel": "Abbrechen",
+        "confirm": "Neuzuweisung bestätigen",
+        "submitting": "Wird zugewiesen…",
+        "success": "Der zuständige Makler des Inserats wurde geändert.",
+        "errors": {
+          "notInAgency": "Der ausgewählte Makler gehört nicht zu Ihrer Agentur.",
+          "notActive": "Der ausgewählte Makler ist noch nicht aktiv.",
+          "notFound": "Dieses Inserat wurde in Ihrer Agentur nicht gefunden.",
+          "generic": "Der zuständige Makler konnte nicht geändert werden. Bitte erneut versuchen."
+        }
+      },
+      "cancelSale": {
+        "trigger": "Verkauf stornieren",
+        "triggerLabel": "Verkauf der Immobilie „{{title}}“ stornieren",
+        "title": "Verkauf stornieren",
+        "description": "Möchten Sie die Immobilie „{{title}}“ wieder zum Verkauf anbieten?",
+        "consequenceAvailable": "Die Immobilie erhält wieder den Status „Zu verkaufen“ und erscheint erneut in der öffentlichen Suche.",
+        "consequenceEditable": "Alle Angaben und Fotos bleiben erhalten und das Inserat ist wieder bearbeitbar.",
+        "consequenceHistory": "Der vorherige Verkauf und eine eventuelle Bewertung bleiben im Verlauf erhalten.",
+        "cancel": "Zurück",
+        "confirm": "Stornierung bestätigen",
+        "submitting": "Wird storniert…",
+        "success": "Der Verkauf wurde storniert: Die Immobilie steht wieder zum Verkauf.",
+        "errors": {
+          "notSold": "Nur für eine aktuell verkaufte Immobilie kann der Verkauf storniert werden.",
+          "generic": "Der Verkauf konnte nicht storniert werden. Bitte erneut versuchen."
+        }
       }
     },
     "appointments": {
@@ -2829,7 +3188,8 @@
         "refused": "Abgelehnt",
         "cancelled": "Storniert",
         "past": "Vergangen",
-        "expired": "Abgelaufen"
+        "expired": "Abgelaufen",
+        "modified": "Geändert"
       },
       "actions": {
         "addAvailability": "+ Verfügbarkeiten hinzufügen",
@@ -2926,6 +3286,44 @@
         "description": "Die Anfrage von {{client}} für „{{property}}“ erhält den Status „Abgelehnt“ und das Zeitfenster wird wieder freigegeben. Diese Aktion kann nicht rückgängig gemacht werden.",
         "confirm": "Anfrage ablehnen",
         "cancel": "Anfrage behalten"
+      },
+      "availability": {
+        "title": "Meine Verfügbarkeiten",
+        "subtitle": "Fügen Sie Besichtigungszeitfenster für Ihre Inserate hinzu und verwalten Sie freie Termine.",
+        "loadingListings": "Ihre Inserate werden geladen…",
+        "noOwnListings": "Sie haben kein aktives Inserat, für das Verfügbarkeiten hinzugefügt werden können.",
+        "propertyLabel": "Inserat",
+        "dateLabel": "Datum",
+        "startTimeLabel": "Startzeit",
+        "durationLabel": "Dauer",
+        "durationMinutes": "{{minutes}} Min.",
+        "slotPreview": "Zeitfenster: {{start}} – {{end}}",
+        "submit": "Zeitfenster hinzufügen",
+        "submitting": "Wird hinzugefügt…",
+        "created": "Das Verfügbarkeitszeitfenster wurde hinzugefügt.",
+        "deleted": "Das freie Zeitfenster wurde gelöscht.",
+        "slotsTitle": "Ihre Zeitfenster für dieses Inserat",
+        "openFullCalendar": "Vollständiger Kalender",
+        "loadingSlots": "Zeitfenster werden geladen…",
+        "emptySlots": "Kein Zeitfenster in diesem Zeitraum.",
+        "deleteSlot": "Löschen",
+        "deleteSlotLabel": "Freies Zeitfenster am {{date}} ({{time}}) löschen",
+        "slotState": {
+          "free": "Frei",
+          "booked": "Gebucht",
+          "past": "Vergangen"
+        },
+        "errors": {
+          "overlap": "Dieses Zeitfenster überschneidet sich mit einem bestehenden Zeitfenster oder Termin in Ihrem Kalender.",
+          "inPast": "Ein Zeitfenster in der Vergangenheit kann nicht hinzugefügt werden.",
+          "invalidDuration": "Die Dauer muss zwischen 15 und 120 Minuten liegen.",
+          "invalidTime": "Die eingegebene Uhrzeit ist ungültig.",
+          "propertyUnavailable": "Für dieses Inserat können derzeit keine Zeitfenster hinzugefügt werden.",
+          "slotBooked": "Ein bereits gebuchtes Zeitfenster kann nicht gelöscht werden.",
+          "forbidden": "Sie können nur Verfügbarkeiten für Ihre eigenen Inserate verwalten.",
+          "loadListings": "Ihre Inserate konnten nicht geladen werden.",
+          "generic": "Die Verfügbarkeit konnte nicht verarbeitet werden. Bitte erneut versuchen."
+        }
       }
     },
     "dashboard": {
@@ -3015,7 +3413,9 @@
         "name": "Nachname",
         "email": "Berufliche E-Mail-Adresse",
         "phone": "Direkte Telefonnummer",
-        "language": "Bevorzugte Sprache der Oberfläche"
+        "language": "Bevorzugte Sprache der Oberfläche",
+        "enterpriseNumber": "Unternehmensnummer",
+        "approvalNumber": "Zulassungsnummer"
       },
       "security": {
         "title": "Kontosicherheit",
@@ -3586,6 +3986,7 @@
       "proRequests": "Profi-Anfragen",
       "moderation": "Moderation",
       "users": "Benutzer",
+      "allListings": "Alle Inserate",
       "reportedListings": "Gemeldete Inserate",
       "reportedReviews": "Gemeldete Bewertungen",
       "platform": "Plattformverwaltung",
@@ -4217,6 +4618,73 @@
         "frenchRequired": "Der französische Text ist erforderlich.",
         "noDraft": "Kein Entwurf zum Veröffentlichen."
       }
+    },
+    "allListings": {
+      "title": "Alle Inserate",
+      "subtitle": "Durchsuchen und verwalten Sie alle Anzeigen der Plattform, auch ohne vorherige Meldung.",
+      "filtersLabel": "Filter für alle Inserate",
+      "searchLabel": "Inserat suchen",
+      "searchPlaceholder": "Nach Titel, Referenz, Ort oder Agentur suchen...",
+      "stateFilterLabel": "Nach Immobilienstatus filtern",
+      "agencyFilterLabel": "Nach Agentur filtern",
+      "reportsFilterLabel": "Nach Meldungsstatus filtern",
+      "allAgencies": "Alle Agenturen",
+      "resetFilters": "Zurücksetzen",
+      "loading": "Inserate werden geladen…",
+      "tableLabel": "Tabelle aller Inserate",
+      "untitled": "Inserat ohne Titel",
+      "noDate": "Unveröffentlicht",
+      "noReports": "Keine",
+      "columns": {
+        "listing": "Inserat",
+        "agency": "Agentur / Anbieter",
+        "state": "Status",
+        "date": "Datum",
+        "reports": "Meldungen",
+        "actions": "Aktionen"
+      },
+      "states": {
+        "tous": "Alle Status",
+        "publiee": "Veröffentlicht",
+        "brouillon": "Entwurf",
+        "sous_option": "Reserviert",
+        "vendu": "Verkauft",
+        "loue": "Vermietet",
+        "archive": "Archiviert",
+        "retiree": "Zurückgezogen"
+      },
+      "reportsFilter": {
+        "tous": "Gemeldet oder nicht",
+        "signalees": "Nur gemeldete",
+        "non_signalees": "Nur nicht gemeldete"
+      },
+      "actions": {
+        "delete": "Löschen",
+        "deleteAria": "Inserat „{{title}}“ löschen",
+        "edit": "Bearbeiten",
+        "editAria": "Inserat „{{title}}“ bearbeiten",
+        "openAria": "Inserat „{{title}}“ öffnen",
+        "backToList": "Zurück zu allen Inseraten",
+        "adminBarLabel": "Administratoraktionen für dieses Inserat"
+      },
+      "empty": {
+        "title": "Keine Inserate",
+        "description": "Derzeit sind keine Inserate auf der Plattform vorhanden.",
+        "searchTitle": "Keine Ergebnisse",
+        "searchDescription": "Kein Inserat entspricht Ihren Suchkriterien."
+      },
+      "deleteDialog": {
+        "title": "Inserat endgültig löschen?",
+        "description": "Sie sind dabei, das Inserat „{{title}}“ ({{ref}}) zu löschen.",
+        "permanentWarning": "Diese Löschung ist endgültig: Das Inserat wird sofort von der Plattform entfernt und der Anbieter wird benachrichtigt.",
+        "reasonLabel": "Löschgrund (optional)",
+        "reasonPlaceholder": "Grund für die administrative Entfernung angeben...",
+        "confirm": "Endgültig löschen",
+        "submitting": "Wird gelöscht…"
+      },
+      "notices": {
+        "deleted": "Das Inserat „{{title}}“ wurde gelöscht."
+      }
     }
   },
   "terms": {
@@ -4346,6 +4814,84 @@
       "title": "Über diese Schätzung",
       "description": "Unverbindliche Schätzung für eine bestehende Wohnimmobilie, die den Registrierungsgebühren unterliegt. Der Preis gilt als Bemessungsgrundlage vor Freibeträgen. Notarkosten, Mehrwertsteuer, Verwaltungskosten, Kreditkosten und zusätzliche Ermäßigungen sind nicht enthalten.",
       "notaryLink": "Rechner von Notaire.be ansehen"
+    }
+  },
+  "myFavorites": {
+    "eyebrow": "Kundenbereich",
+    "title": "Meine Favoriten",
+    "subtitle": "Hier finden Sie Ihre gespeicherten Immobilien.",
+    "savedCount": "{{count}} gespeicherte Immobilien",
+    "resultsCount": "{{count}} gespeicherte Immobilien",
+    "sort": {
+      "label": "Sortieren nach:",
+      "default": "Standard",
+      "priceAsc": "Preis aufsteigend",
+      "priceDesc": "Preis absteigend"
+    },
+    "view": {
+      "label": "Ansichtsmodus",
+      "grid": "Raster",
+      "list": "Liste"
+    },
+    "states": {
+      "loading": "Ihre Favoriten werden geladen...",
+      "error": "Ihre Favoriten konnten nicht geladen werden.",
+      "empty": "Sie haben keine Favoriten",
+      "emptyDescription": "Speichern Sie interessante Immobilien, um sie hier wiederzufinden."
+    },
+    "actions": {
+      "browse": "Immobilie suchen"
+    }
+  },
+  "subscriptionLock": {
+    "ariaLabel": "Funktion für das Premium-Abonnement reserviert",
+    "popoverLabel": "Erklärung zur gesperrten Funktion",
+    "explanation": "Diese Funktion erfordert ein Premium-Abonnement.",
+    "discoverPremium": "Premium entdecken",
+    "askManager": "Bitten Sie den Leiter Ihrer Agentur, das Premium-Abonnement zu aktivieren."
+  },
+  "richText": {
+    "editor": {
+      "toolbarLabel": "Formatierungsleiste",
+      "floatingToolbarLabel": "Schnellformatierung für die Auswahl",
+      "selectionHint": "Auswahl:",
+      "normal": "Normal",
+      "heading": "Überschrift",
+      "subheading": "Unterüberschrift",
+      "link": "Link",
+      "color": "Farbe",
+      "normalShortcut": "Normaler Text (Strg+Alt+0)",
+      "headingShortcut": "Überschrift (Strg+Alt+1)",
+      "subheadingShortcut": "Unterüberschrift (Strg+Alt+2)",
+      "linkShortcut": "Link einfügen (Strg+K)",
+      "colorPaletteLabel": "Barrierefreie Farbpalette",
+      "linkUrlLabel": "Link-Adresse",
+      "linkUrlPlaceholder": "https://beispiel.be oder YouTube-Link...",
+      "linkTextLabel": "Linktext (optional)",
+      "linkTextPlaceholder": "Anzeigetext (optional)",
+      "cancel": "Abbrechen",
+      "insertLink": "Einfügen",
+      "invalidLink": "Bitte geben Sie eine gültige http://- oder https://-Adresse ein.",
+      "helpHint": "Markieren Sie Text und wählen Sie den Stil. Links und YouTube-Videos zeigen automatisch eine Vorschau.",
+      "livePreview": "Live-Vorschau"
+    },
+    "preview": {
+      "videoTitle": "Eingebettetes YouTube-Video",
+      "videoThumbnailAlt": "Vorschaubild des YouTube-Videos",
+      "playVideo": "YouTube-Video abspielen",
+      "clickToPlay": "Zum Abspielen klicken"
+    },
+    "colors": {
+      "default": "Schwarz (Standard)",
+      "primary": "Violett",
+      "plum": "Pflaume",
+      "navy": "Marineblau",
+      "blue": "Blau",
+      "teal": "Petrol",
+      "green": "Waldgrün",
+      "amber": "Dunkelgelb",
+      "rust": "Terrakotta",
+      "crimson": "Dunkelrot"
     }
   }
 }

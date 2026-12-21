@@ -71,6 +71,7 @@
               <app-peb-badge
                 class="home-map__peb"
                 [rating]="property.peb"
+                [prefix]="property.region === 'flanders' ? 'EPC' : 'PEB'"
                 size="small"
               />
             }

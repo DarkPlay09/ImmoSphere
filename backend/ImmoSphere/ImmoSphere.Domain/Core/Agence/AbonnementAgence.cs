@@ -24,7 +24,8 @@ public sealed record AbonnementAgence(
     SouscriptionAgence? Souscription,
     int? LimiteAnnonces,
     CapacitesAgence Capacites,
-    FonctionnalitesAbonnement? Fonctionnalites = null)
+    FonctionnalitesAbonnement? Fonctionnalites = null,
+    int LimiteGratuite = RegleAbonnementAgence.LimiteGratuiteParDefaut)
 {
     public FonctionnalitesAbonnement FonctionnalitesEffectives =>
         Fonctionnalites ?? new FonctionnalitesAbonnement(LimiteAnnonces is null, false, true);

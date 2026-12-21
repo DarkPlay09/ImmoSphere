@@ -1,5 +1,6 @@
 using ImmoSphere.Api.Dtos.GestionAgence;
 using ImmoSphere.Domain.Core.Abonnement;
+using ImmoSphere.Domain.Core.Agence;
 
 namespace ImmoSphere.Api.Dtos.Abonnement;
 
@@ -17,6 +18,8 @@ public sealed class AbonnementPersonnelResponseDto
     public SouscriptionAgenceResponseDto? Subscription { get; init; }
 
     public int? ListingLimit { get; init; }
+
+    public int FreeListingLimit { get; init; } = RegleAbonnementAgence.LimiteGratuiteParDefaut;
 
     public int PublishedListingsCount { get; init; }
 
@@ -39,6 +42,7 @@ public static class AbonnementPersonnelDtoMapper
     {
         Subscription = AbonnementAgenceDtoMapper.ToDto(abonnement.Souscription),
         ListingLimit = abonnement.LimiteAnnonces,
+        FreeListingLimit = abonnement.LimiteGratuite,
         PublishedListingsCount = abonnement.AnnoncesPubliees,
         AgentsCount = 0,
         Features = AbonnementAgenceDtoMapper.ToDto(abonnement.Fonctionnalites),

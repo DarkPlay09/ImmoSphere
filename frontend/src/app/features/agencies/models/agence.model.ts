@@ -45,13 +45,17 @@ export interface Agence {
   bce?: string;
   /** AgenceEntity.AnneeFondation : facultative, omise par l'API si elle n'est pas renseignée. */
   foundedYear?: number;
-  /** Absent de AgenceEntity : numéro d'agrément IPI (« Agréée IPI N° 508.914 »). */
+  /** Forme juridique (SRL, SA, etc.). */
+  legalForm?: string;
+  /** Numéro d'agrément IPI (« Agréée IPI N° 508.914 »). */
   ipiNumber?: string;
   /** Absent de AgenceEntity : badge « Membre Federia ». */
   federiaMember?: boolean;
 
-  /** Absent de AgenceEntity : horaires d'ouverture (bloc coordonnées du profil). */
+  /** Absent de AgenceEntity : horaires structurés (bloc coordonnées du profil). */
   openingHours?: AgenceOpeningHours[];
+  /** Horaires déclarés dans l'espace de gestion (texte libre). */
+  openingHoursText?: string;
 
   /** Absent de AgenceEntity : tags de la carte et de l'en-tête (« Vente », « Location »…). */
   tags: string[];
@@ -80,6 +84,10 @@ export interface Agence {
   propertyCount?: number;
   /** Six derniers biens vendus récemment par l'agence (sans prix ni adresse exacte). */
   recentSoldProperties?: AgenceSoldProperty[];
+  /** Six derniers biens publiés à vendre ou à louer par l'agence. */
+  availableProperties?: AgenceAvailableProperty[];
+  /** Membres actifs de l'agence visibles publiquement (nom, photo et téléphone professionnel uniquement). */
+  team?: AgenceTeamMember[];
 }
 
 /** Aperçu public d'un bien vendu par une agence : photo, titre, type et commune uniquement. */
@@ -89,6 +97,28 @@ export interface AgenceSoldProperty {
   imageUrl?: string;
   propertyType: string;
   city: string;
+}
+
+/** Aperçu public d'un bien actuellement proposé (à vendre ou à louer) par une agence. */
+export interface AgenceAvailableProperty {
+  id: number;
+  title: string;
+  imageUrl?: string;
+  price?: number;
+  propertyType: string;
+  transactionType: 'sale' | 'rent';
+  city: string;
+  postalCode?: string;
+}
+
+/** Membre actif d'une agence affiché sur la page publique (sans e-mail ni profil public). */
+export interface AgenceTeamMember {
+  id: number;
+  firstName: string;
+  lastName: string;
+  photoUrl?: string;
+  phone?: string;
+  isManager?: boolean;
 }
 
 /** Clés alignées sur `footer.regions` des traductions. */
@@ -106,8 +136,8 @@ export interface AgenceSpecifications {
 }
 
 export interface AgenceLanguage {
-  /** Libellé traduit via `navbar.languages.<code>`. */
-  code: 'fr' | 'nl' | 'de' | 'en';
+  /** Libellé traduit via `agences.detail.languages.<code>`. */
+  code: 'fr' | 'nl' | 'de' | 'en' | 'es' | 'it';
   /** Affiche la mention « maternelle ». */
   native?: boolean;
 }

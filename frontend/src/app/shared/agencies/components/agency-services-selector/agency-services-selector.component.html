@@ -1,0 +1,64 @@
+<fieldset class="agency-services">
+  <div class="agency-services__header">
+    <legend class="agency-services__legend">{{ legendKey() | translate }}</legend>
+    <span
+      class="agency-services__counter"
+      [class.agency-services__counter--limit]="isAtLimit()"
+      aria-live="polite"
+    >
+      {{ selectedCount() }} / {{ maxCount() }}
+    </span>
+  </div>
+
+  <p class="agency-services__hint">
+    {{ 'agencyManagement.information.presentation.servicesHint' | translate: { max: maxCount() } }}
+  </p>
+
+  @if (limitWarningVisible() || isAtLimit()) {
+    <p class="agency-services__limit-notice" role="status" aria-live="polite">
+      <span class="material-symbols-outlined" aria-hidden="true">info</span>
+      <span>
+        {{
+          'agencyManagement.information.presentation.servicesLimitReached'
+            | translate: { max: maxCount() }
+        }}
+      </span>
+    </p>
+  }
+
+  <div class="agency-services__grid">
+    @for (service of options(); track service.code) {
+      @let selected = isSelected(service.code);
+      @let blocked = isOptionBlocked(service.code);
+      <button
+        type="button"
+        class="agency-services__card"
+        [class.agency-services__card--selected]="selected"
+        [class.agency-services__card--blocked]="blocked"
+        [attr.aria-pressed]="selected"
+        [attr.aria-disabled]="blocked || isDisabled() ? 'true' : null"
+        [disabled]="isDisabled()"
+        (click)="toggle(service.code)"
+      >
+        <span class="agency-services__icon" aria-hidden="true">
+          @if (service.icon) {
+            <img [src]="service.icon" alt="" width="18" height="18" />
+          } @else {
+            <span class="material-symbols-outlined">{{ service.materialIcon || 'check_circle' }}</span>
+          }
+        </span>
+
+        <span class="agency-services__text">
+          <strong>{{ 'agencyManagement.services.' + service.code + '.title' | translate }}</strong>
+          <span>{{ 'agencyManagement.services.' + service.code + '.description' | translate }}</span>
+        </span>
+
+        <span class="agency-services__state" aria-hidden="true">
+          <span class="material-symbols-outlined">
+            {{ selected ? 'check_circle' : 'add_circle_outline' }}
+          </span>
+        </span>
+      </button>
+    }
+  </div>
+</fieldset>

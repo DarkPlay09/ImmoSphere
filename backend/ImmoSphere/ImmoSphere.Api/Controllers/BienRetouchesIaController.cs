@@ -1,5 +1,8 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Net;
+using System.Security.Cryptography;
+using Microsoft.AspNetCore.DataProtection;
+using ImmoSphere.Domain.Services;
 using System.Text.Json;
 using ImmoSphere.Api.Dtos.Biens;
 using ImmoSphere.Api.Errors;
@@ -24,6 +27,47 @@ public sealed class BienRetouchesIaController(
 {
     private const string SuiviRoute = "SuiviRetouchePhotoIa";
     private const string ApercuRoute = "ApercuRetouchePhotoIa";
+
+    // La preuve lie la variante au compte et aux octets générés, sans créer de brouillon.
+    private static IDataProtector Proof(IDataProtectionProvider provider, string identity, byte[] content) =>
+        provider.CreateProtector("RetoucheLocale.v1", identity, Convert.ToHexString(SHA256.HashData(content)));
+
+    [HttpPost("~/api/biens/retouches-ia/locales")]
+    [EnableRateLimiting("retouches-ia")]
+    [RequestSizeLimit(11 * 1024 * 1024)]
+    public Task<IActionResult> GenerateLocalAsync([FromForm] IFormFile fichier,
+        [FromForm] LancerRetouchePhotoIaRequest request, [FromServices] IDataProtectionProvider provider,
+        CancellationToken cancellationToken) => RunAsync(async identity =>
+    {
+        if (fichier.Length is <= 0 or > 10 * 1024 * 1024) return BadRequest();
+        using var buffer = new MemoryStream();
+        await fichier.CopyToAsync(buffer, cancellationToken);
+        var content = buffer.ToArray();
+        if (ImageRaster.DetecterExtension(content, fichier.ContentType) is null) return BadRequest();
+        var preview = await service.GenerateLocalAsync(content, fichier.ContentType,
+            ConstructeurPromptRetoucheIa.Construire(request), cancellationToken);
+        var proof = Proof(provider, identity, preview.Content).Protect(Guid.NewGuid().ToString());
+        return Ok(new { proof, preview.Content, preview.ContentType });
+    }, cancellationToken);
+
+    [HttpPost("accepter-locale")]
+    [RequestSizeLimit(11 * 1024 * 1024)]
+    public Task<IActionResult> AcceptLocalAsync(int bienId, int photoId, [FromForm] IFormFile fichier,
+        [FromForm] string proof, [FromServices] IDataProtectionProvider provider,
+        CancellationToken cancellationToken) => RunAsync(async identity =>
+    {
+        if (fichier.Length is <= 0 or > 10 * 1024 * 1024 || proof.Length > 512) return BadRequest();
+        using var buffer = new MemoryStream();
+        await fichier.CopyToAsync(buffer, cancellationToken);
+        var content = buffer.ToArray();
+        Guid id;
+        try { id = Guid.Parse(Proof(provider, identity, content).Unprotect(proof)); }
+        catch (CryptographicException) { return BadRequest(); }
+        var photo = await service.AcceptLocalAsync(identity, bienId, photoId, id,
+            new CloudinaryPreview(content, fichier.ContentType), cancellationToken);
+        return Ok(new PhotoBrouillonResponseDto(
+            photo.Id, photo.Chemin, photo.Ordre, photo.TexteAlternatif, photo.EstRetoucheeParIa));
+    }, cancellationToken);
 
     [HttpPost]
     [EnableRateLimiting("retouches-ia")]

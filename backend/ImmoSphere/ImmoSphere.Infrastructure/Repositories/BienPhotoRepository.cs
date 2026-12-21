@@ -22,7 +22,8 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         CancellationToken cancellationToken)
     {
         return OwnedImages(identityUserId, bienId)
-            .Where(i => i.Id == photoId && i.Bien!.StatutPublication == StatutAnnonce.Brouillon)
+            .Where(i => i.Id == photoId && (i.Bien!.StatutPublication == StatutAnnonce.Brouillon
+                || i.Bien.StatutPublication == StatutAnnonce.Publiee))
             .Select(i => i.Chemin)
             .SingleOrDefaultAsync(cancellationToken);
     }
@@ -60,7 +61,7 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         CancellationToken cancellationToken,
         bool estRetoucheeParIa)
     {
-        bool exists = await OwnedEditableListings(identityUserId)
+        bool exists = await DroitsBienQuery.BiensModifiables(_context, identityUserId)
             .AnyAsync(b => b.Id == bienId, cancellationToken);
         if (!exists)
         {
@@ -138,6 +139,25 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         return true;
     }
 
+    public async Task<bool> RenameAsync(
+        string identityUserId,
+        int bienId,
+        int photoId,
+        string alternativeText,
+        CancellationToken cancellationToken)
+    {
+        ImageEntity? image = await OwnedImages(identityUserId, bienId)
+            .SingleOrDefaultAsync(item => item.Id == photoId, cancellationToken);
+        if (image is null)
+        {
+            return false;
+        }
+
+        image.TexteAlternatif = alternativeText;
+        await _context.SaveChangesAsync(cancellationToken);
+        return true;
+    }
+
     public async Task<bool> SetMainAsync(
         string identityUserId,
         int bienId,
@@ -171,10 +191,10 @@ public sealed class BienPhotoRepository : IBienPhotoRepository
         string identityUserId,
         int bienId)
     {
-        var biensGerables = DroitsBienQuery.BiensGerables(_context, identityUserId).Select(b => b.Id);
+        var biensModifiables = DroitsBienQuery.BiensModifiables(_context, identityUserId).Select(b => b.Id);
         return _context.Images.Where(i =>
             i.BienId == bienId
-            && biensGerables.Contains(bienId));
+            && biensModifiables.Contains(bienId));
     }
 
     private async Task NormalizeOrderAsync(

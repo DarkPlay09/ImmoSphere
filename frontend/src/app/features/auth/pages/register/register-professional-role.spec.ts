@@ -40,7 +40,7 @@ describe('RegisterComponent - type professionnel', () => {
     expect(component.form.valid).toBe(true);
   });
 
-  it('exige une profession si Professionnel est sélectionné', () => {
+  it('exige une profession et les champs professionnels obligatoires si Professionnel / Agent est sélectionné', () => {
     fillValidForm();
     component.setAccountType('professionnel');
 
@@ -48,16 +48,32 @@ describe('RegisterComponent - type professionnel', () => {
     expect(component.form.valid).toBe(false);
 
     component.form.controls.professionalRole.setValue('agent');
+    expect(component.form.valid).toBe(false);
+
+    component.form.patchValue({
+      agentPhoneNumber: '+32 470 11 22 33',
+      agentApprovalNumber: 'IPI 501234',
+    });
     expect(component.form.valid).toBe(true);
   });
 
-  it('ne transmet pas de BCE pour un agent', () => {
+  it('transmet les champs professionnels obligatoires pour un agent', () => {
     fillValidForm();
     component.setAccountType('professionnel');
     component.form.controls.professionalRole.setValue('agent');
+    component.form.patchValue({
+      agentPhoneNumber: '+32 470 11 22 33',
+      agentApprovalNumber: 'IPI 501234',
+    });
     component.submit();
-    expect(postRegisterForm).toHaveBeenCalledWith(expect.objectContaining({ accountType: 'agent' }));
     expect(postRegisterForm.mock.calls[0][0]).not.toHaveProperty('bceNumber');
+    expect(postRegisterForm).toHaveBeenCalledWith(
+      expect.objectContaining({
+        accountType: 'agent',
+        phoneNumber: '+32 470 11 22 33',
+        approvalNumber: 'IPI 501234',
+      }),
+    );
   });
 
   it('exige un BCE pour un notaire et transmet le numéro', () => {

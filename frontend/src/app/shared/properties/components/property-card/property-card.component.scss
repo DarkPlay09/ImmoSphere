@@ -14,6 +14,8 @@
   $text: #1b1b20;
   $text-secondary: #4f434c;
 
+  position: relative;
+
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -32,6 +34,18 @@
 
   &:hover {
     box-shadow: 0 8px 24px rgba(42, 19, 42, 0.13);
+  }
+
+  &__link {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: -3px;
+    }
   }
 
   // IMAGE
@@ -86,11 +100,17 @@
     position: absolute;
     top: 8px;
     right: 8px;
-    z-index: 2;
+    z-index: 4;
 
     display: flex;
     align-items: center;
     gap: 8px;
+
+    pointer-events: none;
+
+    app-property-favorite-button {
+      pointer-events: auto;
+    }
   }
 
   // CONTENU

@@ -33,9 +33,11 @@ export interface BienDetailResponseDto {
   autoriseVisites?: boolean;
 
   peb: string;
+  documentPeb?: string | null;
 
   images: readonly ImageBienResponseDto[];
   vues360: readonly Vue360ResponseDto[];
+  documentsAdditionnels?: readonly DocumentAdditionnelBienResponseDto[];
   couvertureInternet?: readonly CouvertureInternetBienResponseDto[];
   caracteristiques: CaracteristiquesBienResponseDto;
   equipements: EquipementsBienResponseDto;
@@ -64,6 +66,15 @@ export interface ImageBienResponseDto {
   estRetoucheeParIa?: boolean;
 }
 
+export interface DocumentAdditionnelBienResponseDto {
+  id: number;
+  nom: string;
+  chemin: string;
+  typeMime: string;
+  tailleOctets: number;
+  ordre: number;
+}
+
 export interface CaracteristiquesBienResponseDto {
   anneeConstruction: number;
   surfaceHabitable: number;
@@ -77,7 +88,7 @@ export interface CaracteristiquesBienResponseDto {
   nombreSallesDeBain: number;
   nombreToilettes: number;
 
-  consommationEnergie: number;
+  consommationEnergie: number | null;
   numeroPeb: string;
 
   etat: string;

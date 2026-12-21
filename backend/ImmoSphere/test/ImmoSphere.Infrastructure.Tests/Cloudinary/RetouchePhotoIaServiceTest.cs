@@ -22,7 +22,9 @@ public sealed class RetouchePhotoIaServiceTest
     private static readonly byte[] Apercu = [137, 80, 78, 71, 13, 10, 26, 10, 42];
 
     [TestMethod]
-    public async Task SeulLeProprietairePeutConsulterEtAccepterUneSeuleVariante()
+    [DataRow(StatutAnnonce.Brouillon)]
+    [DataRow(StatutAnnonce.Publiee)]
+    public async Task SeulLeProprietairePeutConsulterEtAccepterUneSeuleVariante(StatutAnnonce statut)
     {
         string? connexion = Environment.GetEnvironmentVariable("IMMOSPHERE_TEST_POSTGRES");
         if (string.IsNullOrWhiteSpace(connexion))
@@ -60,9 +62,22 @@ public sealed class RetouchePhotoIaServiceTest
         try
         {
             await db.Database.MigrateAsync();
-            var source = new ImageEntity { Chemin = "/uploads/source.png", TexteAlternatif = "Séjour" };
+            var avant = new ImageEntity
+            {
+                Chemin = "/uploads/avant.png", TexteAlternatif = "Façade", Ordre = 0
+            };
+            var source = new ImageEntity
+            {
+                Chemin = "/uploads/source.png", TexteAlternatif = "Séjour", Ordre = 1
+            };
+            var apres = new ImageEntity
+            {
+                Chemin = "/uploads/apres.png", TexteAlternatif = "Cuisine", Ordre = 2
+            };
             var bien = new BienEntity
             {
+                StatutPublication = statut,
+                DatePublication = statut == StatutAnnonce.Publiee ? DateTime.UtcNow : null,
                 TypeBien = new TypeBienEntity { Libelle = "Maison" },
                 TypeTransaction = new TypeTransactionEntity { Libelle = "Vente" },
                 Annonceur = new UtilisateurEntity
@@ -70,7 +85,7 @@ public sealed class RetouchePhotoIaServiceTest
                     IdentityUserId = "owner",
                     IdentityUser = new ApplicationUser { Id = "owner" }
                 },
-                Images = [source]
+                Images = [avant, source, apres]
             };
             db.Biens.Add(bien);
             await db.SaveChangesAsync();
@@ -97,8 +112,17 @@ public sealed class RetouchePhotoIaServiceTest
             PhotoBrouillon[] resultats = await Task.WhenAll(AcceptInNewScopeAsync(), AcceptInNewScopeAsync());
             Assert.AreEqual(resultats[0].Id, resultats[1].Id);
             Assert.IsTrue(resultats[0].EstRetoucheeParIa);
-            Assert.AreEqual(2, await db.Images.CountAsync(i => i.BienId == bien.Id));
+            Assert.AreEqual(2, resultats[0].Ordre);
+            Assert.AreEqual(4, await db.Images.CountAsync(i => i.BienId == bien.Id));
             Assert.IsTrue(await db.Images.AnyAsync(i => i.Id == source.Id && !i.EstRetoucheeParIa));
+            int[] photosOrdonnees = await db.Images.AsNoTracking()
+                .Where(i => i.BienId == bien.Id)
+                .OrderBy(i => i.Ordre)
+                .Select(i => i.Id)
+                .ToArrayAsync();
+            CollectionAssert.AreEqual(
+                new[] { avant.Id, source.Id, resultats[0].Id, apres.Id },
+                photosOrdonnees);
             Assert.AreEqual(1, storage.Variantes.Count);
             CollectionAssert.AreEqual(preview.Content, storage.Variantes[resultats[0].Chemin]);
         }

@@ -1,4 +1,52 @@
 {
+  "agencyRequest": {
+    "title": "Een agentschap aanvragen",
+    "intro": "Alle velden zijn verplicht. We sturen de ontvangstbevestiging naar",
+    "agency": "Vastgoedkantoor",
+    "name": "Naam van het kantoor",
+    "bce": "Ondernemingsnummer (KBO)",
+    "email": "E-mailadres van het kantoor",
+    "phone": "Telefoonnummer van het kantoor",
+    "address": "Maatschappelijke zetel",
+    "street": "Straat",
+    "number": "Huisnummer en bus",
+    "postalCode": "Postcode",
+    "city": "Gemeente",
+    "proofs": "Bewijsstukken",
+    "hint": "Voeg een bewijs van de activiteit toe, bijvoorbeeld een KBO-uittreksel. 1 tot 3 bestanden in PDF, JPG of PNG, maximaal 5 MB per bestand.",
+    "add": "Bewijs toevoegen",
+    "remove": "Verwijderen",
+    "replace": "Vervangen",
+    "accept": "Ik ga akkoord met de",
+    "terms": "gebruiksvoorwaarden",
+    "submit": "Aanvraag indienen",
+    "cancel": "Annuleren",
+    "leave": "Formulier verlaten? Je gegevens en bijlagen gaan verloren.",
+    "required": "Dit veld is verplicht.",
+    "long": "De invoer is te lang.",
+    "invalidbce": "Controleer de 10 cijfers van het KBO-nummer.",
+    "invalidphone": "Vul 8 tot 15 cijfers in.",
+    "invalidemail": "Vul een geldig e-mailadres in.",
+    "invalidpostalCode": "Vul een Belgische postcode van 4 cijfers in.",
+    "invalidFile": "Bestand geweigerd. Maximaal 3 geldige PDF-, JPG- of PNG-bestanden van elk 5 MB.",
+    "missing": "Voeg minstens één bewijs toe.",
+    "check": "Controleer",
+    "duplicate": "Dit nummer hoort al bij een kantoor of een lopende aanvraag. Neem contact op met de helpdesk.",
+    "restricted": "Alleen vastgoedmakelaars kunnen een kantoor aanvragen.",
+    "failed": "Er is een fout opgetreden. Probeer opnieuw.",
+    "retry": "Opnieuw proberen",
+    "member": "Je bent al verbonden aan",
+    "pending": "In afwachting van beoordeling",
+    "success": "Aanvraag ontvangen",
+    "mailFailed": "De bevestiging kon niet worden verzonden. Bewaar je referentie.",
+    "sent": "Bevestiging verzonden naar",
+    "back": "Terug naar profiel",
+    "loading": "Profiel controleren…",
+    "invalidname": "Dit veld is verplicht.",
+    "invalidstreet": "Dit veld is verplicht.",
+    "invalidcity": "Dit veld is verplicht.",
+    "invalidnumber": "Dit veld is verplicht."
+  },
   "navbar": {
     "account": "Mijn account",
     "mySpace": "Mijn omgeving",
@@ -27,9 +75,27 @@
     "loggingOut": "Bezig met uitloggen...",
     "logoutError": "Uitloggen mislukt. Probeer opnieuw.",
     "openMenu": "Navigatiemenu openen",
-    "closeMenu": "Navigatiemenu sluiten"
+    "closeMenu": "Navigatiemenu sluiten",
+    "userMenu": {
+      "openLabel": "Gebruikersmenu openen",
+      "menuLabel": "Gebruikersmenu",
+      "profile": "Mijn profiel",
+      "personalSpace": "Mijn persoonlijke ruimte",
+      "professionalSpace": "Mijn professionele ruimte",
+      "currentSpace": "Actief"
+    }
   },
   "publishProperty": {
+    "exit": {
+      "title": "Publicatie verlaten?",
+      "description": "Als je vertrekt zonder op te slaan, gaan je lokale wijzigingen verloren.",
+      "stay": "Blijven",
+      "discard": "Verlaten zonder opslaan",
+      "save": "Opslaan en verlaten",
+      "titleLabel": "Titel van het concept",
+      "titlePlaceholder": "Geef je advertentie een titel",
+      "error": "Opslaan is mislukt. Controleer je gegevens of probeer opnieuw."
+    },
     "photoEditor": {
       "title": "ImmoSphere Studio",
       "comparison": "Vergelijken voor het opslaan",
@@ -85,11 +151,7 @@
         "contemporain": "Hedendaags"
       },
       "lockedLabel": "AI-fotobewerking is voorbehouden aan het Premium-abonnement",
-      "premiumRequired": "Een actief Premium-abonnement is vereist om AI-fotobewerking te gebruiken.",
-      "premiumLockedTitle": "Functie voorbehouden aan Premium",
-      "premiumLockedManager": "Schakel over naar de Premium-formule (€ 10 / maand) om foto’s met AI te bewerken en onbeperkt advertenties te publiceren.",
-      "premiumLockedAgent": "AI-fotobewerking is voorbehouden aan makelaarskantoren met een Premium-abonnement. Neem contact op met de beheerder van uw kantoor.",
-      "premiumLockedOwner": "Schakel over naar de Premium-formule (€ 10 / maand) om uw foto’s met AI te bewerken en onbeperkt advertenties te publiceren."
+      "premiumRequired": "Een actief Premium-abonnement is vereist om AI-fotobewerking te gebruiken."
     },
     "progress": {
       "label": "Publicatiestappen",
@@ -162,11 +224,13 @@
     "actions": {
       "cancel": "Annuleren",
       "save": "Concept opslaan",
+      "savePublished": "Opslaan",
       "saving": "Opslaan...",
       "continue": "Verder naar locatie",
       "retry": "Opnieuw proberen"
     },
     "states": {
+      "changesSaved": "Alle wijzigingen zijn opgeslagen.",
       "loading": "Vastgoedtypes laden...",
       "loadError": "De beschikbare keuzes konden niet worden geladen.",
       "saved": "Uw concept is opgeslagen.",
@@ -176,10 +240,11 @@
       "addressConfirmation": {
         "enregistree": "Geverifieerd adres opgeslagen",
         "saveError": "Het concept is opgeslagen. Het geverifieerde adres kon niet worden opgeslagen. Probeer het opnieuw.",
-        "verify": "Adres verifiëren",
+        "showSuggestions": "Voorgestelde adressen bekijken",
+        "boxNumber": "Bus {{number}}",
         "verification": "Adres wordt geverifieerd…",
         "confirmee": "Adres geverifieerd",
-        "ambigue": "Meerdere adressen komen overeen. Kies het juiste adres.",
+        "ambigue": "Meerdere adressen komen overeen met uw invoer.",
         "choices": "Overeenkomende adressen",
         "introuvable": "Adres niet gevonden. Controleer de straat, het huisnummer en de postcode.",
         "coordonneesIndisponibles": "De coördinaten van dit adres zijn niet beschikbaar. Controleer de gegevens of probeer het later opnieuw.",
@@ -294,16 +359,36 @@
       "peb": {
         "title": "Energieprestatie (EPC)",
         "subtitle": "Officieel EPC-certificaat van een erkende deskundige",
-        "region": "Waals Gewest",
+        "regions": {
+          "wallonia": "Waals Gewest",
+          "brussels": "Brussels Hoofdstedelijk Gewest",
+          "flanders": "Vlaams Gewest"
+        },
+        "addressRequired": "Vul eerst het adres van het pand in om de toepasselijke energieschaal te tonen.",
         "class": "Officiële energieklasse",
-        "selected": "Geselecteerd label",
+        "selected": "Automatisch berekend label",
         "consumption": "Primair energieverbruik",
         "number": "Uniek EPC-certificaatnummer",
         "file": "Certificaat toevoegen",
         "filePlaceholder": "Selecteer een PDF-certificaat",
         "fileHint": "PDF-bestand van maximaal 10 MB",
-        "legalTitle": "Wettelijke herinnering:",
-        "legalText": "Vul de gegevens van uw energiecertificaat in. De energie-index en unieke code zijn vereist bij publicatie."
+        "legalTitle": "Publicatie:",
+        "legalText": "Als u het energieverbruik, een certificaatnummer of een EPC-bestand opgeeft, selecteer dan ook het verwarmingstype om de advertentie te publiceren."
+      },
+      "documents": {
+        "title": "Aanvullende documenten",
+        "subtitle": "Voeg plannen, certificaten of andere nuttige documenten aan uw advertentie toe.",
+        "add": "PDF-documenten selecteren",
+        "uploading": "Documenten worden toegevoegd...",
+        "hint": "Maximaal 20 PDF-bestanden van elk maximaal 10 MB",
+        "delete": "{{name}} verwijderen",
+        "errors": {
+          "limit": "U kunt maximaal 20 aanvullende documenten toevoegen.",
+          "format": "Aanvullende documenten moeten PDF-bestanden zijn.",
+          "size": "Elk aanvullend document mag maximaal 10 MB groot zijn.",
+          "upload": "Deze documenten konden niet worden toegevoegd. Probeer opnieuw.",
+          "delete": "Dit document kon niet worden verwijderd. Probeer opnieuw."
+        }
       },
       "actions": {
         "back": "Terug naar locatie",
@@ -313,6 +398,7 @@
         "positiveSurface": "Vul een oppervlakte groter dan nul in.",
         "year": "Vul een geldig bouwjaar in.",
         "consumption": "Vul een geldig energieverbruik in.",
+        "heatingRequired": "Het verwarmingstype is verplicht wanneer een energiecertificaat is ingevuld.",
         "pebFormat": "Het EPC-certificaat moet een PDF-bestand zijn.",
         "pebSize": "Het EPC-certificaat mag niet groter zijn dan 10 MB.",
         "negativeSurface": "De oppervlakte kan niet negatief zijn.",
@@ -336,12 +422,12 @@
       "optional": "Optioneel",
       "information": {
         "title": "Presentatiegegevens",
-        "adTitle": "Titel van de advertentie *",
+        "adTitle": "Titel van de advertentie",
         "adTitlePlaceholder": "Bijv. Lichte gezinswoning met tuin in Luik",
         "adTitleHint": "Kies een duidelijke titel die de belangrijkste troeven van het pand weergeeft."
       },
       "description": {
-        "title": "Beschrijving van het pand *",
+        "title": "Beschrijving van het pand",
         "placeholder": "Beschrijf de ruimtes, uitrusting en bijzonderheden...",
         "tipTitle": "Schrijftip:",
         "tip": "Beschrijf de ruimtes, uitrusting en bijzonderheden van uw pand (oriëntatie, recente renovaties, bergruimte)."
@@ -358,11 +444,13 @@
         "main": "Hoofdfoto",
         "setMain": "Instellen als hoofdfoto",
         "photo": "Foto van het pand",
+        "rename": "Foto hernoemen",
         "delete": "Foto verwijderen"
       },
       "tour": {
         "title": "Virtuele rondleiding 360°",
         "exclusive": "Exclusief bij ImmoSphere",
+        "exclusiveTooltip": "Deze gratis functie is rechtstreeks in ImmoSphere geïntegreerd: er is geen externe website of extra link nodig.",
         "subtitle": "Laat bezoekers uw pand op afstand ontdekken via interactieve panoramabeelden, kamer per kamer.",
         "interactive": "Interactief 360°",
         "benefitExplore": "Kamers in meeslepende 360° verkennen",
@@ -379,7 +467,7 @@
       },
       "errors": {
         "required": "Dit veld is verplicht.",
-        "description": "De beschrijving moet minstens 20 tekens bevatten.",
+        "description": "De beschrijving mag maximaal 5.000 tekens bevatten.",
         "photoLimit": "U kunt maximaal 20 foto's zonder AI toevoegen.",
         "photoFormat": "Foto's moeten JPG-, PNG- of WebP-bestanden zijn.",
         "photoSize": "Elke foto mag maximaal 10 MB groot zijn.",
@@ -401,7 +489,7 @@
       "required": "Verplicht",
       "price": {
         "title": "Prijs van het pand",
-        "label": "Vraagprijs *",
+        "label": "Vraagprijs",
         "hint": "Vul het nettobedrag voor de verkoper in, zonder notariskosten.",
         "error": "Vul een prijs groter dan nul in."
       },
@@ -412,7 +500,7 @@
         "email": "E-mailadres",
         "phone": "Telefoonnummer",
         "phonePlaceholder": "+32 470 12 34 56",
-        "phoneRequired": "Een telefoonnummer is verplicht om te publiceren.",
+        "contactRequired": "Vul een e-mailadres of telefoonnummer in om te publiceren.",
         "phoneInvalid": "Vul een geldig telefoonnummer in.",
         "notProvided": "Niet ingevuld",
         "notice": "Uw telefoonnummer wordt nooit openbaar getoond. Aanvragen lopen via het platform."
@@ -425,7 +513,7 @@
           "typeBien": "Type pand",
           "typeTransaction": "Type transactie",
           "titre": "Titel van de advertentie",
-          "description": "Beschrijving van het pand",
+          "description": "Beschrijving van het pand (minimaal 20 tekens)",
           "adresse": {
             "rue": "Straat",
             "numero": "Huisnummer",
@@ -434,9 +522,11 @@
           },
           "prix": "Vraagprijs",
           "surface": "Woon- of terreinoppervlakte",
+          "typeChauffage": "Verwarmingstype (verplicht wanneer een energiecertificaat is ingevuld)",
           "contact": {
             "email": "Contact-e-mail",
-            "telephone": "Telefoonnummer contactpersoon"
+            "telephone": "Telefoonnummer contactpersoon",
+            "moyen": "E-mailadres of telefoonnummer van de contactpersoon"
           },
           "photos": "Minstens één foto"
         }
@@ -533,6 +623,9 @@
     },
     "register": {
       "bceNumber": "KBO-nummer",
+      "phoneNumber": "Professioneel telefoonnummer",
+      "enterpriseNumber": "Ondernemingsnummer",
+      "approvalNumber": "Erkenningsnummer",
       "title": "Maak uw account aan",
       "subtitle": "Word lid van ImmoSphere en beheer uw vastgoedtraject in enkele klikken.",
       "accountType": "U bent…",
@@ -634,7 +727,15 @@
         "password": "Het wachtwoord voldoet niet aan alle vereisten.",
         "mismatch": "Wachtwoorden komen niet overeen.",
         "conditions": "U moet de voorwaarden accepteren om door te gaan.",
-        "server": "Er is een fout opgetreden tijdens het registreren. Probeer het nog eens."
+        "server": "Er is een fout opgetreden tijdens het registreren. Probeer het nog eens.",
+        "AGENT_GIVEN_NAME_REQUIRED": "Voornaam is verplicht.",
+        "AGENT_NAME_REQUIRED": "Achternaam is verplicht.",
+        "AGENT_EMAIL_REQUIRED": "E-mailadres is verplicht.",
+        "AGENT_EMAIL_INVALID": "Voer een geldig e-mailadres in.",
+        "AGENT_PHONE_REQUIRED": "Telefoonnummer is verplicht.",
+        "AGENT_PHONE_INVALID": "Voer een geldig telefoonnummer in.",
+        "AGENT_ENTERPRISE_NUMBER_REQUIRED": "Ondernemingsnummer is verplicht.",
+        "AGENT_APPROVAL_NUMBER_REQUIRED": "Erkenningsnummer is verplicht."
       },
       "verifyEmail": {
         "eyebrow": "Laatste stap",
@@ -728,6 +829,7 @@
       "federia": "Lid van Federia",
       "bce": "KBO: {{bce}}",
       "foundedIn": "Opgericht in {{year}}",
+      "email": "Professioneel e-mailadres",
       "country": "België",
       "contactAgency": "Kantoor contacteren",
       "address": "Hoofdkantoor & onthaal",
@@ -744,11 +846,11 @@
       "websiteAria": "{{site}} (opent in een nieuw tabblad)",
       "aboutEyebrow": "Voorstelling van het kantoor",
       "aboutTitle": "Over {{name}}",
-      "specsTitle": "Specificaties van het kantoor",
+      "specsTitle": "Diensten van het kantoor",
       "specs": {
-        "zone": "Belangrijkste werkgebied",
-        "propertyTypes": "Beheerde vastgoedtypes",
-        "transactionPoles": "Transactiedomeinen",
+        "zone": "Werkgebied",
+        "propertyTypes": "Vastgoedtypes",
+        "transactionPoles": "Aangeboden transactietypes",
         "languages": "Gesproken talen"
       },
       "nativeLanguage": "{{language}} (moedertaal)",
@@ -770,7 +872,71 @@
         "title": "Kantoor niet gevonden",
         "text": "Dit kantoor bestaat niet of staat niet meer op ImmoSphere.",
         "back": "Terug naar de lijst met kantoren"
-      }
+      },
+      "servicesLabel": "Diensten bij het pand",
+      "propertyTypeValues": {
+        "APPARTEMENTS": "Appartementen",
+        "MAISONS_DE_MAITRE": "Herenhuizen",
+        "IMMEUBLES_DE_RAPPORT": "Opbrengsteigendommen",
+        "PROJETS_NEUFS": "Nieuwbouwprojecten",
+        "PARKINGS": "Parkings en garages",
+        "COMMERCES": "Handelspanden"
+      },
+      "serviceValues": {
+        "VENTE": "Verkoop",
+        "LOCATION": "Verhuur",
+        "ESTIMATION": "Schatting",
+        "VISITES_VIRTUELLES": "360°-virtuele rondleidingen",
+        "ACCOMPAGNEMENT_NOTARIAL": "Notariële begeleiding",
+        "GESTION_LOCATIVE": "Verhuurbeheer",
+        "SYNDIC": "Syndicus",
+        "COURTAGE_CREDIT": "Kredietbemiddeling",
+        "HOME_STAGING": "Home staging",
+        "PHOTOS_PRO": "Professionele fotografie",
+        "CERTIFICAT_PEB": "EPC-energiecertificaat",
+        "CONSEIL_INVESTISSEMENT": "Investeringsadvies",
+        "VIAGER": "Verkoop op lijfrente",
+        "ETAT_DES_LIEUX": "Plaatsbeschrijving",
+        "PROMOTION_NEUVE": "Nieuwbouwprojecten"
+      },
+      "languages": {
+        "fr": "Frans",
+        "nl": "Nederlands",
+        "de": "Duits",
+        "en": "Engels",
+        "es": "Spaans",
+        "it": "Italiaans"
+      },
+      "tagValues": {
+        "PROXIMITE_TRANSPORTS": "Nabij openbaar vervoer",
+        "ISOLATION_RENFORCEE": "Versterkte isolatie",
+        "ESPACE_EXTERIEUR": "Buitenruimte",
+        "MAISONS": "Huizen",
+        "MAISONS_4_FACADES": "Open bebouwingen",
+        "TERRAINS": "Gronden",
+        "VILLAS": "Villa’s",
+        "STUDIOS": "Studio’s",
+        "INVESTISSEMENT": "Investering",
+        "GESTION_LOCATIVE": "Verhuurbeheer",
+        "RESIDENTIEL": "Residentieel",
+        "NEUF": "Nieuwbouw",
+        "BIENS_EXCEPTION": "Exclusief vastgoed"
+      },
+      "availableProperties": {
+        "eyebrow": "Actueel aanbod",
+        "title": "Panden te koop",
+        "subtitle": "Gepubliceerde panden die dit kantoor momenteel aanbiedt.",
+        "forSaleBadge": "Te koop",
+        "forRentBadge": "Te huur",
+        "perMonth": "/ maand"
+      },
+      "team": {
+        "eyebrow": "Toegewijde adviseurs",
+        "title": "Het team van {{name}}",
+        "subtitle": "De actieve vastgoedadviseurs binnen dit kantoor.",
+        "callAria": "Bel {{name}} op {{phone}}"
+      },
+      "videoTitle": "Presentatievideo van het kantoor"
     }
   },
   "home": {
@@ -891,6 +1057,14 @@
     }
   },
   "propertyDetail": {
+    "similar": {
+      "previous": "Vorige pagina",
+      "next": "Volgende pagina",
+      "page": "Pagina {{page}}",
+      "fallbackTitle": "Andere panden",
+      "title": "Vergelijkbare woningen",
+      "bedrooms": "{{count}} slpk."
+    },
     "page": {
       "loadingTitle": "Pand laden",
       "loadingText": "De informatie van de advertentie is zo meteen beschikbaar.",
@@ -953,6 +1127,7 @@
       "title": "Meeslepende 360°-rondleiding",
       "description": "Ontdek de ruimtes en indeling vanuit huis.",
       "roomsTitle": "Kamers van het pand",
+      "renameRoom": "Deze kamer hernoemen",
       "loadingView": "Kamer laden...",
       "enableGyroscope": "Telefoonbeweging inschakelen",
       "disableGyroscope": "Telefoonbeweging uitschakelen",
@@ -987,11 +1162,20 @@
       "empty": "Voor dit pand is geen snelheidsinschatting beschikbaar."
     },
     "energyCertificate": {
-      "title": "Energiecertificaat (Waals PEB)",
+      "title": "Energiecertificaat",
+      "titles": {
+        "wallonia": "Energiecertificaat (Waals PEB)",
+        "brussels": "Energiecertificaat (Brussels PEB)",
+        "flanders": "Energieprestatiecertificaat (Vlaams EPC)"
+      },
       "certificateNumber": "Certificaatnummer: {{number}}",
       "ratingLabel": "Energieklasse {{rating}}",
       "specificConsumption": "Specifiek energieverbruik",
-      "consumptionUnavailable": "Exact energieverbruik niet opgegeven."
+      "consumptionUnavailable": "Exact energieverbruik niet opgegeven.",
+      "unavailable": "Voor deze woning zijn geen energiecertificaatgegevens opgegeven.",
+      "documentLabel": "Energiecertificaat",
+      "downloadDocument": "Certificaat downloaden",
+      "documentUnavailable": "Geen energiecertificaat beschikbaar"
     },
     "agent": {
       "title": "Makelaar van het pand",
@@ -1040,6 +1224,7 @@
     "values": {
       "area": "{{value}} m²",
       "energyConsumption": "{{value}} kWh/m²/jaar",
+      "notProvided": "Niet opgegeven",
       "yes": "Ja",
       "no": "Nee"
     },
@@ -1086,6 +1271,12 @@
         "fireplace": "Open haard"
       },
       "additionalTitle": "Aanvullende informatie"
+    },
+    "additionalDocuments": {
+      "title": "Aanvullende documenten",
+      "subtitle": "Bekijk en download de documenten die bij dit pand horen.",
+      "download": "Downloaden",
+      "downloadLabel": "{{name}} downloaden"
     }
   },
   "faq": {
@@ -1213,7 +1404,9 @@
       "givenName": "Voornaam",
       "name": "Achternaam",
       "email": "E-mailadres",
-      "phoneNumber": "Mobiele telefoon"
+      "phoneNumber": "Mobiele telefoon",
+      "enterpriseNumber": "Ondernemingsnummer",
+      "approvalNumber": "Erkenningsnummer"
     },
     "security": {
       "title": "Beveiliging & authenticatie",
@@ -1327,7 +1520,17 @@
       "dayLabel": "{{date}}: {{count}} afspraken",
       "selectedDate": "Afspraken op {{date}}",
       "more": "+{{count}} meer",
-      "empty": "Geen afspraken op deze datum."
+      "empty": "Geen afspraken op deze datum.",
+      "legend": {
+        "title": "Legende:",
+        "ariaLabel": "Legende van de kalenderstatussen",
+        "pending": "In afwachting",
+        "confirmed": "Bevestigd",
+        "modified": "Gewijzigd",
+        "cancelled": "Geannuleerd",
+        "refused": "Geweigerd",
+        "past": "Afgerond"
+      }
     },
     "reschedule": {
       "title": "Bezichtiging verplaatsen",
@@ -1528,7 +1731,8 @@
       "comment": "“{{comment}}”",
       "report": "Melden",
       "reported": "Gemeld",
-      "reportedExplanation": "U heeft deze beoordeling al gemeld; deze wordt momenteel onderzocht."
+      "reportedExplanation": "U heeft deze beoordeling al gemeld; deze wordt momenteel onderzocht.",
+      "officialReply": "Officieel antwoord"
     },
     "list": {
       "empty": "Dit kantoor heeft nog geen beoordelingen ontvangen.",
@@ -1715,7 +1919,33 @@
       "generic": "Voor dit pand kunnen momenteel geen bezichtigingen worden geboekt."
     }
   },
+  "propertyDeletion": {
+    "action": "Verwijderen",
+    "pending": "Bezig met verwijderen…",
+    "errors": {
+      "generic": "Deze advertentie kon niet worden verwijderd. Probeer het opnieuw.",
+      "sale": "Deze advertentie is gekoppeld aan een geregistreerde verkoop en kan niet worden verwijderd."
+    },
+    "draft": {
+      "title": "Dit concept verwijderen?",
+      "description": "Dit concept en de ingevoerde gegevens worden definitief verwijderd.",
+      "confirm": "Concept verwijderen",
+      "untitled": "Concept zonder titel",
+      "success": "Concept verwijderd."
+    },
+    "listing": {
+      "title": "Deze advertentie verwijderen?",
+      "description": "Deze advertentie wordt definitief verwijderd en is niet langer zichtbaar op ImmoSphere.",
+      "confirm": "Advertentie verwijderen",
+      "untitled": "Advertentie zonder titel",
+      "success": "Advertentie verwijderd."
+    }
+  },
   "myProperties": {
+    "resumeDraft": "Concept hervatten",
+    "availability": "Beschikbaarheid",
+    "moreActions": "Meer acties",
+    "unpublished": "Niet gepubliceerd",
     "title": "Mijn advertenties",
     "subtitle": "Bekijk en beheer de commerciële status van uw panden.",
     "filters": {
@@ -1919,6 +2149,8 @@
       "errorTitle": "Het profiel van de notaris kon niet worden geladen",
       "notFound": "Notaris niet gevonden",
       "notFoundDescription": "Deze notaris bestaat niet of het profiel is niet beschikbaar.",
+      "verifiedBadge": "Geverifieerde notaris",
+      "bceBadge": "KBO {{bce}}",
       "choose": "Kies deze notaris",
       "contact": "Contacteer de notaris",
       "favorite": "Toevoegen aan favorieten",
@@ -1946,6 +2178,27 @@
       "writeReview": "Schrijf een beoordeling",
       "noReviews": "Deze notaris heeft nog geen beoordelingen ontvangen.",
       "reviewsUnavailable": "Beoordelingen zijn niet beschikbaar voor deze notaris.",
+      "reviews": {
+        "published": "Uw beoordeling is gepubliceerd.",
+        "ratingLabel": "Uw score",
+        "commentLabel": "Uw reactie",
+        "commentPlaceholder": "Deel uw ervaring met deze notaris...",
+        "cancel": "Annuleren",
+        "submit": "Beoordeling publiceren",
+        "reply": "Antwoorden",
+        "editReply": "Antwoord bewerken",
+        "replyLabel": "Uw officieel antwoord",
+        "replyPlaceholder": "Schrijf uw antwoord op deze beoordeling...",
+        "publishReply": "Antwoord publiceren",
+        "errors": {
+          "commentRequired": "Schrijf eerst een reactie voordat u publiceert.",
+          "alreadyReviewed": "U heeft deze notaris al beoordeeld.",
+          "notEligible": "Alleen klanten met een bevestigd dossier bij deze notaris kunnen een beoordeling plaatsen.",
+          "submitFailed": "Uw beoordeling kon niet worden gepubliceerd. Probeer opnieuw.",
+          "replyRequired": "Vul eerst uw antwoord in.",
+          "replyFailed": "Uw antwoord kon niet worden opgeslagen. Probeer opnieuw."
+        }
+      },
       "didYouKnow": "Wist u dat?",
       "freeChoiceTitle": "Vrije keuze van notaris in België",
       "freeChoiceDescription": "Een eigen notaris kiezen brengt voor dezelfde akte geen extra notarishonoraria met zich mee. De wettelijke honoraria worden verdeeld tussen de betrokken notariskantoren.",
@@ -2167,17 +2420,20 @@
         "title": "Voorstelling & Specialiteiten",
         "description": "Openbare beschrijving & Redactionele lijn",
         "characters": "{{count}} / {{max}} tekens",
-        "areas": "Werkingsgebieden & Gedekte wijken",
+        "areas": "Werkgebieden",
         "addArea": "+ Gemeente toevoegen…",
         "addAreaButton": "Gemeente toevoegen",
         "addAreaHint": "Druk op Enter om de gemeente toe te voegen.",
         "removeArea": "{{name}} verwijderen",
-        "propertyTypes": "Beheerde vastgoedtypes",
-        "languages": "Onderhandelings- & onthaaltalen",
+        "propertyTypes": "Vastgoedtypes",
+        "languages": "Gesproken talen",
         "addLanguage": "Toevoegen",
         "chooseLanguage": "Kies een taal om toe te voegen",
         "removeLanguage": "{{name}} verwijderen",
-        "services": "Gecertificeerde diensten"
+        "services": "Diensten van het kantoor",
+        "descriptionHint": "Beschikbare opmaak: ‘## Titel’ voor een titel, een lege regel voor een nieuwe alinea, een http(s)-adres voor een klikbare link, of een YouTube-link (youtube.com/watch?v=… of youtu.be/…) op een aparte regel om een video in te sluiten.",
+        "servicesHint": "Kies maximaal {{max}} diensten die uw kantoor aanbiedt.",
+        "servicesLimitReached": "Limiet bereikt (maximaal {{max}} diensten). Verwijder een dienst om een andere toe te voegen."
       },
       "logo": {
         "eyebrow": "Openbare voorstelling",
@@ -2244,6 +2500,46 @@
       "ACCOMPAGNEMENT_NOTARIAL": {
         "title": "Notariële begeleiding & Verkoopcompromis",
         "description": "Rechtstreekse opvolging met de notariskantoren tot de authentieke akte."
+      },
+      "GESTION_LOCATIVE": {
+        "title": "Verhuurbeheer",
+        "description": "Technisch, administratief en financieel beheer van verhuurde panden."
+      },
+      "SYNDIC": {
+        "title": "Syndicus",
+        "description": "Beheer van gemeenschappelijke delen, algemene vergaderingen en kosten."
+      },
+      "COURTAGE_CREDIT": {
+        "title": "Kredietbemiddeling",
+        "description": "Begeleiding bij het vergelijken en afsluiten van een hypothecair krediet."
+      },
+      "HOME_STAGING": {
+        "title": "Home staging",
+        "description": "Ruimtes aantrekkelijk inrichten om de verkoop te versnellen."
+      },
+      "PHOTOS_PRO": {
+        "title": "Professionele fotografie",
+        "description": "Hoogwaardige vastgoedfotografie en geoptimaliseerde opnamen."
+      },
+      "CERTIFICAT_PEB": {
+        "title": "EPC-energiecertificaat",
+        "description": "Coördinatie van energiecertificaten en verplichte keuringen."
+      },
+      "CONSEIL_INVESTISSEMENT": {
+        "title": "Investeringsadvies",
+        "description": "Analyse van huurrendement en vastgoedstrategie."
+      },
+      "VIAGER": {
+        "title": "Verkoop op lijfrente",
+        "description": "Berekening van boeket en rente met gespecialiseerde begeleiding."
+      },
+      "ETAT_DES_LIEUX": {
+        "title": "Plaatsbeschrijving",
+        "description": "Gedetailleerde plaatsbeschrijvingen bij intrede en uittrede."
+      },
+      "PROMOTION_NEUVE": {
+        "title": "Nieuwbouwprojecten",
+        "description": "Verkoop op plan en begeleiding volgens de wet-Breyne."
       }
     },
     "errors": {
@@ -2267,7 +2563,8 @@
       "AGENCE_VALUE_UNKNOWN": "Een van de gekozen waarden is onbekend.",
       "AGENCE_LIST_TOO_LONG": "Er zijn te veel gemeenten ingevuld.",
       "AGENCE_LOGO_INVALID": "Het logo moet een PNG-, JPEG- of WebP-afbeelding zijn.",
-      "AGENCE_LOGO_TOO_LARGE": "Het logo is te groot."
+      "AGENCE_LOGO_TOO_LARGE": "Het logo is te groot.",
+      "AGENCE_SERVICES_LIMIT_EXCEEDED": "U kunt maximaal 10 diensten selecteren."
     },
     "reviews": {
       "title": "Klantbeoordelingen",
@@ -2501,7 +2798,7 @@
       "capacities": {
         "title": "Publicatiecapaciteit & actieve portefeuille",
         "description": "Overzicht van het gebruik van uw kantooraccount.",
-        "note": "De limiet van zoekertjes hangt af van de formule van uw kantoor; ontwerpen tellen ook mee bij het aanmaken van een zoekertje."
+        "note": "Alleen actieve gepubliceerde advertenties tellen mee voor de limiet (concepten, verkochte of verhuurde panden en gearchiveerde advertenties zijn uitgesloten)."
       },
       "listings": {
         "label": "Actieve verspreiding",
@@ -2510,9 +2807,12 @@
         "caption": "Gelijktijdig gepubliceerde zoekertjes",
         "progressLabel": "Gepubliceerde zoekertjes ten opzichte van de limiet van de formule",
         "usage": "{{count}} van de {{limit}} zoekertjes van uw formule",
-        "full": "Limiet bereikt: met deze formule kunt u geen nieuwe advertentie meer publiceren.",
-        "over": "Limiet overschreden: uw {{count}} gepubliceerde advertenties blijven online, maar uw formule staat er slechts {{limit}} toe. Er kan geen nieuwe advertentie worden gepubliceerd zolang u niet onder de limiet zit of geen grotere formule kiest.",
-        "unlimited": "Onbeperkt aantal gepubliceerde advertenties (Premium-formule)"
+        "full": "Limiet bereikt: het publiceren van nieuwe advertenties is geblokkeerd. Stap over op Premium om onbeperkt te publiceren.",
+        "over": "Limiet overschreden: uw {{count}} gepubliceerde advertenties blijven online, maar het publiceren van nieuwe advertenties is geblokkeerd (gratis limiet: {{limit}}). Stap over op Premium om onbeperkt te publiceren.",
+        "unlimited": "Onbeperkt aantal gepubliceerde advertenties (Premium-formule)",
+        "activeWithLimit": "Actieve advertenties: {{count}} van {{limit}}",
+        "activeUnlimited": "Actieve advertenties: {{count}} (onbeperkt)",
+        "upgradeCta": "Overstappen op Premium"
       },
       "team": {
         "label": "Team",
@@ -2595,6 +2895,25 @@
         "aiIncluded": "AI-beeldbewerking inbegrepen",
         "aiLocked": "AI-beeldbewerking voorbehouden aan Premium",
         "virtualTourFree": "360°-virtuele bezoeken gratis voor iedereen"
+      },
+      "comparison": {
+        "title": "Vergelijking: Zonder abonnement vs. Premium",
+        "description": "Bekijk in één oogopslag de echte verschillen tussen gratis gebruik en de Premium-formule.",
+        "currentBadge": "Huidig",
+        "upgradeAction": "Overstappen op Premium",
+        "virtualTour360": "360°-virtuele bezoeken gratis voor iedereen",
+        "free": {
+          "title": "Zonder abonnement",
+          "price": "Gratis",
+          "listings": "Tot {{limit}} actieve advertenties tegelijk",
+          "aiEditing": "AI-beeldbewerking niet inbegrepen"
+        },
+        "premium": {
+          "title": "Premium",
+          "price": "€ 10 / maand",
+          "listings": "Onbeperkt aantal actieve advertenties",
+          "aiEditing": "AI-beeldbewerking inbegrepen"
+        }
       }
     },
     "addAgent": {
@@ -2654,6 +2973,10 @@
         "CANNOT_REMOVE_SELF": "U kunt uzelf niet verwijderen.",
         "AGENT_HAS_LISTINGS": "Deze makelaar heeft nog lopende advertenties (concepten of gepubliceerd) en kan voorlopig niet worden verwijderd.",
         "AGENT_NOT_FOUND": "Deze makelaar maakt geen deel meer uit van het team."
+      },
+      "reassignmentRequired": {
+        "one": "Deze makelaar heeft nog 1 lopende advertentie: wijs ze opnieuw toe voordat u hem uit het team verwijdert.",
+        "other": "Deze makelaar heeft nog {{count}} lopende advertenties: wijs ze opnieuw toe voordat u hem uit het team verwijdert."
       }
     },
     "promoteManager": {
@@ -2735,7 +3058,8 @@
         "manageShort": "Beheren",
         "manage": "Advertentie „{{title}}” beheren",
         "manageUnavailable": "Beheren: binnenkort beschikbaar voor advertenties van {{name}}",
-        "view": "Pand „{{title}}” bekijken"
+        "view": "Pand „{{title}}” bekijken",
+        "manageSoldUnavailable": "Een verkocht pand kan niet worden bewerkt zolang de verkoop niet is geannuleerd."
       },
       "pagination": {
         "label": "Paginering van de advertenties",
@@ -2764,6 +3088,42 @@
       "errors": {
         "load": "De advertenties konden niet worden geladen. Probeer opnieuw.",
         "network": "Geen verbinding met de server. Probeer opnieuw."
+      },
+      "reassign": {
+        "trigger": "Wijzigen",
+        "triggerLabel": "Verantwoordelijke makelaar voor „{{title}}” wijzigen",
+        "title": "Verantwoordelijke makelaar wijzigen",
+        "description": "Kies de nieuwe verantwoordelijke makelaar voor de advertentie „{{title}}” (momenteel beheerd door {{agent}}).",
+        "selectLabel": "Verantwoordelijke makelaar",
+        "appointmentsNote": "Bestaande en openstaande afspraken blijven geldig. Nieuwe bezoekaanvragen en meldingen gaan naar de nieuwe makelaar.",
+        "noActiveAgents": "Er is geen actieve makelaar beschikbaar in uw kantoor.",
+        "cancel": "Annuleren",
+        "confirm": "Toewijzing bevestigen",
+        "submitting": "Bezig met toewijzen…",
+        "success": "De verantwoordelijke makelaar van de advertentie is gewijzigd.",
+        "errors": {
+          "notInAgency": "De gekozen makelaar behoort niet tot uw kantoor.",
+          "notActive": "De gekozen makelaar is nog niet actief.",
+          "notFound": "Deze advertentie is niet gevonden in uw kantoor.",
+          "generic": "Kan de verantwoordelijke makelaar niet wijzigen. Probeer opnieuw."
+        }
+      },
+      "cancelSale": {
+        "trigger": "Verkoop annuleren",
+        "triggerLabel": "Verkoop van het pand „{{title}}” annuleren",
+        "title": "Verkoop annuleren",
+        "description": "Wilt u het pand „{{title}}” opnieuw te koop aanbieden?",
+        "consequenceAvailable": "Het pand krijgt opnieuw de status ‘Te koop’ en wordt weer zichtbaar in de openbare zoekopdracht.",
+        "consequenceEditable": "Alle gegevens en foto’s blijven behouden en de advertentie kan opnieuw worden bewerkt.",
+        "consequenceHistory": "De vorige verkoop en een eventuele beoordeling blijven bewaard in de geschiedenis.",
+        "cancel": "Terug",
+        "confirm": "Annulering bevestigen",
+        "submitting": "Bezig met annuleren…",
+        "success": "De verkoop is geannuleerd: het pand staat opnieuw te koop.",
+        "errors": {
+          "notSold": "Alleen voor een pand dat momenteel verkocht is, kan de verkoop worden geannuleerd.",
+          "generic": "Kan de verkoop niet annuleren. Probeer opnieuw."
+        }
       }
     },
     "appointments": {
@@ -2829,7 +3189,8 @@
         "refused": "Geweigerd",
         "cancelled": "Geannuleerd",
         "past": "Voorbij",
-        "expired": "Verlopen"
+        "expired": "Verlopen",
+        "modified": "Gewijzigd"
       },
       "actions": {
         "addAvailability": "+ Beschikbaarheden toevoegen",
@@ -2926,6 +3287,44 @@
         "description": "De aanvraag van {{client}} voor \"{{property}}\" krijgt de status \"Geweigerd\" en het tijdslot komt opnieuw vrij. Deze actie kan niet ongedaan worden gemaakt.",
         "confirm": "Aanvraag weigeren",
         "cancel": "Aanvraag behouden"
+      },
+      "availability": {
+        "title": "Mijn beschikbaarheden",
+        "subtitle": "Voeg bezoektijdsloten toe aan uw advertenties en beheer uw vrije tijdsloten.",
+        "loadingListings": "Uw advertenties worden geladen…",
+        "noOwnListings": "U hebt geen actieve advertentie waarvoor beschikbaarheden kunnen worden toegevoegd.",
+        "propertyLabel": "Advertentie",
+        "dateLabel": "Datum",
+        "startTimeLabel": "Startuur",
+        "durationLabel": "Duur",
+        "durationMinutes": "{{minutes}} min",
+        "slotPreview": "Tijdslot: {{start}} – {{end}}",
+        "submit": "Tijdslot toevoegen",
+        "submitting": "Bezig met toevoegen…",
+        "created": "Het beschikbaarheidstijdslot is toegevoegd.",
+        "deleted": "Het vrije tijdslot is verwijderd.",
+        "slotsTitle": "Uw tijdsloten voor deze advertentie",
+        "openFullCalendar": "Volledige kalender",
+        "loadingSlots": "Tijdsloten worden geladen…",
+        "emptySlots": "Geen tijdsloten gevonden in deze periode.",
+        "deleteSlot": "Verwijderen",
+        "deleteSlotLabel": "Vrij tijdslot op {{date}} ({{time}}) verwijderen",
+        "slotState": {
+          "free": "Vrij",
+          "booked": "Geboekt",
+          "past": "Voorbij"
+        },
+        "errors": {
+          "overlap": "Dit tijdslot overlapt met een bestaand tijdslot of een afspraak in uw agenda.",
+          "inPast": "Een tijdslot in het verleden kan niet worden toegevoegd.",
+          "invalidDuration": "De duur moet tussen 15 en 120 minuten liggen.",
+          "invalidTime": "Het opgegeven uur is ongeldig.",
+          "propertyUnavailable": "Voor deze advertentie kunnen momenteel geen tijdsloten worden toegevoegd.",
+          "slotBooked": "Een geboekt tijdslot kan niet worden verwijderd.",
+          "forbidden": "U kunt alleen beschikbaarheden beheren voor uw eigen advertenties.",
+          "loadListings": "Kan uw advertenties niet laden.",
+          "generic": "Kan de beschikbaarheid niet verwerken. Probeer opnieuw."
+        }
       }
     },
     "dashboard": {
@@ -3015,7 +3414,9 @@
         "name": "Achternaam",
         "email": "Professioneel e-mailadres",
         "phone": "Rechtstreeks telefoonnummer",
-        "language": "Voorkeurstaal van de interface"
+        "language": "Voorkeurstaal van de interface",
+        "enterpriseNumber": "Ondernemingsnummer",
+        "approvalNumber": "Erkenningsnummer"
       },
       "security": {
         "title": "Accountbeveiliging",
@@ -3586,6 +3987,7 @@
       "proRequests": "Pro-aanvragen",
       "moderation": "Moderatie",
       "users": "Gebruikers",
+      "allListings": "Alle advertenties",
       "reportedListings": "Gemelde advertenties",
       "reportedReviews": "Gemelde beoordelingen",
       "platform": "Platformbeheer",
@@ -4217,6 +4619,73 @@
         "frenchRequired": "De Franse tekst is verplicht.",
         "noDraft": "Geen ontwerp om te publiceren."
       }
+    },
+    "allListings": {
+      "title": "Alle advertenties",
+      "subtitle": "Zoek en beheer alle advertenties op het platform, ook zonder voorafgaande melding.",
+      "filtersLabel": "Filters voor alle advertenties",
+      "searchLabel": "Een advertentie zoeken",
+      "searchPlaceholder": "Zoek op titel, referentie, gemeente of kantoor...",
+      "stateFilterLabel": "Filteren op status van het pand",
+      "agencyFilterLabel": "Filteren op kantoor",
+      "reportsFilterLabel": "Filteren op meldingen",
+      "allAgencies": "Alle kantoren",
+      "resetFilters": "Resetten",
+      "loading": "Advertenties laden…",
+      "tableLabel": "Tabel van alle advertenties",
+      "untitled": "Advertentie zonder titel",
+      "noDate": "Niet gepubliceerd",
+      "noReports": "Geen",
+      "columns": {
+        "listing": "Advertentie",
+        "agency": "Kantoor / Adverteerder",
+        "state": "Status",
+        "date": "Datum",
+        "reports": "Meldingen",
+        "actions": "Acties"
+      },
+      "states": {
+        "tous": "Alle statussen",
+        "publiee": "Gepubliceerd",
+        "brouillon": "Concept",
+        "sous_option": "In optie",
+        "vendu": "Verkocht",
+        "loue": "Verhuurd",
+        "archive": "Gearchiveerd",
+        "retiree": "Ingetrokken"
+      },
+      "reportsFilter": {
+        "tous": "Gemeld of niet",
+        "signalees": "Alleen gemelde",
+        "non_signalees": "Alleen niet-gemelde"
+      },
+      "actions": {
+        "delete": "Verwijderen",
+        "deleteAria": "Advertentie ‘{{title}}’ verwijderen",
+        "edit": "Bewerken",
+        "editAria": "Advertentie ‘{{title}}’ bewerken",
+        "openAria": "Advertentie ‘{{title}}’ openen",
+        "backToList": "Terug naar alle advertenties",
+        "adminBarLabel": "Beheerdersacties voor deze advertentie"
+      },
+      "empty": {
+        "title": "Geen advertenties",
+        "description": "Er zijn momenteel geen advertenties op het platform.",
+        "searchTitle": "Geen resultaten",
+        "searchDescription": "Geen enkele advertentie komt overeen met uw zoekcriteria."
+      },
+      "deleteDialog": {
+        "title": "Advertentie definitief verwijderen?",
+        "description": "U staat op het punt de advertentie ‘{{title}}’ ({{ref}}) te verwijderen.",
+        "permanentWarning": "Deze verwijdering is definitief: de advertentie wordt onmiddellijk van het platform verwijderd en de adverteerder wordt op de hoogte gebracht.",
+        "reasonLabel": "Reden van verwijdering (optioneel)",
+        "reasonPlaceholder": "Geef de reden van de administratieve verwijdering op...",
+        "confirm": "Definitief verwijderen",
+        "submitting": "Verwijderen…"
+      },
+      "notices": {
+        "deleted": "De advertentie ‘{{title}}’ is verwijderd."
+      }
     }
   },
   "terms": {
@@ -4346,6 +4815,84 @@
       "title": "Over deze schatting",
       "description": "Indicatieve schatting voor een bestaande woning waarop registratierechten van toepassing zijn. De prijs wordt beschouwd als de belastbare grondslag vóór abattement. Notariskosten, btw, administratiekosten, kredietkosten en bijkomende verminderingen zijn niet inbegrepen.",
       "notaryLink": "Bekijk de simulatoren van Notaire.be"
+    }
+  },
+  "myFavorites": {
+    "eyebrow": "Klantenzone",
+    "title": "Mijn favorieten",
+    "subtitle": "Bekijk de panden die u hebt opgeslagen.",
+    "savedCount": "{{count}} opgeslagen panden",
+    "resultsCount": "{{count}} opgeslagen panden",
+    "sort": {
+      "label": "Sorteren op:",
+      "default": "Standaard",
+      "priceAsc": "Prijs oplopend",
+      "priceDesc": "Prijs aflopend"
+    },
+    "view": {
+      "label": "Weergave",
+      "grid": "Raster",
+      "list": "Lijst"
+    },
+    "states": {
+      "loading": "Uw favorieten worden geladen...",
+      "error": "Uw favorieten konden niet worden geladen.",
+      "empty": "U hebt geen favorieten",
+      "emptyDescription": "Sla interessante panden op om ze hier terug te vinden."
+    },
+    "actions": {
+      "browse": "Een pand zoeken"
+    }
+  },
+  "subscriptionLock": {
+    "ariaLabel": "Functie voorbehouden aan het Premium-abonnement",
+    "popoverLabel": "Uitleg over de vergrendelde functie",
+    "explanation": "Deze functie vereist een Premium-abonnement.",
+    "discoverPremium": "Ontdek Premium",
+    "askManager": "Vraag de beheerder van uw kantoor om het Premium-abonnement te activeren."
+  },
+  "richText": {
+    "editor": {
+      "toolbarLabel": "Opmaakbalk",
+      "floatingToolbarLabel": "Snelle opmaak voor selectie",
+      "selectionHint": "Selectie:",
+      "normal": "Normaal",
+      "heading": "Titel",
+      "subheading": "Subtitel",
+      "link": "Link",
+      "color": "Kleur",
+      "normalShortcut": "Normale tekst (Ctrl+Alt+0)",
+      "headingShortcut": "Titel (Ctrl+Alt+1)",
+      "subheadingShortcut": "Subtitel (Ctrl+Alt+2)",
+      "linkShortcut": "Link invoegen (Ctrl+K)",
+      "colorPaletteLabel": "Toegankelijk kleurenpalet",
+      "linkUrlLabel": "Linkadres",
+      "linkUrlPlaceholder": "https://voorbeeld.be of YouTube-link...",
+      "linkTextLabel": "Linktekst (optioneel)",
+      "linkTextPlaceholder": "Weergavetekst (optioneel)",
+      "cancel": "Annuleren",
+      "insertLink": "Invoegen",
+      "invalidLink": "Voer een geldig http://- of https://-adres in.",
+      "helpHint": "Selecteer tekst en kies een stijl. Links en YouTube-video's tonen automatisch een voorbeeld.",
+      "livePreview": "Live voorbeeld"
+    },
+    "preview": {
+      "videoTitle": "Ingesloten YouTube-video",
+      "videoThumbnailAlt": "Miniatuur van de YouTube-video",
+      "playVideo": "YouTube-video afspelen",
+      "clickToPlay": "Klik om de video af te spelen"
+    },
+    "colors": {
+      "default": "Zwart (standaard)",
+      "primary": "Paars",
+      "plum": "Pruim",
+      "navy": "Marineblauw",
+      "blue": "Blauw",
+      "teal": "Groenblauw",
+      "green": "Bosgroen",
+      "amber": "Donkeramber",
+      "rust": "Terracotta",
+      "crimson": "Donkerrood"
     }
   }
 }

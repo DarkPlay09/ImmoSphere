@@ -20,6 +20,7 @@ import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/confirm-dialog.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
 import { AgencySubscriptionCapacitiesComponent } from '../../components/agency-subscription-capacities/agency-subscription-capacities.component';
+import { AgencySubscriptionComparisonComponent } from '../../components/agency-subscription-comparison/agency-subscription-comparison.component';
 import {
   AgencySubscriptionCheckoutDialogComponent,
   CheckoutCloseResult,
@@ -60,6 +61,7 @@ type CheckoutRequest = ({ mode: 'subscribe' } & PlanSubscriptionRequest) | { mod
     ConfirmDialogComponent,
     LoadingStateComponent,
     AgencySubscriptionCapacitiesComponent,
+    AgencySubscriptionComparisonComponent,
     AgencySubscriptionCheckoutDialogComponent,
     AgencySubscriptionManageMenuComponent,
     AgencySubscriptionPlansDialogComponent,

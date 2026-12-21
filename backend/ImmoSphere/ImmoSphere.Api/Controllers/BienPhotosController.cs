@@ -124,6 +124,32 @@ public sealed class BienPhotosController : ControllerBase
         }
     }
 
+    [HttpPut("{photoId:int}/texte-alternatif")]
+    public async Task<IActionResult> RenameAsync(
+        int bienId,
+        int photoId,
+        [FromBody] ModificationTexteAlternatifPhotoRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        string? identity = GetIdentity();
+        if (identity is null) return UnauthorizedResult();
+
+        try
+        {
+            bool renamed = await _service.RenameAsync(
+                identity,
+                bienId,
+                photoId,
+                request.TexteAlternatif,
+                cancellationToken);
+            return renamed ? NoContent() : NotFoundResult();
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new { code = "invalid_photo_label", message = exception.Message });
+        }
+    }
+
     [HttpPut("ordre")]
     public async Task<IActionResult> ReorderAsync(
         int bienId,

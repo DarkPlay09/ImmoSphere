@@ -24,6 +24,8 @@ import { ActionButtonComponent } from '../../shared/ui/action-button/action-butt
 import { AlertComponent } from '../../shared/ui/alert/alert.component';
 import { LoadingStateComponent } from '../../shared/ui/loading-state/loading-state.component';
 
+import { PropertyFavoritesStore } from '../../shared/properties/data-access/property-favorites.store';
+
 import type {
   ManagementSidebarProfile,
   ManagementSidebarSection,
@@ -51,6 +53,8 @@ import type {
 export class AccountLayoutComponent {
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
+
+  private readonly favoritesStore = inject(PropertyFavoritesStore);
 
   readonly session = inject(AuthSessionService);
 
@@ -80,6 +84,13 @@ export class AccountLayoutComponent {
         iconSrc: 'icons/agency-management/nav-dashboard.svg',
       },
       {
+        id: 'favorites',
+        labelKey: 'myFavorites.title',
+        route: '/account/favorites',
+        iconSrc: 'icons/property-detail/favorite.svg',
+        count: this.favoritesStore.count(),
+      },
+      {
         id: 'appointments',
         labelKey: 'appointments.title',
         route: '/account/appointments',
@@ -101,6 +112,7 @@ export class AccountLayoutComponent {
         id: 'properties',
         labelKey: 'myProperties.title',
         route: '/account/properties',
+        iconSrc: 'icons/agency-management/nav-listings.svg',
       },
       ...(!isAgencyOrNotary
         ? [

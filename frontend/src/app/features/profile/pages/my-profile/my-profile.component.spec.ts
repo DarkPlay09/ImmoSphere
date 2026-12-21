@@ -64,7 +64,7 @@ describe('MyProfileComponent', () => {
     user.set({ ...initialUser, role: 'Administrateur' });
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('app-notary-profile')).toBeNull();
-    expect(fixture.nativeElement.querySelector('app-notary-verification')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-notary-verification')).toBeNull();
   });
 
   it('affiche le rappel vert uniquement pour un compte notaire vérifié, même sans adresse', () => {
@@ -90,7 +90,30 @@ describe('MyProfileComponent', () => {
       name: initialUser.name,
       email: initialUser.email,
       phoneNumber: initialUser.phoneNumber,
+      enterpriseNumber: '',
+      approvalNumber: '',
     });
+  });
+
+  it('exige le téléphone et l’agrément mais pas le BCE pour un compte agent', () => {
+    user.set({
+      ...initialUser,
+      role: 'Agent immobilier',
+      phoneNumber: '',
+      enterpriseNumber: '',
+      approvalNumber: '',
+    });
+    const agentFixture = TestBed.createComponent(MyProfileComponent);
+    agentFixture.detectChanges();
+    const agentComponent = agentFixture.componentInstance;
+
+    agentComponent.save();
+
+    expect(updateProfile).not.toHaveBeenCalled();
+    expect(agentComponent.showError('phoneNumber')).toBe(true);
+    expect(agentComponent.showError('enterpriseNumber')).toBe(false);
+    expect(agentComponent.showError('approvalNumber')).toBe(true);
+    agentFixture.destroy();
   });
 
   it('refuse un nom vide après suppression des espaces', () => {

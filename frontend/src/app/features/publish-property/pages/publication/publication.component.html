@@ -1,8 +1,13 @@
 <main class="publish-page">
   <nav class="stepper" [attr.aria-label]="'publishProperty.progress.label' | translate">
     @for (step of steps; track step; let index = $index) {
-      <div
+      <button
+        type="button"
         class="stepper__item"
+        [disabled]="index === 4 || loading() || saving() || publishing()"
+        [attr.aria-current]="index === 4 ? 'step' : null"
+        [attr.aria-label]="'publishProperty.progress.' + step | translate"
+        (click)="goToStep(step)"
         [class.stepper__item--complete]="index < 4"
         [class.stepper__item--active]="index === 4"
       >
@@ -10,7 +15,7 @@
           {{ index < 4 ? 'check' : index + 1 }}
         </span>
         <span>{{ 'publishProperty.progress.' + step | translate }}</span>
-      </div>
+      </button>
       @if (index < steps.length - 1) {
         <span class="stepper__line stepper__line--complete"></span>
       }
@@ -47,7 +52,6 @@
                 {{ 'publishProperty.publicationStep.price.title' | translate }}
               </h2>
             </div>
-            <small>* {{ 'publishProperty.publicationStep.required' | translate }}</small>
           </div>
 
           <label class="field field--price">
@@ -109,22 +113,24 @@
                   'publishProperty.publicationStep.contact.phonePlaceholder' | translate
                 "
               />
-              @if (hasPhoneError('required')) {
-                <small class="field__error">{{
-                  'publishProperty.publicationStep.contact.phoneRequired' | translate
-                }}</small>
-              } @else if (hasPhoneError('pattern')) {
-                <small class="field__error">{{
-                  'publishProperty.publicationStep.contact.phoneInvalid' | translate
-                }}</small>
-              }
+              <small class="contact-field__message" aria-live="polite">
+                @if (hasContactError()) {
+                  <span class="field__error">{{
+                    'publishProperty.publicationStep.contact.contactRequired' | translate
+                  }}</span>
+                } @else if (hasPhoneError()) {
+                  <span class="field__error">{{
+                    'publishProperty.publicationStep.contact.phoneInvalid' | translate
+                  }}</span>
+                }
+              </small>
             </div>
           </div>
 
 
         </section>
 
-        @if (completeness(); as status) {
+        @if (publicationError() ? completeness() : null; as status) {
           <section class="readiness" [class.readiness--complete]="status.estComplet">
             <span class="material-symbols-outlined">{{
               status.estComplet ? 'check_circle' : 'info'
@@ -178,15 +184,12 @@
         }
         @if (saveSucceeded()) {
           <p class="feedback feedback--success" role="status">
-            {{ 'publishProperty.publicationStep.states.saved' | translate }}
+            {{ 'publishProperty.states.changesSaved' | translate }}
           </p>
         }
 
         <footer class="form-actions">
           <div class="form-actions__left">
-            <button type="button" class="button button--ghost" (click)="cancel()">
-              {{ 'publishProperty.actions.cancel' | translate }}
-            </button>
             <button type="button" class="button button--back" (click)="backToPresentation()">
               <span class="material-symbols-outlined">arrow_back</span>
               {{ 'publishProperty.publicationStep.actions.back' | translate }}
@@ -198,9 +201,9 @@
               class="button button--secondary"
               [disabled]="saving() || publishing()"
             >
-              <span class="material-symbols-outlined">save</span>
+              <span class="material-symbols-outlined" aria-hidden="true">save</span>
               {{
-                (saving() ? 'publishProperty.actions.saving' : 'publishProperty.actions.save')
+                (saving() ? 'publishProperty.actions.saving' : saveLabelKey())
                   | translate
               }}
             </button>
@@ -224,6 +227,18 @@
             </button>
           </div>
         </footer>
+        @if (savedDraftId(); as id) {
+          <app-property-delete
+            class="publication-delete"
+            [propertyId]="id"
+            [title]="draft()?.titre"
+            [locality]="draft()?.localite"
+            [draft]="true"
+            triggerKey="propertyDeletion.draft.confirm"
+            [disabled]="saving() || publishing()"
+            (deleted)="onDraftDeleted()"
+          />
+        }
       </form>
     }
   </div>

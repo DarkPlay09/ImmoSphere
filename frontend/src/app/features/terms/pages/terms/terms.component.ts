@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable, catchError, map, of, startWith, switchMap } from 'rxjs';
 
+import { RichTextDisplayComponent } from '../../../../shared/rich-text/components/rich-text-display/rich-text-display.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
 import { PublishedTerms, TermsService } from '../../data-access/terms.service';
 
@@ -37,7 +38,7 @@ export function termsParagraphs(content: string): readonly string[] {
 @Component({
   selector: 'app-terms',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, LoadingStateComponent],
+  imports: [RouterLink, TranslatePipe, LoadingStateComponent, RichTextDisplayComponent],
   templateUrl: './terms.component.html',
   styleUrl: './terms.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -58,6 +59,11 @@ export class TermsComponent {
   readonly paragraphs = computed(() => {
     const current = this.view();
     return current.status === 'ready' ? termsParagraphs(current.terms.contenu) : [];
+  });
+
+  readonly content = computed(() => {
+    const current = this.view();
+    return current.status === 'ready' ? current.terms.contenu : '';
   });
 
   readonly errorKey = computed(() => {

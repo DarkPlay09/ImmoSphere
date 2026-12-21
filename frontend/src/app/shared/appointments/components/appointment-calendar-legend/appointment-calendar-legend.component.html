@@ -1,0 +1,20 @@
+<section
+  class="calendar-legend"
+  [attr.aria-label]="'appointments.calendar.legend.ariaLabel' | translate"
+>
+  <span class="calendar-legend__title">{{ 'appointments.calendar.legend.title' | translate }}</span>
+  <ul class="calendar-legend__list" role="list">
+    @for (item of items(); track item.status) {
+      <li
+        class="calendar-legend__item"
+        [attr.data-status]="item.status"
+        [style.background-color]="item.background"
+        [style.color]="item.text"
+        [style.border-color]="item.border"
+      >
+        <span class="calendar-legend__symbol" aria-hidden="true">{{ item.symbol }}</span>
+        <span class="calendar-legend__label">{{ item.labelKey | translate }}</span>
+      </li>
+    }
+  </ul>
+</section>

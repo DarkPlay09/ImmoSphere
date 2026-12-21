@@ -71,9 +71,10 @@
 
         @if (isLoggedIn()) {
           <app-account-menu
+            [user]="session.user()"
             [email]="session.user()?.email ?? ''"
             [displayName]="session.displayName()"
-            [accountRoute]="accountRoute()"
+            [photoUrl]="session.user()?.photoUrl ?? null"
             [isLoggingOut]="isLoggingOut()"
             [logoutFailed]="logoutFailed()"
             (logoutRequested)="logout()"

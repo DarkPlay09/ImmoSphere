@@ -10,6 +10,21 @@ export function isCurrentUser(member: AgencyTeamMember, currentEmail: string | n
   return !!member.email && !!currentEmail && member.email.toLowerCase() === currentEmail.toLowerCase();
 }
 
+/** Nombre d'annonces en cours à réattribuer avant de pouvoir retirer l'agent. */
+export function listingsToReassignCount(member: AgencyTeamMember | null): number {
+  return member && member.assignedPropertiesCount > 0 ? member.assignedPropertiesCount : 0;
+}
+
+/** Clé du message de réattribution au singulier ou au pluriel ; `null` sans annonce en cours. */
+export function reassignmentMessageKey(count: number): string | null {
+  if (count <= 0) {
+    return null;
+  }
+  return count === 1
+    ? 'agencyManagement.removeAgent.reassignmentRequired.one'
+    : 'agencyManagement.removeAgent.reassignmentRequired.other';
+}
+
 /** Message d'un échec de retrait : règle de l'équipe (409), agent déjà parti (404), sinon erreur commune. */
 export function removeErrorKey(error: unknown): string {
   const code = apiErrorCode(error);

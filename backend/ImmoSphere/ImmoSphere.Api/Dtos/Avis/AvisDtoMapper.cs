@@ -27,5 +27,13 @@ public static class AvisDtoMapper
         Comment = avis.Commentaire,
         PublishedAt = avis.DatePublication,
         ReportedByCurrentUser = avisSignales?.Contains(avis.Id) ?? false,
+        Reply = avis.Reponse is null
+            ? null
+            : new AvisReplyDto
+            {
+                Text = avis.Reponse.Texte,
+                PublishedAt = avis.Reponse.DatePublication,
+                ModifiedAt = avis.Reponse.DateModification,
+            },
     };
 }

@@ -226,10 +226,11 @@ public sealed class ModerationAnnoncesRepository : IModerationAnnoncesRepository
             new DecisionModeration(motif, nowUtc),
             bien.Titre,
             bien.Annonceur.IdentityUser.Email,
-            bien.Annonceur.Prenom);
+            bien.Annonceur.Prenom,
+            bien.Annonceur.AgenceId);
     }
 
-    private static string FormaterReference(int bienId) => $"AN-{bienId:D4}";
+    internal static string FormaterReference(int bienId) => $"AN-{bienId:D4}";
 
     private static DateTimeOffset ToUtcOffset(DateTime dt) =>
         new(DateTime.SpecifyKind(dt, DateTimeKind.Utc));

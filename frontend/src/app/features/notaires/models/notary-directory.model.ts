@@ -12,6 +12,11 @@
   description: string | null;
   officeName?: string | null;
   imageUrl?: string | null;
+  phone?: string | null;
+  bceNumber?: string | null;
+  isVerified?: boolean;
+  isIdentityVerified?: boolean;
+  isBceValidated?: boolean;
   expertiseKeys?: readonly string[];
   rating?: number | null;
   reviewCount?: number | null;

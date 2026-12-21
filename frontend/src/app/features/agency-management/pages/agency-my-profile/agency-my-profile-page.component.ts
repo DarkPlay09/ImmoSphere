@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   computed,
   inject,
   signal,
@@ -63,6 +64,7 @@ export class AgencyMyProfilePageComponent {
   private readonly saver = inject(AgencyMyProfileSaver);
   private readonly translate = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly member = inject(AgencyMemberStore).member;
 
@@ -124,6 +126,11 @@ export class AgencyMyProfilePageComponent {
     this.form.markAllAsTouched();
     if (this.form.invalid) {
       this.errorKey.set(`${KEYS}.errors.form`);
+      queueMicrotask(() => {
+        this.element.nativeElement
+          .querySelector<HTMLElement>('[aria-invalid="true"], input.ng-invalid, select.ng-invalid')
+          ?.focus();
+      });
       return;
     }
 

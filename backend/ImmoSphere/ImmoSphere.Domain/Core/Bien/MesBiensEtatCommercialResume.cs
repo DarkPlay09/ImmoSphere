@@ -8,5 +8,6 @@ public sealed record MesBiensEtatCommercialResume(
     string TypeTransaction,
     string StatutPublication,
     string? EtatCommercial,
-    DateOnly? DateFinOption
+    DateOnly? DateFinOption,
+    string? ImagePrincipale
 );

@@ -85,6 +85,8 @@ public class BienEntity
 
     public ICollection<Vue360Entity> Vues360 { get; set; } = new List<Vue360Entity>();
 
+    public ICollection<DocumentAdditionnelBienEntity> DocumentsAdditionnels { get; set; } = new List<DocumentAdditionnelBienEntity>();
+
     public ICollection<RendezVousEntity> RendezVous { get; set; } = new List<RendezVousEntity>();
 
     public ICollection<DisponibiliteEntity> Disponibilites { get; set; } = new List<DisponibiliteEntity>();

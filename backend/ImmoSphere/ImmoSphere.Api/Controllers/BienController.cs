@@ -5,10 +5,10 @@ using ImmoSphere.Domain.Exceptions;
 using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using ImmoSphere.Api.Dtos.Biens;
+using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Api.Errors;
 using ImmoSphere.Api.Mappers;
 using ImmoSphere.Api.Services;
-using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
@@ -404,11 +404,20 @@ public class BienController : ControllerBase
         }
     }
 
+    [HttpDelete("{id:int}")]
+    [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
+    public Task<IActionResult> DeleteListingAsync(int id, CancellationToken cancellationToken) =>
+        DeleteAsync(id, draftOnly: false, cancellationToken);
+
     [HttpDelete("{id:int}/brouillon")]
     [Authorize(
         AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
-    public async Task<IActionResult> DeleteDraftAsync(
+    public Task<IActionResult> DeleteDraftAsync(int id, CancellationToken cancellationToken) =>
+        DeleteAsync(id, draftOnly: true, cancellationToken);
+
+    private async Task<IActionResult> DeleteAsync(
         int id,
+        bool draftOnly,
         CancellationToken cancellationToken)
     {
         string? identityUserId = GetIdentityUserId();
@@ -419,12 +428,15 @@ public class BienController : ControllerBase
 
         try
         {
-            bool deleted = await _bienService.DeleteDraftAsync(
-                identityUserId,
-                id,
-                cancellationToken);
+            bool deleted = draftOnly
+                ? await _bienService.DeleteDraftAsync(identityUserId, id, cancellationToken)
+                : await _bienService.DeleteListingAsync(identityUserId, id, cancellationToken);
 
             return deleted ? NoContent() : DraftNotFound();
+        }
+        catch (BienAvecVenteException exception)
+        {
+            return Conflict(new { code = "bien_avec_vente", message = exception.Message });
         }
         catch (BienNonPossedeException)
         {
@@ -496,6 +508,32 @@ public class BienController : ControllerBase
     // DÉTAIL D'UN BIEN
     // ==========================================
     
+    [HttpGet("{id:int}/similaires")]
+    public Task<ActionResult<IReadOnlyList<BienRechercheItemResponseDto>>> GetSimilarAsync(
+        int id, CancellationToken cancellationToken, [FromQuery] int? page = null) =>
+        GetRecommendationsAsync(id, cancellationToken, sameTransactionOnly: false, page);
+
+    [HttpGet("{id:int}/autres-biens")]
+    public Task<ActionResult<IReadOnlyList<BienRechercheItemResponseDto>>> GetOtherPropertiesAsync(
+        int id, CancellationToken cancellationToken, [FromQuery] int? page = null) =>
+        GetRecommendationsAsync(id, cancellationToken, sameTransactionOnly: true, page);
+
+    private async Task<ActionResult<IReadOnlyList<BienRechercheItemResponseDto>>> GetRecommendationsAsync(
+        int id, CancellationToken cancellationToken, bool sameTransactionOnly, int? page)
+    {
+        try
+        {
+            const int pageSize = 4;
+            var biens = await _bienService.GetSimilarAsync(id, cancellationToken, sameTransactionOnly, page);
+            var items = biens.Take(pageSize).Select(BienResponseMapper.ToSearchItemResponseDto).ToArray();
+            return page.HasValue ? Ok(new { biens = items, aUnePageSuivante = biens.Count > pageSize }) : Ok(items);
+        }
+        catch (KeyNotFoundException)
+        {
+            return NotFound();
+        }
+    }
+
     [HttpGet("{id:int}")]
     public async Task<ActionResult<BienDetailResponseDto>> GetPublishedBienByIdAsync(int id, CancellationToken cancellationToken)
     {
@@ -621,6 +659,9 @@ public class BienController : ControllerBase
             StatutModificationBrouillonBien.Modifie or StatutModificationBrouillonBien.AdressePublieeModifiee => NoContent(),
             StatutModificationBrouillonBien.Introuvable => DraftNotFound(),
             StatutModificationBrouillonBien.Interdit => PropertyNotOwned(),
+            StatutModificationBrouillonBien.BienVendu => Conflict(new ApiError(
+                ApiErrorCodes.BienSoldNotEditable,
+                "Un bien vendu ne peut pas être modifié.")),
             StatutModificationBrouillonBien.TypeBienIntrouvable =>
                 ReferenceNotFound("property_type_not_found", "type de bien"),
             StatutModificationBrouillonBien.TypeTransactionIntrouvable =>
@@ -671,6 +712,7 @@ public class BienController : ControllerBase
             Boite = draft.Boite,
             CodePostal = draft.CodePostal,
             Localite = draft.Localite,
+            Region = ReferentielCommunes.TrouverRegion(null, draft.Localite, draft.CodePostal),
             IdentifiantAdresseBest = draft.IdentifiantAdresseBest,
             AnneeConstruction = draft.AnneeConstruction,
             ConsommationEnergie = draft.ConsommationEnergie,

@@ -1,3 +1,4 @@
+using System.Net.Mail;
 using System.Text.RegularExpressions;
 using ImmoSphere.Domain.Exceptions.Auth;
 using ImmoSphere.Domain.Repository;
@@ -38,14 +39,17 @@ public class RegisterService : IRegisterService
         string password,
         string accountType,
         bool conditions,
-        string? bceNumber = null)
+        string? bceNumber = null,
+        string? phoneNumber = null,
+        string? approvalNumber = null)
     {
         // 1. Vérification des données
         _logger.LogInformation("Vérification des entrées");
-        CheckEntries(conditions, email, password);
+        bool isAgent = accountType.Trim().Equals("agent", StringComparison.OrdinalIgnoreCase);
+        CheckEntries(conditions, name, givenName, email, password, isAgent, phoneNumber, approvalNumber);
         _logger.LogInformation("Les informations sont correctes");
 
-        // Seuls les comptes notaires doivent fournir un numéro BCE.
+        // Seuls les comptes notaires passent par la vérification BCE notaire (NACE 69102).
         var verifiedBce = accountType.Trim().Equals("notaire", StringComparison.OrdinalIgnoreCase)
             ? await _bceVerificationService.VerifyNotaryAsync(bceNumber)
             : null;
@@ -59,6 +63,16 @@ public class RegisterService : IRegisterService
             accountType,
             verifiedBce
         );
+
+        if (isAgent)
+        {
+            string normalizedPhone = Regex.Replace(phoneNumber!.Trim(), @"[\s.\-()]", "");
+            await _userRepository.UpdateAgentProfessionalNumbersAsync(
+                userId,
+                normalizedPhone,
+                enterpriseNumber: null,
+                approvalNumber!.Trim());
+        }
         _logger.LogInformation($"L'utilisateur {email} à été crée");
         // 3. Génération du code
         _logger.LogInformation("Génération et envoi du code par mail");
@@ -107,13 +121,23 @@ public class RegisterService : IRegisterService
 
     private void CheckEntries(
         bool conditions,
+        string name,
+        string givenName,
         string email,
-        string password)
+        string password,
+        bool isAgent,
+        string? phoneNumber,
+        string? approvalNumber)
     {
         if (!conditions)
         {
             throw new RegisterException.ConditionsNotAcceptedException(
                 "Les conditions n'ont pas été acceptées");
+        }
+
+        if (isAgent)
+        {
+            ValidateAgentRequiredFields(givenName, name, email, phoneNumber, approvalNumber);
         }
 
         if (_userRepository.UserExists(email))
@@ -129,6 +153,51 @@ public class RegisterService : IRegisterService
         {
             throw new RegisterException.InvalidPasswordException(
                 "Le mot de passe doit contenir au moins 8 caractères, une majuscule et un chiffre.");
+        }
+    }
+
+    private static void ValidateAgentRequiredFields(
+        string givenName,
+        string name,
+        string email,
+        string? phoneNumber,
+        string? approvalNumber)
+    {
+        if (string.IsNullOrWhiteSpace(givenName))
+        {
+            throw new RegisterException.InvalidFieldException("AGENT_GIVEN_NAME_REQUIRED", "Le prénom est obligatoire.");
+        }
+
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new RegisterException.InvalidFieldException("AGENT_NAME_REQUIRED", "Le nom est obligatoire.");
+        }
+
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            throw new RegisterException.InvalidFieldException("AGENT_EMAIL_REQUIRED", "L'adresse e-mail est obligatoire.");
+        }
+
+        if (!MailAddress.TryCreate(email.Trim(), out var parsedMail)
+            || !string.Equals(parsedMail.Address, email.Trim(), StringComparison.OrdinalIgnoreCase))
+        {
+            throw new RegisterException.InvalidFieldException("AGENT_EMAIL_INVALID", "L'adresse e-mail est invalide.");
+        }
+
+        if (string.IsNullOrWhiteSpace(phoneNumber))
+        {
+            throw new RegisterException.InvalidFieldException("AGENT_PHONE_REQUIRED", "Le numéro de téléphone est obligatoire.");
+        }
+
+        string normalizedPhone = Regex.Replace(phoneNumber.Trim(), @"[\s.\-()]", "");
+        if (!Regex.IsMatch(normalizedPhone, @"^\+?[0-9]{8,15}$"))
+        {
+            throw new RegisterException.InvalidFieldException("AGENT_PHONE_INVALID", "Le numéro de téléphone est invalide.");
+        }
+
+        if (string.IsNullOrWhiteSpace(approvalNumber))
+        {
+            throw new RegisterException.InvalidFieldException("AGENT_APPROVAL_NUMBER_REQUIRED", "Le numéro d'agrément est obligatoire.");
         }
     }
 

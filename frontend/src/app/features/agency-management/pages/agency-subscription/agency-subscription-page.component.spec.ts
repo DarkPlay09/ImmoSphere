@@ -15,6 +15,7 @@ import {
   cancelErrorKey,
   commitmentText,
   formatPlanDate,
+  freeListingLimitOf,
   listingQuotaState,
   planDurationText,
   renewalText,
@@ -101,15 +102,38 @@ describe('AgencySubscriptionPageComponent', () => {
     expect(element().textContent).toContain('agencyManagement.subscription.plan.endsOn');
   });
 
-  it('affiche les annonces illimitées en Premium, les agents et les services inclus', async () => {
+  it('affiche les annonces illimitées en Premium, les services inclus et masque la carte Équipe (D3)', async () => {
     await render();
 
     expect(element().querySelector('[role="progressbar"]')).toBeNull();
+    expect(element().textContent).toContain('agencyManagement.subscription.listings.activeUnlimited');
     expect(element().textContent).toContain('agencyManagement.subscription.listings.unlimited');
-    expect(element().querySelectorAll('.subscription-capacities__card').length).toBe(3);
-    expect(element().textContent).toContain('agencyManagement.subscription.team.value');
+    expect(element().querySelectorAll('.subscription-capacities__card').length).toBe(2);
+    expect(element().textContent).not.toContain('agencyManagement.subscription.team.value');
     expect(element().textContent).toContain('agencyManagement.subscription.services.aiIncluded');
     expect(element().textContent).toContain('agencyManagement.subscription.services.virtualTourFree');
+    expect(element().querySelector('.subscription-comparison')).not.toBeNull();
+    expect(element().querySelector('.subscription-comparison__cta')).toBeNull();
+  });
+
+  it('affiche le comparatif Sans abonnement / Premium et propose de passer à Premium lorsque la limite est atteinte', async () => {
+    api.getSubscription.mockReturnValue(
+      of({ ...CANCELLED_SUBSCRIPTION, subscription: null, publishedListingsCount: 2, listingLimit: 2, freeListingLimit: 2 }),
+    );
+    await render();
+
+    expect(element().textContent).toContain('agencyManagement.subscription.listings.activeWithLimit');
+    expect(element().querySelector('.subscription-capacities__quota-callout')).not.toBeNull();
+    expect(element().querySelector('.subscription-capacities__quota-message')?.textContent).toContain(
+      'agencyManagement.subscription.listings.full',
+    );
+    const upgradeButton = element().querySelector<HTMLButtonElement>('.subscription-capacities__upgrade-btn')!;
+    expect(upgradeButton).not.toBeNull();
+    expect(element().querySelector('.subscription-comparison__cta')).not.toBeNull();
+
+    upgradeButton.click();
+    await render();
+    expect(fixture.componentInstance.plansDialogOpen()).toBe(true);
   });
 
   it('signale une limite dépassée en gratuit : barre pleine en alerte, valeur bornée et message explicatif', async () => {
@@ -120,7 +144,8 @@ describe('AgencySubscriptionPageComponent', () => {
     expect(progress.getAttribute('aria-valuenow')).toBe('2');
     expect(progress.getAttribute('aria-valuemax')).toBe('2');
     expect(progress.querySelector('.subscription-capacities__progress-fill--over')).not.toBeNull();
-    expect(element().querySelector('.subscription-capacities__quota-message--over')?.textContent).toContain(
+    expect(element().querySelector('.subscription-capacities__quota-callout--over')).not.toBeNull();
+    expect(element().querySelector('.subscription-capacities__quota-message')?.textContent).toContain(
       'agencyManagement.subscription.listings.over',
     );
   });
@@ -365,5 +390,11 @@ describe('agency-subscription-view', () => {
     expect(usagePercent({ ...CANCELLED_SUBSCRIPTION, publishedListingsCount: 1, listingLimit: 2 })).toBe(50);
     expect(usagePercent({ ...CANCELLED_SUBSCRIPTION, publishedListingsCount: 8, listingLimit: 2 })).toBe(100);
     expect(usagePercent({ ...SUBSCRIPTION, listingLimit: null })).toBe(0);
+  });
+
+  it('résout la limite gratuite depuis les données backend sans valeur codée dans le template', () => {
+    expect(freeListingLimitOf({ ...SUBSCRIPTION, freeListingLimit: 3 })).toBe(3);
+    expect(freeListingLimitOf({ ...CANCELLED_SUBSCRIPTION, listingLimit: 2 })).toBe(2);
+    expect(freeListingLimitOf({ ...SUBSCRIPTION, listingLimit: null })).toBe(2);
   });
 });

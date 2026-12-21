@@ -23,6 +23,31 @@ describe('PropertyDetailApiService', () => {
     httpTestingController.verify();
   });
 
+  it('demande les autres biens uniquement quand la liste des biens similaires est vide', () => {
+    const alternative = { id: 22, titre: 'Autre bien' };
+    service.getRecommendations(12).subscribe((result) =>
+      expect(result).toEqual({ properties: [alternative], fallback: true, hasNext: true }),
+    );
+
+    httpTestingController.expectOne(`${environment.apiUrl}/api/biens/12/similaires?page=1`)
+      .flush({ biens: [], aUnePageSuivante: false });
+    httpTestingController.expectOne(`${environment.apiUrl}/api/biens/12/autres-biens?page=1`)
+      .flush({ biens: [alternative], aUnePageSuivante: true });
+
+    service.getRecommendations(12, 2, true).subscribe((result) => expect(result.hasNext).toBe(false));
+    httpTestingController.expectOne(`${environment.apiUrl}/api/biens/12/autres-biens?page=2`)
+      .flush({ biens: [], aUnePageSuivante: false });
+    httpTestingController.expectNone(`${environment.apiUrl}/api/biens/12/similaires?page=2`);
+  });
+
+  it('charge les suggestions depuis le bien consulté', () => {
+    service.getSimilar(12).subscribe((similar) => expect(similar).toEqual([]));
+
+    const request = httpTestingController.expectOne(`${environment.apiUrl}/api/biens/12/similaires`);
+    expect(request.request.method).toBe('GET');
+    request.flush([]);
+  });
+
   it('récupère le détail d’un bien par son identifiant', () => {
     const expectedResponse: BienDetailResponseDto = {
       id: 12,
@@ -41,6 +66,7 @@ describe('PropertyDetailApiService', () => {
       emailContact: null,
       telephoneContact: null,
       peb: 'B',
+      documentPeb: '/uploads/peb/12/certificat.pdf',
       images: [
         {
           url: '/images/properties/12/facade.webp',
@@ -54,6 +80,16 @@ describe('PropertyDetailApiService', () => {
           url: '/images/properties/12/360/sejour.jpg',
           ordre: 1,
           texteAlternatif: 'Vue panoramique du séjour',
+        },
+      ],
+      documentsAdditionnels: [
+        {
+          id: 8,
+          nom: 'Plan du bien.pdf',
+          chemin: '/uploads/documents-biens/12/plan.pdf',
+          typeMime: 'application/pdf',
+          tailleOctets: 2048,
+          ordre: 0,
         },
       ],
       caracteristiques: {
@@ -93,6 +129,7 @@ describe('PropertyDetailApiService', () => {
     service.getById(12).subscribe((response) => {
       expect(response).toEqual({
         ...expectedResponse,
+        documentPeb: `${environment.apiUrl}/uploads/peb/12/certificat.pdf`,
         images: [
           {
             ...expectedResponse.images[0],
@@ -103,6 +140,12 @@ describe('PropertyDetailApiService', () => {
           {
             ...expectedResponse.vues360[0],
             url: `${environment.apiUrl}/images/properties/12/360/sejour.jpg`,
+          },
+        ],
+        documentsAdditionnels: [
+          {
+            ...expectedResponse.documentsAdditionnels![0],
+            chemin: `${environment.apiUrl}/uploads/documents-biens/12/plan.pdf`,
           },
         ],
       });
