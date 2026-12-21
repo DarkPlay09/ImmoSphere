@@ -64,17 +64,23 @@ public sealed class AbonnementPersonnelServiceTest
     }
 
     [TestMethod]
-    public async Task GetFormulesShouldReturnOnlyPremiumAtTenEuros()
+    public async Task GetFormulesShouldReturnPlusAndPremium()
     {
+        _repo.Formules = [.. _repo.Formules, new FormuleAbonnement(11, "Plus", 30, 9.99m)];
         var formules = await _service.GetFormulesAsync(Particulier, CancellationToken.None);
 
-        Assert.AreEqual(1, formules.Count);
-        Assert.AreEqual("Premium", formules[0].Nom);
-        Assert.AreEqual(10m, formules[0].Prix);
-        Assert.AreEqual(30, formules[0].DureeJours);
-        Assert.IsNull(formules[0].LimiteAnnonces);
-        Assert.IsTrue(formules[0].FonctionnalitesEffectives.RetouchePhotoIa);
-        Assert.IsTrue(formules[0].FonctionnalitesEffectives.Visites360);
+        Assert.AreEqual(2, formules.Count);
+        Assert.AreEqual("Plus", formules[0].Nom);
+        Assert.AreEqual(9.99m, formules[0].Prix);
+        Assert.AreEqual(10, formules[0].LimiteAnnonces);
+        Assert.IsFalse(formules[0].EstActuelle);
+        Assert.IsFalse(formules[0].FonctionnalitesEffectives.RetouchePhotoIa);
+        Assert.AreEqual("Premium", formules[1].Nom);
+        Assert.AreEqual(10m, formules[1].Prix);
+        Assert.AreEqual(30, formules[1].DureeJours);
+        Assert.IsNull(formules[1].LimiteAnnonces);
+        Assert.IsTrue(formules[1].FonctionnalitesEffectives.RetouchePhotoIa);
+        Assert.IsTrue(formules[1].FonctionnalitesEffectives.Visites360);
     }
 
     [TestMethod]

@@ -10,7 +10,7 @@ namespace ImmoSphere.Domain.Services;
 
 /// <summary>
 /// Abonnement Premium d'un propriétaire particulier sans agence (A5) : mêmes règles métier que l'agence
-/// (formule unique Premium 10 €/mois, paiement simulé, renouvellement +1 mois, résiliation immédiate).
+/// (Plus ou Premium, paiement simulé, renouvellement +1 mois, résiliation immédiate).
 /// </summary>
 public sealed class AbonnementPersonnelService : IAbonnementPersonnelService
 {
@@ -58,6 +58,7 @@ public sealed class AbonnementPersonnelService : IAbonnementPersonnelService
 
         return formules
             .Where(f => RegleAbonnementAgence.EstFormuleProposee(f.Nom))
+            .OrderBy(f => f.Prix)
             .Select(f => new FormuleAbonnementDisponible(
                 f.Id,
                 f.Nom,

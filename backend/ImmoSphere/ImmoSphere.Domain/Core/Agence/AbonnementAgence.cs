@@ -92,13 +92,15 @@ public static class RegleAbonnementAgence
     /// <summary>Plafond d'annonces en Premium (<c>null</c> = annonces illimitées).</summary>
     public static readonly int? PlafondPremiumParDefaut = null;
 
-    /// <summary>Formule unique proposée à la souscription : 10 € par mois.</summary>
+    public const string NomFormulePlus = "Plus";
+    public const decimal PrixFormulePlus = 9.99m;
+    public const int LimitePlus = 10;
     public const string NomFormulePremium = "Premium";
 
     /// <summary>Ancien libellé de démonstration conservé valide pour les souscriptions existantes.</summary>
     public const string NomFormulePremiumDemoLegacy = "Premium (démo)";
 
-    public const decimal PrixFormulePremium = 10m;
+    public const decimal PrixFormulePremium = 19.99m;
 
     /// <summary>Durée nominale d'un mois stockée dans la table <c>abonnement</c>.</summary>
     public const int DureeJoursFormulePremium = 30;
@@ -111,8 +113,11 @@ public static class RegleAbonnementAgence
 
     /// <summary>Indique si une formule de la table <c>abonnement</c> est proposée à la nouvelle souscription.</summary>
     public static bool EstFormuleProposee(string? nomFormule) =>
-        !string.IsNullOrWhiteSpace(nomFormule)
-        && string.Equals(nomFormule.Trim(), NomFormulePremium, StringComparison.OrdinalIgnoreCase);
+        EstFormulePlus(nomFormule)
+        || string.Equals(nomFormule?.Trim(), NomFormulePremium, StringComparison.OrdinalIgnoreCase);
+
+    private static bool EstFormulePlus(string? nom) =>
+        string.Equals(nom?.Trim(), NomFormulePlus, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Règle unique d'accès à la modification d'images par IA : réservée à un abonnement Premium actif.</summary>
     public static bool PeutModifierLesImagesParIa(string? nomFormuleActive) =>
@@ -127,7 +132,7 @@ public static class RegleAbonnementAgence
 
     /// <summary>
     /// Limite d'annonces d'une agence : celle d'une règle spécifique en configuration, sinon illimitée (<c>null</c>)
-    /// pour Premium, sinon la limite gratuite par défaut (2).
+    /// pour Premium, 10 pour Plus, sinon la limite gratuite par défaut (2).
     /// </summary>
     public static int? LimiteAnnonces(ConfigurationAnnonces configuration, string? nomFormule) =>
         LimiteAnnoncesCompte(configuration, estMembreAgence: true, nomFormule);
@@ -146,6 +151,9 @@ public static class RegleAbonnementAgence
         {
             return Math.Max(1, limiteFormule);
         }
+
+        if (EstFormulePlus(nomFormule))
+            return LimitePlus;
 
         if (EstFormulePremium(nomFormule))
         {

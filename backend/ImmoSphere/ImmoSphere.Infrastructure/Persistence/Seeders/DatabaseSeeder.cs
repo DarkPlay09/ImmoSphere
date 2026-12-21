@@ -123,7 +123,16 @@ public static class DatabaseSeeder
         foreach (var spec in specsDemo)
             if (!await db.Specifications.AnyAsync(x => x.Titre == spec.Titre)) db.Specifications.Add(spec);
 
-        // Formule unique « Premium » (10 € / mois) ; aucune ancienne formule existante n'est supprimée.
+        // Conserve les tarifs déjà configurés lors des réinitialisations de démonstration.
+        if (!await db.Abonnements.AnyAsync(x => x.Nom == RegleAbonnementAgence.NomFormulePlus))
+        {
+            db.Abonnements.Add(new AbonnementEntity
+            {
+                Nom = RegleAbonnementAgence.NomFormulePlus,
+                Prix = RegleAbonnementAgence.PrixFormulePlus,
+                Duree = RegleAbonnementAgence.DureeJoursFormulePremium,
+            });
+        }
         var formulePremium = await db.Abonnements
             .FirstOrDefaultAsync(x => x.Nom == RegleAbonnementAgence.NomFormulePremium);
         if (formulePremium is null)

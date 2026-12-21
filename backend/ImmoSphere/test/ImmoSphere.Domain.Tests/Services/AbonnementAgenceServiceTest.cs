@@ -116,26 +116,32 @@ public sealed class AbonnementAgenceServiceTest
     }
 
     [TestMethod]
-    public async Task GetFormulesShouldExposeOnlyTheSinglePremiumPlanAndMarkCurrentEvenForLegacyDemo()
+    public async Task GetFormulesShouldExposePlusAndMarkLegacyPremiumAsCurrent()
     {
         _abonnements.Souscription = new SouscriptionAgence(FormulePremiumLegacy, 30, new DateOnly(2026, 11, 4), new DateOnly(2027, 11, 4), StatutSouscriptionAgence.Actif, FormuleId: 2);
         _abonnements.Formules =
         [
             new FormuleAbonnement(1, FormuleDecouverte, 30, 0m),
             new FormuleAbonnement(2, FormulePremiumLegacy, 30, 19.99m),
-            new FormuleAbonnement(3, FormulePremium, 30, 10m),
+            new FormuleAbonnement(3, FormulePremium, 30, 19.99m),
+            new FormuleAbonnement(4, "Plus", 30, 9.99m),
         ];
 
         var formules = await _service.GetFormulesAsync(Gestionnaire, CancellationToken.None);
 
-        Assert.AreEqual(1, formules.Count);
-        Assert.AreEqual(3, formules[0].Id);
-        Assert.AreEqual(FormulePremium, formules[0].Nom);
-        Assert.AreEqual(10m, formules[0].Prix);
-        Assert.AreEqual(30, formules[0].DureeJours);
-        Assert.IsNull(formules[0].LimiteAnnonces);
-        Assert.IsTrue(formules[0].EstActuelle);
-        Assert.AreEqual(new FonctionnalitesAbonnement(true, true, true), formules[0].Fonctionnalites);
+        Assert.AreEqual(2, formules.Count);
+        Assert.AreEqual("Plus", formules[0].Nom);
+        Assert.AreEqual(9.99m, formules[0].Prix);
+        Assert.AreEqual(10, formules[0].LimiteAnnonces);
+        Assert.IsFalse(formules[0].EstActuelle);
+        Assert.IsFalse(formules[0].FonctionnalitesEffectives.RetouchePhotoIa);
+        Assert.AreEqual(3, formules[1].Id);
+        Assert.AreEqual(FormulePremium, formules[1].Nom);
+        Assert.AreEqual(19.99m, formules[1].Prix);
+        Assert.AreEqual(30, formules[1].DureeJours);
+        Assert.IsNull(formules[1].LimiteAnnonces);
+        Assert.IsTrue(formules[1].EstActuelle);
+        Assert.AreEqual(new FonctionnalitesAbonnement(true, true, true), formules[1].Fonctionnalites);
     }
 
     [TestMethod]
