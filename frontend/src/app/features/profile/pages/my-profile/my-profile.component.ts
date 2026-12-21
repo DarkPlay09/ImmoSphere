@@ -52,6 +52,7 @@ export class MyProfileComponent {
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly currentUser = this.session.user;
+  readonly isAdmin = computed(() => this.currentUser()?.role === 'Administrateur');
   readonly isAgent = computed(() => {
     const role = this.currentUser()?.role;
     return role === 'Agent immobilier' || role === 'Agent gestionnaire';

@@ -67,6 +67,20 @@ describe('MyProfileComponent', () => {
     expect(fixture.nativeElement.querySelector('app-notary-verification')).toBeNull();
   });
 
+  it('affiche Mon profil sans les alertes pour un administrateur et conserve les alertes pour les autres rôles', () => {
+    user.set({ ...initialUser, role: 'Client' });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-filter-tabs')).not.toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('profile.title');
+
+    user.set({ ...initialUser, role: 'Administrateur' });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-filter-tabs')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('admin.profile.title');
+    expect(fixture.nativeElement.textContent).toContain('admin.profile.description');
+    expect(fixture.nativeElement.textContent).not.toContain('profile.tabs.alerts');
+  });
+
   it('affiche le rappel vert uniquement pour un compte notaire vérifié, même sans adresse', () => {
     const badge = () => fixture.nativeElement.querySelector(
       'app-notary-profile app-alert .alert[data-tone="success"]',

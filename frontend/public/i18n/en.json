@@ -4686,6 +4686,10 @@
       "notices": {
         "deleted": "The listing “{{title}}” has been deleted."
       }
+    },
+    "profile": {
+      "title": "My profile",
+      "description": "Manage your personal information."
     }
   },
   "terms": {

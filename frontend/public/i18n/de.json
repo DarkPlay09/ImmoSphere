@@ -4686,6 +4686,10 @@
       "notices": {
         "deleted": "Das Inserat „{{title}}“ wurde gelöscht."
       }
+    },
+    "profile": {
+      "title": "Mein Profil",
+      "description": "Verwalten Sie Ihre persönlichen Angaben."
     }
   },
   "terms": {

@@ -4687,6 +4687,10 @@
       "notices": {
         "deleted": "De advertentie ‘{{title}}’ is verwijderd."
       }
+    },
+    "profile": {
+      "title": "Mijn profiel",
+      "description": "Beheer uw persoonlijke gegevens."
     }
   },
   "terms": {

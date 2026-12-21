@@ -4690,6 +4690,10 @@
       "notices": {
         "deleted": "L’annonce « {{title}} » a été supprimée."
       }
+    },
+    "profile": {
+      "title": "Mon profil",
+      "description": "Gérez vos informations personnelles."
     }
   },
   "terms": {

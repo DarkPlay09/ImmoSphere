@@ -1,13 +1,20 @@
 <div class="my-profile">
   <div class="my-profile__heading">
     <span class="my-profile__space">
-      <span class="material-symbols-outlined" aria-hidden="true">person</span>
-      {{ 'account.space' | translate }}
+      <span class="material-symbols-outlined" aria-hidden="true">{{
+        isAdmin() ? 'admin_panel_settings' : 'person'
+      }}</span>
+      {{ (isAdmin() ? 'management.spaces.admin' : 'account.space') | translate }}
     </span>
-    <app-management-page-header titleKey="profile.title" descriptionKey="profile.description" />
+    <app-management-page-header
+      [titleKey]="isAdmin() ? 'admin.profile.title' : 'profile.title'"
+      [descriptionKey]="isAdmin() ? 'admin.profile.description' : 'profile.description'"
+    />
   </div>
 
-  <app-filter-tabs [tabs]="tabs" selected="personal" labelKey="profile.title" />
+  @if (!isAdmin()) {
+    <app-filter-tabs [tabs]="tabs" selected="personal" labelKey="profile.title" />
+  }
 
   <app-section-card
     titleKey="profile.personal.title"
