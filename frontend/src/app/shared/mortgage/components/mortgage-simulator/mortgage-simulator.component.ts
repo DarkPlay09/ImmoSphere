@@ -151,11 +151,12 @@ export class MortgageSimulatorComponent implements OnInit {
   });
 
   readonly simulation = computed(() => {
-    const rate = this.referenceRate();
+    const rate = this.demoBank()?.rate ?? this.referenceRate()?.annualRatePercent;
+
     const downPayment = this.downPayment();
     const durationMonths = this.durationMonths();
 
-    if (!rate || downPayment === null || durationMonths === null) {
+    if (rate == null || downPayment === null || durationMonths === null) {
       return null;
     }
 
@@ -163,7 +164,7 @@ export class MortgageSimulatorComponent implements OnInit {
       propertyPrice: this.propertyPrice(),
       downPayment,
       durationMonths,
-      annualRatePercent: rate.annualRatePercent,
+      annualRatePercent: rate,
     });
   });
 
@@ -239,6 +240,18 @@ export class MortgageSimulatorComponent implements OnInit {
     }).format(date);
   });
 
+  readonly demoBanks = [
+    { id: 'A', rate: 3.15 },
+    { id: 'B', rate: 3.35 },
+    { id: 'C', rate: 3.55 },
+  ] as const;
+
+  readonly selectedRate = signal<string>(this.demoBanks[0].id);
+
+  readonly demoBank = computed(() =>
+    this.demoBanks.find((bank) => bank.id === this.selectedRate()),
+  );
+
   // ==========================================
   // RÉCUPÉRATION DES TAUX
   // ==========================================
@@ -308,5 +321,17 @@ export class MortgageSimulatorComponent implements OnInit {
 
   formatPercent(value: number): string {
     return `${this.numberFormatter().format(value)} %`;
+  }
+
+  selectRate(id: string): void {
+    if (id !== 'ecb' && !this.demoBanks.some((bank) => bank.id === id)) {
+      return;
+    }
+
+    this.selectedRate.set(id);
+
+    if (id === 'ecb' && !this.referenceRate()) {
+      this.loadRates();
+    }
   }
 }
