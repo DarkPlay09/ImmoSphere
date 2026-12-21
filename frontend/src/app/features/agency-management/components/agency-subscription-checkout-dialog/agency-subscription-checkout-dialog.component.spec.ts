@@ -204,6 +204,14 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
     expect(element().querySelector('.checkout-dialog__over-limit')).toBeNull();
   });
 
+  it('bloque une redirection externe sans activer la formule', async () => {
+    api.subscribe.mockReturnValueOnce(of({ checkoutUrl: 'https://checkout.stripe.com.example.org/' }));
+    await create({ mode: 'subscribe', plan: PREMIUM });
+    await pay();
+    expect(completed).toEqual([]);
+    expect(component().step()).toBe('error');
+  });
+
   it('souscrit, affiche le succès avec les dates et transmet l’abonnement à la page', async () => {
     await create({ mode: 'subscribe', plan: PREMIUM, paymentSimulationEnabled: true });
 

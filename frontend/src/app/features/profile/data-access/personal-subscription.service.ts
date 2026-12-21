@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, of } from 'rxjs';
 
 import { environment } from '../../../../../environments/environments';
-import { SubscriptionApi } from '../../agency-management/data-access/agency-subscription.service';
+import { SubscriptionApi, CheckoutResult } from '../../agency-management/data-access/agency-subscription.service';
 import {
   AccountSubscriptionStatus,
   AgencyPlansCatalogue,
@@ -39,16 +39,16 @@ export class PersonalSubscriptionService implements SubscriptionApi {
     return this.requireHttp().post<AgencySubscription>(`${this.apiUrl}/resiliation`, {}, this.options);
   }
 
-  subscribe(planId: number, simulateDecline: boolean): Observable<AgencySubscription> {
-    return this.requireHttp().post<AgencySubscription>(
+  subscribe(planId: number, simulateDecline: boolean): Observable<CheckoutResult> {
+    return this.requireHttp().post<CheckoutResult>(
       `${this.apiUrl}/souscription`,
       { planId, simulateDecline },
       this.options,
     );
   }
 
-  renew(simulateDecline: boolean): Observable<AgencySubscription> {
-    return this.requireHttp().post<AgencySubscription>(
+  renew(simulateDecline: boolean): Observable<CheckoutResult> {
+    return this.requireHttp().post<CheckoutResult>(
       `${this.apiUrl}/renouvellement`,
       { simulateDecline },
       this.options,

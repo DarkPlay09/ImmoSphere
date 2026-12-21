@@ -191,7 +191,19 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
         : this.api.renew(simulateDecline);
 
     request$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (updated) => this.onSuccess(updated),
+      next: (updated) => {
+        if ('checkoutUrl' in updated) {
+          const url = URL.parse(updated.checkoutUrl);
+          if (!url || url.origin !== 'https://checkout.stripe.com' || url.username || url.password) {
+            this.processing.set(false);
+            this.fail('error', `${CHECKOUT_KEYS}.errors.failed`);
+            return;
+          }
+          window.location.assign(url.href);
+          return;
+        }
+        this.onSuccess(updated);
+      },
       error: (error: unknown) => {
         this.processing.set(false);
         const failure = checkoutFailure(error);
