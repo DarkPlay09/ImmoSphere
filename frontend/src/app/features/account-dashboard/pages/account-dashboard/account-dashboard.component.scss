@@ -1,5 +1,4 @@
-﻿
-:host {
+﻿:host {
   display: block;
   min-width: 0;
   container-type: inline-size;
@@ -53,57 +52,13 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  &__publish {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 24px;
-
-    border-radius: var(--management-radius-lg, 12px);
-    background: #40263f;
-    color: #fff;
-
-    box-shadow: var(--management-shadow);
-
-    h2 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 28px;
-    }
-
-    p {
-      max-width: 540px;
-      margin: 0;
-
-      color: #dfcedd;
-      font-size: 13px;
-      line-height: 20px;
-    }
-  }
-
-  &__publish-content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  &__publish-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-
-    color: #e9d8e7;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
-
-    .material-symbols-outlined {
-      font-size: 20px;
-    }
+  &__actions {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 360px), 1fr)
+    );
+    gap: 16px;
   }
 
   &__button {
@@ -128,12 +83,6 @@
       font-size: 18px;
     }
 
-    &--publish {
-      flex-shrink: 0;
-      background: var(--management-active, #e9e3ca);
-      color: var(--management-primary, #521453);
-    }
-
     &:hover {
       filter: brightness(0.95);
     }
@@ -142,10 +91,6 @@
   a:focus-visible {
     outline: 2px solid var(--management-primary, #521453);
     outline-offset: 3px;
-  }
-
-  &__publish a:focus-visible {
-    outline-color: #fff;
   }
 }
 
@@ -162,12 +107,6 @@
     &__properties &__stats {
       grid-template-columns: minmax(0, 1fr);
     }
-
-    &__publish {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 20px;
-    }
   }
 }
 
@@ -180,16 +119,7 @@
       gap: 12px;
     }
 
-    &__publish {
-      padding: 20px;
-
-      h2 {
-        font-size: 18px;
-        line-height: 26px;
-      }
-    }
-
-    &__button--publish {
+    &__actions &__button {
       width: 100%;
     }
   }

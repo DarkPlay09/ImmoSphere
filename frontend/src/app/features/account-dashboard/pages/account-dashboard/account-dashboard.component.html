@@ -95,13 +95,12 @@
 
     @switch (store.appointmentsStatus()) {
 
-      @case ('idle')
+      @case ('idle') {
+        <app-loading-state labelKey="appointments.list.loading" />
+      }
+
       @case ('loading') {
-
-        <app-loading-state
-          labelKey="appointments.list.loading"
-        />
-
+        <app-loading-state labelKey="appointments.list.loading" />
       }
 
       @case ('error') {
@@ -185,11 +184,12 @@
 
     @switch (store.propertiesStatus()) {
 
-      @case ('idle')
-      @case ('loading') {
-
+      @case ('idle') {
         <app-loading-state />
+      }
 
+      @case ('loading') {
+        <app-loading-state />
       }
 
       @case ('error') {
@@ -267,70 +267,56 @@
   </app-section-card>
 
 
-  <section
-    class="account-dashboard__publish"
-    aria-labelledby="dashboard-acquisition-title"
-  >
-    <div class="account-dashboard__publish-content">
-    <span class="account-dashboard__publish-label">
-      <span class="material-symbols-outlined" aria-hidden="true">
-        calculate
-      </span>
+  <div class="account-dashboard__actions">
 
-      {{ 'acquisitionSimulator.dashboard.label' | translate }}
-    </span>
-
-      <h2 id="dashboard-acquisition-title">
-        {{ 'acquisitionSimulator.dashboard.title' | translate }}
-      </h2>
-
-      <p>
-        {{ 'acquisitionSimulator.dashboard.description' | translate }}
-      </p>
-    </div>
-
-    <a
-      class="account-dashboard__button account-dashboard__button--publish"
-      routerLink="/account/acquisition-simulator"
+    <app-section-card
+      titleKey="acquisitionSimulator.dashboard.title"
+      descriptionKey="acquisitionSimulator.dashboard.description"
+      iconSrc="icons/property-detail/calculator.svg"
     >
-      {{ 'acquisitionSimulator.dashboard.action' | translate }}
+      <a
+        class="account-dashboard__button"
+        routerLink="/account/acquisition-simulator"
+      >
+        {{ 'acquisitionSimulator.dashboard.action' | translate }}
 
-      <span class="material-symbols-outlined" aria-hidden="true">
-      arrow_forward
-    </span>
-    </a>
-  </section>
+        <span
+          class="material-symbols-outlined"
+          aria-hidden="true"
+        >
+        arrow_forward
+      </span>
+      </a>
+    </app-section-card>
 
+    @if (
+      store.propertiesStatus() !== 'ready'
+      || store.totalPropertiesCount() > 0
+      ) {
 
-  <section
-    class="account-dashboard__publish"
-    aria-labelledby="dashboard-publish-title"
-  >
-    <div class="account-dashboard__publish-content">
-      <span class="account-dashboard__publish-label">
-        <span class="material-symbols-outlined" aria-hidden="true">
-          real_estate_agent
+      <app-section-card
+        titleKey="accountDashboard.publish.title"
+        descriptionKey="accountDashboard.publish.description"
+        iconSrc="icons/agency-management/nav-listings.svg"
+      >
+        <a
+          class="account-dashboard__button"
+          routerLink="/publier-un-bien"
+        >
+        <span
+          class="material-symbols-outlined"
+          aria-hidden="true"
+        >
+          add_home
         </span>
-        {{ 'accountDashboard.publish.label' | translate }}
-      </span>
 
-      <h2 id="dashboard-publish-title">
-        {{ 'accountDashboard.publish.title' | translate }}
-      </h2>
+          {{ 'accountDashboard.publish.action' | translate }}
+        </a>
+      </app-section-card>
 
-      <p>{{ 'accountDashboard.publish.description' | translate }}</p>
-    </div>
+    }
 
-    <a
-      class="account-dashboard__button account-dashboard__button--publish"
-      routerLink="/publier-un-bien"
-    >
-      <span class="material-symbols-outlined" aria-hidden="true">
-        add_home
-      </span>
-      {{ 'accountDashboard.publish.action' | translate }}
-    </a>
-  </section>
+  </div>
 </div>
 
 @if (selectedAppointment(); as appointment) {
