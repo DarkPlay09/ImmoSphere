@@ -72,45 +72,44 @@
     />
   }
 
-  <section
-    class="account-dashboard__section"
-    aria-labelledby="dashboard-appointments-title"
+  <app-section-card
+    class="account-dashboard__visits"
+    titleKey="accountDashboard.appointments.title"
+    iconSrc="icons/agency-management/nav-appointments.svg"
   >
-    <div class="account-dashboard__section-header">
-      <div class="account-dashboard__section-heading">
-        <h2 id="dashboard-appointments-title">
-          {{ 'accountDashboard.appointments.title' | translate }}
-        </h2>
 
-        @if (store.appointmentsStatus() === 'ready') {
-          <span class="account-dashboard__count">
-            {{ store.upcomingCount() }}
-          </span>
-        }
-      </div>
+    <a
+      section-card-actions
+      class="account-dashboard__section-link"
+      routerLink="/account/appointments"
+    >
+      {{ 'accountDashboard.appointments.viewAll' | translate }}
 
-      <a
-        class="account-dashboard__section-link"
-        routerLink="/account/appointments"
+      <span
+        class="material-symbols-outlined"
+        aria-hidden="true"
       >
-        {{ 'accountDashboard.appointments.viewAll' | translate }}
-        <span class="material-symbols-outlined" aria-hidden="true">
-          arrow_forward
-        </span>
-      </a>
-    </div>
+      arrow_forward
+    </span>
+    </a>
 
     @switch (store.appointmentsStatus()) {
-      @case ('idle') {
-        <app-loading-state labelKey="appointments.list.loading" />
-      }
 
+      @case ('idle')
       @case ('loading') {
-        <app-loading-state labelKey="appointments.list.loading" />
+
+        <app-loading-state
+          labelKey="appointments.list.loading"
+        />
+
       }
 
       @case ('error') {
-        <app-alert titleKey="appointments.list.error" tone="danger">
+
+        <app-alert
+          titleKey="appointments.list.error"
+          tone="danger"
+        >
           <app-action-button
             alert-actions
             labelKey="ui.alert.retry"
@@ -118,19 +117,28 @@
             (actionRequested)="store.refreshAppointments()"
           />
         </app-alert>
+
       }
 
       @case ('ready') {
+
         <div class="account-dashboard__appointments">
-          @for (appointment of store.nextAppointments(); track appointment.id) {
+
+          @for (
+            appointment of store.nextAppointments();
+            track appointment.id
+            ) {
+
             <app-appointment-card
               [appointment]="appointment"
               (detailsRequested)="openAppointment($event)"
             />
+
           } @empty {
+
             <app-empty-state
-              titleKey="appointments.list.emptyTitle"
-              descriptionKey="appointments.list.emptyDescription"
+              titleKey="accountDashboard.appointments.emptyTitle"
+              [compact]="true"
               iconSrc="icons/property-detail/calendar.svg"
             >
               <a
@@ -141,11 +149,16 @@
                 {{ 'accountDashboard.actions.search' | translate }}
               </a>
             </app-empty-state>
+
           }
+
         </div>
+
       }
+
     }
-  </section>
+
+  </app-section-card>
 
   <app-recent-property-views />
 

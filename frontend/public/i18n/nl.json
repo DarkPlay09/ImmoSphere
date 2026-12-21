@@ -4743,6 +4743,7 @@
     "welcomeDefault": "Welkom",
     "appointments": {
       "title": "Mijn volgende afspraken",
+      "emptyTitle": "Geen geplande bezoeken",
       "viewAll": "Volledige agenda bekijken"
     },
     "properties": {

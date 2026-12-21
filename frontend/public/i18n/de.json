@@ -4742,6 +4742,7 @@
     "welcomeDefault": "Willkommen",
     "appointments": {
       "title": "Meine nächsten Termine",
+      "emptyTitle": "Keine anstehenden Besichtigungen",
       "viewAll": "Alle Termine anzeigen"
     },
     "properties": {

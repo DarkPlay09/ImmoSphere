@@ -4746,6 +4746,7 @@
     "welcomeDefault": "Bienvenue",
     "appointments": {
       "title": "Mes prochains rendez-vous",
+      "emptyTitle": "Aucune visite à venir",
       "viewAll": "Voir l'agenda complet"
     },
     "properties": {

@@ -22,6 +22,7 @@ import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loadi
 
 import { AccountDashboardStore } from '../../data-access/account-dashboard.store';
 import { RecentPropertyViewsComponent } from '../../components/recent-property-views/recent-property-views.component';
+import { SectionCardComponent } from '../../../../shared/ui/section-card/section-card.component';
 
 @Component({
   selector: 'app-account-dashboard',
@@ -31,6 +32,7 @@ import { RecentPropertyViewsComponent } from '../../components/recent-property-v
     TranslatePipe,
     AppointmentCardComponent,
     AppointmentDetailsDrawerComponent,
+    SectionCardComponent,
     StatCardComponent,
     AlertComponent,
     ActionButtonComponent,

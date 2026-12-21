@@ -4742,6 +4742,7 @@
     "welcomeDefault": "Welcome",
     "appointments": {
       "title": "My upcoming appointments",
+      "emptyTitle": "No upcoming viewings",
       "viewAll": "View full schedule"
     },
     "properties": {
