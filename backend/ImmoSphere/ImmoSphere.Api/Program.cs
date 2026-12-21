@@ -203,6 +203,17 @@ builder.Services.AddRateLimiter(options =>
         )
     );
 
+    options.AddPolicy("changement-adresse-email", context => RateLimitPartition.GetFixedWindowLimiter(
+        partitionKey: context.User.FindFirst(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)?.Value
+            ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        factory: _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 5,
+            Window = TimeSpan.FromMinutes(5),
+            QueueLimit = 0,
+            AutoReplenishment = true
+        }));
+
     // Changement de mot de passe depuis le profil : limite les essais du mot de passe actuel (par compte).
     options.AddPolicy("changement-mot-de-passe", context => RateLimitPartition.GetFixedWindowLimiter(
         partitionKey: context.User.FindFirst(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)?.Value
@@ -316,6 +327,7 @@ builder.Services.AddHttpClient<IBceRepository, BceRepository>(client =>
     client.Timeout = TimeSpan.FromSeconds(10);
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddScoped<IEmailConfirmationService, EmailConfirmationService>();
+builder.Services.AddScoped<EmailChangeCodeService>();
 builder.Services.AddScoped<IAgenceService, AgenceService>();
 builder.Services.AddScoped<IAvisService, AvisService>();
 builder.Services.AddScoped<ILoginService, LoginService>();

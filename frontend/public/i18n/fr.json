@@ -1403,6 +1403,16 @@
       "saving": "Enregistrement…",
       "saved": "Vos informations personnelles ont été mises à jour."
     },
+    "emailChange": {
+      "sent": "Un code a été envoyé à votre nouvelle adresse. Votre adresse de connexion actuelle reste active jusqu’à la confirmation.",
+      "code": "Code reçu par e-mail",
+      "confirm": "Confirmer et enregistrer",
+      "resend": "Renvoyer le code",
+      "required": "Saisissez les six chiffres du code reçu par e-mail.",
+      "invalidCode": "Le code est invalide ou expiré. Vérifiez-le ou demandez un nouveau code.",
+      "sendFailed": "Le code n’a pas pu être envoyé. Réessayez dans quelques instants.",
+      "rateLimited": "Trop de demandes de code. Réessayez dans quelques minutes."
+    },
     "fields": {
       "givenName": "Prénom",
       "name": "Nom",

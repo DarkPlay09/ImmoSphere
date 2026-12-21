@@ -1,3 +1,4 @@
+using System.Net;
 using ImmoSphere.Domain.Services.Interfaces;
 using MailKit;
 using MailKit.Net.Smtp;
@@ -24,7 +25,7 @@ public class SmtpEmailService : IEmailService, IEmailWithAttachmentsService
         var message = new MimeMessage();
         message.To.Add(MailboxAddress.Parse(to));
         message.Subject = subject;
-        message.Body = new BodyBuilder { HtmlBody = body }.ToMessageBody();
+        message.Body = ImmoSphereEmailTemplate.CreateBody(body).ToMessageBody();
         await SendAsync(message);
     }
 
@@ -35,7 +36,8 @@ public class SmtpEmailService : IEmailService, IEmailWithAttachmentsService
         // Les destinataires ne voient pas les adresses des autres parties.
         foreach (var recipient in recipients)
             message.Bcc.Add(MailboxAddress.Parse(recipient));
-        var builder = new BodyBuilder { TextBody = body };
+        var html = $"<p>{WebUtility.HtmlEncode(body).ReplaceLineEndings("<br>")}</p>";
+        var builder = ImmoSphereEmailTemplate.CreateBody(html, body);
         foreach (var attachment in attachments)
             builder.Attachments.Add(attachment.Name, attachment.Content, ContentType.Parse(attachment.MimeType));
         message.Body = builder.ToMessageBody();

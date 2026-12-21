@@ -5,6 +5,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { finalize } from 'rxjs';
+import type { Observable } from 'rxjs';
 
 import { AuthApiService } from '../../../auth/data-access/auth-api.service';
 import type { UpdateProfileRequest } from '../../../auth/data-access/auth-api.service';
@@ -61,6 +62,8 @@ export class MyProfileComponent {
   readonly saving = signal(false);
   readonly saved = signal(false);
   readonly errorKey = signal<string | null>(null);
+  readonly pendingEmail = signal<string | null>(null);
+  readonly emailChangeCode = new FormControl('', { nonNullable: true });
 
   readonly tabs = [
     { id: 'personal', labelKey: 'profile.tabs.personal' },
@@ -144,7 +147,12 @@ export class MyProfileComponent {
     this.errorKey.set(null);
   }
 
-  save(): void {
+  resetEmailConfirmation(): void {
+    this.pendingEmail.set(null);
+    this.emailChangeCode.reset();
+  }
+
+  save(resend = false): void {
     if (this.saving()) {
       return;
     }
@@ -174,11 +182,25 @@ export class MyProfileComponent {
     }
 
     const data = this.form.getRawValue();
+    const user = this.currentUser();
+    if (!user) {
+      return;
+    }
+    const emailChanged = data.email.toLowerCase() !== user.email.toLowerCase();
+    const shouldSendCode = emailChanged && (resend || this.pendingEmail() !== data.email);
+    const emailChangeCode = this.emailChangeCode.value.trim();
+    if (emailChanged && !shouldSendCode && !/^[0-9]{6}$/.test(emailChangeCode)) {
+      this.errorKey.set('profile.emailChange.required');
+      this.element.nativeElement.querySelector<HTMLInputElement>('#profile-email-code')?.focus();
+      return;
+    }
+
     const request: UpdateProfileRequest = {
       givenName: data.givenName,
       name: data.name,
       email: data.email,
       phoneNumber: data.phoneNumber || null,
+      ...(emailChanged && !shouldSendCode ? { emailChangeCode } : {}),
       ...(this.isAgent()
         ? {
             enterpriseNumber: data.enterpriseNumber || null,
@@ -186,28 +208,37 @@ export class MyProfileComponent {
           }
         : {}),
     };
-    const userId = this.session.user()?.id;
     this.saving.set(true);
     this.form.disable();
+    this.emailChangeCode.disable();
 
-    this.api
-      .updateProfile(request)
+    const operation: Observable<AuthenticatedUser | void> = shouldSendCode
+      ? this.api.requestEmailChange(data.email)
+      : this.api.updateProfile(request);
+    operation
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {
           this.form.enable();
+          this.emailChangeCode.enable();
           this.configureAgentValidators(this.session.user()?.role);
           this.saving.set(false);
         }),
       )
       .subscribe({
-        next: (user) => {
-          if (!user || user.id !== userId || typeof user.email !== 'string') {
+        next: (updatedUser) => {
+          if (shouldSendCode) {
+            this.emailChangeCode.reset();
+            this.pendingEmail.set(data.email);
+            return;
+          }
+          if (!updatedUser || updatedUser.id !== user.id || typeof updatedUser.email !== 'string') {
             this.errorKey.set('profile.errors.server');
             return;
           }
-          this.session.updateCurrentUser(user);
-          this.fillForm(user);
+          this.session.updateCurrentUser(updatedUser);
+          this.fillForm(updatedUser);
+          this.resetEmailConfirmation();
           this.saved.set(true);
         },
         error: (error: HttpErrorResponse) => {
@@ -216,12 +247,18 @@ export class MyProfileComponent {
             void this.router.navigate(['/login']);
           } else if (error.status === 409) {
             this.errorKey.set(error.error?.code === 'profile_conflict' ? 'profile.errors.server' : 'profile.errors.emailExists');
+          } else if (error.status === 429 && shouldSendCode) {
+            this.errorKey.set('profile.emailChange.rateLimited');
+          } else if (error.error?.code === 'EMAIL_CHANGE_INVALID_TOKEN') {
+            this.errorKey.set('profile.emailChange.invalidCode');
           } else if (error.status === 400 || error.status === 422) {
             this.errorKey.set('profile.errors.invalid');
           } else if (error.status === 404 || error.status === 405) {
             this.errorKey.set('profile.errors.unavailable');
           } else if (error.status === 0) {
             this.errorKey.set('profile.errors.network');
+          } else if (shouldSendCode) {
+            this.errorKey.set('profile.emailChange.sendFailed');
           } else {
             this.errorKey.set('profile.errors.server');
           }

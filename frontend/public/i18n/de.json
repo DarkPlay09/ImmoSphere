@@ -1399,6 +1399,16 @@
       "saving": "Wird gespeichert…",
       "saved": "Ihre persönlichen Daten wurden aktualisiert."
     },
+    "emailChange": {
+      "sent": "Ein Code wurde an Ihre neue Adresse gesendet. Ihre bisherige E-Mail-Adresse bleibt bis zur Bestätigung für die Anmeldung gültig.",
+      "code": "Per E-Mail erhaltener Code",
+      "confirm": "Bestätigen und speichern",
+      "resend": "Code erneut senden",
+      "required": "Geben Sie den sechsstelligen Code aus der E-Mail ein.",
+      "invalidCode": "Der Code ist ungültig oder abgelaufen. Prüfen Sie ihn oder fordern Sie einen neuen Code an.",
+      "sendFailed": "Der Code konnte nicht gesendet werden. Versuchen Sie es in Kürze erneut.",
+      "rateLimited": "Zu viele Codes angefordert. Versuchen Sie es in einigen Minuten erneut."
+    },
     "fields": {
       "givenName": "Vorname",
       "name": "Nachname",

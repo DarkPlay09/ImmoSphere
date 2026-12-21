@@ -1,9 +1,13 @@
+using ImmoSphere.Domain.Exceptions.Profile;
 using ImmoSphere.Infrastructure.Identity;
 using ImmoSphere.Infrastructure.Persistence;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using ImmoSphere.Infrastructure.Repositories;
+using ImmoSphere.Infrastructure.Services.Email;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -12,6 +16,63 @@ namespace ImmoSphere.Infrastructure.Tests.Repositories;
 [TestClass]
 public sealed class UserRepositoryTest
 {
+    [TestMethod]
+    public async Task ProfileEmailChangeRequiresATokenForTheNewAddress()
+    {
+        const string oldEmail = "ancienne@example.test";
+        const string newEmail = "nouvelle@example.test";
+        var databaseName = Guid.NewGuid().ToString();
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddDataProtection().UseEphemeralDataProtectionProvider();
+        services.AddDbContext<ApplicationDbContext>(options => options
+            .UseInMemoryDatabase(databaseName)
+            .ConfigureWarnings(warnings => warnings.Ignore(InMemoryEventId.TransactionIgnoredWarning)));
+        services.AddIdentityCore<ApplicationUser>(options => options.User.RequireUniqueEmail = true)
+            .AddRoles<IdentityRole>()
+            .AddEntityFrameworkStores<ApplicationDbContext>()
+            .AddDefaultTokenProviders();
+        await using var provider = services.BuildServiceProvider();
+        await using var scope = provider.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+        var user = new ApplicationUser { Id = "user", UserName = oldEmail, Email = oldEmail, EmailConfirmed = true };
+        Assert.IsTrue((await users.CreateAsync(user)).Succeeded);
+        db.Utilisateurs.Add(new UtilisateurEntity { IdentityUserId = user.Id, Nom = "Dupont", Prenom = "Alice" });
+        await db.SaveChangesAsync();
+
+        var service = new UpdateProfileService(new UserRepository(db, users, NullLogger<UserRepository>.Instance));
+        var codes = new EmailChangeCodeService(users, scope.ServiceProvider.GetRequiredService<IDataProtectionProvider>());
+        var previousCode = await codes.GenerateAsync(user, newEmail);
+        var code = await codes.GenerateAsync(user, newEmail);
+        StringAssert.Matches(code, new System.Text.RegularExpressions.Regex("^[0-9]{6}$"));
+        Assert.AreNotEqual(previousCode, code);
+        Assert.IsNull(await codes.VerifyAsync(user, newEmail, previousCode));
+        Assert.IsNull(await codes.VerifyAsync(user, "autre@example.test", code));
+        var token = await codes.VerifyAsync(user, newEmail, code);
+        Assert.IsNotNull(token);
+        var missingToken = await Assert.ThrowsExactlyAsync<InvalidInformationsExeption>(() =>
+            service.UpdateProfileWithProfessionalFieldsAsync(user.Id, "Alice", "Dupont", newEmail, null, null, null));
+        Assert.AreEqual("EMAIL_CHANGE_CONFIRMATION_REQUIRED", missingToken.Code);
+        var wrongAddress = await Assert.ThrowsExactlyAsync<InvalidInformationsExeption>(() =>
+            service.UpdateProfileWithProfessionalFieldsAsync(user.Id, "Alice", "Dupont", "autre@example.test", null, null, null, token));
+        Assert.AreEqual("EMAIL_CHANGE_INVALID_TOKEN", wrongAddress.Code);
+        db.ChangeTracker.Clear();
+        Assert.IsNotNull(await users.FindByEmailAsync(oldEmail));
+        Assert.IsNull(await users.FindByEmailAsync(newEmail));
+
+        var updated = await service.UpdateProfileWithProfessionalFieldsAsync(
+            user.Id, "Alice", "Dupont", newEmail, null, null, null, token);
+        Assert.AreEqual(newEmail, updated.Email);
+        db.ChangeTracker.Clear();
+        var confirmed = await users.FindByEmailAsync(newEmail);
+        Assert.IsNotNull(confirmed);
+        Assert.AreEqual(newEmail, confirmed.UserName);
+        Assert.IsTrue(confirmed.EmailConfirmed);
+        Assert.IsNull(await users.FindByEmailAsync(oldEmail));
+        Assert.IsNull(await codes.VerifyAsync(confirmed, newEmail, code));
+    }
+
     [TestMethod]
     [DataRow(RoleNames.Notaire, "0999999922", true, false, false)]
     [DataRow(RoleNames.Notaire, "0999999922", true, true, true)]

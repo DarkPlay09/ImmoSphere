@@ -25,12 +25,14 @@ describe('MyProfileComponent', () => {
   let component: MyProfileComponent;
   let user = signal<AuthenticatedUser | null>(initialUser);
   let updateProfile = vi.fn();
+  let requestEmailChange = vi.fn();
   let updateCurrentUser = vi.fn();
   let router: Router;
 
   beforeEach(async () => {
     user = signal<AuthenticatedUser | null>(initialUser);
     updateProfile = vi.fn();
+    requestEmailChange = vi.fn();
     updateCurrentUser = vi.fn((updated: AuthenticatedUser) => user.set(updated));
 
     await TestBed.configureTestingModule({
@@ -38,7 +40,7 @@ describe('MyProfileComponent', () => {
       providers: [
         provideRouter([]),
         provideTranslateService({ lang: 'fr', fallbackLang: 'fr' }),
-        { provide: AuthApiService, useValue: { updateProfile } },
+        { provide: AuthApiService, useValue: { updateProfile, requestEmailChange } },
         { provide: NotaryProfileApiService, useValue: {
           getProfile: () => of(null), getProvinces: () => of([{ id: 1, name: 'Liège' }]),
           getVerificationRequests: () => of([]),
@@ -172,6 +174,42 @@ describe('MyProfileComponent', () => {
     expect(component.errorKey()).toBe('profile.errors.emailExists');
     expect(component.saved()).toBe(false);
     expect(updateCurrentUser).not.toHaveBeenCalled();
+  });
+
+  it('garde l’adresse de connexion actuelle jusqu’à la confirmation du code', () => {
+    const updated = { ...initialUser, email: 'nouvelle@example.be' };
+    requestEmailChange.mockReturnValue(of(undefined));
+    updateProfile
+      .mockReturnValueOnce(throwError(() => new HttpErrorResponse({
+        status: 400,
+        error: { code: 'EMAIL_CHANGE_INVALID_TOKEN' },
+      })))
+      .mockReturnValueOnce(of(updated));
+    component.form.controls.email.setValue(updated.email);
+
+    component.save();
+    expect(requestEmailChange).toHaveBeenCalledWith(updated.email);
+    expect(component.pendingEmail()).toBe(updated.email);
+    expect(updateProfile).not.toHaveBeenCalled();
+
+    component.emailChangeCode.setValue('12345');
+    component.save();
+    expect(updateProfile).not.toHaveBeenCalled();
+    expect(component.errorKey()).toBe('profile.emailChange.required');
+
+    component.emailChangeCode.setValue('123456');
+    component.save();
+    expect(component.errorKey()).toBe('profile.emailChange.invalidCode');
+    expect(user()?.email).toBe(initialUser.email);
+
+    component.emailChangeCode.setValue('012345');
+    component.save();
+    expect(updateProfile).toHaveBeenLastCalledWith(expect.objectContaining({
+      email: updated.email,
+      emailChangeCode: '012345',
+    }));
+    expect(updateCurrentUser).toHaveBeenCalledWith(updated);
+    expect(component.pendingEmail()).toBeNull();
   });
 
   it('redirige vers forgot-password avec l’adresse enregistrée', () => {

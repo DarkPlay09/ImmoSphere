@@ -15,7 +15,8 @@ public interface IUpdateProfileService
             string email,
             string? phoneNumber,
             string? enterpriseNumber,
-            string? approvalNumber)
+            string? approvalNumber,
+            string? emailChangeToken = null)
     {
         var updated = await UpdateProfileAsync(userId, givenName, name, email, phoneNumber);
         return (updated.Id, updated.GivenName, updated.Name, updated.Email, updated.PhoneNumber, enterpriseNumber, approvalNumber);

@@ -325,7 +325,7 @@ public class UserRepository : IUserRepository
             if (string.IsNullOrWhiteSpace(emailChangeToken))
             {
                 throw new InvalidInformationsExeption(
-                    "La nouvelle adresse e-mail doit être confirmée.");
+                    "La nouvelle adresse e-mail doit être confirmée.", "EMAIL_CHANGE_CONFIRMATION_REQUIRED");
             }
 
             // Dans ImmoSphere, le UserName correspond à l'e-mail
@@ -375,7 +375,7 @@ public class UserRepository : IUserRepository
         if (result.Errors.Any(e => e.Code == "InvalidToken"))
         {
             throw new InvalidInformationsExeption(
-                "Le jeton de confirmation est invalide.");
+                "Le jeton de confirmation est invalide ou expiré.", "EMAIL_CHANGE_INVALID_TOKEN");
         }
 
         throw new InvalidOperationException(

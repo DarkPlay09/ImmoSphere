@@ -1400,6 +1400,16 @@
       "saving": "Bezig met opslaan…",
       "saved": "Uw persoonlijke gegevens zijn bijgewerkt."
     },
+    "emailChange": {
+      "sent": "Er is een code naar uw nieuwe adres gestuurd. Uw huidige e-mailadres blijft geldig om in te loggen totdat u de wijziging bevestigt.",
+      "code": "Via e-mail ontvangen code",
+      "confirm": "Bevestigen en opslaan",
+      "resend": "Code opnieuw verzenden",
+      "required": "Voer de zescijferige code in die u per e-mail hebt ontvangen.",
+      "invalidCode": "De code is ongeldig of verlopen. Controleer de code of vraag een nieuwe aan.",
+      "sendFailed": "De code kon niet worden verzonden. Probeer het zo meteen opnieuw.",
+      "rateLimited": "Te veel codes aangevraagd. Probeer het over enkele minuten opnieuw."
+    },
     "fields": {
       "givenName": "Voornaam",
       "name": "Achternaam",

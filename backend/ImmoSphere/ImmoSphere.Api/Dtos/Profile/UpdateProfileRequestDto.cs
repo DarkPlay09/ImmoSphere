@@ -8,4 +8,7 @@ public class UpdateProfileRequestDto
     public string? PhoneNumber { get; set; }
     public string? EnterpriseNumber { get; set; }
     public string? ApprovalNumber { get; set; }
+    public string? EmailChangeCode { get; set; }
 }
+
+public record RequestEmailChangeDto(string Email);
