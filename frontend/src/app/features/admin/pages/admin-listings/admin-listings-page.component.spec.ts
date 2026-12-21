@@ -180,8 +180,19 @@ describe('AdminListingsPageComponent', () => {
     const editLinks = Array.from(
       element().querySelectorAll<HTMLAnchorElement>('.admin-all-listings__edit-btn'),
     );
-    // Seule l'annonce non vendue (101) propose l'action Modifier.
+    // Seule l'annonce non vendue (101) propose l'action Modifier en bouton icône accessible.
     expect(editLinks).toHaveLength(1);
     expect(editLinks[0].getAttribute('href')).toBe('/publier-un-bien?draftId=101');
+    expect(editLinks[0].getAttribute('title')).toBe('admin.allListings.actions.edit');
+    expect(editLinks[0].getAttribute('aria-label')).toBe('admin.allListings.actions.editAria');
+    expect(editLinks[0].querySelector('.material-symbols-outlined')?.textContent?.trim()).toBe('edit');
+
+    const deleteButtons = Array.from(
+      element().querySelectorAll<HTMLButtonElement>('.admin-all-listings__delete-btn'),
+    );
+    expect(deleteButtons).toHaveLength(2);
+    expect(deleteButtons[0].getAttribute('title')).toBe('admin.allListings.actions.delete');
+    expect(deleteButtons[0].getAttribute('aria-label')).toBe('admin.allListings.actions.deleteAria');
+    expect(deleteButtons[0].querySelector('.material-symbols-outlined')?.textContent?.trim()).toBe('delete');
   });
 });

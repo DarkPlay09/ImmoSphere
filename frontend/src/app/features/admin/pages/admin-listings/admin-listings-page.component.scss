@@ -382,22 +382,27 @@ $danger-bg: #fef2f2;
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+  }
+
+  &__action-icon {
+    font-size: 18px;
+    line-height: 1;
   }
 
   &__edit-btn {
     display: inline-flex;
     align-items: center;
-    padding: 7px 14px;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
     border: 1px solid #d7c7de;
     border-radius: 8px;
     background: #f5f2f9;
     color: $primary;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
     text-decoration: none;
-    white-space: nowrap;
+    transition: background-color 0.15s ease;
 
     &:hover {
       background: #ebe2f1;
@@ -410,16 +415,18 @@ $danger-bg: #fef2f2;
   }
 
   &__delete-btn {
-    padding: 7px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
     border: 1px solid #f5c2c7;
     border-radius: 8px;
     background: $danger-bg;
     color: $danger;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
     cursor: pointer;
-    white-space: nowrap;
+    transition: background-color 0.15s ease;
 
     &:hover {
       background: #fee2e2;
@@ -544,14 +551,14 @@ $danger-bg: #fef2f2;
 
     &__actions-group {
       display: flex;
+      justify-content: flex-end;
       width: 100%;
     }
 
     &__edit-btn,
     &__delete-btn {
-      flex: 1 1 auto;
-      justify-content: center;
-      text-align: center;
+      width: 40px;
+      height: 40px;
     }
   }
 }
