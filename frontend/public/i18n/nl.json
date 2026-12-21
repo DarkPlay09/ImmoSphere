@@ -1410,16 +1410,6 @@
       "saving": "Bezig met opslaan…",
       "saved": "Uw persoonlijke gegevens zijn bijgewerkt."
     },
-    "emailChange": {
-      "sent": "Er is een code naar uw nieuwe adres gestuurd. Uw huidige e-mailadres blijft geldig om in te loggen totdat u de wijziging bevestigt.",
-      "code": "Via e-mail ontvangen code",
-      "confirm": "Bevestigen en opslaan",
-      "resend": "Code opnieuw verzenden",
-      "required": "Voer de zescijferige code in die u per e-mail hebt ontvangen.",
-      "invalidCode": "De code is ongeldig of verlopen. Controleer de code of vraag een nieuwe aan.",
-      "sendFailed": "De code kon niet worden verzonden. Probeer het zo meteen opnieuw.",
-      "rateLimited": "Te veel codes aangevraagd. Probeer het over enkele minuten opnieuw."
-    },
     "fields": {
       "givenName": "Voornaam",
       "name": "Achternaam",
@@ -1448,10 +1438,7 @@
   "account": {
     "space": "Persoonlijke omgeving",
     "navigation": {
-      "activity": "Mijn activiteit",
-      "project": "Mijn vastgoedproject",
-      "cases": "Mijn notariële dossiers",
-      "simulator": "Registratierechten"
+      "personal": "Mijn account"
     },
     "authentication": {
       "title": "Aanmelden vereist",
@@ -2374,7 +2361,8 @@
         "EN_ATTENTE": "In afwachting"
       },
       "actions": {
-        "view": "Profielvoorbeeld van {{name}} bekijken",
+        "view": "Profiel van {{name}} bekijken (binnenkort beschikbaar)",
+        "edit": "{{name}} bewerken (binnenkort beschikbaar)",
         "more": "Meer acties voor {{name}}"
       },
       "loading": "Team wordt geladen...",
@@ -2783,7 +2771,7 @@
         "noPrice": "Niet vermeld",
         "subscribe": "Afsluiten",
         "subscribeLabel": "Formule “{{plan}}” afsluiten",
-        "noteSubscribe": "Prijs per periode, in euro. De betaling is gesimuleerd: er worden geen bankgegevens gevraagd.",
+        "noteSubscribe": "Gebruik alleen een Stripe-testkaart. Er wordt geen echt geld afgeschreven.",
         "noteActive": "Uw kantoor heeft al een actief abonnement: verleng het via “Mijn abonnement beheren”. Van formule veranderen is niet online mogelijk.",
         "listingLimitUnlimited": "Onbeperkt aantal gepubliceerde advertenties",
         "includedLabel": "Inbegrepen diensten",
@@ -2878,8 +2866,8 @@
           "price": "Te betalen bedrag"
         },
         "payment": {
-          "title": "Gesimuleerde betaling (demonstratie)",
-          "description": "Er wordt geen echte betaling uitgevoerd en er worden geen bankgegevens gevraagd.",
+          "title": "Stripe Checkout · Test",
+          "description": "Gebruik alleen een Stripe-testkaart. Er wordt geen echt geld afgeschreven.",
           "resultLegend": "Resultaat van de betaling",
           "accepted": "Aanvaard",
           "declined": "Geweigerd"
@@ -2888,7 +2876,7 @@
           "cancel": "Annuleren",
           "continue": "Verder naar betaling",
           "back": "Terug",
-          "pay": "Betaling bevestigen",
+          "pay": "Doorgaan naar Stripe",
           "paying": "Betaling bezig...",
           "close": "Sluiten",
           "retry": "Betaling opnieuw proberen",
@@ -3016,31 +3004,6 @@
         "network": "Geen verbinding met de server. Controleer uw verbinding en probeer opnieuw.",
         "server": "De bewerking is mislukt. Probeer opnieuw."
       }
-    },
-    "demoteManager": {
-      "menuItem": "Beheerdersrol intrekken",
-      "title": "Beheerdersrol intrekken?",
-      "description": "{{name}} wordt een gewone vastgoedmakelaar bij {{agency}}. De persoon blijft in het team en behoudt al zijn advertenties.",
-      "confirm": "Beheerdersrol intrekken",
-      "demoting": "Bezig met bijwerken...",
-      "success": "{{name}} is nu een gewone vastgoedmakelaar.",
-      "errors": {
-        "AGENCE_LAST_MANAGER": "Kan deze rol niet intrekken: het kantoor moet minstens één beheerder behouden.",
-        "CANNOT_REMOVE_SELF": "U kunt uw eigen beheerdersrol niet intrekken.",
-        "AGENT_NOT_MANAGER": "Dit lid heeft de beheerdersrol niet meer.",
-        "AGENT_NOT_IN_AGENCY": "U kunt geen lid van een ander kantoor wijzigen.",
-        "AGENT_NOT_FOUND": "Deze makelaar maakt geen deel meer uit van uw team."
-      }
-    },
-    "memberPreview": {
-      "title": "Voorbeeld — {{name}}",
-      "agency": "Kantoor",
-      "email": "Professioneel e-mailadres",
-      "phone": "Professioneel telefoonnummer",
-      "listings": "Actieve advertenties",
-      "services": "Diensten van het kantoor",
-      "notProvided": "Niet opgegeven",
-      "close": "Sluiten"
     },
     "listings": {
       "title": "Mijn advertenties",
@@ -3429,20 +3392,6 @@
           "actions": "Acties"
         },
         "moreUnavailable": "Binnenkort beschikbaar",
-        "menu": {
-          "view": "Advertentie bekijken",
-          "edit": "Bewerken",
-          "reassign": "Verantwoordelijke makelaar wijzigen",
-          "unpublish": "Advertentie depubliceren",
-          "cancelSale": "Verkoop annuleren"
-        },
-        "unpublishDialog": {
-          "title": "Deze advertentie depubliceren?",
-          "description": "De advertentie ‘{{title}}’ zal niet langer publiek zichtbaar zijn op ImmoSphere. U kunt deze later opnieuw publiceren.",
-          "confirm": "Depubliceren",
-          "submitting": "Bezig met depubliceren...",
-          "success": "De advertentie werd gedepubliceerd."
-        },
         "empty": {
           "title": "Nog geen advertenties",
           "description": "Advertenties van de makelaars van uw kantoor verschijnen hier.",
@@ -4590,8 +4539,7 @@
         "notFound": "Deze aanvraag werd niet gevonden.",
         "alreadyProcessed": "Deze aanvraag werd al door een andere beheerder behandeld.",
         "reasonRequired": "Een reden van weigering is verplicht.",
-        "documentNotFound": "Dit bewijsstuk werd niet gevonden.",
-        "agencyCreationConflict": "Dit kantoor kan niet worden aangemaakt: de aanvrager behoort al tot een kantoor of dit KBO-nummer is al in gebruik."
+        "documentNotFound": "Dit bewijsstuk werd niet gevonden."
       }
     },
     "faq": {
@@ -4750,10 +4698,6 @@
       "notices": {
         "deleted": "De advertentie ‘{{title}}’ is verwijderd."
       }
-    },
-    "profile": {
-      "title": "Mijn profiel",
-      "description": "Beheer uw persoonlijke gegevens."
     }
   },
   "terms": {
@@ -4793,105 +4737,6 @@
     "approximateNotice": "Afstanden voor panden zonder openbare coördinaten worden geschat vanaf het centrum van hun gemeente. Panden zonder beschikbare locatiegegevens kunnen ontbreken.",
     "zone": "Zoekgebied",
     "removeFilter": "Filter {{label}} verwijderen"
-  },
-  "accountDashboard": {
-    "title": "Dashboard",
-    "welcome": "Hallo {{name}}! Hier vind je een overzicht van je vastgoedactiviteiten.",
-    "subtitle": "Hier vind je je favorieten, geplande bezoeken en advertenties.",
-    "stats": {
-      "viewFavorites": "Mijn favorieten bekijken",
-      "loading": "Laden…",
-      "error": "Gegevens niet beschikbaar",
-      "comingSoon": "Binnenkort beschikbaar"
-    },
-    "eyebrow": "Klantenzone",
-    "welcomeDefault": "Welkom",
-    "appointments": {
-      "title": "Mijn volgende afspraken",
-      "emptyTitle": "Geen geplande bezoeken",
-      "viewAll": "Volledige agenda bekijken"
-    },
-    "properties": {
-      "viewAll": "Mijn advertenties beheren",
-      "published": "Gepubliceerde advertenties",
-      "drafts": "Concepten",
-      "withdrawn": "Ingetrokken advertenties",
-      "emptyTitle": "U hebt geen advertenties",
-      "emptyDescription": "Uw vastgoedadvertenties verschijnen hier."
-    },
-    "actions": {
-      "search": "Een pand zoeken"
-    },
-    "publish": {
-      "label": "Eigenaarszone",
-      "title": "Wilt u een pand verkopen of verhuren?",
-      "description": "Publiceer uw vastgoedadvertentie en beheer bezoekaanvragen vanuit uw persoonlijke omgeving.",
-      "action": "Een pand publiceren"
-    },
-    "history": {
-      "title": "Recent bekeken panden",
-      "clear": "Geschiedenis wissen",
-      "emptyTitle": "Geen recent bekeken panden",
-      "emptyDescription": "De panden die u bekijkt, verschijnen hier.",
-      "error": "Sommige recent bekeken panden konden niet worden geladen.",
-      "perMonth": "/maand",
-      "viewedAt": "Bekeken op {{date}}"
-    }
-  },
-  "acquisitionSimulator": {
-    "title": "Simulator registratierechten",
-    "description": "Bereken een schatting van de registratierechten voor uw volgende vastgoedaankoop in België.",
-    "back": "Terug naar dashboard",
-    "dashboard": {
-      "label": "Aankooptool",
-      "title": "Simulator registratierechten",
-      "description": "Schat de registratierechten en regionale belastingvoordelen voor uw volgende aankoop.",
-      "action": "Berekening starten"
-    },
-    "form": {
-      "title": "Uw vastgoedproject",
-      "price": "Aankoopprijs",
-      "region": "Gewest van het pand",
-      "selectRegion": "Selecteer een gewest",
-      "referenceDate": "Fiscale referentiedatum",
-      "eligible": "Ik voldoe aan de voorwaarden van het gunstregime.",
-      "eligibleDescription": "De voorwaarden verschillen per gewest en persoonlijke situatie. Laat uw notaris uw recht op het voordeel bevestigen.",
-      "automatic": "Automatische berekening bij gewijzigde parameters."
-    },
-    "regions": {
-      "wallonia": "Wallonië",
-      "brussels": "Brussels Hoofdstedelijk Gewest",
-      "flanders": "Vlaanderen"
-    },
-    "result": {
-      "title": "Uw schatting",
-      "registrationFees": "Registratierechten",
-      "rate": "Toegepast tarief",
-      "standardRate": "Normaal tarief",
-      "taxableAmount": "Belastbare grondslag",
-      "allowance": "Abattement",
-      "savings": "Belastingbesparing",
-      "subtotal": "Gedeeltelijk aankoopbudget",
-      "sources": "Bronnen en belastingperiode",
-      "source": "Officiële bron",
-      "rulesUntil": "Ondersteunde belastingregels tot"
-    },
-    "loading": "Bezig met berekenen…",
-    "empty": {
-      "title": "Bereid uw simulatie voor",
-      "description": "Voer de aankoopprijs en het gewest van het pand in voor een schatting."
-    },
-    "errors": {
-      "invalidPrice": "Voer een geldige prijs in tussen € 0,01 en € 100.000.000.",
-      "invalidParameters": "De simulatieparameters zijn ongeldig.",
-      "unsupportedDate": "Er zijn geen belastingregels beschikbaar voor deze datum.",
-      "unavailable": "De simulator is tijdelijk niet beschikbaar."
-    },
-    "information": {
-      "title": "Over deze schatting",
-      "description": "Indicatieve schatting voor een bestaande woning waarop registratierechten van toepassing zijn. De prijs wordt beschouwd als de belastbare grondslag vóór abattement. Notariskosten, btw, administratiekosten, kredietkosten en bijkomende verminderingen zijn niet inbegrepen.",
-      "notaryLink": "Bekijk de simulatoren van Notaire.be"
-    }
   },
   "myFavorites": {
     "eyebrow": "Klantenzone",
@@ -4950,11 +4795,7 @@
       "insertLink": "Invoegen",
       "invalidLink": "Voer een geldig http://- of https://-adres in.",
       "helpHint": "Selecteer tekst en kies een stijl. Links en YouTube-video's tonen automatisch een voorbeeld.",
-      "livePreview": "Live voorbeeld",
-      "bold": "Vet",
-      "boldShortcut": "Vet (Ctrl+B)",
-      "italic": "Cursief",
-      "italicShortcut": "Cursief (Ctrl+I)"
+      "livePreview": "Live voorbeeld"
     },
     "preview": {
       "videoTitle": "Ingesloten YouTube-video",

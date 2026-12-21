@@ -262,16 +262,13 @@ builder.Services.AddScoped<IAvisGestionAgenceRepository, AvisGestionAgenceReposi
 builder.Services.AddScoped<ISignalementAvisRepository, SignalementAvisRepository>();
 builder.Services.AddScoped<IAbonnementAgenceRepository, AbonnementAgenceRepository>();
 builder.Services.AddScoped<IAbonnementPersonnelRepository, AbonnementPersonnelRepository>();
-builder.Services.AddSingleton(
-    builder.Configuration.GetSection("Paiement:Simulation").Get<ConfigurationPaiementSimule>()
-    ?? new ConfigurationPaiementSimule());
 var cleStripe = builder.Configuration["Paiement:Stripe:CleSecrete"];
 if (!string.IsNullOrEmpty(cleStripe) && !StripeCheckoutTest.CleValide(cleStripe))
     throw new InvalidOperationException("Seules les clés secrètes Stripe de test sont autorisées.");
 var origineStripe = builder.Configuration["Paiement:Stripe:OrigineSite"];
 builder.Services.AddHttpClient("StripeTest").AddTypedClient<StripeCheckoutTest>(http => new StripeCheckoutTest(http, cleStripe, origineStripe))
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
-builder.Services.AddSingleton<IPasserelleDePaiement, PasserelleDePaiementSimulee>();
+builder.Services.AddScoped<IPasserelleDePaiement, PasserelleStripe>();
 builder.Services.AddScoped<IAnnoncesAgenceRepository, AnnoncesAgenceRepository>();
 builder.Services.AddScoped<IRendezVousAgenceRepository, RendezVousAgenceRepository>();
 builder.Services.AddScoped<ILanguageRepository, UserRepository>();

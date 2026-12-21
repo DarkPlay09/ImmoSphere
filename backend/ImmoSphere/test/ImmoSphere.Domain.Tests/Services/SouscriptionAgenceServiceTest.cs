@@ -42,6 +42,25 @@ public sealed class SouscriptionAgenceServiceTest
     }
 
     [TestMethod]
+    public async Task CheckoutShouldNotGrantRightsUntilPaymentIsConfirmed()
+    {
+        _passerelle.EnAttente = true;
+        await Assert.ThrowsExactlyAsync<PaiementEnAttenteException>(
+            () => _service.SouscrireAsync(Gestionnaire, FormulePremiumId, SimulationPaiement.Acceptation, CancellationToken.None));
+        Assert.IsNull(_abonnements.SouscriptionCreee);
+        Assert.AreEqual(new CheckoutAbonnement(Gestionnaire, true, AgenceId, Premium, null, null),
+            _passerelle.Demande?.Checkout);
+
+        var fin = new DateOnly(2027, 1, 15);
+        _abonnements.SouscriptionARenouveler = new SouscriptionARenouveler(7, Premium, fin);
+        await Assert.ThrowsExactlyAsync<PaiementEnAttenteException>(
+            () => _service.RenouvelerAsync(Gestionnaire, SimulationPaiement.Acceptation, CancellationToken.None));
+        Assert.IsNull(_abonnements.Prolongation);
+        Assert.AreEqual(new CheckoutAbonnement(Gestionnaire, true, AgenceId, Premium, 7, fin),
+            _passerelle.Demande?.Checkout);
+    }
+
+    [TestMethod]
     public async Task SubscribeShouldPayThePlanPriceThenCreateActiveSubscriptionFromTodayForOneMonth()
     {
         await _service.SouscrireAsync(Gestionnaire, FormulePremiumId, SimulationPaiement.Acceptation, CancellationToken.None);
@@ -188,11 +207,13 @@ public sealed class SouscriptionAgenceServiceTest
     {
         public bool SimulationDeRefusDisponible { get; set; }
         public ResultatPaiement Resultat { get; set; } = ResultatPaiement.Confirme;
+        public bool EnAttente { get; set; }
         public DemandePaiement? Demande { get; private set; }
 
         public Task<ResultatPaiement> DemanderPaiementAsync(DemandePaiement demande, CancellationToken cancellationToken)
         {
             Demande = demande;
+            if (EnAttente) throw new PaiementEnAttenteException(new Uri("https://checkout.stripe.com/"));
             return Task.FromResult(Resultat);
         }
     }

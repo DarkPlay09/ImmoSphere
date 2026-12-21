@@ -1413,16 +1413,6 @@
       "saving": "Enregistrement…",
       "saved": "Vos informations personnelles ont été mises à jour."
     },
-    "emailChange": {
-      "sent": "Un code a été envoyé à votre nouvelle adresse. Votre adresse de connexion actuelle reste active jusqu’à la confirmation.",
-      "code": "Code reçu par e-mail",
-      "confirm": "Confirmer et enregistrer",
-      "resend": "Renvoyer le code",
-      "required": "Saisissez les six chiffres du code reçu par e-mail.",
-      "invalidCode": "Le code est invalide ou expiré. Vérifiez-le ou demandez un nouveau code.",
-      "sendFailed": "Le code n’a pas pu être envoyé. Réessayez dans quelques instants.",
-      "rateLimited": "Trop de demandes de code. Réessayez dans quelques minutes."
-    },
     "fields": {
       "givenName": "Prénom",
       "name": "Nom",
@@ -1451,10 +1441,7 @@
   "account": {
     "space": "Espace personnel",
     "navigation": {
-      "activity": "Mon activité",
-      "project": "Mon projet immobilier",
-      "cases": "Mes dossiers notariaux",
-      "simulator": "Droits d’enregistrement"
+      "personal": "Mon espace"
     },
     "authentication": {
       "title": "Connexion requise",
@@ -2377,7 +2364,8 @@
         "EN_ATTENTE": "En attente"
       },
       "actions": {
-        "view": "Aperçu du profil de {{name}}",
+        "view": "Voir le profil de {{name}} (bientôt disponible)",
+        "edit": "Modifier {{name}} (bientôt disponible)",
         "more": "Autres actions pour {{name}}"
       },
       "loading": "Chargement de l’équipe...",
@@ -2786,7 +2774,7 @@
         "noPrice": "Non communiqué",
         "subscribe": "Souscrire",
         "subscribeLabel": "Souscrire à la formule « {{plan}} »",
-        "noteSubscribe": "Prix par période, en euros. Le paiement est simulé : aucune donnée bancaire n’est demandée.",
+        "noteSubscribe": "Utilisez uniquement une carte de test Stripe. Aucun débit réel ne sera effectué.",
         "noteActive": "Votre agence a déjà un abonnement actif : renouvelez-le depuis « Gérer mon abonnement ». Le changement de formule n’est pas disponible en ligne.",
         "listingLimitUnlimited": "Annonces publiées illimitées",
         "includedLabel": "Services inclus dans la formule",
@@ -2881,8 +2869,8 @@
           "price": "Montant à payer"
         },
         "payment": {
-          "title": "Paiement simulé (démonstration)",
-          "description": "Aucun paiement réel n’est effectué et aucune donnée bancaire n’est demandée.",
+          "title": "Stripe Checkout · Test",
+          "description": "Utilisez uniquement une carte de test Stripe. Aucun débit réel ne sera effectué.",
           "resultLegend": "Résultat du paiement",
           "accepted": "Accepté",
           "declined": "Refusé"
@@ -2891,7 +2879,7 @@
           "cancel": "Annuler",
           "continue": "Continuer vers le paiement",
           "back": "Retour",
-          "pay": "Confirmer le paiement",
+          "pay": "Continuer vers Stripe",
           "paying": "Paiement en cours...",
           "close": "Fermer",
           "retry": "Réessayer le paiement",
@@ -3019,31 +3007,6 @@
         "network": "Connexion au serveur impossible. Vérifiez votre connexion, puis réessayez.",
         "server": "L’opération a échoué. Réessayez."
       }
-    },
-    "demoteManager": {
-      "menuItem": "Retirer le rôle de gestionnaire",
-      "title": "Retirer le rôle de gestionnaire ?",
-      "description": "{{name}} deviendra simple agent immobilier au sein de {{agency}}. La personne reste dans l’équipe et conserve toutes ses annonces.",
-      "confirm": "Retirer le rôle de gestionnaire",
-      "demoting": "Modification en cours...",
-      "success": "{{name}} est désormais simple agent immobilier.",
-      "errors": {
-        "AGENCE_LAST_MANAGER": "Impossible de retirer ce rôle : l’agence doit conserver au moins un gestionnaire.",
-        "CANNOT_REMOVE_SELF": "Vous ne pouvez pas retirer votre propre rôle de gestionnaire.",
-        "AGENT_NOT_MANAGER": "Ce membre n’a plus le rôle de gestionnaire.",
-        "AGENT_NOT_IN_AGENCY": "Vous ne pouvez pas modifier un membre d’une autre agence.",
-        "AGENT_NOT_FOUND": "Cet agent n’est plus dans votre équipe."
-      }
-    },
-    "memberPreview": {
-      "title": "Aperçu — {{name}}",
-      "agency": "Agence",
-      "email": "E-mail professionnel",
-      "phone": "Téléphone professionnel",
-      "listings": "Annonces actives",
-      "services": "Services de l’agence",
-      "notProvided": "Non renseigné",
-      "close": "Fermer"
     },
     "listings": {
       "title": "Mes annonces",
@@ -3432,20 +3395,6 @@
           "actions": "Actions"
         },
         "moreUnavailable": "Bientôt disponible",
-        "menu": {
-          "view": "Voir l’annonce",
-          "edit": "Modifier",
-          "reassign": "Changer l’agent responsable",
-          "unpublish": "Dépublier l’annonce",
-          "cancelSale": "Annuler la vente"
-        },
-        "unpublishDialog": {
-          "title": "Dépublier cette annonce ?",
-          "description": "L’annonce « {{title}} » ne sera plus visible publiquement sur ImmoSphere. Vous pourrez la republier ultérieurement.",
-          "confirm": "Dépublier",
-          "submitting": "Dépublication...",
-          "success": "L’annonce a été dépubliée."
-        },
         "empty": {
           "title": "Aucune annonce pour le moment",
           "description": "Les annonces créées par les agents de votre agence apparaîtront ici.",
@@ -4593,8 +4542,7 @@
         "notFound": "Cette demande est introuvable.",
         "alreadyProcessed": "Cette demande a déjà été traitée par un autre administrateur.",
         "reasonRequired": "Le motif du refus est obligatoire.",
-        "documentNotFound": "Ce justificatif est introuvable.",
-        "agencyCreationConflict": "Impossible de créer cette agence : le demandeur est déjà rattaché à une agence ou ce numéro BCE est déjà utilisé."
+        "documentNotFound": "Ce justificatif est introuvable."
       }
     },
     "faq": {
@@ -4753,10 +4701,6 @@
       "notices": {
         "deleted": "L’annonce « {{title}} » a été supprimée."
       }
-    },
-    "profile": {
-      "title": "Mon profil",
-      "description": "Gérez vos informations personnelles."
     }
   },
   "terms": {
@@ -4796,104 +4740,6 @@
     "approximateNotice": "Les distances des biens sans coordonnées publiques sont estimées depuis le centre de leur commune. Certains biens peuvent être absents si leur localisation est indisponible.",
     "zone": "Zone de recherche",
     "removeFilter": "Supprimer le filtre {{label}}"
-  },
-  "accountDashboard": {
-    "title": "Tableau de bord",
-    "welcome": "Bonjour {{name}} ! Voici un aperçu de votre activité immobilière.",
-    "subtitle": "Retrouvez vos favoris, vos prochaines visites et vos annonces.",
-    "stats": {
-      "viewFavorites": "Voir mes favoris",
-      "loading": "Chargement…",
-      "error": "Données indisponibles",
-      "comingSoon": "Bientôt disponible"
-    },
-    "eyebrow": "Espace client",
-    "welcomeDefault": "Bienvenue",
-    "appointments": {
-      "title": "Mes prochains rendez-vous",
-      "emptyTitle": "Aucune visite à venir",
-      "viewAll": "Voir l'agenda complet"
-    },
-    "properties": {
-      "viewAll": "Gérer mes annonces",
-      "published": "Annonces publiées",
-      "drafts": "Brouillons",
-      "withdrawn": "Annonces retirées",
-      "emptyTitle": "Vous n'avez aucune annonce",
-      "emptyDescription": "Vos annonces immobilières apparaîtront ici."
-    },
-    "actions": {
-      "search": "Rechercher un bien"
-    },
-    "publish": {
-      "label": "Espace propriétaire",
-      "title": "Vous souhaitez vendre ou louer un bien ?",
-      "description": "Publiez votre annonce immobilière et gérez vos demandes de visite depuis votre espace personnel.",
-      "action": "Publier un bien"
-    },
-    "history": {
-      "title": "Dernières consultations",
-      "clear": "Effacer l'historique",
-      "emptyTitle": "Aucune consultation récente",
-      "emptyDescription": "Les annonces que vous consultez apparaîtront ici.",
-      "error": "Impossible de charger certaines annonces consultées.",
-      "viewedAt": "Consulté le {{date}}"
-    }
-  },
-  "acquisitionSimulator": {
-    "title": "Simulateur de droits d'enregistrement",
-    "description": "Estimez les droits d'enregistrement liés à votre prochain achat immobilier en Belgique.",
-    "back": "Retour au tableau de bord",
-    "dashboard": {
-      "label": "Outil d'acquisition",
-      "title": "Simulateur de droits d'enregistrement",
-      "description": "Estimez les droits d'enregistrement et les avantages fiscaux régionaux pour votre prochain achat.",
-      "action": "Lancer le calcul"
-    },
-    "form": {
-      "title": "Votre projet immobilier",
-      "price": "Prix d'achat",
-      "region": "Région du bien",
-      "selectRegion": "Sélectionnez une région",
-      "referenceDate": "Date de référence fiscale",
-      "eligible": "Je remplis les conditions du régime fiscal avantageux.",
-      "eligibleDescription": "Les conditions varient selon la région et votre situation. Faites confirmer votre éligibilité par votre notaire.",
-      "automatic": "Calcul automatique après modification des paramètres."
-    },
-    "regions": {
-      "wallonia": "Wallonie",
-      "brussels": "Bruxelles-Capitale",
-      "flanders": "Flandre"
-    },
-    "result": {
-      "title": "Votre estimation",
-      "registrationFees": "Droits d'enregistrement",
-      "rate": "Taux appliqué",
-      "standardRate": "Taux normal",
-      "taxableAmount": "Base imposable",
-      "allowance": "Abattement",
-      "savings": "Économie fiscale",
-      "subtotal": "Budget partiel d'acquisition",
-      "sources": "Sources et période fiscale",
-      "source": "Source officielle",
-      "rulesUntil": "Barèmes pris en charge jusqu'au"
-    },
-    "loading": "Calcul en cours…",
-    "empty": {
-      "title": "Préparez votre simulation",
-      "description": "Renseignez le prix d'achat et la région du bien pour obtenir une estimation."
-    },
-    "errors": {
-      "invalidPrice": "Veuillez saisir un prix valide, entre 0,01 € et 100 000 000 €.",
-      "invalidParameters": "Les paramètres de simulation sont invalides.",
-      "unsupportedDate": "Les barèmes fiscaux ne sont pas disponibles pour cette date.",
-      "unavailable": "Le simulateur est temporairement indisponible."
-    },
-    "information": {
-      "title": "À propos de cette estimation",
-      "description": "Simulation indicative pour un logement existant soumis aux droits d'enregistrement. Le prix est supposé correspondre à la base imposable avant abattement. Les honoraires, la TVA, les frais administratifs, les frais de crédit et les réductions complémentaires ne sont pas inclus.",
-      "notaryLink": "Consulter les simulateurs de Notaire.be"
-    }
   },
   "myFavorites": {
     "eyebrow": "Espace client",
@@ -4952,11 +4798,7 @@
       "insertLink": "Insérer",
       "invalidLink": "Veuillez saisir une adresse http:// ou https:// valide.",
       "helpHint": "Sélectionnez un texte puis choisissez son style. Les liens et vidéos YouTube affichent un aperçu automatique.",
-      "livePreview": "Aperçu en direct",
-      "bold": "Gras",
-      "boldShortcut": "Gras (Ctrl+B)",
-      "italic": "Italique",
-      "italicShortcut": "Italique (Ctrl+I)"
+      "livePreview": "Aperçu en direct"
     },
     "preview": {
       "videoTitle": "Vidéo YouTube intégrée",

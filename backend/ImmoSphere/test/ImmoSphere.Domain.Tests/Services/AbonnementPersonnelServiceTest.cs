@@ -49,6 +49,25 @@ public sealed class AbonnementPersonnelServiceTest
     }
 
     [TestMethod]
+    public async Task CheckoutShouldNotGrantRightsUntilPaymentIsConfirmed()
+    {
+        _passerelle.EnAttente = true;
+        await Assert.ThrowsExactlyAsync<PaiementEnAttenteException>(
+            () => _service.SouscrireAsync(Particulier, FormulePremiumId, SimulationPaiement.Acceptation, CancellationToken.None));
+        Assert.IsNull(_repo.SouscriptionCreee);
+        Assert.AreEqual(new CheckoutAbonnement(Particulier, false, UtilisateurId, Premium, null, null),
+            _passerelle.Demande?.Checkout);
+
+        var fin = new DateOnly(2027, 1, 15);
+        _repo.SouscriptionARenouveler = new SouscriptionARenouveler(7, Premium, fin);
+        await Assert.ThrowsExactlyAsync<PaiementEnAttenteException>(
+            () => _service.RenouvelerAsync(Particulier, SimulationPaiement.Acceptation, CancellationToken.None));
+        Assert.IsNull(_repo.Prolongation);
+        Assert.AreEqual(new CheckoutAbonnement(Particulier, false, UtilisateurId, Premium, 7, fin),
+            _passerelle.Demande?.Checkout);
+    }
+
+    [TestMethod]
     public async Task FreeParticularShouldHaveLimitOfTwoLockedAiAndFree360()
     {
         _repo.AnnoncesPubliees = 2;
@@ -157,11 +176,13 @@ public sealed class AbonnementPersonnelServiceTest
     private sealed class FakePasserelle : IPasserelleDePaiement
     {
         public bool SimulationDeRefusDisponible => true;
+        public bool EnAttente { get; set; }
         public DemandePaiement? Demande { get; private set; }
 
         public Task<ResultatPaiement> DemanderPaiementAsync(DemandePaiement demande, CancellationToken cancellationToken)
         {
             Demande = demande;
+            if (EnAttente) throw new PaiementEnAttenteException(new Uri("https://checkout.stripe.com/"));
             return Task.FromResult(ResultatPaiement.Confirme);
         }
     }

@@ -21,7 +21,10 @@ public enum SimulationPaiement
 /// Demande de paiement d'une souscription ou d'un renouvellement : montant en euros et référence technique
 /// (agence, formule, opération). Aucune donnée bancaire n'est transmise ni conservée.
 /// </summary>
-public sealed record DemandePaiement(decimal Montant, string Reference, SimulationPaiement Simulation);
+public sealed record DemandePaiement(decimal Montant, string Reference, SimulationPaiement Simulation)
+{
+    public CheckoutAbonnement? Checkout { get; init; }
+}
 
 /// <summary>Souscription à créer pour l'agence au nom du gestionnaire connecté.</summary>
 public sealed record NouvelleSouscription(

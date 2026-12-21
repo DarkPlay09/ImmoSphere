@@ -13,8 +13,7 @@ public sealed class StripeCheckoutTest(HttpClient http, string? cle, string? ori
         valeur is { Length: > 8 } && valeur.StartsWith("sk_test_", StringComparison.Ordinal)
         && valeur[8..].All(char.IsAsciiLetterOrDigit);
 
-    public async Task<SessionStripe> CreerAsync(Guid tentative, FormuleAbonnement formule,
-        bool agence, CancellationToken cancellationToken)
+    public Uri VerifierConfiguration()
     {
         if (!CleValide(cle))
             throw new InvalidOperationException("Stripe nécessite une clé secrète de test.");
@@ -22,7 +21,15 @@ public sealed class StripeCheckoutTest(HttpClient http, string? cle, string? ori
             || (site.Scheme != "https" && !(site.Scheme == "http" && site.IsLoopback))
             || site.UserInfo != "" || site.PathAndQuery != "/" || site.Fragment != "")
             throw new InvalidOperationException("Origine du site invalide.");
-        if (tentative == Guid.Empty || !RegleAbonnementAgence.EstFormuleProposee(formule.Nom)
+        return site;
+    }
+
+    public async Task<SessionStripe> CreerAsync(Guid tentative, FormuleAbonnement formule,
+        bool agence, CancellationToken cancellationToken)
+    {
+        var site = VerifierConfiguration();
+        if (tentative == Guid.Empty || (!RegleAbonnementAgence.EstFormuleProposee(formule.Nom)
+            && !RegleAbonnementAgence.EstFormulePremium(formule.Nom))
             || formule.Prix is not decimal prix || prix <= 0 || prix > 999999.99m
             || decimal.Round(prix, 2) != prix)
             throw new ArgumentException("Tentative ou formule invalide.");

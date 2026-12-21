@@ -30,6 +30,22 @@ public sealed class AbonnementPersonnelControllerTest
     }
 
     [TestMethod]
+    public async Task CheckoutReturnsPendingInsteadOfAnActiveSubscription()
+    {
+        var url = new Uri("https://checkout.stripe.com/c/pay/cs_test_example");
+        _service.Erreur = new PaiementEnAttenteException(url);
+        var controller = CreateController(UserId);
+        var result = (ObjectResult)await controller.Renouveler(null, CancellationToken.None);
+        Assert.AreEqual(202, result.StatusCode);
+        var body = System.Text.Json.JsonSerializer.SerializeToElement(result.Value);
+        Assert.AreEqual(url.AbsoluteUri, body.GetProperty("checkoutUrl").GetString());
+
+        _service.Erreur = new CheckoutIndisponibleException(new InvalidOperationException());
+        result = (ObjectResult)await controller.Renouveler(null, CancellationToken.None);
+        Assert.AreEqual(503, result.StatusCode);
+    }
+
+    [TestMethod]
     public async Task GetStatutShouldExposeFeaturesForAnyAuthenticatedAccount()
     {
         _acces.Statut = new StatutFonctionnalitesCompte(
