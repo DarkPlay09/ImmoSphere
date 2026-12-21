@@ -2,8 +2,15 @@
 
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 
-import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+
+import { PropertyCardComponent } from '../../../../shared/properties/components/property-card/property-card.component';
+
+import { mapPropertySearchResult } from '../../../../shared/properties/mappers/property-search.mapper';
+
+import { toLocale } from '../../../../shared/utils/format-rating';
+
+import { SectionCardComponent } from '../../../../shared/ui/section-card/section-card.component';
 
 import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
 
@@ -31,7 +38,8 @@ interface RecentPropertyView {
   selector: 'app-recent-property-views',
   standalone: true,
   imports: [
-    RouterLink,
+    SectionCardComponent,
+    PropertyCardComponent,
     TranslatePipe,
     EmptyStateComponent,
     LoadingStateComponent,
@@ -100,7 +108,14 @@ export class RecentPropertyViewsComponent {
 
   readonly items = computed(() =>
     (this.result()?.items ?? []).flatMap((item) =>
-      item.property ? [{ entry: item.entry, property: item.property }] : [],
+      item.property
+        ? [
+            {
+              entry: item.entry,
+              property: toCard(item.property),
+            },
+          ]
+        : [],
     ),
   );
 
@@ -113,6 +128,18 @@ export class RecentPropertyViewsComponent {
   readonly detailsLoading = computed(() => this.history.count() > 0 && this.result() === null);
 
   readonly loading = computed(() => this.history.status() === 'loading' || this.detailsLoading());
+
+  private readonly translate = inject(TranslateService);
+
+  readonly dateFormatter = computed(
+    () =>
+      new Intl.DateTimeFormat(toLocale(this.translate.currentLang()), {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'Europe/Brussels',
+      }),
+  );
 
   constructor() {
     this.history.refresh();
@@ -143,16 +170,23 @@ export class RecentPropertyViewsComponent {
     }).format(price);
   }
 
-  formatDate(value: string, locale: string): string {
-    return new Intl.DateTimeFormat(locale, {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-      timeZone: 'Europe/Brussels',
-    }).format(new Date(value));
+  formatDate(value: string): string {
+    return this.dateFormatter().format(new Date(value));
   }
 
   isRental(property: BienDetailResponseDto): boolean {
     return property.typeTransaction.trim().toLowerCase().includes('location');
   }
+}
+
+function toCard(property: BienDetailResponseDto) {
+  return mapPropertySearchResult({
+    ...property,
+    codePostal: String(property.codePostal),
+    imagePrincipale: property.images[0]?.url ?? null,
+    nombrePhotos: property.images.length,
+    nombreChambres: property.caracteristiques.nombreChambres,
+    nombreSallesDeBain: property.caracteristiques.nombreSallesDeBain,
+    surfaceHabitable: property.caracteristiques.surfaceHabitable,
+  });
 }

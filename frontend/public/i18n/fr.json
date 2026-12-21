@@ -4771,7 +4771,7 @@
       "emptyTitle": "Aucune consultation récente",
       "emptyDescription": "Les annonces que vous consultez apparaîtront ici.",
       "error": "Impossible de charger certaines annonces consultées.",
-      "perMonth": "/mois"
+      "viewedAt": "Consulté le {{date}}"
     }
   },
   "acquisitionSimulator": {
@@ -4906,5 +4906,12 @@
       "rust": "Terracotta",
       "crimson": "Rouge sombre"
     }
+  },
+  "propertyCard": {
+    "sale": "À VENDRE",
+    "rent": "À LOUER",
+    "perMonth": "/ mois",
+    "bedrooms": "ch.",
+    "bathrooms": "sdb"
   }
 }

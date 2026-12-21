@@ -4767,7 +4767,8 @@
       "emptyTitle": "Keine zuletzt angesehenen Immobilien",
       "emptyDescription": "Angesehene Immobilien werden hier angezeigt.",
       "error": "Einige zuletzt angesehene Immobilien konnten nicht geladen werden.",
-      "perMonth": "/Monat"
+      "perMonth": "/Monat",
+      "viewedAt": "Angesehen am {{date}}"
     }
   },
   "acquisitionSimulator": {
@@ -4902,5 +4903,12 @@
       "rust": "Terrakotta",
       "crimson": "Dunkelrot"
     }
+  },
+  "propertyCard": {
+    "sale": "ZU VERKAUFEN",
+    "rent": "ZU VERMIETEN",
+    "perMonth": "/Monat",
+    "bedrooms": "Schlafz.",
+    "bathrooms": "Bad"
   }
 }

@@ -4768,7 +4768,8 @@
       "emptyTitle": "Geen recent bekeken panden",
       "emptyDescription": "De panden die u bekijkt, verschijnen hier.",
       "error": "Sommige recent bekeken panden konden niet worden geladen.",
-      "perMonth": "/maand"
+      "perMonth": "/maand",
+      "viewedAt": "Bekeken op {{date}}"
     }
   },
   "acquisitionSimulator": {
@@ -4903,5 +4904,12 @@
       "rust": "Terracotta",
       "crimson": "Donkerrood"
     }
+  },
+  "propertyCard": {
+    "sale": "TE KOOP",
+    "rent": "TE HUUR",
+    "perMonth": "/maand",
+    "bedrooms": "slpk.",
+    "bathrooms": "badk."
   }
 }

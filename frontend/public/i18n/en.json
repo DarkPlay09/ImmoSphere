@@ -4767,7 +4767,8 @@
       "emptyTitle": "No recently viewed properties",
       "emptyDescription": "Properties you view will appear here.",
       "error": "Unable to load some recently viewed properties.",
-      "perMonth": "/month"
+      "perMonth": "/month",
+      "viewedAt": "Viewed on {{date}}"
     }
   },
   "acquisitionSimulator": {
@@ -4902,5 +4903,12 @@
       "rust": "Terracotta",
       "crimson": "Dark red"
     }
+  },
+  "propertyCard": {
+    "sale": "FOR SALE",
+    "rent": "TO RENT",
+    "perMonth": "/month",
+    "bedrooms": "bed",
+    "bathrooms": "bath"
   }
 }
