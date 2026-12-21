@@ -52,7 +52,6 @@ describe('RegisterComponent - type professionnel', () => {
 
     component.form.patchValue({
       agentPhoneNumber: '+32 470 11 22 33',
-      agentEnterpriseNumber: 'BE0403.170.701',
       agentApprovalNumber: 'IPI 501234',
     });
     expect(component.form.valid).toBe(true);
@@ -64,15 +63,14 @@ describe('RegisterComponent - type professionnel', () => {
     component.form.controls.professionalRole.setValue('agent');
     component.form.patchValue({
       agentPhoneNumber: '+32 470 11 22 33',
-      agentEnterpriseNumber: 'BE0403.170.701',
       agentApprovalNumber: 'IPI 501234',
     });
     component.submit();
+    expect(postRegisterForm.mock.calls[0][0]).not.toHaveProperty('bceNumber');
     expect(postRegisterForm).toHaveBeenCalledWith(
       expect.objectContaining({
         accountType: 'agent',
         phoneNumber: '+32 470 11 22 33',
-        bceNumber: 'BE0403.170.701',
         approvalNumber: 'IPI 501234',
       }),
     );

@@ -128,3 +128,38 @@ describe('RegisterComponent', () => {
   });
 });
  */
+
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
+import { describe, expect, it } from 'vitest';
+
+import { AuthApiService } from '../../data-access/auth-api.service';
+import { RegisterComponent } from './register.component';
+
+describe('RegisterComponent', () => {
+  it('réserve le champ BCE au notaire et conserve le champ IPI de l’agent', () => {
+    TestBed.configureTestingModule({
+      imports: [RegisterComponent],
+      providers: [
+        provideRouter([]),
+        provideTranslateService({ lang: 'fr' }),
+        { provide: AuthApiService, useValue: {} },
+      ],
+    });
+    const fixture = TestBed.createComponent(RegisterComponent);
+    const component = fixture.componentInstance;
+    component.setAccountType('professionnel');
+    component.form.controls.professionalRole.setValue('agent');
+    fixture.detectChanges();
+
+    const page: HTMLElement = fixture.nativeElement;
+    expect(page.querySelector('#register-agent-approval')).not.toBeNull();
+    expect(page.querySelector('#register-agent-enterprise, #register-bce')).toBeNull();
+
+    component.form.controls.professionalRole.setValue('notaire');
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(page.querySelector('#register-bce')).not.toBeNull();
+  });
+});

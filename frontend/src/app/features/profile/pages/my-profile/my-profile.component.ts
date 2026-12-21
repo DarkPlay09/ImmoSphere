@@ -101,7 +101,6 @@ export class MyProfileComponent {
 
     if (isAgent) {
       this.form.controls.enterpriseNumber.enable({ emitEvent: false });
-      this.form.controls.enterpriseNumber.setValidators([Validators.required, Validators.pattern(/\S/)]);
       this.form.controls.approvalNumber.enable({ emitEvent: false });
       this.form.controls.approvalNumber.setValidators([Validators.required, Validators.pattern(/\S/)]);
     } else {

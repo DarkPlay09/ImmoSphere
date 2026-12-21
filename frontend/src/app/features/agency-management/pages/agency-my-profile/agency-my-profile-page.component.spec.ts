@@ -128,7 +128,7 @@ describe('AgencyMyProfilePageComponent', () => {
     expect(TestBed.inject(AgencyMemberStore).member()?.phoneNumber).toBe('+32 471 23 45 67');
   });
 
-  it('refuse un prénom vide, un numéro d’entreprise vide, un agrément vide et un téléphone mal formé', () => {
+  it('refuse un prénom vide, un agrément vide et un téléphone mal formé', () => {
     type('agency-profile-given-name', '   ');
     type('agency-profile-phone', '12');
     type('agency-profile-enterprise-number', '  ');
@@ -138,10 +138,10 @@ describe('AgencyMyProfilePageComponent', () => {
     expect(api.updateProfile).not.toHaveBeenCalled();
     expect(element().querySelector('#agency-profile-given-name-error')).not.toBeNull();
     expect(element().querySelector('#agency-profile-phone-error')).not.toBeNull();
-    expect(element().querySelector('#agency-profile-enterprise-number-error')).not.toBeNull();
+    expect(element().querySelector('#agency-profile-enterprise-number-error')).toBeNull();
     expect(element().querySelector('#agency-profile-approval-number-error')).not.toBeNull();
     expect(input('agency-profile-phone').getAttribute('aria-invalid')).toBe('true');
-    expect(input('agency-profile-enterprise-number').getAttribute('aria-invalid')).toBe('true');
+    expect(input('agency-profile-enterprise-number').getAttribute('aria-invalid')).toBe('false');
     expect(input('agency-profile-approval-number').getAttribute('aria-invalid')).toBe('true');
   });
 

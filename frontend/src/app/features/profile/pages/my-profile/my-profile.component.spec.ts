@@ -95,7 +95,7 @@ describe('MyProfileComponent', () => {
     });
   });
 
-  it('exige téléphone, numéro d’entreprise et numéro d’agrément pour un compte agent', () => {
+  it('exige le téléphone et l’agrément mais pas le BCE pour un compte agent', () => {
     user.set({
       ...initialUser,
       role: 'Agent immobilier',
@@ -111,7 +111,7 @@ describe('MyProfileComponent', () => {
 
     expect(updateProfile).not.toHaveBeenCalled();
     expect(agentComponent.showError('phoneNumber')).toBe(true);
-    expect(agentComponent.showError('enterpriseNumber')).toBe(true);
+    expect(agentComponent.showError('enterpriseNumber')).toBe(false);
     expect(agentComponent.showError('approvalNumber')).toBe(true);
     agentFixture.destroy();
   });

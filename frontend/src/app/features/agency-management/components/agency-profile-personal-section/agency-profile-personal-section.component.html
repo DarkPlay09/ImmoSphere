@@ -112,7 +112,7 @@
         id="agency-profile-enterprise-number"
         type="text"
         formControlName="enterpriseNumber"
-        required
+        maxlength="64"
         placeholder="BE0123.456.789"
         [attr.aria-invalid]="errorKey('enterpriseNumber') !== null"
         [attr.aria-describedby]="
