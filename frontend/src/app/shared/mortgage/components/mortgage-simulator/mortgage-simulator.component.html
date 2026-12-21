@@ -170,7 +170,27 @@
     <section class="mortgage__section">
       <h3>{{ 'mortgageSimulator.rateTitle' | translate }}</h3>
 
-      @if (loading()) {
+      <div class="mortgage__field">
+        <label for="mortgage-rate">{{ 'mortgageSimulator.rateChoice' | translate }}</label>
+        <div class="mortgage__input-wrapper">
+          <div class="ui-select" style="width: 100%">
+            <select id="mortgage-rate" #rateChoice
+              [value]="selectedRate()" (change)="selectRate(rateChoice.value)">
+              @for (bank of demoBanks; track bank.id) {
+                <option [value]="bank.id">
+                  {{ 'mortgageSimulator.demoBank' | translate: { bank: bank.id } }} · {{ formatPercent(bank.rate) }}
+                </option>
+              }
+              <option value="ecb">{{ 'mortgageSimulator.belgianAverage' | translate }}</option>
+            </select>
+            <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
+          </div>
+        </div>
+      </div>
+
+      @if (demoBank()) {
+        <p class="mortgage__hint">{{ 'mortgageSimulator.demoNotice' | translate }}</p>
+      } @else if (loading()) {
         <div class="mortgage__loading" role="status">
           <span class="mortgage__skeleton"></span>
           <span class="mortgage__skeleton"></span>
@@ -350,6 +370,6 @@
       <strong>—</strong>
     }
 
-    <small>{{ 'mortgageSimulator.estimate' | translate }}</small>
+    <small>{{ (demoBank() ? 'mortgageSimulator.demoEstimate' : 'mortgageSimulator.estimate') | translate }}</small>
   </div>
 </app-drawer>

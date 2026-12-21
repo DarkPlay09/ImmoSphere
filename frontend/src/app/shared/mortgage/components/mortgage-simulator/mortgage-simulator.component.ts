@@ -5,7 +5,6 @@
   DestroyRef,
   inject,
   input,
-  OnInit,
   output,
   signal,
 } from '@angular/core';
@@ -40,7 +39,7 @@ export interface MortgagePropertySummary {
   styleUrl: './mortgage-simulator.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MortgageSimulatorComponent implements OnInit {
+export class MortgageSimulatorComponent {
   private readonly api = inject(MortgageRatesApiService);
   private readonly destroyRef = inject(DestroyRef);
   private readonly translate = inject(TranslateService);
@@ -78,6 +77,15 @@ export class MortgageSimulatorComponent implements OnInit {
   // ==========================================
   // DONNÉES HYPOTHÉCAIRES
   // ==========================================
+
+  readonly demoBanks = [
+    { id: 'A', rate: 3.15 },
+    { id: 'B', rate: 3.35 },
+    { id: 'C', rate: 3.55 },
+  ] as const;
+
+  readonly selectedRate = signal<string>(this.demoBanks[0].id);
+  readonly demoBank = computed(() => this.demoBanks.find(bank => bank.id === this.selectedRate()));
 
   readonly referenceRate = signal<MortgageReferenceRate | null>(null);
 
@@ -152,7 +160,6 @@ export class MortgageSimulatorComponent implements OnInit {
 
   readonly simulation = computed(() => {
     const rate = this.demoBank()?.rate ?? this.referenceRate()?.annualRatePercent;
-
     const downPayment = this.downPayment();
     const durationMonths = this.durationMonths();
 
@@ -240,24 +247,14 @@ export class MortgageSimulatorComponent implements OnInit {
     }).format(date);
   });
 
-  readonly demoBanks = [
-    { id: 'A', rate: 3.15 },
-    { id: 'B', rate: 3.35 },
-    { id: 'C', rate: 3.55 },
-  ] as const;
-
-  readonly selectedRate = signal<string>(this.demoBanks[0].id);
-
-  readonly demoBank = computed(() =>
-    this.demoBanks.find((bank) => bank.id === this.selectedRate()),
-  );
-
   // ==========================================
   // RÉCUPÉRATION DES TAUX
   // ==========================================
 
-  ngOnInit(): void {
-    this.loadRates();
+  selectRate(id: string): void {
+    if (id !== 'ecb' && !this.demoBanks.some(bank => bank.id === id)) return;
+    this.selectedRate.set(id);
+    if (id === 'ecb' && !this.referenceRate()) this.loadRates();
   }
 
   loadRates(): void {
@@ -307,6 +304,7 @@ export class MortgageSimulatorComponent implements OnInit {
   }
 
   reset(): void {
+    this.selectRate(this.demoBanks[0].id);
     this.downPaymentControl.reset(0);
     this.durationControl.reset(300);
   }
@@ -321,17 +319,5 @@ export class MortgageSimulatorComponent implements OnInit {
 
   formatPercent(value: number): string {
     return `${this.numberFormatter().format(value)} %`;
-  }
-
-  selectRate(id: string): void {
-    if (id !== 'ecb' && !this.demoBanks.some((bank) => bank.id === id)) {
-      return;
-    }
-
-    this.selectedRate.set(id);
-
-    if (id === 'ecb' && !this.referenceRate()) {
-      this.loadRates();
-    }
   }
 }
