@@ -1431,7 +1431,10 @@
   "account": {
     "space": "Espace personnel",
     "navigation": {
-      "personal": "Mon espace"
+      "activity": "Mon activité",
+      "project": "Mon projet immobilier",
+      "cases": "Mes dossiers notariaux",
+      "simulator": "Droits d’enregistrement"
     },
     "authentication": {
       "title": "Connexion requise",

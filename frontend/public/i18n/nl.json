@@ -1428,7 +1428,10 @@
   "account": {
     "space": "Persoonlijke omgeving",
     "navigation": {
-      "personal": "Mijn account"
+      "activity": "Mijn activiteit",
+      "project": "Mijn vastgoedproject",
+      "cases": "Mijn notariële dossiers",
+      "simulator": "Registratierechten"
     },
     "authentication": {
       "title": "Aanmelden vereist",

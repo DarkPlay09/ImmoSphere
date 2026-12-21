@@ -1427,7 +1427,10 @@
   "account": {
     "space": "Persönlicher Bereich",
     "navigation": {
-      "personal": "Mein Konto"
+      "activity": "Meine Aktivitäten",
+      "project": "Mein Immobilienprojekt",
+      "cases": "Meine Notarakten",
+      "simulator": "Registrierungsgebühren"
     },
     "authentication": {
       "title": "Anmeldung erforderlich",

@@ -1427,7 +1427,10 @@
   "account": {
     "space": "Personal area",
     "navigation": {
-      "personal": "My account"
+      "activity": "My activity",
+      "project": "My property project",
+      "cases": "My notary cases",
+      "simulator": "Registration duties"
     },
     "authentication": {
       "title": "Sign-in required",

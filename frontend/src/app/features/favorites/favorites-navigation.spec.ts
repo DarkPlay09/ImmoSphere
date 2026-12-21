@@ -146,7 +146,11 @@ describe('Navigation des favoris', () => {
   it('affiche le compteur dynamique dans la sidebar', () => {
     const layout = TestBed.runInInjectionContext(() => new AccountLayoutComponent());
 
-    const favoriteLink = () => layout.sections()[0].links.find((link) => link.id === 'favorites');
+    const favoriteLink = () =>
+      layout
+        .sections()
+        .flatMap((section) => section.links)
+        .find((link) => link.id === 'favorites');
 
     expect(favoriteLink()?.route).toBe('/account/favorites');
 
