@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { pluralKey } from '../../../../shared/avis/utils/avis-format';
+import { stripRichTextFormatting } from '../../../../shared/rich-text/rich-text.parser';
 import { formatRating } from '../../../../shared/utils/format-rating';
 import { Agence } from '../../models/agence.model';
 import { AgenceMailtoPipe } from '../../pipes/agence-mailto.pipe';
@@ -51,4 +52,7 @@ export class AgenceCardComponent {
   readonly tags = computed(() =>
     this.agence().tags.map((fallback) => ({ key: resolveAgenceTagKey(fallback), fallback })),
   );
+
+  /** Extrait en texte brut sans marqueurs riches (`##`, `**`, `*`) pour la carte d'annuaire. */
+  readonly plainDescription = computed(() => stripRichTextFormatting(this.agence().description ?? ''));
 }

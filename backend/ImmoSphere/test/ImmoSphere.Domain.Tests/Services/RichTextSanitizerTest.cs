@@ -44,4 +44,25 @@ public sealed class RichTextSanitizerTest
 
         Assert.AreEqual(legacy, result);
     }
+
+    [TestMethod]
+    public void SanitizePreservesBoldItalicAndNestedSafeLinksWhileBlockingInjectionsInsideFormatting()
+    {
+        const string safeInput =
+            "## **Titre en gras**\n\n{color:primary}**Texte *important*** et **[ImmoSphere](https://immosphere.be)**{/color}";
+
+        string? safeResult = RichTextSanitizer.Sanitize(safeInput, allowColors: true);
+        Assert.AreEqual(safeInput, safeResult);
+
+        const string malicious =
+            "**<script>alert(1)</script>Gras sûr** *[cliquez](javascript:alert(2))* <img src=x onerror=alert(3)>";
+        string? cleaned = RichTextSanitizer.Sanitize(malicious, allowColors: true);
+
+        Assert.IsNotNull(cleaned);
+        Assert.IsFalse(cleaned.Contains("<script", StringComparison.OrdinalIgnoreCase));
+        Assert.IsFalse(cleaned.Contains("javascript:", StringComparison.OrdinalIgnoreCase));
+        Assert.IsFalse(cleaned.Contains("onerror=", StringComparison.OrdinalIgnoreCase));
+        StringAssert.Contains(cleaned, "**Gras sûr**");
+        StringAssert.Contains(cleaned, "*cliquez*");
+    }
 }

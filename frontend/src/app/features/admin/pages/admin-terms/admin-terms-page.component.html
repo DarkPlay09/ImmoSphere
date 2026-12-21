@@ -117,6 +117,7 @@
             [rows]="14"
             [maxLength]="maxLength"
             [allowColors]="true"
+            [disabled]="busy()"
             [describedBy]="'admin-terms-hint'"
             [value]="activeText()"
             (valueChange)="onTextChange($event)"

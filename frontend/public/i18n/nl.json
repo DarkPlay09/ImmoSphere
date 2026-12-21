@@ -4827,7 +4827,11 @@
       "insertLink": "Invoegen",
       "invalidLink": "Voer een geldig http://- of https://-adres in.",
       "helpHint": "Selecteer tekst en kies een stijl. Links en YouTube-video's tonen automatisch een voorbeeld.",
-      "livePreview": "Live voorbeeld"
+      "livePreview": "Live voorbeeld",
+      "bold": "Vet",
+      "boldShortcut": "Vet (Ctrl+B)",
+      "italic": "Cursief",
+      "italicShortcut": "Cursief (Ctrl+I)"
     },
     "preview": {
       "videoTitle": "Ingesloten YouTube-video",

@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { DomSanitizer, type SafeResourceUrl } from '@angular/platform-browser';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -14,7 +15,7 @@ import { isAllowedRichTextYouTubeEmbedUrl, parseRichText } from '../../rich-text
 @Component({
   selector: 'app-rich-text-display',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [NgTemplateOutlet, TranslatePipe],
   templateUrl: './rich-text-display.component.html',
   styleUrl: './rich-text-display.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

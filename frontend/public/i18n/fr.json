@@ -4830,7 +4830,11 @@
       "insertLink": "Insérer",
       "invalidLink": "Veuillez saisir une adresse http:// ou https:// valide.",
       "helpHint": "Sélectionnez un texte puis choisissez son style. Les liens et vidéos YouTube affichent un aperçu automatique.",
-      "livePreview": "Aperçu en direct"
+      "livePreview": "Aperçu en direct",
+      "bold": "Gras",
+      "boldShortcut": "Gras (Ctrl+B)",
+      "italic": "Italique",
+      "italicShortcut": "Italique (Ctrl+I)"
     },
     "preview": {
       "videoTitle": "Vidéo YouTube intégrée",

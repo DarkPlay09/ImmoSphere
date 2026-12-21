@@ -4,51 +4,21 @@
       @case ('heading') {
         <h3 class="rich-text-display__heading">
           @for (segment of block.segments; track $index) {
-            @if (segment.kind === 'link') {
-              <a
-                class="rich-text-display__link"
-                [href]="segment.href"
-                [style.color]="segment.colorHex"
-                target="_blank"
-                rel="noopener noreferrer"
-              >{{ segment.label }}</a>
-            } @else {
-              <span [style.color]="segment.colorHex">{{ segment.text }}</span>
-            }
+            <ng-container *ngTemplateOutlet="segmentTpl; context: { $implicit: segment }" />
           }
         </h3>
       }
       @case ('subheading') {
         <h4 class="rich-text-display__subheading">
           @for (segment of block.segments; track $index) {
-            @if (segment.kind === 'link') {
-              <a
-                class="rich-text-display__link"
-                [href]="segment.href"
-                [style.color]="segment.colorHex"
-                target="_blank"
-                rel="noopener noreferrer"
-              >{{ segment.label }}</a>
-            } @else {
-              <span [style.color]="segment.colorHex">{{ segment.text }}</span>
-            }
+            <ng-container *ngTemplateOutlet="segmentTpl; context: { $implicit: segment }" />
           }
         </h4>
       }
       @case ('paragraph') {
         <p class="rich-text-display__paragraph">
           @for (segment of block.segments; track $index) {
-            @if (segment.kind === 'link') {
-              <a
-                class="rich-text-display__link"
-                [href]="segment.href"
-                [style.color]="segment.colorHex"
-                target="_blank"
-                rel="noopener noreferrer"
-              >{{ segment.label }}</a>
-            } @else {
-              <span [style.color]="segment.colorHex">{{ segment.text }}</span>
-            }
+            <ng-container *ngTemplateOutlet="segmentTpl; context: { $implicit: segment }" />
           }
         </p>
 
@@ -119,3 +89,27 @@
     }
   }
 </div>
+
+<ng-template #segmentTpl let-segment>
+  @if (segment.kind === 'link') {
+    <a
+      class="rich-text-display__link"
+      [class.rich-text-display__link--bold]="segment.bold"
+      [class.rich-text-display__link--italic]="segment.italic"
+      [href]="segment.href"
+      [style.color]="segment.colorHex"
+      target="_blank"
+      rel="noopener noreferrer"
+    >{{ segment.label }}</a>
+  } @else if (segment.bold && segment.italic) {
+    <strong class="rich-text-display__bold" [style.color]="segment.colorHex">
+      <em class="rich-text-display__italic">{{ segment.text }}</em>
+    </strong>
+  } @else if (segment.bold) {
+    <strong class="rich-text-display__bold" [style.color]="segment.colorHex">{{ segment.text }}</strong>
+  } @else if (segment.italic) {
+    <em class="rich-text-display__italic" [style.color]="segment.colorHex">{{ segment.text }}</em>
+  } @else {
+    <span [style.color]="segment.colorHex">{{ segment.text }}</span>
+  }
+</ng-template>

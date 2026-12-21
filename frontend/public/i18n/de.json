@@ -4826,7 +4826,11 @@
       "insertLink": "Einfügen",
       "invalidLink": "Bitte geben Sie eine gültige http://- oder https://-Adresse ein.",
       "helpHint": "Markieren Sie Text und wählen Sie den Stil. Links und YouTube-Videos zeigen automatisch eine Vorschau.",
-      "livePreview": "Live-Vorschau"
+      "livePreview": "Live-Vorschau",
+      "bold": "Fett",
+      "boldShortcut": "Fett (Strg+B)",
+      "italic": "Kursiv",
+      "italicShortcut": "Kursiv (Strg+I)"
     },
     "preview": {
       "videoTitle": "Eingebettetes YouTube-Video",

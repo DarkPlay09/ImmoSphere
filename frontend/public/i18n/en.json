@@ -4826,7 +4826,11 @@
       "insertLink": "Insert",
       "invalidLink": "Please enter a valid http:// or https:// URL.",
       "helpHint": "Select text and pick a style. Links and YouTube URLs automatically show a preview.",
-      "livePreview": "Live preview"
+      "livePreview": "Live preview",
+      "bold": "Bold",
+      "boldShortcut": "Bold (Ctrl+B)",
+      "italic": "Italic",
+      "italicShortcut": "Italic (Ctrl+I)"
     },
     "preview": {
       "videoTitle": "Embedded YouTube video",

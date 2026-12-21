@@ -35,10 +35,24 @@ export const RICH_TEXT_COLOR_MAP: Readonly<Record<string, string>> = Object.from
 );
 
 export type RichTextBlockStyle = 'normal' | 'heading' | 'subheading';
+export type RichTextInlineStyle = 'bold' | 'italic';
 
 export type RichTextSegment =
-  | { readonly kind: 'text'; readonly text: string; readonly colorHex: string | null }
-  | { readonly kind: 'link'; readonly label: string; readonly href: string; readonly colorHex: string | null };
+  | {
+      readonly kind: 'text';
+      readonly text: string;
+      readonly colorHex: string | null;
+      readonly bold: boolean;
+      readonly italic: boolean;
+    }
+  | {
+      readonly kind: 'link';
+      readonly label: string;
+      readonly href: string;
+      readonly colorHex: string | null;
+      readonly bold: boolean;
+      readonly italic: boolean;
+    };
 
 export interface RichTextLinkPreview {
   readonly href: string;
