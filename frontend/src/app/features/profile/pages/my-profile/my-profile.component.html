@@ -72,6 +72,7 @@
               type="email"
               formControlName="email"
               autocomplete="email"
+              (input)="resetEmailConfirmation()"
               required
               [attr.aria-invalid]="showError('email')"
               [attr.aria-describedby]="showError('email') ? 'profile-email-error' : null"
@@ -145,6 +146,22 @@
           </div>
         }
       </div>
+      @if (pendingEmail()) {
+        <app-alert titleKey="profile.emailChange.sent" tone="neutral" />
+        <div class="my-profile__field">
+          <label for="profile-email-code">{{ 'profile.emailChange.code' | translate }}</label>
+          <input
+            id="profile-email-code"
+            type="text"
+            [formControl]="emailChangeCode"
+            inputmode="numeric"
+            maxlength="6"
+            autocomplete="one-time-code"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+        </div>
+      }
       @if (saved()) {
         <app-alert titleKey="profile.personal.saved" tone="success" />
       }
@@ -152,9 +169,19 @@
         <app-alert [titleKey]="key" tone="danger" />
       }
       <div class="my-profile__actions">
+        @if (pendingEmail()) {
+          <app-action-button
+            type="button"
+            labelKey="profile.emailChange.resend"
+            variant="secondary"
+            size="lg"
+            [disabled]="saving()"
+            (actionRequested)="save(true)"
+          />
+        }
         <app-action-button
           type="submit"
-          labelKey="profile.personal.save"
+          [labelKey]="pendingEmail() ? 'profile.emailChange.confirm' : 'profile.personal.save'"
           loadingLabelKey="profile.personal.saving"
           iconSrc="icons/profile/save.svg"
           [loading]="saving()"

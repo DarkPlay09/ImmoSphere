@@ -1399,6 +1399,16 @@
       "saving": "Saving…",
       "saved": "Your personal information has been updated."
     },
+    "emailChange": {
+      "sent": "A code was sent to your new address. Your current sign-in address stays active until you confirm the change.",
+      "code": "Code received by email",
+      "confirm": "Confirm and save",
+      "resend": "Resend code",
+      "required": "Enter the six-digit code you received by email.",
+      "invalidCode": "The code is invalid or has expired. Check it or request a new code.",
+      "sendFailed": "The code could not be sent. Please try again shortly.",
+      "rateLimited": "Too many code requests. Please try again in a few minutes."
+    },
     "fields": {
       "givenName": "First name",
       "name": "Last name",

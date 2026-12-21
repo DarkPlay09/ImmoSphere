@@ -45,7 +45,8 @@ public class UpdateProfileService : IUpdateProfileService
             string email,
             string? phoneNumber,
             string? enterpriseNumber,
-            string? approvalNumber)
+            string? approvalNumber,
+            string? emailChangeToken = null)
     {
         var account = await _userRepository.GetAccountInfoAsync(userId);
         bool isAgent = account?.Role is RoleAgentImmobilier or RoleAgentGestionnaire;
@@ -77,7 +78,8 @@ public class UpdateProfileService : IUpdateProfileService
             givenName,
             name,
             email,
-            phoneNumber);
+            phoneNumber,
+            emailChangeToken);
 
         if (isAgent)
         {
