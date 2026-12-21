@@ -86,6 +86,10 @@ public abstract class AdminControllerBase : ControllerBase
         {
             return BadRequest(new ApiError(CodesErreurContenusAdmin.Invalide(ex.Regle), ex.Message));
         }
+        catch (CreationAgenceImpossibleException ex)
+        {
+            return Conflict(new ApiError(ApiErrorCodes.AgencyCreationConflict, ex.Message));
+        }
         catch (DemandeProDejaTraiteeException ex)
         {
             _logger.LogInformation("Demande professionnelle déjà traitée.");

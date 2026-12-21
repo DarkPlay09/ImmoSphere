@@ -1,4 +1,7 @@
 using System.Data;
+using ImmoSphere.Domain.Exceptions;
+using ImmoSphere.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
 using ImmoSphere.Domain.Core.Admin;
 using ImmoSphere.Infrastructure.Persistence.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -69,7 +72,7 @@ public sealed partial class DemandesProRepository
         }
 
         var demandeur = reference.Type == TypeDemandePro.CreationAgence
-            ? await AppliquerDecisionAgenceAsync(reference, cancellationToken)
+            ? await AppliquerDecisionAgenceAsync(reference, decision.Statut, cancellationToken)
             : await AppliquerDecisionNotaireAsync(reference, decision.Statut, cancellationToken);
         if (demandeur is null)
         {
@@ -113,11 +116,9 @@ public sealed partial class DemandesProRepository
             demandeur.EntiteNom);
     }
 
-    /// <summary>
-    /// Le modèle ne contient aucun indicateur « agence confirmée » : la décision est seulement enregistrée (règle 9).
-    /// </summary>
     private async Task<DemandeurDecision?> AppliquerDecisionAgenceAsync(
         ReferenceDemandePro reference,
+        StatutDemandePro statut,
         CancellationToken cancellationToken)
     {
         int id = int.Parse(reference.Reference);
@@ -125,9 +126,52 @@ public sealed partial class DemandesProRepository
             .Include(d => d.Utilisateur).ThenInclude(u => u!.IdentityUser)
             .FirstOrDefaultAsync(d => d.Id == id, cancellationToken);
 
-        return demande is null
-            ? null
-            : new DemandeurDecision(demande.Utilisateur, demande.Nom, demande.Localite, demande.CodePostal, demande.DateDemandeUtc);
+        if (demande is null) return null;
+
+        // Les anciennes fiches de démonstration UC39 ne sont pas des dépôts UC28.
+        if (statut == StatutDemandePro.Acceptee && demande.ConditionsAccepteesUtc != null)
+            await CreerAgenceAsync(demande, cancellationToken);
+
+        return new DemandeurDecision(demande.Utilisateur, demande.Nom, demande.Localite, demande.CodePostal, demande.DateDemandeUtc);
+    }
+
+    private async Task CreerAgenceAsync(DemandeCreationAgenceEntity demande, CancellationToken ct)
+    {
+        var agent = demande.Utilisateur;
+        var bce = demande.NumeroBce;
+        if (agent is null || agent.AgenceId != null || string.IsNullOrEmpty(bce)
+            || await _db.AgencesAdministrateurs.AnyAsync(a => a.UtilisateurId == agent.Id, ct)
+            || await _db.Agences.AnyAsync(a => a.Bce != null &&
+                a.Bce.ToUpper().Replace("BE", "").Replace(".", "").Replace(" ", "").Replace("-", "") == bce, ct))
+            throw new CreationAgenceImpossibleException();
+
+        var roles = await (from ur in _db.UserRoles
+                           join role in _db.Roles on ur.RoleId equals role.Id
+                           where ur.UserId == agent.IdentityUserId
+                           select role.Name).ToListAsync(ct);
+        if (!roles.Contains(RoleNames.AgentGestionnaire))
+        {
+            if (!roles.Contains(RoleNames.AgentImmobilier)) throw new CreationAgenceImpossibleException();
+            var roleId = await _db.Roles.Where(r => r.Name == RoleNames.AgentGestionnaire)
+                .Select(r => r.Id).SingleAsync(ct);
+            _db.UserRoles.Add(new IdentityUserRole<string> { UserId = agent.IdentityUserId, RoleId = roleId });
+        }
+
+        var agence = new AgenceEntity
+        {
+            Nom = demande.Nom,
+            Description = demande.Description,
+            Bce = bce,
+            Rue = demande.Rue,
+            Numero = demande.Numero,
+            CodePostal = demande.CodePostal,
+            Localite = demande.Localite,
+            Mail = demande.Email,
+            NumeroTel = demande.Telephone
+        };
+        agent.Agence = agence;
+        agent.NumeroEntreprise = bce;
+        _db.AgencesAdministrateurs.Add(new AgenceAdministrateurEntity { Agence = agence, Utilisateur = agent });
     }
 
     /// <summary>Accepter rend le notaire vérifié ; refuser clôt sa demande (comme le flux de vérification existant).</summary>
