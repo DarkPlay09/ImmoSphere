@@ -23,6 +23,43 @@ public sealed class ContenusAdminRepositoriesTest
     private static readonly DateTimeOffset NowUtc = new(2026, 12, 9, 10, 0, 0, TimeSpan.Zero);
 
     [TestMethod]
+    [DataRow(true)]
+    [DataRow(false)]
+    public async Task OnlyAcceptedAgencyRequestsGrantManagementAccess(bool accepted)
+    {
+        await using var db = await CreateSeededContextAsync();
+        var request = await db.DemandesCreationAgence.SingleAsync();
+        request.ConditionsAccepteesUtc = NowUtc.UtcDateTime;
+        request.NumeroBce = "0999999922";
+        request.Email = "contact@example.test";
+        var user = await db.Utilisateurs.SingleAsync(u => u.Id == request.UtilisateurId);
+        db.Roles.AddRange(new IdentityRole(RoleNames.AgentImmobilier) { Id = "agent" },
+            new IdentityRole(RoleNames.AgentGestionnaire) { Id = "manager" });
+        db.UserRoles.Add(new IdentityUserRole<string> { UserId = user.IdentityUserId, RoleId = "agent" });
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var repo = new DemandesProRepository(db);
+        var reference = new ReferenceDemandePro(TypeDemandePro.CreationAgence, "10");
+        var decision = new DecisionDemandePro(accepted ? StatutDemandePro.Acceptee : StatutDemandePro.Refusee,
+            accepted ? null : "Refus", NowUtc);
+        await repo.DeciderAsync(reference, 1, decision);
+        db.ChangeTracker.Clear();
+        var replay = await repo.DeciderAsync(reference, 1, decision);
+        Assert.AreEqual(ResultatDecisionDemandePro.DejaTraitee, replay.Resultat);
+        var profile = await db.Utilisateurs.Include(u => u.Agence).SingleAsync(u => u.Id == user.Id);
+        Assert.AreEqual(accepted, profile.AgenceId.HasValue);
+        Assert.AreEqual(accepted, await db.UserRoles.AnyAsync(r => r.UserId == user.IdentityUserId && r.RoleId == "manager"));
+        Assert.AreEqual(accepted ? 1 : 0, await db.Agences.CountAsync());
+        Assert.AreEqual(accepted, await db.AgencesAdministrateurs.AnyAsync(a =>
+            a.UtilisateurId == user.Id && a.AgenceId == profile.AgenceId));
+        if (!accepted) return;
+        Assert.AreEqual(request.NumeroBce, profile.NumeroEntreprise);
+        Assert.AreEqual(request.Nom, profile.Agence!.Nom);
+        Assert.AreEqual(request.Email, profile.Agence.Mail);
+    }
+
+    [TestMethod]
     public async Task ProRequestsRepositoryShouldListFilterDecideAndPreventDoubleProcessing()
     {
         await using var db = await CreateSeededContextAsync();

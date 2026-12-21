@@ -94,6 +94,7 @@ public static class ApiErrorCodes
     public const string InvalidSuspensionDuration = "INVALID_SUSPENSION_DURATION";
     public const string InvalidModerationFilter = "INVALID_MODERATION_FILTER";
     public const string ProRequestNotFound = "PRO_REQUEST_NOT_FOUND";
+    public const string AgencyCreationConflict = "AGENCY_CREATION_CONFLICT";
     public const string ProRequestAlreadyProcessed = "PRO_REQUEST_ALREADY_PROCESSED";
     public const string RejectionReasonRequired = "REJECTION_REASON_REQUIRED";
     public const string SupportingDocumentNotFound = "SUPPORTING_DOCUMENT_NOT_FOUND";

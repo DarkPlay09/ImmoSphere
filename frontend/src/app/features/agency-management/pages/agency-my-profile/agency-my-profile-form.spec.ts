@@ -4,6 +4,7 @@ import {
   EMPTY_PASSWORD,
   PersonalValue,
   createPasswordForm,
+  createPersonalForm,
   passwordFieldErrorKey,
   passwordServerError,
   personalRequest,
@@ -22,6 +23,12 @@ const VALUE: PersonalValue = {
 };
 
 describe('agency-my-profile-form', () => {
+  it('accepte un membre sans numéro d’entreprise', () => {
+    const form = createPersonalForm();
+    form.setValue({ ...VALUE, phoneNumber: '+32470112233', enterpriseNumber: '' });
+    expect(form.valid).toBe(true);
+  });
+
   it('ignore les espaces autour des valeurs pour décider s’il y a une modification', () => {
     expect(sameIdentity(VALUE, { ...VALUE, givenName: ' Thomas ' })).toBe(true);
     expect(samePersonalValue(VALUE, { ...VALUE, language: 'nl' })).toBe(false);

@@ -64,7 +64,6 @@ export function createPersonalForm(): PersonalForm {
     }),
     enterpriseNumber: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, nonBlankValidator],
     }),
     approvalNumber: new FormControl('', {
       nonNullable: true,

@@ -17,7 +17,6 @@ public sealed class AgentRequiredFieldsTest
     [DataRow("Noah", "Lambert", "not-an-email", "+32470112233", "BE0123456789", "IPI-501234", "AGENT_EMAIL_INVALID")]
     [DataRow("Noah", "Lambert", "a@test.be", "   ", "BE0123456789", "IPI-501234", "AGENT_PHONE_REQUIRED")]
     [DataRow("Noah", "Lambert", "a@test.be", "abc", "BE0123456789", "IPI-501234", "AGENT_PHONE_INVALID")]
-    [DataRow("Noah", "Lambert", "a@test.be", "+32470112233", "   ", "IPI-501234", "AGENT_ENTERPRISE_NUMBER_REQUIRED")]
     [DataRow("Noah", "Lambert", "a@test.be", "+32470112233", "BE0123456789", "   ", "AGENT_APPROVAL_NUMBER_REQUIRED")]
     public async Task RegisterAgentRejectsMissingOrInvalidRequiredFieldWithStableCode(
         string givenName,
@@ -47,7 +46,7 @@ public sealed class AgentRequiredFieldsTest
     }
 
     [TestMethod]
-    public async Task RegisterAgentPersistsProfessionalNumbersWhenAllFieldsValid()
+    public async Task RegisterAgentPersistsPhoneAndApprovalWithoutEnterpriseNumber()
     {
         var repo = new FakeUserRepository("Agent immobilier");
         var service = CreateRegisterService(repo);
@@ -59,12 +58,11 @@ public sealed class AgentRequiredFieldsTest
             "Password1",
             "agent",
             conditions: true,
-            bceNumber: " BE0123.456.789 ",
             phoneNumber: "+32 470 11 22 33",
             approvalNumber: " IPI-501234 ");
 
         Assert.AreEqual("+32470112233", repo.SavedPhone);
-        Assert.AreEqual("BE0123.456.789", repo.SavedEnterprise);
+        Assert.IsNull(repo.SavedEnterprise);
         Assert.AreEqual("IPI-501234", repo.SavedApproval);
     }
 
@@ -72,7 +70,6 @@ public sealed class AgentRequiredFieldsTest
     [DataRow("   ", "Lambert", "a@test.be", "+32470112233", "BE0123456789", "IPI-501234", "AGENT_GIVEN_NAME_REQUIRED")]
     [DataRow("Noah", "", "a@test.be", "+32470112233", "BE0123456789", "IPI-501234", "AGENT_NAME_REQUIRED")]
     [DataRow("Noah", "Lambert", "a@test.be", "   ", "BE0123456789", "IPI-501234", "AGENT_PHONE_REQUIRED")]
-    [DataRow("Noah", "Lambert", "a@test.be", "+32470112233", "  ", "IPI-501234", "AGENT_ENTERPRISE_NUMBER_REQUIRED")]
     [DataRow("Noah", "Lambert", "a@test.be", "+32470112233", "BE0123456789", "", "AGENT_APPROVAL_NUMBER_REQUIRED")]
     public async Task UpdateAgentProfileRefusesClearingAnyRequiredField(
         string givenName,
@@ -97,6 +94,20 @@ public sealed class AgentRequiredFieldsTest
                 approvalNumber));
 
         Assert.AreEqual(expectedCode, ex.Code);
+    }
+
+    [TestMethod]
+    public async Task UpdateAgentProfileAcceptsMissingEnterpriseNumber()
+    {
+        var repo = new FakeUserRepository("Agent immobilier");
+        var service = new UpdateProfileService(repo);
+
+        var result = await service.UpdateProfileWithProfessionalFieldsAsync(
+            "user-1", "Noah", "Lambert", "noah@test.be", "+32470112233",
+            enterpriseNumber: null, approvalNumber: "IPI-501234");
+
+        Assert.IsNull(result.EnterpriseNumber);
+        Assert.AreEqual("IPI-501234", repo.SavedApproval);
     }
 
     [TestMethod]

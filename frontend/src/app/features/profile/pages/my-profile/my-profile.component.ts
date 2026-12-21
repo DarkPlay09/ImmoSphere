@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { finalize } from 'rxjs';
 
@@ -30,6 +30,7 @@ type ProfileField =
   selector: 'app-my-profile',
   standalone: true,
   imports: [
+    RouterLink,
     ReactiveFormsModule,
     TranslatePipe,
     ManagementPageHeaderComponent,
@@ -101,7 +102,6 @@ export class MyProfileComponent {
 
     if (isAgent) {
       this.form.controls.enterpriseNumber.enable({ emitEvent: false });
-      this.form.controls.enterpriseNumber.setValidators([Validators.required, Validators.pattern(/\S/)]);
       this.form.controls.approvalNumber.enable({ emitEvent: false });
       this.form.controls.approvalNumber.setValidators([Validators.required, Validators.pattern(/\S/)]);
     } else {

@@ -82,48 +82,26 @@
         </div>
       }
       @if (accountType() === 'professionnel' && form.controls.professionalRole.value === 'agent') {
-        <div class="register__field">
-          <label for="register-agent-phone" class="register__label">{{ 'auth.register.phoneNumber' | translate }}</label>
-          <input
-            id="register-agent-phone"
-            type="tel"
-            formControlName="agentPhoneNumber"
-            autocomplete="tel"
-            placeholder="+32 470 12 34 56"
-            required
-            [attr.aria-invalid]="showError('agentPhoneNumber')"
-            [attr.aria-describedby]="showError('agentPhoneNumber') ? 'register-agent-phone-error' : null"
-          />
-          @if (showError('agentPhoneNumber')) {
-            <span id="register-agent-phone-error" class="register__error">
-              {{
-                (form.controls.agentPhoneNumber.hasError('required')
-                  ? 'auth.register.errors.required'
-                  : 'auth.register.errors.AGENT_PHONE_INVALID') | translate
-              }}
-            </span>
-          }
-        </div>
         <div class="register__row">
           <div class="register__field">
-            <label for="register-agent-enterprise" class="register__label">
-              {{ 'auth.register.enterpriseNumber' | translate }}
-            </label>
+            <label for="register-agent-phone" class="register__label">{{ 'auth.register.phoneNumber' | translate }}</label>
             <input
-              id="register-agent-enterprise"
-              type="text"
-              formControlName="agentEnterpriseNumber"
-              maxlength="64"
-              placeholder="BE0123.456.789"
+              id="register-agent-phone"
+              type="tel"
+              formControlName="agentPhoneNumber"
+              autocomplete="tel"
+              placeholder="+32 470 12 34 56"
               required
-              [attr.aria-invalid]="showError('agentEnterpriseNumber')"
-              [attr.aria-describedby]="
-                showError('agentEnterpriseNumber') ? 'register-agent-enterprise-error' : null
-              "
+              [attr.aria-invalid]="showError('agentPhoneNumber')"
+              [attr.aria-describedby]="showError('agentPhoneNumber') ? 'register-agent-phone-error' : null"
             />
-            @if (showError('agentEnterpriseNumber')) {
-              <span id="register-agent-enterprise-error" class="register__error">
-                {{ 'auth.register.errors.required' | translate }}
+            @if (showError('agentPhoneNumber')) {
+              <span id="register-agent-phone-error" class="register__error">
+                {{
+                  (form.controls.agentPhoneNumber.hasError('required')
+                    ? 'auth.register.errors.required'
+                    : 'auth.register.errors.AGENT_PHONE_INVALID') | translate
+                }}
               </span>
             }
           </div>

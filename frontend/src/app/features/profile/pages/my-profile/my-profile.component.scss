@@ -150,6 +150,8 @@
   }
 
   &__password-button {
+    box-sizing: border-box;
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;

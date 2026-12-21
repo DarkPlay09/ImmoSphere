@@ -104,7 +104,7 @@
               id="profile-enterprise-number"
               type="text"
               formControlName="enterpriseNumber"
-              required
+              maxlength="64"
               placeholder="BE0123.456.789"
               [attr.aria-invalid]="showError('enterpriseNumber')"
               [attr.aria-describedby]="
@@ -156,6 +156,15 @@
       </div>
     </form>
   </app-section-card>
+
+  @if (isAgent()) {
+    <app-section-card titleKey="agencyRequest.agency" [divided]="true">
+      <a class="my-profile__password-button" routerLink="/account/profile/agency-request">
+        <span class="material-symbols-outlined" aria-hidden="true">domain_add</span>
+        {{ 'agencyRequest.title' | translate }}
+      </a>
+    </app-section-card>
+  }
 
   @if (currentUser()?.role === 'Notaire') {
     <app-notary-profile [user]="currentUser()!" />

@@ -86,6 +86,15 @@ export const routes: Routes = [
         pathMatch: 'full',
       },
       {
+        path: 'profile/agency-request',
+        canActivate: [authenticatedGuard],
+        canDeactivate: [(page: { canLeave(): boolean }) => page.canLeave()],
+        loadComponent: () =>
+          import('./features/profile/pages/agency-request/agency-request.component').then(
+            (m) => m.AgencyRequestComponent,
+          ),
+      },
+      {
         path: 'profile',
         loadComponent: () =>
           import('./features/profile/pages/my-profile/my-profile.component').then(

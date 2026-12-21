@@ -101,10 +101,6 @@ export class RegisterComponent {
         nonNullable: true,
         validators: [Validators.required, Validators.pattern(/\S/), Validators.pattern(PHONE_NUMBER_PATTERN)],
       }),
-      agentEnterpriseNumber: new FormControl({ value: '', disabled: true }, {
-        nonNullable: true,
-        validators: [Validators.required, Validators.pattern(/\S/)],
-      }),
       agentApprovalNumber: new FormControl({ value: '', disabled: true }, {
         nonNullable: true,
         validators: [Validators.required, Validators.pattern(/\S/)],
@@ -149,7 +145,6 @@ export class RegisterComponent {
       | 'professionalRole'
       | 'bceNumber'
       | 'agentPhoneNumber'
-      | 'agentEnterpriseNumber'
       | 'agentApprovalNumber',
   ): boolean {
     const control = this.form.controls[controlName];
@@ -190,7 +185,6 @@ export class RegisterComponent {
 
     const agentControls = [
       this.form.controls.agentPhoneNumber,
-      this.form.controls.agentEnterpriseNumber,
       this.form.controls.agentApprovalNumber,
     ];
     for (const control of agentControls) {
@@ -240,7 +234,6 @@ export class RegisterComponent {
       ...(isAgent
         ? {
             phoneNumber: value.agentPhoneNumber.trim(),
-            bceNumber: value.agentEnterpriseNumber.trim(),
             approvalNumber: value.agentApprovalNumber.trim(),
           }
         : {}),

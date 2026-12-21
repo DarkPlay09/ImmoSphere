@@ -46,7 +46,7 @@ public class RegisterService : IRegisterService
         // 1. Vérification des données
         _logger.LogInformation("Vérification des entrées");
         bool isAgent = accountType.Trim().Equals("agent", StringComparison.OrdinalIgnoreCase);
-        CheckEntries(conditions, name, givenName, email, password, isAgent, phoneNumber, bceNumber, approvalNumber);
+        CheckEntries(conditions, name, givenName, email, password, isAgent, phoneNumber, approvalNumber);
         _logger.LogInformation("Les informations sont correctes");
 
         // Seuls les comptes notaires passent par la vérification BCE notaire (NACE 69102).
@@ -70,7 +70,7 @@ public class RegisterService : IRegisterService
             await _userRepository.UpdateAgentProfessionalNumbersAsync(
                 userId,
                 normalizedPhone,
-                bceNumber!.Trim(),
+                enterpriseNumber: null,
                 approvalNumber!.Trim());
         }
         _logger.LogInformation($"L'utilisateur {email} à été crée");
@@ -127,7 +127,6 @@ public class RegisterService : IRegisterService
         string password,
         bool isAgent,
         string? phoneNumber,
-        string? bceNumber,
         string? approvalNumber)
     {
         if (!conditions)
@@ -138,7 +137,7 @@ public class RegisterService : IRegisterService
 
         if (isAgent)
         {
-            ValidateAgentRequiredFields(givenName, name, email, phoneNumber, bceNumber, approvalNumber);
+            ValidateAgentRequiredFields(givenName, name, email, phoneNumber, approvalNumber);
         }
 
         if (_userRepository.UserExists(email))
@@ -162,7 +161,6 @@ public class RegisterService : IRegisterService
         string name,
         string email,
         string? phoneNumber,
-        string? enterpriseNumber,
         string? approvalNumber)
     {
         if (string.IsNullOrWhiteSpace(givenName))
@@ -195,11 +193,6 @@ public class RegisterService : IRegisterService
         if (!Regex.IsMatch(normalizedPhone, @"^\+?[0-9]{8,15}$"))
         {
             throw new RegisterException.InvalidFieldException("AGENT_PHONE_INVALID", "Le numéro de téléphone est invalide.");
-        }
-
-        if (string.IsNullOrWhiteSpace(enterpriseNumber))
-        {
-            throw new RegisterException.InvalidFieldException("AGENT_ENTERPRISE_NUMBER_REQUIRED", "Le numéro d'entreprise est obligatoire.");
         }
 
         if (string.IsNullOrWhiteSpace(approvalNumber))

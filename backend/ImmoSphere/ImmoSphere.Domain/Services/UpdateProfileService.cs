@@ -51,7 +51,7 @@ public class UpdateProfileService : IUpdateProfileService
         bool isAgent = account?.Role is RoleAgentImmobilier or RoleAgentGestionnaire;
 
         // 1. Vérifier les entrées
-        CheckEntries(givenName, name, email, phoneNumber, isAgent, enterpriseNumber, approvalNumber);
+        CheckEntries(givenName, name, email, phoneNumber, isAgent, approvalNumber);
 
         // 2. Nettoyer les entrées
         givenName = givenName.Trim();
@@ -104,7 +104,6 @@ public class UpdateProfileService : IUpdateProfileService
         string email,
         string? phoneNumber,
         bool isAgent,
-        string? enterpriseNumber,
         string? approvalNumber)
     {
         if (string.IsNullOrWhiteSpace(givenName))
@@ -155,13 +154,6 @@ public class UpdateProfileService : IUpdateProfileService
                     "Le numéro de téléphone est invalide.",
                     isAgent ? "AGENT_PHONE_INVALID" : "PHONE_INVALID");
             }
-        }
-
-        if (isAgent && string.IsNullOrWhiteSpace(enterpriseNumber))
-        {
-            throw new InvalidInformationsExeption(
-                "Le numéro d'entreprise est obligatoire.",
-                "AGENT_ENTERPRISE_NUMBER_REQUIRED");
         }
 
         if (isAgent && string.IsNullOrWhiteSpace(approvalNumber))
