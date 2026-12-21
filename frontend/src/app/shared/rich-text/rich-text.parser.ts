@@ -3,6 +3,7 @@ import {
   type RichTextBlock,
   type RichTextBlockStyle,
   type RichTextColorCode,
+  type RichTextInlineStyle,
   type RichTextLinkPreview,
   type RichTextSegment,
 } from './rich-text.model';
@@ -16,14 +17,26 @@ const YOUTUBE_EMBED_URL_PATTERN =
 const YOUTUBE_WATCH_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com']);
 const YOUTUBE_SHORT_HOSTS = new Set(['youtu.be', 'www.youtu.be']);
 
-const MARKDOWN_OR_BARE_LINK_PATTERN = /\[([^\]\n]+)\]\((https?:\/\/[^\s)<>"]+)\)|(https?:\/\/[^\s<>"]+)/gi;
-const TRAILING_PUNCTUATION_PATTERN = /[.,;:!?)\]]+$/;
+const TRAILING_PUNCTUATION_PATTERN = /[.,;:!?)\]*]+$/;
 const COLOR_SPAN_PATTERN = /\{color:([a-zA-Z0-9_-]+)\}([\s\S]*?)\{\/color\}/g;
+const MARKDOWN_LINK_PATTERN = /\[([^\]\n]+)\]\(((?:[^()\n]|\([^()\n]*\))+)\)/g;
 
 const SCRIPT_STYLE_BLOCK_PATTERN = /<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi;
 const HTML_TAG_PATTERN = /<[^>]+>/g;
 const DANGEROUS_SCHEME_PATTERN = /\b(?:javascript|vbscript|data)\s*:/gi;
 const EVENT_HANDLER_PATTERN = /\bon[a-z]+\s*=/gi;
+
+/** Tokenisation inline ordonnée : couleur, lien Markdown, gras+italique, gras, italique, URL nue. */
+const INLINE_TOKEN_PATTERN =
+  /\{color:([a-zA-Z0-9_-]+)\}([\s\S]*?)\{\/color\}|\[([^\]\n]+)\]\((https?:\/\/[^\s)<>"]+)\)|\*\*\*([^\n*](?:[^\n]*?[^\n*])?)\*\*\*|\*\*([^\n*](?:[^\n]*?[^\n*])?)\*\*|(?<!\*)\*([^\s*](?:[^\n*]*?[^\s*])?)\*(?!\*)|(https?:\/\/[^\s<>"]+)/gi;
+
+interface InlineStyleState {
+  readonly colorHex: string | null;
+  readonly bold: boolean;
+  readonly italic: boolean;
+}
+
+const DEFAULT_INLINE_STATE: InlineStyleState = { colorHex: null, bold: false, italic: false };
 
 /** Vérifie que l'URL d'intégration YouTube est strictement conforme à la liste blanche nocookie. */
 export function isAllowedRichTextYouTubeEmbedUrl(url: string): boolean {
@@ -68,7 +81,7 @@ export function extractRichTextYouTubeVideoId(candidate: string): string | null 
   return null;
 }
 
-/** Assainit strictement toute saisie contre HTML brut, scripts, `javascript:` et attributs `on*=`. */
+/** Assainit strictement toute saisie contre HTML brut, scripts, `javascript:`, liens non-http(s) et `on*=`. */
 export function sanitizeRichText(raw: string, allowColors: boolean): string {
   if (!raw) {
     return '';
@@ -77,6 +90,9 @@ export function sanitizeRichText(raw: string, allowColors: boolean): string {
   let cleaned = raw.replace(/\r\n?/g, '\n');
   cleaned = cleaned.replace(SCRIPT_STYLE_BLOCK_PATTERN, '');
   cleaned = cleaned.replace(HTML_TAG_PATTERN, '');
+  cleaned = cleaned.replace(MARKDOWN_LINK_PATTERN, (_full, label: string, url: string) =>
+    parseSafeHttpUrl(url.trim()) ? `[${label}](${url.trim()})` : label,
+  );
   cleaned = cleaned.replace(DANGEROUS_SCHEME_PATTERN, '');
   cleaned = cleaned.replace(EVENT_HANDLER_PATTERN, '');
 
@@ -88,8 +104,23 @@ export function sanitizeRichText(raw: string, allowColors: boolean): string {
   return cleaned;
 }
 
+/** Retire toute syntaxe riche (`##`, `**`, `*`, `{color:...}`, liens Markdown) pour un aperçu texte brut. */
+export function stripRichTextFormatting(raw: string): string {
+  if (!raw) {
+    return '';
+  }
+  return sanitizeRichText(raw, false)
+    .replace(/^#{2,3}\s+/gm, '')
+    .replace(MARKDOWN_LINK_PATTERN, '$1')
+    .replace(/\*\*\*([\s\S]*?)\*\*\*/g, '$1')
+    .replace(/\*\*([\s\S]*?)\*\*/g, '$1')
+    .replace(/(?<!\*)\*([^\s*](?:[^\n*]*?[^\s*])?)\*(?!\*)/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /**
- * Parse un texte riche assaini en blocs typés (titre `##`, sous-titre `###`, paragraphe avec liens
+ * Parse un texte riche assaini en blocs typés (titre `##`, sous-titre `###`, paragraphe avec gras/italique/liens
  * et cartes d'aperçu, vidéo YouTube sur sa ligne). Rétrocompatible avec le format lot G3.
  */
 export function parseRichText(raw: string, allowColors: boolean): RichTextBlock[] {
@@ -122,7 +153,7 @@ export function parseRichText(raw: string, allowColors: boolean): RichTextBlock[
         flushParagraph();
         blocks.push({
           kind: 'subheading',
-          text: stripColorTags(content),
+          text: stripRichTextFormatting(content),
           segments: parseInlineRichSegments(content, allowColors),
         });
         continue;
@@ -135,7 +166,7 @@ export function parseRichText(raw: string, allowColors: boolean): RichTextBlock[
         flushParagraph();
         blocks.push({
           kind: 'heading',
-          text: stripColorTags(content),
+          text: stripRichTextFormatting(content),
           segments: parseInlineRichSegments(content, allowColors),
         });
         continue;
@@ -213,7 +244,7 @@ export function applyBlockStyleToSelection(
   };
 }
 
-/** Détecte le style actif sur la ligne où se trouve le curseur. */
+/** Détecte le style de bloc actif sur la ligne où se trouve le curseur. */
 export function detectActiveBlockStyle(text: string, cursorPos: number): RichTextBlockStyle {
   const safePos = Math.max(0, Math.min(cursorPos, text.length));
   const lineStart = text.lastIndexOf('\n', safePos - 1) + 1;
@@ -227,6 +258,60 @@ export function detectActiveBlockStyle(text: string, cursorPos: number): RichTex
     return 'heading';
   }
   return 'normal';
+}
+
+/** Active ou désactive le gras (`**…**`) ou l'italique (`*…*`) sur la sélection (N6 / D4). */
+export function toggleInlineStyleOnSelection(
+  text: string,
+  selectionStart: number,
+  selectionEnd: number,
+  style: RichTextInlineStyle,
+): { readonly value: string; readonly selectionStart: number; readonly selectionEnd: number } {
+  const safeStart = Math.max(0, Math.min(selectionStart, text.length));
+  const safeEnd = Math.max(safeStart, Math.min(selectionEnd, text.length));
+  const marker = style === 'bold' ? '**' : '*';
+  const markerLen = marker.length;
+  const selected = text.slice(safeStart, safeEnd);
+
+  if (isWrappedByStyle(selected, style)) {
+    const unwrapped = selected.slice(markerLen, selected.length - markerLen);
+    const nextValue = text.slice(0, safeStart) + unwrapped + text.slice(safeEnd);
+    return { value: nextValue, selectionStart: safeStart, selectionEnd: safeStart + unwrapped.length };
+  }
+
+  if (hasSurroundingStyle(text, safeStart, safeEnd, style)) {
+    const nextValue =
+      text.slice(0, safeStart - markerLen) + selected + text.slice(safeEnd + markerLen);
+    return {
+      value: nextValue,
+      selectionStart: safeStart - markerLen,
+      selectionEnd: safeEnd - markerLen,
+    };
+  }
+
+  const wrapped = `${marker}${selected}${marker}`;
+  const nextValue = text.slice(0, safeStart) + wrapped + text.slice(safeEnd);
+  return {
+    value: nextValue,
+    selectionStart: safeStart + markerLen,
+    selectionEnd: safeStart + markerLen + selected.length,
+  };
+}
+
+/** Détecte si la sélection courante est en gras et/ou en italique (pour `aria-pressed`). */
+export function detectActiveInlineStyles(
+  text: string,
+  selectionStart: number,
+  selectionEnd: number,
+): { readonly bold: boolean; readonly italic: boolean } {
+  const safeStart = Math.max(0, Math.min(selectionStart, text.length));
+  const safeEnd = Math.max(safeStart, Math.min(selectionEnd, text.length));
+  const selected = text.slice(safeStart, safeEnd);
+
+  return {
+    bold: isWrappedByStyle(selected, 'bold') || hasSurroundingStyle(text, safeStart, safeEnd, 'bold'),
+    italic: isWrappedByStyle(selected, 'italic') || hasSurroundingStyle(text, safeStart, safeEnd, 'italic'),
+  };
 }
 
 /** Applique une couleur de la palette autorisée sur la sélection. */
@@ -269,7 +354,7 @@ export function insertLinkAtSelection(
 
   const safeStart = Math.max(0, Math.min(selectionStart, text.length));
   const safeEnd = Math.max(safeStart, Math.min(selectionEnd, text.length));
-  const selectedLabel = (label?.trim() || text.slice(safeStart, safeEnd).trim());
+  const selectedLabel = label?.trim() || text.slice(safeStart, safeEnd).trim();
   const isYouTube = extractRichTextYouTubeVideoId(safeUrl.href) !== null;
 
   let snippet: string;
@@ -290,84 +375,123 @@ export function insertLinkAtSelection(
 
 function parseInlineRichSegments(text: string, allowColors: boolean): RichTextSegment[] {
   const segments: RichTextSegment[] = [];
-  let cursor = 0;
-
-  COLOR_SPAN_PATTERN.lastIndex = 0;
-  let match: RegExpExecArray | null;
-  while ((match = COLOR_SPAN_PATTERN.exec(text)) !== null) {
-    if (match.index > cursor) {
-      parseLinksIntoSegments(text.slice(cursor, match.index), null, segments);
-    }
-
-    const code = match[1].trim().toLowerCase();
-    const colorHex = allowColors && code !== 'default' ? (RICH_TEXT_COLOR_MAP[code] ?? null) : null;
-    parseLinksIntoSegments(match[2], colorHex, segments);
-    cursor = match.index + match[0].length;
-  }
-
-  if (cursor < text.length) {
-    parseLinksIntoSegments(text.slice(cursor), null, segments);
-  }
-
-  return segments.length > 0 ? segments : [{ kind: 'text', text, colorHex: null }];
+  parseStyledChunk(text, allowColors, DEFAULT_INLINE_STATE, segments);
+  return segments.length > 0 ? segments : [{ kind: 'text', text, ...DEFAULT_INLINE_STATE }];
 }
 
-function parseLinksIntoSegments(
+function parseStyledChunk(
   chunk: string,
-  colorHex: string | null,
+  allowColors: boolean,
+  state: InlineStyleState,
   target: RichTextSegment[],
 ): void {
+  if (!chunk) {
+    return;
+  }
+
+  const regex = new RegExp(INLINE_TOKEN_PATTERN.source, INLINE_TOKEN_PATTERN.flags);
   let cursor = 0;
-  MARKDOWN_OR_BARE_LINK_PATTERN.lastIndex = 0;
   let match: RegExpExecArray | null;
 
-  while ((match = MARKDOWN_OR_BARE_LINK_PATTERN.exec(chunk)) !== null) {
+  while ((match = regex.exec(chunk)) !== null) {
     const start = match.index;
     if (start > cursor) {
-      appendTextSegment(target, chunk.slice(cursor, start), colorHex);
+      appendTextSegment(target, chunk.slice(cursor, start), state);
     }
 
-    if (match[1] && match[2]) {
-      const safe = parseSafeHttpUrl(match[2]);
+    if (match[1] !== undefined && match[2] !== undefined) {
+      const code = match[1].trim().toLowerCase();
+      const colorHex = allowColors && code !== 'default' ? (RICH_TEXT_COLOR_MAP[code] ?? null) : state.colorHex;
+      parseStyledChunk(match[2], allowColors, { ...state, colorHex }, target);
+      cursor = start + match[0].length;
+    } else if (match[3] !== undefined && match[4] !== undefined) {
+      const safe = parseSafeHttpUrl(match[4]);
       if (safe) {
-        target.push({ kind: 'link', label: match[1].trim(), href: safe.href, colorHex });
+        const linkStyle = unwrapLabelFormatting(match[3].trim(), state);
+        target.push({
+          kind: 'link',
+          label: linkStyle.label,
+          href: safe.href,
+          colorHex: state.colorHex,
+          bold: linkStyle.bold,
+          italic: linkStyle.italic,
+        });
       } else {
-        appendTextSegment(target, match[0], colorHex);
+        appendTextSegment(target, match[0], state);
       }
       cursor = start + match[0].length;
-    } else if (match[3]) {
-      const rawUrl = match[3];
+    } else if (match[5] !== undefined) {
+      parseStyledChunk(match[5], allowColors, { ...state, bold: true, italic: true }, target);
+      cursor = start + match[0].length;
+    } else if (match[6] !== undefined) {
+      parseStyledChunk(match[6], allowColors, { ...state, bold: true }, target);
+      cursor = start + match[0].length;
+    } else if (match[7] !== undefined) {
+      parseStyledChunk(match[7], allowColors, { ...state, italic: true }, target);
+      cursor = start + match[0].length;
+    } else if (match[8] !== undefined) {
+      const rawUrl = match[8];
       const trailing = rawUrl.match(TRAILING_PUNCTUATION_PATTERN)?.[0] ?? '';
       const candidate = trailing ? rawUrl.slice(0, -trailing.length) : rawUrl;
       const safe = parseSafeHttpUrl(candidate);
       if (safe) {
-        target.push({ kind: 'link', label: candidate, href: safe.href, colorHex });
+        target.push({ kind: 'link', label: candidate, href: safe.href, ...state });
+        cursor = start + candidate.length;
+        regex.lastIndex = cursor;
       } else {
-        appendTextSegment(target, candidate, colorHex);
+        appendTextSegment(target, candidate, state);
+        cursor = start + candidate.length;
       }
-      cursor = start + candidate.length;
     }
   }
 
   if (cursor < chunk.length) {
-    appendTextSegment(target, chunk.slice(cursor), colorHex);
+    appendTextSegment(target, chunk.slice(cursor), state);
   }
+}
+
+function unwrapLabelFormatting(
+  label: string,
+  base: InlineStyleState,
+): { readonly label: string; readonly bold: boolean; readonly italic: boolean } {
+  let text = label;
+  let bold = base.bold;
+  let italic = base.italic;
+
+  if (text.startsWith('***') && text.endsWith('***') && text.length > 6) {
+    text = text.slice(3, -3);
+    bold = true;
+    italic = true;
+  } else if (text.startsWith('**') && text.endsWith('**') && text.length > 4) {
+    text = text.slice(2, -2);
+    bold = true;
+  } else if (text.startsWith('*') && text.endsWith('*') && text.length > 2) {
+    text = text.slice(1, -1);
+    italic = true;
+  }
+
+  return { label: text, bold, italic };
 }
 
 function appendTextSegment(
   target: RichTextSegment[],
   value: string,
-  colorHex: string | null,
+  state: InlineStyleState,
 ): void {
   if (!value) {
     return;
   }
   const previous = target[target.length - 1];
-  if (previous?.kind === 'text' && previous.colorHex === colorHex) {
-    target[target.length - 1] = { kind: 'text', text: previous.text + value, colorHex };
+  if (
+    previous?.kind === 'text' &&
+    previous.colorHex === state.colorHex &&
+    previous.bold === state.bold &&
+    previous.italic === state.italic
+  ) {
+    target[target.length - 1] = { ...previous, text: previous.text + value };
     return;
   }
-  target.push({ kind: 'text', text: value, colorHex });
+  target.push({ kind: 'text', text: value, ...state });
 }
 
 function extractLinkPreviews(segments: readonly RichTextSegment[]): RichTextLinkPreview[] {
@@ -399,17 +523,65 @@ function serializeSegments(segments: readonly RichTextSegment[]): string {
 
   return segments
     .map((segment) => {
-      const base =
+      let base =
         segment.kind === 'link'
           ? segment.label === segment.href || `${segment.label}/` === segment.href
             ? segment.label
             : `[${segment.label}](${segment.href})`
           : segment.text;
 
+      if (segment.bold && segment.italic) {
+        base = `***${base}***`;
+      } else if (segment.bold) {
+        base = `**${base}**`;
+      } else if (segment.italic) {
+        base = `*${base}*`;
+      }
+
       const colorCode = segment.colorHex ? hexToCode.get(segment.colorHex) : undefined;
       return colorCode && colorCode !== 'default' ? `{color:${colorCode}}${base}{/color}` : base;
     })
     .join('');
+}
+
+function isWrappedByStyle(selected: string, style: RichTextInlineStyle): boolean {
+  if (style === 'bold') {
+    return selected.length >= 4 && selected.startsWith('**') && selected.endsWith('**');
+  }
+  if (selected.length < 2 || !selected.startsWith('*') || !selected.endsWith('*')) {
+    return false;
+  }
+  const triple = selected.length >= 6 && selected.startsWith('***') && selected.endsWith('***');
+  const doubleOnly = selected.startsWith('**') && selected.endsWith('**') && !triple;
+  return !doubleOnly;
+}
+
+function hasSurroundingStyle(
+  text: string,
+  start: number,
+  end: number,
+  style: RichTextInlineStyle,
+): boolean {
+  const before = countTrailingStars(text, start);
+  const after = countLeadingStars(text, end);
+  const minStars = Math.min(before, after);
+  return style === 'bold' ? minStars >= 2 : minStars === 1 || minStars >= 3;
+}
+
+function countTrailingStars(text: string, index: number): number {
+  let count = 0;
+  for (let i = index - 1; i >= 0 && text[i] === '*' && count < 3; i--) {
+    count++;
+  }
+  return count;
+}
+
+function countLeadingStars(text: string, index: number): number {
+  let count = 0;
+  for (let i = index; i < text.length && text[i] === '*' && count < 3; i++) {
+    count++;
+  }
+  return count;
 }
 
 function stripColorTags(value: string): string {

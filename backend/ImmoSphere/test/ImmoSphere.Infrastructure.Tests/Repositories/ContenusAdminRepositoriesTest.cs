@@ -108,6 +108,48 @@ public sealed class ContenusAdminRepositoriesTest
     }
 
     [TestMethod]
+    public async Task GetDetailShouldSupportAgencyContactColumnsAndProcessedStatus()
+    {
+        await using var db = await CreateSeededContextAsync();
+        db.DemandesCreationAgence.Add(new DemandeCreationAgenceEntity
+        {
+            Id = 11,
+            Nom = "Agence Contact UC28",
+            Rue = "Rue de la Loi",
+            Numero = "16",
+            CodePostal = "1000",
+            Localite = "Bruxelles",
+            Email = "pro@agence-uc28.test",
+            Telephone = "+32 2 111 22 33",
+            NumeroBce = "0811222333",
+            UtilisateurId = 2,
+            DateDemandeUtc = NowUtc.UtcDateTime,
+            ConditionsAccepteesUtc = NowUtc.UtcDateTime,
+        });
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var repo = new DemandesProRepository(db);
+
+        // Demande UC28 avec colonnes d'adresse/contact renseignées (N1).
+        var uc28Detail = await repo.GetDetailAsync(new ReferenceDemandePro(TypeDemandePro.CreationAgence, "11"));
+        Assert.IsNotNull(uc28Detail);
+        Assert.AreEqual("pro@agence-uc28.test", uc28Detail.DemandeurEmail);
+        Assert.AreEqual("+32 2 111 22 33", uc28Detail.DemandeurTelephone);
+        Assert.AreEqual("Rue de la Loi 16 · pro@agence-uc28.test · +32 2 111 22 33", uc28Detail.Description);
+        Assert.AreEqual(StatutDemandePro.EnAttente, uc28Detail.Resume.Statut);
+
+        // Demande historique sans rue (seeder UC39) puis marquée déjà traitée : retourne le statut et la décision.
+        var legacyRef = new ReferenceDemandePro(TypeDemandePro.CreationAgence, "10");
+        await repo.DeciderAsync(legacyRef, 1, new DecisionDemandePro(StatutDemandePro.Acceptee, null, NowUtc));
+        var processedDetail = await repo.GetDetailAsync(legacyRef);
+        Assert.IsNotNull(processedDetail);
+        Assert.AreEqual(StatutDemandePro.Acceptee, processedDetail.Resume.Statut);
+        Assert.IsNotNull(processedDetail.Decision);
+        Assert.AreEqual("Nouvelle agence", processedDetail.Description);
+    }
+
+    [TestMethod]
     public async Task FaqAdminRepositoryShouldSearchCrudAndManageFourLanguages()
     {
         await using var db = await CreateSeededContextAsync();

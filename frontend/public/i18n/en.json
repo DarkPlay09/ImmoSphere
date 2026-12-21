@@ -2350,7 +2350,7 @@
         "EN_ATTENTE": "Pending"
       },
       "actions": {
-        "view": "View the profile of {{name}} (coming soon)",
+        "view": "Preview profile of {{name}}",
         "edit": "Edit {{name}} (coming soon)",
         "more": "More actions for {{name}}"
       },
@@ -2994,6 +2994,31 @@
         "server": "The operation failed. Please try again."
       }
     },
+    "demoteManager": {
+      "menuItem": "Remove manager role",
+      "title": "Remove manager role?",
+      "description": "{{name}} will become a regular real estate agent at {{agency}}. They will remain in the team and keep all their listings.",
+      "confirm": "Remove manager role",
+      "demoting": "Updating...",
+      "success": "{{name}} is now a regular real estate agent.",
+      "errors": {
+        "AGENCE_LAST_MANAGER": "Cannot remove this role: the agency must keep at least one manager.",
+        "CANNOT_REMOVE_SELF": "You cannot remove your own manager role.",
+        "AGENT_NOT_MANAGER": "This member no longer holds the manager role.",
+        "AGENT_NOT_IN_AGENCY": "You cannot modify a member of another agency.",
+        "AGENT_NOT_FOUND": "This agent is no longer in your team."
+      }
+    },
+    "memberPreview": {
+      "title": "Preview — {{name}}",
+      "agency": "Agency",
+      "email": "Professional email",
+      "phone": "Professional phone",
+      "listings": "Active listings",
+      "services": "Agency services",
+      "notProvided": "Not provided",
+      "close": "Close"
+    },
     "listings": {
       "title": "My listings",
       "description": "View, publish and manage your agency's property listings.",
@@ -3381,6 +3406,20 @@
           "actions": "Actions"
         },
         "moreUnavailable": "Coming soon",
+        "menu": {
+          "view": "View listing",
+          "edit": "Edit",
+          "reassign": "Change assigned agent",
+          "unpublish": "Unpublish listing",
+          "cancelSale": "Cancel sale"
+        },
+        "unpublishDialog": {
+          "title": "Unpublish this listing?",
+          "description": "The listing “{{title}}” will no longer be publicly visible on ImmoSphere. You can republish it later.",
+          "confirm": "Unpublish",
+          "submitting": "Unpublishing...",
+          "success": "The listing has been unpublished."
+        },
         "empty": {
           "title": "No listings yet",
           "description": "Listings created by your agency’s agents will appear here.",
@@ -4529,7 +4568,8 @@
         "notFound": "This request cannot be found.",
         "alreadyProcessed": "This request has already been processed by another administrator.",
         "reasonRequired": "A reason for rejection is required.",
-        "documentNotFound": "This supporting document cannot be found."
+        "documentNotFound": "This supporting document cannot be found.",
+        "agencyCreationConflict": "Unable to create this agency: the requester already belongs to an agency or this BCE number is already in use."
       }
     },
     "faq": {
@@ -4685,6 +4725,10 @@
       "notices": {
         "deleted": "The listing “{{title}}” has been deleted."
       }
+    },
+    "profile": {
+      "title": "My profile",
+      "description": "Manage your personal information."
     }
   },
   "terms": {
@@ -4782,7 +4826,11 @@
       "insertLink": "Insert",
       "invalidLink": "Please enter a valid http:// or https:// URL.",
       "helpHint": "Select text and pick a style. Links and YouTube URLs automatically show a preview.",
-      "livePreview": "Live preview"
+      "livePreview": "Live preview",
+      "bold": "Bold",
+      "boldShortcut": "Bold (Ctrl+B)",
+      "italic": "Italic",
+      "italicShortcut": "Italic (Ctrl+I)"
     },
     "preview": {
       "videoTitle": "Embedded YouTube video",

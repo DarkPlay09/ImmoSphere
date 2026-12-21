@@ -2351,7 +2351,7 @@
         "EN_ATTENTE": "In afwachting"
       },
       "actions": {
-        "view": "Profiel van {{name}} bekijken (binnenkort beschikbaar)",
+        "view": "Profielvoorbeeld van {{name}} bekijken",
         "edit": "{{name}} bewerken (binnenkort beschikbaar)",
         "more": "Meer acties voor {{name}}"
       },
@@ -2995,6 +2995,31 @@
         "server": "De bewerking is mislukt. Probeer opnieuw."
       }
     },
+    "demoteManager": {
+      "menuItem": "Beheerdersrol intrekken",
+      "title": "Beheerdersrol intrekken?",
+      "description": "{{name}} wordt een gewone vastgoedmakelaar bij {{agency}}. De persoon blijft in het team en behoudt al zijn advertenties.",
+      "confirm": "Beheerdersrol intrekken",
+      "demoting": "Bezig met bijwerken...",
+      "success": "{{name}} is nu een gewone vastgoedmakelaar.",
+      "errors": {
+        "AGENCE_LAST_MANAGER": "Kan deze rol niet intrekken: het kantoor moet minstens één beheerder behouden.",
+        "CANNOT_REMOVE_SELF": "U kunt uw eigen beheerdersrol niet intrekken.",
+        "AGENT_NOT_MANAGER": "Dit lid heeft de beheerdersrol niet meer.",
+        "AGENT_NOT_IN_AGENCY": "U kunt geen lid van een ander kantoor wijzigen.",
+        "AGENT_NOT_FOUND": "Deze makelaar maakt geen deel meer uit van uw team."
+      }
+    },
+    "memberPreview": {
+      "title": "Voorbeeld — {{name}}",
+      "agency": "Kantoor",
+      "email": "Professioneel e-mailadres",
+      "phone": "Professioneel telefoonnummer",
+      "listings": "Actieve advertenties",
+      "services": "Diensten van het kantoor",
+      "notProvided": "Niet opgegeven",
+      "close": "Sluiten"
+    },
     "listings": {
       "title": "Mijn advertenties",
       "description": "Bekijk, publiceer en beheer de vastgoedadvertenties van uw agentschap.",
@@ -3382,6 +3407,20 @@
           "actions": "Acties"
         },
         "moreUnavailable": "Binnenkort beschikbaar",
+        "menu": {
+          "view": "Advertentie bekijken",
+          "edit": "Bewerken",
+          "reassign": "Verantwoordelijke makelaar wijzigen",
+          "unpublish": "Advertentie depubliceren",
+          "cancelSale": "Verkoop annuleren"
+        },
+        "unpublishDialog": {
+          "title": "Deze advertentie depubliceren?",
+          "description": "De advertentie ‘{{title}}’ zal niet langer publiek zichtbaar zijn op ImmoSphere. U kunt deze later opnieuw publiceren.",
+          "confirm": "Depubliceren",
+          "submitting": "Bezig met depubliceren...",
+          "success": "De advertentie werd gedepubliceerd."
+        },
         "empty": {
           "title": "Nog geen advertenties",
           "description": "Advertenties van de makelaars van uw kantoor verschijnen hier.",
@@ -4530,7 +4569,8 @@
         "notFound": "Deze aanvraag werd niet gevonden.",
         "alreadyProcessed": "Deze aanvraag werd al door een andere beheerder behandeld.",
         "reasonRequired": "Een reden van weigering is verplicht.",
-        "documentNotFound": "Dit bewijsstuk werd niet gevonden."
+        "documentNotFound": "Dit bewijsstuk werd niet gevonden.",
+        "agencyCreationConflict": "Dit kantoor kan niet worden aangemaakt: de aanvrager behoort al tot een kantoor of dit KBO-nummer is al in gebruik."
       }
     },
     "faq": {
@@ -4686,6 +4726,10 @@
       "notices": {
         "deleted": "De advertentie ‘{{title}}’ is verwijderd."
       }
+    },
+    "profile": {
+      "title": "Mijn profiel",
+      "description": "Beheer uw persoonlijke gegevens."
     }
   },
   "terms": {
@@ -4783,7 +4827,11 @@
       "insertLink": "Invoegen",
       "invalidLink": "Voer een geldig http://- of https://-adres in.",
       "helpHint": "Selecteer tekst en kies een stijl. Links en YouTube-video's tonen automatisch een voorbeeld.",
-      "livePreview": "Live voorbeeld"
+      "livePreview": "Live voorbeeld",
+      "bold": "Vet",
+      "boldShortcut": "Vet (Ctrl+B)",
+      "italic": "Cursief",
+      "italicShortcut": "Cursief (Ctrl+I)"
     },
     "preview": {
       "videoTitle": "Ingesloten YouTube-video",

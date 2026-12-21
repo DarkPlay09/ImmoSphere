@@ -31,11 +31,27 @@
     margin: 0;
   }
 
+  &__bold {
+    font-weight: 700;
+  }
+
+  &__italic {
+    font-style: italic;
+  }
+
   &__link {
     color: #521453;
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 2px;
+
+    &--bold {
+      font-weight: 700;
+    }
+
+    &--italic {
+      font-style: italic;
+    }
 
     &:hover {
       color: #6c2d6b;

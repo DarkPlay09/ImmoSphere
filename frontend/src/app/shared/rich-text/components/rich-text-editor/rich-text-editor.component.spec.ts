@@ -40,9 +40,19 @@ describe('RichTextEditorComponent', () => {
     expect(linkCard?.getAttribute('rel')).toBe('noopener noreferrer');
   });
 
-  it('expose aria-pressed sur les boutons de style de la barre d’outils', () => {
+  it('expose aria-pressed sur les boutons de style (dont gras et italique) et rend strong/em en direct', () => {
     const tools = Array.from(el().querySelectorAll<HTMLButtonElement>('.rich-editor__tool'));
-    expect(tools.length).toBeGreaterThanOrEqual(4);
+    expect(tools.length).toBeGreaterThanOrEqual(6);
     expect(tools[0].getAttribute('aria-pressed')).toBe('true');
+
+    const boldBtn = tools.find((btn) => btn.textContent?.includes('richText.editor.bold'));
+    const italicBtn = tools.find((btn) => btn.textContent?.includes('richText.editor.italic'));
+    expect(boldBtn?.getAttribute('aria-pressed')).toBe('false');
+    expect(italicBtn?.getAttribute('aria-pressed')).toBe('false');
+
+    fixture.componentRef.setInput('value', 'Texte **gras** et *italique*.');
+    fixture.detectChanges();
+    expect(el().querySelector('strong.rich-text-display__bold')?.textContent).toBe('gras');
+    expect(el().querySelector('em.rich-text-display__italic')?.textContent).toBe('italique');
   });
 });

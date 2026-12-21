@@ -224,33 +224,4 @@ $badge-colors: (
       @include form.focus-ring;
     }
   }
-
-  &__more {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 4px 10px;
-    border: 0;
-    border-radius: 4px;
-    background: transparent;
-    cursor: not-allowed;
-
-    &:focus-visible {
-      @include form.focus-ring;
-    }
-  }
-
-  &__more-wrapper {
-    position: relative;
-    display: inline-flex;
-  }
-
-  &__more-hint {
-    @include form.unavailable-tooltip;
-  }
-
-  &__more:hover + &__more-hint,
-  &__more:focus-visible + &__more-hint {
-    @include form.unavailable-tooltip-visible;
-  }
 }

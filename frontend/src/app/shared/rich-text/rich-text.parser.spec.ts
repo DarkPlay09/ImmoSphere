@@ -2,12 +2,15 @@ import { RICH_TEXT_COLORS } from './rich-text.model';
 import {
   applyBlockStyleToSelection,
   applyColorToSelection,
+  detectActiveInlineStyles,
   extractRichTextYouTubeVideoId,
   insertLinkAtSelection,
   isAllowedRichTextYouTubeEmbedUrl,
   parseRichText,
   sanitizeRichText,
   serializeRichTextBlocks,
+  stripRichTextFormatting,
+  toggleInlineStyleOnSelection,
 } from './rich-text.parser';
 
 describe('rich-text.parser (M6)', () => {
@@ -80,5 +83,58 @@ describe('rich-text.parser (M6)', () => {
 
     const norm = applyBlockStyleToSelection(sub.value, 0, sub.value.length, 'normal');
     expect(norm.value).toBe('Mon titre');
+  });
+
+  it('gère le gras, l’italique, leur imbrication avec liens et couleurs ainsi que l’aller-retour (N6)', () => {
+    const bolded = toggleInlineStyleOnSelection('Bonjour monde', 8, 13, 'bold');
+    expect(bolded.value).toBe('Bonjour **monde**');
+    expect(detectActiveInlineStyles(bolded.value, bolded.selectionStart, bolded.selectionEnd)).toEqual({
+      bold: true,
+      italic: false,
+    });
+
+    const boldItalic = toggleInlineStyleOnSelection(bolded.value, bolded.selectionStart, bolded.selectionEnd, 'italic');
+    expect(boldItalic.value).toBe('Bonjour ***monde***');
+    expect(detectActiveInlineStyles(boldItalic.value, boldItalic.selectionStart, boldItalic.selectionEnd)).toEqual({
+      bold: true,
+      italic: true,
+    });
+
+    const unbolded = toggleInlineStyleOnSelection(boldItalic.value, boldItalic.selectionStart, boldItalic.selectionEnd, 'bold');
+    expect(unbolded.value).toBe('Bonjour *monde*');
+
+    const nested =
+      'Texte **en gras**, *en italique*, {color:primary}***[ImmoSphere](https://immosphere.be)***{/color}.';
+    const blocks = parseRichText(nested, true);
+    expect(blocks).toHaveLength(1);
+    const para = blocks[0];
+    expect(para.kind).toBe('paragraph');
+    if (para.kind === 'paragraph') {
+      expect(para.segments.some((s) => s.kind === 'text' && s.text === 'en gras' && s.bold && !s.italic)).toBe(true);
+      expect(para.segments.some((s) => s.kind === 'text' && s.text === 'en italique' && !s.bold && s.italic)).toBe(true);
+      expect(
+        para.segments.some(
+          (s) =>
+            s.kind === 'link' &&
+            s.label === 'ImmoSphere' &&
+            s.bold &&
+            s.italic &&
+            s.colorHex === '#521453',
+        ),
+      ).toBe(true);
+    }
+
+    const roundTrip = serializeRichTextBlocks(blocks);
+    expect(parseRichText(roundTrip, true)).toEqual(blocks);
+    expect(stripRichTextFormatting(nested)).toBe('Texte en gras, en italique, ImmoSphere.');
+  });
+
+  it('neutralise les injections imbriquées dans le gras et l’italique (N6)', () => {
+    const malicious = '**<script>alert(1)</script>Sûr** *[lien](javascript:alert(2))* <img src=x onerror=alert(3)>';
+    const cleaned = sanitizeRichText(malicious, true);
+    expect(cleaned).not.toContain('<script');
+    expect(cleaned).not.toContain('javascript:');
+    expect(cleaned).not.toContain('onerror=');
+    expect(cleaned).toContain('**Sûr**');
   });
 });

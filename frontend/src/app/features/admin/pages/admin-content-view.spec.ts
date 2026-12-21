@@ -19,6 +19,9 @@ describe('admin-content-view helpers', () => {
     expect(adminContentErrorKey(err('PRO_REQUEST_ALREADY_PROCESSED', 409))).toBe(
       'admin.proRequests.errors.alreadyProcessed',
     );
+    expect(adminContentErrorKey(err('AGENCY_CREATION_CONFLICT', 409))).toBe(
+      'admin.proRequests.errors.agencyCreationConflict',
+    );
     expect(adminContentErrorKey(err('REJECTION_REASON_REQUIRED'))).toBe('admin.proRequests.errors.reasonRequired');
     expect(adminContentErrorKey(err('FAQ_TRANSLATION_INCOMPLETE'))).toBe('admin.faq.errors.translationIncomplete');
     expect(adminContentErrorKey(err('TERMS_NO_DRAFT', 409))).toBe('admin.terms.errors.noDraft');

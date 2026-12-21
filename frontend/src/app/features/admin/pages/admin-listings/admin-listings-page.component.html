@@ -259,24 +259,30 @@
                         class="admin-all-listings__edit-btn"
                         [routerLink]="['/publier-un-bien']"
                         [queryParams]="{ draftId: item.bienId }"
+                        [title]="'admin.allListings.actions.edit' | translate"
                         [attr.aria-label]="
                           'admin.allListings.actions.editAria'
                             | translate: { title: item.titre || item.reference }
                         "
                       >
-                        {{ 'admin.allListings.actions.edit' | translate }}
+                        <span class="material-symbols-outlined admin-all-listings__action-icon" aria-hidden="true">
+                          edit
+                        </span>
                       </a>
                     }
                     <button
                       type="button"
                       class="admin-all-listings__delete-btn"
+                      [title]="'admin.allListings.actions.delete' | translate"
                       [attr.aria-label]="
                         'admin.allListings.actions.deleteAria'
                           | translate: { title: item.titre || item.reference }
                       "
                       (click)="askDelete(item)"
                     >
-                      {{ 'admin.allListings.actions.delete' | translate }}
+                      <span class="material-symbols-outlined admin-all-listings__action-icon" aria-hidden="true">
+                        delete
+                      </span>
                     </button>
                   </div>
                 </td>

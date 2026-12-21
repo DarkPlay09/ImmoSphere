@@ -197,25 +197,73 @@ public sealed partial class DemandesProRepository
     private async Task<DemandeLue?> LireAgenceAsync(ReferenceDemandePro reference, CancellationToken cancellationToken)
     {
         int id = int.Parse(reference.Reference);
-        return await _db.DemandesCreationAgence.AsNoTracking()
+        var row = await _db.DemandesCreationAgence.AsNoTracking()
             .Where(d => d.Id == id)
-            .Select(d => new DemandeLue(
-                new DemandeProResume(
-                    TypeDemandePro.CreationAgence,
-                    reference.Reference,
-                    d.Utilisateur != null ? d.Utilisateur.Prenom : string.Empty,
-                    d.Utilisateur != null ? d.Utilisateur.Nom : string.Empty,
-                    d.Nom,
-                    d.Localite,
-                    d.CodePostal,
-                    d.DateDemandeUtc == null ? null : new DateTimeOffset(d.DateDemandeUtc.Value, TimeSpan.Zero),
-                    StatutDemandePro.EnAttente),
-                d.Utilisateur != null ? d.Utilisateur.IdentityUser.Email : null,
-                d.Utilisateur != null ? d.Utilisateur.Telephone : null,
-                d.Rue == null ? d.Description :
-                    d.Rue + " " + d.Numero + " · " + d.Email + " · " + d.Telephone,
-                d.NumeroBce))
+            .Select(d => new
+            {
+                Prenom = d.Utilisateur != null ? d.Utilisateur.Prenom : string.Empty,
+                NomUtilisateur = d.Utilisateur != null ? d.Utilisateur.Nom : string.Empty,
+                d.Nom,
+                d.Localite,
+                d.CodePostal,
+                d.DateDemandeUtc,
+                EmailUtilisateur = d.Utilisateur != null ? d.Utilisateur.IdentityUser.Email : null,
+                TelephoneUtilisateur = d.Utilisateur != null ? d.Utilisateur.Telephone : null,
+                d.Email,
+                d.Telephone,
+                d.Rue,
+                d.Numero,
+                d.Description,
+                d.NumeroBce,
+            })
             .FirstOrDefaultAsync(cancellationToken);
+
+        if (row is null)
+        {
+            return null;
+        }
+
+        string? description = FormatAgenceDescription(row.Rue, row.Numero, row.Email, row.Telephone, row.Description);
+        DateTimeOffset? dateDemande = row.DateDemandeUtc is DateTime dt
+            ? new DateTimeOffset(DateTime.SpecifyKind(dt, DateTimeKind.Utc))
+            : null;
+
+        return new DemandeLue(
+            new DemandeProResume(
+                TypeDemandePro.CreationAgence,
+                reference.Reference,
+                row.Prenom,
+                row.NomUtilisateur,
+                row.Nom,
+                row.Localite,
+                row.CodePostal,
+                dateDemande,
+                StatutDemandePro.EnAttente),
+            row.Email ?? row.EmailUtilisateur,
+            row.Telephone ?? row.TelephoneUtilisateur,
+            description,
+            row.NumeroBce);
+    }
+
+    private static string? FormatAgenceDescription(
+        string? rue,
+        string? numero,
+        string? email,
+        string? telephone,
+        string? description)
+    {
+        if (string.IsNullOrWhiteSpace(rue))
+        {
+            return description;
+        }
+
+        var parts = new List<string>(3);
+        string adresse = string.Join(' ', new[] { rue.Trim(), numero?.Trim() }.Where(s => !string.IsNullOrWhiteSpace(s)));
+        if (!string.IsNullOrWhiteSpace(adresse)) parts.Add(adresse);
+        if (!string.IsNullOrWhiteSpace(email)) parts.Add(email.Trim());
+        if (!string.IsNullOrWhiteSpace(telephone)) parts.Add(telephone.Trim());
+
+        return parts.Count > 0 ? string.Join(" · ", parts) : description;
     }
 
     private async Task<DemandeLue?> LireNotaireAsync(ReferenceDemandePro reference, CancellationToken cancellationToken)

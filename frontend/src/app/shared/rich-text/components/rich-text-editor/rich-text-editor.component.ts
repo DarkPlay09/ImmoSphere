@@ -14,12 +14,15 @@ import {
   RICH_TEXT_COLORS,
   type RichTextBlockStyle,
   type RichTextColorCode,
+  type RichTextInlineStyle,
 } from '../../rich-text.model';
 import {
   applyBlockStyleToSelection,
   applyColorToSelection,
   detectActiveBlockStyle,
+  detectActiveInlineStyles,
   insertLinkAtSelection,
+  toggleInlineStyleOnSelection,
 } from '../../rich-text.parser';
 import { RichTextDisplayComponent } from '../rich-text-display/rich-text-display.component';
 
@@ -55,6 +58,8 @@ export class RichTextEditorComponent {
 
   readonly colors = RICH_TEXT_COLORS;
   readonly activeStyle = signal<RichTextBlockStyle>('normal');
+  readonly activeBold = signal(false);
+  readonly activeItalic = signal(false);
   readonly hasSelection = signal(false);
   readonly colorMenuOpen = signal(false);
   readonly linkBarOpen = signal(false);
@@ -80,10 +85,23 @@ export class RichTextEditorComponent {
       return;
     }
 
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault();
-      this.openLinkBar();
-      return;
+    if ((event.ctrlKey || event.metaKey) && !event.altKey) {
+      const key = event.key.toLowerCase();
+      if (key === 'b') {
+        event.preventDefault();
+        this.toggleInline('bold');
+        return;
+      }
+      if (key === 'i') {
+        event.preventDefault();
+        this.toggleInline('italic');
+        return;
+      }
+      if (key === 'k') {
+        event.preventDefault();
+        this.openLinkBar();
+        return;
+      }
     }
 
     if ((event.ctrlKey || event.metaKey) && event.altKey) {
@@ -114,6 +132,21 @@ export class RichTextEditorComponent {
     );
     this.commitEdit(res.value, res.selectionStart, res.selectionEnd);
     this.activeStyle.set(style);
+  }
+
+  toggleInline(style: RichTextInlineStyle): void {
+    const area = this.textareaRef()?.nativeElement;
+    if (!area || this.disabled()) {
+      return;
+    }
+
+    const res = toggleInlineStyleOnSelection(
+      this.value(),
+      area.selectionStart,
+      area.selectionEnd,
+      style,
+    );
+    this.commitEdit(res.value, res.selectionStart, res.selectionEnd);
   }
 
   toggleColorMenu(): void {
@@ -219,5 +252,8 @@ export class RichTextEditorComponent {
     }
     this.hasSelection.set(area.selectionEnd > area.selectionStart);
     this.activeStyle.set(detectActiveBlockStyle(area.value, area.selectionStart));
+    const inlineStyles = detectActiveInlineStyles(area.value, area.selectionStart, area.selectionEnd);
+    this.activeBold.set(inlineStyles.bold);
+    this.activeItalic.set(inlineStyles.italic);
   }
 }

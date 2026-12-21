@@ -24,6 +24,7 @@ const ERROR_KEYS: Readonly<Record<string, string>> = {
   SEARCH_TOO_LONG: 'admin.errors.searchTooLong',
   PRO_REQUEST_NOT_FOUND: 'admin.proRequests.errors.notFound',
   PRO_REQUEST_ALREADY_PROCESSED: 'admin.proRequests.errors.alreadyProcessed',
+  AGENCY_CREATION_CONFLICT: 'admin.proRequests.errors.agencyCreationConflict',
   REJECTION_REASON_REQUIRED: 'admin.proRequests.errors.reasonRequired',
   SUPPORTING_DOCUMENT_NOT_FOUND: 'admin.proRequests.errors.documentNotFound',
   ADMIN_TEXT_TOO_LONG: 'admin.content.errors.textTooLong',

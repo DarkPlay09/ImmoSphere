@@ -2354,7 +2354,7 @@
         "EN_ATTENTE": "En attente"
       },
       "actions": {
-        "view": "Voir le profil de {{name}} (bientôt disponible)",
+        "view": "Aperçu du profil de {{name}}",
         "edit": "Modifier {{name}} (bientôt disponible)",
         "more": "Autres actions pour {{name}}"
       },
@@ -2998,6 +2998,31 @@
         "server": "L’opération a échoué. Réessayez."
       }
     },
+    "demoteManager": {
+      "menuItem": "Retirer le rôle de gestionnaire",
+      "title": "Retirer le rôle de gestionnaire ?",
+      "description": "{{name}} deviendra simple agent immobilier au sein de {{agency}}. La personne reste dans l’équipe et conserve toutes ses annonces.",
+      "confirm": "Retirer le rôle de gestionnaire",
+      "demoting": "Modification en cours...",
+      "success": "{{name}} est désormais simple agent immobilier.",
+      "errors": {
+        "AGENCE_LAST_MANAGER": "Impossible de retirer ce rôle : l’agence doit conserver au moins un gestionnaire.",
+        "CANNOT_REMOVE_SELF": "Vous ne pouvez pas retirer votre propre rôle de gestionnaire.",
+        "AGENT_NOT_MANAGER": "Ce membre n’a plus le rôle de gestionnaire.",
+        "AGENT_NOT_IN_AGENCY": "Vous ne pouvez pas modifier un membre d’une autre agence.",
+        "AGENT_NOT_FOUND": "Cet agent n’est plus dans votre équipe."
+      }
+    },
+    "memberPreview": {
+      "title": "Aperçu — {{name}}",
+      "agency": "Agence",
+      "email": "E-mail professionnel",
+      "phone": "Téléphone professionnel",
+      "listings": "Annonces actives",
+      "services": "Services de l’agence",
+      "notProvided": "Non renseigné",
+      "close": "Fermer"
+    },
     "listings": {
       "title": "Mes annonces",
       "description": "Consultez, publiez et gérez les annonces immobilières de votre agence.",
@@ -3385,6 +3410,20 @@
           "actions": "Actions"
         },
         "moreUnavailable": "Bientôt disponible",
+        "menu": {
+          "view": "Voir l’annonce",
+          "edit": "Modifier",
+          "reassign": "Changer l’agent responsable",
+          "unpublish": "Dépublier l’annonce",
+          "cancelSale": "Annuler la vente"
+        },
+        "unpublishDialog": {
+          "title": "Dépublier cette annonce ?",
+          "description": "L’annonce « {{title}} » ne sera plus visible publiquement sur ImmoSphere. Vous pourrez la republier ultérieurement.",
+          "confirm": "Dépublier",
+          "submitting": "Dépublication...",
+          "success": "L’annonce a été dépubliée."
+        },
         "empty": {
           "title": "Aucune annonce pour le moment",
           "description": "Les annonces créées par les agents de votre agence apparaîtront ici.",
@@ -4533,7 +4572,8 @@
         "notFound": "Cette demande est introuvable.",
         "alreadyProcessed": "Cette demande a déjà été traitée par un autre administrateur.",
         "reasonRequired": "Le motif du refus est obligatoire.",
-        "documentNotFound": "Ce justificatif est introuvable."
+        "documentNotFound": "Ce justificatif est introuvable.",
+        "agencyCreationConflict": "Impossible de créer cette agence : le demandeur est déjà rattaché à une agence ou ce numéro BCE est déjà utilisé."
       }
     },
     "faq": {
@@ -4689,6 +4729,10 @@
       "notices": {
         "deleted": "L’annonce « {{title}} » a été supprimée."
       }
+    },
+    "profile": {
+      "title": "Mon profil",
+      "description": "Gérez vos informations personnelles."
     }
   },
   "terms": {
@@ -4786,7 +4830,11 @@
       "insertLink": "Insérer",
       "invalidLink": "Veuillez saisir une adresse http:// ou https:// valide.",
       "helpHint": "Sélectionnez un texte puis choisissez son style. Les liens et vidéos YouTube affichent un aperçu automatique.",
-      "livePreview": "Aperçu en direct"
+      "livePreview": "Aperçu en direct",
+      "bold": "Gras",
+      "boldShortcut": "Gras (Ctrl+B)",
+      "italic": "Italique",
+      "italicShortcut": "Italique (Ctrl+I)"
     },
     "preview": {
       "videoTitle": "Vidéo YouTube intégrée",

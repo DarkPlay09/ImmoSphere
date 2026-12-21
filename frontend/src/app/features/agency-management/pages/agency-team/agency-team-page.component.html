@@ -58,8 +58,11 @@
                   app-agency-team-row
                   [member]="member"
                   [removable]="isRemovable(member)"
+                  [demotable]="isDemotable(member)"
+                  (previewRequested)="openPreview($event)"
                   (removeRequested)="askRemoval($event)"
                   (promoteRequested)="askPromotion($event)"
+                  (demoteRequested)="askDemotion($event)"
                 ></tr>
               }
             </tbody>
@@ -80,6 +83,13 @@
   <app-agency-add-agent-dialog [agencyName]="agencyName()" (closed)="closeAddDialog()" (added)="onAgentAdded($event)" />
 }
 
+<app-agency-member-preview-dialog
+  [member]="memberToPreview()"
+  [agencyName]="agencyName()"
+  [agencyServices]="agencyServices()"
+  (closed)="closePreview()"
+/>
+
 <app-agency-promote-manager-dialog
   [member]="memberToPromote()"
   [agencyName]="agencyName()"
@@ -87,6 +97,23 @@
   (outdated)="retry()"
   (cancelled)="cancelPromotion()"
 />
+
+<app-confirm-dialog
+  variant="danger"
+  titleKey="agencyManagement.demoteManager.title"
+  descriptionKey="agencyManagement.demoteManager.description"
+  confirmLabelKey="agencyManagement.demoteManager.confirm"
+  loadingLabelKey="agencyManagement.demoteManager.demoting"
+  [open]="memberToDemote() !== null"
+  [descriptionParams]="demotionParams()"
+  [loading]="demoting()"
+  (confirmed)="confirmDemotion()"
+  (cancelled)="cancelDemotion()"
+>
+  @if (demoteErrorKey(); as key) {
+    <app-alert [titleKey]="key" tone="danger" />
+  }
+</app-confirm-dialog>
 
 <app-confirm-dialog
   variant="danger"
