@@ -61,9 +61,11 @@ public static class ApiErrorCodes
     public const string AgentAlreadyInYourAgency = "AGENT_ALREADY_IN_YOUR_AGENCY";
     public const string AgentAlreadyInAnotherAgency = "AGENT_ALREADY_IN_ANOTHER_AGENCY";
     public const string LastManagerCannotBeRemoved = "LAST_MANAGER_CANNOT_BE_REMOVED";
+    public const string AgenceLastManager = "AGENCE_LAST_MANAGER";
     public const string CannotRemoveSelf = "CANNOT_REMOVE_SELF";
     public const string AgentHasListings = "AGENT_HAS_LISTINGS";
     public const string AgentAlreadyManager = "AGENT_ALREADY_MANAGER";
+    public const string AgentNotManager = "AGENT_NOT_MANAGER";
     public const string SubscriptionAlreadyCancelled = "SUBSCRIPTION_ALREADY_CANCELLED";
     public const string NoActiveSubscription = "NO_ACTIVE_SUBSCRIPTION";
     public const string PlanNotFound = "PLAN_NOT_FOUND";

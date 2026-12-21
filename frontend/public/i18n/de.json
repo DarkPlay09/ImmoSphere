@@ -2350,7 +2350,7 @@
         "EN_ATTENTE": "Ausstehend"
       },
       "actions": {
-        "view": "Profil von {{name}} ansehen (bald verfügbar)",
+        "view": "Profilvorschau von {{name}} ansehen",
         "edit": "{{name}} bearbeiten (bald verfügbar)",
         "more": "Weitere Aktionen für {{name}}"
       },
@@ -2993,6 +2993,31 @@
         "network": "Keine Verbindung zum Server. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
         "server": "Der Vorgang ist fehlgeschlagen. Bitte erneut versuchen."
       }
+    },
+    "demoteManager": {
+      "menuItem": "Verwalterrolle entziehen",
+      "title": "Verwalterrolle entziehen?",
+      "description": "{{name}} wird einfacher Immobilienmakler bei {{agency}}. Die Person bleibt im Team und behält alle ihre Inserate.",
+      "confirm": "Verwalterrolle entziehen",
+      "demoting": "Wird aktualisiert...",
+      "success": "{{name}} ist nun einfacher Immobilienmakler.",
+      "errors": {
+        "AGENCE_LAST_MANAGER": "Diese Rolle kann nicht entzogen werden: Die Agentur muss mindestens einen Verwalter behalten.",
+        "CANNOT_REMOVE_SELF": "Sie können sich Ihre eigene Verwalterrolle nicht entziehen.",
+        "AGENT_NOT_MANAGER": "Dieses Mitglied hat die Verwalterrolle nicht mehr.",
+        "AGENT_NOT_IN_AGENCY": "Sie können kein Mitglied einer anderen Agentur ändern.",
+        "AGENT_NOT_FOUND": "Dieser Makler gehört nicht mehr zu Ihrem Team."
+      }
+    },
+    "memberPreview": {
+      "title": "Vorschau — {{name}}",
+      "agency": "Agentur",
+      "email": "Geschäftliche E-Mail",
+      "phone": "Geschäftliche Telefonnummer",
+      "listings": "Aktive Inserate",
+      "services": "Leistungen der Agentur",
+      "notProvided": "Nicht angegeben",
+      "close": "Schließen"
     },
     "listings": {
       "title": "Meine Inserate",

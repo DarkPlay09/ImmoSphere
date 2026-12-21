@@ -66,9 +66,10 @@
   <div class="team-row__actions">
     <button
       type="button"
-      class="team-row__action"
-      aria-disabled="true"
+      class="team-row__action team-row__action--interactive"
+      [title]="'agencyManagement.team.actions.view' | translate: { name: fullName() }"
       [attr.aria-label]="'agencyManagement.team.actions.view' | translate: { name: fullName() }"
+      (click)="previewRequested.emit(member())"
     >
       <img src="icons/agency-team/view.svg" alt="" width="16.5" height="11.25" />
     </button>
@@ -76,6 +77,7 @@
       type="button"
       class="team-row__action"
       aria-disabled="true"
+      [title]="'agencyManagement.team.actions.edit' | translate: { name: fullName() }"
       [attr.aria-label]="'agencyManagement.team.actions.edit' | translate: { name: fullName() }"
     >
       <img src="icons/agency-team/edit.svg" alt="" width="13.5" height="12" />
@@ -84,8 +86,10 @@
       [memberName]="fullName()"
       [removable]="removable()"
       [promotable]="!isManager()"
+      [demotable]="demotable()"
       (removeRequested)="removeRequested.emit(member())"
       (promoteRequested)="promoteRequested.emit(member())"
+      (demoteRequested)="demoteRequested.emit(member())"
     />
   </div>
 </td>

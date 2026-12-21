@@ -2354,7 +2354,7 @@
         "EN_ATTENTE": "En attente"
       },
       "actions": {
-        "view": "Voir le profil de {{name}} (bientôt disponible)",
+        "view": "Aperçu du profil de {{name}}",
         "edit": "Modifier {{name}} (bientôt disponible)",
         "more": "Autres actions pour {{name}}"
       },
@@ -2997,6 +2997,31 @@
         "network": "Connexion au serveur impossible. Vérifiez votre connexion, puis réessayez.",
         "server": "L’opération a échoué. Réessayez."
       }
+    },
+    "demoteManager": {
+      "menuItem": "Retirer le rôle de gestionnaire",
+      "title": "Retirer le rôle de gestionnaire ?",
+      "description": "{{name}} deviendra simple agent immobilier au sein de {{agency}}. La personne reste dans l’équipe et conserve toutes ses annonces.",
+      "confirm": "Retirer le rôle de gestionnaire",
+      "demoting": "Modification en cours...",
+      "success": "{{name}} est désormais simple agent immobilier.",
+      "errors": {
+        "AGENCE_LAST_MANAGER": "Impossible de retirer ce rôle : l’agence doit conserver au moins un gestionnaire.",
+        "CANNOT_REMOVE_SELF": "Vous ne pouvez pas retirer votre propre rôle de gestionnaire.",
+        "AGENT_NOT_MANAGER": "Ce membre n’a plus le rôle de gestionnaire.",
+        "AGENT_NOT_IN_AGENCY": "Vous ne pouvez pas modifier un membre d’une autre agence.",
+        "AGENT_NOT_FOUND": "Cet agent n’est plus dans votre équipe."
+      }
+    },
+    "memberPreview": {
+      "title": "Aperçu — {{name}}",
+      "agency": "Agence",
+      "email": "E-mail professionnel",
+      "phone": "Téléphone professionnel",
+      "listings": "Annonces actives",
+      "services": "Services de l’agence",
+      "notProvided": "Non renseigné",
+      "close": "Fermer"
     },
     "listings": {
       "title": "Mes annonces",

@@ -26,8 +26,12 @@ export class AgencyTeamRowComponent {
   readonly member = input.required<AgencyTeamMember>();
   /** Faux pour la ligne de l'utilisateur connecté : il ne peut pas se retirer lui-même. */
   readonly removable = input(true);
+  /** Vrai uniquement pour un autre gestionnaire de l'agence (N4 / D1). */
+  readonly demotable = input(false);
+  readonly previewRequested = output<AgencyTeamMember>();
   readonly removeRequested = output<AgencyTeamMember>();
   readonly promoteRequested = output<AgencyTeamMember>();
+  readonly demoteRequested = output<AgencyTeamMember>();
 
   /** La pastille « N biens » ouvre les annonces de l'agence filtrées sur cet agent (US 26.3). */
   readonly listingsRoute = `${AGENCY_MANAGEMENT_ROOT}/properties`;

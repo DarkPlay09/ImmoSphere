@@ -2351,7 +2351,7 @@
         "EN_ATTENTE": "In afwachting"
       },
       "actions": {
-        "view": "Profiel van {{name}} bekijken (binnenkort beschikbaar)",
+        "view": "Profielvoorbeeld van {{name}} bekijken",
         "edit": "{{name}} bewerken (binnenkort beschikbaar)",
         "more": "Meer acties voor {{name}}"
       },
@@ -2994,6 +2994,31 @@
         "network": "Geen verbinding met de server. Controleer uw verbinding en probeer opnieuw.",
         "server": "De bewerking is mislukt. Probeer opnieuw."
       }
+    },
+    "demoteManager": {
+      "menuItem": "Beheerdersrol intrekken",
+      "title": "Beheerdersrol intrekken?",
+      "description": "{{name}} wordt een gewone vastgoedmakelaar bij {{agency}}. De persoon blijft in het team en behoudt al zijn advertenties.",
+      "confirm": "Beheerdersrol intrekken",
+      "demoting": "Bezig met bijwerken...",
+      "success": "{{name}} is nu een gewone vastgoedmakelaar.",
+      "errors": {
+        "AGENCE_LAST_MANAGER": "Kan deze rol niet intrekken: het kantoor moet minstens één beheerder behouden.",
+        "CANNOT_REMOVE_SELF": "U kunt uw eigen beheerdersrol niet intrekken.",
+        "AGENT_NOT_MANAGER": "Dit lid heeft de beheerdersrol niet meer.",
+        "AGENT_NOT_IN_AGENCY": "U kunt geen lid van een ander kantoor wijzigen.",
+        "AGENT_NOT_FOUND": "Deze makelaar maakt geen deel meer uit van uw team."
+      }
+    },
+    "memberPreview": {
+      "title": "Voorbeeld — {{name}}",
+      "agency": "Kantoor",
+      "email": "Professioneel e-mailadres",
+      "phone": "Professioneel telefoonnummer",
+      "listings": "Actieve advertenties",
+      "services": "Diensten van het kantoor",
+      "notProvided": "Niet opgegeven",
+      "close": "Sluiten"
     },
     "listings": {
       "title": "Mijn advertenties",

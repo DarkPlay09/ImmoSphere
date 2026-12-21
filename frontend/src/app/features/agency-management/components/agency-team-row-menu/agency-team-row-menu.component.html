@@ -36,6 +36,16 @@
         {{ 'agencyManagement.promoteManager.alreadyManagerHint' | translate }}
       </p>
     }
+    @if (demotable()) {
+      <button
+        type="button"
+        role="menuitem"
+        class="row-menu__item"
+        (click)="demote()"
+      >
+        {{ 'agencyManagement.demoteManager.menuItem' | translate }}
+      </button>
+    }
     <button
       type="button"
       role="menuitem"

@@ -2350,7 +2350,7 @@
         "EN_ATTENTE": "Pending"
       },
       "actions": {
-        "view": "View the profile of {{name}} (coming soon)",
+        "view": "Preview profile of {{name}}",
         "edit": "Edit {{name}} (coming soon)",
         "more": "More actions for {{name}}"
       },
@@ -2993,6 +2993,31 @@
         "network": "Cannot reach the server. Check your connection, then try again.",
         "server": "The operation failed. Please try again."
       }
+    },
+    "demoteManager": {
+      "menuItem": "Remove manager role",
+      "title": "Remove manager role?",
+      "description": "{{name}} will become a regular real estate agent at {{agency}}. They will remain in the team and keep all their listings.",
+      "confirm": "Remove manager role",
+      "demoting": "Updating...",
+      "success": "{{name}} is now a regular real estate agent.",
+      "errors": {
+        "AGENCE_LAST_MANAGER": "Cannot remove this role: the agency must keep at least one manager.",
+        "CANNOT_REMOVE_SELF": "You cannot remove your own manager role.",
+        "AGENT_NOT_MANAGER": "This member no longer holds the manager role.",
+        "AGENT_NOT_IN_AGENCY": "You cannot modify a member of another agency.",
+        "AGENT_NOT_FOUND": "This agent is no longer in your team."
+      }
+    },
+    "memberPreview": {
+      "title": "Preview — {{name}}",
+      "agency": "Agency",
+      "email": "Professional email",
+      "phone": "Professional phone",
+      "listings": "Active listings",
+      "services": "Agency services",
+      "notProvided": "Not provided",
+      "close": "Close"
     },
     "listings": {
       "title": "My listings",

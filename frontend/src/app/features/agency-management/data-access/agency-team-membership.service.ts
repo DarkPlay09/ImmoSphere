@@ -35,4 +35,9 @@ export class AgencyTeamMembershipService {
   promoteToManager(agentId: number): Observable<AgencyTeamMember> {
     return this.http.post<AgencyTeamMember>(`${this.apiUrl}/${agentId}/gestionnaire`, null, this.options);
   }
+
+  /** Retire le rôle de gestionnaire d'un autre gestionnaire (N4 / D1) en le gardant comme agent simple. */
+  demoteManager(agentId: number): Observable<AgencyTeamMember> {
+    return this.http.delete<AgencyTeamMember>(`${this.apiUrl}/${agentId}/gestionnaire`, this.options);
+  }
 }

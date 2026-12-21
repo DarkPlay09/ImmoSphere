@@ -1,0 +1,95 @@
+<app-modal
+  [open]="member() !== null"
+  size="md"
+  titleKey="agencyManagement.memberPreview.title"
+  [titleParams]="{ name: fullName() }"
+  (closeRequested)="closed.emit()"
+>
+  @if (member(); as current) {
+    <div class="member-preview">
+      <div class="member-preview__identity">
+        <app-avatar
+          class="member-preview__avatar"
+          [name]="fullName()"
+          [initials]="initials()"
+          [imageSrc]="photoSrc()"
+        />
+        <div class="member-preview__heading">
+          <h3>{{ fullName() }}</h3>
+          <div class="member-preview__badges">
+            <span class="member-preview__role" [class.member-preview__role--manager]="isManager()">
+              {{ 'agencyManagement.team.roles.' + current.role | translate }}
+            </span>
+            <span class="member-preview__status" [class.member-preview__status--pending]="!isActive()">
+              <span class="member-preview__status-dot" aria-hidden="true"></span>
+              {{ 'agencyManagement.team.status.' + current.status | translate }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <dl class="member-preview__facts">
+        @if (agencyName()) {
+          <div class="member-preview__fact">
+            <dt>{{ 'agencyManagement.memberPreview.agency' | translate }}</dt>
+            <dd>{{ agencyName() }}</dd>
+          </div>
+        }
+        <div class="member-preview__fact">
+          <dt>{{ 'agencyManagement.memberPreview.email' | translate }}</dt>
+          <dd>
+            @if (current.email; as email) {
+              <a [href]="'mailto:' + email">{{ email }}</a>
+            } @else {
+              {{ 'agencyManagement.memberPreview.notProvided' | translate }}
+            }
+          </dd>
+        </div>
+        <div class="member-preview__fact">
+          <dt>{{ 'agencyManagement.memberPreview.phone' | translate }}</dt>
+          <dd>
+            @if (current.phone; as phone) {
+              <a [href]="'tel:' + phone">{{ phone }}</a>
+            } @else {
+              {{ 'agencyManagement.memberPreview.notProvided' | translate }}
+            }
+          </dd>
+        </div>
+        <div class="member-preview__fact">
+          <dt>{{ 'agencyManagement.memberPreview.listings' | translate }}</dt>
+          <dd>
+            @if (current.assignedPropertiesCount > 0) {
+              <a
+                class="member-preview__listings-link"
+                [routerLink]="listingsRoute"
+                [queryParams]="{ agent: current.id }"
+                (click)="closed.emit()"
+              >
+                {{ propertiesKey() | translate: { count: current.assignedPropertiesCount } }}
+              </a>
+            } @else {
+              {{ propertiesKey() | translate: { count: 0 } }}
+            }
+          </dd>
+        </div>
+      </dl>
+
+      @if (serviceLabelKeys().length > 0) {
+        <section class="member-preview__services">
+          <h4>{{ 'agencyManagement.memberPreview.services' | translate }}</h4>
+          <ul class="member-preview__chips">
+            @for (key of serviceLabelKeys(); track key) {
+              <li>{{ key | translate }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  }
+
+  <div modalFooter class="member-preview__footer">
+    <button type="button" class="member-preview__close" data-modal-initial-focus (click)="closed.emit()">
+      {{ 'agencyManagement.memberPreview.close' | translate }}
+    </button>
+  </div>
+</app-modal>
