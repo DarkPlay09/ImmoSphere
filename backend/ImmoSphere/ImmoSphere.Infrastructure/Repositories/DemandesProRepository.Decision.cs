@@ -168,7 +168,8 @@ public sealed partial class DemandesProRepository
                     StatutDemandePro.EnAttente),
                 d.Utilisateur != null ? d.Utilisateur.IdentityUser.Email : null,
                 d.Utilisateur != null ? d.Utilisateur.Telephone : null,
-                d.Description,
+                d.Rue == null ? d.Description :
+                    d.Rue + " " + d.Numero + " · " + d.Email + " · " + d.Telephone,
                 d.NumeroBce))
             .FirstOrDefaultAsync(cancellationToken);
     }

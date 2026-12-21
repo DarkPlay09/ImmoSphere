@@ -918,10 +918,16 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                     b.Property<string>("CodePostal")
                         .HasColumnType("text");
 
+                    b.Property<DateTime?>("ConditionsAccepteesUtc")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<DateTime?>("DateDemandeUtc")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Description")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Email")
                         .HasColumnType("text");
 
                     b.Property<string>("Localite")
@@ -931,7 +937,16 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Numero")
+                        .HasColumnType("text");
+
                     b.Property<string>("NumeroBce")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Rue")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Telephone")
                         .HasColumnType("text");
 
                     b.Property<int?>("UtilisateurId")

@@ -291,6 +291,8 @@ builder.Services.AddScoped<IModerationUtilisateursRepository, ModerationUtilisat
 builder.Services.AddScoped<IModerationAnnoncesRepository, ModerationAnnoncesRepository>();
 builder.Services.AddScoped<IAnnoncesAdminRepository, AnnoncesAdminRepository>();
 builder.Services.AddScoped<IModerationAvisRepository, ModerationAvisRepository>();
+builder.Services.AddScoped<IAgencyRequestRepository, DemandesProRepository>();
+builder.Services.AddScoped<IAgencyRequestService, AgencyRequestService>();
 builder.Services.AddScoped<IDemandesProRepository, DemandesProRepository>();
 builder.Services.AddScoped<IFaqAdminRepository, FaqAdminRepository>();
 builder.Services.AddScoped<IConditionsUtilisationRepository, ConditionsUtilisationRepository>();
