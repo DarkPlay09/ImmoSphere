@@ -554,9 +554,9 @@
         "saved": "Der Immobilienpreis wurde gespeichert.",
         "publishError": "Die Anzeige kann noch nicht veröffentlicht werden. Prüfen Sie die fehlenden Angaben.",
         "quotaReached": "Das Limit Ihres Tarifs von {{limit}} veröffentlichten Anzeigen ist erreicht. Ziehen Sie eine Anzeige zurück oder wählen Sie einen größeren Tarif, um diese zu veröffentlichen; sie bleibt als Entwurf gespeichert.",
-        "quotaReachedManager": "Ihre Agentur hat das kostenlose Limit von {{limit}} aktiven veröffentlichten Anzeigen erreicht ({{current}} / {{limit}}). Wechseln Sie zu Premium (10 € / Monat) für unbegrenzte Anzeigen; diese Anzeige bleibt als Entwurf gespeichert.",
-        "quotaReachedAgent": "Ihre Agentur hat das kostenlose Limit von {{limit}} aktiven veröffentlichten Anzeigen erreicht ({{current}} / {{limit}}). Kontaktieren Sie den Leiter Ihrer Agentur für Premium; diese Anzeige bleibt als Entwurf gespeichert.",
-        "quotaReachedOwner": "Sie haben das kostenlose Limit von {{limit}} aktiven veröffentlichten Anzeigen erreicht ({{current}} / {{limit}}). Wechseln Sie zu Premium (10 € / Monat) für unbegrenzte Anzeigen; diese Anzeige bleibt als Entwurf gespeichert."
+        "quotaReachedManager": "Limit erreicht ({{current}} / {{limit}}). Ihre Anzeige wurde als Entwurf gespeichert.",
+        "quotaReachedAgent": "Limit erreicht ({{current}} / {{limit}}). Ihre Anzeige wurde als Entwurf gespeichert.",
+        "quotaReachedOwner": "Limit erreicht ({{current}} / {{limit}}). Ihre Anzeige wurde als Entwurf gespeichert."
       }
     }
   },
@@ -2731,7 +2731,7 @@
       "plan": {
         "status": "Status des Abonnements: Aktiv",
         "statusCancelled": "Status des Abonnements: Gekündigt",
-        "cancelledDescription": "Ihr Abonnement wurde mit sofortiger Wirkung gekündigt: Für neue Veröffentlichungen gilt das kostenlose Limit von 2 aktiven Anzeigen, bestehende Anzeigen bleiben online.",
+        "cancelledDescription": "Sie nutzen wieder den kostenlosen Tarif. Ihre Anzeigen bleiben online.",
         "commitment": "Laufzeit",
         "renewal": "Verlängerung",
         "duration": "Tarif über {{count}} Tage",
@@ -2748,9 +2748,9 @@
         "monthlySince": "Monatstarif (1 Monat), seit {{date}}"
       },
       "plansDialog": {
-        "eyebrow": "Professionelles Abonnement",
+        "eyebrow": "Abonnements",
         "title": "Verfügbare Tarife",
-        "description": "Entdecken Sie den einzigen Premium-Tarif für 10 € pro Monat und seine Leistungen.",
+        "description": "Bezahlte Tarife gelten einen Monat und verlängern sich nicht automatisch.",
         "loading": "Tarife werden geladen...",
         "currentBadge": "Aktueller Tarif",
         "durationLabel": "Laufzeit",
@@ -2771,20 +2771,24 @@
         "subscribe": "Abonnieren",
         "subscribeLabel": "Tarif „{{plan}}“ abonnieren",
         "noteSubscribe": "Verwenden Sie nur eine Stripe-Testkarte. Es wird kein echtes Geld abgebucht.",
-        "noteActive": "Ihre Agentur hat bereits ein aktives Abonnement: Verlängern Sie es über „Mein Abonnement verwalten“. Ein Tarifwechsel ist online nicht möglich.",
+        "noteActive": "Verlängern Sie unter „Abonnement verwalten“. Während der Laufzeit ist kein Tarifwechsel möglich.",
         "listingLimitUnlimited": "Unbegrenzte veröffentlichte Anzeigen",
         "includedLabel": "Enthaltene Leistungen",
         "features": {
           "unlimitedListings": "Unbegrenzte veröffentlichte Anzeigen",
-          "aiImageEditing": "KI-Bildbearbeitung inklusive",
-          "virtualTour360Free": "360°-Rundgänge inklusive (kostenlos für alle)"
+          "aiImageEditing": "KI-Fotobearbeitung",
+          "virtualTour360Free": "Virtuelle 360°-Rundgänge"
         },
-        "freeTierSummary": "Ohne aktives Abonnement (kostenlos): bis zu 2 aktive veröffentlichte Anzeigen und kostenlose 360°-Rundgänge für alle."
+        "freeTierSummary": "Ohne aktives Abonnement (kostenlos): bis zu 2 aktive veröffentlichte Anzeigen und kostenlose 360°-Rundgänge für alle.",
+        "freeName": "Kostenlos",
+        "monthly": "/ Monat",
+        "choose": "{{plan}} wählen",
+        "recommended": "Empfohlen"
       },
       "cancelDialog": {
         "title": "Abonnement kündigen?",
-        "description": "Sie sind dabei, den Tarif „{{planName}}“ Ihrer Agentur zu kündigen.",
-        "consequence": "Die Kündigung gilt sofort: Für neue Veröffentlichungen gilt das kostenlose Limit von 2 aktiven Anzeigen. Keine veröffentlichte Anzeige wird gelöscht oder zurückgezogen.",
+        "description": "Möchten Sie den Tarif „{{planName}}“ kündigen?",
+        "consequence": "Sie wechseln sofort zum kostenlosen Tarif. Veröffentlichte Anzeigen bleiben online.",
         "confirm": "Abonnement kündigen",
         "cancel": "Tarif behalten",
         "cancelling": "Kündigung läuft...",
@@ -2797,16 +2801,16 @@
       },
       "cancelSuccess": {
         "title": "Abonnement gekündigt",
-        "description": "Der Tarif wurde gekündigt. Ihre bestehenden Anzeigen bleiben online und das kostenlose Limit von 2 aktiven Anzeigen gilt für neue Veröffentlichungen.",
-        "announcement": "Das Abonnement Ihrer Agentur wurde gekündigt."
+        "description": "Sie nutzen wieder den kostenlosen Tarif. Ihre Anzeigen bleiben online.",
+        "announcement": "Abonnement gekündigt."
       },
       "noPlan": {
-        "title": "Kein aktives Abonnement",
-        "description": "Kostenloses Konto: bis zu 2 aktive veröffentlichte Anzeigen (ohne Entwürfe, verkaufte und archivierte Immobilien) und kostenlose 360°-Rundgänge."
+        "title": "Kostenloser Tarif",
+        "description": "Inserieren Sie kostenlos und ergänzen Sie virtuelle 360°-Rundgänge."
       },
       "capacities": {
-        "title": "Veröffentlichungskapazität & aktives Portfolio",
-        "description": "Überblick über die Nutzung Ihres Agenturkontos.",
+        "title": "Nutzung und Leistungen",
+        "description": "Sehen Sie Ihre Anzeigen und enthaltenen Leistungen.",
         "note": "Nur aktive veröffentlichte Inserate zählen für das Limit (Entwürfe, verkaufte oder vermietete Immobilien und archivierte Inserate sind ausgeschlossen)."
       },
       "listings": {
@@ -2817,11 +2821,11 @@
         "progressLabel": "Veröffentlichte Inserate im Verhältnis zur Tarifgrenze",
         "usage": "{{count}} von {{limit}} Inseraten Ihres Tarifs",
         "full": "Limit erreicht: Die Veröffentlichung neuer Anzeigen ist gesperrt. Wechseln Sie zu Premium, um unbegrenzt zu veröffentlichen.",
-        "over": "Limit überschritten: Ihre {{count}} veröffentlichten Anzeigen bleiben online, aber die Veröffentlichung neuer Anzeigen ist gesperrt (kostenloses Limit: {{limit}}). Wechseln Sie zu Premium, um unbegrenzt zu veröffentlichen.",
+        "over": "Ihre {{count}} Anzeigen bleiben online. Für neue Anzeigen müssen Sie wieder unter {{limit}} liegen.",
         "unlimited": "Unbegrenzte veröffentlichte Anzeigen (Premium-Tarif)",
         "activeWithLimit": "Aktive Anzeigen: {{count}} von {{limit}}",
         "activeUnlimited": "Aktive Anzeigen: {{count}} (unbegrenzt)",
-        "upgradeCta": "Zu Premium wechseln"
+        "upgradeCta": "Tarife vergleichen"
       },
       "team": {
         "label": "Team",
@@ -2876,7 +2880,7 @@
           "continue": "Weiter zur Zahlung",
           "back": "Zurück",
           "pay": "Weiter zu Stripe",
-          "paying": "Zahlung läuft...",
+          "paying": "Weiterleitung zu Stripe…",
           "close": "Schließen",
           "retry": "Zahlung erneut versuchen",
           "viewStatus": "Status des Abonnements anzeigen",
@@ -2886,11 +2890,13 @@
         "errors": {
           "PLAN_NOT_FOUND": "Dieser Tarif existiert nicht mehr.",
           "PLAN_NOT_SUBSCRIBABLE": "Dieser Tarif kann online weder abonniert noch verlängert werden.",
-          "SUBSCRIPTION_ALREADY_ACTIVE": "Ihre Agentur hat bereits ein aktives Abonnement.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "Sie haben bereits einen aktiven Tarif.",
           "SUBSCRIPTION_CHANGED": "Ihr Abonnement wurde inzwischen geändert: Prüfen Sie seinen Status, bevor Sie es erneut versuchen.",
-          "NO_ACTIVE_SUBSCRIPTION": "Ihre Agentur hat kein aktives Abonnement mehr, das verlängert werden kann.",
+          "NO_ACTIVE_SUBSCRIPTION": "Kein aktiver Tarif zur Verlängerung.",
           "network": "Keine Verbindung zum Server: Prüfen Sie den Status Ihres Abonnements, bevor Sie es erneut versuchen.",
-          "failed": "Der Vorgang konnte nicht abgeschlossen werden: Prüfen Sie den Status Ihres Abonnements, bevor Sie es erneut versuchen."
+          "failed": "Der Vorgang konnte nicht abgeschlossen werden: Prüfen Sie den Status Ihres Abonnements, bevor Sie es erneut versuchen.",
+          "CHECKOUT_PENDING": "Eine Zahlung ist noch offen. Setzen Sie den gewählten Tarif fort oder warten Sie, bis die Sitzung abläuft.",
+          "CHECKOUT_UNAVAILABLE": "Stripe ist nicht verfügbar. Versuchen Sie es später erneut."
         },
         "overLimit": {
           "title": "Dieser Tarif erlaubt weniger Anzeigen, als Sie online haben",
@@ -2898,7 +2904,7 @@
         },
         "freeDescription": "Dieser Tarif ist kostenlos: Es ist keine Zahlung erforderlich. Prüfen Sie die Zusammenfassung und bestätigen Sie."
       },
-      "personalDescription": "Verwalten Sie Ihren Premium-Tarif (10 € / Monat), Ihre Veröffentlichungskapazität und die enthaltenen Leistungen.",
+      "personalDescription": "Verwalten Sie Ihre Anzeigen und wählen Sie passende Leistungen.",
       "services": {
         "label": "Enthaltene Leistungen",
         "aiIncluded": "KI-Bildbearbeitung inklusive",
@@ -2906,8 +2912,8 @@
         "virtualTourFree": "360°-Rundgänge kostenlos für alle"
       },
       "comparison": {
-        "title": "Vergleich: Ohne Abonnement vs. Premium",
-        "description": "Alle tatsächlichen Unterschiede zwischen der kostenlosen Nutzung und dem Premium-Tarif auf einen Blick.",
+        "title": "Tarife vergleichen",
+        "description": "Wählen Sie nach Anzahl der Anzeigen und Bedarf an Fotobearbeitung.",
         "currentBadge": "Aktuell",
         "upgradeAction": "Zu Premium wechseln",
         "virtualTour360": "360°-Rundgänge kostenlos für alle",
@@ -2915,11 +2921,10 @@
           "title": "Ohne Abonnement",
           "price": "Kostenlos",
           "listings": "Bis zu {{limit}} aktive Anzeigen gleichzeitig",
-          "aiEditing": "KI-Bildbearbeitung nicht enthalten"
+          "aiEditing": "Ohne KI-Fotobearbeitung"
         },
         "premium": {
           "title": "Premium",
-          "price": "10 € / Monat",
           "listings": "Unbegrenzte aktive Anzeigen",
           "aiEditing": "KI-Bildbearbeitung inklusive"
         }

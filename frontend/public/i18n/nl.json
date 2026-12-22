@@ -554,9 +554,9 @@
         "saved": "De prijs van het pand is opgeslagen.",
         "publishError": "De advertentie kan nog niet worden gepubliceerd. Controleer de ontbrekende gegevens.",
         "quotaReached": "De limiet van {{limit}} gepubliceerde advertenties van uw formule is bereikt. Trek een advertentie in of kies een grotere formule om deze te publiceren; ze blijft bewaard als concept.",
-        "quotaReachedManager": "Uw kantoor heeft de gratis limiet van {{limit}} actieve gepubliceerde advertenties bereikt ({{current}} / {{limit}}). Stap over naar Premium (€ 10 / maand) om onbeperkt te publiceren; deze advertentie blijft bewaard als concept.",
-        "quotaReachedAgent": "Uw kantoor heeft de gratis limiet van {{limit}} actieve gepubliceerde advertenties bereikt ({{current}} / {{limit}}). Neem contact op met de beheerder van uw kantoor voor Premium; deze advertentie blijft bewaard als concept.",
-        "quotaReachedOwner": "U heeft de gratis limiet van {{limit}} actieve gepubliceerde advertenties bereikt ({{current}} / {{limit}}). Stap over naar Premium (€ 10 / maand) om onbeperkt te publiceren; deze advertentie blijft bewaard als concept."
+        "quotaReachedManager": "Limiet bereikt ({{current}} / {{limit}}). Je zoekertje is als concept opgeslagen.",
+        "quotaReachedAgent": "Limiet bereikt ({{current}} / {{limit}}). Je zoekertje is als concept opgeslagen.",
+        "quotaReachedOwner": "Limiet bereikt ({{current}} / {{limit}}). Je zoekertje is als concept opgeslagen."
       }
     }
   },
@@ -2732,7 +2732,7 @@
       "plan": {
         "status": "Status van het abonnement: Actief",
         "statusCancelled": "Status van het abonnement: Opgezegd",
-        "cancelledDescription": "Uw abonnement is met onmiddellijke ingang opgezegd: de gratis limiet van 2 actieve gepubliceerde advertenties geldt voor nieuwe publicaties, zonder bestaande advertenties te verwijderen.",
+        "cancelledDescription": "Je gebruikt weer de gratis formule. Je zoekertjes blijven online.",
         "commitment": "Verbintenis",
         "renewal": "Verlenging",
         "duration": "Formule van {{count}} dagen",
@@ -2749,9 +2749,9 @@
         "monthlySince": "Maandformule (1 maand), sinds {{date}}"
       },
       "plansDialog": {
-        "eyebrow": "Professioneel abonnement",
+        "eyebrow": "Abonnementen",
         "title": "Beschikbare formules",
-        "description": "Ontdek de enige Premium-formule aan € 10 per maand en de inbegrepen diensten.",
+        "description": "Betaalde formules lopen één maand en worden niet automatisch verlengd.",
         "loading": "Formules laden...",
         "currentBadge": "Huidige formule",
         "durationLabel": "Duur",
@@ -2772,20 +2772,24 @@
         "subscribe": "Afsluiten",
         "subscribeLabel": "Formule “{{plan}}” afsluiten",
         "noteSubscribe": "Gebruik alleen een Stripe-testkaart. Er wordt geen echt geld afgeschreven.",
-        "noteActive": "Uw kantoor heeft al een actief abonnement: verleng het via “Mijn abonnement beheren”. Van formule veranderen is niet online mogelijk.",
+        "noteActive": "Verleng via ‘Abonnement beheren’. Tijdens de lopende periode kun je niet overstappen.",
         "listingLimitUnlimited": "Onbeperkt aantal gepubliceerde advertenties",
         "includedLabel": "Inbegrepen diensten",
         "features": {
           "unlimitedListings": "Onbeperkt aantal gepubliceerde advertenties",
-          "aiImageEditing": "AI-beeldbewerking inbegrepen",
-          "virtualTour360Free": "360°-virtuele bezoeken inbegrepen (gratis voor iedereen)"
+          "aiImageEditing": "Fotobewerking met AI",
+          "virtualTour360Free": "Virtuele rondleidingen in 360°"
         },
-        "freeTierSummary": "Zonder actief abonnement (gratis): tot 2 actieve gepubliceerde advertenties en 360°-virtuele bezoeken gratis voor iedereen."
+        "freeTierSummary": "Zonder actief abonnement (gratis): tot 2 actieve gepubliceerde advertenties en 360°-virtuele bezoeken gratis voor iedereen.",
+        "freeName": "Gratis",
+        "monthly": "/ maand",
+        "choose": "Kies {{plan}}",
+        "recommended": "Aanbevolen"
       },
       "cancelDialog": {
         "title": "Abonnement opzeggen?",
-        "description": "U staat op het punt de formule “{{planName}}” van uw kantoor op te zeggen.",
-        "consequence": "De opzegging gaat onmiddellijk in: de gratis limiet van 2 actieve gepubliceerde advertenties geldt voor nieuwe publicaties. Geen enkele gepubliceerde advertentie wordt verwijderd of offline gehaald.",
+        "description": "Wil je de formule {{planName}} opzeggen?",
+        "consequence": "Je keert direct terug naar de gratis formule. Je zoekertjes blijven online.",
         "confirm": "Abonnement opzeggen",
         "cancel": "Mijn formule behouden",
         "cancelling": "Opzeggen...",
@@ -2798,16 +2802,16 @@
       },
       "cancelSuccess": {
         "title": "Abonnement opgezegd",
-        "description": "De formule is opgezegd. Uw bestaande advertenties blijven online en de gratis limiet van 2 actieve advertenties geldt voor nieuwe publicaties.",
-        "announcement": "Het abonnement van uw kantoor is opgezegd."
+        "description": "Je gebruikt weer de gratis formule. Je zoekertjes blijven online.",
+        "announcement": "Abonnement opgezegd."
       },
       "noPlan": {
-        "title": "Geen actief abonnement",
-        "description": "Gratis account: tot 2 actieve gepubliceerde advertenties (exclusief concepten, verkochte en gearchiveerde panden) en gratis 360°-virtuele bezoeken."
+        "title": "Gratis formule",
+        "description": "Publiceer gratis en voeg virtuele rondleidingen in 360° toe."
       },
       "capacities": {
-        "title": "Publicatiecapaciteit & actieve portefeuille",
-        "description": "Overzicht van het gebruik van uw kantooraccount.",
+        "title": "Gebruik en diensten",
+        "description": "Bekijk je zoekertjes en inbegrepen diensten.",
         "note": "Alleen actieve gepubliceerde advertenties tellen mee voor de limiet (concepten, verkochte of verhuurde panden en gearchiveerde advertenties zijn uitgesloten)."
       },
       "listings": {
@@ -2818,11 +2822,11 @@
         "progressLabel": "Gepubliceerde zoekertjes ten opzichte van de limiet van de formule",
         "usage": "{{count}} van de {{limit}} zoekertjes van uw formule",
         "full": "Limiet bereikt: het publiceren van nieuwe advertenties is geblokkeerd. Stap over op Premium om onbeperkt te publiceren.",
-        "over": "Limiet overschreden: uw {{count}} gepubliceerde advertenties blijven online, maar het publiceren van nieuwe advertenties is geblokkeerd (gratis limiet: {{limit}}). Stap over op Premium om onbeperkt te publiceren.",
+        "over": "Je {{count}} zoekertjes blijven online. Ga onder de limiet van {{limit}} om opnieuw te publiceren.",
         "unlimited": "Onbeperkt aantal gepubliceerde advertenties (Premium-formule)",
         "activeWithLimit": "Actieve advertenties: {{count}} van {{limit}}",
         "activeUnlimited": "Actieve advertenties: {{count}} (onbeperkt)",
-        "upgradeCta": "Overstappen op Premium"
+        "upgradeCta": "Formules vergelijken"
       },
       "team": {
         "label": "Team",
@@ -2877,7 +2881,7 @@
           "continue": "Verder naar betaling",
           "back": "Terug",
           "pay": "Doorgaan naar Stripe",
-          "paying": "Betaling bezig...",
+          "paying": "Doorsturen naar Stripe…",
           "close": "Sluiten",
           "retry": "Betaling opnieuw proberen",
           "viewStatus": "Status van het abonnement bekijken",
@@ -2887,11 +2891,13 @@
         "errors": {
           "PLAN_NOT_FOUND": "Deze formule bestaat niet meer.",
           "PLAN_NOT_SUBSCRIBABLE": "Deze formule kan niet online worden afgesloten of verlengd.",
-          "SUBSCRIPTION_ALREADY_ACTIVE": "Uw kantoor heeft al een actief abonnement.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "Je hebt al een actief abonnement.",
           "SUBSCRIPTION_CHANGED": "Uw abonnement is intussen gewijzigd: controleer de status voordat u het opnieuw probeert.",
-          "NO_ACTIVE_SUBSCRIPTION": "Uw kantoor heeft geen actief abonnement meer om te verlengen.",
+          "NO_ACTIVE_SUBSCRIPTION": "Geen actief abonnement om te verlengen.",
           "network": "Geen verbinding met de server: controleer de status van uw abonnement voordat u het opnieuw probeert.",
-          "failed": "De bewerking kon niet worden voltooid: controleer de status van uw abonnement voordat u het opnieuw probeert."
+          "failed": "De bewerking kon niet worden voltooid: controleer de status van uw abonnement voordat u het opnieuw probeert.",
+          "CHECKOUT_PENDING": "Er staat een betaling open. Hervat de gekozen formule of wacht tot de sessie verloopt.",
+          "CHECKOUT_UNAVAILABLE": "Stripe is niet beschikbaar. Probeer het later opnieuw."
         },
         "overLimit": {
           "title": "Deze formule staat minder advertenties toe dan u online hebt",
@@ -2899,7 +2905,7 @@
         },
         "freeDescription": "Deze formule is gratis: er is geen betaling nodig. Controleer het overzicht en bevestig."
       },
-      "personalDescription": "Raadpleeg uw Premium-formule (€ 10 / maand), uw publicatiecapaciteit en de inbegrepen diensten.",
+      "personalDescription": "Beheer je zoekertjes en kies de diensten die bij je passen.",
       "services": {
         "label": "Inbegrepen diensten",
         "aiIncluded": "AI-beeldbewerking inbegrepen",
@@ -2907,8 +2913,8 @@
         "virtualTourFree": "360°-virtuele bezoeken gratis voor iedereen"
       },
       "comparison": {
-        "title": "Vergelijking: Zonder abonnement vs. Premium",
-        "description": "Bekijk in één oogopslag de echte verschillen tussen gratis gebruik en de Premium-formule.",
+        "title": "Vergelijk de formules",
+        "description": "Kies op basis van het aantal zoekertjes en je behoefte aan fotobewerking.",
         "currentBadge": "Huidig",
         "upgradeAction": "Overstappen op Premium",
         "virtualTour360": "360°-virtuele bezoeken gratis voor iedereen",
@@ -2916,11 +2922,10 @@
           "title": "Zonder abonnement",
           "price": "Gratis",
           "listings": "Tot {{limit}} actieve advertenties tegelijk",
-          "aiEditing": "AI-beeldbewerking niet inbegrepen"
+          "aiEditing": "Geen AI-fotobewerking"
         },
         "premium": {
           "title": "Premium",
-          "price": "€ 10 / maand",
           "listings": "Onbeperkt aantal actieve advertenties",
           "aiEditing": "AI-beeldbewerking inbegrepen"
         }

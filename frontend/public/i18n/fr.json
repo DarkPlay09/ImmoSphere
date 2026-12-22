@@ -558,9 +558,9 @@
         "saved": "Le prix du bien a bien été enregistré.",
         "publishError": "L'annonce ne peut pas encore être publiée. Vérifiez les informations manquantes.",
         "quotaReached": "La limite de {{limit}} annonces publiées de votre formule est atteinte. Retirez une annonce ou choisissez une formule plus grande pour publier celle-ci ; elle reste enregistrée en brouillon.",
-        "quotaReachedManager": "Votre agence a atteint la limite gratuite de {{limit}} annonces publiées actives ({{current}} / {{limit}}). Passez à la formule Premium (10 € / mois) pour publier sans limite ; cette annonce reste enregistrée en brouillon.",
-        "quotaReachedAgent": "Votre agence a atteint la limite gratuite de {{limit}} annonces publiées actives ({{current}} / {{limit}}). Contactez le gestionnaire de votre agence pour passer à Premium ; cette annonce reste enregistrée en brouillon.",
-        "quotaReachedOwner": "Vous avez atteint la limite gratuite de {{limit}} annonces publiées actives ({{current}} / {{limit}}). Passez à la formule Premium (10 € / mois) pour publier sans limite ; cette annonce reste enregistrée en brouillon."
+        "quotaReachedManager": "Limite atteinte ({{current}} / {{limit}}). Votre annonce est conservée en brouillon.",
+        "quotaReachedAgent": "Limite atteinte ({{current}} / {{limit}}). Votre annonce est conservée en brouillon.",
+        "quotaReachedOwner": "Limite atteinte ({{current}} / {{limit}}). Votre annonce est conservée en brouillon."
       }
     }
   },
@@ -2735,7 +2735,7 @@
       "plan": {
         "status": "Statut de l’abonnement : Actif",
         "statusCancelled": "Statut de l’abonnement : Résilié",
-        "cancelledDescription": "Votre abonnement a été résilié avec effet immédiat : la limite gratuite de 2 annonces publiées actives s’applique pour les nouvelles publications, sans supprimer vos annonces existantes.",
+        "cancelledDescription": "Votre compte est revenu à la formule gratuite. Vos annonces restent en ligne.",
         "commitment": "Engagement",
         "renewal": "Renouvellement",
         "duration": "Formule de {{count}} jours",
@@ -2752,9 +2752,9 @@
         "monthlySince": "Formule mensuelle (1 mois), depuis le {{date}}"
       },
       "plansDialog": {
-        "eyebrow": "Abonnement professionnel",
+        "eyebrow": "Abonnements",
         "title": "Formules disponibles",
-        "description": "Découvrez la formule unique Premium à 10 € par mois et comparez-la au compte gratuit.",
+        "description": "Les formules payantes sont valables un mois, sans renouvellement automatique.",
         "loading": "Chargement des formules...",
         "currentBadge": "Formule actuelle",
         "durationLabel": "Durée",
@@ -2775,20 +2775,24 @@
         "subscribe": "Souscrire",
         "subscribeLabel": "Souscrire à la formule « {{plan}} »",
         "noteSubscribe": "Utilisez uniquement une carte de test Stripe. Aucun débit réel ne sera effectué.",
-        "noteActive": "Votre agence a déjà un abonnement actif : renouvelez-le depuis « Gérer mon abonnement ». Le changement de formule n’est pas disponible en ligne.",
+        "noteActive": "Pour prolonger votre formule, ouvrez « Gérer mon abonnement ». Le changement de formule en cours de période est indisponible.",
         "listingLimitUnlimited": "Annonces publiées illimitées",
         "includedLabel": "Services inclus dans la formule",
         "features": {
           "unlimitedListings": "Annonces publiées illimitées",
-          "aiImageEditing": "Modification d’images par IA incluse",
-          "virtualTour360Free": "Visites virtuelles à 360° incluses (gratuites pour tous)"
+          "aiImageEditing": "Retouche photo par IA",
+          "virtualTour360Free": "Visites virtuelles à 360°"
         },
-        "freeTierSummary": "Sans abonnement actif (gratuit) : jusqu’à 2 annonces publiées actives et visites virtuelles à 360° gratuites pour tous."
+        "freeTierSummary": "Sans abonnement actif (gratuit) : jusqu’à 2 annonces publiées actives et visites virtuelles à 360° gratuites pour tous.",
+        "freeName": "Gratuit",
+        "monthly": "/ mois",
+        "choose": "Choisir {{plan}}",
+        "recommended": "Recommandé"
       },
       "cancelDialog": {
         "title": "Résilier l’abonnement ?",
-        "description": "Vous êtes sur le point de résilier la formule « {{planName}} » de votre agence.",
-        "consequence": "La résiliation prend effet immédiatement : la limite gratuite de 2 annonces publiées actives s’applique pour les nouvelles publications. Aucune annonce publiée n’est supprimée ni dépubliée.",
+        "description": "Voulez-vous résilier la formule « {{planName}} » ?",
+        "consequence": "Votre compte repasse immédiatement à la formule gratuite. Les annonces publiées restent en ligne.",
         "confirm": "Résilier l’abonnement",
         "cancel": "Conserver ma formule",
         "cancelling": "Résiliation...",
@@ -2801,16 +2805,16 @@
       },
       "cancelSuccess": {
         "title": "Abonnement résilié",
-        "description": "La formule a été résiliée. Vos annonces existantes restent en ligne et la limite gratuite de 2 annonces actives s’applique pour les nouvelles publications.",
-        "announcement": "L’abonnement de votre agence a été résilié."
+        "description": "Votre compte est revenu à la formule gratuite. Vos annonces restent en ligne.",
+        "announcement": "Abonnement résilié."
       },
       "noPlan": {
-        "title": "Aucun abonnement actif",
-        "description": "Compte gratuit : jusqu’à 2 annonces publiées actives (hors brouillons, biens vendus et archivés) et visites virtuelles 360° incluses."
+        "title": "Formule gratuite",
+        "description": "Publiez gratuitement et ajoutez des visites virtuelles à 360°."
       },
       "capacities": {
-        "title": "Capacités de publication & Portefeuille actif",
-        "description": "Vue synthétique de l’utilisation opérationnelle de votre compte agence.",
+        "title": "Utilisation et services",
+        "description": "Suivez vos publications et vérifiez les services inclus.",
         "note": "Seules les annonces publiées actives comptent dans la limite (les brouillons, biens vendus ou loués et annonces archivées sont exclus)."
       },
       "listings": {
@@ -2821,11 +2825,11 @@
         "progressLabel": "Annonces publiées par rapport à la limite de la formule",
         "usage": "{{count}} sur {{limit}} annonces de votre formule",
         "full": "Limite atteinte : la publication de nouvelles annonces est bloquée. Passez à Premium pour publier sans limite.",
-        "over": "Limite dépassée : vos {{count}} annonces publiées restent en ligne, mais la publication de nouvelles annonces est bloquée (limite gratuite : {{limit}}). Passez à Premium pour publier sans limite.",
+        "over": "Vos {{count}} annonces restent en ligne. Pour en publier une nouvelle, repassez sous la limite de {{limit}}.",
         "unlimited": "Annonces publiées illimitées (formule Premium)",
         "activeWithLimit": "Annonces actives : {{count}} sur {{limit}}",
         "activeUnlimited": "Annonces actives : {{count}} (illimitées)",
-        "upgradeCta": "Passer à Premium"
+        "upgradeCta": "Comparer les formules"
       },
       "team": {
         "label": "Équipe",
@@ -2880,7 +2884,7 @@
           "continue": "Continuer vers le paiement",
           "back": "Retour",
           "pay": "Continuer vers Stripe",
-          "paying": "Paiement en cours...",
+          "paying": "Redirection vers Stripe…",
           "close": "Fermer",
           "retry": "Réessayer le paiement",
           "viewStatus": "Voir l’état de l’abonnement",
@@ -2890,11 +2894,13 @@
         "errors": {
           "PLAN_NOT_FOUND": "Cette formule n’existe plus.",
           "PLAN_NOT_SUBSCRIBABLE": "Cette formule ne peut pas être souscrite ni renouvelée en ligne.",
-          "SUBSCRIPTION_ALREADY_ACTIVE": "Votre agence a déjà un abonnement actif.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "Vous avez déjà un abonnement actif.",
           "SUBSCRIPTION_CHANGED": "Votre abonnement a été modifié entre-temps : vérifiez son état avant de réessayer.",
-          "NO_ACTIVE_SUBSCRIPTION": "Votre agence n’a plus d’abonnement actif à renouveler.",
+          "NO_ACTIVE_SUBSCRIPTION": "Aucun abonnement actif à renouveler.",
           "network": "Connexion au serveur impossible : vérifiez l’état de votre abonnement avant de réessayer.",
-          "failed": "L’opération n’a pas pu aboutir : vérifiez l’état de votre abonnement avant de réessayer."
+          "failed": "L’opération n’a pas pu aboutir : vérifiez l’état de votre abonnement avant de réessayer.",
+          "CHECKOUT_PENDING": "Un paiement est déjà en attente. Reprenez la formule choisie ou attendez que la session expire.",
+          "CHECKOUT_UNAVAILABLE": "Stripe est indisponible. Réessayez plus tard."
         },
         "overLimit": {
           "title": "Cette formule compte moins d’annonces que vous n’en avez en ligne",
@@ -2902,7 +2908,7 @@
         },
         "freeDescription": "Cette formule est gratuite : aucun paiement n’est demandé. Vérifiez le récapitulatif puis confirmez."
       },
-      "personalDescription": "Consultez votre formule Premium (10 € / mois), vos capacités de diffusion et les services inclus.",
+      "personalDescription": "Gérez vos annonces et choisissez les services adaptés à votre projet.",
       "services": {
         "label": "Services inclus",
         "aiIncluded": "Modification d’images par IA incluse",
@@ -2910,8 +2916,8 @@
         "virtualTourFree": "Visites virtuelles à 360° gratuites pour tous"
       },
       "comparison": {
-        "title": "Comparatif : Sans abonnement vs Premium",
-        "description": "Retrouvez en un coup d’œil les différences réelles entre l’utilisation gratuite et la formule Premium.",
+        "title": "Comparer les formules",
+        "description": "Choisissez selon le nombre d’annonces à publier et vos besoins en retouche photo.",
         "currentBadge": "Actuel",
         "upgradeAction": "Passer à Premium",
         "virtualTour360": "Visites virtuelles à 360° gratuites pour tous",
@@ -2919,11 +2925,10 @@
           "title": "Sans abonnement",
           "price": "Gratuit",
           "listings": "Jusqu’à {{limit}} annonces actives simultanées",
-          "aiEditing": "Modification d’images par IA non incluse"
+          "aiEditing": "Sans retouche IA"
         },
         "premium": {
           "title": "Premium",
-          "price": "10 € / mois",
           "listings": "Annonces actives illimitées",
           "aiEditing": "Modification d’images par IA incluse"
         }

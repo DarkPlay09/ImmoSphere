@@ -31,7 +31,7 @@ export class AgencySubscriptionCapacitiesComponent {
 
   readonly isUnlimited = computed(() => this.subscription().listingLimit === null);
   readonly aiImageEditingIncluded = computed(
-    () => this.subscription().features?.aiImageEditing ?? this.subscription().subscription?.status === 'ACTIVE',
+    () => this.subscription().features?.aiImageEditing ?? this.isUnlimited(),
   );
   readonly usagePercent = computed(() => usagePercent(this.subscription()));
   readonly quotaState = computed(() =>

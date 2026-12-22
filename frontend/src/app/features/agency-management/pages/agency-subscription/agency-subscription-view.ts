@@ -28,14 +28,23 @@ export function formatPlanDate(isoDate: string, language: string | null | undefi
   }
   // Date locale (et non UTC) : le jour affiché ne dépend pas du fuseau horaire.
   const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-  return new Intl.DateTimeFormat(toLocale(language), { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+  return new Intl.DateTimeFormat(toLocale(language), {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(date);
 }
 
 /** Engagement : durée de la formule et date de début, si elles sont renseignées. */
-export function commitmentText(plan: AgencySubscriptionPlan, language: string | null | undefined): TranslatedText {
+export function commitmentText(
+  plan: AgencySubscriptionPlan,
+  language: string | null | undefined,
+): TranslatedText {
   const since = plan.startDate ? formatPlanDate(plan.startDate, language) : '';
   if (plan.durationDays === null) {
-    return since ? { key: `${SUBSCRIPTION_KEYS}.plan.since`, params: { date: since } } : { key: `${SUBSCRIPTION_KEYS}.plan.noDuration` };
+    return since
+      ? { key: `${SUBSCRIPTION_KEYS}.plan.since`, params: { date: since } }
+      : { key: `${SUBSCRIPTION_KEYS}.plan.noDuration` };
   }
   if (plan.durationDays === MONTHLY_DURATION_DAYS) {
     return since
@@ -56,7 +65,10 @@ export function planDurationText(durationDays: number | null): TranslatedText {
   if (durationDays === MONTHLY_DURATION_DAYS) {
     return { key: `${SUBSCRIPTION_KEYS}.plan.monthly` };
   }
-  return { key: pluralKey(`${SUBSCRIPTION_KEYS}.plan.duration`, durationDays), params: { count: durationDays } };
+  return {
+    key: pluralKey(`${SUBSCRIPTION_KEYS}.plan.duration`, durationDays),
+    params: { count: durationDays },
+  };
 }
 
 /** Limite d'annonces d'une formule dans le catalogue des formules disponibles (`null` = illimité). */
@@ -68,14 +80,19 @@ export function planLimitKey(listingLimit: number | null): string {
 }
 
 /** Renouvellement / échéance selon l'état actif ou résilié de la formule. */
-export function renewalText(plan: AgencySubscriptionPlan, language: string | null | undefined): TranslatedText {
+export function renewalText(
+  plan: AgencySubscriptionPlan,
+  language: string | null | undefined,
+): TranslatedText {
   const end = plan.endDate ? formatPlanDate(plan.endDate, language) : '';
   if (plan.status === 'CANCELLED') {
     return end
       ? { key: `${SUBSCRIPTION_KEYS}.plan.cancelledEndsOn`, params: { date: end } }
       : { key: `${SUBSCRIPTION_KEYS}.plan.cancelledNoEnd` };
   }
-  return end ? { key: `${SUBSCRIPTION_KEYS}.plan.endsOn`, params: { date: end } } : { key: `${SUBSCRIPTION_KEYS}.plan.noEnd` };
+  return end
+    ? { key: `${SUBSCRIPTION_KEYS}.plan.endsOn`, params: { date: end } }
+    : { key: `${SUBSCRIPTION_KEYS}.plan.noEnd` };
 }
 
 /** Clé de message d'erreur pour une demande de résiliation. */
@@ -103,7 +120,10 @@ export function isCancelConflict(error: unknown): boolean {
  */
 export type ListingQuotaState = 'ok' | 'full' | 'over';
 
-export function listingQuotaState(publishedListingsCount: number, listingLimit: number | null): ListingQuotaState {
+export function listingQuotaState(
+  publishedListingsCount: number,
+  listingLimit: number | null,
+): ListingQuotaState {
   if (listingLimit === null || listingLimit <= 0 || publishedListingsCount < listingLimit) {
     return 'ok';
   }
@@ -123,7 +143,11 @@ export function freeListingLimitOf(subscription: AgencySubscription): number {
   if (typeof subscription.freeListingLimit === 'number' && subscription.freeListingLimit > 0) {
     return subscription.freeListingLimit;
   }
-  if (subscription.listingLimit !== null && subscription.listingLimit > 0) {
+  if (
+    subscription.subscription?.status !== 'ACTIVE' &&
+    subscription.listingLimit !== null &&
+    subscription.listingLimit > 0
+  ) {
     return subscription.listingLimit;
   }
   return DEFAULT_FREE_LISTING_LIMIT;

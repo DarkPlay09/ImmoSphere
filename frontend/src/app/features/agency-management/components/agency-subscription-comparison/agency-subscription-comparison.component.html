@@ -1,103 +1,67 @@
-<section class="subscription-comparison" aria-labelledby="subscription-comparison-title">
-  <div class="subscription-comparison__header">
-    <h2 id="subscription-comparison-title" class="subscription-comparison__title">
-      {{ 'agencyManagement.subscription.comparison.title' | translate }}
-    </h2>
-    <p class="subscription-comparison__description">
-      {{ 'agencyManagement.subscription.comparison.description' | translate }}
-    </p>
-  </div>
-
-  <div class="subscription-comparison__grid">
-    <article
-      class="subscription-comparison__column"
-      [class.subscription-comparison__column--current]="!isPremiumActive()"
+<ul class="offers">
+  @for (offer of offers(); track offer.id) {
+    @let plus = offer.name === 'Plus';
+    <li
+      class="plans-dialog__card"
+      [class.featured]="plus"
+      [class.plans-dialog__card--current]="offer.isCurrent"
+      [attr.aria-current]="offer.isCurrent ? 'true' : null"
     >
-      <div class="subscription-comparison__column-top">
-        <div>
-          <h3 class="subscription-comparison__plan-name">
-            {{ 'agencyManagement.subscription.comparison.free.title' | translate }}
-          </h3>
-          <p class="subscription-comparison__price">
-            {{ 'agencyManagement.subscription.comparison.free.price' | translate }}
-          </p>
-        </div>
-        @if (!isPremiumActive()) {
-          <span class="subscription-comparison__badge">
-            {{ 'agencyManagement.subscription.comparison.currentBadge' | translate }}
-          </span>
+      <div class="top">
+        <span class="material-symbols-outlined symbol" aria-hidden="true">
+          {{ !offer.plan ? 'home' : plus ? 'layers' : 'workspace_premium' }}
+        </span>
+        @if (offer.isCurrent) {
+          <span class="plans-dialog__badge">{{ key + 'currentBadge' | translate }}</span>
+        } @else if (plus) {
+          <span class="recommended">{{ key + 'recommended' | translate }}</span>
         }
       </div>
-
-      <ul class="subscription-comparison__list">
-        <li class="subscription-comparison__item">
-          <span class="material-symbols-outlined subscription-comparison__icon" aria-hidden="true">check_circle</span>
-          <span>
-            {{ 'agencyManagement.subscription.comparison.free.listings' | translate: { limit: freeLimit() } }}
-          </span>
-        </li>
-        <li class="subscription-comparison__item subscription-comparison__item--muted">
-          <app-premium-feature-lock
-            [role]="lockRole()"
-            variant="inline"
-            align="start"
-            [useActionEvent]="true"
-            ariaLabelKey="agencyManagement.subscription.comparison.free.aiEditing"
-            (discoverClicked)="upgradeRequested.emit()"
-          />
-          <span>{{ 'agencyManagement.subscription.comparison.free.aiEditing' | translate }}</span>
-        </li>
-        <li class="subscription-comparison__item">
-          <span class="material-symbols-outlined subscription-comparison__icon" aria-hidden="true">360</span>
-          <span>{{ 'agencyManagement.subscription.comparison.virtualTour360' | translate }}</span>
-        </li>
-      </ul>
-    </article>
-
-    <article
-      class="subscription-comparison__column subscription-comparison__column--premium"
-      [class.subscription-comparison__column--current]="isPremiumActive()"
-    >
-      <div class="subscription-comparison__column-top">
-        <div>
-          <h3 class="subscription-comparison__plan-name">
-            {{ 'agencyManagement.subscription.comparison.premium.title' | translate }}
-          </h3>
-          <p class="subscription-comparison__price">
-            {{ 'agencyManagement.subscription.comparison.premium.price' | translate }}
-          </p>
-        </div>
-        @if (isPremiumActive()) {
-          <span class="subscription-comparison__badge subscription-comparison__badge--premium">
-            {{ 'agencyManagement.subscription.comparison.currentBadge' | translate }}
-          </span>
+      <h3>{{ offer.name || (key + 'freeName' | translate) }}</h3>
+      <div class="price">
+        <strong>{{ offer.price ?? (key + 'noPrice' | translate) }}</strong>
+        @if (!offer.plan || offer.plan.durationDays === 30) {
+          <span>{{ key + 'monthly' | translate }}</span>
+        } @else if (offer.duration; as duration) {
+          <span>{{ duration.key | translate: duration.params }}</span>
         }
       </div>
-
-      <ul class="subscription-comparison__list">
-        <li class="subscription-comparison__item">
-          <span class="material-symbols-outlined subscription-comparison__icon" aria-hidden="true">check_circle</span>
-          <span>{{ 'agencyManagement.subscription.comparison.premium.listings' | translate }}</span>
+      <ul class="benefits">
+        <li>
+          <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+          <b>{{
+            offer.listingLimit === null
+              ? (key + 'features.unlimitedListings' | translate)
+              : (offer.limitKey | translate: { count: offer.listingLimit })
+          }}</b>
         </li>
-        <li class="subscription-comparison__item">
-          <span class="material-symbols-outlined subscription-comparison__icon" aria-hidden="true">auto_fix_high</span>
-          <span>{{ 'agencyManagement.subscription.comparison.premium.aiEditing' | translate }}</span>
-        </li>
-        <li class="subscription-comparison__item">
-          <span class="material-symbols-outlined subscription-comparison__icon" aria-hidden="true">360</span>
-          <span>{{ 'agencyManagement.subscription.comparison.virtualTour360' | translate }}</span>
+        @if (offer.virtualTour360) {
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+            {{ key + 'features.virtualTour360Free' | translate }}
+          </li>
+        }
+        <li [class.excluded]="!offer.aiImageEditing">
+          <span class="material-symbols-outlined" aria-hidden="true">{{
+            offer.aiImageEditing ? 'check_circle' : 'remove'
+          }}</span>
+          {{
+            (offer.aiImageEditing
+              ? key + 'features.aiImageEditing'
+              : 'agencyManagement.subscription.comparison.free.aiEditing'
+            ) | translate
+          }}
         </li>
       </ul>
-
-      @if (!isPremiumActive()) {
+      @if (offer.plan && offer.canSubscribe) {
         <button
           type="button"
-          class="subscription-comparison__cta"
-          (click)="upgradeRequested.emit()"
+          class="plans-dialog__subscribe subscription-comparison__cta"
+          (click)="selected.emit(offer.plan)"
         >
-          {{ 'agencyManagement.subscription.comparison.upgradeAction' | translate }}
+          {{ key + 'choose' | translate: { plan: offer.name } }}
         </button>
       }
-    </article>
-  </div>
-</section>
+    </li>
+  }
+</ul>

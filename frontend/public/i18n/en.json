@@ -554,9 +554,9 @@
         "saved": "The property price has been saved.",
         "publishError": "The listing cannot be published yet. Check the missing information.",
         "quotaReached": "Your plan's limit of {{limit}} published listings has been reached. Withdraw a listing or choose a larger plan to publish this one; it remains saved as a draft.",
-        "quotaReachedManager": "Your agency has reached the free limit of {{limit}} active published listings ({{current}} / {{limit}}). Upgrade to Premium (€10 / month) for unlimited listings; this listing remains saved as a draft.",
-        "quotaReachedAgent": "Your agency has reached the free limit of {{limit}} active published listings ({{current}} / {{limit}}). Contact your agency manager to upgrade to Premium; this listing remains saved as a draft.",
-        "quotaReachedOwner": "You have reached the free limit of {{limit}} active published listings ({{current}} / {{limit}}). Upgrade to Premium (€10 / month) for unlimited listings; this listing remains saved as a draft."
+        "quotaReachedManager": "Listing limit reached ({{current}} / {{limit}}). Your listing is saved as a draft.",
+        "quotaReachedAgent": "Listing limit reached ({{current}} / {{limit}}). Your listing is saved as a draft.",
+        "quotaReachedOwner": "Listing limit reached ({{current}} / {{limit}}). Your listing is saved as a draft."
       }
     }
   },
@@ -2731,7 +2731,7 @@
       "plan": {
         "status": "Subscription status: Active",
         "statusCancelled": "Subscription status: Cancelled",
-        "cancelledDescription": "Your subscription has been cancelled with immediate effect: the free limit of 2 active published listings applies to new publications without removing existing listings.",
+        "cancelledDescription": "Your account is back on the free plan. Your listings stay online.",
         "commitment": "Commitment",
         "renewal": "Renewal",
         "duration": "{{count}}-day plan",
@@ -2748,9 +2748,9 @@
         "monthlySince": "Monthly plan (1 month), since {{date}}"
       },
       "plansDialog": {
-        "eyebrow": "Professional subscription",
+        "eyebrow": "Subscriptions",
         "title": "Available plans",
-        "description": "Discover the single Premium plan at €10 per month and see what is included.",
+        "description": "Paid plans last one month and do not renew automatically.",
         "loading": "Loading plans...",
         "currentBadge": "Current plan",
         "durationLabel": "Duration",
@@ -2771,20 +2771,24 @@
         "subscribe": "Subscribe",
         "subscribeLabel": "Subscribe to the \"{{plan}}\" plan",
         "noteSubscribe": "Use only a Stripe test card. No real charge will be made.",
-        "noteActive": "Your agency already has an active subscription: renew it from \"Manage my subscription\". Changing plans is not available online.",
+        "noteActive": "Use “Manage subscription” to renew. You cannot switch plans during the current period.",
         "listingLimitUnlimited": "Unlimited published listings",
         "includedLabel": "Included services",
         "features": {
           "unlimitedListings": "Unlimited published listings",
-          "aiImageEditing": "AI image editing included",
-          "virtualTour360Free": "360° virtual tours included (free for everyone)"
+          "aiImageEditing": "AI photo editing",
+          "virtualTour360Free": "360° virtual tours"
         },
-        "freeTierSummary": "Without an active subscription (free): up to 2 active published listings and 360° virtual tours free for everyone."
+        "freeTierSummary": "Without an active subscription (free): up to 2 active published listings and 360° virtual tours free for everyone.",
+        "freeName": "Free",
+        "monthly": "/ month",
+        "choose": "Choose {{plan}}",
+        "recommended": "Recommended"
       },
       "cancelDialog": {
         "title": "Cancel subscription?",
-        "description": "You are about to cancel the \"{{planName}}\" plan for your agency.",
-        "consequence": "Cancellation takes effect immediately: the free limit of 2 active published listings applies to new publications. No published listing is deleted or unpublished.",
+        "description": "Cancel your {{planName}} plan?",
+        "consequence": "You return to the free plan immediately. Published listings stay online.",
         "confirm": "Cancel subscription",
         "cancel": "Keep my plan",
         "cancelling": "Cancelling...",
@@ -2797,16 +2801,16 @@
       },
       "cancelSuccess": {
         "title": "Subscription cancelled",
-        "description": "The plan has been cancelled. Your existing listings remain online and the free limit of 2 active listings applies to new publications.",
-        "announcement": "Your agency’s subscription has been cancelled."
+        "description": "Your account is back on the free plan. Your listings stay online.",
+        "announcement": "Subscription cancelled."
       },
       "noPlan": {
-        "title": "No active subscription",
-        "description": "Free account: up to 2 active published listings (excluding drafts, sold and archived properties) and 360° virtual tours included."
+        "title": "Free plan",
+        "description": "Publish for free and add 360° virtual tours."
       },
       "capacities": {
-        "title": "Publishing capacity & active portfolio",
-        "description": "An overview of how your agency account is being used.",
+        "title": "Usage and services",
+        "description": "Track your listings and included services.",
         "note": "Only active published listings count toward the limit (drafts, sold or rented properties and archived listings are excluded)."
       },
       "listings": {
@@ -2817,11 +2821,11 @@
         "progressLabel": "Published listings compared with the plan limit",
         "usage": "{{count}} of the {{limit}} listings in your plan",
         "full": "Limit reached: publishing new listings is blocked. Upgrade to Premium to publish without limits.",
-        "over": "Limit exceeded: your {{count}} published listings stay online, but publishing new listings is blocked (free limit: {{limit}}). Upgrade to Premium to publish without limits.",
+        "over": "Your {{count}} listings stay online. Reduce the count below {{limit}} to publish again.",
         "unlimited": "Unlimited published listings (Premium plan)",
         "activeWithLimit": "Active listings: {{count}} of {{limit}}",
         "activeUnlimited": "Active listings: {{count}} (unlimited)",
-        "upgradeCta": "Upgrade to Premium"
+        "upgradeCta": "Compare plans"
       },
       "team": {
         "label": "Team",
@@ -2876,7 +2880,7 @@
           "continue": "Continue to payment",
           "back": "Back",
           "pay": "Continue to Stripe",
-          "paying": "Processing payment...",
+          "paying": "Redirecting to Stripe…",
           "close": "Close",
           "retry": "Retry payment",
           "viewStatus": "View subscription status",
@@ -2886,11 +2890,13 @@
         "errors": {
           "PLAN_NOT_FOUND": "This plan no longer exists.",
           "PLAN_NOT_SUBSCRIBABLE": "This plan cannot be subscribed to or renewed online.",
-          "SUBSCRIPTION_ALREADY_ACTIVE": "Your agency already has an active subscription.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "You already have an active plan.",
           "SUBSCRIPTION_CHANGED": "Your subscription changed in the meantime: check its status before trying again.",
-          "NO_ACTIVE_SUBSCRIPTION": "Your agency no longer has an active subscription to renew.",
+          "NO_ACTIVE_SUBSCRIPTION": "No active plan to renew.",
           "network": "Unable to reach the server: check your subscription status before trying again.",
-          "failed": "The operation could not be completed: check your subscription status before trying again."
+          "failed": "The operation could not be completed: check your subscription status before trying again.",
+          "CHECKOUT_PENDING": "A payment is pending. Resume the selected plan or wait for the session to expire.",
+          "CHECKOUT_UNAVAILABLE": "Stripe is unavailable. Try again later."
         },
         "overLimit": {
           "title": "This plan allows fewer listings than you have online",
@@ -2898,7 +2904,7 @@
         },
         "freeDescription": "This plan is free: no payment is required. Check the summary, then confirm."
       },
-      "personalDescription": "View your Premium plan (€10 / month), your publishing capacity and included services.",
+      "personalDescription": "Manage your listings and choose the services that fit your needs.",
       "services": {
         "label": "Included services",
         "aiIncluded": "AI image editing included",
@@ -2906,8 +2912,8 @@
         "virtualTourFree": "360° virtual tours free for everyone"
       },
       "comparison": {
-        "title": "Comparison: Free vs Premium",
-        "description": "Compare the real differences between free usage and the Premium plan at a glance.",
+        "title": "Compare plans",
+        "description": "Choose based on how many listings you publish and whether you need photo editing.",
         "currentBadge": "Current",
         "upgradeAction": "Upgrade to Premium",
         "virtualTour360": "360° virtual tours free for everyone",
@@ -2915,11 +2921,10 @@
           "title": "No subscription",
           "price": "Free",
           "listings": "Up to {{limit}} active listings at the same time",
-          "aiEditing": "AI image editing not included"
+          "aiEditing": "No AI photo editing"
         },
         "premium": {
           "title": "Premium",
-          "price": "€10 / month",
           "listings": "Unlimited active listings",
           "aiEditing": "AI image editing included"
         }
