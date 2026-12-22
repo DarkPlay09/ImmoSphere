@@ -1,3 +1,5 @@
+using ImmoSphere.Domain.Services.Interfaces;
+using ImmoSphere.Infrastructure.Financement;
 using ImmoSphere.Infrastructure.Cloudinary;
 using ImmoSphere.Infrastructure.Connectivity;
 using ImmoSphere.Infrastructure.Persistence;
@@ -6,6 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace ImmoSphere.Infrastructure;
 
@@ -17,6 +20,9 @@ public static class DependencyInjection
     {
         services.AddPersistence(configuration);
         services.AddCouvertureInternet();
+        services.AddPersistence(configuration);
+        services.AddCouvertureInternet();
+        services.AddFinancement();
         services.AddScoped<AdresseBienRepository>();
 
         // Data Protection
@@ -82,6 +88,34 @@ public static class DependencyInjection
             provider.GetRequiredService<BienCouvertureInternetRepository>());
         services.AddScoped<VerificationCouvertureInternet>();
         services.AddScoped<RattrapageCouvertureInternet>();
+
+        return services;
+    }
+    
+    public static IServiceCollection AddFinancement(
+        this IServiceCollection services)
+    {
+        services.AddMemoryCache();
+
+        services.TryAddSingleton<TimeProvider>(
+            TimeProvider.System);
+
+        services.AddHttpClient<FournisseurTauxBce>(client =>
+        {
+            client.BaseAddress = new Uri(
+                "https://data-api.ecb.europa.eu/");
+
+            client.Timeout = TimeSpan.FromSeconds(30);
+        });
+
+        services.AddTransient<IFournisseurTauxHypothecaireReference>(
+            provider => provider.GetRequiredService<FournisseurTauxBce>());
+
+        services.AddSingleton<CacheTauxHypothecaireReference>();
+
+        services.AddScoped<
+            IServiceTauxHypothecaireReference,
+            ServiceTauxHypothecaireReference>();
 
         return services;
     }

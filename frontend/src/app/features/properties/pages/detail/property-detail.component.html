@@ -140,7 +140,9 @@
                   tone="neutral"
                 />
               }
-              <app-property-loan-simulation />
+              <app-property-loan-simulation
+                [property]="currentState.property"
+              />
             </aside>
           </div>
           @if (currentState.similar.length || currentState.page > 1) {

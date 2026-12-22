@@ -1,0 +1,375 @@
+﻿<app-drawer
+  [open]="true"
+  titleKey="mortgageSimulator.title"
+  descriptionKey="mortgageSimulator.subtitle"
+  size="lg"
+  side="end"
+  [fullscreenOnMobile]="true"
+  (closeRequested)="close()"
+>
+  <span drawer-icon class="mortgage__header-icon">
+    <span class="material-symbols-outlined" aria-hidden="true">
+      calculate
+    </span>
+  </span>
+
+  <div class="mortgage">
+    <section class="mortgage__property">
+      @if (property().imageUrl; as imageUrl) {
+        <img
+          class="mortgage__property-image"
+          [src]="imageUrl"
+          alt=""
+        />
+      } @else {
+        <span class="mortgage__property-placeholder">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            home
+          </span>
+        </span>
+      }
+
+      <div class="mortgage__property-content">
+        <h3>{{ property().title }}</h3>
+
+        @if (property().location; as location) {
+          <span>{{ location }}</span>
+        }
+
+        <span>{{ 'mortgageSimulator.propertyPrice' | translate }}</span>
+
+        @if (propertyPriceValid()) {
+          <strong>{{ formatMoney(propertyPrice()) }}</strong>
+        } @else {
+          <span role="alert">
+            {{ 'mortgageSimulator.invalidPrice' | translate }}
+          </span>
+        }
+      </div>
+    </section>
+
+    <section class="mortgage__section">
+      <h3>{{ 'mortgageSimulator.financing' | translate }}</h3>
+
+      <div class="mortgage__field">
+        <label for="mortgage-down-payment">
+          {{ 'mortgageSimulator.downPayment' | translate }}
+        </label>
+
+        <div class="mortgage__input-wrapper">
+          <input
+            id="mortgage-down-payment"
+            type="number"
+            min="0"
+            step="0.01"
+            [max]="propertyPrice()"
+            [formControl]="downPaymentControl"
+            [attr.aria-invalid]="!downPaymentValid()"
+            data-drawer-initial-focus
+          />
+
+          <span>€</span>
+        </div>
+
+        @if (propertyPriceValid()) {
+          <input
+            #downPaymentSlider
+            class="mortgage__range"
+            type="range"
+            min="0"
+            [max]="propertyPrice()"
+            step="1"
+            [value]="sliderValue()"
+            [attr.aria-label]="'mortgageSimulator.downPayment' | translate"
+            (input)="updateDownPayment(downPaymentSlider.valueAsNumber)"
+          />
+        }
+
+        @if (downPaymentPercent() !== null) {
+          <div class="mortgage__range-labels">
+            <span>0 €</span>
+
+            <span>
+              {{
+                'mortgageSimulator.downPaymentShare'
+                  | translate: {
+                  percent: formatPercent(downPaymentPercent()!)
+                }
+              }}
+            </span>
+          </div>
+        }
+
+        @if (!downPaymentValid()) {
+          <span class="mortgage__error" role="alert">
+            {{ 'mortgageSimulator.invalidDownPayment' | translate }}
+          </span>
+        }
+      </div>
+
+      <div class="mortgage__capital">
+        <span>{{ 'mortgageSimulator.borrowedAmount' | translate }}</span>
+
+        <strong>
+          {{
+            borrowedAmount() !== null
+              ? formatMoney(borrowedAmount()!)
+              : '—'
+          }}
+        </strong>
+      </div>
+
+      <div class="mortgage__field">
+        <label for="mortgage-duration">
+          {{ 'mortgageSimulator.duration' | translate }}
+        </label>
+
+        <div class="mortgage__durations">
+          @for (years of durationOptions; track years) {
+            <button
+              type="button"
+              [class.mortgage__duration--active]="
+                durationMonths() === years * 12
+              "
+              [attr.aria-pressed]="durationMonths() === years * 12"
+              (click)="selectDuration(years)"
+            >
+              {{
+                'mortgageSimulator.years'
+                  | translate: { count: years }
+              }}
+            </button>
+          }
+        </div>
+
+        <div class="mortgage__input-wrapper">
+          <input
+            id="mortgage-duration"
+            type="number"
+            step="1"
+            [min]="minDuration"
+            [max]="maxDuration"
+            [formControl]="durationControl"
+            [attr.aria-invalid]="!durationValid()"
+          />
+
+          <span>{{ 'mortgageSimulator.months' | translate }}</span>
+        </div>
+
+        @if (!durationValid()) {
+          <span class="mortgage__error" role="alert">
+            {{
+              'mortgageSimulator.invalidDuration'
+                | translate: { min: minDuration, max: maxDuration }
+            }}
+          </span>
+        }
+      </div>
+    </section>
+
+    <section class="mortgage__section">
+      <h3>{{ 'mortgageSimulator.rateTitle' | translate }}</h3>
+
+      <div class="mortgage__field">
+        <label for="mortgage-rate">{{ 'mortgageSimulator.rateChoice' | translate }}</label>
+        <div class="mortgage__input-wrapper">
+          <div class="ui-select" style="width: 100%">
+            <select id="mortgage-rate" #rateChoice
+              [value]="selectedRate()" (change)="selectRate(rateChoice.value)">
+              @for (bank of demoBanks; track bank.id) {
+                <option [value]="bank.id">
+                  {{ 'mortgageSimulator.demoBank' | translate: { bank: bank.id } }} · {{ formatPercent(bank.rate) }}
+                </option>
+              }
+              <option value="ecb">{{ 'mortgageSimulator.belgianAverage' | translate }}</option>
+            </select>
+            <img class="ui-select__chevron" src="icons/chevron-down.svg" alt="" />
+          </div>
+        </div>
+      </div>
+
+      @if (demoBank()) {
+        <p class="mortgage__hint">{{ 'mortgageSimulator.demoNotice' | translate }}</p>
+      } @else if (loading()) {
+        <div class="mortgage__loading" role="status">
+          <span class="mortgage__skeleton"></span>
+          <span class="mortgage__skeleton"></span>
+
+          <span>{{ 'mortgageSimulator.loading' | translate }}</span>
+        </div>
+      } @else if (error()) {
+        <div class="mortgage__alert mortgage__alert--danger" role="alert">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            cloud_off
+          </span>
+
+          <div>
+            <strong>{{ 'mortgageSimulator.rateError' | translate }}</strong>
+
+            <p>{{ 'mortgageSimulator.rateErrorDescription' | translate }}</p>
+
+            <button
+              type="button"
+              class="mortgage__button"
+              (click)="loadRates()"
+            >
+              {{ 'mortgageSimulator.retry' | translate }}
+            </button>
+          </div>
+        </div>
+      } @else if (referenceRate(); as rate) {
+        <div class="mortgage__rate-source">
+          <span class="material-symbols-outlined" aria-hidden="true">
+            account_balance
+          </span>
+
+          <div>
+            <strong>{{ 'mortgageSimulator.belgianAverage' | translate }}</strong>
+            <span>{{ 'mortgageSimulator.statisticalRate' | translate }}</span>
+          </div>
+        </div>
+
+        <div class="mortgage__rate-details">
+          <span>{{ 'mortgageSimulator.annualRate' | translate }}</span>
+
+          <strong>
+            {{ formatPercent(rate.annualRatePercent) }}
+          </strong>
+
+          <p>
+            {{
+              'mortgageSimulator.fixation'
+                | translate: { years: rate.initialFixationOverYears }
+            }}
+          </p>
+
+          <div class="mortgage__source">
+            <span>
+              {{ 'mortgageSimulator.referenceMonth' | translate }} :
+              {{ referenceMonthLabel() }}
+            </span>
+
+            <a
+              [href]="rate.sourceUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ 'mortgageSimulator.source' | translate }} :
+              {{ rate.source }}
+
+              <span class="material-symbols-outlined" aria-hidden="true">
+                open_in_new
+              </span>
+            </a>
+          </div>
+        </div>
+
+        @if (rate.refreshUnavailable) {
+          <div class="mortgage__alert mortgage__alert--warning" role="status">
+            <span class="material-symbols-outlined" aria-hidden="true">
+              schedule
+            </span>
+
+            <div>
+              <strong>{{ 'mortgageSimulator.staleTitle' | translate }}</strong>
+              <p>{{ 'mortgageSimulator.staleDescription' | translate }}</p>
+            </div>
+          </div>
+        }
+
+        <p class="mortgage__hint">
+          {{ 'mortgageSimulator.bankRatesUnavailable' | translate }}
+        </p>
+      }
+    </section>
+
+    @if (simulation(); as result) {
+      <section class="mortgage__section">
+        <h3>{{ 'mortgageSimulator.breakdown' | translate }}</h3>
+
+        @if (result.borrowedAmount > 0) {
+          <div class="mortgage__breakdown">
+            <div
+              class="mortgage__chart"
+              [style.background]="chartBackground()"
+              aria-hidden="true"
+            >
+              <div class="mortgage__chart-center">
+                <strong>
+                  {{ formatPercent(result.principalSharePercent) }}
+                </strong>
+
+                <span>{{ 'mortgageSimulator.principal' | translate }}</span>
+              </div>
+            </div>
+
+            <div class="mortgage__legend">
+              <div class="mortgage__legend-item">
+                <span class="mortgage__dot mortgage__dot--principal"></span>
+
+                <div>
+                  <span>{{ 'mortgageSimulator.principal' | translate }}</span>
+                  <strong>{{ formatMoney(result.borrowedAmount) }}</strong>
+                </div>
+              </div>
+
+              <div class="mortgage__legend-item">
+                <span class="mortgage__dot mortgage__dot--interest"></span>
+
+                <div>
+                  <span>{{ 'mortgageSimulator.interest' | translate }}</span>
+                  <strong>{{ formatMoney(result.totalInterest) }}</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        } @else {
+          <p class="mortgage__hint">
+            {{ 'mortgageSimulator.noLoan' | translate }}
+          </p>
+        }
+
+        <div class="mortgage__total">
+          <span>{{ 'mortgageSimulator.totalRepayment' | translate }}</span>
+
+          <strong>{{ formatMoney(result.totalRepayment) }}</strong>
+        </div>
+      </section>
+    }
+
+    <div class="mortgage__disclaimer">
+      <span class="material-symbols-outlined" aria-hidden="true">
+        info
+      </span>
+
+      <p>{{ 'mortgageSimulator.disclaimer' | translate }}</p>
+    </div>
+
+    <button
+      type="button"
+      class="mortgage__button mortgage__button--full"
+      (click)="reset()"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">
+        restart_alt
+      </span>
+
+      {{ 'mortgageSimulator.reset' | translate }}
+    </button>
+  </div>
+
+  <div drawer-footer class="mortgage__monthly" aria-live="polite">
+    <span>{{ 'mortgageSimulator.monthlyPayment' | translate }}</span>
+
+    @if (simulation(); as result) {
+      <div class="mortgage__monthly-value">
+        <strong>{{ formatMoney(result.monthlyPayment) }}</strong>
+        <span>/ {{ 'mortgageSimulator.month' | translate }}</span>
+      </div>
+    } @else {
+      <strong>—</strong>
+    }
+
+    <small>{{ (demoBank() ? 'mortgageSimulator.demoEstimate' : 'mortgageSimulator.estimate') | translate }}</small>
+  </div>
+</app-drawer>
