@@ -97,7 +97,7 @@ $button-height: 44px;
   &__content {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 28px;
   }
 
   &__error {
@@ -107,17 +107,25 @@ $button-height: 44px;
     align-items: flex-start;
   }
 
-  // Bloc 1 (336:6427) : liseré violet de 6 px, padding 40.
   &__plan {
     display: flex;
     gap: 24px;
     align-items: center;
-    padding: 40px;
+    padding: 24px;
     overflow: hidden;
     border-top: 6px solid form.$primary-container;
     border-radius: $card-radius;
     background: #ffffff;
     box-shadow: $plan-shadow;
+  }
+
+  &__plan--free {
+    .agency-subscription__plan-body {
+      gap: 6px;
+    }
+    .agency-subscription__subscribe {
+      align-self: center;
+    }
   }
 
   &__subscribe {
@@ -212,30 +220,6 @@ $button-height: 44px;
     }
   }
 
-  &__plan-action {
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-    gap: 6px;
-    align-items: center;
-    justify-content: center;
-    align-self: stretch;
-    padding-left: 25px;
-    border-left: 1px solid $secondary-background;
-
-    .agency-subscription__button {
-      gap: 4px;
-      min-height: 0;
-      padding: 10px 16px;
-      color: form.$primary;
-    }
-  }
-
-  &__plan-action-hint {
-    margin: 0;
-    @include form.caption;
-  }
-
   &__sr-only {
     @include form.visually-hidden;
   }
@@ -281,13 +265,6 @@ $button-height: 44px;
 
     &__facts {
       flex-direction: column;
-    }
-
-    &__plan-action {
-      justify-content: center;
-      padding: 16px 0 0;
-      border-top: 1px solid $secondary-background;
-      border-left: 0;
     }
   }
 }

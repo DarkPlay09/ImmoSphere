@@ -2,7 +2,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 import { toLocale } from '../../../../shared/utils/format-rating';
 import { apiErrorCode } from '../../forms/agency-api-errors';
-import { AgencyAvailablePlan, AgencySubscriptionPlan } from '../../models/agency-subscription.model';
+import {
+  AgencyAvailablePlan,
+  AgencySubscriptionPlan,
+} from '../../models/agency-subscription.model';
 import { SUBSCRIPTION_KEYS } from './agency-subscription-view';
 
 /** Parcours payant ouvert par la page : souscrire une formule ou renouveler l'abonnement actif. */
@@ -23,6 +26,7 @@ const CONFLICT_CODES = new Set([
   'SUBSCRIPTION_ALREADY_ACTIVE',
   'SUBSCRIPTION_CHANGED',
   'NO_ACTIVE_SUBSCRIPTION',
+  'CHECKOUT_PENDING',
 ]);
 
 /** Période facturée : dates ISO de validité et, pour un renouvellement, l'échéance actuelle. */
@@ -46,7 +50,9 @@ export function todayIso(now: Date = new Date()): string {
 /** Ajoute des jours à une date ISO, sans effet de fuseau horaire ni d'heure d'été. */
 export function addDays(isoDate: string, days: number): string {
   const [year, month, day] = isoDate.split('-').map(Number);
-  return new Date(Date.UTC(year, month - 1, day) + days * MS_PER_DAY).toISOString().slice(0, ISO_DATE_LENGTH);
+  return new Date(Date.UTC(year, month - 1, day) + days * MS_PER_DAY)
+    .toISOString()
+    .slice(0, ISO_DATE_LENGTH);
 }
 
 /**
@@ -61,7 +67,9 @@ export function addPlanPeriod(isoDate: string, durationDays: number): string {
   const targetMonthIndex = month; // month est 1-based, donc index 0-based du mois suivant.
   const lastDayOfTargetMonth = new Date(Date.UTC(year, targetMonthIndex + 1, 0)).getUTCDate();
   const clampedDay = Math.min(day, lastDayOfTargetMonth);
-  return new Date(Date.UTC(year, targetMonthIndex, clampedDay)).toISOString().slice(0, ISO_DATE_LENGTH);
+  return new Date(Date.UTC(year, targetMonthIndex, clampedDay))
+    .toISOString()
+    .slice(0, ISO_DATE_LENGTH);
 }
 
 /** Offre présentée au récapitulatif : formule, durée et prix facturés, période de validité. */
@@ -75,7 +83,9 @@ export interface CheckoutOffer {
 /** Prix strictement positif et durée d'une formule payante souscriptible en ligne ; `null` sinon. */
 function billing(plan: AgencyAvailablePlan): { price: number; durationDays: number } | null {
   const { price, durationDays } = plan;
-  return price !== null && price > 0 && durationDays !== null && durationDays > 0 ? { price, durationDays } : null;
+  return price !== null && price > 0 && durationDays !== null && durationDays > 0
+    ? { price, durationDays }
+    : null;
 }
 
 /** Une formule payante se souscrit en ligne si elle a un prix (> 0) et une durée. */
@@ -89,7 +99,11 @@ export function subscribeOffer(plan: AgencyAvailablePlan, today: string): Checko
   if (!terms) {
     return null;
   }
-  const period = { startDate: today, endDate: addPlanPeriod(today, terms.durationDays), previousEndDate: null };
+  const period = {
+    startDate: today,
+    endDate: addPlanPeriod(today, terms.durationDays),
+    previousEndDate: null,
+  };
   return { planName: plan.name, ...terms, period };
 }
 
@@ -97,7 +111,10 @@ export function subscribeOffer(plan: AgencyAvailablePlan, today: string): Checko
  * Renouvellement : la nouvelle période commence à l'échéance actuelle et dure un mois, sans
  * perdre les jours restants (comme le serveur) ; `null` si l'échéance ou la formule ne le permettent pas.
  */
-export function renewOffer(current: AgencySubscriptionPlan, plan: AgencyAvailablePlan): CheckoutOffer | null {
+export function renewOffer(
+  current: AgencySubscriptionPlan,
+  plan: AgencyAvailablePlan,
+): CheckoutOffer | null {
   const terms = billing(plan);
   if (!terms || current.endDate === null) {
     return null;
@@ -112,12 +129,18 @@ export function renewOffer(current: AgencySubscriptionPlan, plan: AgencyAvailabl
 
 /** Prix en euros selon la langue (« 19,99 € »). */
 export function formatPrice(price: number, language: string | null | undefined): string {
-  return new Intl.NumberFormat(toLocale(language), { style: 'currency', currency: PLAN_CURRENCY }).format(price);
+  return new Intl.NumberFormat(toLocale(language), {
+    style: 'currency',
+    currency: PLAN_CURRENCY,
+  }).format(price);
 }
 
 /** Classe l'échec d'une souscription ou d'un renouvellement et choisit son message. */
 export function checkoutFailure(error: unknown): CheckoutFailure {
   const code = apiErrorCode(error);
+  if (code === 'CHECKOUT_UNAVAILABLE') {
+    return { kind: 'error', key: `${CHECKOUT_KEYS}.errors.CHECKOUT_UNAVAILABLE` };
+  }
   if (code === PAYMENT_DECLINED) {
     return { kind: 'declined', key: `${CHECKOUT_KEYS}.declined.description` };
   }

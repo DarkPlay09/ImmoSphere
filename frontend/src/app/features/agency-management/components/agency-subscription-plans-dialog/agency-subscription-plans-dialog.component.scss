@@ -1,13 +1,6 @@
 @use '../../styles/agency-form' as form;
 
-// Même habillage de modale que l'UC27 (agency-add-agent-dialog) : liseré violet 6 px, rayon 16 px.
-$current-badge-bg: #ecfdf5;
-$current-badge-dot: #059669;
-$current-badge-text: #047857;
-$card-border: #e7e1ee;
-
 :host {
-  --modal-custom-width: 580px;
   --modal-top-border: 6px solid #{form.$primary};
   --modal-radius: 16px;
   --modal-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
@@ -78,143 +71,6 @@ $card-border: #e7e1ee;
     align-items: flex-start;
   }
 
-  &__list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  &__card {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px;
-    border: 1px solid $card-border;
-    border-radius: 12px;
-    background: #ffffff;
-
-    &--current {
-      border-color: form.$primary;
-      background: form.$field-background;
-    }
-  }
-
-  &__card-header {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  &__card-name {
-    margin: 0;
-    color: form.$text;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 24px;
-  }
-
-  &__badge {
-    display: inline-flex;
-    gap: 6px;
-    align-items: center;
-    padding: 4px 10px;
-    border-radius: 9999px;
-    background: $current-badge-bg;
-    color: $current-badge-text;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 16px;
-    letter-spacing: 0.275px;
-  }
-
-  &__badge-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 9999px;
-    background: $current-badge-dot;
-  }
-
-  &__facts {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin: 0;
-  }
-
-  &__subscribe {
-    align-self: flex-end;
-  }
-
-  &__fact {
-    padding: 8px 12px;
-    border-radius: form.$radius;
-    background: #ffffff;
-
-    dt {
-      @include form.caption;
-      letter-spacing: 0.55px;
-      text-transform: uppercase;
-    }
-
-    dd {
-      margin: 2px 0 0;
-      @include form.label;
-    }
-  }
-
-  &__card:not(&__card--current) &__fact {
-    background: form.$field-background;
-  }
-
-  &__features {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  &__feature {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    color: form.$text;
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 18px;
-  }
-
-  &__feature-icon {
-    flex-shrink: 0;
-    color: form.$primary;
-    font-size: 18px;
-  }
-
-  &__note {
-    display: flex;
-    gap: 8px;
-    align-items: flex-start;
-    margin: 0;
-    padding: 10px 12px;
-    border-radius: form.$radius;
-    background: form.$field-background;
-    color: form.$text-muted;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 18px;
-
-    img {
-      flex-shrink: 0;
-      margin-top: 3px;
-    }
-  }
-
   &__button {
     display: inline-flex;
     gap: 8px;
@@ -248,10 +104,29 @@ $card-border: #e7e1ee;
   }
 }
 
-@media (max-width: 520px) {
-  .plans-dialog {
-    &__facts {
-      grid-template-columns: 1fr;
-    }
+.subscription-comparison {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  h2 {
+    margin: 0;
+    font-size: 19px;
+    color: form.$text;
+  }
+  .plans-dialog__body {
+    margin-top: 12px;
+  }
+}
+
+.plans-dialog__note {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  color: form.$text-muted;
+  font-size: 13px;
+  line-height: 1.55;
+  span {
+    font-size: 19px;
+    color: form.$primary;
   }
 }

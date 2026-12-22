@@ -12,10 +12,17 @@
     {{ descriptionKey() | translate }}
   </p>
 
-  <div class="checkout-dialog__body" aria-live="polite" [attr.aria-busy]="step() === 'loading' || processing()">
+  <div
+    class="checkout-dialog__body"
+    aria-live="polite"
+    [attr.aria-busy]="step() === 'loading' || processing()"
+  >
     @switch (step()) {
       @case ('loading') {
-        <app-loading-state labelKey="agencyManagement.subscription.checkout.loading" [compact]="true" />
+        <app-loading-state
+          labelKey="agencyManagement.subscription.checkout.loading"
+          [compact]="true"
+        />
       }
       @case ('success') {
         <app-alert
@@ -51,7 +58,7 @@
             tone="warning"
           />
         }
-        @if (step() === 'payment') {
+        @if (step() === 'payment' || !simulationAvailable()) {
           <section class="checkout-dialog__simulation" aria-labelledby="checkout-simulation-title">
             <h3 id="checkout-simulation-title" class="checkout-dialog__simulation-title">
               {{ 'agencyManagement.subscription.checkout.payment.title' | translate }}
@@ -108,7 +115,14 @@
           [attr.aria-disabled]="processing()"
           (click)="continueFromSummary()"
         >
-          {{ 'agencyManagement.subscription.checkout.actions.continue' | translate }}
+          {{
+            (processing()
+              ? 'agencyManagement.subscription.checkout.actions.paying'
+              : simulationAvailable()
+                ? 'agencyManagement.subscription.checkout.actions.continue'
+                : 'agencyManagement.subscription.checkout.actions.pay'
+            ) | translate
+          }}
         </button>
       }
       @case ('payment') {
@@ -130,12 +144,17 @@
           {{
             (processing()
               ? 'agencyManagement.subscription.checkout.actions.paying'
-              : 'agencyManagement.subscription.checkout.actions.pay') | translate
+              : 'agencyManagement.subscription.checkout.actions.pay'
+            ) | translate
           }}
         </button>
       }
       @case ('declined') {
-        <button type="button" class="checkout-dialog__button checkout-dialog__button--secondary" (click)="close()">
+        <button
+          type="button"
+          class="checkout-dialog__button checkout-dialog__button--secondary"
+          (click)="close()"
+        >
           {{ 'agencyManagement.subscription.checkout.actions.close' | translate }}
         </button>
         <button
@@ -158,7 +177,11 @@
         </button>
       }
       @case ('loading') {
-        <button type="button" class="checkout-dialog__button checkout-dialog__button--secondary" (click)="close()">
+        <button
+          type="button"
+          class="checkout-dialog__button checkout-dialog__button--secondary"
+          (click)="close()"
+        >
           {{ 'agencyManagement.subscription.checkout.actions.cancel' | translate }}
         </button>
       }
