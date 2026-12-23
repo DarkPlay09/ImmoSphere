@@ -6,6 +6,9 @@ import { map, startWith } from 'rxjs';
 import { PebBadgeComponent } from '../../../../shared/properties/components/peb-badge/peb-badge.component';
 import { BienDetailResponseDto } from '../../data-access/property-detail-response.model';
 import { PropertyCommercialStatusBadgeComponent } from '../../../../shared/properties/components/property-commercial-status-badge/property-commercial-status-badge.component';
+import { parsePebRating } from '../../../../shared/properties/models/peb-rating.model';
+import type { PropertyDetailSearchContext } from '../../../../shared/properties/models/property-search-api.model';
+import { matchesMinimum } from '../../../../shared/properties/utils/property-search-features';
 
 interface SummaryFact {
   readonly labelKey: string;
@@ -15,7 +18,18 @@ interface SummaryFact {
   readonly value?: string;
   readonly valueKey?: string;
   readonly valueParams?: Readonly<Record<string, string | number>>;
+  readonly highlighted?: boolean;
 }
+
+const FILTERABLE_EQUIPMENT = [
+  ['garage', 'propertyDetail.characteristics.equipment.garage', 'garage'],
+  ['parking', 'propertyDetail.characteristics.equipment.parking', 'parking'],
+  ['jardin', 'propertyDetail.characteristics.equipment.garden', 'outdoor', 'propertyDetail.characteristics.labels.gardenArea'],
+  ['terrasse', 'propertyDetail.characteristics.equipment.terrace', 'terrace', 'propertyDetail.summary.facts.terrace'],
+  ['balcon', 'propertyDetail.characteristics.equipment.balcony', 'balcony'],
+  ['ascenseur', 'propertyDetail.summary.facts.elevator', 'elevator'],
+  ['piscine', 'propertyDetail.characteristics.equipment.pool', 'pool'],
+] as const;
 
 const LOCALES_BY_LANGUAGE: Readonly<Record<string, string>> = {
   fr: 'fr-BE',
@@ -42,6 +56,7 @@ export class PropertySummaryComponent {
   );
 
   readonly property = input.required<BienDetailResponseDto>();
+  readonly searchContext = input<PropertyDetailSearchContext | null>(null);
 
   readonly formattedPrice = computed(() =>
     new Intl.NumberFormat(LOCALES_BY_LANGUAGE[this.language()] ?? 'fr-BE', {
@@ -72,7 +87,44 @@ export class PropertySummaryComponent {
     const peb = this.buildPebFact(property);
     const maximumFactsBeforePeb = peb ? 6 : 7;
 
-    return [...prioritizedFacts.slice(0, maximumFactsBeforePeb), ...(peb ? [peb] : [])];
+    const displayedFacts = [...prioritizedFacts.slice(0, maximumFactsBeforePeb), ...(peb ? [peb] : [])];
+    const context = this.searchContext();
+    if (context?.propertyId !== property.id) {
+      return displayedFacts;
+    }
+
+    const query = context.query;
+    const characteristics = property.caracteristiques;
+    const equipment = property.equipements;
+    const availableFacts = [...prioritizedFacts, ...(peb ? [peb] : [])];
+    const requestedEquipment = new Set<string>();
+    const additionalEquipment: SummaryFact[] = [];
+    for (const [filter, labelKey, icon, areaLabelKey] of FILTERABLE_EQUIPMENT) {
+      if (query[filter] !== true || !equipment[filter]) continue;
+
+      const existing = availableFacts.find((fact) => fact.labelKey === labelKey || fact.labelKey === areaLabelKey);
+      if (existing) {
+        requestedEquipment.add(existing.labelKey);
+      } else {
+        additionalEquipment.push({ labelKey, icon: `icons/property-detail/${icon}.svg` });
+      }
+    }
+    const areaMatches = matchesMinimum(characteristics.surfaceHabitable, query.surfaceMin);
+    const requestedPeb = parsePebRating(context.peb);
+    const matchesByLabel: Readonly<Record<string, boolean>> = {
+      'propertyDetail.summary.facts.livingArea': areaMatches,
+      'propertyDetail.summary.facts.usableArea': areaMatches,
+      'propertyDetail.summary.facts.bedrooms': matchesMinimum(characteristics.nombreChambres, query.nbChambresMin),
+      'propertyDetail.summary.facts.bathrooms': matchesMinimum(characteristics.nombreSallesDeBain, query.nbSdbMin),
+      'propertyDetail.summary.facts.peb': requestedPeb !== undefined && requestedPeb === parsePebRating(property.peb),
+    };
+
+    const matches = (fact: SummaryFact) => matchesByLabel[fact.labelKey] || requestedEquipment.has(fact.labelKey);
+    const highlighted = [...availableFacts.filter(matches), ...additionalEquipment];
+    return [
+      ...highlighted.map((fact) => ({ ...fact, highlighted: true })),
+      ...displayedFacts.filter((fact) => !matches(fact)),
+    ];
   });
 
   private formatFloor(floor: number, floorCount: number): string {
@@ -231,7 +283,7 @@ export class PropertySummaryComponent {
   }
 
   private booleanAdvantage(labelKey: string, icon: string, exists: boolean): SummaryFact | null {
-    return exists ? { labelKey, icon, valueKey: 'propertyDetail.values.yes' } : null;
+    return exists ? { labelKey, icon } : null;
   }
 
   private existingFacts(...facts: Array<SummaryFact | null>): SummaryFact[] {

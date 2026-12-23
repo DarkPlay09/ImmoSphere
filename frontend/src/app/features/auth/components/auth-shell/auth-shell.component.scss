@@ -20,6 +20,7 @@
 
   &__visual {
     position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -37,7 +38,11 @@
     background-position: center;
   }
 
-  &__brand { position: relative; z-index: 1; }
+  &__brand {
+    position: relative;
+    z-index: 1;
+    mix-blend-mode: screen;
+  }
   &__logo {
     display: block;
     max-width: 198px;
@@ -45,8 +50,8 @@
     width: auto;
     height: auto;
     object-fit: contain;
-    /* Le logo est réutilisé. Adapter le traitement si son PNG est déjà blanc. */
-    filter: brightness(0) invert(1);
+    /* Préserver le contraste entre les bâtiments et le fond du médaillon. */
+    filter: grayscale(1) invert(1) brightness(1.25);
   }
 
   &__pitch { position: relative; z-index: 1; margin-block: auto; max-width: 460px; }

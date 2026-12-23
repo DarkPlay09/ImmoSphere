@@ -72,7 +72,7 @@ function isPositive(value: number | null | undefined): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value > 0;
 }
 
-function matchesMinimum(
+export function matchesMinimum(
   value: number,
 
   minimum: number | null | undefined,

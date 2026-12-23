@@ -86,7 +86,7 @@
             [images]="currentState.property.images"
             [propertyId]="currentState.property.id"
           />
-          <app-property-summary [property]="currentState.property" />
+          <app-property-summary [property]="currentState.property" [searchContext]="searchContext()" />
           <div class="property-detail__details-layout">
             <div class="property-detail__main-column">
               <app-property-description

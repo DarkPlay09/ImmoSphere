@@ -17,6 +17,17 @@ describe('PropertiesSearchComponent', () => {
   let component: PropertiesSearchComponent;
   let fixture: ComponentFixture<PropertiesSearchComponent>;
 
+  it('transmet à la fiche les critères du résultat sélectionné', () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    component.appliedSearchQuery.set({ nbChambresMin: 3, garage: true });
+
+    component.onDetailsRequested(8);
+
+    expect(navigate).toHaveBeenCalledWith(['/properties', 8], {
+      state: { propertySearchContext: { propertyId: 8, query: { nbChambresMin: 3, garage: true }, peb: null } },
+    });
+  });
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PropertiesSearchComponent],

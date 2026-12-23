@@ -26,35 +26,38 @@
     </div>
   </div>
 
-  <dl class="summary__facts">
+  <ul class="summary__facts">
     @for (fact of facts(); track fact.labelKey) {
-      <div class="summary__fact" [class.summary__fact--peb]="fact.pebRating">
+      <li
+        class="summary__fact"
+        [class.summary__fact--peb]="fact.pebRating && !fact.highlighted && facts().length <= 7"
+        [class.summary__fact--highlighted]="fact.highlighted"
+        [class.summary__fact--equipment]="!fact.pebRating && !fact.valueKey && !fact.value"
+      >
         @if (fact.icon) {
           <img class="summary__fact-icon" [src]="fact.icon" alt="" />
         }
 
         @if (fact.pebRating; as rating) {
-          <dd class="summary__peb">
+          <span class="summary__peb">
             <app-peb-badge
               [rating]="rating"
               [prefix]="fact.pebPrefix ?? 'PEB'"
               size="large"
             />
-          </dd>
+          </span>
           @if (fact.valueKey) {
-            <dt>{{ fact.valueKey | translate: fact.valueParams }}</dt>
+            <span class="summary__fact-label">{{ fact.valueKey | translate: fact.valueParams }}</span>
           }
         } @else {
-          <dd>
-            @if (fact.valueKey) {
-              {{ fact.valueKey | translate: fact.valueParams }}
-            } @else {
-              {{ fact.value }}
-            }
-          </dd>
-          <dt>{{ fact.labelKey | translate }}</dt>
+          @if (fact.valueKey) {
+            <span class="summary__fact-value">{{ fact.valueKey | translate: fact.valueParams }}</span>
+          } @else if (fact.value) {
+            <span class="summary__fact-value">{{ fact.value }}</span>
+          }
+          <span class="summary__fact-label">{{ fact.labelKey | translate }}</span>
         }
-      </div>
+      </li>
     }
-  </dl>
+  </ul>
 </section>

@@ -28,7 +28,7 @@ import { PropertyGalleryComponent } from '../../components/property-gallery/prop
 import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { PropertyViewHistoryService } from '../../data-access/property-view-history.service';
 import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/confirm-dialog.component';
-import type { PropertySearchApiItem } from '../../../../shared/properties/models/property-search-api.model';
+import type { PropertyDetailSearchContext, PropertySearchApiItem } from '../../../../shared/properties/models/property-search-api.model';
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 import { isPropertyDetailUrl, propertyBreadcrumbLabel } from './property-detail-breadcrumb';
 
@@ -92,6 +92,7 @@ export class PropertyDetailComponent {
 
   protected readonly breadcrumb = signal(DEFAULT_BREADCRUMB);
   protected readonly breadcrumbLink = computed(() => this.router.parseUrl(this.breadcrumb().url));
+  protected readonly searchContext = signal<PropertyDetailSearchContext | null>(null);
 
   private readonly history = inject(PropertyViewHistoryService);
   private readonly viewedId = computed(() => {
@@ -110,7 +111,11 @@ export class PropertyDetailComponent {
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
       takeUntilDestroyed(),
     ).subscribe((event) => {
-      const state = this.location.getState() as { propertyOrigin?: string } | null;
+      const state = this.location.getState() as {
+        propertyOrigin?: string;
+        propertySearchContext?: PropertyDetailSearchContext;
+      } | null;
+      this.searchContext.set(state?.propertySearchContext ?? null);
       const stored = state?.propertyOrigin;
       const previous = this.router.lastSuccessfulNavigation()?.previousNavigation?.finalUrl;
       const source = typeof stored === 'string' && stored.startsWith('/') && !stored.startsWith('//')
