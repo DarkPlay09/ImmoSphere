@@ -281,7 +281,7 @@ builder.Services.AddSingleton(
 builder.Services.AddSingleton<IPasserelleDePaiement, PasserelleDePaiementSimulee>();
 builder.Services.AddScoped<IAnnoncesAgenceRepository, AnnoncesAgenceRepository>();
 builder.Services.AddScoped<IRendezVousAgenceRepository, RendezVousAgenceRepository>();
-builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<ILanguageRepository, UserRepository>();
 
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
 var advertisementConfiguration =
@@ -321,6 +321,8 @@ builder.Services.AddScoped<IBienService, BienService>();
 builder.Services.AddScoped<IBienPhotoService, BienPhotoService>();
 builder.Services.AddScoped<IBienMediaService, BienMediaService>();
 builder.Services.AddScoped<IRegisterService, RegisterService>();
+builder.Services.AddScoped<ILanguageService, LanguageService>();
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 builder.Services.AddScoped<BceVerificationService>();
 builder.Services.AddHttpClient<IBceRepository, BceRepository>(client =>
 {

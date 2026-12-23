@@ -1,5 +1,6 @@
 using System.Net.Mail;
 using System.Text.RegularExpressions;
+using ImmoSphere.Domain.Core;
 using ImmoSphere.Domain.Exceptions.Auth;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Domain.Services.Interfaces;
@@ -41,7 +42,8 @@ public class RegisterService : IRegisterService
         bool conditions,
         string? bceNumber = null,
         string? phoneNumber = null,
-        string? approvalNumber = null)
+        string? approvalNumber = null,
+        string? language = null)
     {
         // 1. Vérification des données
         _logger.LogInformation("Vérification des entrées");
@@ -61,7 +63,8 @@ public class RegisterService : IRegisterService
             email,
             password,
             accountType,
-            verifiedBce
+            verifiedBce,
+            SupportedLanguages.Normaliser(language)
         );
 
         if (isAgent)

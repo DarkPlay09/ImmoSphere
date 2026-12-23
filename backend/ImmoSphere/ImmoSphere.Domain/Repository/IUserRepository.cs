@@ -12,7 +12,8 @@ public interface IUserRepository
         string email,
         string password,
         string accountType,
-        string? bceNumber = null
+        string? bceNumber = null,
+        string language = "fr"
     );
 
     Task<bool> CheckPassFor(string login, string password);
@@ -23,10 +24,10 @@ public interface IUserRepository
 
     Task<(string Email, string? PhoneNumber, string? Role, bool IsVerified)?> GetAccountInfoAsync(string userId);
 
-    Task<(string? PhotoUrl, bool HasAgency)> GetUserNavigationContextAsync(
+    Task<(string? PhotoUrl, bool HasAgency, string Language)> GetUserNavigationContextAsync(
         string identityUserId,
         CancellationToken cancellationToken = default)
-        => Task.FromResult<(string?, bool)>((null, false));
+        => Task.FromResult<(string?, bool, string)>((null, false, "fr"));
 
     Task<(string? EnterpriseNumber, string? ApprovalNumber)> GetAgentProfessionalNumbersAsync(
         string identityUserId,

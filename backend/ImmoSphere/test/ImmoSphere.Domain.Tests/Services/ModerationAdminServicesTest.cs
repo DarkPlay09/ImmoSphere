@@ -299,7 +299,7 @@ public sealed class ModerationAdminServicesTest
     {
         public bool UserExists(string email) => true;
         public Task<string?> FindUnconfirmedUserIdAsync(string email) => Task.FromResult<string?>(null);
-        public Task<string> CreateUserAsync(string name, string givenName, string email, string password, string accountType, string? bceNumber = null) => Task.FromResult("id");
+        public Task<string> CreateUserAsync(string name, string givenName, string email, string password, string accountType, string? bceNumber = null, string language = "fr") => Task.FromResult("id");
         public Task<bool> CheckPassFor(string login, string password) => Task.FromResult(true);
         public Task<(string Prenom, string Nom)?> GetProfileNameAsync(string identityUserId, CancellationToken cancellationToken = default) => Task.FromResult<(string, string)?>(null);
         public Task<(string Email, string? PhoneNumber, string? Role, bool IsVerified)?> GetAccountInfoAsync(string userId) => Task.FromResult<(string, string?, string?, bool)?>(null);
