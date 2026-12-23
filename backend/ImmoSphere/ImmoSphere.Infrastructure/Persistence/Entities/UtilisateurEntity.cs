@@ -14,6 +14,7 @@ public class UtilisateurEntity
     public string? NotaryBceNumber { get; set; }
     public string? NumeroEntreprise { get; set; }
     public string? NumeroAgrement { get; set; }
+    public string LanguePreferee { get; set; } = "fr";
     public string? Telephone { get; set; }
     public string? PhotoProfil { get; set; }
     public DateTime? DateInscription { get; set; }
