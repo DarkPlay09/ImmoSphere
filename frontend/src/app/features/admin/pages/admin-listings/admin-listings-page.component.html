@@ -1,9 +1,53 @@
 <div class="admin-all-listings">
   <header class="admin-all-listings__header">
-    <h1>{{ 'admin.allListings.title' | translate }}</h1>
-    <p>{{ 'admin.allListings.subtitle' | translate }}</p>
+    <div class="admin-all-listings__header-text">
+      <h1>{{ 'admin.allListings.title' | translate }}</h1>
+      <p>{{ 'admin.allListings.subtitle' | translate }}</p>
+    </div>
+
+    <div
+      class="admin-all-listings__tabs"
+      role="tablist"
+      [attr.aria-label]="'admin.allListings.tabsLabel' | translate"
+    >
+      <button
+        type="button"
+        role="tab"
+        class="admin-all-listings__tab"
+        [class.admin-all-listings__tab--active]="activeTab() === 'all'"
+        [attr.aria-selected]="activeTab() === 'all'"
+        (click)="setActiveTab('all')"
+      >
+        <span>{{ 'admin.allListings.tabs.all' | translate }}</span>
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        class="admin-all-listings__tab"
+        [class.admin-all-listings__tab--active]="activeTab() === 'reported'"
+        [attr.aria-selected]="activeTab() === 'reported'"
+        (click)="setActiveTab('reported')"
+      >
+        <span>{{ 'admin.allListings.tabs.reported' | translate }}</span>
+        @if (reportedBadgeCount() > 0) {
+          <span
+            class="admin-all-listings__tab-badge"
+            [class.admin-all-listings__tab-badge--active]="activeTab() === 'reported'"
+          >
+            {{ reportedBadgeCount() }}
+          </span>
+        }
+      </button>
+    </div>
   </header>
 
+  @if (activeTab() === 'reported') {
+    <app-admin-reported-listings-page
+      [embedded]="true"
+      (countersChanged)="onReportedCountersChanged($event)"
+    />
+  } @else {
   <section class="admin-all-listings__console" [attr.aria-label]="'admin.allListings.filtersLabel' | translate">
     <div class="admin-all-listings__search-box">
       <img src="icons/admin/search.svg" alt="" width="15" height="15" aria-hidden="true" />
@@ -260,7 +304,11 @@
                   [attr.data-label]="'admin.allListings.columns.reports' | translate"
                 >
                   @if (item.nombreSignalements > 0) {
-                    <span class="admin-all-listings__count-pill admin-all-listings__count-pill--reported">
+                    <button
+                      type="button"
+                      class="admin-all-listings__count-pill admin-all-listings__count-pill--reported admin-all-listings__count-pill--action"
+                      (click)="openReportedDetail(item.bienId)"
+                    >
                       <img src="icons/admin/flag-danger.svg" alt="" width="9" height="10" aria-hidden="true" />
                       <span>
                         {{
@@ -270,7 +318,7 @@
                             | translate: { count: item.nombreSignalements }
                         }}
                       </span>
-                    </span>
+                    </button>
                   } @else {
                     <span class="admin-all-listings__count-pill">
                       {{ 'admin.allListings.noReports' | translate }}
@@ -316,7 +364,16 @@
       }
     }
   </section>
+  }
 </div>
+
+@if (inspectedBienId(); as bienId) {
+  <app-admin-listing-detail-dialog
+    [bienId]="bienId"
+    (closed)="closeReportedDetail()"
+    (removed)="onReportedListingRemoved($event)"
+  />
+}
 
 <app-confirm-dialog
   variant="danger"

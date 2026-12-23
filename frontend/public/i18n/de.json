@@ -4040,8 +4040,7 @@
       "proRequests": "Profi-Anfragen",
       "moderation": "Moderation",
       "users": "Benutzer",
-      "allListings": "Alle Inserate",
-      "reportedListings": "Gemeldete Inserate",
+      "listings": "Inserate",
       "reportedReviews": "Gemeldete Bewertungen",
       "platform": "Plattformverwaltung",
       "administrators": "Administratoren",
@@ -4675,8 +4674,13 @@
       }
     },
     "allListings": {
-      "title": "Alle Inserate",
-      "subtitle": "Durchsuchen und verwalten Sie alle Anzeigen der Plattform, auch ohne vorherige Meldung.",
+      "title": "Inserate",
+      "subtitle": "Durchsuchen Sie alle Inserate der Plattform und bearbeiten Sie Meldungen.",
+      "tabsLabel": "Inseratsansicht",
+      "tabs": {
+        "all": "Alle Inserate",
+        "reported": "Gemeldet"
+      },
       "filtersLabel": "Filter für alle Inserate",
       "searchLabel": "Inserat suchen",
       "searchPlaceholder": "Nach Titel, Referenz, Ort oder Agentur suchen...",
@@ -4717,7 +4721,7 @@
         "delete": "Löschen",
         "deleteAria": "Inserat „{{title}}“ löschen",
         "openAria": "Inserat „{{title}}“ öffnen",
-        "backToList": "Zurück zu allen Inseraten",
+        "backToList": "Zurück zu den Inseraten",
         "adminBarLabel": "Administratoraktionen für dieses Inserat"
       },
       "empty": {

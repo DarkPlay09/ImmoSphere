@@ -7,13 +7,15 @@ import { formatShortDate, reasonLabelKey } from '../../pages/admin-moderation-vi
 
 interface ReportTypeView {
   readonly route: string;
+  readonly queryParams?: Readonly<Record<string, string>>;
   readonly icon: { readonly src: string; readonly width: number; readonly height: number };
 }
 
 /** Page de modération et icône associées à chaque type de signalement. */
 const REPORT_TYPES: Readonly<Record<RecentReportType, ReportTypeView>> = {
   annonce: {
-    route: '/admin/reported-listings',
+    route: '/admin/listings',
+    queryParams: { tab: 'reported' },
     icon: { src: 'icons/admin/stat-reported-listings.svg', width: 11, height: 13 },
   },
   avis: {

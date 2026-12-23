@@ -9,7 +9,7 @@
       </h2>
       <p>{{ 'admin.dashboard.reports.description' | translate }}</p>
     </div>
-    <a class="dashboard-reports__see-all" routerLink="/admin/reported-listings">
+    <a class="dashboard-reports__see-all" routerLink="/admin/listings" [queryParams]="{ tab: 'reported' }">
       {{ 'admin.dashboard.reports.seeAll' | translate }}
       <img src="icons/admin/arrow-right.svg" alt="" width="11" height="11" aria-hidden="true" />
     </a>
@@ -44,7 +44,7 @@
               <span>{{ 'admin.moderation.priority.' + report.priorite | translate }}</span>
             </p>
           </div>
-          <a class="dashboard-reports__examine" [routerLink]="view(report).route">
+          <a class="dashboard-reports__examine" [routerLink]="view(report).route" [queryParams]="view(report).queryParams">
             {{ 'admin.proRequests.actions.examine' | translate }}
             <span class="dashboard-reports__sr-only">{{ report.titre }}</span>
           </a>

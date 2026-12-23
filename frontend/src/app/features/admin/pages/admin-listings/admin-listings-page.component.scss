@@ -17,6 +17,14 @@ $danger-bg: #fef2f2;
 
   &__header {
     display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  &__header-text {
+    display: flex;
     flex-direction: column;
     gap: 4px;
 
@@ -36,6 +44,63 @@ $danger-bg: #fef2f2;
       color: $text-muted;
       font-size: 14px;
       line-height: 20px;
+    }
+  }
+
+  &__tabs {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: 10px;
+    background: $primary-soft;
+    border: 1px solid $border;
+  }
+
+  &__tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: $text-muted;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    cursor: pointer;
+
+    &--active {
+      background: $surface;
+      color: $primary;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 1px;
+    }
+  }
+
+  &__tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 9999px;
+    background: $danger-bg;
+    color: $danger;
+    font-size: 11px;
+    font-weight: 700;
+
+    &--active {
+      background: $danger;
+      color: #ffffff;
     }
   }
 
@@ -349,6 +414,22 @@ $danger-bg: #fef2f2;
     &--reported {
       background: $danger-bg;
       color: $danger;
+    }
+
+    &--action {
+      border: 1px solid transparent;
+      font-family: inherit;
+      cursor: pointer;
+
+      &:hover {
+        border-color: #f5c2c7;
+        background: #fee2e2;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $primary;
+        outline-offset: 2px;
+      }
     }
   }
 

@@ -15,6 +15,7 @@ export interface DashboardMetricCard {
   readonly labelKey: string;
   readonly linkLabelKey: string;
   readonly route: string;
+  readonly queryParams?: Readonly<Record<string, string>>;
   readonly icon: DashboardIcon;
   readonly tone: DashboardTone;
 }
@@ -25,6 +26,7 @@ export interface DashboardPriorityAction {
   readonly titleKey: string;
   readonly countKey: string;
   readonly route: string;
+  readonly queryParams?: Readonly<Record<string, string>>;
   readonly icon: DashboardIcon;
   readonly tone: DashboardTone;
 }
@@ -70,7 +72,8 @@ export const DASHBOARD_METRICS: readonly DashboardMetricCard[] = [
     counter: 'annoncesSignalees',
     labelKey: 'admin.dashboard.metrics.reportedListings',
     linkLabelKey: 'admin.dashboard.links.reportedListings',
-    route: '/admin/reported-listings',
+    route: '/admin/listings',
+    queryParams: { tab: 'reported' },
     icon: ICONS.reportedListings,
     tone: 'danger',
   },
@@ -92,6 +95,7 @@ export const DASHBOARD_PRIORITY_ACTIONS: readonly DashboardPriorityAction[] = DA
   titleKey: `admin.dashboard.priority.${metric.counter}.title`,
   countKey: `admin.dashboard.priority.${metric.counter}.count`,
   route: metric.route,
+  queryParams: metric.queryParams,
   icon: metric.icon,
   tone: metric.tone,
 }));

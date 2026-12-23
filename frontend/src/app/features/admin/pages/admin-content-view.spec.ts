@@ -80,7 +80,8 @@ describe('admin-content-view helpers', () => {
     const links = sections.flatMap((s) => s.links);
     expect(links.find((l) => l.id === 'pro-requests')?.count).toBe(3);
     expect(links.find((l) => l.id === 'users')?.count).toBeNull();
-    expect(links.find((l) => l.id === 'reported-listings')?.count).toBe(2);
+    expect(links.find((l) => l.id === 'listings')?.count).toBe(2);
+    expect(links.find((l) => l.id === 'reported-listings')).toBeUndefined();
     expect(links.find((l) => l.id === 'reported-reviews')?.count).toBe(1);
   });
 });

@@ -7,7 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {
   Observable,
@@ -27,6 +27,8 @@ import { EmptyStateComponent } from '../../../../shared/ui/empty-state/empty-sta
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
 import { PaginationComponent } from '../../../../shared/ui/pagination/pagination.component';
 import type { PaginationState } from '../../../../shared/ui/pagination/pagination.model';
+import { AdminListingDetailDialogComponent } from '../../components/admin-listing-detail-dialog/admin-listing-detail-dialog.component';
+import { AdminCountersStore } from '../../data-access/admin-counters.store';
 import { AdminListingsApiService } from '../../data-access/admin-listings-api.service';
 import type {
   AdminListingReportFilter,
@@ -35,6 +37,8 @@ import type {
   AdminListingsFilters,
   AdminListingsPage,
 } from '../../models/admin-listings.model';
+import type { ReportedListingsCounters } from '../../models/admin-moderation.model';
+import { AdminReportedListingsPageComponent } from '../admin-reported-listings/admin-reported-listings-page.component';
 import { formatDateTime, formatLocation, moderationErrorKey } from '../admin-moderation-view';
 import {
   ADMIN_ALL_LISTINGS_DEBOUNCE_MS,
@@ -48,6 +52,7 @@ import {
 } from './admin-listings-view';
 
 type LoadResult = { page: AdminListingsPage } | { errorKey: string };
+export type AdminListingsTab = 'all' | 'reported';
 
 interface Notice {
   readonly key: string;
@@ -70,6 +75,8 @@ interface Notice {
     EmptyStateComponent,
     LoadingStateComponent,
     PaginationComponent,
+    AdminListingDetailDialogComponent,
+    AdminReportedListingsPageComponent,
   ],
   templateUrl: './admin-listings-page.component.html',
   styleUrl: './admin-listings-page.component.scss',
@@ -77,6 +84,8 @@ interface Notice {
 })
 export class AdminListingsPageComponent {
   private readonly api = inject(AdminListingsApiService);
+  private readonly countersStore = inject(AdminCountersStore, { optional: true });
+  private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly translate = inject(TranslateService);
   private readonly destroyRef = inject(DestroyRef);
@@ -84,6 +93,9 @@ export class AdminListingsPageComponent {
   readonly states = ADMIN_LISTING_STATES;
   readonly reportFilters = ADMIN_LISTING_REPORT_FILTERS;
 
+  readonly activeTab = signal<AdminListingsTab>('all');
+  readonly reportedPendingCount = signal<number | null>(null);
+  readonly inspectedBienId = signal<number | null>(null);
   readonly queryText = signal('');
   readonly filters = signal<AdminListingsFilters>(defaultAdminListingsFilters());
   readonly loading = signal(true);
@@ -110,6 +122,9 @@ export class AdminListingsPageComponent {
 
   readonly listings = computed(() => this.pageData().items);
   readonly agencies = computed(() => this.pageData().agences);
+  readonly reportedBadgeCount = computed(
+    () => this.reportedPendingCount() ?? this.countersStore?.counters()?.annoncesSignalees ?? 0,
+  );
   readonly hasActiveFilters = computed(() => hasActiveListingFilters(this.filters()));
   readonly deleteDialogParams = computed(() => {
     const target = this.listingToDelete();
@@ -127,6 +142,11 @@ export class AdminListingsPageComponent {
   }));
 
   constructor() {
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((params) => {
+      const tab = params.get('tab') === 'reported' ? 'reported' : 'all';
+      this.activeTab.set(tab);
+    });
+
     this.typedQueries
       .pipe(
         debounceTime(ADMIN_ALL_LISTINGS_DEBOUNCE_MS),
@@ -147,6 +167,42 @@ export class AdminListingsPageComponent {
         takeUntilDestroyed(),
       )
       .subscribe((result) => this.applyResult(result));
+  }
+
+  setActiveTab(tab: AdminListingsTab): void {
+    if (this.activeTab() === tab) {
+      return;
+    }
+    this.activeTab.set(tab);
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { tab: tab === 'reported' ? 'reported' : null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+  }
+
+  onReportedCountersChanged(counters: ReportedListingsCounters): void {
+    this.reportedPendingCount.set(counters.aExaminer);
+  }
+
+  openReportedDetail(bienId: number): void {
+    this.announcement.set(null);
+    this.inspectedBienId.set(bienId);
+  }
+
+  closeReportedDetail(): void {
+    this.inspectedBienId.set(null);
+  }
+
+  onReportedListingRemoved(event: { readonly title: string }): void {
+    this.inspectedBienId.set(null);
+    this.announcement.set({
+      key: 'admin.reportedListings.notices.removed',
+      params: { title: event.title },
+    });
+    this.countersStore?.refresh();
+    this.retry();
   }
 
   onSearchInput(event: Event): void {
@@ -229,6 +285,7 @@ export class AdminListingsPageComponent {
             key: 'admin.allListings.notices.deleted',
             params: { title: target.titre || target.reference },
           });
+          this.countersStore?.refresh();
           this.retry();
         },
         error: (error: unknown) => {

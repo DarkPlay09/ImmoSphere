@@ -10,7 +10,7 @@ export const ADMIN_ROOT = '/admin';
 const BADGE_COUNTERS: Readonly<Record<string, keyof AdminCounters>> = {
   'pro-requests': 'demandesPro',
   users: 'utilisateursSignales',
-  'reported-listings': 'annoncesSignalees',
+  listings: 'annoncesSignalees',
   'reported-reviews': 'avisSignales',
 };
 
@@ -73,16 +73,10 @@ export const ADMIN_NAVIGATION_SECTIONS: readonly ManagementSidebarSection[] = [
         iconSrc: `${ICONS}/nav-users.svg`,
       },
       {
-        id: 'all-listings',
-        labelKey: 'admin.navigation.allListings',
+        id: 'listings',
+        labelKey: 'admin.navigation.listings',
         route: `${ADMIN_ROOT}/listings`,
         iconSrc: `${ICONS}/building.svg`,
-      },
-      {
-        id: 'reported-listings',
-        labelKey: 'admin.navigation.reportedListings',
-        route: `${ADMIN_ROOT}/reported-listings`,
-        iconSrc: `${ICONS}/nav-reported-listings.svg`,
         badgeTone: 'danger',
       },
       {

@@ -4040,8 +4040,7 @@
       "proRequests": "Pro requests",
       "moderation": "Moderation",
       "users": "Users",
-      "allListings": "All listings",
-      "reportedListings": "Reported listings",
+      "listings": "Listings",
       "reportedReviews": "Reported reviews",
       "platform": "Platform management",
       "administrators": "Administrators",
@@ -4675,8 +4674,13 @@
       }
     },
     "allListings": {
-      "title": "All listings",
-      "subtitle": "Search and manage all platform listings, even without any prior report.",
+      "title": "Listings",
+      "subtitle": "Browse all platform listings and handle reported listings.",
+      "tabsLabel": "Listings view",
+      "tabs": {
+        "all": "All listings",
+        "reported": "Reported"
+      },
       "filtersLabel": "All listings filters",
       "searchLabel": "Search a listing",
       "searchPlaceholder": "Search by title, reference, city or agency...",
@@ -4717,7 +4721,7 @@
         "delete": "Delete",
         "deleteAria": "Delete listing “{{title}}”",
         "openAria": "Open listing “{{title}}”",
-        "backToList": "Back to all listings",
+        "backToList": "Back to listings",
         "adminBarLabel": "Administrator actions for this listing"
       },
       "empty": {
