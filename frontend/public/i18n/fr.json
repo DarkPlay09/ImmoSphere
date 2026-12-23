@@ -1,4 +1,12 @@
 {
+  "notFound": {
+    "code": "Erreur 404",
+    "title": "Cette page est introuvable",
+    "description": "L’adresse a peut-être changé ou le lien est incorrect.",
+    "home": "Retour à l’accueil",
+    "properties": "Voir les biens",
+    "back": "Revenir à la page précédente"
+  },
   "agencyRequest": {
     "title": "Demander la création d’une agence",
     "intro": "Tous les champs sont obligatoires. L’accusé de réception sera envoyé à",

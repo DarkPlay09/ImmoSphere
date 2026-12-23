@@ -491,4 +491,18 @@ export const routes: Routes = [
 
     children: NOTARY_MANAGEMENT_CHILD_ROUTES,
   },
+  {
+    path: '',
+    component: MainLayoutComponent,
+    children: [
+      {
+        path: '**',
+        title: 'ImmoSphere — 404',
+        loadComponent: () =>
+          import('./features/errors/not-found-page/not-found-page.component').then(
+            (m) => m.NotFoundPageComponent,
+          ),
+      },
+    ],
+  },
 ];

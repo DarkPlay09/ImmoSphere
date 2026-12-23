@@ -1,4 +1,12 @@
 {
+  "notFound": {
+    "code": "Fehler 404",
+    "title": "Diese Seite wurde nicht gefunden",
+    "description": "Die Adresse hat sich möglicherweise geändert oder der Link ist falsch.",
+    "home": "Zur Startseite",
+    "properties": "Immobilien ansehen",
+    "back": "Zur vorherigen Seite"
+  },
   "agencyRequest": {
     "title": "Gründung einer Agentur beantragen",
     "intro": "Alle Felder sind Pflichtfelder. Die Bestätigung geht an",
