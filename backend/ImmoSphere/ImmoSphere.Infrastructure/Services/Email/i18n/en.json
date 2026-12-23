@@ -1,0 +1,121 @@
+{
+  "Signature": "The ImmoSphere team",
+  "Greeting": "Hello {firstName},",
+  "VisitGreeting": "Hello,",
+  "VisitLabel": "Appointment no. {id}",
+  "VisitFooter": "Check the status of your visit under “My appointments”.",
+  "Property": "Property",
+  "Reason": "Reason",
+  "ProposalCancelled": "The pending rescheduling request has also been cancelled.",
+  "DatePattern": "dddd, d MMMM yyyy 'at' HH:mm",
+  "Templates": {
+    "Registration": {
+      "Subject": "Confirm your ImmoSphere account",
+      "Body": "<h2>Welcome to ImmoSphere!</h2><p>Thank you for signing up. Enter this code within 10 minutes to confirm your account.</p>{code}<p>If you didn’t sign up, you can ignore this email.</p>"
+    },
+    "PasswordReset": {
+      "Subject": "Reset your ImmoSphere password",
+      "Body": "<h2>Password reset</h2><p>Enter this code within 10 minutes to choose a new password.</p>{code}<p>If you didn’t request a password reset, you can ignore this email.</p>"
+    },
+    "EmailChange": {
+      "Subject": "Confirm your new ImmoSphere email address",
+      "Body": "<h2>Confirm your new email address</h2><p>Enter this six-digit code in your ImmoSphere profile. It is valid for 10 minutes.</p>{code}<p>If you didn’t request this change, you can ignore this email.</p>"
+    },
+    "AgencyRequest": {
+      "Subject": "ImmoSphere – Agency creation request",
+      "Body": "<p>We received your request no. {reference}.</p><p>Our team will review it.</p>"
+    },
+    "AdminGranted": {
+      "Subject": "You’re now an ImmoSphere administrator",
+      "Body": "{greeting}<p>You’ve been granted administrator rights. You can now access the administration area from your account.</p><p>If you think this is a mistake, contact another administrator.</p>"
+    },
+    "AdminRemoved": {
+      "Subject": "Your ImmoSphere administrator rights have been removed",
+      "Body": "{greeting}<p>Your administrator rights have been removed. Your user account remains active.</p><p>If you think this is a mistake, contact the administration team.</p>"
+    },
+    "AgencyJoined": {
+      "Subject": "You’ve joined an agency on ImmoSphere",
+      "Body": "{greeting}<p>You’re now part of the team at <strong>{name}</strong>. You can manage your listings on behalf of the agency.</p><p>If you think this is a mistake, contact the agency.</p>"
+    },
+    "AgencyLeft": {
+      "Subject": "You’ve been removed from an agency on ImmoSphere",
+      "Body": "{greeting}<p>You’ve been removed from the team at <strong>{name}</strong>. Your professional account remains active.</p><p>If you think this is a mistake, contact the agency.</p>"
+    },
+    "AgencyManager": {
+      "Subject": "You’re now an agency manager on ImmoSphere",
+      "Body": "{greeting}<p>You’re now a manager at <strong>{name}</strong>. In the management area, you can manage the agency’s profile, team, listings, appointments, reviews and subscription.</p><p>If you think this is a mistake, contact the agency.</p>"
+    },
+    "AgencyApproved": {
+      "Subject": "Agency creation request approved — ImmoSphere",
+      "Body": "{greeting}<p>The administration team approved your request to create the agency <strong>{name}</strong>.</p>"
+    },
+    "AgencyRejected": {
+      "Subject": "Agency creation request declined — ImmoSphere",
+      "Body": "{greeting}<p>The administration team declined your request to create the agency <strong>{name}</strong>.</p>{reason}"
+    },
+    "NotaryApproved": {
+      "Subject": "Notary account verification approved — ImmoSphere",
+      "Body": "{greeting}<p>The administration team approved your request to verify your notary account.</p>"
+    },
+    "NotaryRejected": {
+      "Subject": "Notary account verification declined — ImmoSphere",
+      "Body": "{greeting}<p>The administration team declined your request to verify your notary account.</p>{reason}"
+    },
+    "Warning": {
+      "Subject": "Moderation warning — ImmoSphere",
+      "Body": "{greeting}<p>The moderation team has issued a warning about your account.</p><blockquote>{message}</blockquote><p>Your account remains active. Please follow the terms of use.</p>"
+    },
+    "TemporarySuspension": {
+      "Subject": "Your ImmoSphere account has been temporarily suspended",
+      "Body": "{greeting}<p>Your account is suspended until <strong>{until}</strong>.</p>{reason}<p>During this time, you can’t access your account or ImmoSphere services.</p>"
+    },
+    "PermanentSuspension": {
+      "Subject": "Your ImmoSphere account has been permanently suspended",
+      "Body": "{greeting}<p>Your account has been permanently suspended. You can no longer access your account or ImmoSphere services.</p>{reason}"
+    },
+    "AccountRestored": {
+      "Subject": "Your ImmoSphere account has been reactivated",
+      "Body": "{greeting}<p>The administration team has reactivated your account. All your information has been kept and you can sign in again.</p>"
+    },
+    "ListingRemoved": {
+      "Subject": "Listing removed by the moderation team — ImmoSphere",
+      "Body": "{greeting}<p>The moderation team removed your listing <strong>{name}</strong>.</p>{reason}<p>It no longer appears in searches and its public link no longer works.</p>"
+    },
+    "ReviewRemoved": {
+      "Subject": "Review removed by the moderation team — ImmoSphere",
+      "Body": "{greeting}<p>The moderation team removed your review of <strong>{name}</strong>.</p>{reason}<p>Please follow our terms of use when posting reviews.</p>"
+    },
+    "VisitProposed": {
+      "Subject": "New appointment proposal",
+      "Body": "<p>The other participant has proposed rescheduling your visit.</p><p>Current time: {start} ({duration} min).</p><p>Proposed time: {proposed} ({proposedDuration} min).</p><p>Accept or decline the proposal in your account before {expires}. Your original visit remains confirmed until you accept.</p>"
+    },
+    "VisitAccepted": {
+      "Subject": "Appointment change accepted",
+      "Body": "<p>Your proposal was accepted. The original slot on {start} has been released.</p><p>New confirmed time: {proposed} ({proposedDuration} min).</p>"
+    },
+    "VisitDeclined": {
+      "Subject": "Appointment change declined",
+      "Body": "<p>Your proposal was declined. Your visit remains confirmed for {start} ({duration} min).</p><p>You can propose another time if the conditions allow it, or cancel your visit.</p>"
+    },
+    "VisitExpired": {
+      "Subject": "Appointment change proposal expired",
+      "Body": "<p>Your proposal expired without a response. The proposed slot has been released.</p><p>Your visit remains confirmed for {start} ({duration} min).</p>"
+    },
+    "VisitCancelled": {
+      "Subject": "Appointment cancelled",
+      "Body": "<p>The other participant cancelled your visit on {start}. You no longer need to attend.</p>{reason}{cancelled}"
+    },
+    "PropertySold": {
+      "Subject": "Appointment cancelled — property sold",
+      "Body": "<p>Your visit on {start} has been cancelled because the property was sold. You no longer need to attend.</p>"
+    },
+    "PropertyRented": {
+      "Subject": "Appointment cancelled — property rented",
+      "Body": "<p>Your visit on {start} has been cancelled because the property was rented out. You no longer need to attend.</p>"
+    },
+    "SlotReleased": {
+      "Subject": "Appointment change proposal expired",
+      "Body": "<p>Your proposal to reschedule has expired. The new slot is no longer reserved.</p>"
+    }
+  }
+}

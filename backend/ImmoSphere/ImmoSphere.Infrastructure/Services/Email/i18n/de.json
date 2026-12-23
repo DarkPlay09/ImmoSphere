@@ -1,0 +1,121 @@
+{
+  "Signature": "Ihr ImmoSphere-Team",
+  "Greeting": "Hallo {firstName},",
+  "VisitGreeting": "Guten Tag,",
+  "VisitLabel": "Termin Nr. {id}",
+  "VisitFooter": "Unter „Meine Termine“ sehen Sie den aktuellen Stand Ihrer Besichtigung.",
+  "Property": "Immobilie",
+  "Reason": "Grund",
+  "ProposalCancelled": "Der offene Änderungsvorschlag wurde ebenfalls zurückgezogen.",
+  "DatePattern": "dddd, d. MMMM yyyy 'um' HH:mm",
+  "Templates": {
+    "Registration": {
+      "Subject": "Bestätigen Sie Ihr ImmoSphere-Konto",
+      "Body": "<h2>Willkommen bei ImmoSphere!</h2><p>Vielen Dank für Ihre Registrierung. Geben Sie diesen Code innerhalb von 10 Minuten ein, um Ihr Konto zu bestätigen.</p>{code}<p>Falls Sie sich nicht registriert haben, ignorieren Sie diese E-Mail.</p>"
+    },
+    "PasswordReset": {
+      "Subject": "Setzen Sie Ihr ImmoSphere-Passwort zurück",
+      "Body": "<h2>Passwort zurücksetzen</h2><p>Geben Sie diesen Code innerhalb von 10 Minuten ein, um ein neues Passwort festzulegen.</p>{code}<p>Falls Sie dies nicht angefordert haben, ignorieren Sie diese E-Mail.</p>"
+    },
+    "EmailChange": {
+      "Subject": "Bestätigen Sie Ihre neue E-Mail-Adresse für ImmoSphere",
+      "Body": "<h2>Neue E-Mail-Adresse bestätigen</h2><p>Geben Sie diesen sechsstelligen Code in Ihrem ImmoSphere-Profil ein. Er ist 10 Minuten gültig.</p>{code}<p>Falls Sie diese Änderung nicht angefordert haben, ignorieren Sie diese E-Mail.</p>"
+    },
+    "AgencyRequest": {
+      "Subject": "ImmoSphere – Antrag auf Einrichtung einer Agentur",
+      "Body": "<p>Wir haben Ihren Antrag Nr. {reference} erhalten.</p><p>Die Prüfung durch unser Team steht noch aus.</p>"
+    },
+    "AdminGranted": {
+      "Subject": "Sie sind jetzt Administrator bei ImmoSphere",
+      "Body": "{greeting}<p>Sie haben Administratorrechte erhalten. Über Ihr Konto gelangen Sie jetzt zum Verwaltungsbereich.</p><p>Bei einem Irrtum wenden Sie sich bitte an einen anderen Administrator.</p>"
+    },
+    "AdminRemoved": {
+      "Subject": "Ihre Administratorrechte bei ImmoSphere wurden entzogen",
+      "Body": "{greeting}<p>Ihre Administratorrechte wurden entzogen. Ihr Benutzerkonto bleibt aktiv.</p><p>Bei einem Irrtum wenden Sie sich bitte an das Verwaltungsteam.</p>"
+    },
+    "AgencyJoined": {
+      "Subject": "Sie sind einer Agentur auf ImmoSphere beigetreten",
+      "Body": "{greeting}<p>Sie gehören jetzt zum Team von <strong>{name}</strong>. Sie können Ihre Anzeigen im Namen der Agentur verwalten.</p><p>Bei einem Irrtum wenden Sie sich bitte an die Agentur.</p>"
+    },
+    "AgencyLeft": {
+      "Subject": "Sie gehören einer Agentur auf ImmoSphere nicht mehr an",
+      "Body": "{greeting}<p>Sie wurden aus dem Team von <strong>{name}</strong> entfernt. Ihr Geschäftskonto bleibt aktiv.</p><p>Bei einem Irrtum wenden Sie sich bitte an die Agentur.</p>"
+    },
+    "AgencyManager": {
+      "Subject": "Sie verwalten jetzt eine Agentur auf ImmoSphere",
+      "Body": "{greeting}<p>Sie sind jetzt für die Verwaltung von <strong>{name}</strong> zuständig. Im Verwaltungsbereich können Sie das Agenturprofil, das Team, die Anzeigen, Termine, Bewertungen und das Abonnement verwalten.</p><p>Bei einem Irrtum wenden Sie sich bitte an die Agentur.</p>"
+    },
+    "AgencyApproved": {
+      "Subject": "Antrag auf Einrichtung einer Agentur genehmigt — ImmoSphere",
+      "Body": "{greeting}<p>Das Verwaltungsteam hat Ihren Antrag auf Einrichtung der Agentur <strong>{name}</strong> genehmigt.</p>"
+    },
+    "AgencyRejected": {
+      "Subject": "Antrag auf Einrichtung einer Agentur abgelehnt — ImmoSphere",
+      "Body": "{greeting}<p>Das Verwaltungsteam hat Ihren Antrag auf Einrichtung der Agentur <strong>{name}</strong> abgelehnt.</p>{reason}"
+    },
+    "NotaryApproved": {
+      "Subject": "Überprüfung Ihres Notarkontos genehmigt — ImmoSphere",
+      "Body": "{greeting}<p>Das Verwaltungsteam hat Ihren Antrag auf Verifizierung Ihres Notarkontos genehmigt.</p>"
+    },
+    "NotaryRejected": {
+      "Subject": "Überprüfung Ihres Notarkontos abgelehnt — ImmoSphere",
+      "Body": "{greeting}<p>Das Verwaltungsteam hat Ihren Antrag auf Verifizierung Ihres Notarkontos abgelehnt.</p>{reason}"
+    },
+    "Warning": {
+      "Subject": "Verwarnung durch das Moderationsteam — ImmoSphere",
+      "Body": "{greeting}<p>Das Moderationsteam hat eine Verwarnung für Ihr Konto ausgesprochen.</p><blockquote>{message}</blockquote><p>Ihr Konto bleibt aktiv. Bitte beachten Sie die Nutzungsbedingungen.</p>"
+    },
+    "TemporarySuspension": {
+      "Subject": "Vorübergehende Sperrung Ihres ImmoSphere-Kontos",
+      "Body": "{greeting}<p>Ihr Konto ist bis zum <strong>{until}</strong> gesperrt.</p>{reason}<p>Bis dahin haben Sie keinen Zugriff auf Ihr Konto oder die Dienste von ImmoSphere.</p>"
+    },
+    "PermanentSuspension": {
+      "Subject": "Ihr ImmoSphere-Konto wurde dauerhaft gesperrt",
+      "Body": "{greeting}<p>Ihr Konto wurde dauerhaft gesperrt. Sie haben keinen Zugriff mehr auf Ihr Konto oder die Dienste von ImmoSphere.</p>{reason}"
+    },
+    "AccountRestored": {
+      "Subject": "Ihr ImmoSphere-Konto wurde reaktiviert",
+      "Body": "{greeting}<p>Das Verwaltungsteam hat Ihr Konto reaktiviert. Alle Ihre Daten wurden beibehalten und Sie können sich wieder anmelden.</p>"
+    },
+    "ListingRemoved": {
+      "Subject": "Anzeige vom Moderationsteam entfernt — ImmoSphere",
+      "Body": "{greeting}<p>Das Moderationsteam hat Ihre Anzeige <strong>{name}</strong> entfernt.</p>{reason}<p>Die Anzeige ist weder über die Suche noch über den öffentlichen Link erreichbar.</p>"
+    },
+    "ReviewRemoved": {
+      "Subject": "Bewertung vom Moderationsteam entfernt — ImmoSphere",
+      "Body": "{greeting}<p>Das Moderationsteam hat Ihre Bewertung zu <strong>{name}</strong> entfernt.</p>{reason}<p>Bitte beachten Sie beim Veröffentlichen unsere Nutzungsbedingungen.</p>"
+    },
+    "VisitProposed": {
+      "Subject": "Neuer Terminvorschlag",
+      "Body": "<p>Die andere Person möchte die Besichtigung verschieben.</p><p>Aktueller Termin: {start} ({duration} Min.).</p><p>Vorschlag: {proposed} ({proposedDuration} Min.).</p><p>Sie können den Vorschlag bis {expires} in Ihrem Konto annehmen oder ablehnen. Bis zur Annahme bleibt der ursprüngliche Termin bestätigt.</p>"
+    },
+    "VisitAccepted": {
+      "Subject": "Terminänderung angenommen",
+      "Body": "<p>Ihr Vorschlag wurde angenommen. Der ursprüngliche Termin wurde freigegeben ({start}).</p><p>Neuer bestätigter Termin: {proposed} ({proposedDuration} Min.).</p>"
+    },
+    "VisitDeclined": {
+      "Subject": "Terminänderung abgelehnt",
+      "Body": "<p>Ihr Vorschlag wurde abgelehnt. Ihr ursprünglicher Termin bleibt bestätigt: {start} ({duration} Min.).</p><p>Wenn die Bedingungen es zulassen, können Sie einen anderen Termin vorschlagen oder die Besichtigung absagen.</p>"
+    },
+    "VisitExpired": {
+      "Subject": "Änderungsvorschlag abgelaufen",
+      "Body": "<p>Ihr Vorschlag ist ohne Antwort abgelaufen. Der vorgeschlagene Termin wurde freigegeben.</p><p>Ihr ursprünglicher Termin bleibt bestätigt: {start} ({duration} Min.).</p>"
+    },
+    "VisitCancelled": {
+      "Subject": "Termin abgesagt",
+      "Body": "<p>Die andere Person hat Ihre Besichtigung abgesagt ({start}). Sie brauchen nicht mehr zu diesem Termin zu erscheinen.</p>{reason}{cancelled}"
+    },
+    "PropertySold": {
+      "Subject": "Termin abgesagt — Immobilie verkauft",
+      "Body": "<p>Die Immobilie wurde verkauft. Ihre Besichtigung wurde abgesagt ({start}). Sie brauchen nicht mehr zu kommen.</p>"
+    },
+    "PropertyRented": {
+      "Subject": "Termin abgesagt — Immobilie vermietet",
+      "Body": "<p>Die Immobilie wurde vermietet. Ihre Besichtigung wurde abgesagt ({start}). Sie brauchen nicht mehr zu kommen.</p>"
+    },
+    "SlotReleased": {
+      "Subject": "Änderungsvorschlag abgelaufen",
+      "Body": "<p>Ihr Änderungsvorschlag ist abgelaufen. Der neue Termin ist nicht mehr reserviert.</p>"
+    }
+  }
+}
