@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from "@angular/router";
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { LanguageService } from '../../core/i18n/language.service';
 import { LANGUAGES } from '../../core/i18n/languages.data';
 import type { LanguageCode } from '../../core/i18n/language.model';
 import { LanguagePickerComponent } from '../language-picker/language-picker.component';
@@ -27,6 +28,7 @@ interface FooterGroup {
 })
 export class FooterComponent {
   private readonly translate = inject(TranslateService);
+  private readonly languageService = inject(LanguageService);
 
   readonly languages = LANGUAGES;
   // Suit la langue du site, y compris quand elle change depuis la navbar.
@@ -76,7 +78,7 @@ export class FooterComponent {
 
   // Les boutons sur ordinateur changent la langue via le service de traduction commun.
   changeLanguage(code: LanguageCode): void {
-    this.translate.use(code).subscribe({
+    this.languageService.change(code).subscribe({
       error: (error: unknown) => {
         console.error('Impossible de changer la langue', error);
       },

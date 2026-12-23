@@ -3464,7 +3464,7 @@
         "subtitle": "Coordonnées professionnelles et contact direct",
         "verified": "Vérifiée",
         "emailHint": "Cette adresse reçoit vos alertes de rendez-vous. Elle ne peut pas être modifiée ici.",
-        "languageHint": "Appliquée à l’affichage du site dans ce navigateur."
+        "languageHint": "Cette langue sera enregistrée dans votre compte et utilisée sur tous vos appareils."
       },
       "fields": {
         "givenName": "Prénom",

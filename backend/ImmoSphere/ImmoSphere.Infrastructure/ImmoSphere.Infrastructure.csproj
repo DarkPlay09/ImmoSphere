@@ -20,6 +20,7 @@
 
     <ItemGroup>
         <EmbeddedResource Include="Connectivity/communes-belges.json" LogicalName="communes-belges.json" />
+        <EmbeddedResource Include="Services/Email/i18n/*.json" LogicalName="ImmoSphere.Email.%(Filename).json" />
         <EmbeddedResource Include="Services/Email/logo-immosphere.png" LogicalName="ImmoSphere.Email.Logo.png" />
         <FrameworkReference Include="Microsoft.AspNetCore.App" />
     </ItemGroup>

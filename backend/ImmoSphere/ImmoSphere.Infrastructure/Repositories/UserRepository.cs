@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ImmoSphere.Infrastructure.Repositories;
 
-public class UserRepository : IUserRepository
+public class UserRepository : IUserRepository, ILanguageRepository
 {
     private readonly ILogger<UserRepository> _logger;
     private readonly ApplicationDbContext _context;
@@ -56,7 +56,8 @@ public class UserRepository : IUserRepository
         string email,
         string password,
         string accountType,
-        string? bceNumber = null)
+        string? bceNumber = null,
+        string language = "fr")
     {
         // 1. Déterminer le rôle
         string role = accountType.Trim().ToLowerInvariant() switch
@@ -103,6 +104,7 @@ public class UserRepository : IUserRepository
         {
             IdentityUserId = user.Id,
             Nom = name.Trim(),
+            LanguePreferee = language,
             Prenom = givenName.Trim(),
             NotaryBceNumber = role == RoleNames.Notaire ? bceNumber : null
         };
@@ -185,7 +187,7 @@ public class UserRepository : IUserRepository
         return (user.Email, profile?.Telephone ?? user.PhoneNumber, role, isVerified);
     }
 
-    public async Task<(string? PhotoUrl, bool HasAgency)> GetUserNavigationContextAsync(
+    public async Task<(string? PhotoUrl, bool HasAgency, string Language)> GetUserNavigationContextAsync(
         string identityUserId,
         CancellationToken cancellationToken = default)
     {
@@ -195,13 +197,25 @@ public class UserRepository : IUserRepository
             .Select(u => new
             {
                 u.PhotoProfil,
+                u.LanguePreferee,
                 HasAgency = u.AgenceId != null
             })
             .FirstOrDefaultAsync(cancellationToken);
 
         return context is null
-            ? (null, false)
-            : (context.PhotoProfil, context.HasAgency);
+            ? (null, false, "fr")
+            : (context.PhotoProfil, context.HasAgency, context.LanguePreferee);
+    }
+
+    public async Task<bool> UpdateLanguageAsync(string userId, string language, CancellationToken cancellationToken)
+    {
+        var profil = await _context.Utilisateurs.SingleOrDefaultAsync(
+            u => u.IdentityUserId == userId, cancellationToken);
+        if (profil == null) return false;
+
+        profil.LanguePreferee = language;
+        await _context.SaveChangesAsync(cancellationToken);
+        return true;
     }
 
     public async Task<(string? EnterpriseNumber, string? ApprovalNumber)> GetAgentProfessionalNumbersAsync(

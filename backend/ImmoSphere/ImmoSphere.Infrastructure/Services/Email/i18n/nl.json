@@ -1,0 +1,121 @@
+{
+  "Signature": "Het ImmoSphere-team",
+  "Greeting": "Beste {firstName},",
+  "VisitGreeting": "Hallo,",
+  "VisitLabel": "Afspraak nr. {id}",
+  "VisitFooter": "Bekijk de status van uw bezoek in ‘Mijn afspraken’.",
+  "Property": "Pand",
+  "Reason": "Reden",
+  "ProposalCancelled": "Het openstaande wijzigingsvoorstel is ook geannuleerd.",
+  "DatePattern": "dddd d MMMM yyyy 'om' HH:mm",
+  "Templates": {
+    "Registration": {
+      "Subject": "Bevestig uw ImmoSphere-account",
+      "Body": "<h2>Welkom bij ImmoSphere!</h2><p>Bedankt voor uw registratie. Voer deze code binnen 10 minuten in om uw account te bevestigen.</p>{code}<p>Hebt u zich niet geregistreerd? Dan kunt u deze e-mail negeren.</p>"
+    },
+    "PasswordReset": {
+      "Subject": "Stel uw ImmoSphere-wachtwoord opnieuw in",
+      "Body": "<h2>Wachtwoord opnieuw instellen</h2><p>Voer deze code binnen 10 minuten in om een nieuw wachtwoord te kiezen.</p>{code}<p>Hebt u dit niet aangevraagd? Dan kunt u deze e-mail negeren.</p>"
+    },
+    "EmailChange": {
+      "Subject": "Bevestig uw nieuwe e-mailadres voor ImmoSphere",
+      "Body": "<h2>Bevestig uw nieuwe e-mailadres</h2><p>Voer deze zescijferige code in uw ImmoSphere-profiel in. De code is 10 minuten geldig.</p>{code}<p>Hebt u deze wijziging niet aangevraagd? Dan kunt u deze e-mail negeren.</p>"
+    },
+    "AgencyRequest": {
+      "Subject": "ImmoSphere – Aanvraag om een kantoor aan te maken",
+      "Body": "<p>We hebben uw aanvraag nr. {reference} ontvangen.</p><p>Ons team zal uw aanvraag beoordelen.</p>"
+    },
+    "AdminGranted": {
+      "Subject": "U bent nu beheerder op ImmoSphere",
+      "Body": "{greeting}<p>U hebt beheerdersrechten gekregen. U kunt het beheerdersgedeelte nu openen via uw account.</p><p>Neem bij een vergissing contact op met een andere beheerder.</p>"
+    },
+    "AdminRemoved": {
+      "Subject": "Uw beheerdersrechten op ImmoSphere zijn ingetrokken",
+      "Body": "{greeting}<p>Uw beheerdersrechten zijn ingetrokken. Uw gebruikersaccount blijft actief.</p><p>Neem bij een vergissing contact op met het beheerteam.</p>"
+    },
+    "AgencyJoined": {
+      "Subject": "U bent aangesloten bij een kantoor op ImmoSphere",
+      "Body": "{greeting}<p>U maakt nu deel uit van het team van <strong>{name}</strong>. U kunt uw advertenties namens het kantoor beheren.</p><p>Neem bij een vergissing contact op met het kantoor.</p>"
+    },
+    "AgencyLeft": {
+      "Subject": "U maakt geen deel meer uit van een kantoor op ImmoSphere",
+      "Body": "{greeting}<p>U bent verwijderd uit het team van <strong>{name}</strong>. Uw professionele account blijft actief.</p><p>Neem bij een vergissing contact op met het kantoor.</p>"
+    },
+    "AgencyManager": {
+      "Subject": "U bent nu kantoorbeheerder op ImmoSphere",
+      "Body": "{greeting}<p>U bent nu beheerder van <strong>{name}</strong>. In het beheerdersgedeelte kunt u het kantoorprofiel, het team, de advertenties, afspraken, beoordelingen en het abonnement beheren.</p><p>Neem bij een vergissing contact op met het kantoor.</p>"
+    },
+    "AgencyApproved": {
+      "Subject": "Aanvraag voor een kantoor goedgekeurd — ImmoSphere",
+      "Body": "{greeting}<p>Het beheerteam heeft uw aanvraag om het kantoor <strong>{name}</strong> aan te maken goedgekeurd.</p>"
+    },
+    "AgencyRejected": {
+      "Subject": "Aanvraag voor een kantoor afgewezen — ImmoSphere",
+      "Body": "{greeting}<p>Het beheerteam heeft uw aanvraag om het kantoor <strong>{name}</strong> aan te maken afgewezen.</p>{reason}"
+    },
+    "NotaryApproved": {
+      "Subject": "Verificatie van uw notarisaccount goedgekeurd — ImmoSphere",
+      "Body": "{greeting}<p>Het beheerteam heeft uw aanvraag om uw notarisaccount te verifiëren goedgekeurd.</p>"
+    },
+    "NotaryRejected": {
+      "Subject": "Verificatie van uw notarisaccount afgewezen — ImmoSphere",
+      "Body": "{greeting}<p>Het beheerteam heeft uw aanvraag om uw notarisaccount te verifiëren afgewezen.</p>{reason}"
+    },
+    "Warning": {
+      "Subject": "Waarschuwing van het moderatieteam — ImmoSphere",
+      "Body": "{greeting}<p>Het moderatieteam geeft u een waarschuwing over uw account.</p><blockquote>{message}</blockquote><p>Uw account blijft actief. Gelieve de gebruiksvoorwaarden na te leven.</p>"
+    },
+    "TemporarySuspension": {
+      "Subject": "Tijdelijke schorsing van uw ImmoSphere-account",
+      "Body": "{greeting}<p>Uw account is geschorst tot <strong>{until}</strong>.</p>{reason}<p>Tot dan hebt u geen toegang tot uw account of de diensten van ImmoSphere.</p>"
+    },
+    "PermanentSuspension": {
+      "Subject": "Uw ImmoSphere-account is definitief geschorst",
+      "Body": "{greeting}<p>Uw account is definitief geschorst. U hebt geen toegang meer tot uw account of de diensten van ImmoSphere.</p>{reason}"
+    },
+    "AccountRestored": {
+      "Subject": "Uw ImmoSphere-account is opnieuw actief",
+      "Body": "{greeting}<p>Het beheerteam heeft uw account opnieuw geactiveerd. Al uw gegevens zijn bewaard en u kunt zich opnieuw aanmelden.</p>"
+    },
+    "ListingRemoved": {
+      "Subject": "Advertentie verwijderd door het moderatieteam — ImmoSphere",
+      "Body": "{greeting}<p>Het moderatieteam heeft uw advertentie <strong>{name}</strong> verwijderd.</p>{reason}<p>De advertentie verschijnt niet meer in de zoekresultaten en de openbare link werkt niet meer.</p>"
+    },
+    "ReviewRemoved": {
+      "Subject": "Beoordeling verwijderd door het moderatieteam — ImmoSphere",
+      "Body": "{greeting}<p>Het moderatieteam heeft uw beoordeling van <strong>{name}</strong> verwijderd.</p>{reason}<p>Houd u bij het plaatsen van beoordelingen aan onze gebruiksvoorwaarden.</p>"
+    },
+    "VisitProposed": {
+      "Subject": "Nieuw voorstel voor uw afspraak",
+      "Body": "<p>De andere deelnemer stelt voor om uw bezoek te verplaatsen.</p><p>Huidige afspraak: {start} ({duration} min).</p><p>Voorgesteld tijdstip: {proposed} ({proposedDuration} min).</p><p>Accepteer of weiger het voorstel in uw account vóór {expires}. De oorspronkelijke afspraak blijft bevestigd tot u het voorstel aanvaardt.</p>"
+    },
+    "VisitAccepted": {
+      "Subject": "Wijziging van uw afspraak aanvaard",
+      "Body": "<p>Uw voorstel is aanvaard. Het oorspronkelijke tijdstip op {start} is vrijgegeven.</p><p>Nieuwe afspraak bevestigd: {proposed} ({proposedDuration} min).</p>"
+    },
+    "VisitDeclined": {
+      "Subject": "Wijziging van uw afspraak geweigerd",
+      "Body": "<p>Uw voorstel is geweigerd. Uw bezoek blijft bevestigd op {start} ({duration} min).</p><p>U kunt een ander tijdstip voorstellen als de voorwaarden dit toelaten, of uw bezoek annuleren.</p>"
+    },
+    "VisitExpired": {
+      "Subject": "Wijzigingsvoorstel verlopen",
+      "Body": "<p>Uw voorstel is zonder antwoord verlopen. Het voorgestelde tijdstip is vrijgegeven.</p><p>Uw bezoek blijft bevestigd op {start} ({duration} min).</p>"
+    },
+    "VisitCancelled": {
+      "Subject": "Afspraak geannuleerd",
+      "Body": "<p>De andere deelnemer heeft uw bezoek op {start} geannuleerd. U hoeft niet meer te komen.</p>{reason}{cancelled}"
+    },
+    "PropertySold": {
+      "Subject": "Afspraak geannuleerd — pand verkocht",
+      "Body": "<p>Uw bezoek op {start} is geannuleerd omdat het pand is verkocht. U hoeft niet meer te komen.</p>"
+    },
+    "PropertyRented": {
+      "Subject": "Afspraak geannuleerd — pand verhuurd",
+      "Body": "<p>Uw bezoek op {start} is geannuleerd omdat het pand is verhuurd. U hoeft niet meer te komen.</p>"
+    },
+    "SlotReleased": {
+      "Subject": "Wijzigingsvoorstel verlopen",
+      "Body": "<p>Uw wijzigingsvoorstel is verlopen. Het nieuwe tijdstip is niet langer gereserveerd.</p>"
+    }
+  }
+}

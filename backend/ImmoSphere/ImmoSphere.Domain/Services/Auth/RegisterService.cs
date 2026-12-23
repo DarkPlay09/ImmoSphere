@@ -1,5 +1,6 @@
 using System.Net.Mail;
 using System.Text.RegularExpressions;
+using ImmoSphere.Domain.Core;
 using ImmoSphere.Domain.Exceptions.Auth;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Domain.Services.Interfaces;
@@ -41,7 +42,8 @@ public class RegisterService : IRegisterService
         bool conditions,
         string? bceNumber = null,
         string? phoneNumber = null,
-        string? approvalNumber = null)
+        string? approvalNumber = null,
+        string? language = null)
     {
         // 1. Vérification des données
         _logger.LogInformation("Vérification des entrées");
@@ -61,7 +63,8 @@ public class RegisterService : IRegisterService
             email,
             password,
             accountType,
-            verifiedBce
+            verifiedBce,
+            SupportedLanguages.Normaliser(language)
         );
 
         if (isAgent)
@@ -78,16 +81,11 @@ public class RegisterService : IRegisterService
         _logger.LogInformation("Génération et envoi du code par mail");
         var code = await _emailConfirmationService.GenerateCodeAsync(userId);
 
-        // 4. Construction de l'e-mail
-        var subject = "Confirmez votre compte ImmoSphere";
-        var body = GenerateMail(code);
-
-        // 5. Envoi de l'e-mail
-        await _emailService.SendEmailAsync(
-            email,
-            subject,
-            body
-        );
+        await _emailService.SendEmailAsync(email, new EmailMessage(EmailType.Registration)
+        {
+            AccountId = userId,
+            Code = code
+        });
     }
 
     public async Task<string?> VerifyCodeAsync(string email, string code)
@@ -201,32 +199,7 @@ public class RegisterService : IRegisterService
         }
     }
 
-    private string GenerateMail(string code)
-    {
-        var body = $"""
-                    <h2>Bienvenue sur ImmoSphere !</h2>
-                    <p>Merci de vous être inscrit sur notre plateforme.</p>
-                    <p>
-                        Vous êtes en train de finaliser
-                        la création de votre compte !
-                    </p>
-                    <p>
-                        Votre code de confirmation est :
-                        <strong>{code}</strong>
-                    </p>
-                    <p>
-                        Ce code est valable pendant 10 minutes.
-                    </p>
-                    <p>
-                        Si vous n'êtes pas à l'origine de cette
-                        inscription, ignorez cet e-mail.
-                    </p>
-                    """;
-
-        return body;
-    }
-
-    public async Task ResendConfirmationCodeAsync(string email)
+    public async Task ResendConfirmationCodeAsync(string email, string? language = null)
     {
         if (string.IsNullOrWhiteSpace(email))
         {
@@ -251,14 +224,12 @@ public class RegisterService : IRegisterService
             return;
         }
 
-        const string subject = "Confirmez votre compte ImmoSphere";
-
-        var body = GenerateMail(code);
-
-        await _emailService.SendEmailAsync(
-            email,
-            subject,
-            body);
+        await _emailService.SendEmailAsync(email, new EmailMessage(EmailType.Registration)
+        {
+            AccountId = userId,
+            Language = language,
+            Code = code
+        });
         
         _logger.LogInformation(
             "Nouveau code de confirmation envoyé pour l'utilisateur {UserId}",

@@ -3460,7 +3460,7 @@
         "subtitle": "Professional details and direct contact",
         "verified": "Verified",
         "emailHint": "This address receives your appointment alerts. It cannot be changed here.",
-        "languageHint": "Applied to the website display in this browser."
+        "languageHint": "This language will be saved to your account and used on all your devices."
       },
       "fields": {
         "givenName": "First name",

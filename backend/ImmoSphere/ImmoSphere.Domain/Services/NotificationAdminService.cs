@@ -1,4 +1,3 @@
-using System.Net;
 using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.Extensions.Logging;
 
@@ -20,36 +19,16 @@ public sealed class NotificationAdminService : INotificationAdminService
     }
 
     public Task NotifierAttributionAsync(string email, string prenom) =>
-        EnvoyerAsync(
-            email,
-            "Vous êtes désormais administrateur sur ImmoSphere",
-            $"""
-             <h2>Bonjour {WebUtility.HtmlEncode(prenom)},</h2>
-             <p>
-                 Les droits d'<strong>administrateur</strong> vous ont été attribués sur la plateforme ImmoSphere.
-             </p>
-             <p>Vous pouvez dès à présent accéder à l'espace d'administration depuis votre compte.</p>
-             <p>Si cette attribution vous semble être une erreur, contactez un autre administrateur.</p>
-             """);
+        EnvoyerAsync(email, new EmailMessage(EmailType.AdminGranted) { FirstName = prenom });
 
     public Task NotifierRetraitAsync(string email, string prenom) =>
-        EnvoyerAsync(
-            email,
-            "Vos droits administrateur sur ImmoSphere ont été retirés",
-            $"""
-             <h2>Bonjour {WebUtility.HtmlEncode(prenom)},</h2>
-             <p>
-                 Vos droits d'<strong>administrateur</strong> sur la plateforme ImmoSphere ont été retirés.
-             </p>
-             <p>Votre compte utilisateur reste actif et conservé.</p>
-             <p>Si ce changement vous semble être une erreur, contactez l'équipe d'administration.</p>
-             """);
+        EnvoyerAsync(email, new EmailMessage(EmailType.AdminRemoved) { FirstName = prenom });
 
-    private async Task EnvoyerAsync(string email, string sujet, string contenu)
+    private async Task EnvoyerAsync(string email, EmailMessage message)
     {
         try
         {
-            await _emailService.SendEmailAsync(email, sujet, contenu);
+            await _emailService.SendEmailAsync(email, message);
         }
         catch (Exception exception)
         {

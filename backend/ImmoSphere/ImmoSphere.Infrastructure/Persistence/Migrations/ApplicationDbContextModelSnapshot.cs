@@ -2433,6 +2433,14 @@ namespace ImmoSphere.Infrastructure.Persistence.Migrations
                         .HasColumnType("character varying(450)")
                         .HasColumnName("identity_user_id");
 
+                    b.Property<string>("LanguePreferee")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(2)
+                        .HasColumnType("character varying(2)")
+                        .HasDefaultValue("fr")
+                        .HasColumnName("langue_preferee");
+
                     b.Property<string>("Nom")
                         .IsRequired()
                         .HasColumnType("text")

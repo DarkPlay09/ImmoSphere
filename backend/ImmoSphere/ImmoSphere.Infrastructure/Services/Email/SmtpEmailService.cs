@@ -8,7 +8,7 @@ using MimeKit;
 
 namespace ImmoSphere.Infrastructure.Services.Email;
 
-public class SmtpEmailService : IEmailService, IEmailWithAttachmentsService
+public class SmtpEmailService : IEmailTransport
 {
     private readonly IConfiguration _configuration;
 
@@ -17,27 +17,24 @@ public class SmtpEmailService : IEmailService, IEmailWithAttachmentsService
         _configuration = configuration;
     }
 
-    public async Task SendEmailAsync(
-        string to,
-        string subject,
-        string body)
+    public async Task SendAsync(string to, RenderedEmail email)
     {
         var message = new MimeMessage();
         message.To.Add(MailboxAddress.Parse(to));
-        message.Subject = subject;
-        message.Body = ImmoSphereEmailTemplate.CreateBody(body).ToMessageBody();
+        message.Subject = email.Subject;
+        message.Body = ImmoSphereEmailTemplate.CreateBody(email.Html, email.Language).ToMessageBody();
         await SendAsync(message);
     }
 
-    public async Task SendEmailWithAttachmentsAsync(IReadOnlyList<string> recipients, string subject, string body,
-        IReadOnlyList<EmailAttachment> attachments)
+    public async Task SendWithAttachmentsAsync(IReadOnlyList<string> recipients, string subject, string body,
+        IReadOnlyList<EmailAttachment> attachments, string language)
     {
         var message = new MimeMessage { Subject = subject };
         // Les destinataires ne voient pas les adresses des autres parties.
         foreach (var recipient in recipients)
             message.Bcc.Add(MailboxAddress.Parse(recipient));
         var html = $"<p>{WebUtility.HtmlEncode(body).ReplaceLineEndings("<br>")}</p>";
-        var builder = ImmoSphereEmailTemplate.CreateBody(html, body);
+        var builder = ImmoSphereEmailTemplate.CreateBody(html, language, body);
         foreach (var attachment in attachments)
             builder.Attachments.Add(attachment.Name, attachment.Content, ContentType.Parse(attachment.MimeType));
         message.Body = builder.ToMessageBody();

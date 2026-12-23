@@ -169,6 +169,12 @@ public sealed class UserRepositoryTest
         var missing = await repository.GetUserNavigationContextAsync("unknown");
 
         Assert.AreEqual("/uploads/avatars/noah.jpg", withAgency.PhotoUrl);
+        Assert.AreEqual("fr", withAgency.Language);
+        Assert.IsTrue(await repository.UpdateLanguageAsync("agent-with-agency", "nl", default));
+        Assert.AreEqual("nl", (await repository.GetUserNavigationContextAsync("agent-with-agency")).Language);
+        Assert.AreEqual("fr", (await repository.GetUserNavigationContextAsync("agent-without-agency")).Language);
+        Assert.IsFalse(await repository.UpdateLanguageAsync("unknown", "en", default));
+
         Assert.IsTrue(withAgency.HasAgency);
         Assert.IsNull(withoutAgency.PhotoUrl);
         Assert.IsFalse(withoutAgency.HasAgency);

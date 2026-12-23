@@ -1,4 +1,4 @@
-import { HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse, provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of, throwError } from 'rxjs';
@@ -59,6 +59,7 @@ describe('AgencyMyProfilePageComponent', () => {
     TestBed.configureTestingModule({
       imports: [AgencyMyProfilePageComponent],
       providers: [
+        provideHttpClient(),
         provideTranslateService(),
         { provide: AuthApiService, useValue: api },
         { provide: AuthSessionService, useValue: { updateCurrentUser: vi.fn() } },

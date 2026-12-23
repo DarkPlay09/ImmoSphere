@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { LanguageService } from '../../../../core/i18n/language.service';
 import { Observable, concat, map, tap } from 'rxjs';
 
 import type { LanguageCode } from '../../../../core/i18n/language.model';
@@ -21,7 +21,7 @@ export type SavedPart = 'identity' | 'language' | 'password';
 
 /**
  * Enregistrement de « Mon profil » en étapes successives : coordonnées (endpoint de l'UC 15), langue
- * d'interface (réglage du navigateur, sans donnée côté API), puis mot de passe. Une étape en échec arrête
+ * d'interface, puis mot de passe. Une étape en échec arrête
  * les suivantes ; celles déjà émises restent enregistrées.
  */
 @Injectable()
@@ -29,7 +29,7 @@ export class AgencyMyProfileSaver {
   private readonly api = inject(AuthApiService);
   private readonly session = inject(AuthSessionService);
   private readonly memberStore = inject(AgencyMemberStore);
-  private readonly translate = inject(TranslateService);
+  private readonly languageService = inject(LanguageService);
 
   save(changes: ProfileChanges): Observable<SavedPart> {
     const steps: Observable<SavedPart>[] = [];
@@ -37,7 +37,7 @@ export class AgencyMyProfileSaver {
       steps.push(this.saveIdentity(changes.identity, changes.email));
     }
     if (changes.language) {
-      steps.push(this.translate.use(changes.language).pipe(map((): SavedPart => 'language')));
+      steps.push(this.languageService.change(changes.language).pipe(map((): SavedPart => 'language')));
     }
     if (changes.password) {
       const { currentPassword, newPassword } = changes.password;

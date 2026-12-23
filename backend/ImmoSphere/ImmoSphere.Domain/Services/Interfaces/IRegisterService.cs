@@ -11,9 +11,10 @@ public interface IRegisterService
         bool conditions,
         string? bceNumber = null,
         string? phoneNumber = null,
-        string? approvalNumber = null);
+        string? approvalNumber = null,
+        string? language = null);
 
     public Task<string?> VerifyCodeAsync(string email, string code);
 
-    Task ResendConfirmationCodeAsync(string email);
+    Task ResendConfirmationCodeAsync(string email, string? language = null);
 }

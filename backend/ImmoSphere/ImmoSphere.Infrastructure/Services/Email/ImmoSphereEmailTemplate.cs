@@ -9,16 +9,17 @@ public static class ImmoSphereEmailTemplate
 {
     private static readonly byte[] Logo = LoadLogo();
 
-    internal static BodyBuilder CreateBody(string html, string? plainText = null)
+    public static BodyBuilder CreateBody(string html, string language, string? plainText = null)
     {
+        var signature = EmailCatalog.Signature(language);
         var text = plainText ?? new HtmlToText { OutputLinkUrls = true }.Convert(html).Trim();
-        var builder = new BodyBuilder { TextBody = $"{text}\n\nL’équipe ImmoSphere" };
+        var builder = new BodyBuilder { TextBody = $"{text}\n\n{signature}" };
         var logo = builder.LinkedResources.Add("logo-immosphere.png", Logo, new ContentType("image", "png"));
         logo.ContentId = MimeUtils.GenerateMessageId();
 
         builder.HtmlBody = $"""
             <!doctype html>
-            <html lang="fr">
+            <html lang="{language}">
             <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
             <body style="margin:0;padding:0;background-color:#f7f5fa;color:#1f1f24;font-family:Arial,Helvetica,sans-serif;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f7f5fa;">
@@ -32,7 +33,7 @@ public static class ImmoSphereEmailTemplate
                       {html}
                     </td></tr>
                     <tr><td style="padding:15px 26px;background-color:#f5f2f9;border-top:1px solid #e7e2ea;color:#4f434c;font-size:13px;line-height:1.5;">
-                      L’équipe ImmoSphere
+                      {signature}
                     </td></tr>
                   </table>
                   <!--[if mso]></td></tr></table><![endif]-->
@@ -44,15 +45,12 @@ public static class ImmoSphereEmailTemplate
         return builder;
     }
 
-    public static string EmailChangeConfirmation(string code) => $"""
-        <h1 style="margin:0 0 12px;color:#521453;font-size:24px;line-height:1.25;">Confirmez votre nouvelle adresse e-mail</h1>
-        <p style="margin:0 0 18px;">Saisissez ce code à six chiffres dans votre profil ImmoSphere. Il est valable 10 minutes.</p>
+    internal static string CodeBlock(string? code) => $"""
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
           <tr><td align="center" style="padding:16px;background-color:#f5f2f9;border:1px solid #e7e2ea;border-radius:8px;color:#521453;font-family:Consolas,'Courier New',monospace;font-size:28px;font-weight:bold;line-height:1.2;letter-spacing:5px;">
             {WebUtility.HtmlEncode(code)}
           </td></tr>
         </table>
-        <p style="margin:18px 0 0;color:#4f434c;font-size:14px;">Si vous n’avez pas demandé ce changement, vous pouvez ignorer ce message.</p>
         """;
 
     private static byte[] LoadLogo()

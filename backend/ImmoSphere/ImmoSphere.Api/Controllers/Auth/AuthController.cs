@@ -8,8 +8,8 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.RateLimiting;
 using System.IdentityModel.Tokens.Jwt;
-using ImmoSphere.Domain.Repository;
 using Microsoft.AspNetCore.Identity.Data;
+using PasswordResetResult = ImmoSphere.Domain.Repository.PasswordResetResult;
 
 namespace ImmoSphere.Api.Controllers.Auth;
 
@@ -85,7 +85,8 @@ public class AuthController : ControllerBase
         {
             _logger.LogInformation("Nouvelle requête : Inscription");
             await _registerService.CreateUserAsync(request.Name, request.GivenName, request.Email, request.Password,
-                request.AccountType, request.Conditions, request.BceNumber, request.PhoneNumber, request.ApprovalNumber);
+                request.AccountType, request.Conditions, request.BceNumber, request.PhoneNumber, request.ApprovalNumber,
+                HttpContext?.Request.Headers.AcceptLanguage.ToString());
             _logger.LogInformation("Utilisateur crée, mail envoyé. Fin de processus (code 200)");
             return Ok(new { message = "Register success" });
         }
@@ -228,7 +229,8 @@ public class AuthController : ControllerBase
     {
         try
         {
-            await _registerService.ResendConfirmationCodeAsync(request.Email);
+            await _registerService.ResendConfirmationCodeAsync(
+                request.Email, HttpContext?.Request.Headers.AcceptLanguage.ToString());
         }
         catch (Exception e)
         {
@@ -382,7 +384,7 @@ public class AuthController : ControllerBase
     [HttpGet("me")]
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     public async Task<IActionResult> GetCurrentUser(
-        [FromServices] IUserRepository userRepository,
+        [FromServices] ICurrentUserService currentUserService,
         CancellationToken cancellationToken)
     {
         string? userId = User.FindFirst(JwtRegisteredClaimNames.Sub)?.Value;
@@ -397,36 +399,8 @@ public class AuthController : ControllerBase
             });
         }
 
-        var profil = await userRepository.GetProfileNameAsync(
-            userId,
-            cancellationToken);
-
-        var account = await userRepository.GetAccountInfoAsync(userId);
-        if (account == null)
-            return Unauthorized();
-
-        var navigationContext = await userRepository.GetUserNavigationContextAsync(
-            userId,
-            cancellationToken);
-
-        var professionalNumbers = await userRepository.GetAgentProfessionalNumbersAsync(
-            userId,
-            cancellationToken);
-
-        return Ok(new
-        {
-            id = userId,
-            email = account.Value.Email,
-            givenName = profil?.Prenom,
-            name = profil?.Nom,
-            phoneNumber = account.Value.PhoneNumber,
-            role = account.Value.Role,
-            isVerified = account.Value.IsVerified,
-            photoUrl = navigationContext.PhotoUrl,
-            hasAgency = navigationContext.HasAgency,
-            enterpriseNumber = professionalNumbers.EnterpriseNumber,
-            approvalNumber = professionalNumbers.ApprovalNumber
-        });
+        var user = await currentUserService.GetAsync(userId, cancellationToken);
+        return user == null ? Unauthorized() : Ok(user);
     }
 
     /**
@@ -448,7 +422,8 @@ public class AuthController : ControllerBase
 
         try
         {
-            bool result = await _loginService.SendVerificationEmail(request.Email);
+            bool result = await _loginService.SendVerificationEmail(
+                request.Email, HttpContext?.Request.Headers.AcceptLanguage.ToString());
 
             _logger.LogInformation(
                 "Demande de réinitialisation traitée. Envoi déclenché : {Result}",

@@ -1,4 +1,4 @@
-﻿using ImmoSphere.Domain.Services.Interfaces;
+﻿using ImmoSphere.Infrastructure.Services.Email;
 using ImmoSphere.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -66,7 +66,7 @@ public sealed class NotificationRendezVousBackgroundService(
             .GetRequiredService<ApplicationDbContext>();
 
         var emailService = scope.ServiceProvider
-            .GetRequiredService<IEmailService>();
+            .GetRequiredService<IEmailTransport>();
 
         var maintenantUtc =
             timeProvider.GetUtcNow().UtcDateTime;
@@ -99,15 +99,15 @@ public sealed class NotificationRendezVousBackgroundService(
 
         try
         {
-            var email = await db.Utilisateurs
+            var recipient = await db.Utilisateurs
                 .AsNoTracking()
                 .Where(u =>
                     u.Id == notification.DestinataireId
                     && u.IdentityUser.EmailConfirmed)
-                .Select(u => u.IdentityUser.Email)
+                .Select(u => new { u.IdentityUser.Email, u.LanguePreferee })
                 .SingleOrDefaultAsync(cancellationToken);
 
-            if (string.IsNullOrWhiteSpace(email))
+            if (recipient == null || string.IsNullOrWhiteSpace(recipient.Email))
             {
                 throw new InvalidOperationException(
                     "Adresse e-mail du destinataire indisponible.");
@@ -115,10 +115,8 @@ public sealed class NotificationRendezVousBackgroundService(
 
             cancellationToken.ThrowIfCancellationRequested();
 
-            await emailService.SendEmailAsync(
-                email,
-                notification.Sujet,
-                notification.Contenu);
+            var email = AppointmentEmailQueue.Render(notification, recipient.LanguePreferee);
+            await emailService.SendAsync(recipient.Email, email);
 
             notification.EnvoyeLeUtc =
                 timeProvider.GetUtcNow().UtcDateTime;

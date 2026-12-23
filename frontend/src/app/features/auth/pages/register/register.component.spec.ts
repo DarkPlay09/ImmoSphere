@@ -133,6 +133,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
 import { describe, expect, it } from 'vitest';
+import { LanguageService } from '../../../../core/i18n/language.service';
 
 import { AuthApiService } from '../../data-access/auth-api.service';
 import { RegisterComponent } from './register.component';
@@ -145,6 +146,7 @@ describe('RegisterComponent', () => {
         provideRouter([]),
         provideTranslateService({ lang: 'fr' }),
         { provide: AuthApiService, useValue: {} },
+        { provide: LanguageService, useValue: {} },
       ],
     });
     const fixture = TestBed.createComponent(RegisterComponent);

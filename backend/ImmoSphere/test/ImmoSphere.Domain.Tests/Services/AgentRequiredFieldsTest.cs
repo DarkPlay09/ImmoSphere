@@ -146,7 +146,7 @@ public sealed class AgentRequiredFieldsTest
 
         public bool UserExists(string email) => false;
         public Task<string?> FindUnconfirmedUserIdAsync(string email) => Task.FromResult<string?>(null);
-        public Task<string> CreateUserAsync(string name, string givenName, string email, string password, string accountType, string? bceNumber = null) =>
+        public Task<string> CreateUserAsync(string name, string givenName, string email, string password, string accountType, string? bceNumber = null, string language = "fr") =>
             Task.FromResult("user-1");
         public Task<bool> CheckPassFor(string login, string password) => Task.FromResult(true);
         public Task<(string Prenom, string Nom)?> GetProfileNameAsync(string identityUserId, CancellationToken cancellationToken = default) =>
@@ -174,7 +174,7 @@ public sealed class AgentRequiredFieldsTest
 
     private sealed class FakeEmailService : IEmailService
     {
-        public Task SendEmailAsync(string toEmail, string subject, string htmlBody) => Task.CompletedTask;
+        public Task SendEmailAsync(string toEmail, EmailMessage message) => Task.CompletedTask;
     }
 
     private sealed class FakeEmailConfirmationService : IEmailConfirmationService

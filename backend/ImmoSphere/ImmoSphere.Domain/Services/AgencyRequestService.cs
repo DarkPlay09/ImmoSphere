@@ -21,9 +21,11 @@ public sealed class AgencyRequestService(
 
         try
         {
-            await email.SendEmailAsync(accountEmail, "ImmoSphere – Demande de création d’agence",
-                $"<p>Votre demande n° {result.Reference} a bien été enregistrée.</p>" +
-                "<p>Elle est en attente d’examen par notre équipe.</p>");
+            await email.SendEmailAsync(accountEmail, new EmailMessage(EmailType.AgencyRequest)
+            {
+                AccountId = userId,
+                Reference = result.Reference
+            });
             return result with { EmailSent = true };
         }
         catch (Exception ex)

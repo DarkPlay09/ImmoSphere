@@ -1,6 +1,6 @@
 using System.Data;
-using System.Globalization;
-using System.Net;
+using ImmoSphere.Domain.Services.Interfaces;
+using ImmoSphere.Infrastructure.Services.Email;
 using ImmoSphere.Domain.Core.Bien;
 using ImmoSphere.Domain.Repository;
 using ImmoSphere.Infrastructure.Persistence;
@@ -390,10 +390,10 @@ public sealed class EtatCommercialBienRepository(
             rendezVous.AnnuleParId = auteurId;
             rendezVous.MotifAnnulation = motif;
 
-            AjouterNotificationCloture(bien, rendezVous.Id,
-                rendezVous.ProposeParId, "Rendez-vous annulé",
-                $"Votre visite du {FormaterDateLocale(rendezVous.DateHeure)} a été annulée. {motif} Vous ne devez plus vous présenter à cette visite.",
-                maintenantUtc);
+            var type = nouvelEtat == EtatsCommerciauxBien.Vendu ? EmailType.PropertySold : EmailType.PropertyRented;
+            var visite = new VisitDetails(rendezVous.Id, bien.Titre) { StartUtc = rendezVous.DateHeure };
+            context.NotificationsRendezVous.Add(
+                AppointmentEmailQueue.Create(rendezVous.ProposeParId, type, visite, maintenantUtc));
         }
 
         foreach (var demande in demandes)
@@ -406,10 +406,9 @@ public sealed class EtatCommercialBienRepository(
 
             if (!annulation)
             {
-                AjouterNotificationCloture(bien, demande.RendezVousId,
-                    demande.InitiateurId, "Proposition de modification expirée",
-                    "Votre proposition de modification a expiré. Le nouveau créneau n'est plus réservé.",
-                    maintenantUtc);
+                var visite = new VisitDetails(demande.RendezVousId, bien.Titre);
+                context.NotificationsRendezVous.Add(
+                    AppointmentEmailQueue.Create(demande.InitiateurId, EmailType.SlotReleased, visite, maintenantUtc));
             }
         }
 
@@ -431,48 +430,6 @@ public sealed class EtatCommercialBienRepository(
         }
 
         return (aAnnuler.Count, nombreRetires);
-    }
-
-    private static string FormaterDateLocale(DateTime dateUtc)
-    {
-        var locale = TimeZoneInfo.ConvertTimeFromUtc(dateUtc,
-            TimeZoneInfo.FindSystemTimeZoneById("Europe/Brussels"));
-        return locale.ToString("dd/MM/yyyy 'à' HH:mm",
-            CultureInfo.GetCultureInfo("fr-BE"));
-    }
-
-    private void AjouterNotificationCloture(
-        BienEntity bien,
-        int rendezVousId,
-        int? destinataireId,
-        string sujet,
-        string message,
-        DateTime maintenantUtc)
-    {
-        var titre = WebUtility.HtmlEncode(bien.Titre ?? "Bien immobilier");
-        var contenu = WebUtility.HtmlEncode(message);
-        var objet = WebUtility.HtmlEncode(sujet);
-
-        context.NotificationsRendezVous.Add(new NotificationRendezVousEntity
-        {
-            RendezVousId = rendezVousId,
-            DestinataireId = destinataireId,
-            Sujet = $"ImmoSphere - {sujet}",
-            Contenu = $"""
-                <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#1b1b20;">
-                    <div style="background:#521453;color:white;padding:24px;"><h1>ImmoSphere</h1></div>
-                    <div style="padding:24px;background:#f5f2f9;">
-                        <h2>{objet}</h2>
-                        <p>Bonjour,</p>
-                        <p><strong>{titre}</strong> — Rendez-vous n°{rendezVousId}</p>
-                        <p>{contenu}</p>
-                        <p>À bientôt,<br>L'équipe ImmoSphere</p>
-                    </div>
-                </div>
-                """,
-            CreeLeUtc = maintenantUtc,
-            ProchaineTentativeUtc = maintenantUtc
-        });
     }
 
     private async Task<int?> FindUtilisateurIdAsync(string identityUserId, CancellationToken cancellationToken)
