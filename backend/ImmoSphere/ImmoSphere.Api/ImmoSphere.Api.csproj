@@ -21,7 +21,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\ImmoSphere.Application\ImmoSphere.Application.csproj" />
+      <ProjectReference Include="..\ImmoSphere.Domain\ImmoSphere.Domain.csproj" />
       <ProjectReference Include="..\ImmoSphere.Infrastructure\ImmoSphere.Infrastructure.csproj" />
     </ItemGroup>
 
