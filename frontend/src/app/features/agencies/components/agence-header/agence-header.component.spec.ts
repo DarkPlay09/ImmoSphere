@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 
+import { environment } from '../../../../../../environments/environments';
 import { MOCK_AGENCES } from '../../data/agences.mock';
 import { Agence } from '../../models/agence.model';
 import { AgenceHeaderComponent } from './agence-header.component';
@@ -45,5 +46,19 @@ describe('AgenceHeaderComponent', () => {
 
     expect(element.querySelector('.agence-header__description')).toBeNull();
     expect(element.textContent).not.toContain(MOCK_AGENCES[0].description);
+  });
+
+  it('résout le chemin relatif du logo téléversé vers l’origine de l’API et affiche le placeholder sans logo', () => {
+    const withLogo = render({ ...MOCK_AGENCES[0], logoUrl: '/uploads/agences/1/nouveau-logo.png' });
+    const img = withLogo.querySelector<HTMLImageElement>('img.agence-header__logo');
+    expect(img).not.toBeNull();
+    expect(img?.getAttribute('src')).toBe(`${environment.apiUrl}/uploads/agences/1/nouveau-logo.png`);
+  });
+
+  it('conserve intacte une URL de logo absolue', () => {
+    const withAbsolute = render({ ...MOCK_AGENCES[0], logoUrl: 'https://cdn.example.test/logo.webp' });
+    expect(withAbsolute.querySelector<HTMLImageElement>('img.agence-header__logo')?.getAttribute('src')).toBe(
+      'https://cdn.example.test/logo.webp',
+    );
   });
 });

@@ -7,7 +7,7 @@
 
       <div class="agence-card__identity">
 
-        @if (agence().logoUrl; as logoUrl) {
+        @if (logoSrc(); as logoUrl) {
           <img
             class="agence-card__logo"
             [src]="logoUrl"

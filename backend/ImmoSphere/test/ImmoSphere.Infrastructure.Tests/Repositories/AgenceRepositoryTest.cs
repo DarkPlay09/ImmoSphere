@@ -254,6 +254,29 @@ public sealed class AgenceRepositoryTest
         Assert.IsNull(agence.EquipePublique[2].Photo);
     }
 
+    [TestMethod]
+    public async Task ReplaceLogoIsImmediatelyVisibleWhenReadingPublicAgency()
+    {
+        await using var context = CreateContext();
+        context.Agences.Add(new AgenceEntity { Id = 42, Nom = "Immo Logo", Logo = "/uploads/agences/42/ancien.png" });
+        await context.SaveChangesAsync();
+
+        var gestionRepo = new GestionAgenceRepository(context);
+        var publicRepo = new AgenceRepository(context);
+
+        string? ancien = await gestionRepo.ReplaceLogoAsync(42, "/uploads/agences/42/nouveau.webp", CancellationToken.None);
+        Assert.AreEqual("/uploads/agences/42/ancien.png", ancien);
+
+        var agence = await publicRepo.FindByIdAsync(42, CancellationToken.None);
+        Assert.IsNotNull(agence);
+        Assert.AreEqual("/uploads/agences/42/nouveau.webp", agence.Logo);
+
+        await gestionRepo.ReplaceLogoAsync(42, null, CancellationToken.None);
+        var agenceSansLogo = await publicRepo.FindByIdAsync(42, CancellationToken.None);
+        Assert.IsNotNull(agenceSansLogo);
+        Assert.IsNull(agenceSansLogo.Logo);
+    }
+
     private static ApplicationDbContext CreateContext()
     {
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()

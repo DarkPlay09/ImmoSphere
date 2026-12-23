@@ -3,7 +3,7 @@
   <div class="agence-header__main">
 
     <div class="agence-header__identity">
-      @if (agence().logoUrl; as logoUrl) {
+      @if (logoSrc(); as logoUrl) {
         <img
           class="agence-header__logo"
           [src]="logoUrl"
