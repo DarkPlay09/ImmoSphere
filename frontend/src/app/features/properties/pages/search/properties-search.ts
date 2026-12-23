@@ -53,7 +53,7 @@ import { mapPropertySearchResult } from '../../../../shared/properties/mappers/p
 
 import { PropertySearchResult } from '../../../../shared/properties/models/property-search-result.model';
 
-import { PropertySearchQuery } from '../../../../shared/properties/models/property-search-api.model';
+import type { PropertyDetailSearchContext, PropertySearchQuery } from '../../../../shared/properties/models/property-search-api.model';
 
 import { PropertyMapItem } from '../../../../shared/notaries/models/property-map-tiem.model';
 
@@ -623,7 +623,16 @@ export class PropertiesSearchComponent implements OnInit {
   }
 
   onDetailsRequested(propertyId: number): void {
-    void this.router.navigate(['/properties', propertyId]);
+    const query = this.appliedSearchQuery();
+    void this.router.navigate(['/properties', propertyId], {
+      state: {
+        propertySearchContext: {
+          propertyId,
+          query,
+          peb: query.pebBienId ? this.route.snapshot.queryParamMap.get('peb') : null,
+        } satisfies PropertyDetailSearchContext,
+      },
+    });
   }
 
   selectPropertyFromMap(propertyId: number): void {

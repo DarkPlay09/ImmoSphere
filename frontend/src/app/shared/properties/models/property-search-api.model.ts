@@ -47,6 +47,12 @@ export interface PropertySearchQuery {
   autoriseVisites?: boolean;
 }
 
+export interface PropertyDetailSearchContext {
+  readonly propertyId: number;
+  readonly query: Readonly<PropertySearchQuery>;
+  readonly peb: string | null;
+}
+
 export interface PropertySearchApiItem {
   id: number;
 

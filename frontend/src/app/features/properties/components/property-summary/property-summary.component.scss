@@ -82,6 +82,7 @@
     min-height: 96px;
     margin: 0;
     padding: 8px 16px;
+    list-style: none;
     border-radius: 12px;
     background: #f5f2f9;
     box-shadow: 0 1px 3px rgb(0 0 0 / 3%);
@@ -95,40 +96,55 @@
     align-content: center;
     justify-items: center;
     text-align: center;
+  }
 
-    dt {
-      display: flex;
-      grid-row: 3;
-      height: 16px;
-      align-items: center;
-      justify-content: center;
-      color: #4f434c;
-      font-family: Manrope, Inter, sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      line-height: 16px;
-      letter-spacing: 0.33px;
-      white-space: nowrap;
-    }
+  &__fact-label {
+    display: flex;
+    grid-row: 3;
+    height: 16px;
+    align-items: center;
+    justify-content: center;
+    color: #4f434c;
+    font-family: Manrope, Inter, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 0.33px;
+    white-space: nowrap;
+  }
 
-    dd {
-      display: flex;
-      grid-row: 2;
-      height: 26px;
-      margin: 0;
-      align-items: center;
-      justify-content: center;
-      color: #1b1b20;
-      font-family: Manrope, Inter, sans-serif;
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 26px;
-      white-space: nowrap;
-    }
+  &__fact-value {
+    display: flex;
+    grid-row: 2;
+    height: 26px;
+    align-items: center;
+    justify-content: center;
+    color: #1b1b20;
+    font-family: Manrope, Inter, sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+    white-space: nowrap;
   }
 
   &__fact--peb {
     grid-column: 7;
+  }
+
+  &__fact--equipment {
+    grid-template-rows: 22px 16px;
+    row-gap: 6px;
+
+    .summary__fact-label {
+      grid-row: 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &__fact--highlighted {
+      border-radius: 8px;
+      animation: summary-fact-pulse 420ms ease-in-out 2;
+    }
   }
 
   &__fact-icon {
@@ -140,8 +156,7 @@
   }
 
   &__peb {
-    height: auto !important;
-    grid-row: 1 / 3 !important;
+    grid-row: 1 / 3;
     align-self: center;
   }
 
@@ -150,6 +165,11 @@
     align-items: center;
     margin: 10px 0;
   }
+}
+
+@keyframes summary-fact-pulse {
+  0%, 100% { box-shadow: inset 0 0 0 1px transparent; }
+  50% { box-shadow: inset 0 0 0 1px #a37aab; }
 }
 
 @media (max-width: 720px) {
