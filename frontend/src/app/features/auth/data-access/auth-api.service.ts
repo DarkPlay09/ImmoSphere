@@ -108,7 +108,10 @@ export class AuthApiService {
     return this.http.post<{ message: string }>(
       `${environment.apiUrl}/api/auth/resend-confirmation`,
       { email },
-      { withCredentials: true },
+      {
+        headers: { 'Accept-Language': this.translate.currentLang() ?? 'fr' },
+        withCredentials: true,
+      },
     );
   }
 
@@ -116,7 +119,10 @@ export class AuthApiService {
     return this.http.post<{ message: string }>(
       `${environment.apiUrl}/api/auth/verify-email-pswd`,
       { email },
-      { withCredentials: true },
+      {
+        headers: { 'Accept-Language': this.translate.currentLang() ?? 'fr' },
+        withCredentials: true,
+      },
     );
   }
 
