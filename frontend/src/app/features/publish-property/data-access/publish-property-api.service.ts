@@ -65,6 +65,10 @@ export interface PropertyDraftDetail extends UpdatePropertyDraftRequest {
   region?: BelgiumRegion | null;
   cheminPeb?: string | null;
   identifiantAdresseBest?: string | null;
+  annonceurNom?: string | null;
+  annonceurEmail?: string | null;
+  annonceurTelephone?: string | null;
+  estProprietaire?: boolean;
 }
 
 export interface PebUploadResponse {

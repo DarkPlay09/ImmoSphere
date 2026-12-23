@@ -746,7 +746,11 @@ public class BienController : ControllerBase
             EtatVenteId = draft.EtatVenteId,
             TypeConfigurationId = draft.TypeConfigurationId,
             ProvinceId = draft.ProvinceId,
-            TypeChauffageId = draft.TypeChauffageId
+            TypeChauffageId = draft.TypeChauffageId,
+            AnnonceurNom = draft.AnnonceurNom,
+            AnnonceurEmail = draft.AnnonceurEmail,
+            AnnonceurTelephone = draft.AnnonceurTelephone,
+            EstProprietaire = draft.EstProprietaire
         };
     }
 

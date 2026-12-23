@@ -116,6 +116,10 @@ export class LocationComponent implements OnInit {
   private readonly annulationConfirmation = new Subject<void>();
   private readonly demandeVerificationAutomatique = new Subject<void>();
   private readonly draft = signal<PropertyDraftDetail | null>(null);
+  protected readonly isEditingExisting = computed(() => {
+    const draft = this.draft();
+    return draft !== null && (draft.statutPublication !== 'Brouillon' || draft.estProprietaire === false);
+  });
   protected readonly saveLabelKey = computed(() => this.draft()?.statutPublication === 'Publiee'
     ? 'publishProperty.actions.savePublished'
     : 'publishProperty.actions.save');

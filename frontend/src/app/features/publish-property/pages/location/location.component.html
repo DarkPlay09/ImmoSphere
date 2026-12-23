@@ -45,7 +45,11 @@
         </button>
       </section>
     } @else {
-      <form [formGroup]="form" (submit)="$event.preventDefault(); saveDraft(true)">
+      <form
+        [formGroup]="form"
+        [attr.autocomplete]="isEditingExisting() ? 'off' : null"
+        (submit)="$event.preventDefault(); saveDraft(true)"
+      >
         <section class="form-card" aria-labelledby="address-heading" [attr.inert]="saving() ? '' : null">
           <div class="form-card__heading">
             <div>
@@ -64,7 +68,7 @@
                 formControlName="codePostal"
                 [placeholder]="'publishProperty.locationStep.address.postcodePlaceholder' | translate"
                 inputmode="numeric"
-                autocomplete="postal-code"
+                [attr.autocomplete]="isEditingExisting() ? 'off' : 'postal-code'"
               />
               @if (hasError('codePostal', 'pattern')) {
                 <small class="field__error">{{
@@ -115,7 +119,7 @@
                 type="text"
                 formControlName="numero"
                 [placeholder]="'publishProperty.locationStep.address.numberPlaceholder' | translate"
-                autocomplete="address-line2"
+                [attr.autocomplete]="isEditingExisting() ? 'off' : 'address-line2'"
               />
             </label>
 
@@ -134,14 +138,17 @@
                 type="text"
                 formControlName="localite"
                 [placeholder]="'publishProperty.locationStep.address.cityPlaceholder' | translate"
-                autocomplete="address-level2"
+                [attr.autocomplete]="isEditingExisting() ? 'off' : 'address-level2'"
               />
             </label>
 
             <label class="field">
               <span>{{ 'publishProperty.locationStep.address.province' | translate }}</span>
               <span class="field__control ui-select">
-                <select formControlName="provinceId" autocomplete="address-level1">
+                <select
+                  formControlName="provinceId"
+                  [attr.autocomplete]="isEditingExisting() ? 'off' : 'address-level1'"
+                >
                   <option [ngValue]="null" disabled>
                     {{ 'publishProperty.locationStep.address.provincePlaceholder' | translate }}
                   </option>

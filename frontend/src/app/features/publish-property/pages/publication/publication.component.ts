@@ -101,6 +101,29 @@ export class PublicationComponent implements OnInit {
     return draft !== null && draft.statutPublication !== 'Brouillon';
   });
 
+  readonly isListingOwner = computed(() => this.draft()?.estProprietaire !== false);
+
+  /** Vrai lors de la modification d'une annonce existante (publiée, retirée ou appartenant à un autre agent). */
+  readonly isEditingExisting = computed(
+    () => this.editingExistingListing() || !this.isListingOwner(),
+  );
+
+  contactName(): string {
+    const draft = this.draft();
+    if (draft?.estProprietaire === false) {
+      return draft.annonceurNom?.trim() ?? '';
+    }
+    return draft?.annonceurNom?.trim() || this.session.displayName() || '';
+  }
+
+  contactEmail(): string {
+    const draft = this.draft();
+    if (draft?.estProprietaire === false) {
+      return draft.annonceurEmail?.trim() ?? '';
+    }
+    return draft?.annonceurEmail?.trim() || this.session.user()?.email?.trim() || '';
+  }
+
   readonly form = this.formBuilder.nonNullable.group({
     prix: this.formBuilder.control<number | null>(null, Validators.min(1)),
     phoneNumber: ['', [Validators.pattern(/^\+?(?:[\s().-]*\d){7,15}[\s().-]*$/)]],
@@ -115,7 +138,7 @@ export class PublicationComponent implements OnInit {
     this.form.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       if (this.workspace && this.form.dirty && this.draftId !== null) {
         this.workspace.stageFields(this.draftId, { prix: this.form.controls.prix.value });
-        if (this.form.controls.phoneNumber.dirty) {
+        if (this.isListingOwner() && this.form.controls.phoneNumber.dirty) {
           this.workspace.stagePhone(this.draftId, this.form.controls.phoneNumber.value);
         }
       }
@@ -147,10 +170,28 @@ export class PublicationComponent implements OnInit {
         next: ({ draft, completeness }) => {
           this.draft.set(draft);
           this.completeness.set(completeness);
-          this.form.patchValue({
-            prix: draft.prix && draft.prix > 0 ? draft.prix : null,
-            phoneNumber: this.workspace?.stagedPhone(id) ?? this.session.user()?.phoneNumber ?? '',
-          });
+          const owner = draft.estProprietaire !== false;
+          const initialPhone = !owner
+            ? (draft.annonceurTelephone ?? '')
+            : draft.statutPublication !== 'Brouillon' && draft.annonceurTelephone !== undefined
+              ? (draft.annonceurTelephone ?? '')
+              : (this.workspace?.stagedPhone(id) ??
+                draft.annonceurTelephone ??
+                this.session.user()?.phoneNumber ??
+                '');
+
+          this.form.patchValue(
+            {
+              prix: draft.prix && draft.prix > 0 ? draft.prix : null,
+              phoneNumber: initialPhone,
+            },
+            { emitEvent: false },
+          );
+          if (!owner) {
+            this.form.controls.phoneNumber.disable({ emitEvent: false });
+          } else {
+            this.form.controls.phoneNumber.enable({ emitEvent: false });
+          }
         },
         error: () => this.loadError.set(true),
       });
@@ -183,7 +224,7 @@ export class PublicationComponent implements OnInit {
   hasContactError(): boolean {
     return (
       this.publicationError() &&
-      !this.session.user()?.email?.trim() &&
+      !this.contactEmail() &&
       !this.form.controls.phoneNumber.value.trim()
     );
   }
@@ -227,10 +268,17 @@ export class PublicationComponent implements OnInit {
       return;
     }
 
+    const isOwner = draft.estProprietaire !== false;
     const {
       id: _id,
       statutPublication: _statutPublication,
       cheminPeb: _cheminPeb,
+      identifiantAdresseBest: _addressId,
+      region: _region,
+      annonceurNom: _annonceurNom,
+      annonceurEmail: _annonceurEmail,
+      annonceurTelephone: _annonceurTelephone,
+      estProprietaire: _estProprietaire,
       ...persistedValues
     } = draft;
     const request: UpdatePropertyDraftRequest = {
@@ -254,14 +302,18 @@ export class PublicationComponent implements OnInit {
 
     if (this.workspace && shouldPublish) {
       this.workspace.stageFields(id, { prix: request.prix });
-      this.workspace.stagePhone(id, phoneNumber);
+      if (isOwner) {
+        this.workspace.stagePhone(id, phoneNumber);
+      }
     }
 
+    const effectiveEmail = this.contactEmail();
+    const effectivePhone = isOwner ? phoneNumber : (draft.annonceurTelephone?.trim() ?? '');
     const invalidFields: string[] = [];
     if (shouldPublish && (request.prix == null || this.form.controls.prix.invalid))
       invalidFields.push('prix');
-    if (shouldPublish && !user.email.trim() && !phoneNumber) invalidFields.push('contact.moyen');
-    if (shouldPublish && phoneNumber && this.form.controls.phoneNumber.invalid)
+    if (shouldPublish && !effectiveEmail && !effectivePhone) invalidFields.push('contact.moyen');
+    if (shouldPublish && isOwner && phoneNumber && this.form.controls.phoneNumber.invalid)
       invalidFields.push('contact.telephone');
     const preflight: Observable<PropertyDraftCompleteness | null> =
       shouldPublish && (this.workspace || invalidFields.length > 0)
@@ -284,8 +336,13 @@ export class PublicationComponent implements OnInit {
         tap(() => this.draft.set({ ...draft, ...request })),
         switchMap(() => {
           if (this.workspace) {
-            if (this.form.controls.phoneNumber.dirty) this.workspace.stagePhone(id, phoneNumber);
+            if (isOwner && this.form.controls.phoneNumber.dirty) {
+              this.workspace.stagePhone(id, phoneNumber);
+            }
             return this.workspace.save(id);
+          }
+          if (!isOwner) {
+            return of(null);
           }
           return this.authApi
             .updateProfile(profileRequest)

@@ -229,7 +229,14 @@ public partial class BienRepository : IBienRepository
                 EtatVenteId = b.EtatVenteId,
                 TypeConfigurationId = b.TypeConfigurationId,
                 ProvinceId = b.ProvinceId,
-                TypeChauffageId = b.TypeChauffageId
+                TypeChauffageId = b.TypeChauffageId,
+                AnnonceurNom = ((b.Annonceur.Prenom ?? string.Empty) + " " + (b.Annonceur.Nom ?? string.Empty)).Trim(),
+                AnnonceurEmail = _context.Users
+                    .Where(u => u.Id == b.Annonceur.IdentityUserId)
+                    .Select(u => u.Email)
+                    .FirstOrDefault(),
+                AnnonceurTelephone = b.Annonceur.Telephone,
+                EstProprietaire = b.Annonceur.IdentityUserId == identityUserId
             })
             .SingleOrDefaultAsync(cancellationToken);
     }

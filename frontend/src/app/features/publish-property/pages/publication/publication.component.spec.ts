@@ -275,4 +275,61 @@ describe('PublicationComponent', () => {
     component.backToPresentation();
     expect(router.navigate).toHaveBeenCalledWith(['/publier-un-bien', 42, 'presentation']);
   });
+
+  it("charge les coordonnées de l'agent propriétaire sans autocomplétion ni mise à jour du profil gestionnaire", () => {
+    fixture.destroy();
+    vi.clearAllMocks();
+    publishApi.getDraft.mockReturnValueOnce(
+      of({
+        ...draft,
+        statutPublication: 'Publiee' as const,
+        annonceurNom: 'Claire Renard',
+        annonceurEmail: 'claire.renard@agence.be',
+        annonceurTelephone: '+32 4 987 65 43',
+        estProprietaire: false,
+      }),
+    );
+
+    fixture = TestBed.createComponent(PublicationComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    const phoneInput = el.querySelector<HTMLInputElement>('#publication-phone')!;
+    const formEl = el.querySelector<HTMLFormElement>('form')!;
+
+    expect(component.contactName()).toBe('Claire Renard');
+    expect(component.contactEmail()).toBe('claire.renard@agence.be');
+    expect(component.form.controls.phoneNumber.value).toBe('+32 4 987 65 43');
+    expect(component.form.controls.phoneNumber.disabled).toBe(true);
+    expect(phoneInput.getAttribute('autocomplete')).toBe('off');
+    expect(formEl.getAttribute('autocomplete')).toBe('off');
+    expect(el.textContent).toContain('Claire Renard');
+    expect(el.textContent).toContain('claire.renard@agence.be');
+    expect(el.textContent).not.toContain('Loick Carlier');
+    expect(el.textContent).not.toContain('loick.carlier@exemple.be');
+
+    component.form.controls.prix.setValue(425000);
+    component.saveDraft();
+
+    expect(publishApi.updateDraft).toHaveBeenCalledWith(
+      42,
+      expect.objectContaining({ prix: 425000 }),
+    );
+    const sentPayload = (publishApi.updateDraft.mock.calls[0] as unknown[])[1] as Record<string, unknown>;
+    expect(sentPayload['annonceurNom']).toBeUndefined();
+    expect(sentPayload['annonceurEmail']).toBeUndefined();
+    expect(sentPayload['annonceurTelephone']).toBeUndefined();
+    expect(sentPayload['estProprietaire']).toBeUndefined();
+    expect(authApi.updateProfile).not.toHaveBeenCalled();
+  });
+
+  it("conserve l'autocomplétion des informations personnelles lors de la création d'un nouveau brouillon", () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const phoneInput = el.querySelector<HTMLInputElement>('#publication-phone')!;
+
+    expect(component.isEditingExisting()).toBe(false);
+    expect(phoneInput.getAttribute('autocomplete')).toBe('tel');
+    expect(component.form.controls.phoneNumber.enabled).toBe(true);
+  });
 });

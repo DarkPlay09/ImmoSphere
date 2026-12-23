@@ -41,6 +41,49 @@ public sealed class DroitsGestionnaireBienTest
     }
 
     [TestMethod]
+    public async Task GestionnaireModifieAnnonceDUnAgent_ProprietaireEtCoordonneesAgentInchanges()
+    {
+        await using var db = CreerBase();
+        SemerContexte(db);
+        await db.SaveChangesAsync();
+        var agent = await db.Utilisateurs.SingleAsync(u => u.Id == 2);
+        agent.Telephone = "+32 4 999 88 77";
+        var agentUser = await db.Users.SingleAsync(u => u.Id == "id-agent-1a");
+        agentUser.Email = "agent1a@agence.test";
+        var gestionnaire = await db.Utilisateurs.SingleAsync(u => u.Id == 1);
+        gestionnaire.Telephone = "+32 4 111 22 33";
+        var gestUser = await db.Users.SingleAsync(u => u.Id == "id-gest-1");
+        gestUser.Email = "gest1@agence.test";
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+
+        var bienRepo = new BienRepository(db, NullLogger<BienRepository>.Instance);
+
+        var brouillon = await bienRepo.GetDraftAsync("id-gest-1", 100, CancellationToken.None);
+        Assert.IsNotNull(brouillon);
+        Assert.IsFalse(brouillon.EstProprietaire);
+        Assert.AreEqual("Prenom2 Nom2", brouillon.AnnonceurNom);
+        Assert.AreEqual("agent1a@agence.test", brouillon.AnnonceurEmail);
+        Assert.AreEqual("+32 4 999 88 77", brouillon.AnnonceurTelephone);
+
+        var statut = await bienRepo.UpdateDraftAsync("id-gest-1", 100, NouvelleModification("Titre corrigé"), CancellationToken.None);
+        Assert.AreEqual(StatutModificationBrouillonBien.Modifie, statut);
+
+        var bienApres = await db.Biens
+            .AsNoTracking()
+            .Include(b => b.Annonceur)
+            .ThenInclude(a => a.IdentityUser)
+            .SingleAsync(b => b.Id == 100);
+
+        Assert.AreEqual(2, bienApres.AnnonceurId);
+        Assert.AreEqual("Titre corrigé", bienApres.Titre);
+        Assert.AreEqual("Prenom2", bienApres.Annonceur.Prenom);
+        Assert.AreEqual("Nom2", bienApres.Annonceur.Nom);
+        Assert.AreEqual("+32 4 999 88 77", bienApres.Annonceur.Telephone);
+        Assert.AreEqual("agent1a@agence.test", bienApres.Annonceur.IdentityUser.Email);
+    }
+
+    [TestMethod]
     public async Task BienVendu_ModificationPublicationEtRetraitRefusesMemePourLeGestionnaire()
     {
         await using var db = CreerBase();

@@ -49,4 +49,8 @@ public sealed class BrouillonBienDetailResponseDto
     public int? TypeConfigurationId { get; init; }
     public int? ProvinceId { get; init; }
     public int? TypeChauffageId { get; init; }
+    public string? AnnonceurNom { get; init; }
+    public string? AnnonceurEmail { get; init; }
+    public string? AnnonceurTelephone { get; init; }
+    public bool EstProprietaire { get; init; }
 }
