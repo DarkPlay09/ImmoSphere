@@ -75,8 +75,9 @@ builder.Services.AddAntiforgery(options =>
 // ==========================================
 
 builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddScoped<IEmailService, SmtpEmailService>();
-builder.Services.AddScoped<IEmailWithAttachmentsService, SmtpEmailService>();
+builder.Services.AddScoped<IEmailService, LocalizedEmailService>();
+builder.Services.AddScoped<IEmailTransport, SmtpEmailService>();
+builder.Services.AddScoped<IEmailWithAttachmentsService, LocalizedEmailService>();
 builder.Services.AddScoped<ITokenService, JwtTokenService>();
 
 // ==========================================

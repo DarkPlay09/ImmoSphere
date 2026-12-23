@@ -1,4 +1,3 @@
-using System.Net;
 using ImmoSphere.Domain.Core.Admin;
 using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.Extensions.Logging;
@@ -29,23 +28,21 @@ public sealed class NotificationDemandesProService : INotificationDemandesProSer
         string entiteNom,
         DecisionDemandePro decision)
     {
-        string objetDemande = type == TypeDemandePro.CreationAgence
-            ? $"de création de l'agence <strong>{WebUtility.HtmlEncode(entiteNom)}</strong>"
-            : "de vérification de votre compte notaire";
-
-        string corps = decision.Statut == StatutDemandePro.Acceptee
-            ? $"<p>Votre demande {objetDemande} a été <strong>acceptée</strong> par l'équipe d'administration.</p>"
-            : $"""
-               <p>Votre demande {objetDemande} a été <strong>refusée</strong> par l'équipe d'administration.</p>
-               <p><strong>Motif :</strong> {WebUtility.HtmlEncode(decision.Motif ?? string.Empty)}</p>
-               """;
+        var accepted = decision.Statut == StatutDemandePro.Acceptee;
+        EmailType template;
+        if (type == TypeDemandePro.CreationAgence)
+            template = accepted ? EmailType.AgencyApproved : EmailType.AgencyRejected;
+        else
+            template = accepted ? EmailType.NotaryApproved : EmailType.NotaryRejected;
 
         try
         {
-            await _emailService.SendEmailAsync(
-                email,
-                "Décision sur votre demande professionnelle — ImmoSphere",
-                $"<h2>Bonjour {WebUtility.HtmlEncode(prenom)},</h2>{corps}");
+            await _emailService.SendEmailAsync(email, new EmailMessage(template)
+            {
+                FirstName = prenom,
+                Name = entiteNom,
+                Reason = decision.Motif
+            });
         }
         catch (Exception exception)
         {

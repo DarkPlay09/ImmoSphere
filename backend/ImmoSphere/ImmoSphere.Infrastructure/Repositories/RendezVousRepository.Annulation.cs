@@ -1,4 +1,6 @@
-﻿using System.Data;
+﻿using ImmoSphere.Domain.Services.Interfaces;
+using ImmoSphere.Infrastructure.Services.Email;
+using System.Data;
 using ImmoSphere.Domain.Core.Bien;
 using Microsoft.EntityFrameworkCore;
 
@@ -235,34 +237,13 @@ public partial class RendezVousRepository
                 ? bien.AnnonceurId
                 : rendezVous.ProposeParId;
 
-        var messageAnnulation = $"""
-                                 L'autre participant a annulé votre rendez-vous.
-
-                                 Visite concernée :
-                                 {FormaterDateNotification(rendezVous.DateHeure)}
-
-                                 Le rendez-vous est désormais annulé.
-                                 Vous ne devez plus vous présenter à cette visite.
-                                 """;
-
-        if (!string.IsNullOrWhiteSpace(motif))
+        var visite = new VisitDetails(rendezVous.Id, bien.Titre)
         {
-            messageAnnulation += $"\n\nMotif de l'annulation :\n{motif}";
-        }
-
-        if (demandeEnCours is not null)
-        {
-            messageAnnulation +=
-                "\n\nLa proposition de modification en cours a également été annulée.";
-        }
-
-        AjouterNotificationRendezVous(
-            rendezVous.Id,
-            destinataireAnnulationId,
-            bien.Titre,
-            "Rendez-vous annulé",
-            messageAnnulation,
-            maintenantUtc);
+            StartUtc = rendezVous.DateHeure,
+            ProposalCancelled = demandeEnCours != null
+        };
+        _context.NotificationsRendezVous.Add(AppointmentEmailQueue.Create(
+            destinataireAnnulationId, EmailType.VisitCancelled, visite, maintenantUtc, motif));
 
         await _context.SaveChangesAsync(cancellationToken);
 

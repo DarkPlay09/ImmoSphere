@@ -322,6 +322,6 @@ public sealed class ModerationAdminServicesTest
 
     private sealed class FakeEmailService : IEmailService
     {
-        public Task SendEmailAsync(string toEmail, string subject, string htmlContent) => Task.CompletedTask;
+        public Task SendEmailAsync(string toEmail, EmailMessage message) => Task.CompletedTask;
     }
 }

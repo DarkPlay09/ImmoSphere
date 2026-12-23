@@ -229,7 +229,8 @@ public class AuthController : ControllerBase
     {
         try
         {
-            await _registerService.ResendConfirmationCodeAsync(request.Email);
+            await _registerService.ResendConfirmationCodeAsync(
+                request.Email, HttpContext?.Request.Headers.AcceptLanguage.ToString());
         }
         catch (Exception e)
         {
@@ -421,7 +422,8 @@ public class AuthController : ControllerBase
 
         try
         {
-            bool result = await _loginService.SendVerificationEmail(request.Email);
+            bool result = await _loginService.SendVerificationEmail(
+                request.Email, HttpContext?.Request.Headers.AcceptLanguage.ToString());
 
             _logger.LogInformation(
                 "Demande de réinitialisation traitée. Envoi déclenché : {Result}",

@@ -174,7 +174,7 @@ public sealed class AgentRequiredFieldsTest
 
     private sealed class FakeEmailService : IEmailService
     {
-        public Task SendEmailAsync(string toEmail, string subject, string htmlBody) => Task.CompletedTask;
+        public Task SendEmailAsync(string toEmail, EmailMessage message) => Task.CompletedTask;
     }
 
     private sealed class FakeEmailConfirmationService : IEmailConfirmationService

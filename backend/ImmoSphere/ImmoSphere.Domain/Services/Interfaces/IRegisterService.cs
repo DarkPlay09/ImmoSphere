@@ -16,5 +16,5 @@ public interface IRegisterService
 
     public Task<string?> VerifyCodeAsync(string email, string code);
 
-    Task ResendConfirmationCodeAsync(string email);
+    Task ResendConfirmationCodeAsync(string email, string? language = null);
 }

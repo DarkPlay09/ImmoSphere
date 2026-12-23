@@ -18,7 +18,7 @@ public sealed class NotificationEquipeAgenceServiceTest
     }
 
     [TestMethod]
-    public async Task EmailShouldEncodeTheAgencyName()
+    public async Task EmailShouldForwardTheAgencyName()
     {
         var email = new FakeEmailService();
         var service = new NotificationEquipeAgenceService(email, NullLogger<NotificationEquipeAgenceService>.Instance);
@@ -26,7 +26,8 @@ public sealed class NotificationEquipeAgenceServiceTest
         await service.NotifierRetraitAsync("claire@example.test", "Claire", "<b>Immo</b>");
 
         Assert.AreEqual("claire@example.test", email.Destinataire);
-        Assert.Contains("&lt;b&gt;Immo&lt;/b&gt;", email.Contenu!);
+        Assert.AreEqual(EmailType.AgencyLeft, email.Message!.Type);
+        Assert.AreEqual("<b>Immo</b>", email.Message.Name);
     }
 
     [TestMethod]
@@ -38,19 +39,19 @@ public sealed class NotificationEquipeAgenceServiceTest
         await service.NotifierPromotionGestionnaireAsync("claire@example.test", "Claire", "Immo Meuse");
 
         Assert.AreEqual("claire@example.test", email.Destinataire);
-        Assert.Contains("gestionnaire", email.Contenu!);
+        Assert.AreEqual(EmailType.AgencyManager, email.Message!.Type);
     }
 
     private sealed class FakeEmailService : IEmailService
     {
         public Exception? Erreur { get; init; }
         public string? Destinataire { get; private set; }
-        public string? Contenu { get; private set; }
+        public EmailMessage? Message { get; private set; }
 
-        public Task SendEmailAsync(string to, string subject, string body)
+        public Task SendEmailAsync(string to, EmailMessage message)
         {
             Destinataire = to;
-            Contenu = body;
+            Message = message;
             return Erreur is null ? Task.CompletedTask : Task.FromException(Erreur);
         }
     }

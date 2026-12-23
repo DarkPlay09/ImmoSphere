@@ -60,7 +60,7 @@ public class AgencyRequestServiceTest
     {
         public string? Recipient { get; private set; }
 
-        public Task SendEmailAsync(string to, string subject, string body)
+        public Task SendEmailAsync(string to, EmailMessage message)
         {
             Recipient = to;
             if (!available) throw new InvalidOperationException();

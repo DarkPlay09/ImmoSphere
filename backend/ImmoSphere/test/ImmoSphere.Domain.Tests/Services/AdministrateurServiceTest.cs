@@ -214,7 +214,7 @@ public sealed class AdministrateurServiceTest
     {
         public int Calls { get; private set; }
 
-        public Task SendEmailAsync(string toEmail, string subject, string htmlContent)
+        public Task SendEmailAsync(string toEmail, EmailMessage message)
         {
             Calls++;
             throw new InvalidOperationException("SMTP indisponible");

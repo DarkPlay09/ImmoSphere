@@ -287,7 +287,7 @@ public sealed class ContenusAdminServicesTest
     }
 
     [TestMethod]
-    public async Task NotificationServiceShouldSendEncodedDecisionEmailsAndSwallowSmtpErrors()
+    public async Task NotificationServiceShouldSendDecisionEmailsAndSwallowSmtpErrors()
     {
         var email = new FakeEmailService();
         var service = new NotificationDemandesProService(email, NullLogger<NotificationDemandesProService>.Instance);
@@ -300,8 +300,9 @@ public sealed class ContenusAdminServicesTest
             new DecisionDemandePro(StatutDemandePro.Refusee, "Motif <script>", NowUtc));
 
         Assert.AreEqual("lea@example.test", email.LastTo);
-        StringAssert.Contains(email.LastBody, "&lt;Horizon&gt;");
-        StringAssert.Contains(email.LastBody, "&lt;script&gt;");
+        Assert.AreEqual(EmailType.AgencyRejected, email.LastMessage!.Type);
+        Assert.AreEqual("Agence <Horizon>", email.LastMessage.Name);
+        Assert.AreEqual("Motif <script>", email.LastMessage.Reason);
 
         email.ThrowOnSend = true;
         await service.NotifierDecisionAsync(
@@ -468,9 +469,9 @@ public sealed class ContenusAdminServicesTest
     {
         public bool ThrowOnSend { get; set; }
         public string? LastTo { get; private set; }
-        public string LastBody { get; private set; } = string.Empty;
+        public EmailMessage? LastMessage { get; private set; }
 
-        public Task SendEmailAsync(string toEmail, string subject, string htmlBody)
+        public Task SendEmailAsync(string toEmail, EmailMessage message)
         {
             if (ThrowOnSend)
             {
@@ -478,7 +479,7 @@ public sealed class ContenusAdminServicesTest
             }
 
             LastTo = toEmail;
-            LastBody = htmlBody;
+            LastMessage = message;
             return Task.CompletedTask;
         }
     }

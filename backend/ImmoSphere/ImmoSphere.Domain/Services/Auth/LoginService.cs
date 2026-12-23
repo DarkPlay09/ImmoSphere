@@ -70,7 +70,7 @@ public class LoginService : ILoginService
      *
      */
 
-    public async Task<bool> SendVerificationEmail(string email)
+    public async Task<bool> SendVerificationEmail(string email, string? language = null)
     {
         if (string.IsNullOrWhiteSpace(email))
             throw new ArgumentException("Adresse e-mail manquante.");
@@ -87,12 +87,11 @@ public class LoginService : ILoginService
         if (!created)
             return false;
 
-        await _emailService.SendEmailAsync(
-            email,
-            "ImmoSphère - Réinitialisation du mot de passe",
-            $"Votre code de réinitialisation est : {code}\n" +
-            "Ce code expire dans 10 minutes."
-        );
+        await _emailService.SendEmailAsync(email, new EmailMessage(EmailType.PasswordReset)
+        {
+            Language = language,
+            Code = code
+        });
         return true;
     }
 

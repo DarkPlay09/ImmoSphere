@@ -1,4 +1,3 @@
-using System.Net;
 using ImmoSphere.Domain.Services.Interfaces;
 using Microsoft.Extensions.Logging;
 
@@ -20,55 +19,19 @@ public sealed class NotificationEquipeAgenceService : INotificationEquipeAgence
     }
 
     public Task NotifierRattachementAsync(string email, string prenom, string nomAgence) =>
-        EnvoyerAsync(
-            email,
-            "Vous avez rejoint une agence sur ImmoSphere",
-            $"""
-             <h2>Bonjour {WebUtility.HtmlEncode(prenom)},</h2>
-             <p>
-                 Vous faites désormais partie de l'équipe de
-                 <strong>{WebUtility.HtmlEncode(nomAgence)}</strong> sur ImmoSphere.
-             </p>
-             <p>Vous pouvez dès à présent gérer vos annonces au nom de l'agence.</p>
-             <p>Si ce rattachement vous semble être une erreur, contactez l'agence.</p>
-             """);
+        EnvoyerAsync(email, new EmailMessage(EmailType.AgencyJoined) { FirstName = prenom, Name = nomAgence });
 
     public Task NotifierRetraitAsync(string email, string prenom, string nomAgence) =>
-        EnvoyerAsync(
-            email,
-            "Vous ne faites plus partie d'une agence sur ImmoSphere",
-            $"""
-             <h2>Bonjour {WebUtility.HtmlEncode(prenom)},</h2>
-             <p>
-                 Vous avez été retiré de l'équipe de
-                 <strong>{WebUtility.HtmlEncode(nomAgence)}</strong> sur ImmoSphere.
-             </p>
-             <p>Votre compte professionnel reste actif.</p>
-             <p>Si ce retrait vous semble être une erreur, contactez l'agence.</p>
-             """);
+        EnvoyerAsync(email, new EmailMessage(EmailType.AgencyLeft) { FirstName = prenom, Name = nomAgence });
 
     public Task NotifierPromotionGestionnaireAsync(string email, string prenom, string nomAgence) =>
-        EnvoyerAsync(
-            email,
-            "Vous êtes maintenant gestionnaire d'une agence sur ImmoSphere",
-            $"""
-             <h2>Bonjour {WebUtility.HtmlEncode(prenom)},</h2>
-             <p>
-                 Vous êtes désormais agent gestionnaire de
-                 <strong>{WebUtility.HtmlEncode(nomAgence)}</strong> sur ImmoSphere.
-             </p>
-             <p>
-                 Vous pouvez gérer le profil de l'agence, son équipe, ses annonces, ses rendez-vous,
-                 ses avis et son abonnement depuis l'espace de gestion de l'agence.
-             </p>
-             <p>Si ce changement vous semble être une erreur, contactez l'agence.</p>
-             """);
+        EnvoyerAsync(email, new EmailMessage(EmailType.AgencyManager) { FirstName = prenom, Name = nomAgence });
 
-    private async Task EnvoyerAsync(string email, string sujet, string contenu)
+    private async Task EnvoyerAsync(string email, EmailMessage message)
     {
         try
         {
-            await _emailService.SendEmailAsync(email, sujet, contenu);
+            await _emailService.SendEmailAsync(email, message);
         }
         catch (Exception exception)
         {

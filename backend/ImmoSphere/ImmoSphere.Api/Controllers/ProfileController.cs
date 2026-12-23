@@ -66,10 +66,11 @@ public class ProfileController  : ControllerBase
             return Conflict(new { code = "profile_conflict" });
         }
 
-        await emailService.SendEmailAsync(
-            email,
-            "Confirmez votre nouvelle adresse e-mail ImmoSphere",
-            ImmoSphereEmailTemplate.EmailChangeConfirmation(code));
+        await emailService.SendEmailAsync(email, new EmailMessage(EmailType.EmailChange)
+        {
+            AccountId = user.Id,
+            Code = code
+        });
 
         return NoContent();
     }
