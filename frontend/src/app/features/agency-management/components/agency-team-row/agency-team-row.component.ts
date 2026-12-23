@@ -11,8 +11,7 @@ import { memberFullName, memberInitials, propertiesCountKey } from '../../pages/
 
 /**
  * Ligne d'un agent dans le tableau de l'équipe (maquette 336:4284).
- * Le menu « ⋮ » permet de définir l'agent comme gestionnaire (US 27.3) ou de le retirer (UC27) ;
- * le profil et la modification n'existent pas encore : ces deux actions restent visibles mais inactives.
+ * Propose l'aperçu du profil et le menu « ⋮ » (définir/retirer le rôle de gestionnaire ou retirer de l'agence).
  */
 @Component({
   selector: 'tr[app-agency-team-row]',

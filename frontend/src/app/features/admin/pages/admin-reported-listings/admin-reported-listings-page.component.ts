@@ -3,6 +3,8 @@ import {
   Component,
   computed,
   inject,
+  input,
+  output,
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
@@ -18,10 +20,12 @@ import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loadi
 import { PaginationComponent } from '../../../../shared/ui/pagination/pagination.component';
 import type { PaginationState } from '../../../../shared/ui/pagination/pagination.model';
 import { AdminListingDetailDialogComponent } from '../../components/admin-listing-detail-dialog/admin-listing-detail-dialog.component';
+import { AdminCountersStore } from '../../data-access/admin-counters.store';
 import { AdminModerationApiService } from '../../data-access/admin-moderation-api.service';
 import type {
   ReportedListingSummary,
   ReportedListingTab,
+  ReportedListingsCounters,
   ReportedListingsFilters,
   ReportedListingsPage,
 } from '../../models/admin-moderation.model';
@@ -64,8 +68,12 @@ interface Announcement {
 })
 export class AdminReportedListingsPageComponent {
   private readonly api = inject(AdminModerationApiService);
+  private readonly countersStore = inject(AdminCountersStore, { optional: true });
   private readonly router = inject(Router);
   private readonly translate = inject(TranslateService);
+
+  readonly embedded = input(false);
+  readonly countersChanged = output<ReportedListingsCounters>();
 
   readonly queryText = signal('');
   readonly filters = signal<ReportedListingsFilters>({
@@ -158,6 +166,7 @@ export class AdminReportedListingsPageComponent {
       key: 'admin.reportedListings.notices.removed',
       params: { title: event.title },
     });
+    this.countersStore?.refresh();
     this.retry();
   }
 
@@ -165,25 +174,25 @@ export class AdminReportedListingsPageComponent {
     return resolveApiImageUrl(item.imageUrl);
   }
 
-  listingRoute(item: ReportedListingSummary): readonly (string | number)[] {
-    return item.statut === 'retiree'
-      ? ['/publier-un-bien']
-      : ['/properties', item.bienId];
+  isPublicListing(item: ReportedListingSummary): boolean {
+    return item.statut !== 'retiree';
   }
 
-  listingQueryParams(item: ReportedListingSummary): Record<string, number> | null {
-    return item.statut === 'retiree' ? { draftId: item.bienId } : null;
+  listingRoute(item: ReportedListingSummary): readonly (string | number)[] {
+    return ['/properties', item.bienId];
   }
 
   onRowClick(event: MouseEvent, item: ReportedListingSummary): void {
+    if (!this.isPublicListing(item)) {
+      return;
+    }
+
     const target = event.target as HTMLElement | null;
     if (target?.closest('a, button, input, select, textarea')) {
       return;
     }
 
-    void this.router.navigate(this.listingRoute(item), {
-      queryParams: this.listingQueryParams(item) ?? undefined,
-    });
+    void this.router.navigate(this.listingRoute(item));
   }
 
   locationText(item: ReportedListingSummary): string {
@@ -212,6 +221,7 @@ export class AdminReportedListingsPageComponent {
       this.pageData.update((current) => ({ ...current, items: [], totalCount: 0, totalPages: 1 }));
     } else {
       this.pageData.set(result.page);
+      this.countersChanged.emit(result.page.compteurs);
     }
   }
 }

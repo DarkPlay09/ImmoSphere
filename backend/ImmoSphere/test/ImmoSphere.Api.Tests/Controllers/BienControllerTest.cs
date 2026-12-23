@@ -500,6 +500,21 @@ public sealed class BienControllerTest
     }
 
     [TestMethod]
+    public void ModificationRequestDtoCannotCarryOrOverwriteOwnerFields()
+    {
+        var dtoProperties = typeof(ModificationBrouillonBienRequestDto)
+            .GetProperties()
+            .Select(p => p.Name)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        Assert.IsFalse(dtoProperties.Contains("AnnonceurId"));
+        Assert.IsFalse(dtoProperties.Contains("OwnerId"));
+        Assert.IsFalse(dtoProperties.Contains("UtilisateurId"));
+        Assert.IsFalse(dtoProperties.Contains("IdentityUserId"));
+        Assert.IsFalse(dtoProperties.Contains("AgentId"));
+    }
+
+    [TestMethod]
     public async Task DeleteDraftShouldReturnNoContent()
     {
         var service = new StubBienService(new Bien());

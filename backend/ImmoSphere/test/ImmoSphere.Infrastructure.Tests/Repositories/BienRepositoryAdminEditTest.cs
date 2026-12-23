@@ -5,7 +5,7 @@ using ImmoSphere.Infrastructure.Persistence.Entities;
 using ImmoSphere.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace ImmoSphere.Infrastructure.Tests.Repositories;
 
@@ -13,7 +13,7 @@ namespace ImmoSphere.Infrastructure.Tests.Repositories;
 public sealed class BienRepositoryAdminEditTest
 {
     [TestMethod]
-    public async Task AdminCanReadAndUpdateAgencyListingWithAuditLogWhileUnauthorizedRolesAreRejected()
+    public async Task AdminCannotReadOrUpdateAnotherUsersListingButCanEditOwnListing()
     {
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()
             .UseInMemoryDatabase(Guid.NewGuid().ToString())
@@ -49,28 +49,39 @@ public sealed class BienRepositoryAdminEditTest
 
         db.TypesBien.Add(new TypeBienEntity { Id = 1, Libelle = "Maison" });
         db.TypesTransaction.Add(new TypeTransactionEntity { Id = 1, Libelle = "Vendre" });
-        db.Biens.Add(new BienEntity
-        {
-            Id = 100,
-            AnnonceurId = 1,
-            TypeBienId = 1,
-            TypeTransactionId = 1,
-            Titre = "Maison initiale",
-            StatutPublication = StatutAnnonce.Publiee
-        });
+        db.Biens.AddRange(
+            new BienEntity
+            {
+                Id = 100,
+                AnnonceurId = 1,
+                TypeBienId = 1,
+                TypeTransactionId = 1,
+                Titre = "Maison initiale",
+                StatutPublication = StatutAnnonce.Publiee
+            },
+            new BienEntity
+            {
+                Id = 101,
+                AnnonceurId = 2,
+                TypeBienId = 1,
+                TypeTransactionId = 1,
+                Titre = "Maison personnelle admin",
+                StatutPublication = StatutAnnonce.Publiee
+            });
         await db.SaveChangesAsync();
 
-        var logger = new CapturingLogger<BienRepository>();
-        var repository = new BienRepository(db, logger);
+        var repository = new BienRepository(db, NullLogger<BienRepository>.Instance);
 
         var modification = new ModificationBrouillonBien
         {
-            Titre = "Maison corrigée par admin",
+            Titre = "Maison modifiée",
             TypeBienId = 1,
             TypeTransactionId = 1
         };
 
-        // Client, notaire, agent et gestionnaire d'une autre agence sont tous refusés (Interdit → 403).
+        // Administrateur, client, notaire, agent et gestionnaire d'une autre agence sont tous refusés (Interdit → 403).
+        Assert.AreEqual(StatutModificationBrouillonBien.Interdit,
+            await repository.UpdateDraftAsync("admin-id", 100, modification, CancellationToken.None));
         Assert.AreEqual(StatutModificationBrouillonBien.Interdit,
             await repository.UpdateDraftAsync("client-id", 100, modification, CancellationToken.None));
         Assert.AreEqual(StatutModificationBrouillonBien.Interdit,
@@ -80,37 +91,20 @@ public sealed class BienRepositoryAdminEditTest
         Assert.AreEqual(StatutModificationBrouillonBien.Interdit,
             await repository.UpdateDraftAsync("other-manager-id", 100, modification, CancellationToken.None));
 
-        // L'administrateur peut consulter et modifier l'annonce avec trace structurée (admin, bien, agence).
-        var draft = await repository.GetDraftAsync("admin-id", 100, CancellationToken.None);
-        Assert.IsNotNull(draft);
-        Assert.AreEqual("Maison initiale", draft.Titre);
+        Assert.IsNull(await repository.GetDraftAsync("admin-id", 100, CancellationToken.None));
 
-        var updateResult = await repository.UpdateDraftAsync("admin-id", 100, modification, CancellationToken.None);
-        Assert.AreEqual(StatutModificationBrouillonBien.Modifie, updateResult);
+        var untouched = await db.Biens.AsNoTracking().SingleAsync(b => b.Id == 100);
+        Assert.AreEqual("Maison initiale", untouched.Titre);
 
-        var updated = await db.Biens.AsNoTracking().SingleAsync(b => b.Id == 100);
-        Assert.AreEqual("Maison corrigée par admin", updated.Titre);
+        // L'administrateur peut toujours consulter et modifier sa propre annonce (espace personnel).
+        var ownDraft = await repository.GetDraftAsync("admin-id", 101, CancellationToken.None);
+        Assert.IsNotNull(ownDraft);
+        Assert.AreEqual("Maison personnelle admin", ownDraft.Titre);
 
-        Assert.IsTrue(
-            logger.Messages.Any(m => m.Contains("100") && m.Contains("admin-id") && m.Contains("10")),
-            "Une trace Serilog contenant l'identifiant du bien, de l'administrateur et de l'agence est attendue.");
-    }
+        var ownUpdate = await repository.UpdateDraftAsync("admin-id", 101, modification, CancellationToken.None);
+        Assert.AreEqual(StatutModificationBrouillonBien.Modifie, ownUpdate);
 
-    private sealed class CapturingLogger<T> : ILogger<T>
-    {
-        public List<string> Messages { get; } = [];
-
-        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
-        public bool IsEnabled(LogLevel logLevel) => true;
-
-        public void Log<TState>(
-            LogLevel logLevel,
-            EventId eventId,
-            TState state,
-            Exception? exception,
-            Func<TState, Exception?, string> formatter)
-        {
-            Messages.Add(formatter(state, exception));
-        }
+        var updatedOwn = await db.Biens.AsNoTracking().SingleAsync(b => b.Id == 101);
+        Assert.AreEqual("Maison modifiée", updatedOwn.Titre);
     }
 }

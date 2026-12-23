@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import { inject, isDevMode } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 import { PublishPropertyApiService } from './features/publish-property/data-access/publish-property-api.service';
 import { PublicationWorkspaceApi } from './features/publish-property/data-access/publication-workspace.api';
 import { confirmPublicationExit } from './features/publish-property/utils/publication-exit.guard';
@@ -6,8 +7,6 @@ import { MainLayoutComponent } from './layout/main-layout/main-layout.component'
 import { agencyManagerGuard } from './features/agency-management/guards/agency-manager.guard';
 import { agencyMemberGuard } from './features/agency-management/guards/agency-member.guard';
 import { authenticatedGuard } from './features/auth/guards/authenticated.guard';
-
-import { isDevMode } from '@angular/core';
 
 import { notaryManagementGuard } from './features/notary-management/guards/notary-management.guard';
 import { adminGuard } from './features/admin/guards/admin.guard';
@@ -426,10 +425,10 @@ export const routes: Routes = [
       },
       {
         path: 'reported-listings',
-        loadComponent: () =>
-          import('./features/admin/pages/admin-reported-listings/admin-reported-listings-page.component').then(
-            (m) => m.AdminReportedListingsPageComponent,
-          ),
+        redirectTo: () =>
+          inject(Router).createUrlTree(['/admin/listings'], {
+            queryParams: { tab: 'reported' },
+          }),
       },
       {
         path: 'reported-reviews',

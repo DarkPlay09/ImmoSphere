@@ -76,11 +76,29 @@ describe('AdminReportedListingsPageComponent', () => {
     const navSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
     const cell = el().querySelector<HTMLElement>('.admin-listings__cell--date')!;
     cell.click();
-    expect(navSpy).toHaveBeenCalledWith(['/properties', 55], { queryParams: undefined });
+    expect(navSpy).toHaveBeenCalledWith(['/properties', 55]);
 
     navSpy.mockClear();
     el().querySelector<HTMLButtonElement>('.admin-listings__examine-btn')!.click();
     expect(navSpy).not.toHaveBeenCalled();
     expect(fixture.componentInstance.selectedBienId()).toBe(55);
+  });
+
+  it("masque l'en-tête en mode intégré et ne crée pas de lien vers l'éditeur pour une annonce retirée", async () => {
+    fixture.componentRef.setInput('embedded', true);
+    api.getReportedListings.mockReturnValue(
+      of({
+        ...PAGE,
+        items: [{ ...PAGE.items[0], statut: 'retiree' }],
+      }),
+    );
+    fixture.componentInstance.retry();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(el().querySelector('.admin-listings__header')).toBeNull();
+    expect(el().querySelectorAll('.admin-listings__listing-link')).toHaveLength(0);
+    expect(el().querySelectorAll('a[href*="/publier-un-bien"]')).toHaveLength(0);
   });
 });

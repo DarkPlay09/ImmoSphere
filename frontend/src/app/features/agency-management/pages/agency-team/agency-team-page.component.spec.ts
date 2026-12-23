@@ -68,6 +68,17 @@ describe('AgencyTeamPageComponent', () => {
     expect(rows()[1].querySelector('th')?.textContent).toContain('Claire Renard');
   });
 
+  it("n'affiche aucun bouton d'action indisponible dans la colonne Actions", async () => {
+    await render();
+
+    for (const row of rows()) {
+      expect(row.querySelector('.team-row__actions [aria-disabled="true"]')).toBeNull();
+      expect(row.querySelector('.team-row__actions img[src*="edit.svg"]')).toBeNull();
+      expect(row.querySelectorAll('.team-row__action--interactive')).toHaveLength(1);
+      expect(row.querySelector('app-agency-team-row-menu')).not.toBeNull();
+    }
+  });
+
   it('relie la pastille « N biens » aux annonces de l’agent, sauf sans bien', async () => {
     api.getTeam.mockReturnValue(of([MANAGER, { ...AGENT, assignedPropertiesCount: 0 }]));
 

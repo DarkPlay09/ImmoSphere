@@ -31,15 +31,6 @@
               {{ 'admin.allListings.actions.backToList' | translate }}
             </a>
             <div class="property-detail__admin-actions">
-              @if (currentState.property.etatCommercial !== 'Vendu') {
-                <a
-                  class="property-detail__admin-edit"
-                  [routerLink]="['/publier-un-bien']"
-                  [queryParams]="{ draftId: currentState.property.id }"
-                >
-                  {{ 'admin.allListings.actions.edit' | translate }}
-                </a>
-              }
               <button
                 type="button"
                 class="property-detail__admin-delete"

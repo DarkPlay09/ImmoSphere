@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { pluralKey } from '../../../../shared/avis/utils/avis-format';
+import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
 import { stripRichTextFormatting } from '../../../../shared/rich-text/rich-text.parser';
 import { formatRating } from '../../../../shared/utils/format-rating';
 import { Agence } from '../../models/agence.model';
@@ -45,6 +46,9 @@ export class AgenceCardComponent {
 
   /** Première lettre du nom, affichée dans le placeholder du logo. */
   readonly initial = computed(() => this.agence().name.charAt(0).toUpperCase());
+
+  /** URL complète du logo servi par l'API (ou null si absent). */
+  readonly logoSrc = computed(() => resolveApiImageUrl(this.agence().logoUrl ?? null));
 
   /** Nombre de biens affiché seulement s'il est renseigné et non nul (l'API renvoie 0 sans bien). */
   readonly propertyCount = computed(() => this.agence().propertyCount || null);

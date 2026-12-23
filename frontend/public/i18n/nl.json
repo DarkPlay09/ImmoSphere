@@ -2367,7 +2367,6 @@
       },
       "actions": {
         "view": "Profielvoorbeeld van {{name}} bekijken",
-        "edit": "{{name}} bewerken (binnenkort beschikbaar)",
         "more": "Meer acties voor {{name}}"
       },
       "loading": "Team wordt geladen...",
@@ -4041,8 +4040,7 @@
       "proRequests": "Pro-aanvragen",
       "moderation": "Moderatie",
       "users": "Gebruikers",
-      "allListings": "Alle advertenties",
-      "reportedListings": "Gemelde advertenties",
+      "listings": "Advertenties",
       "reportedReviews": "Gemelde beoordelingen",
       "platform": "Platformbeheer",
       "administrators": "Beheerders",
@@ -4676,8 +4674,13 @@
       }
     },
     "allListings": {
-      "title": "Alle advertenties",
-      "subtitle": "Zoek en beheer alle advertenties op het platform, ook zonder voorafgaande melding.",
+      "title": "Advertenties",
+      "subtitle": "Bekijk alle advertenties op het platform en behandel meldingen.",
+      "tabsLabel": "Advertentieweergave",
+      "tabs": {
+        "all": "Alle advertenties",
+        "reported": "Gemeld"
+      },
       "filtersLabel": "Filters voor alle advertenties",
       "searchLabel": "Een advertentie zoeken",
       "searchPlaceholder": "Zoek op titel, referentie, gemeente of kantoor...",
@@ -4717,10 +4720,8 @@
       "actions": {
         "delete": "Verwijderen",
         "deleteAria": "Advertentie ‘{{title}}’ verwijderen",
-        "edit": "Bewerken",
-        "editAria": "Advertentie ‘{{title}}’ bewerken",
         "openAria": "Advertentie ‘{{title}}’ openen",
-        "backToList": "Terug naar alle advertenties",
+        "backToList": "Terug naar advertenties",
         "adminBarLabel": "Beheerdersacties voor deze advertentie"
       },
       "empty": {

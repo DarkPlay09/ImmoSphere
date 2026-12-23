@@ -47,42 +47,28 @@
     gap: 10px;
   }
 
-  &__admin-edit,
   &__admin-delete {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     padding: 8px 16px;
     border-radius: 8px;
+    border: 1px solid #f5c2c7;
+    background: #fef2f2;
+    color: #b42318;
     font: inherit;
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
 
+    &:hover {
+      background: #fee2e2;
+    }
+
     &:focus-visible {
       outline: 2px solid #521453;
       outline-offset: 2px;
-    }
-  }
-
-  &__admin-edit {
-    border: 1px solid #521453;
-    background: #521453;
-    color: #ffffff;
-
-    &:hover {
-      background: #6c2d6b;
-    }
-  }
-
-  &__admin-delete {
-    border: 1px solid #f5c2c7;
-    background: #fef2f2;
-    color: #b42318;
-
-    &:hover {
-      background: #fee2e2;
     }
   }
 

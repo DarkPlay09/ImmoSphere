@@ -43,7 +43,12 @@
         <p>{{ 'publishProperty.publicationStep.subtitle' | translate }}</p>
       </header>
 
-      <form [formGroup]="form" (ngSubmit)="saveDraft()" novalidate>
+      <form
+        [formGroup]="form"
+        [attr.autocomplete]="isEditingExisting() ? 'off' : null"
+        (ngSubmit)="saveDraft()"
+        novalidate
+      >
         <section class="form-card" aria-labelledby="price-heading">
           <div class="form-card__heading">
             <div>
@@ -89,14 +94,14 @@
             <div class="contact-field">
               <span>{{ 'publishProperty.publicationStep.contact.name' | translate }}</span>
               <strong>{{
-                session.displayName() ||
+                contactName() ||
                   ('publishProperty.publicationStep.contact.notProvided' | translate)
               }}</strong>
             </div>
             <div class="contact-field">
               <span>{{ 'publishProperty.publicationStep.contact.email' | translate }}</span>
               <strong>{{
-                session.user()?.email ||
+                contactEmail() ||
                   ('publishProperty.publicationStep.contact.notProvided' | translate)
               }}</strong>
             </div>
@@ -107,7 +112,8 @@
               <input
                 id="publication-phone"
                 type="tel"
-                autocomplete="tel"
+                [attr.autocomplete]="isEditingExisting() ? 'off' : 'tel'"
+                [readonly]="!isListingOwner()"
                 formControlName="phoneNumber"
                 [placeholder]="
                   'publishProperty.publicationStep.contact.phonePlaceholder' | translate

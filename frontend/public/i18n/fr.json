@@ -2370,7 +2370,6 @@
       },
       "actions": {
         "view": "Aperçu du profil de {{name}}",
-        "edit": "Modifier {{name}} (bientôt disponible)",
         "more": "Autres actions pour {{name}}"
       },
       "loading": "Chargement de l’équipe...",
@@ -4044,8 +4043,7 @@
       "proRequests": "Demandes pro",
       "moderation": "Modération",
       "users": "Utilisateurs",
-      "allListings": "Toutes les annonces",
-      "reportedListings": "Annonces signalées",
+      "listings": "Annonces",
       "reportedReviews": "Avis signalés",
       "platform": "Gestion de la plateforme",
       "administrators": "Administrateurs",
@@ -4679,8 +4677,13 @@
       }
     },
     "allListings": {
-      "title": "Toutes les annonces",
-      "subtitle": "Recherchez et gérez l’ensemble des annonces de la plateforme, même sans signalement préalable.",
+      "title": "Annonces",
+      "subtitle": "Consultez l’ensemble des annonces de la plateforme et traitez les signalements.",
+      "tabsLabel": "Vue des annonces",
+      "tabs": {
+        "all": "Toutes les annonces",
+        "reported": "Signalées"
+      },
       "filtersLabel": "Filtres de toutes les annonces",
       "searchLabel": "Rechercher une annonce",
       "searchPlaceholder": "Rechercher par titre, référence, commune ou agence...",
@@ -4720,10 +4723,8 @@
       "actions": {
         "delete": "Supprimer",
         "deleteAria": "Supprimer l’annonce « {{title}} »",
-        "edit": "Modifier",
-        "editAria": "Modifier l’annonce « {{title}} »",
         "openAria": "Ouvrir l’annonce « {{title}} »",
-        "backToList": "Retour à toutes les annonces",
+        "backToList": "Retour aux annonces",
         "adminBarLabel": "Actions administrateur sur l’annonce"
       },
       "empty": {

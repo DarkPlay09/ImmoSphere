@@ -1,9 +1,53 @@
 <div class="admin-all-listings">
   <header class="admin-all-listings__header">
-    <h1>{{ 'admin.allListings.title' | translate }}</h1>
-    <p>{{ 'admin.allListings.subtitle' | translate }}</p>
+    <div class="admin-all-listings__header-text">
+      <h1>{{ 'admin.allListings.title' | translate }}</h1>
+      <p>{{ 'admin.allListings.subtitle' | translate }}</p>
+    </div>
+
+    <div
+      class="admin-all-listings__tabs"
+      role="tablist"
+      [attr.aria-label]="'admin.allListings.tabsLabel' | translate"
+    >
+      <button
+        type="button"
+        role="tab"
+        class="admin-all-listings__tab"
+        [class.admin-all-listings__tab--active]="activeTab() === 'all'"
+        [attr.aria-selected]="activeTab() === 'all'"
+        (click)="setActiveTab('all')"
+      >
+        <span>{{ 'admin.allListings.tabs.all' | translate }}</span>
+      </button>
+
+      <button
+        type="button"
+        role="tab"
+        class="admin-all-listings__tab"
+        [class.admin-all-listings__tab--active]="activeTab() === 'reported'"
+        [attr.aria-selected]="activeTab() === 'reported'"
+        (click)="setActiveTab('reported')"
+      >
+        <span>{{ 'admin.allListings.tabs.reported' | translate }}</span>
+        @if (reportedBadgeCount() > 0) {
+          <span
+            class="admin-all-listings__tab-badge"
+            [class.admin-all-listings__tab-badge--active]="activeTab() === 'reported'"
+          >
+            {{ reportedBadgeCount() }}
+          </span>
+        }
+      </button>
+    </div>
   </header>
 
+  @if (activeTab() === 'reported') {
+    <app-admin-reported-listings-page
+      [embedded]="true"
+      (countersChanged)="onReportedCountersChanged($event)"
+    />
+  } @else {
   <section class="admin-all-listings__console" [attr.aria-label]="'admin.allListings.filtersLabel' | translate">
     <div class="admin-all-listings__search-box">
       <img src="icons/admin/search.svg" alt="" width="15" height="15" aria-hidden="true" />
@@ -162,19 +206,45 @@
           <tbody>
             @for (item of listings(); track item.bienId) {
               <tr
-                class="admin-all-listings__row admin-all-listings__row--clickable"
+                class="admin-all-listings__row"
+                [class.admin-all-listings__row--clickable]="isPublicListing(item)"
                 (click)="onRowClick($event, item)"
               >
                 <th scope="row" class="admin-all-listings__cell admin-all-listings__cell--listing">
-                  <a
-                    class="admin-all-listings__listing-link"
-                    [routerLink]="listingRoute(item)"
-                    [queryParams]="listingQueryParams(item)"
-                    [attr.aria-label]="
-                      'admin.allListings.actions.openAria'
-                        | translate: { title: item.titre || item.reference }
-                    "
-                  >
+                  @if (isPublicListing(item)) {
+                    <a
+                      class="admin-all-listings__listing-link"
+                      [routerLink]="listingRoute(item)"
+                      [attr.aria-label]="
+                        'admin.allListings.actions.openAria'
+                          | translate: { title: item.titre || item.reference }
+                      "
+                    >
+                      <div class="admin-all-listings__listing">
+                        <div class="admin-all-listings__thumb-wrap">
+                          @if (thumbUrl(item); as src) {
+                            <img [src]="src" [alt]="item.titre" class="admin-all-listings__thumb" />
+                          } @else {
+                            <img src="icons/admin/building.svg" alt="" width="20" height="20" aria-hidden="true" />
+                          }
+                        </div>
+                        <div class="admin-all-listings__listing-text">
+                          <span class="admin-all-listings__title">
+                            {{ item.titre || ('admin.allListings.untitled' | translate) }}
+                          </span>
+                          <div class="admin-all-listings__meta-line">
+                            @if (locationText(item); as loc) {
+                              <span class="admin-all-listings__loc">
+                                <img src="icons/admin/pin.svg" alt="" width="8" height="10" aria-hidden="true" />
+                                <span>{{ loc }}</span>
+                              </span>
+                            }
+                            <span class="admin-all-listings__ref">{{ item.reference }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </a>
+                  } @else {
                     <div class="admin-all-listings__listing">
                       <div class="admin-all-listings__thumb-wrap">
                         @if (thumbUrl(item); as src) {
@@ -198,7 +268,7 @@
                         </div>
                       </div>
                     </div>
-                  </a>
+                  }
                 </th>
 
                 <td class="admin-all-listings__cell" [attr.data-label]="'admin.allListings.columns.agency' | translate">
@@ -234,7 +304,11 @@
                   [attr.data-label]="'admin.allListings.columns.reports' | translate"
                 >
                   @if (item.nombreSignalements > 0) {
-                    <span class="admin-all-listings__count-pill admin-all-listings__count-pill--reported">
+                    <button
+                      type="button"
+                      class="admin-all-listings__count-pill admin-all-listings__count-pill--reported admin-all-listings__count-pill--action"
+                      (click)="openReportedDetail(item.bienId)"
+                    >
                       <img src="icons/admin/flag-danger.svg" alt="" width="9" height="10" aria-hidden="true" />
                       <span>
                         {{
@@ -244,7 +318,7 @@
                             | translate: { count: item.nombreSignalements }
                         }}
                       </span>
-                    </span>
+                    </button>
                   } @else {
                     <span class="admin-all-listings__count-pill">
                       {{ 'admin.allListings.noReports' | translate }}
@@ -254,22 +328,6 @@
 
                 <td class="admin-all-listings__cell admin-all-listings__cell--actions">
                   <div class="admin-all-listings__actions-group">
-                    @if (canEdit(item)) {
-                      <a
-                        class="admin-all-listings__edit-btn"
-                        [routerLink]="['/publier-un-bien']"
-                        [queryParams]="{ draftId: item.bienId }"
-                        [title]="'admin.allListings.actions.edit' | translate"
-                        [attr.aria-label]="
-                          'admin.allListings.actions.editAria'
-                            | translate: { title: item.titre || item.reference }
-                        "
-                      >
-                        <span class="material-symbols-outlined admin-all-listings__action-icon" aria-hidden="true">
-                          edit
-                        </span>
-                      </a>
-                    }
                     <button
                       type="button"
                       class="admin-all-listings__delete-btn"
@@ -306,7 +364,16 @@
       }
     }
   </section>
+  }
 </div>
+
+@if (inspectedBienId(); as bienId) {
+  <app-admin-listing-detail-dialog
+    [bienId]="bienId"
+    (closed)="closeReportedDetail()"
+    (removed)="onReportedListingRemoved($event)"
+  />
+}
 
 <app-confirm-dialog
   variant="danger"

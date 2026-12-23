@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 import { resolveApiImageUrl } from '../../../../shared/properties/mappers/property-search.mapper';
@@ -8,25 +7,25 @@ import { AgencyListing } from '../../models/agency-listings.model';
 import {
   agentFullName,
   agentInitials,
-  canManageListing,
   commercialBadge,
   formatPrice,
   formatShortDate,
   isRental,
-  isSoldListing,
   listingLocation,
   pricePerSquareMeter,
   publicationBadge,
 } from '../../pages/agency-listings/agency-listings-view';
+import { AgencyDashboardListingMenuComponent } from '../agency-dashboard-listing-menu/agency-dashboard-listing-menu.component';
+import { DashboardListingActionId } from '../agency-dashboard-listing-menu/agency-dashboard-listing-menu.utils';
 
 /**
- * Ligne d'une annonce de l'agence (maquette 336:549). Le gestionnaire modifie toute annonce non vendue
- * de son agence ; l'agent simple uniquement ses propres annonces. « Voir le bien » ouvre la page publique.
+ * Ligne d'une annonce de l'agence (maquette 336:549). Les actions disponibles sont regroupées
+ * dans le menu à trois points « ⋮ » réutilisé du tableau de bord (KAN-520).
  */
 @Component({
   selector: 'tr[app-agency-listing-row]',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, AvatarComponent],
+  imports: [TranslatePipe, AvatarComponent, AgencyDashboardListingMenuComponent],
   templateUrl: './agency-listing-row.component.html',
   styleUrl: './agency-listing-row.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,8 +43,6 @@ export class AgencyListingRowComponent {
   readonly imageSrc = computed(() => resolveApiImageUrl(this.listing().imageUrl));
   readonly location = computed(() => listingLocation(this.listing()));
   readonly rental = computed(() => isRental(this.listing()));
-  readonly sold = computed(() => isSoldListing(this.listing()));
-  readonly canManage = computed(() => canManageListing(this.listing(), this.isManager()));
   readonly price = computed(() => {
     const price = this.listing().price;
     return price === null ? null : formatPrice(price, this.translate.currentLang());
@@ -60,5 +57,12 @@ export class AgencyListingRowComponent {
   readonly agentName = computed(() => agentFullName(this.listing().agent));
   readonly agentInitials = computed(() => agentInitials(this.listing().agent));
   readonly agentPhoto = computed(() => resolveApiImageUrl(this.listing().agent.photoUrl));
-  readonly published = computed(() => this.listing().publicationStatus === 'Publiee');
+
+  onMenuAction(action: DashboardListingActionId): void {
+    if (action === 'reassign') {
+      this.reassignRequested.emit(this.listing());
+    } else if (action === 'cancelSale') {
+      this.cancelSaleRequested.emit(this.listing());
+    }
+  }
 }

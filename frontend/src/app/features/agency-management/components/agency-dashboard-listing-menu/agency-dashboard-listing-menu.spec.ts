@@ -108,4 +108,18 @@ describe('visibleDashboardListingActions & AgencyDashboardListingMenuComponent (
     expect(emitted).toEqual(['reassign']);
     expect(el.querySelector('[role="menu"]')).toBeNull();
   });
+
+  it('respecte les options canReassign et showUnpublish pour la page Mes annonces', () => {
+    const actions = visibleDashboardListingActions(BASE_LISTING, true, {
+      canReassign: true,
+      showUnpublish: false,
+    }).map((a) => a.id);
+    expect(actions).toEqual(['view', 'edit', 'reassign']);
+
+    const withoutReassign = visibleDashboardListingActions(BASE_LISTING, true, {
+      canReassign: false,
+      showUnpublish: false,
+    }).map((a) => a.id);
+    expect(withoutReassign).toEqual(['view', 'edit']);
+  });
 });

@@ -324,7 +324,9 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
 
       return forkJoin({ draft: this.getDraft(id), photos: this.getPhotos(id) }).pipe(map(({ draft, photos }) => {
         const user = this.session.user();
-        const phone = this.stagedPhone(id) ?? user?.phoneNumber;
+        const isOwner = draft.estProprietaire !== false;
+        const email = isOwner ? (draft.annonceurEmail ?? user?.email) : draft.annonceurEmail;
+        const phone = isOwner ? (this.stagedPhone(id) ?? draft.annonceurTelephone ?? user?.phoneNumber) : draft.annonceurTelephone;
         const pebMentionne = draft.consommationEnergie != null
           || Boolean(draft.numeroPeb?.trim())
           || Boolean(draft.cheminPeb?.trim())
@@ -341,7 +343,7 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
           ['prix', (draft.prix ?? 0) > 0],
           ['surface', Math.max(draft.surfaceHabitable ?? 0, draft.surfaceTerrain ?? 0) > 0],
           ['typeChauffage', !pebMentionne || Boolean(draft.typeChauffageId)],
-          ['contact.moyen', Boolean(user?.email?.trim() || phone?.trim())],
+          ['contact.moyen', Boolean(email?.trim() || phone?.trim())],
           ['photos', photos.length > 0],
         ];
         const champsManquants = checks.filter(([, valid]) => !valid).map(([field]) => field);
@@ -405,7 +407,18 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
     const fields = local.fields;
     const address = local.address;
     return (fields ? super.getDraft(target).pipe(switchMap((draft) => {
-      const { id: _id, statutPublication: _status, cheminPeb: _peb, identifiantAdresseBest: _address, ...saved } = draft;
+      const {
+        id: _id,
+        statutPublication: _status,
+        cheminPeb: _peb,
+        identifiantAdresseBest: _address,
+        region: _region,
+        annonceurNom: _annonceurNom,
+        annonceurEmail: _annonceurEmail,
+        annonceurTelephone: _annonceurTelephone,
+        estProprietaire: _estProprietaire,
+        ...saved
+      } = draft;
       return super.updateDraft(target, { ...saved, ...fields });
     }), tap(() => {
       if (local.fields === fields) local.fields = undefined;

@@ -1,8 +1,10 @@
-<div class="admin-listings">
-  <header class="admin-listings__header">
-    <h1>{{ 'admin.reportedListings.title' | translate }}</h1>
-    <p>{{ 'admin.reportedListings.subtitle' | translate }}</p>
-  </header>
+<div class="admin-listings" [class.admin-listings--embedded]="embedded()">
+  @if (!embedded()) {
+    <header class="admin-listings__header">
+      <h1>{{ 'admin.reportedListings.title' | translate }}</h1>
+      <p>{{ 'admin.reportedListings.subtitle' | translate }}</p>
+    </header>
+  }
 
   <section class="admin-listings__controls" [attr.aria-label]="'admin.reportedListings.filtersLabel' | translate">
     <div class="admin-listings__search-box">
@@ -114,19 +116,43 @@
           <tbody>
             @for (item of listings(); track item.bienId) {
               <tr
-                class="admin-listings__row admin-listings__row--clickable"
+                class="admin-listings__row"
+                [class.admin-listings__row--clickable]="isPublicListing(item)"
                 (click)="onRowClick($event, item)"
               >
                 <th scope="row" class="admin-listings__cell admin-listings__cell--listing">
-                  <a
-                    class="admin-listings__listing-link"
-                    [routerLink]="listingRoute(item)"
-                    [queryParams]="listingQueryParams(item)"
-                    [attr.aria-label]="
-                      'admin.allListings.actions.openAria'
-                        | translate: { title: item.titre || item.reference }
-                    "
-                  >
+                  @if (isPublicListing(item)) {
+                    <a
+                      class="admin-listings__listing-link"
+                      [routerLink]="listingRoute(item)"
+                      [attr.aria-label]="
+                        'admin.allListings.actions.openAria'
+                          | translate: { title: item.titre || item.reference }
+                      "
+                    >
+                      <div class="admin-listings__listing">
+                        <div class="admin-listings__thumb-wrap">
+                          @if (thumbUrl(item); as src) {
+                            <img [src]="src" [alt]="item.titre" class="admin-listings__thumb" />
+                          } @else {
+                            <img src="icons/admin/building.svg" alt="" width="20" height="20" aria-hidden="true" />
+                          }
+                        </div>
+                        <div class="admin-listings__listing-text">
+                          <span class="admin-listings__title">{{ item.titre }}</span>
+                          <div class="admin-listings__meta-line">
+                            @if (locationText(item); as loc) {
+                              <span class="admin-listings__loc">
+                                <img src="icons/admin/pin.svg" alt="" width="8" height="10" aria-hidden="true" />
+                                <span>{{ loc }}</span>
+                              </span>
+                            }
+                            <span class="admin-listings__ref">{{ item.reference }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </a>
+                  } @else {
                     <div class="admin-listings__listing">
                       <div class="admin-listings__thumb-wrap">
                         @if (thumbUrl(item); as src) {
@@ -148,7 +174,7 @@
                         </div>
                       </div>
                     </div>
-                  </a>
+                  }
                 </th>
 
                 <td class="admin-listings__cell admin-listings__cell--center">

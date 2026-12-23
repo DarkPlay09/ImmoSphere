@@ -229,7 +229,14 @@ public partial class BienRepository : IBienRepository
                 EtatVenteId = b.EtatVenteId,
                 TypeConfigurationId = b.TypeConfigurationId,
                 ProvinceId = b.ProvinceId,
-                TypeChauffageId = b.TypeChauffageId
+                TypeChauffageId = b.TypeChauffageId,
+                AnnonceurNom = ((b.Annonceur.Prenom ?? string.Empty) + " " + (b.Annonceur.Nom ?? string.Empty)).Trim(),
+                AnnonceurEmail = _context.Users
+                    .Where(u => u.Id == b.Annonceur.IdentityUserId)
+                    .Select(u => u.Email)
+                    .FirstOrDefault(),
+                AnnonceurTelephone = b.Annonceur.Telephone,
+                EstProprietaire = b.Annonceur.IdentityUserId == identityUserId
             })
             .SingleOrDefaultAsync(cancellationToken);
     }
@@ -402,21 +409,6 @@ public partial class BienRepository : IBienRepository
             }
 
             await _context.SaveChangesAsync(cancellationToken);
-        }
-
-        if (await DroitsBienQuery.EstAdministrateurAsync(_context, identityUserId, cancellationToken))
-        {
-            int? agenceId = await _context.Utilisateurs
-                .AsNoTracking()
-                .Where(u => u.Id == entity.AnnonceurId)
-                .Select(u => u.AgenceId)
-                .SingleOrDefaultAsync(cancellationToken);
-
-            _logger.LogInformation(
-                "Annonce {BienId} modifiée par l'administrateur {AdminId} (agence {AgenceId}).",
-                bienId,
-                identityUserId,
-                agenceId);
         }
 
         return adresseModifiee && statutPublication == StatutAnnonce.Publiee

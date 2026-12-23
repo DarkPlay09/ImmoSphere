@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TranslateService, provideTranslateService } from '@ngx-translate/core';
 
+import { environment } from '../../../../../../environments/environments';
 import { MOCK_AGENCES } from '../../data/agences.mock';
 import { Agence } from '../../models/agence.model';
 import { AgenceCardComponent } from './agence-card.component';
@@ -52,10 +53,12 @@ describe('AgenceCardComponent', () => {
     expect(element.querySelector('img.agence-card__logo')).toBeNull();
   });
 
-  it('affiche le logo quand il est fourni', async () => {
-    const element = await render({ ...MOCK_AGENCES[0]!, logoUrl: '/logo.png' });
+  it('affiche le logo résolu vers l’API quand un chemin relatif est fourni', async () => {
+    const element = await render({ ...MOCK_AGENCES[0]!, logoUrl: '/uploads/agences/1/logo.png' });
 
-    expect(element.querySelector('img.agence-card__logo')?.getAttribute('src')).toBe('/logo.png');
+    expect(element.querySelector('img.agence-card__logo')?.getAttribute('src')).toBe(
+      `${environment.apiUrl}/uploads/agences/1/logo.png`,
+    );
   });
 
   it('affiche la note sur 5 et le nombre d’avis calculés à partir des avis, au pluriel', async () => {

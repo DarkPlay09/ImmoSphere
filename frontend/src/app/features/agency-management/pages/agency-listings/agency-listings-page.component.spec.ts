@@ -222,7 +222,14 @@ describe('AgencyListingsPageComponent', () => {
     expect(rows().length).toBe(2);
   });
 
-  it('permet au gestionnaire de gérer toutes les annonces non vendues, mais bloque les biens vendus', async () => {
+  const openRowMenu = (rowIndex: number): HTMLElement[] => {
+    const trigger = rows()[rowIndex].querySelector<HTMLButtonElement>('.listing-menu__trigger')!;
+    trigger.click();
+    harness.detectChanges();
+    return Array.from(rows()[rowIndex].querySelectorAll<HTMLElement>('[role="menuitem"]'));
+  };
+
+  it('regroupe les actions dans un menu ⋮ sans doublons sur la ligne et bloque Modifier sur un bien vendu', async () => {
     const soldListing: AgencyListing = { ...OWN_LISTING, id: 40, commercialStatus: 'Vendu' };
     api.getListings.mockReturnValue(of({ ...PAGE, items: [OWN_LISTING, COLLEAGUE_LISTING, soldListing], total: 3 }));
     TestBed.resetTestingModule();
@@ -233,7 +240,15 @@ describe('AgencyListingsPageComponent', () => {
         { provide: AgencyListingsService, useValue: api },
         {
           provide: AgencyListingsOptionsService,
-          useValue: { getOptions: () => of({ agents: [], transactionTypes: [], propertyTypes: [] }) },
+          useValue: {
+            getOptions: () =>
+              of({
+                agents: [{ id: 8, label: 'Noah Lambert' }],
+                activeAgents: [{ id: 8, label: 'Noah Lambert' }],
+                transactionTypes: [],
+                propertyTypes: [],
+              }),
+          },
         },
         {
           provide: AgencyMemberStore,
@@ -247,26 +262,42 @@ describe('AgencyListingsPageComponent', () => {
 
     await open();
 
-    expect(rows()[0].querySelector<HTMLAnchorElement>('a.listing-row__manage')?.getAttribute('href')).toBe(
-      '/publier-un-bien?draftId=25',
-    );
-    expect(rows()[1].querySelector<HTMLAnchorElement>('a.listing-row__manage')?.getAttribute('href')).toBe(
-      '/publier-un-bien?draftId=31',
-    );
-    const soldManage = rows()[2].querySelector<HTMLButtonElement>('button.listing-row__manage');
-    expect(soldManage?.getAttribute('aria-disabled')).toBe('true');
-    expect(soldManage?.getAttribute('aria-label')).toContain('agencyManagement.listings.actions.manageSoldUnavailable');
+    // Aucune action en ligne dupliquée sur les lignes du tableau.
+    expect(element().querySelector('.listing-row__reassign')).toBeNull();
+    expect(element().querySelector('.listing-row__manage')).toBeNull();
+    expect(element().querySelector('.listing-row__view')).toBeNull();
+    expect(element().querySelector('.listing-row__cancel-sale')).toBeNull();
+
+    // Ligne 0 (publiée, non vendue) : Voir, Modifier, Changer l'agent responsable.
+    const ownItems = openRowMenu(0);
+    expect(ownItems).toHaveLength(3);
+    expect((ownItems[0] as HTMLAnchorElement).getAttribute('href')).toBe('/properties/25');
+    expect((ownItems[1] as HTMLAnchorElement).getAttribute('href')).toBe('/publier-un-bien?draftId=25');
+    expect(ownItems[2].textContent).toContain('agencyManagement.dashboard.listings.menu.reassign');
+
+    // Ligne 1 (brouillon collègue) : Modifier et Changer l'agent responsable.
+    const colleagueItems = openRowMenu(1);
+    expect(colleagueItems).toHaveLength(2);
+    expect((colleagueItems[0] as HTMLAnchorElement).getAttribute('href')).toBe('/publier-un-bien?draftId=31');
+    expect(colleagueItems[1].textContent).toContain('agencyManagement.dashboard.listings.menu.reassign');
+
+    // Ligne 2 (vendue) : pas de Modifier, mais Voir, Changer l'agent, Annuler la vente.
+    const soldItems = openRowMenu(2);
+    expect(soldItems.some((item) => item.getAttribute('href')?.includes('/publier-un-bien'))).toBe(false);
+    expect(soldItems.some((item) => item.textContent?.includes('agencyManagement.dashboard.listings.menu.cancelSale'))).toBe(true);
   });
 
-  it('ne permet à un agent simple de gérer que ses propres annonces', async () => {
+  it('ne permet à un agent simple de gérer que ses propres annonces depuis le menu ⋮', async () => {
     await open();
 
-    const ownManage = rows()[0].querySelector<HTMLAnchorElement>('a.listing-row__manage');
-    const colleagueManage = rows()[1].querySelector<HTMLButtonElement>('button.listing-row__manage');
-    expect(ownManage?.getAttribute('href')).toBe('/publier-un-bien?draftId=25');
-    expect(colleagueManage?.getAttribute('aria-disabled')).toBe('true');
-    expect(rows()[0].querySelector('a.listing-row__view')?.getAttribute('href')).toBe('/properties/25');
-    expect(rows()[1].querySelector('a.listing-row__view')).toBeNull();
+    const ownItems = openRowMenu(0);
+    expect(ownItems).toHaveLength(2);
+    expect((ownItems[0] as HTMLAnchorElement).getAttribute('href')).toBe('/properties/25');
+    expect((ownItems[1] as HTMLAnchorElement).getAttribute('href')).toBe('/publier-un-bien?draftId=25');
+
+    // Ligne 1 (brouillon d'un collègue) : aucune action disponible pour un agent simple.
+    const colleagueTrigger = rows()[1].querySelector<HTMLButtonElement>('.listing-menu__trigger')!;
+    expect(colleagueTrigger.getAttribute('aria-disabled')).toBe('true');
   });
 
   it('adapte le texte d’introduction et masque le filtre par agent pour un agent simple', async () => {
@@ -304,7 +335,7 @@ describe('AgencyListingsPageComponent', () => {
     expect(element().querySelector('.listing-row__reassign')).toBeNull();
   });
 
-  it('permet au gestionnaire de réattribuer une annonce à un autre agent actif', async () => {
+  it('permet au gestionnaire de réattribuer une annonce à un autre agent actif depuis le menu ⋮', async () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       providers: [
@@ -341,7 +372,11 @@ describe('AgencyListingsPageComponent', () => {
 
     await open();
 
-    rows()[0].querySelector<HTMLButtonElement>('.listing-row__reassign')!.click();
+    const items = openRowMenu(0);
+    const reassignBtn = items.find((item) =>
+      item.textContent?.includes('agencyManagement.dashboard.listings.menu.reassign'),
+    ) as HTMLButtonElement;
+    reassignBtn.click();
     harness.detectChanges();
 
     const select = element().querySelector<HTMLSelectElement>('#reassign-agent-select')!;
@@ -358,7 +393,7 @@ describe('AgencyListingsPageComponent', () => {
     expect(element().textContent).toContain('agencyManagement.listings.reassign.success');
   });
 
-  it('permet au gestionnaire d’annuler la vente d’un bien vendu et masque l’action pour l’agent simple', async () => {
+  it('permet au gestionnaire d’annuler la vente d’un bien vendu depuis le menu ⋮', async () => {
     const soldListing: AgencyListing = { ...OWN_LISTING, id: 40, commercialStatus: 'Vendu' };
     api.getListings.mockReturnValue(of({ ...PAGE, items: [soldListing], total: 1 }));
     TestBed.resetTestingModule();
@@ -383,7 +418,11 @@ describe('AgencyListingsPageComponent', () => {
 
     await open();
 
-    rows()[0].querySelector<HTMLButtonElement>('.listing-row__cancel-sale')!.click();
+    const items = openRowMenu(0);
+    const cancelBtn = items.find((item) =>
+      item.textContent?.includes('agencyManagement.dashboard.listings.menu.cancelSale'),
+    ) as HTMLButtonElement;
+    cancelBtn.click();
     harness.detectChanges();
     element().querySelector<HTMLButtonElement>('.cancel-sale-dialog__btn--confirm')!.click();
     harness.detectChanges();

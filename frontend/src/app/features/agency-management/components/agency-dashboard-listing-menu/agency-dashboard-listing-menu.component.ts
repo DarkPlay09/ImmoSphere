@@ -23,6 +23,8 @@ import {
 let nextListingMenuId = 0;
 
 const MENU_OFFSET_PX = 4;
+const ESTIMATED_ITEM_HEIGHT_PX = 40;
+const MENU_VERTICAL_PADDING_PX = 16;
 
 /**
  * Menu « ⋮ » d'une annonce du tableau de bord de l'agence (N5 / D2).
@@ -48,9 +50,16 @@ export class AgencyDashboardListingMenuComponent {
 
   readonly listing = input.required<AgencyListing>();
   readonly isManager = input(false);
+  readonly canReassign = input<boolean | null>(null);
+  readonly showUnpublish = input(true);
   readonly actionSelected = output<DashboardListingActionId>();
 
-  readonly actions = computed(() => visibleDashboardListingActions(this.listing(), this.isManager()));
+  readonly actions = computed(() =>
+    visibleDashboardListingActions(this.listing(), this.isManager(), {
+      canReassign: this.canReassign() ?? this.isManager(),
+      showUnpublish: this.showUnpublish(),
+    }),
+  );
   readonly hasActions = computed(() => this.actions().length > 0);
   readonly open = signal(false);
   readonly position = signal({ top: 0, right: 0 });
@@ -68,8 +77,14 @@ export class AgencyDashboardListingMenuComponent {
       return;
     }
     const bounds = this.trigger().nativeElement.getBoundingClientRect();
+    const estimatedHeight = this.actions().length * ESTIMATED_ITEM_HEIGHT_PX + MENU_VERTICAL_PADDING_PX;
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+    const fitsBelow = bounds.bottom + MENU_OFFSET_PX + estimatedHeight <= viewportHeight;
+    const top = fitsBelow
+      ? bounds.bottom + MENU_OFFSET_PX
+      : Math.max(8, bounds.top - MENU_OFFSET_PX - estimatedHeight);
     this.position.set({
-      top: bounds.bottom + MENU_OFFSET_PX,
+      top,
       right: Math.max(8, document.documentElement.clientWidth - bounds.right),
     });
     this.open.set(true);

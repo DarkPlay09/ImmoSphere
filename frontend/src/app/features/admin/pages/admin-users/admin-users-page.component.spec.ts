@@ -84,4 +84,45 @@ describe('AdminUsersPageComponent', () => {
       expect.objectContaining({ statut: 'tous', signalements: 'tous', typeCompte: 'tous' }),
     );
   });
+
+  it("n'affiche qu'un seul compteur même lorsque la pagination comporte plusieurs pages", () => {
+    const paginatedPage: AdminUsersPage = {
+      ...USERS_PAGE,
+      totalCount: 11,
+      page: 1,
+      pageSize: 10,
+      totalPages: 2,
+    };
+    api.getUsers.mockReturnValue(of(paginatedPage));
+
+    fixture.componentInstance.retry();
+    fixture.detectChanges();
+
+    expect(root().querySelectorAll('.admin-users__count').length).toBe(1);
+    expect(root().querySelectorAll('.pagination__summary').length).toBe(0);
+    expect(root().querySelector('app-pagination')).not.toBeNull();
+  });
+
+  it('met à jour le compteur lors de la pagination et des filtres', () => {
+    const page2: AdminUsersPage = {
+      ...USERS_PAGE,
+      items: [USERS_PAGE.items[0]],
+      totalCount: 11,
+      page: 2,
+      pageSize: 10,
+      totalPages: 2,
+    };
+    api.getUsers.mockReturnValue(of(page2));
+
+    fixture.componentInstance.onPaginationChange({ page: 2, pageSize: 10 });
+    fixture.detectChanges();
+
+    expect(api.getUsers).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 2, pageSize: 10 }),
+    );
+    expect(root().querySelectorAll('.admin-users__count').length).toBe(1);
+    expect(root().querySelectorAll('.pagination__summary').length).toBe(0);
+    expect(fixture.componentInstance.users().length).toBe(1);
+    expect(fixture.componentInstance.pageData().totalCount).toBe(11);
+  });
 });

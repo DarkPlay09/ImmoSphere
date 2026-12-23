@@ -20,7 +20,7 @@
           </p>
         </div>
 
-        <a class="admin-dashboard__metric-link" [routerLink]="metric.route">
+        <a class="admin-dashboard__metric-link" [routerLink]="metric.route" [queryParams]="metric.queryParams">
           <span>{{ metric.linkLabelKey | translate }}</span>
           <img src="icons/admin/arrow-right.svg" alt="" width="11" height="11" aria-hidden="true" />
         </a>
@@ -59,7 +59,7 @@
           <ul class="admin-dashboard__priority-list">
             @for (action of priorityActions; track action.id) {
               <li>
-                <a class="admin-dashboard__priority" [routerLink]="action.route">
+                <a class="admin-dashboard__priority" [routerLink]="action.route" [queryParams]="action.queryParams">
                   <span [class]="'admin-dashboard__metric-icon admin-dashboard__metric-icon--' + action.tone" aria-hidden="true">
                     <img [src]="action.icon.src" alt="" [attr.width]="action.icon.width" [attr.height]="action.icon.height" />
                   </span>
