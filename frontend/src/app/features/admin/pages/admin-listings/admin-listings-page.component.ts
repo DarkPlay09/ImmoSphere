@@ -245,31 +245,25 @@ export class AdminListingsPageComponent {
     return resolveListingThumb(item.imageUrl);
   }
 
+  isPublicListing(item: AdminListingSummary): boolean {
+    return item.etat !== 'brouillon' && item.etat !== 'retiree';
+  }
+
   listingRoute(item: AdminListingSummary): readonly (string | number)[] {
-    return item.etat === 'brouillon' || item.etat === 'retiree'
-      ? ['/publier-un-bien']
-      : ['/properties', item.bienId];
-  }
-
-  listingQueryParams(item: AdminListingSummary): Record<string, number> | null {
-    return item.etat === 'brouillon' || item.etat === 'retiree'
-      ? { draftId: item.bienId }
-      : null;
-  }
-
-  canEdit(item: AdminListingSummary): boolean {
-    return item.etat !== 'vendu';
+    return ['/properties', item.bienId];
   }
 
   onRowClick(event: MouseEvent, item: AdminListingSummary): void {
+    if (!this.isPublicListing(item)) {
+      return;
+    }
+
     const target = event.target as HTMLElement | null;
     if (target?.closest('a, button, input, select, textarea')) {
       return;
     }
 
-    void this.router.navigate(this.listingRoute(item), {
-      queryParams: this.listingQueryParams(item) ?? undefined,
-    });
+    void this.router.navigate(this.listingRoute(item));
   }
 
   locationText(item: AdminListingSummary): string {

@@ -167,7 +167,7 @@ describe('AdminListingsPageComponent', () => {
     expect(hasActiveListingFilters({ ...defaultAdminListingsFilters(), agenceId: 3 })).toBe(true);
   });
 
-  it('rend chaque ligne accessible par lien vers l’annonce et propose Modifier uniquement si non vendue', async () => {
+  it('rend chaque annonce publique consultable sans aucun bouton de modification et conserve la suppression', async () => {
     await render();
 
     const listingLinks = Array.from(
@@ -177,15 +177,8 @@ describe('AdminListingsPageComponent', () => {
     expect(listingLinks[0].getAttribute('href')).toBe('/properties/101');
     expect(listingLinks[1].getAttribute('href')).toBe('/properties/102');
 
-    const editLinks = Array.from(
-      element().querySelectorAll<HTMLAnchorElement>('.admin-all-listings__edit-btn'),
-    );
-    // Seule l'annonce non vendue (101) propose l'action Modifier en bouton icône accessible.
-    expect(editLinks).toHaveLength(1);
-    expect(editLinks[0].getAttribute('href')).toBe('/publier-un-bien?draftId=101');
-    expect(editLinks[0].getAttribute('title')).toBe('admin.allListings.actions.edit');
-    expect(editLinks[0].getAttribute('aria-label')).toBe('admin.allListings.actions.editAria');
-    expect(editLinks[0].querySelector('.material-symbols-outlined')?.textContent?.trim()).toBe('edit');
+    expect(element().querySelectorAll('.admin-all-listings__edit-btn')).toHaveLength(0);
+    expect(element().querySelectorAll('a[href*="/publier-un-bien"]')).toHaveLength(0);
 
     const deleteButtons = Array.from(
       element().querySelectorAll<HTMLButtonElement>('.admin-all-listings__delete-btn'),
@@ -194,5 +187,21 @@ describe('AdminListingsPageComponent', () => {
     expect(deleteButtons[0].getAttribute('title')).toBe('admin.allListings.actions.delete');
     expect(deleteButtons[0].getAttribute('aria-label')).toBe('admin.allListings.actions.deleteAria');
     expect(deleteButtons[0].querySelector('.material-symbols-outlined')?.textContent?.trim()).toBe('delete');
+  });
+
+  it("n'ouvre pas l'éditeur de publication pour un brouillon ou une annonce retirée", async () => {
+    api.getListings.mockReturnValueOnce(
+      of({
+        ...PAGE,
+        items: [{ ...PAGE.items[0], bienId: 205, etat: 'brouillon' }],
+        totalCount: 1,
+      }),
+    );
+
+    await render();
+
+    expect(element().querySelectorAll('.admin-all-listings__listing-link')).toHaveLength(0);
+    expect(element().querySelectorAll('a[href*="/publier-un-bien"]')).toHaveLength(0);
+    expect(element().querySelectorAll('.admin-all-listings__delete-btn')).toHaveLength(1);
   });
 });
