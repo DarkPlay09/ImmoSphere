@@ -6,6 +6,7 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 
+import { initialLanguage } from './core/i18n/languages.data';
 import { routes } from './app.routes';
 
 import { authCsrfInterceptor } from './features/auth/data-access/auth-csrf.interceptor';
@@ -20,7 +21,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([authCsrfInterceptor, authTokenInterceptor])),
 
     provideTranslateService({
-      lang: 'fr',
+      lang: initialLanguage(),
       fallbackLang: 'fr',
       loader: provideTranslateHttpLoader({
         prefix: '/i18n/',

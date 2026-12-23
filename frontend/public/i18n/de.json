@@ -3460,7 +3460,7 @@
         "subtitle": "Berufliche Kontaktdaten und Direktkontakt",
         "verified": "Bestätigt",
         "emailHint": "An diese Adresse gehen Ihre Terminbenachrichtigungen. Sie kann hier nicht geändert werden.",
-        "languageHint": "Gilt für die Anzeige der Website in diesem Browser."
+        "languageHint": "Diese Sprache wird in Ihrem Konto gespeichert und auf allen Ihren Geräten verwendet."
       },
       "fields": {
         "givenName": "Vorname",

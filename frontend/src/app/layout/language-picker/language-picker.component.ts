@@ -1,6 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
+import { LanguageService } from '../../core/i18n/language.service';
 import { LANGUAGES } from '../../core/i18n/languages.data';
 import type { LanguageCode } from '../../core/i18n/language.model';
 import { SelectComponent, type SelectOption } from '../../shared/ui/select/select.component';
@@ -16,6 +17,7 @@ import { SelectComponent, type SelectOption } from '../../shared/ui/select/selec
 })
 export class LanguagePickerComponent {
   private readonly translate = inject(TranslateService);
+  private readonly languageService = inject(LanguageService);
 
   readonly variant = input<'navbar' | 'footer'>('navbar');
 
@@ -29,7 +31,7 @@ export class LanguagePickerComponent {
   });
 
   selectLanguage(code: LanguageCode): void {
-    this.translate.use(code).subscribe({
+    this.languageService.change(code).subscribe({
       error: (error: unknown) => {
         console.error('Impossible de changer la langue', error);
       },

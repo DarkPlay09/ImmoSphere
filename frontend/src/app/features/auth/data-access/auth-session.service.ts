@@ -1,6 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 
+import { TranslateService } from '@ngx-translate/core';
+import { storeLanguage, supportedLanguage } from '../../../core/i18n/languages.data';
+import type { LanguageCode } from '../../../core/i18n/language.model';
 import { of, tap } from 'rxjs';
 
 import { environment } from '../../../../../environments/environments';
@@ -9,6 +12,7 @@ import { AuthTokenService } from './auth-token.service';
 
 export interface AuthenticatedUser {
   id: string;
+  language?: LanguageCode;
   email: string;
   givenName?: string | null;
   name?: string | null;
@@ -28,6 +32,7 @@ export type AuthSessionStatus = 'idle' | 'loading' | 'authenticated' | 'anonymou
 })
 export class AuthSessionService {
   private readonly api = inject(AuthApiService);
+  private readonly translate = inject(TranslateService);
   private readonly tokenService = inject(AuthTokenService);
 
   private readonly userState = signal<AuthenticatedUser | null>(null);
@@ -87,6 +92,13 @@ export class AuthSessionService {
       next: (user) => {
         this.userState.set(user);
         this.statusState.set('authenticated');
+        const language = supportedLanguage(user.language);
+        if (language) {
+          this.translate.use(language).subscribe({
+            next: () => storeLanguage(language),
+            error: (error: unknown) => console.error('Impossible de charger la langue', error),
+          });
+        }
       },
 
       error: (error: HttpErrorResponse) => {

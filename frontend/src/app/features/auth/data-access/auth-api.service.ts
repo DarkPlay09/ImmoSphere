@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../../../environments/environments';
 
@@ -48,10 +49,13 @@ export interface ResetPasswordRequest {
 })
 export class AuthApiService {
   private readonly http = inject(HttpClient);
+  private readonly translate = inject(TranslateService);
 
   // Création du compte
   postRegisterForm(data: RegistrationFormValue) {
-    return this.http.post(`${environment.apiUrl}/api/auth/register`, data);
+    return this.http.post(`${environment.apiUrl}/api/auth/register`, data, {
+      headers: { 'Accept-Language': this.translate.currentLang() ?? 'fr' },
+    });
   }
 
   // Confirmation de l'adresse e-mail
