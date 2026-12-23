@@ -224,104 +224,10 @@ $state-colors: (
     white-space: nowrap;
   }
 
-  &__reassign {
-    padding: 2px 8px;
-    border: 1px solid rgba(82, 20, 83, 0.25);
-    border-radius: $badge-radius;
-    background: #ffffff;
-    color: form.$primary;
-    font: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 16px;
-    cursor: pointer;
-    white-space: nowrap;
-
-    &:hover {
-      background: form.$readonly-background;
-    }
-
-    &:focus-visible {
-      @include form.focus-ring;
-    }
-  }
-
   &__actions {
     display: inline-flex;
     gap: 4px;
     align-items: center;
     justify-content: flex-end;
-  }
-
-  // « Gérer » : pastille lavande 11 px ; inactive (annonce d'un autre agent) : atténuée, sans clic.
-  &__manage {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 10px;
-    border: 0;
-    border-radius: $badge-radius;
-    background: form.$readonly-background;
-    color: form.$primary;
-    font: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 16px;
-    letter-spacing: 0.33px;
-    text-decoration: none;
-    cursor: pointer;
-
-    &:hover:not([aria-disabled='true']) {
-      background: form.$chip-background;
-    }
-
-    &[aria-disabled='true'] {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    &:focus-visible {
-      @include form.focus-ring;
-    }
-  }
-
-  &__cancel-sale {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 10px;
-    border: 1px solid rgba(153, 27, 27, 0.35);
-    border-radius: $badge-radius;
-    background: #fff5f5;
-    color: #991b1b;
-    font: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 16px;
-    letter-spacing: 0.2px;
-    cursor: pointer;
-    white-space: nowrap;
-
-    &:hover {
-      background: #fee2e2;
-    }
-
-    &:focus-visible {
-      @include form.focus-ring;
-    }
-  }
-
-  &__view {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-    border-radius: $badge-radius;
-
-    &:hover {
-      background: form.$field-background;
-    }
-
-    &:focus-visible {
-      @include form.focus-ring;
-    }
   }
 }

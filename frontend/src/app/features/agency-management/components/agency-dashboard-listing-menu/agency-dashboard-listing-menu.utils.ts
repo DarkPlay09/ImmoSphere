@@ -11,18 +11,26 @@ export interface DashboardListingAction {
   readonly queryParams?: Record<string, string | number>;
 }
 
+export interface DashboardListingMenuOptions {
+  readonly canReassign?: boolean;
+  readonly showUnpublish?: boolean;
+}
+
 /**
- * Calcule les actions existantes visibles dans le menu « ⋮ » d'une annonce du tableau de bord (N5 / D2),
- * en fonction uniquement du rôle (gestionnaire vs agent simple) et de l'état de l'annonce.
+ * Calcule les actions existantes visibles dans le menu « ⋮ » d'une annonce de l'agence,
+ * en fonction du rôle (gestionnaire vs agent simple), de l'état de l'annonce et des options.
  */
 export function visibleDashboardListingActions(
   listing: AgencyListing,
   isManager: boolean,
+  options?: DashboardListingMenuOptions,
 ): readonly DashboardListingAction[] {
   const actions: DashboardListingAction[] = [];
   const published = listing.publicationStatus === 'Publiee';
   const manageable = canManageListing(listing, isManager);
   const sold = isSoldListing(listing);
+  const allowReassign = options?.canReassign ?? isManager;
+  const showUnpublish = options?.showUnpublish ?? true;
 
   if (published) {
     actions.push({
@@ -41,14 +49,14 @@ export function visibleDashboardListingActions(
     });
   }
 
-  if (isManager) {
+  if (allowReassign) {
     actions.push({
       id: 'reassign',
       labelKey: 'agencyManagement.dashboard.listings.menu.reassign',
     });
   }
 
-  if (published && manageable) {
+  if (showUnpublish && published && manageable) {
     actions.push({
       id: 'unpublish',
       labelKey: 'agencyManagement.dashboard.listings.menu.unpublish',

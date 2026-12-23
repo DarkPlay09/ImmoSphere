@@ -52,16 +52,6 @@
   <span class="listing-row__agent">
     <app-avatar class="listing-row__avatar" [name]="agentName()" [initials]="agentInitials()" [imageSrc]="agentPhoto()" />
     <span class="listing-row__agent-name">{{ agentName() }}</span>
-    @if (canReassign()) {
-      <button
-        type="button"
-        class="listing-row__reassign"
-        [attr.aria-label]="'agencyManagement.listings.reassign.triggerLabel' | translate: { title: listing().title }"
-        (click)="reassignRequested.emit(listing())"
-      >
-        {{ 'agencyManagement.listings.reassign.trigger' | translate }}
-      </button>
-    }
   </span>
 </td>
 
@@ -71,54 +61,12 @@
 
 <td class="listing-row__cell listing-row__cell--end">
   <div class="listing-row__actions">
-    @if (canManage()) {
-      <a
-        class="listing-row__manage"
-        [routerLink]="['/publier-un-bien']"
-        [queryParams]="{ draftId: listing().id }"
-        [attr.aria-label]="'agencyManagement.listings.actions.manage' | translate: { title: listing().title }"
-      >
-        {{ 'agencyManagement.listings.actions.manageShort' | translate }}
-      </a>
-    } @else if (sold()) {
-      @if (isManager()) {
-        <button
-          type="button"
-          class="listing-row__cancel-sale"
-          [attr.aria-label]="'agencyManagement.listings.cancelSale.triggerLabel' | translate: { title: listing().title }"
-          (click)="cancelSaleRequested.emit(listing())"
-        >
-          {{ 'agencyManagement.listings.cancelSale.trigger' | translate }}
-        </button>
-      }
-      <button
-        type="button"
-        class="listing-row__manage"
-        aria-disabled="true"
-        [attr.aria-label]="'agencyManagement.listings.actions.manageSoldUnavailable' | translate"
-        [title]="'agencyManagement.listings.actions.manageSoldUnavailable' | translate"
-      >
-        {{ 'agencyManagement.listings.actions.manageShort' | translate }}
-      </button>
-    } @else {
-      <button
-        type="button"
-        class="listing-row__manage"
-        aria-disabled="true"
-        [attr.aria-label]="'agencyManagement.listings.actions.manageUnavailable' | translate: { name: agentName() }"
-        [title]="'agencyManagement.listings.actions.manageUnavailable' | translate: { name: agentName() }"
-      >
-        {{ 'agencyManagement.listings.actions.manageShort' | translate }}
-      </button>
-    }
-    @if (published()) {
-      <a
-        class="listing-row__view"
-        [routerLink]="['/properties', listing().id]"
-        [attr.aria-label]="'agencyManagement.listings.actions.view' | translate: { title: listing().title }"
-      >
-        <img src="icons/agency-team/view.svg" alt="" width="16.5" height="11.25" />
-      </a>
-    }
+    <app-agency-dashboard-listing-menu
+      [listing]="listing()"
+      [isManager]="isManager()"
+      [canReassign]="canReassign()"
+      [showUnpublish]="false"
+      (actionSelected)="onMenuAction($event)"
+    />
   </div>
 </td>
