@@ -303,6 +303,7 @@
             [pageSize]="pageData().pageSize"
             [totalItems]="pageData().totalCount"
             [pageSizeOptions]="[10, 20, 50]"
+            [showSummary]="false"
             [loading]="loading()"
             (paginationChange)="onPaginationChange($event)"
           />
