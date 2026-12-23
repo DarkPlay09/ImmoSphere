@@ -174,7 +174,6 @@ $pending-dot: #81737d;
     align-items: center;
   }
 
-  // Profil et modification : visibles comme sur la maquette mais inactives (aria-disabled), pages absentes.
   &__action {
     display: inline-flex;
     align-items: center;
@@ -183,11 +182,9 @@ $pending-dot: #81737d;
     border: 0;
     border-radius: form.$radius;
     background: transparent;
-    cursor: not-allowed;
+    cursor: pointer;
 
     &--interactive {
-      cursor: pointer;
-
       &:hover {
         background: #f5f2f9;
       }

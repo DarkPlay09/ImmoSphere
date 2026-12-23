@@ -73,15 +73,6 @@
     >
       <img src="icons/agency-team/view.svg" alt="" width="16.5" height="11.25" />
     </button>
-    <button
-      type="button"
-      class="team-row__action"
-      aria-disabled="true"
-      [title]="'agencyManagement.team.actions.edit' | translate: { name: fullName() }"
-      [attr.aria-label]="'agencyManagement.team.actions.edit' | translate: { name: fullName() }"
-    >
-      <img src="icons/agency-team/edit.svg" alt="" width="13.5" height="12" />
-    </button>
     <app-agency-team-row-menu
       [memberName]="fullName()"
       [removable]="removable()"

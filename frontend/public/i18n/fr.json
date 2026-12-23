@@ -2370,7 +2370,6 @@
       },
       "actions": {
         "view": "Aperçu du profil de {{name}}",
-        "edit": "Modifier {{name}} (bientôt disponible)",
         "more": "Autres actions pour {{name}}"
       },
       "loading": "Chargement de l’équipe...",

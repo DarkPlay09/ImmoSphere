@@ -2367,7 +2367,6 @@
       },
       "actions": {
         "view": "Profielvoorbeeld van {{name}} bekijken",
-        "edit": "{{name}} bewerken (binnenkort beschikbaar)",
         "more": "Meer acties voor {{name}}"
       },
       "loading": "Team wordt geladen...",

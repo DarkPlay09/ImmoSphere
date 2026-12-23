@@ -2366,7 +2366,6 @@
       },
       "actions": {
         "view": "Preview profile of {{name}}",
-        "edit": "Edit {{name}} (coming soon)",
         "more": "More actions for {{name}}"
       },
       "loading": "Loading the team...",
