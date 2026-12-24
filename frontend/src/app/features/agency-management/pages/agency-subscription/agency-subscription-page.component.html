@@ -30,6 +30,7 @@
       />
     </div>
   </header>
+  <app-subscription-payment-return [agency]="isAgencyScope()" (confirmed)="retry()" />
 
   @if (cancelSucceeded()) {
     <app-alert

@@ -109,6 +109,23 @@ public sealed class StripeWebhookTests
             return id;
         }
 
+        using var http = new HttpClient(new ExpirationTest());
+        var suivi = new SuiviCheckoutController(db, new StripeCheckoutTest(http, "sk_test_exemple", "https://example.org"),
+            new AbonnementPersonnelRepository(db), new GestionAgenceRepository(db))
+            { ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() } };
+        void Connecter(string sub) => suivi.HttpContext.User = new System.Security.Claims.ClaimsPrincipal(
+            new System.Security.Claims.ClaimsIdentity([new System.Security.Claims.Claim("sub", sub)], "Test"));
+        var abandon = await Creer();
+        Connecter(agence ? "client" : "manager");
+        Assert.IsInstanceOfType<NotFoundResult>(await suivi.Consulter(agence, abandon, default));
+        Assert.IsInstanceOfType<NotFoundResult>(await suivi.Fermer(abandon, agence, default));
+        Connecter(agence ? "manager" : "client");
+        var attente = (OkObjectResult)await suivi.Consulter(agence, null, default);
+        Assert.AreEqual(new SuiviCheckoutController.Statut(abandon, "attente", false, true), attente.Value);
+        var ferme = (OkObjectResult)await suivi.Fermer(abandon, agence, default);
+        Assert.AreEqual(new SuiviCheckoutController.Statut(abandon, "expire", false, false), ferme.Value);
+        Assert.IsInstanceOfType<NoContentResult>(await suivi.Consulter(agence, null, default));
+
         var expire = await Creer();
         await Envoyer(Corps(expire,"expired","unpaid"), service);
         var echec = await Creer();
@@ -131,7 +148,26 @@ public sealed class StripeWebhookTests
         var renouvellement = await Creer(active.Id, active.DateFin);
         for (int i = 0; i < 2; i++)
             Assert.IsInstanceOfType<OkResult>(await Envoyer(Corps(renouvellement), service));
+        var paye = (OkObjectResult)await suivi.Fermer(renouvellement, agence, default);
+        Assert.AreEqual(new SuiviCheckoutController.Statut(renouvellement, "paye", true, false), paye.Value);
         var resultat = await db.Souscriptions.AsNoTracking().SingleAsync();
         Assert.AreEqual(active.DateFin!.Value.AddMonths(1), resultat.DateFin);
+    }
+
+    private sealed class ExpirationTest : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
+        {
+            Assert.AreEqual(HttpMethod.Post, request.Method);
+            var session = request.RequestUri!.Segments[^2].TrimEnd('/');
+            Assert.AreEqual("expire", request.RequestUri.Segments.Last());
+            return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+            {
+                Content = System.Net.Http.Json.JsonContent.Create(new {
+                    id = session, client_reference_id = session["cs_test_".Length..],
+                    livemode = false, status = "expired", payment_status = "unpaid"
+                })
+            });
+        }
     }
 }

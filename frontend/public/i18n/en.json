@@ -2747,6 +2747,21 @@
         "monthly": "Monthly plan (1 month)",
         "monthlySince": "Monthly plan (1 month), since {{date}}"
       },
+      "paymentReturn": {
+        "checking": "Checking payment…",
+        "waiting": "Payment is awaiting confirmation. Check its status before trying again.",
+        "cancelled": "You left Stripe. Resume the same plan or close the session to choose another one.",
+        "activated": "Payment confirmed. Your subscription has been activated.",
+        "renewed": "Payment confirmed. Your subscription has been extended.",
+        "expired": "Checkout closed without payment. You can choose a plan.",
+        "failed": "Payment failed. Your subscription is unchanged.",
+        "review": "Payment received. Contact support to verify your subscription before paying again.",
+        "unavailable": "Unable to verify this payment. Check your subscription before trying again.",
+        "closing": "Closing Stripe Checkout…",
+        "closeFailed": "Closure not confirmed. Check whether payment has already been processed.",
+        "refresh": "Check payment",
+        "close": "Close checkout session"
+      },
       "plansDialog": {
         "eyebrow": "Subscriptions",
         "title": "Available plans",

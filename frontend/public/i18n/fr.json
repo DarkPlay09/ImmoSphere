@@ -2751,6 +2751,21 @@
         "monthly": "Formule mensuelle (1 mois)",
         "monthlySince": "Formule mensuelle (1 mois), depuis le {{date}}"
       },
+      "paymentReturn": {
+        "checking": "Vérification du paiement…",
+        "waiting": "Paiement en attente de confirmation. Vérifiez son état avant de réessayer.",
+        "cancelled": "Vous avez quitté Stripe. Vous pouvez reprendre la même formule ou fermer la session pour en choisir une autre.",
+        "activated": "Paiement confirmé. Votre abonnement a été activé.",
+        "renewed": "Paiement confirmé. Votre abonnement a été prolongé.",
+        "expired": "Session de paiement terminée sans paiement. Vous pouvez choisir une formule.",
+        "failed": "Le paiement a échoué. Votre abonnement reste inchangé.",
+        "review": "Paiement reçu. Contactez le support avant tout nouveau paiement pour vérifier votre abonnement.",
+        "unavailable": "Impossible de vérifier ce paiement. Consultez votre abonnement avant de réessayer.",
+        "closing": "Fermeture de la session Stripe…",
+        "closeFailed": "Fermeture non confirmée. Vérifiez si le paiement a déjà été traité.",
+        "refresh": "Vérifier le paiement",
+        "close": "Fermer la session de paiement"
+      },
       "plansDialog": {
         "eyebrow": "Abonnements",
         "title": "Formules disponibles",

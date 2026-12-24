@@ -2747,6 +2747,21 @@
         "monthly": "Monatstarif (1 Monat)",
         "monthlySince": "Monatstarif (1 Monat), seit {{date}}"
       },
+      "paymentReturn": {
+        "checking": "Zahlung wird geprüft…",
+        "waiting": "Die Zahlung wartet auf Bestätigung. Prüfen Sie den Status, bevor Sie es erneut versuchen.",
+        "cancelled": "Sie haben Stripe verlassen. Setzen Sie den Vorgang fort oder schließen Sie die Sitzung, um einen anderen Tarif zu wählen.",
+        "activated": "Zahlung bestätigt. Ihr Abonnement wurde aktiviert.",
+        "renewed": "Zahlung bestätigt. Ihr Abonnement wurde verlängert.",
+        "expired": "Die Sitzung wurde ohne Zahlung beendet. Sie können einen Tarif wählen.",
+        "failed": "Die Zahlung ist fehlgeschlagen. Ihr Abonnement bleibt unverändert.",
+        "review": "Zahlung eingegangen. Kontaktieren Sie vor einer erneuten Zahlung den Support.",
+        "unavailable": "Zahlung nicht überprüfbar. Prüfen Sie Ihr Abonnement vor einem neuen Versuch.",
+        "closing": "Stripe-Sitzung wird geschlossen…",
+        "closeFailed": "Schließen nicht bestätigt. Prüfen Sie, ob die Zahlung bereits verarbeitet wurde.",
+        "refresh": "Zahlung prüfen",
+        "close": "Zahlungssitzung schließen"
+      },
       "plansDialog": {
         "eyebrow": "Abonnements",
         "title": "Verfügbare Tarife",

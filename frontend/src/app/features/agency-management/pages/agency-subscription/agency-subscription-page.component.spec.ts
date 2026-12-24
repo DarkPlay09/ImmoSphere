@@ -1,3 +1,6 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
@@ -87,7 +90,7 @@ describe('AgencySubscriptionPageComponent', () => {
     };
     TestBed.configureTestingModule({
       imports: [AgencySubscriptionPageComponent],
-      providers: [provideTranslateService(), { provide: AgencySubscriptionService, useValue: api }],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), provideTranslateService(), { provide: AgencySubscriptionService, useValue: api }],
     });
     fixture = TestBed.createComponent(AgencySubscriptionPageComponent);
   });

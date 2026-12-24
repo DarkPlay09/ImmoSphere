@@ -1,3 +1,4 @@
+import { SubscriptionPaymentReturnComponent } from './subscription-payment-return.component';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -57,6 +58,7 @@ type CheckoutRequest = ({ mode: 'subscribe' } & PlanSubscriptionRequest) | { mod
   selector: 'app-agency-subscription-page',
   standalone: true,
   imports: [
+    SubscriptionPaymentReturnComponent,
     NgTemplateOutlet,
     TranslatePipe,
     AlertComponent,

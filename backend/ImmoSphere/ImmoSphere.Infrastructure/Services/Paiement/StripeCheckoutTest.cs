@@ -24,6 +24,26 @@ public sealed class StripeCheckoutTest(HttpClient http, string? cle, string? ori
         return site;
     }
 
+    public async Task<bool> ExpirerAsync(Guid tentative, string session, CancellationToken ct)
+    {
+        VerifierConfiguration();
+        if (!session.StartsWith("cs_test_", StringComparison.Ordinal)) return false;
+        var chemin = "https://api.stripe.com/v1/checkout/sessions/" + Uri.EscapeDataString(session) + "/expire";
+        using var request = new HttpRequestMessage(HttpMethod.Post, chemin);
+        request.Headers.Authorization = new("Bearer", cle);
+        request.Headers.Add("Idempotency-Key", $"expire-{tentative:N}");
+        request.Content = new FormUrlEncodedContent(Array.Empty<KeyValuePair<string, string>>());
+        using var response = await http.SendAsync(request, ct);
+        if (response.StatusCode == System.Net.HttpStatusCode.BadRequest) return false;
+        response.EnsureSuccessStatusCode();
+        var data = await response.Content.ReadFromJsonAsync<JsonElement>(ct);
+        return data.GetProperty("livemode").ValueKind == JsonValueKind.False
+            && data.GetProperty("id").GetString() == session
+            && data.GetProperty("client_reference_id").GetString() == tentative.ToString("N")
+            && data.GetProperty("status").GetString() == "expired"
+            && data.GetProperty("payment_status").GetString() == "unpaid";
+    }
+
     public async Task<SessionStripe> CreerAsync(Guid tentative, FormuleAbonnement formule,
         bool agence, CancellationToken cancellationToken)
     {
@@ -43,8 +63,8 @@ public sealed class StripeCheckoutTest(HttpClient http, string? cle, string? ori
         {
             ["mode"] = "payment",
             ["client_reference_id"] = reference,
-            ["success_url"] = retour + "?stripe=retour",
-            ["cancel_url"] = retour + "?stripe=annule",
+            ["success_url"] = retour + "?stripe=retour&tentative=" + reference,
+            ["cancel_url"] = retour + "?stripe=annule&tentative=" + reference,
             ["line_items[0][quantity]"] = "1",
             ["line_items[0][price_data][currency]"] = "eur",
             ["line_items[0][price_data][unit_amount]"] = (prix * 100).ToString("0", CultureInfo.InvariantCulture),

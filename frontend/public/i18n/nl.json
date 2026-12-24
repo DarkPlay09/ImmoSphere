@@ -2748,6 +2748,21 @@
         "monthly": "Maandformule (1 maand)",
         "monthlySince": "Maandformule (1 maand), sinds {{date}}"
       },
+      "paymentReturn": {
+        "checking": "Betaling controleren…",
+        "waiting": "De betaling wacht op bevestiging. Controleer de status voordat je het opnieuw probeert.",
+        "cancelled": "Je hebt Stripe verlaten. Hervat dezelfde formule of sluit de sessie om een andere te kiezen.",
+        "activated": "Betaling bevestigd. Je abonnement is geactiveerd.",
+        "renewed": "Betaling bevestigd. Je abonnement is verlengd.",
+        "expired": "De sessie is zonder betaling beëindigd. Je kunt een formule kiezen.",
+        "failed": "De betaling is mislukt. Je abonnement is niet gewijzigd.",
+        "review": "Betaling ontvangen. Neem contact op met de helpdesk voordat je opnieuw betaalt.",
+        "unavailable": "Deze betaling kan niet worden gecontroleerd. Controleer je abonnement voordat je het opnieuw probeert.",
+        "closing": "Stripe-sessie sluiten…",
+        "closeFailed": "Sluiten niet bevestigd. Controleer of de betaling al verwerkt is.",
+        "refresh": "Betaling controleren",
+        "close": "Betaalsessie sluiten"
+      },
       "plansDialog": {
         "eyebrow": "Abonnementen",
         "title": "Beschikbare formules",

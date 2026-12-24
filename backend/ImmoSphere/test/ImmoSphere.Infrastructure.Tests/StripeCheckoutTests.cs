@@ -27,7 +27,8 @@ public sealed class StripeCheckoutTests
             var chemin = agence ? "/agency/subscription" : "/account/subscription";
             if (session.Id != "cs_test_demo" || handler.Reference != tentative.ToString("N")
                 || !handler.Corps.Contains("unit_amount]=1000&")
-                || !handler.Corps.Contains(chemin + "?stripe=retour")
+                || !handler.Corps.Contains(chemin + "?stripe=retour&tentative=" + tentative.ToString("N"))
+                || !handler.Corps.Contains(chemin + "?stripe=annule&tentative=" + tentative.ToString("N"))
                 || !handler.Corps.Contains("mode=payment&"))
                 throw new Exception("Requête Stripe incorrecte.");
         }
