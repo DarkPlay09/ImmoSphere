@@ -1,12 +1,14 @@
 import { DOCUMENT } from '@angular/common';
 import { inject, Injectable, signal } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
 import { concatMap, defer, endWith, finalize, forkJoin, from, ignoreElements, map, Observable, of, switchMap, tap } from 'rxjs';
 import type { LangueAdresse, AdresseBest } from '../../../shared/adresses/data-access/adresse-api.service';
 import type { PhotoEditRequest, PhotoEditStatus } from './property-photo-edit.model';
 import { AuthApiService } from '../../auth/data-access/auth-api.service';
 import { AuthSessionService } from '../../auth/data-access/auth-session.service';
+import { PUBLICATION_PHONE_PATTERN, PublicationReadinessError } from '../utils/publication-readiness';
 import {
-  PublishPropertyApiService, PropertyDraftDetail, PropertyDraftDocument, PropertyDraftPhoto, PropertyDraftTour, UpdatePropertyDraftRequest,
+  PublishPropertyApiService, PropertyDraftCompleteness, PropertyDraftDetail, PropertyDraftDocument, PropertyDraftPhoto, PropertyDraftTour, UpdatePropertyDraftRequest,
 } from './publish-property-api.service';
 
 export const LOCAL_DRAFT_ID = -1;
@@ -42,9 +44,14 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
   private nextMediaId = -1;
   readonly pending = signal(false);
   readonly committing = signal(false);
+  private readonly saveValidationState = signal<readonly string[]>([]);
+  readonly saveValidationFields = this.saveValidationState.asReadonly();
 
   constructor() {
     super();
+    inject(Router).events.subscribe((event) => {
+      if (event instanceof NavigationEnd) this.saveValidationState.set([]);
+    });
     this.document.defaultView?.addEventListener('beforeunload', (event) => {
       if (this.pending() || this.committing()) {
         event.preventDefault();
@@ -326,7 +333,10 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
         const user = this.session.user();
         const isOwner = draft.estProprietaire !== false;
         const email = isOwner ? (draft.annonceurEmail ?? user?.email) : draft.annonceurEmail;
-        const phone = isOwner ? (this.stagedPhone(id) ?? draft.annonceurTelephone ?? user?.phoneNumber) : draft.annonceurTelephone;
+        const stagedPhone = this.stagedPhone(id);
+        const phone = isOwner ? (stagedPhone ?? draft.annonceurTelephone ?? user?.phoneNumber) : draft.annonceurTelephone;
+        const validEmail = /^[^@\s]+@[^@\s]+$/.test(email?.trim() ?? '');
+        const validPhone = PUBLICATION_PHONE_PATTERN.test(phone?.trim() ?? '');
         const pebMentionne = draft.consommationEnergie != null
           || Boolean(draft.numeroPeb?.trim())
           || Boolean(draft.cheminPeb?.trim())
@@ -340,10 +350,11 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
           ['adresse.numero', Boolean(draft.numero?.trim())],
           ['adresse.codePostal', Boolean(draft.codePostal?.trim())],
           ['adresse.localite', Boolean(draft.localite?.trim())],
-          ['prix', (draft.prix ?? 0) > 0],
+          ['prix', Number.isFinite(draft.prix) && (draft.prix ?? 0) >= 1],
           ['surface', Math.max(draft.surfaceHabitable ?? 0, draft.surfaceTerrain ?? 0) > 0],
           ['typeChauffage', !pebMentionne || Boolean(draft.typeChauffageId)],
-          ['contact.moyen', Boolean(email?.trim() || phone?.trim())],
+          ['contact.moyen', validEmail || validPhone],
+          ['contact.telephone', !isOwner || !stagedPhone || validPhone],
           ['photos', photos.length > 0],
         ];
         const champsManquants = checks.filter(([, valid]) => !valid).map(([field]) => field);
@@ -354,36 +365,51 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
 
   override publish(id: number) { return super.publish(this.serverId(id)); }
 
-  save(id: number): Observable<number> {
+  save(id: number, status?: PropertyDraftDetail['statutPublication']): Observable<number> {
     return this.whenRestored(() => {
       if (this.committing()) throw new Error('Enregistrement en cours');
-      const local = this.drafts.get(id);
-      if (!local) return of(this.serverId(id));
-      const fields = local.fields;
-      const serverId = this.serverId(id);
-      if (serverId === LOCAL_DRAFT_ID && !fields) throw new Error('Type de bien obligatoire');
+      this.saveValidationState.set([]);
       this.committing.set(true);
-      return (serverId === LOCAL_DRAFT_ID
-        ? super.createDraft({ typeBienId: fields!.typeBienId, typeTransactionId: fields!.typeTransactionId }).pipe(
-            map((created) => created.id),
-            tap((createdId) => { local.serverId = createdId; this.changed(id); }),
-          )
-        : of(serverId)
-      ).pipe(
-        switchMap((target) => this.saveFields(id, target, local).pipe(
-          switchMap(() => from([...local.media]).pipe(
-            concatMap((change) => this.saveMedia(target, local, change).pipe(tap(() => {
-              local.media = local.media.filter((item) => item !== change);
-              this.changed(id);
-            }))),
-            ignoreElements(),
-            endWith(target),
-          )),
-          switchMap(() => this.savePhone(id, local).pipe(map(() => target))),
-        )),
+      const preflight: Observable<PropertyDraftCompleteness | null> =
+        status === 'Publiee' ? this.getCompleteness(id) : of(null);
+      return preflight.pipe(
+        switchMap((readiness) => {
+          if (readiness && !readiness.estComplet) {
+            this.saveValidationState.set(readiness.champsManquants);
+            throw new PublicationReadinessError(readiness.champsManquants);
+          }
+          return this.persist(id);
+        }),
         finalize(() => this.committing.set(false)),
       );
     });
+  }
+
+  private persist(id: number): Observable<number> {
+    const local = this.drafts.get(id);
+    if (!local) return of(this.serverId(id));
+    const fields = local.fields;
+    const serverId = this.serverId(id);
+    if (serverId === LOCAL_DRAFT_ID && !fields) throw new Error('Type de bien obligatoire');
+    return (serverId === LOCAL_DRAFT_ID
+      ? super.createDraft({ typeBienId: fields!.typeBienId, typeTransactionId: fields!.typeTransactionId }).pipe(
+          map((created) => created.id),
+          tap((createdId) => { local.serverId = createdId; this.changed(id); }),
+        )
+      : of(serverId)
+    ).pipe(
+      switchMap((target) => this.saveFields(id, target, local).pipe(
+        switchMap(() => from([...local.media]).pipe(
+          concatMap((change) => this.saveMedia(target, local, change).pipe(tap(() => {
+            local.media = local.media.filter((item) => item !== change);
+            this.changed(id);
+          }))),
+          ignoreElements(),
+          endWith(target),
+        )),
+        switchMap(() => this.savePhone(id, local).pipe(map(() => target))),
+      )),
+    );
   }
 
   serverId(id: number): number { return this.drafts.get(id)?.serverId ?? id; }
@@ -521,6 +547,7 @@ export class PublicationWorkspaceApi extends PublishPropertyApiService {
   }
 
   private changed(id: number): void {
+    if (this.saveValidationFields().length) this.saveValidationState.set([]);
     this.pending.set([...this.drafts.keys()].some((key) => this.hasChanges(key)));
     const snapshot = structuredClone(this.drafts.get(id));
     const key = [this.tabKey, this.owner, id];

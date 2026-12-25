@@ -3,6 +3,7 @@ import { CanDeactivateFn, PRIMARY_OUTLET, Router, UrlTree } from '@angular/route
 import { firstValueFrom, timer } from 'rxjs';
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../data-access/publication-workspace.api';
 import { DRAFT_SAVED_DISPLAY_MS } from './return-after-draft-save';
+import { PublicationReadinessError } from './publication-readiness';
 
 @Injectable({ providedIn: 'root' })
 export class PublicationExit {
@@ -23,6 +24,7 @@ export class PublicationExit {
     discard: () => void,
     afterSave?: UrlTree,
     currentTitle?: string | null,
+    requireTitle = true,
   ): Promise<boolean | UrlTree> {
     this.resolve?.(false);
     this.saveDraft = save;
@@ -30,7 +32,7 @@ export class PublicationExit {
     this.afterSave = afterSave;
     const title = currentTitle?.trim() ?? '';
     this.draftTitle.set(title);
-    this.titleRequired.set(title.length === 0);
+    this.titleRequired.set(requireTitle && title.length === 0);
     this.failed.set(false);
     this.saved.set(false);
     this.open.set(true);
@@ -59,8 +61,9 @@ export class PublicationExit {
       if (this.afterSave) await firstValueFrom(timer(DRAFT_SAVED_DISPLAY_MS));
       this.discardDraft?.();
       this.finish(this.afterSave ?? true);
-    } catch {
-      this.failed.set(true);
+    } catch (error) {
+      if (error instanceof PublicationReadinessError) this.finish(false);
+      else this.failed.set(true);
     } finally {
       this.saving.set(false);
     }
@@ -99,10 +102,11 @@ export const confirmPublicationExit: CanDeactivateFn<unknown> = async (_componen
   return exit.confirm(
     (title) => {
       if (title !== undefined) workspace.stageFields(id, { titre: title });
-      return firstValueFrom(workspace.save(id));
+      return firstValueFrom(workspace.save(id, draft.statutPublication));
     },
     () => workspace.discard(id),
     router.createUrlTree(['/account/properties']),
     currentTitle,
+    draft.statutPublication !== 'Publiee',
   );
 };

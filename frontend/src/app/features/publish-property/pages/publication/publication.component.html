@@ -136,6 +136,8 @@
 
         </section>
 
+        <app-publication-save-validation />
+
         @if (publicationError() ? completeness() : null; as status) {
           <section class="readiness" [class.readiness--complete]="status.estComplet">
             <span class="material-symbols-outlined">{{

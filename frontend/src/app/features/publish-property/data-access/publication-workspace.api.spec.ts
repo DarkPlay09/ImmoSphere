@@ -2,11 +2,13 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, convertToParamMap, provideRouter, Router, RouterStateSnapshot } from '@angular/router';
+import { provideTranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../../../environments/environments';
 import { AuthSessionService } from '../../auth/data-access/auth-session.service';
 import { confirmPublicationExit, PublicationExit } from '../utils/publication-exit.guard';
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from './publication-workspace.api';
+import { PublicationReadinessError } from '../utils/publication-readiness';
 
 describe('PublicationWorkspaceApi', () => {
   const url = `${environment.apiUrl}/api/biens`;
@@ -19,6 +21,7 @@ describe('PublicationWorkspaceApi', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideRouter([]),
+        provideTranslateService(),
         { provide: AuthSessionService, useValue: { user: () => null } },
       ],
     });
@@ -27,6 +30,45 @@ describe('PublicationWorkspaceApi', () => {
   });
 
   afterEach(() => http.verify());
+
+  it('refuse une modification publiée incomplète avant toute écriture et conserve les changements', async () => {
+    workspace.stageFields(42, { prix: null });
+    await firstValueFrom(workspace.deletePhoto(42, 17));
+    const savedDraft = {
+      id: 42, statutPublication: 'Publiee', typeBienId: 1, typeTransactionId: 2,
+      titre: 'Maison', description: 'Maison lumineuse avec jardin',
+      rue: 'Rue de Fer', numero: '8', codePostal: '5000', localite: 'Namur',
+      surfaceHabitable: 90, prix: 200000, annonceurEmail: 'contact@example.be',
+    };
+    const photo = { id: 17, chemin: 'salon.jpg', ordre: 0 };
+
+    const invalidSave = firstValueFrom(workspace.save(42, 'Publiee'));
+    const rejection = expect(invalidSave).rejects.toBeInstanceOf(PublicationReadinessError);
+    await vi.waitFor(() => http.expectOne({ method: 'GET', url: `${url}/42/brouillon` }))
+      .then((request) => request.flush(savedDraft));
+    http.expectOne({ method: 'GET', url: `${url}/42/brouillon/photos` }).flush([photo]);
+    await rejection;
+
+    expect(workspace.saveValidationFields()).toEqual(['prix', 'photos']);
+    expect(workspace.hasChanges(42)).toBe(true);
+    expect(workspace.committing()).toBe(false);
+    http.expectNone((request) => request.method !== 'GET');
+
+    workspace.stageFields(42, { prix: 210000 });
+    const validSave = firstValueFrom(workspace.save(42, 'Publiee'));
+    await vi.waitFor(() => http.expectOne({ method: 'GET', url: `${url}/42/brouillon` }))
+      .then((request) => request.flush(savedDraft));
+    http.expectOne({ method: 'GET', url: `${url}/42/brouillon/photos` }).flush([photo, { ...photo, id: 18 }]);
+    http.expectOne({ method: 'GET', url: `${url}/42/brouillon` }).flush(savedDraft);
+    const update = http.expectOne({ method: 'PUT', url: `${url}/42/brouillon` });
+    expect(update.request.body.prix).toBe(210000);
+    update.flush(null);
+    http.expectOne({ method: 'DELETE', url: `${url}/42/brouillon/photos/17` }).flush(null);
+
+    expect(await validSave).toBe(42);
+    expect(workspace.saveValidationFields()).toEqual([]);
+    expect(workspace.hasChanges(42)).toBe(false);
+  });
 
   it('conserve le bien en local et crée le brouillon uniquement au moment de l’enregistrement', async () => {
     const local = await firstValueFrom(workspace.createDraft({ typeBienId: 1, typeTransactionId: 2 }));

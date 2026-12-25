@@ -1,4 +1,6 @@
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
+import { PublicationSaveValidationComponent } from '../../components/publication-save-validation.component';
+import { PublicationReadinessError } from '../../utils/publication-readiness';
 import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
 import { DOCUMENT } from '@angular/common';
 import {
@@ -49,6 +51,7 @@ const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
   selector: 'app-publish-property-presentation',
   standalone: true,
   imports: [
+    PublicationSaveValidationComponent,
     ReactiveFormsModule,
     TranslatePipe,
     PhotoEditorComponent,
@@ -507,7 +510,9 @@ export class PresentationComponent implements OnInit {
     this.publishApi
       .updateDraft(id, request)
       .pipe(
-        switchMap(() => this.workspace && !continueAfterSave ? this.workspace.save(id) : of(id)),
+        switchMap(() => this.workspace && !continueAfterSave
+          ? this.workspace.save(id, draft.statutPublication)
+          : of(id)),
         returnAfterDraftSave(this.router, !continueAfterSave),
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.saving.set(false)),
@@ -521,7 +526,9 @@ export class PresentationComponent implements OnInit {
             void this.router.navigate(['/publier-un-bien', id, 'publication']);
           }
         },
-        error: () => this.submitError.set(true),
+        error: (error: unknown) => {
+          if (!(error instanceof PublicationReadinessError)) this.submitError.set(true);
+        },
       });
   }
 
