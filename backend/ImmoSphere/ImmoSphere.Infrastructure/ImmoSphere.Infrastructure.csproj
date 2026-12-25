@@ -8,7 +8,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\ImmoSphere.Application\ImmoSphere.Application.csproj" />
+        <ProjectReference Include="..\ImmoSphere.Domain\ImmoSphere.Domain.csproj" />
     </ItemGroup>
 
     <ItemGroup>

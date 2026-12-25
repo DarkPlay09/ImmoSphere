@@ -1,232 +1,140 @@
-# ImmoSphere
+<h1 align="center">
+  <img src="frontend/public/logo/logo-immosphere.png" alt="ImmoSphere" width="460" />
+</h1>
 
-Ce dépôt contient le frontend et le backend du projet **ImmoSphere**.
+<p align="center">
+  <strong>Découvrez l'immobilier autrement, grâce aux visites virtuelles à 360°.</strong>
+</p>
 
-## Migrations de la base de données
+<p align="center">
+  Projet intégrateur · HELMo · Bachelier en informatique, orientation développement d'applications (UE44)
+</p>
 
-Les migrations Entity Framework Core sont stockées dans
-`backend/ImmoSphere/ImmoSphere.Infrastructure/Persistence/Migrations`.
+<p align="center">
+  <img src="https://img.shields.io/badge/Angular-21-DD0031?style=flat-square&amp;logo=angular&amp;logoColor=white" alt="Angular 21" />
+  <img src="https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&amp;logo=dotnet&amp;logoColor=white" alt=".NET 10" />
+  <img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?style=flat-square&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL 17" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white" alt="Docker" />
+  <a href="https://git.helmo.be/students/info/q240075/immosphere/-/pipelines"><img src="https://git.helmo.be/students/info/q240075/immosphere/badges/main/pipeline.svg" alt="Statut de la pipeline GitLab" /></a>
+</p>
 
-Les commandes suivantes doivent être exécutées depuis la racine du dépôt. Le projet
-`ImmoSphere.Infrastructure` contient le `ApplicationDbContext` et le projet
-`ImmoSphere.Api` fournit la configuration nécessaire à son démarrage.
+<p align="center">
+  <a href="https://immosphereb3.cloud"><strong>Accéder à l'application</strong></a>
+  &nbsp;·&nbsp;
+  <a href="docs/INSTALLATIONS.md">Installation</a>
+  &nbsp;·&nbsp;
+  <a href="#documentation">Documentation</a>
+</p>
 
-### Installer l'outil Entity Framework Core
+---
 
-```powershell
-dotnet tool install --global dotnet-ef --version "10.*"
+## Présentation
+
+**ImmoSphere** est une plateforme web immobilière destinée au marché belge. Elle a été conçue pour faciliter la recherche, la découverte, la publication et la gestion de biens immobiliers, tout en rapprochant les particuliers, les agents immobiliers et les notaires.
+
+L'application propose une expérience de recherche enrichie, associant des annonces détaillées, une carte interactive et des visites virtuelles immersives à 360°. Elle permet également aux professionnels de gérer leurs annonces, leurs rendez-vous et leurs relations avec les utilisateurs depuis des espaces adaptés à leur rôle.
+
+Développé dans le cadre du projet de l'UE44 à HELMo, ImmoSphere met en pratique les compétences de l'équipe en analyse, conception, développement full-stack, tests et déploiement d'une application web.
+
+## Fonctionnalités principales
+
+### Rechercher et découvrir un bien
+
+- Recherche d'annonces de vente ou de location avec filtres multicritères.
+- Exploration des biens sur une carte interactive.
+- Consultation des caractéristiques, photos, informations PEB et documents disponibles.
+- Visites virtuelles à 360° avec navigation immersive.
+- Consultation des informations de couverture internet et simulation d'acquisition immobilière.
+- Gestion des favoris, historique de consultation et prise de rendez-vous.
+
+### Publier et gérer des annonces
+
+- Parcours de publication guidé, de la création du brouillon à la mise en ligne.
+- Recherche et confirmation des adresses belges, gestion des caractéristiques et informations énergétiques.
+- Ajout et organisation des photos, panoramas à 360° et documents associés.
+- Gestion des annonces, de leur état commercial et des disponibilités de visite.
+- Abonnements et fonctionnalités Premium, dont la retouche d'images par IA.
+
+### Accompagner les professionnels
+
+- Annuaires des agences immobilières et des notaires.
+- Espaces de gestion d'agence pour le suivi des annonces, de l'équipe et des rendez-vous.
+- Espace notarial pour les demandes d'association, les clients et les dossiers.
+- Système d'avis et outils de gestion et de modération pour les administrateurs.
+
+L'interface est disponible en français, néerlandais, allemand et anglais. Les fonctionnalités sont adaptées aux différents rôles de l'application, avec un accès aux espaces protégés après authentification.
+
+> ImmoSphere est un projet académique. La passerelle de paiement est actuellement simulée ; elle ne réalise pas de transactions financières réelles.
+
+## Technologies
+
+| Domaine | Technologies |
+| --- | --- |
+| Frontend | Angular 21, TypeScript, RxJS, SCSS |
+| Backend | ASP.NET Core 10, C# |
+| Base de données | PostgreSQL 17, Entity Framework Core, Npgsql |
+| Cartographie et immersion | Leaflet, Photo Sphere Viewer |
+| Authentification | ASP.NET Core Identity, JWT |
+| Internationalisation | ngx-translate |
+| Tests | MSTest, Vitest |
+| Infrastructure | Docker, Nginx, GitLab CI/CD |
+
+## Architecture
+
+ImmoSphere repose sur une architecture **N-Tier à trois tiers**, séparant la présentation, la logique applicative et la persistance des données.
+
+```mermaid
+flowchart LR
+    F["Frontend · Angular"] <-->|"API REST"| B["Backend · ASP.NET Core"]
+    B <-->|"Entity Framework Core"| D[("PostgreSQL")]
 ```
 
-Si l'outil est déjà installé, il peut être mis à jour avec :
+Le backend est structuré en trois projets .NET : `ImmoSphere.Api`, `ImmoSphere.Domain` et `ImmoSphere.Infrastructure`. Le frontend et le backend sont compilés et déployés séparément dans des conteneurs Docker.
 
-```powershell
-dotnet tool update --global dotnet-ef --version "10.*"
-```
+Consulter [ARCHITECTURE.md](docs/ARCHITECTURE.md) pour les responsabilités, les dépendances, les diagrammes détaillés et l'organisation du dépôt.
 
-### Créer une migration
+## Démarrage rapide
 
-Remplacer `NomDeLaMigration` par un nom précis décrivant la modification du modèle.
+### Prérequis
 
-```powershell
-dotnet ef migrations add NomDeLaMigration --project backend/ImmoSphere/ImmoSphere.Infrastructure --startup-project backend/ImmoSphere/ImmoSphere.Api --output-dir Persistence/Migrations
-```
+- Git
+- SDK .NET 10
+- Node.js 24 et npm
+- Docker avec Docker Compose
 
-### Appliquer les migrations
-
-La chaîne de connexion utilisée par l'API doit être configurée avant d'exécuter cette
-commande.
-
-```powershell
-dotnet ef database update --project backend/ImmoSphere/ImmoSphere.Infrastructure --startup-project backend/ImmoSphere/ImmoSphere.Api
-```
-
-### Consulter les migrations
-
-```powershell
-dotnet ef migrations list --project backend/ImmoSphere/ImmoSphere.Infrastructure --startup-project backend/ImmoSphere/ImmoSphere.Api
-```
-
-### Supprimer la dernière migration non appliquée
-
-Cette commande ne doit être utilisée que si la migration n'a pas encore été appliquée
-à une base de données ni partagée avec l'équipe.
-
-```powershell
-dotnet ef migrations remove --project backend/ImmoSphere/ImmoSphere.Infrastructure --startup-project backend/ImmoSphere/ImmoSphere.Api
-```
-
-## Organisation Git
-
-L'objectif de cette convention est de garder la branche `main` stable, de faciliter les revues de code et de permettre à chacun de comprendre le contenu d'une branche sans devoir l'ouvrir.
-
-### Branche principale
-
-- `main` contient uniquement du code fonctionnel, relu et prêt à être partagé.
-- Aucun développement important ne doit être réalisé directement sur `main`.
-- Toute branche de travail est créée depuis une version à jour de `main`.
-- Le retour vers `main` se fait au moyen d'une **Merge Request** relue par au moins un autre membre de l'équipe.
-
-### Quand créer une branche ?
-
-Une nouvelle branche est nécessaire dès que le travail :
-
-- ajoute ou modifie une fonctionnalité ;
-- corrige un bug ;
-- touche plusieurs fichiers ou plusieurs parties de l'application ;
-- modifie la base de données, une API, une dépendance ou la configuration ;
-- demande plusieurs commits ou risque de durer plus d'une courte session ;
-- doit être relu, testé ou discuté avant d'être intégré ;
-- pourrait empêcher les autres membres de l'équipe d'utiliser `main` normalement.
-
-En pratique, **presque toute modification de code doit donc avoir sa propre branche**. Un commit direct sur `main` ne peut être envisagé que pour une correction réellement mineure et sans risque, par exemple une faute de frappe dans la documentation, et uniquement si toute l'équipe l'accepte. En cas de doute, créer une branche reste la règle.
-
-Une branche correspond à **un seul objectif**. Deux fonctionnalités différentes doivent être développées dans deux branches différentes, même si elles concernent le même écran.
-
-## Catégories de branches
-
-Le nom d'une branche respecte le format suivant :
-
-```text
-<categorie>/<description-courte-en-kebab-case>
-```
-
-Exemple :
-
-```text
-feature/recherche-biens
-```
-
-| Catégorie | Utilisation | Justification | Exemple |
-|---|---|---|---|
-| `feature/` | Ajout d'une nouvelle fonctionnalité visible par l'utilisateur ou d'une nouvelle capacité métier. | Isole une évolution du produit afin qu'elle puisse être développée, testée et relue indépendamment. | `feature/ajout-favoris` |
-| `fix/` | Correction d'un bug sur du code qui n'est pas encore en production ou qui ne demande pas une intervention urgente. | Distingue clairement une réparation d'une évolution fonctionnelle et facilite le suivi des régressions. | `fix/validation-email` |
-| `hotfix/` | Correction urgente d'un problème bloquant présent sur la version livrée ou sur `main`. | Signale une priorité élevée et un cycle de validation plus rapide. Cette catégorie ne doit pas servir pour un bug ordinaire. | `hotfix/connexion-impossible` |
-| `refactor/` | Réorganisation ou simplification du code sans modifier son comportement attendu. | Permet de revoir la qualité technique séparément d'un changement fonctionnel et rend la revue plus fiable. | `refactor/service-authentification` |
-| `docs/` | Création ou modification de documentation uniquement. | Évite de mélanger la documentation avec du code et permet une revue adaptée. | `docs/convention-git` |
-| `test/` | Ajout ou amélioration de tests sans changement fonctionnel volontaire. | Rend explicite que la branche améliore la couverture ou la fiabilité des tests. | `test/api-proprietes` |
-| `chore/` | Maintenance technique : dépendances, configuration, scripts, nettoyage ou outillage. | Regroupe les tâches nécessaires au projet qui ne sont ni des fonctionnalités ni des corrections métier. | `chore/mise-a-jour-angular` |
-
-Utiliser les catégories **au singulier** : `feature/` et non `features/`, `fix/` et non `fixes/`.
-
-### Règles de nommage
-
-- Écrire les noms en minuscules.
-- Utiliser des tirets `-` entre les mots, sans espace ni underscore.
-- Choisir une description courte mais précise.
-- Ne pas mettre de nom de personne dans la branche.
-- Ajouter le numéro d'une issue lorsqu'elle existe.
-
-Exemples recommandés :
-
-```text
-feature/42-gestion-visites
-fix/57-prix-negatif
-docs/installation-backend
-chore/configuration-ci
-```
-
-Exemples à éviter :
-
-```text
-ma-branche
-feature/test
-features/Nouvelle_Page
-branche-tibo
-```
-
-## Workflow recommandé
-
-### 1. Mettre `main` à jour
+### Cloner le projet
 
 ```bash
-git switch main
-git pull origin main
+git clone https://git.helmo.be/students/info/q240075/immosphere.git
+cd immosphere
 ```
 
-### 2. Créer la branche de travail
+Suivre le [guide d'installation](docs/INSTALLATIONS.md) pour configurer PostgreSQL, Mailpit et les secrets locaux de l'API avant de démarrer le projet.
 
-```bash
-git switch -c feature/nom-de-la-fonctionnalite
-```
+| Service | Adresse en développement |
+| --- | --- |
+| Application Angular | <http://localhost:4200> |
+| API ASP.NET Core | <http://localhost:5108> |
+| PostgreSQL | `127.0.0.1:5433` |
+| Mailpit | <http://localhost:8025> |
 
-Remplacer `feature/` par la catégorie appropriée.
+## Documentation
 
-### 3. Réaliser des commits ciblés
+| Document | Contenu |
+| --- | --- |
+| [INSTALLATIONS.md](docs/INSTALLATIONS.md) | Prérequis, installation et lancement en local. |
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture logicielle et organisation des composants. |
+| [CONFIGURATION.md](docs/CONFIGURATION.md) | Paramètres, variables d'environnement et services externes. |
+| [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Docker, pipeline GitLab CI/CD et livraison en production. |
+| [TESTING.md](docs/TESTING.md) | Tests automatisés et vérifications fonctionnelles. |
+| [MIGRATIONS.md](docs/MIGRATIONS.md) | Gestion des migrations Entity Framework Core. |
+| [GIT-WORKFLOW.md](docs/GIT-WORKFLOW.md) | Conventions Git, branches, commits et Merge Requests. |
 
-Chaque commit doit représenter une étape cohérente. Son message doit être court, précis et rédigé à l'impératif.
+## Équipe
 
-Format conseillé :
+Projet réalisé par quatre étudiants du bachelier en informatique, orientation développement d'applications, à HELMo :
 
-```text
-<type>: <description>
-```
-
-Exemples :
-
-```text
-feat: ajoute le formulaire de création d'un bien
-fix: empêche l'envoi d'un prix négatif
-refactor: extrait la validation des adresses
-docs: documente le workflow Git
-test: couvre la création d'une visite
-chore: met à jour les dépendances du frontend
-```
-
-Avant chaque commit, vérifier les fichiers concernés afin de ne pas ajouter de secrets, de fichiers générés ou de modifications sans rapport avec la branche :
-
-```bash
-git status
-git diff
-git add <fichiers>
-git commit -m "feat: ajoute la recherche par ville"
-```
-
-### 4. Synchroniser la branche
-
-Avant d'ouvrir la Merge Request, récupérer les derniers changements de `main` et résoudre les éventuels conflits sur sa propre branche :
-
-```bash
-git fetch origin
-git rebase origin/main
-```
-
-Si un rebase n'est pas maîtrisé par l'auteur de la branche, demander l'aide d'un membre de l'équipe plutôt que de forcer un push sur une branche partagée.
-
-### 5. Pousser la branche
-
-```bash
-git push -u origin feature/nom-de-la-fonctionnalite
-```
-
-### 6. Ouvrir une Merge Request
-
-La Merge Request doit :
-
-- avoir un titre clair ;
-- expliquer ce qui a été modifié et pourquoi ;
-- indiquer comment tester la modification ;
-- mentionner l'issue concernée, si elle existe ;
-- rester suffisamment petite pour être relue facilement ;
-- avoir une pipeline et des tests réussis, lorsqu'ils sont disponibles ;
-- être relue par au moins une autre personne avant le merge.
-
-Après la fusion, supprimer la branche distante devenue inutile.
-
-## Bonnes pratiques d'équipe
-
-- Ne jamais pousser directement sur la branche d'un autre membre sans son accord.
-- Ne jamais utiliser `git push --force` sur `main`.
-- Préférer `git push --force-with-lease` à `git push --force` lorsqu'un rebase impose de mettre à jour sa propre branche distante.
-- Prévenir rapidement l'équipe lorsqu'une modification touche une zone partagée ou risque de créer des conflits.
-- Découper une tâche trop grande en plusieurs branches ou Merge Requests cohérentes.
-- Ne pas mélanger correction, refactorisation et nouvelle fonctionnalité dans une même branche sauf si ces changements sont indissociables.
-
-## Résumé de décision
-
-```text
-Est-ce une modification de code, de configuration, de dépendance ou de base de données ?
-├── Oui  -> créer une branche.
-└── Non  -> est-ce une documentation très mineure et sans risque ?
-           ├── Oui  -> commit direct possible seulement avec l'accord de l'équipe.
-           └── Non  -> créer une branche.
-```
+- Loick Carlier
+- Tibo Maes
+- Théo Sparmont
+- Abdelmajid Yahya
