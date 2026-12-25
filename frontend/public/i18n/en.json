@@ -1,4 +1,12 @@
 {
+  "notFound": {
+    "code": "Error 404",
+    "title": "This page could not be found",
+    "description": "The address may have changed or the link may be incorrect.",
+    "home": "Back to home",
+    "properties": "Browse properties",
+    "back": "Go back to the previous page"
+  },
   "agencyRequest": {
     "title": "Request agency creation",
     "intro": "All fields are required. We’ll send confirmation to",

@@ -1,0 +1,41 @@
+<div class="not-found">
+  <section class="not-found__card" aria-labelledby="not-found-title">
+    <div class="not-found__illustration" aria-hidden="true">
+      <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 112H122" opacity=".35" />
+          <path d="M26 66L66 34L106 66M36 58V112H96V58" />
+          <path d="M58 112V86a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v26" />
+          <rect x="44" y="68" width="12" height="10" rx="2" stroke-width="2" />
+          <circle cx="102" cy="48" r="18" fill="#fff" />
+          <path d="M102 39a7 7 0 0 0-7 7c0 5.25 7 12 7 12s7-6.75 7-12a7 7 0 0 0-7-7z" stroke-width="2.2" />
+        </g>
+        <circle cx="102" cy="46" r="2.2" fill="currentColor" />
+      </svg>
+    </div>
+
+    <div class="not-found__content">
+      <span class="not-found__code">{{ 'notFound.code' | translate }}</span>
+      <h1 id="not-found-title">{{ 'notFound.title' | translate }}</h1>
+      <p>{{ 'notFound.description' | translate }}</p>
+
+      <div class="not-found__actions">
+        <a class="not-found__action not-found__action--primary" routerLink="/">
+          <span class="material-symbols-outlined" aria-hidden="true">home</span>
+          {{ 'notFound.home' | translate }}
+        </a>
+        <a class="not-found__action not-found__action--secondary" routerLink="/properties">
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          {{ 'notFound.properties' | translate }}
+        </a>
+      </div>
+
+      @if (canGoBack) {
+        <button class="not-found__action not-found__action--back" type="button" (click)="goBack()">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          {{ 'notFound.back' | translate }}
+        </button>
+      }
+    </div>
+  </section>
+</div>

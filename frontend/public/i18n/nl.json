@@ -1,4 +1,12 @@
 {
+  "notFound": {
+    "code": "Fout 404",
+    "title": "Deze pagina is niet gevonden",
+    "description": "Het adres is mogelijk gewijzigd of de link klopt niet.",
+    "home": "Terug naar de startpagina",
+    "properties": "Bekijk de panden",
+    "back": "Terug naar de vorige pagina"
+  },
   "agencyRequest": {
     "title": "Een agentschap aanvragen",
     "intro": "Alle velden zijn verplicht. We sturen de ontvangstbevestiging naar",
