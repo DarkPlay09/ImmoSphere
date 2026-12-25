@@ -1,0 +1,31 @@
+@if (notice(); as state) {
+  <app-alert
+    [titleKey]="key + state"
+    [tone]="
+      state === 'activated' || state === 'renewed'
+        ? 'success'
+        : state === 'failed' || state === 'unavailable' || state === 'closeFailed'
+          ? 'danger'
+          : state === 'checking' || state === 'closing'
+            ? 'primary'
+            : 'warning'
+    "
+    [dismissible]="!busy()"
+    (dismissed)="notice.set(null)"
+  >
+    @if (
+      !busy() &&
+      (state === 'waiting' ||
+        state === 'cancelled' ||
+        state === 'closeFailed' ||
+        state === 'unavailable')
+    ) {
+      <div alert-actions class="actions">
+        <button type="button" (click)="check()">{{ key + 'refresh' | translate }}</button>
+        @if (canClose()) {
+          <button type="button" (click)="closeSession()">{{ key + 'close' | translate }}</button>
+        }
+      </div>
+    }
+  </app-alert>
+}

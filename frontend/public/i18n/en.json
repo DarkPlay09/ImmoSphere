@@ -554,9 +554,9 @@
         "saved": "The property price has been saved.",
         "publishError": "The listing cannot be published yet. Check the missing information.",
         "quotaReached": "Your plan's limit of {{limit}} published listings has been reached. Withdraw a listing or choose a larger plan to publish this one; it remains saved as a draft.",
-        "quotaReachedManager": "Your agency has reached the free limit of {{limit}} active published listings ({{current}} / {{limit}}). Upgrade to Premium (€10 / month) for unlimited listings; this listing remains saved as a draft.",
-        "quotaReachedAgent": "Your agency has reached the free limit of {{limit}} active published listings ({{current}} / {{limit}}). Contact your agency manager to upgrade to Premium; this listing remains saved as a draft.",
-        "quotaReachedOwner": "You have reached the free limit of {{limit}} active published listings ({{current}} / {{limit}}). Upgrade to Premium (€10 / month) for unlimited listings; this listing remains saved as a draft."
+        "quotaReachedManager": "Listing limit reached ({{current}} / {{limit}}). Your listing is saved as a draft.",
+        "quotaReachedAgent": "Listing limit reached ({{current}} / {{limit}}). Your listing is saved as a draft.",
+        "quotaReachedOwner": "Listing limit reached ({{current}} / {{limit}}). Your listing is saved as a draft."
       }
     }
   },
@@ -1409,16 +1409,6 @@
       "saving": "Saving…",
       "saved": "Your personal information has been updated."
     },
-    "emailChange": {
-      "sent": "A code was sent to your new address. Your current sign-in address stays active until you confirm the change.",
-      "code": "Code received by email",
-      "confirm": "Confirm and save",
-      "resend": "Resend code",
-      "required": "Enter the six-digit code you received by email.",
-      "invalidCode": "The code is invalid or has expired. Check it or request a new code.",
-      "sendFailed": "The code could not be sent. Please try again shortly.",
-      "rateLimited": "Too many code requests. Please try again in a few minutes."
-    },
     "fields": {
       "givenName": "First name",
       "name": "Last name",
@@ -1447,10 +1437,7 @@
   "account": {
     "space": "Personal area",
     "navigation": {
-      "activity": "My activity",
-      "project": "My property project",
-      "cases": "My notary cases",
-      "simulator": "Registration duties"
+      "personal": "My account"
     },
     "authentication": {
       "title": "Sign-in required",
@@ -2373,7 +2360,8 @@
         "EN_ATTENTE": "Pending"
       },
       "actions": {
-        "view": "Preview profile of {{name}}",
+        "view": "View the profile of {{name}} (coming soon)",
+        "edit": "Edit {{name}} (coming soon)",
         "more": "More actions for {{name}}"
       },
       "loading": "Loading the team...",
@@ -2743,7 +2731,7 @@
       "plan": {
         "status": "Subscription status: Active",
         "statusCancelled": "Subscription status: Cancelled",
-        "cancelledDescription": "Your subscription has been cancelled with immediate effect: the free limit of 2 active published listings applies to new publications without removing existing listings.",
+        "cancelledDescription": "Your account is back on the free plan. Your listings stay online.",
         "commitment": "Commitment",
         "renewal": "Renewal",
         "duration": "{{count}}-day plan",
@@ -2759,10 +2747,25 @@
         "monthly": "Monthly plan (1 month)",
         "monthlySince": "Monthly plan (1 month), since {{date}}"
       },
+      "paymentReturn": {
+        "checking": "Checking payment…",
+        "waiting": "Payment is awaiting confirmation. Check its status before trying again.",
+        "cancelled": "You left Stripe. Resume the same plan or close the session to choose another one.",
+        "activated": "Payment confirmed. Your subscription has been activated.",
+        "renewed": "Payment confirmed. Your subscription has been extended.",
+        "expired": "Checkout closed without payment. You can choose a plan.",
+        "failed": "Payment failed. Your subscription is unchanged.",
+        "review": "Payment received. Contact support to verify your subscription before paying again.",
+        "unavailable": "Unable to verify this payment. Check your subscription before trying again.",
+        "closing": "Closing Stripe Checkout…",
+        "closeFailed": "Closure not confirmed. Check whether payment has already been processed.",
+        "refresh": "Check payment",
+        "close": "Close checkout session"
+      },
       "plansDialog": {
-        "eyebrow": "Professional subscription",
+        "eyebrow": "Subscriptions",
         "title": "Available plans",
-        "description": "Discover the single Premium plan at €10 per month and see what is included.",
+        "description": "Paid plans last one month and do not renew automatically.",
         "loading": "Loading plans...",
         "currentBadge": "Current plan",
         "durationLabel": "Duration",
@@ -2782,21 +2785,25 @@
         "noPrice": "Not provided",
         "subscribe": "Subscribe",
         "subscribeLabel": "Subscribe to the \"{{plan}}\" plan",
-        "noteSubscribe": "Price per period, in euros. Payment is simulated: no bank details are requested.",
-        "noteActive": "Your agency already has an active subscription: renew it from \"Manage my subscription\". Changing plans is not available online.",
+        "noteSubscribe": "Use only a Stripe test card. No real charge will be made.",
+        "noteActive": "Use “Manage subscription” to renew. You cannot switch plans during the current period.",
         "listingLimitUnlimited": "Unlimited published listings",
         "includedLabel": "Included services",
         "features": {
           "unlimitedListings": "Unlimited published listings",
-          "aiImageEditing": "AI image editing included",
-          "virtualTour360Free": "360° virtual tours included (free for everyone)"
+          "aiImageEditing": "AI photo editing",
+          "virtualTour360Free": "360° virtual tours"
         },
-        "freeTierSummary": "Without an active subscription (free): up to 2 active published listings and 360° virtual tours free for everyone."
+        "freeTierSummary": "Without an active subscription (free): up to 2 active published listings and 360° virtual tours free for everyone.",
+        "freeName": "Free",
+        "monthly": "/ month",
+        "choose": "Choose {{plan}}",
+        "recommended": "Recommended"
       },
       "cancelDialog": {
         "title": "Cancel subscription?",
-        "description": "You are about to cancel the \"{{planName}}\" plan for your agency.",
-        "consequence": "Cancellation takes effect immediately: the free limit of 2 active published listings applies to new publications. No published listing is deleted or unpublished.",
+        "description": "Cancel your {{planName}} plan?",
+        "consequence": "You return to the free plan immediately. Published listings stay online.",
         "confirm": "Cancel subscription",
         "cancel": "Keep my plan",
         "cancelling": "Cancelling...",
@@ -2809,16 +2816,16 @@
       },
       "cancelSuccess": {
         "title": "Subscription cancelled",
-        "description": "The plan has been cancelled. Your existing listings remain online and the free limit of 2 active listings applies to new publications.",
-        "announcement": "Your agency’s subscription has been cancelled."
+        "description": "Your account is back on the free plan. Your listings stay online.",
+        "announcement": "Subscription cancelled."
       },
       "noPlan": {
-        "title": "No active subscription",
-        "description": "Free account: up to 2 active published listings (excluding drafts, sold and archived properties) and 360° virtual tours included."
+        "title": "Free plan",
+        "description": "Publish for free and add 360° virtual tours."
       },
       "capacities": {
-        "title": "Publishing capacity & active portfolio",
-        "description": "An overview of how your agency account is being used.",
+        "title": "Usage and services",
+        "description": "Track your listings and included services.",
         "note": "Only active published listings count toward the limit (drafts, sold or rented properties and archived listings are excluded)."
       },
       "listings": {
@@ -2829,11 +2836,11 @@
         "progressLabel": "Published listings compared with the plan limit",
         "usage": "{{count}} of the {{limit}} listings in your plan",
         "full": "Limit reached: publishing new listings is blocked. Upgrade to Premium to publish without limits.",
-        "over": "Limit exceeded: your {{count}} published listings stay online, but publishing new listings is blocked (free limit: {{limit}}). Upgrade to Premium to publish without limits.",
+        "over": "Your {{count}} listings stay online. Reduce the count below {{limit}} to publish again.",
         "unlimited": "Unlimited published listings (Premium plan)",
         "activeWithLimit": "Active listings: {{count}} of {{limit}}",
         "activeUnlimited": "Active listings: {{count}} (unlimited)",
-        "upgradeCta": "Upgrade to Premium"
+        "upgradeCta": "Compare plans"
       },
       "team": {
         "label": "Team",
@@ -2877,8 +2884,8 @@
           "price": "Amount due"
         },
         "payment": {
-          "title": "Simulated payment (demo)",
-          "description": "No real payment is made and no bank details are requested.",
+          "title": "Stripe Checkout · Test",
+          "description": "Use only a Stripe test card. No real charge will be made.",
           "resultLegend": "Payment result",
           "accepted": "Accepted",
           "declined": "Declined"
@@ -2887,8 +2894,8 @@
           "cancel": "Cancel",
           "continue": "Continue to payment",
           "back": "Back",
-          "pay": "Confirm payment",
-          "paying": "Processing payment...",
+          "pay": "Continue to Stripe",
+          "paying": "Redirecting to Stripe…",
           "close": "Close",
           "retry": "Retry payment",
           "viewStatus": "View subscription status",
@@ -2898,11 +2905,13 @@
         "errors": {
           "PLAN_NOT_FOUND": "This plan no longer exists.",
           "PLAN_NOT_SUBSCRIBABLE": "This plan cannot be subscribed to or renewed online.",
-          "SUBSCRIPTION_ALREADY_ACTIVE": "Your agency already has an active subscription.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "You already have an active plan.",
           "SUBSCRIPTION_CHANGED": "Your subscription changed in the meantime: check its status before trying again.",
-          "NO_ACTIVE_SUBSCRIPTION": "Your agency no longer has an active subscription to renew.",
+          "NO_ACTIVE_SUBSCRIPTION": "No active plan to renew.",
           "network": "Unable to reach the server: check your subscription status before trying again.",
-          "failed": "The operation could not be completed: check your subscription status before trying again."
+          "failed": "The operation could not be completed: check your subscription status before trying again.",
+          "CHECKOUT_PENDING": "A payment is pending. Resume the selected plan or wait for the session to expire.",
+          "CHECKOUT_UNAVAILABLE": "Stripe is unavailable. Try again later."
         },
         "overLimit": {
           "title": "This plan allows fewer listings than you have online",
@@ -2910,7 +2919,7 @@
         },
         "freeDescription": "This plan is free: no payment is required. Check the summary, then confirm."
       },
-      "personalDescription": "View your Premium plan (€10 / month), your publishing capacity and included services.",
+      "personalDescription": "Manage your listings and choose the services that fit your needs.",
       "services": {
         "label": "Included services",
         "aiIncluded": "AI image editing included",
@@ -2918,8 +2927,8 @@
         "virtualTourFree": "360° virtual tours free for everyone"
       },
       "comparison": {
-        "title": "Comparison: Free vs Premium",
-        "description": "Compare the real differences between free usage and the Premium plan at a glance.",
+        "title": "Compare plans",
+        "description": "Choose based on how many listings you publish and whether you need photo editing.",
         "currentBadge": "Current",
         "upgradeAction": "Upgrade to Premium",
         "virtualTour360": "360° virtual tours free for everyone",
@@ -2927,11 +2936,10 @@
           "title": "No subscription",
           "price": "Free",
           "listings": "Up to {{limit}} active listings at the same time",
-          "aiEditing": "AI image editing not included"
+          "aiEditing": "No AI photo editing"
         },
         "premium": {
           "title": "Premium",
-          "price": "€10 / month",
           "listings": "Unlimited active listings",
           "aiEditing": "AI image editing included"
         }
@@ -3015,31 +3023,6 @@
         "network": "Cannot reach the server. Check your connection, then try again.",
         "server": "The operation failed. Please try again."
       }
-    },
-    "demoteManager": {
-      "menuItem": "Remove manager role",
-      "title": "Remove manager role?",
-      "description": "{{name}} will become a regular real estate agent at {{agency}}. They will remain in the team and keep all their listings.",
-      "confirm": "Remove manager role",
-      "demoting": "Updating...",
-      "success": "{{name}} is now a regular real estate agent.",
-      "errors": {
-        "AGENCE_LAST_MANAGER": "Cannot remove this role: the agency must keep at least one manager.",
-        "CANNOT_REMOVE_SELF": "You cannot remove your own manager role.",
-        "AGENT_NOT_MANAGER": "This member no longer holds the manager role.",
-        "AGENT_NOT_IN_AGENCY": "You cannot modify a member of another agency.",
-        "AGENT_NOT_FOUND": "This agent is no longer in your team."
-      }
-    },
-    "memberPreview": {
-      "title": "Preview — {{name}}",
-      "agency": "Agency",
-      "email": "Professional email",
-      "phone": "Professional phone",
-      "listings": "Active listings",
-      "services": "Agency services",
-      "notProvided": "Not provided",
-      "close": "Close"
     },
     "listings": {
       "title": "My listings",
@@ -3428,20 +3411,6 @@
           "actions": "Actions"
         },
         "moreUnavailable": "Coming soon",
-        "menu": {
-          "view": "View listing",
-          "edit": "Edit",
-          "reassign": "Change assigned agent",
-          "unpublish": "Unpublish listing",
-          "cancelSale": "Cancel sale"
-        },
-        "unpublishDialog": {
-          "title": "Unpublish this listing?",
-          "description": "The listing “{{title}}” will no longer be publicly visible on ImmoSphere. You can republish it later.",
-          "confirm": "Unpublish",
-          "submitting": "Unpublishing...",
-          "success": "The listing has been unpublished."
-        },
         "empty": {
           "title": "No listings yet",
           "description": "Listings created by your agency’s agents will appear here.",
@@ -4589,8 +4558,7 @@
         "notFound": "This request cannot be found.",
         "alreadyProcessed": "This request has already been processed by another administrator.",
         "reasonRequired": "A reason for rejection is required.",
-        "documentNotFound": "This supporting document cannot be found.",
-        "agencyCreationConflict": "Unable to create this agency: the requester already belongs to an agency or this BCE number is already in use."
+        "documentNotFound": "This supporting document cannot be found."
       }
     },
     "faq": {
@@ -4749,10 +4717,6 @@
       "notices": {
         "deleted": "The listing “{{title}}” has been deleted."
       }
-    },
-    "profile": {
-      "title": "My profile",
-      "description": "Manage your personal information."
     }
   },
   "terms": {
@@ -4792,105 +4756,6 @@
     "approximateNotice": "Distances for properties without public coordinates are estimated from their municipality centre. Properties with unavailable location data may be excluded.",
     "zone": "Search area",
     "removeFilter": "Remove filter {{label}}"
-  },
-  "accountDashboard": {
-    "title": "Dashboard",
-    "welcome": "Hello {{name}}! Here’s an overview of your property activity.",
-    "subtitle": "Find your favorites, upcoming visits and listings here.",
-    "stats": {
-      "viewFavorites": "View my favorites",
-      "loading": "Loading…",
-      "error": "Data unavailable",
-      "comingSoon": "Coming soon"
-    },
-    "eyebrow": "Customer area",
-    "welcomeDefault": "Welcome",
-    "appointments": {
-      "title": "My upcoming appointments",
-      "emptyTitle": "No upcoming viewings",
-      "viewAll": "View full schedule"
-    },
-    "properties": {
-      "viewAll": "Manage my listings",
-      "published": "Published listings",
-      "drafts": "Drafts",
-      "withdrawn": "Withdrawn listings",
-      "emptyTitle": "You have no listings",
-      "emptyDescription": "Your property listings will appear here."
-    },
-    "actions": {
-      "search": "Find a property"
-    },
-    "publish": {
-      "label": "Owner area",
-      "title": "Looking to sell or rent out a property?",
-      "description": "Publish your property listing and manage viewing requests from your personal area.",
-      "action": "Publish a listing"
-    },
-    "history": {
-      "title": "Recently viewed properties",
-      "clear": "Clear history",
-      "emptyTitle": "No recently viewed properties",
-      "emptyDescription": "Properties you view will appear here.",
-      "error": "Unable to load some recently viewed properties.",
-      "perMonth": "/month",
-      "viewedAt": "Viewed on {{date}}"
-    }
-  },
-  "acquisitionSimulator": {
-    "title": "Registration tax calculator",
-    "description": "Estimate the registration taxes for your next property purchase in Belgium.",
-    "back": "Back to dashboard",
-    "dashboard": {
-      "label": "Property purchase tool",
-      "title": "Registration tax calculator",
-      "description": "Estimate registration taxes and regional tax benefits for your next purchase.",
-      "action": "Start calculation"
-    },
-    "form": {
-      "title": "Your property project",
-      "price": "Purchase price",
-      "region": "Property region",
-      "selectRegion": "Select a region",
-      "referenceDate": "Tax reference date",
-      "eligible": "I meet the conditions for the preferential tax regime.",
-      "eligibleDescription": "Conditions vary by region and personal circumstances. Ask your notary to confirm eligibility.",
-      "automatic": "Automatic calculation when parameters change."
-    },
-    "regions": {
-      "wallonia": "Wallonia",
-      "brussels": "Brussels-Capital",
-      "flanders": "Flanders"
-    },
-    "result": {
-      "title": "Your estimate",
-      "registrationFees": "Registration tax",
-      "rate": "Applied rate",
-      "standardRate": "Standard rate",
-      "taxableAmount": "Taxable amount",
-      "allowance": "Tax allowance",
-      "savings": "Tax savings",
-      "subtotal": "Partial purchase budget",
-      "sources": "Sources and tax period",
-      "source": "Official source",
-      "rulesUntil": "Tax rules supported until"
-    },
-    "loading": "Calculating…",
-    "empty": {
-      "title": "Prepare your simulation",
-      "description": "Enter the purchase price and property region to receive an estimate."
-    },
-    "errors": {
-      "invalidPrice": "Enter a valid price between €0.01 and €100,000,000.",
-      "invalidParameters": "The simulation parameters are invalid.",
-      "unsupportedDate": "Tax rules are not available for this date.",
-      "unavailable": "The calculator is temporarily unavailable."
-    },
-    "information": {
-      "title": "About this estimate",
-      "description": "Indicative estimate for an existing home subject to registration tax. The price is assumed to equal the taxable amount before allowances. Notary fees, VAT, administrative fees, loan costs and additional reductions are excluded.",
-      "notaryLink": "View Notaire.be calculators"
-    }
   },
   "myFavorites": {
     "eyebrow": "Customer area",
@@ -4949,11 +4814,7 @@
       "insertLink": "Insert",
       "invalidLink": "Please enter a valid http:// or https:// URL.",
       "helpHint": "Select text and pick a style. Links and YouTube URLs automatically show a preview.",
-      "livePreview": "Live preview",
-      "bold": "Bold",
-      "boldShortcut": "Bold (Ctrl+B)",
-      "italic": "Italic",
-      "italicShortcut": "Italic (Ctrl+I)"
+      "livePreview": "Live preview"
     },
     "preview": {
       "videoTitle": "Embedded YouTube video",

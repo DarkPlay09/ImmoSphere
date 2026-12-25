@@ -554,9 +554,9 @@
         "saved": "Der Immobilienpreis wurde gespeichert.",
         "publishError": "Die Anzeige kann noch nicht veröffentlicht werden. Prüfen Sie die fehlenden Angaben.",
         "quotaReached": "Das Limit Ihres Tarifs von {{limit}} veröffentlichten Anzeigen ist erreicht. Ziehen Sie eine Anzeige zurück oder wählen Sie einen größeren Tarif, um diese zu veröffentlichen; sie bleibt als Entwurf gespeichert.",
-        "quotaReachedManager": "Ihre Agentur hat das kostenlose Limit von {{limit}} aktiven veröffentlichten Anzeigen erreicht ({{current}} / {{limit}}). Wechseln Sie zu Premium (10 € / Monat) für unbegrenzte Anzeigen; diese Anzeige bleibt als Entwurf gespeichert.",
-        "quotaReachedAgent": "Ihre Agentur hat das kostenlose Limit von {{limit}} aktiven veröffentlichten Anzeigen erreicht ({{current}} / {{limit}}). Kontaktieren Sie den Leiter Ihrer Agentur für Premium; diese Anzeige bleibt als Entwurf gespeichert.",
-        "quotaReachedOwner": "Sie haben das kostenlose Limit von {{limit}} aktiven veröffentlichten Anzeigen erreicht ({{current}} / {{limit}}). Wechseln Sie zu Premium (10 € / Monat) für unbegrenzte Anzeigen; diese Anzeige bleibt als Entwurf gespeichert."
+        "quotaReachedManager": "Limit erreicht ({{current}} / {{limit}}). Ihre Anzeige wurde als Entwurf gespeichert.",
+        "quotaReachedAgent": "Limit erreicht ({{current}} / {{limit}}). Ihre Anzeige wurde als Entwurf gespeichert.",
+        "quotaReachedOwner": "Limit erreicht ({{current}} / {{limit}}). Ihre Anzeige wurde als Entwurf gespeichert."
       }
     }
   },
@@ -1409,16 +1409,6 @@
       "saving": "Wird gespeichert…",
       "saved": "Ihre persönlichen Daten wurden aktualisiert."
     },
-    "emailChange": {
-      "sent": "Ein Code wurde an Ihre neue Adresse gesendet. Ihre bisherige E-Mail-Adresse bleibt bis zur Bestätigung für die Anmeldung gültig.",
-      "code": "Per E-Mail erhaltener Code",
-      "confirm": "Bestätigen und speichern",
-      "resend": "Code erneut senden",
-      "required": "Geben Sie den sechsstelligen Code aus der E-Mail ein.",
-      "invalidCode": "Der Code ist ungültig oder abgelaufen. Prüfen Sie ihn oder fordern Sie einen neuen Code an.",
-      "sendFailed": "Der Code konnte nicht gesendet werden. Versuchen Sie es in Kürze erneut.",
-      "rateLimited": "Zu viele Codes angefordert. Versuchen Sie es in einigen Minuten erneut."
-    },
     "fields": {
       "givenName": "Vorname",
       "name": "Nachname",
@@ -1447,10 +1437,7 @@
   "account": {
     "space": "Persönlicher Bereich",
     "navigation": {
-      "activity": "Meine Aktivitäten",
-      "project": "Mein Immobilienprojekt",
-      "cases": "Meine Notarakten",
-      "simulator": "Registrierungsgebühren"
+      "personal": "Mein Konto"
     },
     "authentication": {
       "title": "Anmeldung erforderlich",
@@ -2373,7 +2360,8 @@
         "EN_ATTENTE": "Ausstehend"
       },
       "actions": {
-        "view": "Profilvorschau von {{name}} ansehen",
+        "view": "Profil von {{name}} ansehen (bald verfügbar)",
+        "edit": "{{name}} bearbeiten (bald verfügbar)",
         "more": "Weitere Aktionen für {{name}}"
       },
       "loading": "Team wird geladen...",
@@ -2743,7 +2731,7 @@
       "plan": {
         "status": "Status des Abonnements: Aktiv",
         "statusCancelled": "Status des Abonnements: Gekündigt",
-        "cancelledDescription": "Ihr Abonnement wurde mit sofortiger Wirkung gekündigt: Für neue Veröffentlichungen gilt das kostenlose Limit von 2 aktiven Anzeigen, bestehende Anzeigen bleiben online.",
+        "cancelledDescription": "Sie nutzen wieder den kostenlosen Tarif. Ihre Anzeigen bleiben online.",
         "commitment": "Laufzeit",
         "renewal": "Verlängerung",
         "duration": "Tarif über {{count}} Tage",
@@ -2759,10 +2747,25 @@
         "monthly": "Monatstarif (1 Monat)",
         "monthlySince": "Monatstarif (1 Monat), seit {{date}}"
       },
+      "paymentReturn": {
+        "checking": "Zahlung wird geprüft…",
+        "waiting": "Die Zahlung wartet auf Bestätigung. Prüfen Sie den Status, bevor Sie es erneut versuchen.",
+        "cancelled": "Sie haben Stripe verlassen. Setzen Sie den Vorgang fort oder schließen Sie die Sitzung, um einen anderen Tarif zu wählen.",
+        "activated": "Zahlung bestätigt. Ihr Abonnement wurde aktiviert.",
+        "renewed": "Zahlung bestätigt. Ihr Abonnement wurde verlängert.",
+        "expired": "Die Sitzung wurde ohne Zahlung beendet. Sie können einen Tarif wählen.",
+        "failed": "Die Zahlung ist fehlgeschlagen. Ihr Abonnement bleibt unverändert.",
+        "review": "Zahlung eingegangen. Kontaktieren Sie vor einer erneuten Zahlung den Support.",
+        "unavailable": "Zahlung nicht überprüfbar. Prüfen Sie Ihr Abonnement vor einem neuen Versuch.",
+        "closing": "Stripe-Sitzung wird geschlossen…",
+        "closeFailed": "Schließen nicht bestätigt. Prüfen Sie, ob die Zahlung bereits verarbeitet wurde.",
+        "refresh": "Zahlung prüfen",
+        "close": "Zahlungssitzung schließen"
+      },
       "plansDialog": {
-        "eyebrow": "Professionelles Abonnement",
+        "eyebrow": "Abonnements",
         "title": "Verfügbare Tarife",
-        "description": "Entdecken Sie den einzigen Premium-Tarif für 10 € pro Monat und seine Leistungen.",
+        "description": "Bezahlte Tarife gelten einen Monat und verlängern sich nicht automatisch.",
         "loading": "Tarife werden geladen...",
         "currentBadge": "Aktueller Tarif",
         "durationLabel": "Laufzeit",
@@ -2782,21 +2785,25 @@
         "noPrice": "Nicht angegeben",
         "subscribe": "Abonnieren",
         "subscribeLabel": "Tarif „{{plan}}“ abonnieren",
-        "noteSubscribe": "Preis pro Zeitraum, in Euro. Die Zahlung wird simuliert: Es werden keine Bankdaten abgefragt.",
-        "noteActive": "Ihre Agentur hat bereits ein aktives Abonnement: Verlängern Sie es über „Mein Abonnement verwalten“. Ein Tarifwechsel ist online nicht möglich.",
+        "noteSubscribe": "Verwenden Sie nur eine Stripe-Testkarte. Es wird kein echtes Geld abgebucht.",
+        "noteActive": "Verlängern Sie unter „Abonnement verwalten“. Während der Laufzeit ist kein Tarifwechsel möglich.",
         "listingLimitUnlimited": "Unbegrenzte veröffentlichte Anzeigen",
         "includedLabel": "Enthaltene Leistungen",
         "features": {
           "unlimitedListings": "Unbegrenzte veröffentlichte Anzeigen",
-          "aiImageEditing": "KI-Bildbearbeitung inklusive",
-          "virtualTour360Free": "360°-Rundgänge inklusive (kostenlos für alle)"
+          "aiImageEditing": "KI-Fotobearbeitung",
+          "virtualTour360Free": "Virtuelle 360°-Rundgänge"
         },
-        "freeTierSummary": "Ohne aktives Abonnement (kostenlos): bis zu 2 aktive veröffentlichte Anzeigen und kostenlose 360°-Rundgänge für alle."
+        "freeTierSummary": "Ohne aktives Abonnement (kostenlos): bis zu 2 aktive veröffentlichte Anzeigen und kostenlose 360°-Rundgänge für alle.",
+        "freeName": "Kostenlos",
+        "monthly": "/ Monat",
+        "choose": "{{plan}} wählen",
+        "recommended": "Empfohlen"
       },
       "cancelDialog": {
         "title": "Abonnement kündigen?",
-        "description": "Sie sind dabei, den Tarif „{{planName}}“ Ihrer Agentur zu kündigen.",
-        "consequence": "Die Kündigung gilt sofort: Für neue Veröffentlichungen gilt das kostenlose Limit von 2 aktiven Anzeigen. Keine veröffentlichte Anzeige wird gelöscht oder zurückgezogen.",
+        "description": "Möchten Sie den Tarif „{{planName}}“ kündigen?",
+        "consequence": "Sie wechseln sofort zum kostenlosen Tarif. Veröffentlichte Anzeigen bleiben online.",
         "confirm": "Abonnement kündigen",
         "cancel": "Tarif behalten",
         "cancelling": "Kündigung läuft...",
@@ -2809,16 +2816,16 @@
       },
       "cancelSuccess": {
         "title": "Abonnement gekündigt",
-        "description": "Der Tarif wurde gekündigt. Ihre bestehenden Anzeigen bleiben online und das kostenlose Limit von 2 aktiven Anzeigen gilt für neue Veröffentlichungen.",
-        "announcement": "Das Abonnement Ihrer Agentur wurde gekündigt."
+        "description": "Sie nutzen wieder den kostenlosen Tarif. Ihre Anzeigen bleiben online.",
+        "announcement": "Abonnement gekündigt."
       },
       "noPlan": {
-        "title": "Kein aktives Abonnement",
-        "description": "Kostenloses Konto: bis zu 2 aktive veröffentlichte Anzeigen (ohne Entwürfe, verkaufte und archivierte Immobilien) und kostenlose 360°-Rundgänge."
+        "title": "Kostenloser Tarif",
+        "description": "Inserieren Sie kostenlos und ergänzen Sie virtuelle 360°-Rundgänge."
       },
       "capacities": {
-        "title": "Veröffentlichungskapazität & aktives Portfolio",
-        "description": "Überblick über die Nutzung Ihres Agenturkontos.",
+        "title": "Nutzung und Leistungen",
+        "description": "Sehen Sie Ihre Anzeigen und enthaltenen Leistungen.",
         "note": "Nur aktive veröffentlichte Inserate zählen für das Limit (Entwürfe, verkaufte oder vermietete Immobilien und archivierte Inserate sind ausgeschlossen)."
       },
       "listings": {
@@ -2829,11 +2836,11 @@
         "progressLabel": "Veröffentlichte Inserate im Verhältnis zur Tarifgrenze",
         "usage": "{{count}} von {{limit}} Inseraten Ihres Tarifs",
         "full": "Limit erreicht: Die Veröffentlichung neuer Anzeigen ist gesperrt. Wechseln Sie zu Premium, um unbegrenzt zu veröffentlichen.",
-        "over": "Limit überschritten: Ihre {{count}} veröffentlichten Anzeigen bleiben online, aber die Veröffentlichung neuer Anzeigen ist gesperrt (kostenloses Limit: {{limit}}). Wechseln Sie zu Premium, um unbegrenzt zu veröffentlichen.",
+        "over": "Ihre {{count}} Anzeigen bleiben online. Für neue Anzeigen müssen Sie wieder unter {{limit}} liegen.",
         "unlimited": "Unbegrenzte veröffentlichte Anzeigen (Premium-Tarif)",
         "activeWithLimit": "Aktive Anzeigen: {{count}} von {{limit}}",
         "activeUnlimited": "Aktive Anzeigen: {{count}} (unbegrenzt)",
-        "upgradeCta": "Zu Premium wechseln"
+        "upgradeCta": "Tarife vergleichen"
       },
       "team": {
         "label": "Team",
@@ -2877,8 +2884,8 @@
           "price": "Zu zahlender Betrag"
         },
         "payment": {
-          "title": "Simulierte Zahlung (Demonstration)",
-          "description": "Es erfolgt keine echte Zahlung und es werden keine Bankdaten abgefragt.",
+          "title": "Stripe Checkout · Test",
+          "description": "Verwenden Sie nur eine Stripe-Testkarte. Es wird kein echtes Geld abgebucht.",
           "resultLegend": "Ergebnis der Zahlung",
           "accepted": "Akzeptiert",
           "declined": "Abgelehnt"
@@ -2887,8 +2894,8 @@
           "cancel": "Abbrechen",
           "continue": "Weiter zur Zahlung",
           "back": "Zurück",
-          "pay": "Zahlung bestätigen",
-          "paying": "Zahlung läuft...",
+          "pay": "Weiter zu Stripe",
+          "paying": "Weiterleitung zu Stripe…",
           "close": "Schließen",
           "retry": "Zahlung erneut versuchen",
           "viewStatus": "Status des Abonnements anzeigen",
@@ -2898,11 +2905,13 @@
         "errors": {
           "PLAN_NOT_FOUND": "Dieser Tarif existiert nicht mehr.",
           "PLAN_NOT_SUBSCRIBABLE": "Dieser Tarif kann online weder abonniert noch verlängert werden.",
-          "SUBSCRIPTION_ALREADY_ACTIVE": "Ihre Agentur hat bereits ein aktives Abonnement.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "Sie haben bereits einen aktiven Tarif.",
           "SUBSCRIPTION_CHANGED": "Ihr Abonnement wurde inzwischen geändert: Prüfen Sie seinen Status, bevor Sie es erneut versuchen.",
-          "NO_ACTIVE_SUBSCRIPTION": "Ihre Agentur hat kein aktives Abonnement mehr, das verlängert werden kann.",
+          "NO_ACTIVE_SUBSCRIPTION": "Kein aktiver Tarif zur Verlängerung.",
           "network": "Keine Verbindung zum Server: Prüfen Sie den Status Ihres Abonnements, bevor Sie es erneut versuchen.",
-          "failed": "Der Vorgang konnte nicht abgeschlossen werden: Prüfen Sie den Status Ihres Abonnements, bevor Sie es erneut versuchen."
+          "failed": "Der Vorgang konnte nicht abgeschlossen werden: Prüfen Sie den Status Ihres Abonnements, bevor Sie es erneut versuchen.",
+          "CHECKOUT_PENDING": "Eine Zahlung ist noch offen. Setzen Sie den gewählten Tarif fort oder warten Sie, bis die Sitzung abläuft.",
+          "CHECKOUT_UNAVAILABLE": "Stripe ist nicht verfügbar. Versuchen Sie es später erneut."
         },
         "overLimit": {
           "title": "Dieser Tarif erlaubt weniger Anzeigen, als Sie online haben",
@@ -2910,7 +2919,7 @@
         },
         "freeDescription": "Dieser Tarif ist kostenlos: Es ist keine Zahlung erforderlich. Prüfen Sie die Zusammenfassung und bestätigen Sie."
       },
-      "personalDescription": "Verwalten Sie Ihren Premium-Tarif (10 € / Monat), Ihre Veröffentlichungskapazität und die enthaltenen Leistungen.",
+      "personalDescription": "Verwalten Sie Ihre Anzeigen und wählen Sie passende Leistungen.",
       "services": {
         "label": "Enthaltene Leistungen",
         "aiIncluded": "KI-Bildbearbeitung inklusive",
@@ -2918,8 +2927,8 @@
         "virtualTourFree": "360°-Rundgänge kostenlos für alle"
       },
       "comparison": {
-        "title": "Vergleich: Ohne Abonnement vs. Premium",
-        "description": "Alle tatsächlichen Unterschiede zwischen der kostenlosen Nutzung und dem Premium-Tarif auf einen Blick.",
+        "title": "Tarife vergleichen",
+        "description": "Wählen Sie nach Anzahl der Anzeigen und Bedarf an Fotobearbeitung.",
         "currentBadge": "Aktuell",
         "upgradeAction": "Zu Premium wechseln",
         "virtualTour360": "360°-Rundgänge kostenlos für alle",
@@ -2927,11 +2936,10 @@
           "title": "Ohne Abonnement",
           "price": "Kostenlos",
           "listings": "Bis zu {{limit}} aktive Anzeigen gleichzeitig",
-          "aiEditing": "KI-Bildbearbeitung nicht enthalten"
+          "aiEditing": "Ohne KI-Fotobearbeitung"
         },
         "premium": {
           "title": "Premium",
-          "price": "10 € / Monat",
           "listings": "Unbegrenzte aktive Anzeigen",
           "aiEditing": "KI-Bildbearbeitung inklusive"
         }
@@ -3015,31 +3023,6 @@
         "network": "Keine Verbindung zum Server. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
         "server": "Der Vorgang ist fehlgeschlagen. Bitte erneut versuchen."
       }
-    },
-    "demoteManager": {
-      "menuItem": "Verwalterrolle entziehen",
-      "title": "Verwalterrolle entziehen?",
-      "description": "{{name}} wird einfacher Immobilienmakler bei {{agency}}. Die Person bleibt im Team und behält alle ihre Inserate.",
-      "confirm": "Verwalterrolle entziehen",
-      "demoting": "Wird aktualisiert...",
-      "success": "{{name}} ist nun einfacher Immobilienmakler.",
-      "errors": {
-        "AGENCE_LAST_MANAGER": "Diese Rolle kann nicht entzogen werden: Die Agentur muss mindestens einen Verwalter behalten.",
-        "CANNOT_REMOVE_SELF": "Sie können sich Ihre eigene Verwalterrolle nicht entziehen.",
-        "AGENT_NOT_MANAGER": "Dieses Mitglied hat die Verwalterrolle nicht mehr.",
-        "AGENT_NOT_IN_AGENCY": "Sie können kein Mitglied einer anderen Agentur ändern.",
-        "AGENT_NOT_FOUND": "Dieser Makler gehört nicht mehr zu Ihrem Team."
-      }
-    },
-    "memberPreview": {
-      "title": "Vorschau — {{name}}",
-      "agency": "Agentur",
-      "email": "Geschäftliche E-Mail",
-      "phone": "Geschäftliche Telefonnummer",
-      "listings": "Aktive Inserate",
-      "services": "Leistungen der Agentur",
-      "notProvided": "Nicht angegeben",
-      "close": "Schließen"
     },
     "listings": {
       "title": "Meine Inserate",
@@ -3428,20 +3411,6 @@
           "actions": "Aktionen"
         },
         "moreUnavailable": "Demnächst verfügbar",
-        "menu": {
-          "view": "Inserat ansehen",
-          "edit": "Bearbeiten",
-          "reassign": "Zuständigen Makler ändern",
-          "unpublish": "Veröffentlichung zurückziehen",
-          "cancelSale": "Verkauf stornieren"
-        },
-        "unpublishDialog": {
-          "title": "Dieses Inserat zurückziehen?",
-          "description": "Das Inserat „{{title}}“ ist auf ImmoSphere nicht mehr öffentlich sichtbar. Sie können es später erneut veröffentlichen.",
-          "confirm": "Zurückziehen",
-          "submitting": "Wird zurückgezogen...",
-          "success": "Das Inserat wurde zurückgezogen."
-        },
         "empty": {
           "title": "Noch keine Anzeigen",
           "description": "Von den Maklern Ihrer Agentur erstellte Anzeigen erscheinen hier.",
@@ -4589,8 +4558,7 @@
         "notFound": "Diese Anfrage wurde nicht gefunden.",
         "alreadyProcessed": "Diese Anfrage wurde bereits von einem anderen Administrator bearbeitet.",
         "reasonRequired": "Ein Ablehnungsgrund ist erforderlich.",
-        "documentNotFound": "Dieser Nachweis wurde nicht gefunden.",
-        "agencyCreationConflict": "Diese Agentur kann nicht erstellt werden: Der Antragsteller gehört bereits einer Agentur an oder diese ZDU-Nummer wird bereits verwendet."
+        "documentNotFound": "Dieser Nachweis wurde nicht gefunden."
       }
     },
     "faq": {
@@ -4749,10 +4717,6 @@
       "notices": {
         "deleted": "Das Inserat „{{title}}“ wurde gelöscht."
       }
-    },
-    "profile": {
-      "title": "Mein Profil",
-      "description": "Verwalten Sie Ihre persönlichen Angaben."
     }
   },
   "terms": {
@@ -4792,105 +4756,6 @@
     "approximateNotice": "Entfernungen für Immobilien ohne öffentliche Koordinaten werden anhand des Gemeindezentrums geschätzt. Immobilien ohne verfügbare Standortdaten können fehlen.",
     "zone": "Suchgebiet",
     "removeFilter": "Filter {{label}} entfernen"
-  },
-  "accountDashboard": {
-    "title": "Übersicht",
-    "welcome": "Hallo {{name}}! Hier finden Sie Ihre Immobilienaktivitäten im Überblick.",
-    "subtitle": "Hier finden Sie Ihre Favoriten, anstehenden Besichtigungen und Anzeigen.",
-    "stats": {
-      "viewFavorites": "Favoriten ansehen",
-      "loading": "Wird geladen…",
-      "error": "Daten nicht verfügbar",
-      "comingSoon": "Demnächst verfügbar"
-    },
-    "eyebrow": "Kundenbereich",
-    "welcomeDefault": "Willkommen",
-    "appointments": {
-      "title": "Meine nächsten Termine",
-      "emptyTitle": "Keine anstehenden Besichtigungen",
-      "viewAll": "Alle Termine anzeigen"
-    },
-    "properties": {
-      "viewAll": "Meine Anzeigen verwalten",
-      "published": "Veröffentlichte Anzeigen",
-      "drafts": "Entwürfe",
-      "withdrawn": "Zurückgezogene Anzeigen",
-      "emptyTitle": "Sie haben keine Anzeigen",
-      "emptyDescription": "Ihre Immobilienanzeigen werden hier angezeigt."
-    },
-    "actions": {
-      "search": "Immobilie suchen"
-    },
-    "publish": {
-      "label": "Eigentümerbereich",
-      "title": "Möchten Sie eine Immobilie verkaufen oder vermieten?",
-      "description": "Veröffentlichen Sie Ihre Immobilienanzeige und verwalten Sie Besichtigungsanfragen in Ihrem persönlichen Bereich.",
-      "action": "Immobilie inserieren"
-    },
-    "history": {
-      "title": "Zuletzt angesehene Immobilien",
-      "clear": "Verlauf löschen",
-      "emptyTitle": "Keine zuletzt angesehenen Immobilien",
-      "emptyDescription": "Angesehene Immobilien werden hier angezeigt.",
-      "error": "Einige zuletzt angesehene Immobilien konnten nicht geladen werden.",
-      "perMonth": "/Monat",
-      "viewedAt": "Angesehen am {{date}}"
-    }
-  },
-  "acquisitionSimulator": {
-    "title": "Rechner für Registrierungsgebühren",
-    "description": "Schätzen Sie die Registrierungsgebühren für Ihren nächsten Immobilienkauf in Belgien.",
-    "back": "Zurück zur Übersicht",
-    "dashboard": {
-      "label": "Immobilienkauf",
-      "title": "Rechner für Registrierungsgebühren",
-      "description": "Schätzen Sie die Registrierungsgebühren und regionalen Steuervorteile für Ihren nächsten Kauf.",
-      "action": "Berechnung starten"
-    },
-    "form": {
-      "title": "Ihr Immobilienprojekt",
-      "price": "Kaufpreis",
-      "region": "Region der Immobilie",
-      "selectRegion": "Region auswählen",
-      "referenceDate": "Steuerlicher Stichtag",
-      "eligible": "Ich erfülle die Voraussetzungen für die Steuervergünstigung.",
-      "eligibleDescription": "Die Voraussetzungen unterscheiden sich je nach Region und persönlicher Situation. Lassen Sie Ihren Anspruch vom Notar bestätigen.",
-      "automatic": "Automatische Berechnung bei Änderung der Parameter."
-    },
-    "regions": {
-      "wallonia": "Wallonien",
-      "brussels": "Region Brüssel-Hauptstadt",
-      "flanders": "Flandern"
-    },
-    "result": {
-      "title": "Ihre Schätzung",
-      "registrationFees": "Registrierungsgebühren",
-      "rate": "Angewandter Steuersatz",
-      "standardRate": "Regulärer Steuersatz",
-      "taxableAmount": "Bemessungsgrundlage",
-      "allowance": "Steuerfreibetrag",
-      "savings": "Steuerersparnis",
-      "subtotal": "Teilbudget für den Kauf",
-      "sources": "Quellen und Steuerzeitraum",
-      "source": "Offizielle Quelle",
-      "rulesUntil": "Unterstützte Steuerregeln bis"
-    },
-    "loading": "Berechnung läuft…",
-    "empty": {
-      "title": "Bereiten Sie Ihre Simulation vor",
-      "description": "Geben Sie den Kaufpreis und die Region der Immobilie ein."
-    },
-    "errors": {
-      "invalidPrice": "Geben Sie einen gültigen Preis zwischen 0,01 € und 100.000.000 € ein.",
-      "invalidParameters": "Die Simulationsparameter sind ungültig.",
-      "unsupportedDate": "Für dieses Datum sind keine Steuerregeln verfügbar.",
-      "unavailable": "Der Rechner ist vorübergehend nicht verfügbar."
-    },
-    "information": {
-      "title": "Über diese Schätzung",
-      "description": "Unverbindliche Schätzung für eine bestehende Wohnimmobilie, die den Registrierungsgebühren unterliegt. Der Preis gilt als Bemessungsgrundlage vor Freibeträgen. Notarkosten, Mehrwertsteuer, Verwaltungskosten, Kreditkosten und zusätzliche Ermäßigungen sind nicht enthalten.",
-      "notaryLink": "Rechner von Notaire.be ansehen"
-    }
   },
   "myFavorites": {
     "eyebrow": "Kundenbereich",
@@ -4949,11 +4814,7 @@
       "insertLink": "Einfügen",
       "invalidLink": "Bitte geben Sie eine gültige http://- oder https://-Adresse ein.",
       "helpHint": "Markieren Sie Text und wählen Sie den Stil. Links und YouTube-Videos zeigen automatisch eine Vorschau.",
-      "livePreview": "Live-Vorschau",
-      "bold": "Fett",
-      "boldShortcut": "Fett (Strg+B)",
-      "italic": "Kursiv",
-      "italicShortcut": "Kursiv (Strg+I)"
+      "livePreview": "Live-Vorschau"
     },
     "preview": {
       "videoTitle": "Eingebettetes YouTube-Video",

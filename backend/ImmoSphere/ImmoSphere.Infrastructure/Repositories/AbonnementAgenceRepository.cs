@@ -109,7 +109,9 @@ public sealed class AbonnementAgenceRepository : IAbonnementAgenceRepository
             return await CreerSiAucuneActiveAsync(souscription, cancellationToken);
         }
 
-        await using var transaction = await _db.Database.BeginTransactionAsync(cancellationToken);
+        await using var transaction = _db.Database.CurrentTransaction is null
+            ? await _db.Database.BeginTransactionAsync(cancellationToken)
+            : null;
 
         // Mise à jour neutre : elle pose un verrou d'écriture sur la ligne de l'agence.
         await _db.Agences
@@ -117,7 +119,7 @@ public sealed class AbonnementAgenceRepository : IAbonnementAgenceRepository
             .ExecuteUpdateAsync(set => set.SetProperty(a => a.Nom, a => a.Nom), cancellationToken);
 
         bool creee = await CreerSiAucuneActiveAsync(souscription, cancellationToken);
-        if (creee)
+        if (creee && transaction is not null)
         {
             await transaction.CommitAsync(cancellationToken);
         }

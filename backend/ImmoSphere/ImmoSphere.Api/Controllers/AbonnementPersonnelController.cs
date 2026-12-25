@@ -73,7 +73,8 @@ public sealed class AbonnementPersonnelController : ControllerBase
         });
 
     [HttpPost("souscription")]
-    [ProducesResponseType<AbonnementPersonnelResponseDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status202Accepted)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status503ServiceUnavailable)]
     [ProducesResponseType<ApiError>(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType<ApiError>(StatusCodes.Status402PaymentRequired)]
     [ProducesResponseType<ApiError>(StatusCodes.Status403Forbidden)]
@@ -91,7 +92,8 @@ public sealed class AbonnementPersonnelController : ControllerBase
         });
 
     [HttpPost("renouvellement")]
-    [ProducesResponseType<AbonnementPersonnelResponseDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status202Accepted)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status503ServiceUnavailable)]
     [ProducesResponseType<ApiError>(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType<ApiError>(StatusCodes.Status402PaymentRequired)]
     [ProducesResponseType<ApiError>(StatusCodes.Status403Forbidden)]
@@ -141,6 +143,18 @@ public sealed class AbonnementPersonnelController : ControllerBase
         catch (CompteUtilisateurIntrouvableException ex)
         {
             return NotFound(new ApiError(ApiErrorCodes.AuthenticationRequired, ex.Message));
+        }
+        catch (PaiementEnAttenteException attente)
+        {
+            return Accepted(new { checkoutUrl = attente.Url.AbsoluteUri });
+        }
+        catch (CheckoutConcurrentException ex)
+        {
+            return Conflict(new ApiError("CHECKOUT_PENDING", ex.Message));
+        }
+        catch (CheckoutIndisponibleException ex)
+        {
+            return StatusCode(503, new ApiError("CHECKOUT_UNAVAILABLE", ex.Message));
         }
         catch (PaiementRefuseException ex)
         {

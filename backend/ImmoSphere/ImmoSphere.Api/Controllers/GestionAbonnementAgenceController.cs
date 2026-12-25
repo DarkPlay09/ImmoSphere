@@ -79,7 +79,8 @@ public class GestionAbonnementAgenceController : GestionAgenceControllerBase
         });
 
     [HttpPost("souscription")]
-    [ProducesResponseType<AbonnementAgenceResponseDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status202Accepted)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status503ServiceUnavailable)]
     [ProducesResponseType<ApiError>(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType<ApiError>(StatusCodes.Status402PaymentRequired)]
     [ProducesResponseType<ApiError>(StatusCodes.Status403Forbidden)]
@@ -96,7 +97,8 @@ public class GestionAbonnementAgenceController : GestionAgenceControllerBase
             cancellationToken));
 
     [HttpPost("renouvellement")]
-    [ProducesResponseType<AbonnementAgenceResponseDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status202Accepted)]
+    [ProducesResponseType<ApiError>(StatusCodes.Status503ServiceUnavailable)]
     [ProducesResponseType<ApiError>(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType<ApiError>(StatusCodes.Status402PaymentRequired)]
     [ProducesResponseType<ApiError>(StatusCodes.Status403Forbidden)]
@@ -125,6 +127,18 @@ public class GestionAbonnementAgenceController : GestionAgenceControllerBase
         try
         {
             await operation();
+        }
+        catch (PaiementEnAttenteException attente)
+        {
+            return Accepted(new { checkoutUrl = attente.Url.AbsoluteUri });
+        }
+        catch (CheckoutConcurrentException ex)
+        {
+            return Conflict(new ApiError("CHECKOUT_PENDING", ex.Message));
+        }
+        catch (CheckoutIndisponibleException ex)
+        {
+            return StatusCode(503, new ApiError("CHECKOUT_UNAVAILABLE", ex.Message));
         }
         catch (PaiementRefuseException ex)
         {

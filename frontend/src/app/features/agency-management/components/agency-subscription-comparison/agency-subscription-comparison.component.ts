@@ -1,32 +1,44 @@
-import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
-
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { AgencyAvailablePlan, AgencySubscription } from '../../models/agency-subscription.model';
 import {
-  PremiumFeatureLockComponent,
-  PremiumLockRole,
-} from '../../../../shared/subscription/components/premium-feature-lock/premium-feature-lock.component';
-import { AgencySubscription } from '../../models/agency-subscription.model';
-import { freeListingLimitOf } from '../../pages/agency-subscription/agency-subscription-view';
+  freeListingLimitOf,
+  planLimitKey,
+} from '../../pages/agency-subscription/agency-subscription-view';
+import { formatPrice } from '../../pages/agency-subscription/agency-subscription-checkout';
+import type { PlanCardView } from '../agency-subscription-plans-dialog/agency-subscription-plans-dialog.component';
 
-/**
- * Comparatif « Sans abonnement / Premium » (KAN-439) : met en regard les limites réelles
- * (annonces publiées actives, modification d'images par IA et visites 360° gratuites pour tous).
- */
 @Component({
   selector: 'app-agency-subscription-comparison',
   standalone: true,
-  imports: [TranslatePipe, PremiumFeatureLockComponent],
+  imports: [TranslatePipe],
   templateUrl: './agency-subscription-comparison.component.html',
   styleUrl: './agency-subscription-comparison.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AgencySubscriptionComparisonComponent {
+  private readonly translate = inject(TranslateService);
   readonly subscription = input.required<AgencySubscription>();
-  readonly lockRole = input<PremiumLockRole>('manager');
-  readonly upgradeRequested = output<void>();
-
-  readonly isPremiumActive = computed(
-    () => this.subscription().listingLimit === null || this.subscription().subscription?.status === 'ACTIVE',
-  );
-  readonly freeLimit = computed(() => freeListingLimitOf(this.subscription()));
+  readonly cards = input.required<PlanCardView[]>();
+  readonly selected = output<AgencyAvailablePlan>();
+  readonly key = 'agencyManagement.subscription.plansDialog.';
+  readonly offers = computed(() => {
+    const limit = freeListingLimitOf(this.subscription());
+    return [
+      {
+        id: 'free',
+        plan: null,
+        name: '',
+        price: formatPrice(0, this.translate.currentLang()),
+        listingLimit: limit,
+        limitKey: planLimitKey(limit),
+        aiImageEditing: false,
+        virtualTour360: true,
+        isCurrent: this.subscription().subscription?.status !== 'ACTIVE',
+        canSubscribe: false,
+        duration: null,
+      },
+      ...this.cards(),
+    ];
+  });
 }

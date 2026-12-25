@@ -6,12 +6,19 @@
         {{
           (isAgencyScope()
             ? 'agencyManagement.subscription.description'
-            : 'agencyManagement.subscription.personalDescription') | translate
+            : 'agencyManagement.subscription.personalDescription'
+          ) | translate
         }}
       </p>
     </div>
     <div class="agency-subscription__actions">
-      <button #plansButton type="button" class="agency-subscription__button" (click)="openPlansDialog()">
+      <button
+        #plansButton
+        [disabled]="!data()"
+        type="button"
+        class="agency-subscription__button"
+        (click)="openPlansDialog()"
+      >
         <img src="icons/agency-subscription/plans.svg" alt="" width="16.5" height="12" />
         {{ 'agencyManagement.subscription.actions.plans' | translate }}
       </button>
@@ -23,6 +30,7 @@
       />
     </div>
   </header>
+  <app-subscription-payment-return [agency]="isAgencyScope()" (confirmed)="retry()" />
 
   @if (cancelSucceeded()) {
     <app-alert
@@ -43,7 +51,11 @@
         </button>
       </div>
     } @else if (data(); as subscription) {
-      <section class="agency-subscription__plan" aria-labelledby="agency-subscription-plan-title">
+      <section
+        class="agency-subscription__plan"
+        [class.agency-subscription__plan--free]="!plan()"
+        aria-labelledby="agency-subscription-plan-title"
+      >
         <div class="agency-subscription__plan-body">
           @if (plan(); as plan) {
             <p
@@ -54,10 +66,13 @@
               {{
                 (plan.status === 'CANCELLED'
                   ? 'agencyManagement.subscription.plan.statusCancelled'
-                  : 'agencyManagement.subscription.plan.status') | translate
+                  : 'agencyManagement.subscription.plan.status'
+                ) | translate
               }}
             </p>
-            <h2 id="agency-subscription-plan-title" class="agency-subscription__plan-name">{{ plan.planName }}</h2>
+            <h2 id="agency-subscription-plan-title" class="agency-subscription__plan-name">
+              {{ plan.planName }}
+            </h2>
             @if (plan.status === 'CANCELLED') {
               <p class="agency-subscription__plan-description">
                 {{ 'agencyManagement.subscription.plan.cancelledDescription' | translate }}
@@ -66,14 +81,24 @@
             }
             <dl class="agency-subscription__facts">
               <div class="agency-subscription__fact">
-                <img src="icons/agency-subscription/commitment.svg" alt="" width="31" height="37.6667" />
+                <img
+                  src="icons/agency-subscription/commitment.svg"
+                  alt=""
+                  width="31"
+                  height="37.6667"
+                />
                 <div>
                   <dt>{{ 'agencyManagement.subscription.plan.commitment' | translate }}</dt>
                   <dd>{{ plan.commitment.key | translate: plan.commitment.params }}</dd>
                 </div>
               </div>
               <div class="agency-subscription__fact">
-                <img src="icons/agency-subscription/renewal.svg" alt="" width="29.3333" height="39.3333" />
+                <img
+                  src="icons/agency-subscription/renewal.svg"
+                  alt=""
+                  width="29.3333"
+                  height="39.3333"
+                />
                 <div>
                   <dt>{{ 'agencyManagement.subscription.plan.renewal' | translate }}</dt>
                   <dd>{{ plan.renewal.key | translate: plan.renewal.params }}</dd>
@@ -84,29 +109,13 @@
             <h2 id="agency-subscription-plan-title" class="agency-subscription__plan-name">
               {{ 'agencyManagement.subscription.noPlan.title' | translate }}
             </h2>
-            <p class="agency-subscription__plan-description">{{ 'agencyManagement.subscription.noPlan.description' | translate }}</p>
-            <ng-container *ngTemplateOutlet="subscribeAction" />
+            <p class="agency-subscription__plan-description">
+              {{ 'agencyManagement.subscription.noPlan.description' | translate }}
+            </p>
           }
         </div>
-        <!-- Aucune option de formule n'existe encore : action inactive, expliquée, et seulement pour une formule active. -->
-        @if (hasActivePlan()) {
-          <div class="agency-subscription__plan-action">
-            <button
-              type="button"
-              class="agency-subscription__button"
-              aria-disabled="true"
-              aria-describedby="agency-subscription-options-unavailable"
-            >
-              <img src="icons/agency-subscription/plan-options.svg" alt="" width="13.5" height="12" />
-              {{ 'agencyManagement.subscription.actions.planOptions' | translate }}
-            </button>
-            <p id="agency-subscription-options-unavailable" class="agency-subscription__plan-action-hint">
-              {{ 'agencyManagement.subscription.actions.unavailable' | translate }}
-              <span class="agency-subscription__sr-only">
-                {{ 'agencyManagement.subscription.actions.optionsUnavailable' | translate }}
-              </span>
-            </p>
-          </div>
+        @if (!plan()) {
+          <ng-container *ngTemplateOutlet="subscribeAction" />
         }
       </section>
 
@@ -116,10 +125,11 @@
         (upgradeRequested)="openPlansDialog()"
       />
 
-      <app-agency-subscription-comparison
+      <app-agency-subscription-plans-dialog
         [subscription]="subscription"
-        [lockRole]="isAgencyScope() ? 'manager' : 'personal'"
-        (upgradeRequested)="openPlansDialog()"
+        [open]="plansDialogOpen()"
+        (closed)="closePlansDialog()"
+        (subscribeRequested)="startSubscription($event)"
       />
     }
   </div>
@@ -141,14 +151,6 @@
     {{ 'agencyManagement.subscription.actions.subscribe' | translate }}
   </button>
 </ng-template>
-
-@if (plansDialogOpen()) {
-  <app-agency-subscription-plans-dialog
-    [subscriptionAllowed]="subscriptionStatus() !== 'ACTIVE'"
-    (closed)="closePlansDialog()"
-    (subscribeRequested)="startSubscription($event)"
-  />
-}
 
 @if (checkout(); as request) {
   <app-agency-subscription-checkout-dialog

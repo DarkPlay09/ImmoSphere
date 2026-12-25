@@ -19,7 +19,6 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Threading.RateLimiting;
 
@@ -204,17 +203,6 @@ builder.Services.AddRateLimiter(options =>
         )
     );
 
-    options.AddPolicy("changement-adresse-email", context => RateLimitPartition.GetFixedWindowLimiter(
-        partitionKey: context.User.FindFirst(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)?.Value
-            ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-        factory: _ => new FixedWindowRateLimiterOptions
-        {
-            PermitLimit = 5,
-            Window = TimeSpan.FromMinutes(5),
-            QueueLimit = 0,
-            AutoReplenishment = true
-        }));
-
     // Changement de mot de passe depuis le profil : limite les essais du mot de passe actuel (par compte).
     options.AddPolicy("changement-mot-de-passe", context => RateLimitPartition.GetFixedWindowLimiter(
         partitionKey: context.User.FindFirst(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)?.Value
@@ -261,7 +249,6 @@ builder.Services.AddScoped<INotaryCaseRepository, NotaryCaseRepository>();
 builder.Services.AddScoped<INotaryProfileRepository, NotaryProfileRepository>();
 builder.Services.AddScoped<INotaryReviewsRepository, NotaryReviewsRepository>();
 builder.Services.AddScoped<IFavoriRepository, FavoriRepository>();
-builder.Services.AddScoped<IHistoriqueConsultationBienRepository, HistoriqueConsultationBienRepository>();
 builder.Services.AddScoped<IDisponibiliteRepository, DisponibiliteRepository>();
 builder.Services.AddScoped<IRendezVousRepository, RendezVousRepository>();
 builder.Services.AddScoped<IRendezVousService, RendezVousService>();
@@ -271,15 +258,20 @@ builder.Services.AddScoped<IProfilAgentRepository, ProfilAgentRepository>();
 builder.Services.AddScoped<IMotDePasseRepository, MotDePasseRepository>();
 builder.Services.AddScoped<IEquipeAgenceRepository, EquipeAgenceRepository>();
 builder.Services.AddScoped<IRattachementAgentRepository, RattachementAgentRepository>();
-builder.Services.AddScoped<IRetraitRoleGestionnaireRepository, RetraitRoleGestionnaireRepository>();
 builder.Services.AddScoped<IAvisGestionAgenceRepository, AvisGestionAgenceRepository>();
 builder.Services.AddScoped<ISignalementAvisRepository, SignalementAvisRepository>();
 builder.Services.AddScoped<IAbonnementAgenceRepository, AbonnementAgenceRepository>();
 builder.Services.AddScoped<IAbonnementPersonnelRepository, AbonnementPersonnelRepository>();
-builder.Services.AddSingleton(
-    builder.Configuration.GetSection("Paiement:Simulation").Get<ConfigurationPaiementSimule>()
-    ?? new ConfigurationPaiementSimule());
-builder.Services.AddSingleton<IPasserelleDePaiement, PasserelleDePaiementSimulee>();
+var cleStripe = builder.Configuration["Paiement:Stripe:CleSecrete"];
+if (!string.IsNullOrEmpty(cleStripe) && !StripeCheckoutTest.CleValide(cleStripe))
+    throw new InvalidOperationException("Seules les clés secrètes Stripe de test sont autorisées.");
+var origineStripe = builder.Configuration["Paiement:Stripe:OrigineSite"];
+if (!ImmoSphere.Api.Controllers.StripeWebhookController.SecretConfigure(builder.Configuration["Paiement:Stripe:WebhookSecret"]))
+    cleStripe = null;
+builder.Services.AddHttpClient("StripeTest").AddTypedClient<StripeCheckoutTest>(http => new StripeCheckoutTest(http, cleStripe, origineStripe))
+    .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+builder.Services.AddScoped<IPasserelleDePaiement, PasserelleStripe>();
+builder.Services.AddScoped<TraitementCheckout>();
 builder.Services.AddScoped<IAnnoncesAgenceRepository, AnnoncesAgenceRepository>();
 builder.Services.AddScoped<IRendezVousAgenceRepository, RendezVousAgenceRepository>();
 builder.Services.AddScoped<ILanguageRepository, UserRepository>();
@@ -331,7 +323,6 @@ builder.Services.AddHttpClient<IBceRepository, BceRepository>(client =>
     client.Timeout = TimeSpan.FromSeconds(10);
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddScoped<IEmailConfirmationService, EmailConfirmationService>();
-builder.Services.AddScoped<EmailChangeCodeService>();
 builder.Services.AddScoped<IAgenceService, AgenceService>();
 builder.Services.AddScoped<IAvisService, AvisService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
@@ -342,7 +333,6 @@ builder.Services.AddScoped<INotaryCaseService, NotaryCaseService>();
 builder.Services.AddScoped<INotaryDocumentEmailService, NotaryDocumentEmailService>();
 builder.Services.AddScoped<INotaryProfileService, NotaryProfileService>();
 builder.Services.AddScoped<IFavoriService, FavoriService>();
-builder.Services.AddScoped<IHistoriqueConsultationBienService, HistoriqueConsultationBienService>();
 builder.Services.AddScoped<IAvisVenteService, AvisVenteService>();
 builder.Services.AddScoped<IUpdateProfileService, UpdateProfileService>();
 builder.Services.AddScoped<IEtatCommercialBienService, EtatCommercialBienService>();
@@ -352,7 +342,6 @@ builder.Services.AddScoped<IEquipeAgenceService, EquipeAgenceService>();
 builder.Services.AddScoped<IRattachementAgentService, RattachementAgentService>();
 builder.Services.AddScoped<INotificationEquipeAgence, NotificationEquipeAgenceService>();
 builder.Services.AddScoped<IPromotionGestionnaireService, PromotionGestionnaireService>();
-builder.Services.AddScoped<IRetraitRoleGestionnaireService, RetraitRoleGestionnaireService>();
 builder.Services.AddScoped<IAvisGestionAgenceService, AvisGestionAgenceService>();
 builder.Services.AddScoped<ISignalementAvisService, SignalementAvisService>();
 builder.Services.AddScoped<IAbonnementAgenceService, AbonnementAgenceService>();
@@ -432,20 +421,6 @@ await using (var scope = app.Services.CreateAsyncScope())
     var services = scope.ServiceProvider;
     var db = services.GetRequiredService<ApplicationDbContext>();
     var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-
-    // 0. En développement uniquement, applique les migrations EF Core en attente
-    // afin d'éviter les décalages de schéma locaux (ex. colonnes ajoutées sur DemandesCreationAgence).
-    if (app.Environment.IsDevelopment() && db.Database.IsRelational())
-    {
-        var pendingMigrations = (await db.Database.GetPendingMigrationsAsync()).ToList();
-        if (pendingMigrations.Count > 0)
-        {
-            await db.Database.MigrateAsync();
-            app.Logger.LogInformation(
-                "Migrations EF Core appliquées en développement : {Migrations}",
-                string.Join(", ", pendingMigrations));
-        }
-    }
 
     // 1. Toujours créer les rôles manquants (idempotent).
     await IdentitySeeder.SeedRolesAsync(roleManager);

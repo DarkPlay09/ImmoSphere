@@ -43,6 +43,7 @@ public sealed class AbonnementAgenceService : IAbonnementAgenceService
 
         return formules
             .Where(formule => RegleAbonnementAgence.EstFormuleProposee(formule.Nom))
+            .OrderBy(formule => formule.Prix)
             .Select(formule => new FormuleAbonnementDisponible(
                 formule.Id,
                 formule.Nom,

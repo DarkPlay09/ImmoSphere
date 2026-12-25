@@ -10,7 +10,7 @@ namespace ImmoSphere.Domain.Services;
 
 /// <summary>
 /// Abonnement Premium d'un propriétaire particulier sans agence (A5) : mêmes règles métier que l'agence
-/// (formule unique Premium 10 €/mois, paiement simulé, renouvellement +1 mois, résiliation immédiate).
+/// (Plus ou Premium, paiement simulé, renouvellement +1 mois, résiliation immédiate).
 /// </summary>
 public sealed class AbonnementPersonnelService : IAbonnementPersonnelService
 {
@@ -58,6 +58,7 @@ public sealed class AbonnementPersonnelService : IAbonnementPersonnelService
 
         return formules
             .Where(f => RegleAbonnementAgence.EstFormuleProposee(f.Nom))
+            .OrderBy(f => f.Prix)
             .Select(f => new FormuleAbonnementDisponible(
                 f.Id,
                 f.Nom,
@@ -91,7 +92,8 @@ public sealed class AbonnementPersonnelService : IAbonnementPersonnelService
             throw new AbonnementDejaActifException();
         }
 
-        await PayerAsync(utilisateurId, formule.Id, prix, OperationSouscription, simulation, cancellationToken);
+        await PayerAsync(new CheckoutAbonnement(identityUserId, false, utilisateurId, formule, null, null),
+            prix, OperationSouscription, simulation, cancellationToken);
 
         var dateFin = RegleAbonnementAgence.AjouterPeriode(aujourdHui, dureeJours);
         var nouvelle = new NouvelleSouscriptionPersonnelle(utilisateurId, formule.Id, aujourdHui, dateFin);
@@ -118,7 +120,8 @@ public sealed class AbonnementPersonnelService : IAbonnementPersonnelService
             throw new FormuleNonSouscriptibleException();
         }
 
-        await PayerAsync(utilisateurId, souscription.Formule.Id, prix, OperationRenouvellement, simulation, cancellationToken);
+        await PayerAsync(new CheckoutAbonnement(identityUserId, false, utilisateurId, souscription.Formule, souscription.Id, dateFin),
+            prix, OperationRenouvellement, simulation, cancellationToken);
 
         var nouvelleDateFin = RegleAbonnementAgence.AjouterPeriode(dateFin, dureeJours);
         if (!await _repository.ProlongerSouscriptionAsync(souscription.Id, dateFin, nouvelleDateFin, cancellationToken))
@@ -181,15 +184,16 @@ public sealed class AbonnementPersonnelService : IAbonnementPersonnelService
     }
 
     private async Task PayerAsync(
-        int utilisateurId,
-        int formuleId,
+        CheckoutAbonnement checkout,
         decimal prix,
         string operation,
         SimulationPaiement simulation,
         CancellationToken cancellationToken)
     {
+        int utilisateurId = checkout.CompteId;
+        int formuleId = checkout.Formule.Id;
         string reference = $"{operation}-PARTICULIER-{utilisateurId}-FORMULE-{formuleId}-{AujourdHui():yyyyMMdd}";
-        var resultat = await _passerelle.DemanderPaiementAsync(new DemandePaiement(prix, reference, simulation), cancellationToken);
+        var resultat = await _passerelle.DemanderPaiementAsync(new DemandePaiement(prix, reference, simulation) { Checkout = checkout }, cancellationToken);
 
         _logger.LogInformation(
             "Paiement d'abonnement particulier {Operation} : utilisateur {UtilisateurId}, formule {FormuleId}, résultat {Resultat}",
@@ -198,7 +202,7 @@ public sealed class AbonnementPersonnelService : IAbonnementPersonnelService
             formuleId,
             resultat);
 
-        if (resultat == ResultatPaiement.Refuse)
+        if (resultat != ResultatPaiement.Confirme)
         {
             throw new PaiementRefuseException();
         }

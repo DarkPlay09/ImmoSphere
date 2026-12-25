@@ -1,3 +1,4 @@
+import { SubscriptionPaymentReturnComponent } from './subscription-payment-return.component';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -20,7 +21,6 @@ import { AlertComponent } from '../../../../shared/ui/alert/alert.component';
 import { ConfirmDialogComponent } from '../../../../shared/ui/confirm-dialog/confirm-dialog.component';
 import { LoadingStateComponent } from '../../../../shared/ui/loading-state/loading-state.component';
 import { AgencySubscriptionCapacitiesComponent } from '../../components/agency-subscription-capacities/agency-subscription-capacities.component';
-import { AgencySubscriptionComparisonComponent } from '../../components/agency-subscription-comparison/agency-subscription-comparison.component';
 import {
   AgencySubscriptionCheckoutDialogComponent,
   CheckoutCloseResult,
@@ -32,7 +32,10 @@ import {
 } from '../../components/agency-subscription-plans-dialog/agency-subscription-plans-dialog.component';
 import { SUBSCRIPTION_API } from '../../data-access/agency-subscription.service';
 import { loadErrorKey } from '../../forms/agency-api-errors';
-import { AgencySubscription, AgencySubscriptionStatus } from '../../models/agency-subscription.model';
+import {
+  AgencySubscription,
+  AgencySubscriptionStatus,
+} from '../../models/agency-subscription.model';
 import {
   SUBSCRIPTION_KEYS,
   cancelErrorKey,
@@ -55,13 +58,13 @@ type CheckoutRequest = ({ mode: 'subscribe' } & PlanSubscriptionRequest) | { mod
   selector: 'app-agency-subscription-page',
   standalone: true,
   imports: [
+    SubscriptionPaymentReturnComponent,
     NgTemplateOutlet,
     TranslatePipe,
     AlertComponent,
     ConfirmDialogComponent,
     LoadingStateComponent,
     AgencySubscriptionCapacitiesComponent,
-    AgencySubscriptionComparisonComponent,
     AgencySubscriptionCheckoutDialogComponent,
     AgencySubscriptionManageMenuComponent,
     AgencySubscriptionPlansDialogComponent,
@@ -108,7 +111,13 @@ export class AgencySubscriptionPageComponent {
   readonly plan = computed(() => {
     const plan = this.data()?.subscription;
     const language = this.translate.currentLang();
-    return plan ? { ...plan, commitment: commitmentText(plan, language), renewal: renewalText(plan, language) } : null;
+    return plan
+      ? {
+          ...plan,
+          commitment: commitmentText(plan, language),
+          renewal: renewalText(plan, language),
+        }
+      : null;
   });
 
   readonly cancelDialogParams = computed(() => ({
@@ -132,7 +141,8 @@ export class AgencySubscriptionPageComponent {
   }
 
   openPlansDialog(): void {
-    this.dialogOrigin = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    this.dialogOrigin =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.plansDialogOpen.set(true);
   }
 
@@ -143,6 +153,11 @@ export class AgencySubscriptionPageComponent {
 
   /** La formule choisie remplace le catalogue par le parcours de souscription. */
   startSubscription(request: PlanSubscriptionRequest): void {
+    if (this.hasActivePlan()) return;
+    if (!this.plansDialogOpen()) {
+      this.dialogOrigin =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
     this.plansDialogOpen.set(false);
     this.checkout.set({ mode: 'subscribe', ...request });
   }
@@ -151,7 +166,8 @@ export class AgencySubscriptionPageComponent {
     if (this.subscriptionStatus() !== 'ACTIVE') {
       return;
     }
-    this.dialogOrigin = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    this.dialogOrigin =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     this.checkout.set({ mode: 'renew' });
   }
 
@@ -219,7 +235,9 @@ export class AgencySubscriptionPageComponent {
   }
 
   private restoreFocus(): void {
-    const origin = this.dialogOrigin?.isConnected ? this.dialogOrigin : this.plansButton()?.nativeElement;
+    const origin = this.dialogOrigin?.isConnected
+      ? this.dialogOrigin
+      : this.plansButton()?.nativeElement;
     this.dialogOrigin = null;
     // Après le rendu : la fenêtre fermée est retirée du DOM, sinon elle emporterait le focus.
     afterNextRender(() => origin?.focus(), { injector: this.injector });
@@ -228,7 +246,9 @@ export class AgencySubscriptionPageComponent {
   private load(): Observable<SubscriptionResult> {
     return this.api.getSubscription().pipe(
       map((subscription): SubscriptionResult => ({ subscription })),
-      catchError((error: unknown) => of<SubscriptionResult>({ errorKey: loadErrorKey(error, SUBSCRIPTION_KEYS) })),
+      catchError((error: unknown) =>
+        of<SubscriptionResult>({ errorKey: loadErrorKey(error, SUBSCRIPTION_KEYS) }),
+      ),
     );
   }
 

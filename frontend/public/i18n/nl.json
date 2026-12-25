@@ -554,9 +554,9 @@
         "saved": "De prijs van het pand is opgeslagen.",
         "publishError": "De advertentie kan nog niet worden gepubliceerd. Controleer de ontbrekende gegevens.",
         "quotaReached": "De limiet van {{limit}} gepubliceerde advertenties van uw formule is bereikt. Trek een advertentie in of kies een grotere formule om deze te publiceren; ze blijft bewaard als concept.",
-        "quotaReachedManager": "Uw kantoor heeft de gratis limiet van {{limit}} actieve gepubliceerde advertenties bereikt ({{current}} / {{limit}}). Stap over naar Premium (€ 10 / maand) om onbeperkt te publiceren; deze advertentie blijft bewaard als concept.",
-        "quotaReachedAgent": "Uw kantoor heeft de gratis limiet van {{limit}} actieve gepubliceerde advertenties bereikt ({{current}} / {{limit}}). Neem contact op met de beheerder van uw kantoor voor Premium; deze advertentie blijft bewaard als concept.",
-        "quotaReachedOwner": "U heeft de gratis limiet van {{limit}} actieve gepubliceerde advertenties bereikt ({{current}} / {{limit}}). Stap over naar Premium (€ 10 / maand) om onbeperkt te publiceren; deze advertentie blijft bewaard als concept."
+        "quotaReachedManager": "Limiet bereikt ({{current}} / {{limit}}). Je zoekertje is als concept opgeslagen.",
+        "quotaReachedAgent": "Limiet bereikt ({{current}} / {{limit}}). Je zoekertje is als concept opgeslagen.",
+        "quotaReachedOwner": "Limiet bereikt ({{current}} / {{limit}}). Je zoekertje is als concept opgeslagen."
       }
     }
   },
@@ -1410,16 +1410,6 @@
       "saving": "Bezig met opslaan…",
       "saved": "Uw persoonlijke gegevens zijn bijgewerkt."
     },
-    "emailChange": {
-      "sent": "Er is een code naar uw nieuwe adres gestuurd. Uw huidige e-mailadres blijft geldig om in te loggen totdat u de wijziging bevestigt.",
-      "code": "Via e-mail ontvangen code",
-      "confirm": "Bevestigen en opslaan",
-      "resend": "Code opnieuw verzenden",
-      "required": "Voer de zescijferige code in die u per e-mail hebt ontvangen.",
-      "invalidCode": "De code is ongeldig of verlopen. Controleer de code of vraag een nieuwe aan.",
-      "sendFailed": "De code kon niet worden verzonden. Probeer het zo meteen opnieuw.",
-      "rateLimited": "Te veel codes aangevraagd. Probeer het over enkele minuten opnieuw."
-    },
     "fields": {
       "givenName": "Voornaam",
       "name": "Achternaam",
@@ -1448,10 +1438,7 @@
   "account": {
     "space": "Persoonlijke omgeving",
     "navigation": {
-      "activity": "Mijn activiteit",
-      "project": "Mijn vastgoedproject",
-      "cases": "Mijn notariële dossiers",
-      "simulator": "Registratierechten"
+      "personal": "Mijn account"
     },
     "authentication": {
       "title": "Aanmelden vereist",
@@ -2374,7 +2361,8 @@
         "EN_ATTENTE": "In afwachting"
       },
       "actions": {
-        "view": "Profielvoorbeeld van {{name}} bekijken",
+        "view": "Profiel van {{name}} bekijken (binnenkort beschikbaar)",
+        "edit": "{{name}} bewerken (binnenkort beschikbaar)",
         "more": "Meer acties voor {{name}}"
       },
       "loading": "Team wordt geladen...",
@@ -2744,7 +2732,7 @@
       "plan": {
         "status": "Status van het abonnement: Actief",
         "statusCancelled": "Status van het abonnement: Opgezegd",
-        "cancelledDescription": "Uw abonnement is met onmiddellijke ingang opgezegd: de gratis limiet van 2 actieve gepubliceerde advertenties geldt voor nieuwe publicaties, zonder bestaande advertenties te verwijderen.",
+        "cancelledDescription": "Je gebruikt weer de gratis formule. Je zoekertjes blijven online.",
         "commitment": "Verbintenis",
         "renewal": "Verlenging",
         "duration": "Formule van {{count}} dagen",
@@ -2760,10 +2748,25 @@
         "monthly": "Maandformule (1 maand)",
         "monthlySince": "Maandformule (1 maand), sinds {{date}}"
       },
+      "paymentReturn": {
+        "checking": "Betaling controleren…",
+        "waiting": "De betaling wacht op bevestiging. Controleer de status voordat je het opnieuw probeert.",
+        "cancelled": "Je hebt Stripe verlaten. Hervat dezelfde formule of sluit de sessie om een andere te kiezen.",
+        "activated": "Betaling bevestigd. Je abonnement is geactiveerd.",
+        "renewed": "Betaling bevestigd. Je abonnement is verlengd.",
+        "expired": "De sessie is zonder betaling beëindigd. Je kunt een formule kiezen.",
+        "failed": "De betaling is mislukt. Je abonnement is niet gewijzigd.",
+        "review": "Betaling ontvangen. Neem contact op met de helpdesk voordat je opnieuw betaalt.",
+        "unavailable": "Deze betaling kan niet worden gecontroleerd. Controleer je abonnement voordat je het opnieuw probeert.",
+        "closing": "Stripe-sessie sluiten…",
+        "closeFailed": "Sluiten niet bevestigd. Controleer of de betaling al verwerkt is.",
+        "refresh": "Betaling controleren",
+        "close": "Betaalsessie sluiten"
+      },
       "plansDialog": {
-        "eyebrow": "Professioneel abonnement",
+        "eyebrow": "Abonnementen",
         "title": "Beschikbare formules",
-        "description": "Ontdek de enige Premium-formule aan € 10 per maand en de inbegrepen diensten.",
+        "description": "Betaalde formules lopen één maand en worden niet automatisch verlengd.",
         "loading": "Formules laden...",
         "currentBadge": "Huidige formule",
         "durationLabel": "Duur",
@@ -2783,21 +2786,25 @@
         "noPrice": "Niet vermeld",
         "subscribe": "Afsluiten",
         "subscribeLabel": "Formule “{{plan}}” afsluiten",
-        "noteSubscribe": "Prijs per periode, in euro. De betaling is gesimuleerd: er worden geen bankgegevens gevraagd.",
-        "noteActive": "Uw kantoor heeft al een actief abonnement: verleng het via “Mijn abonnement beheren”. Van formule veranderen is niet online mogelijk.",
+        "noteSubscribe": "Gebruik alleen een Stripe-testkaart. Er wordt geen echt geld afgeschreven.",
+        "noteActive": "Verleng via ‘Abonnement beheren’. Tijdens de lopende periode kun je niet overstappen.",
         "listingLimitUnlimited": "Onbeperkt aantal gepubliceerde advertenties",
         "includedLabel": "Inbegrepen diensten",
         "features": {
           "unlimitedListings": "Onbeperkt aantal gepubliceerde advertenties",
-          "aiImageEditing": "AI-beeldbewerking inbegrepen",
-          "virtualTour360Free": "360°-virtuele bezoeken inbegrepen (gratis voor iedereen)"
+          "aiImageEditing": "Fotobewerking met AI",
+          "virtualTour360Free": "Virtuele rondleidingen in 360°"
         },
-        "freeTierSummary": "Zonder actief abonnement (gratis): tot 2 actieve gepubliceerde advertenties en 360°-virtuele bezoeken gratis voor iedereen."
+        "freeTierSummary": "Zonder actief abonnement (gratis): tot 2 actieve gepubliceerde advertenties en 360°-virtuele bezoeken gratis voor iedereen.",
+        "freeName": "Gratis",
+        "monthly": "/ maand",
+        "choose": "Kies {{plan}}",
+        "recommended": "Aanbevolen"
       },
       "cancelDialog": {
         "title": "Abonnement opzeggen?",
-        "description": "U staat op het punt de formule “{{planName}}” van uw kantoor op te zeggen.",
-        "consequence": "De opzegging gaat onmiddellijk in: de gratis limiet van 2 actieve gepubliceerde advertenties geldt voor nieuwe publicaties. Geen enkele gepubliceerde advertentie wordt verwijderd of offline gehaald.",
+        "description": "Wil je de formule {{planName}} opzeggen?",
+        "consequence": "Je keert direct terug naar de gratis formule. Je zoekertjes blijven online.",
         "confirm": "Abonnement opzeggen",
         "cancel": "Mijn formule behouden",
         "cancelling": "Opzeggen...",
@@ -2810,16 +2817,16 @@
       },
       "cancelSuccess": {
         "title": "Abonnement opgezegd",
-        "description": "De formule is opgezegd. Uw bestaande advertenties blijven online en de gratis limiet van 2 actieve advertenties geldt voor nieuwe publicaties.",
-        "announcement": "Het abonnement van uw kantoor is opgezegd."
+        "description": "Je gebruikt weer de gratis formule. Je zoekertjes blijven online.",
+        "announcement": "Abonnement opgezegd."
       },
       "noPlan": {
-        "title": "Geen actief abonnement",
-        "description": "Gratis account: tot 2 actieve gepubliceerde advertenties (exclusief concepten, verkochte en gearchiveerde panden) en gratis 360°-virtuele bezoeken."
+        "title": "Gratis formule",
+        "description": "Publiceer gratis en voeg virtuele rondleidingen in 360° toe."
       },
       "capacities": {
-        "title": "Publicatiecapaciteit & actieve portefeuille",
-        "description": "Overzicht van het gebruik van uw kantooraccount.",
+        "title": "Gebruik en diensten",
+        "description": "Bekijk je zoekertjes en inbegrepen diensten.",
         "note": "Alleen actieve gepubliceerde advertenties tellen mee voor de limiet (concepten, verkochte of verhuurde panden en gearchiveerde advertenties zijn uitgesloten)."
       },
       "listings": {
@@ -2830,11 +2837,11 @@
         "progressLabel": "Gepubliceerde zoekertjes ten opzichte van de limiet van de formule",
         "usage": "{{count}} van de {{limit}} zoekertjes van uw formule",
         "full": "Limiet bereikt: het publiceren van nieuwe advertenties is geblokkeerd. Stap over op Premium om onbeperkt te publiceren.",
-        "over": "Limiet overschreden: uw {{count}} gepubliceerde advertenties blijven online, maar het publiceren van nieuwe advertenties is geblokkeerd (gratis limiet: {{limit}}). Stap over op Premium om onbeperkt te publiceren.",
+        "over": "Je {{count}} zoekertjes blijven online. Ga onder de limiet van {{limit}} om opnieuw te publiceren.",
         "unlimited": "Onbeperkt aantal gepubliceerde advertenties (Premium-formule)",
         "activeWithLimit": "Actieve advertenties: {{count}} van {{limit}}",
         "activeUnlimited": "Actieve advertenties: {{count}} (onbeperkt)",
-        "upgradeCta": "Overstappen op Premium"
+        "upgradeCta": "Formules vergelijken"
       },
       "team": {
         "label": "Team",
@@ -2878,8 +2885,8 @@
           "price": "Te betalen bedrag"
         },
         "payment": {
-          "title": "Gesimuleerde betaling (demonstratie)",
-          "description": "Er wordt geen echte betaling uitgevoerd en er worden geen bankgegevens gevraagd.",
+          "title": "Stripe Checkout · Test",
+          "description": "Gebruik alleen een Stripe-testkaart. Er wordt geen echt geld afgeschreven.",
           "resultLegend": "Resultaat van de betaling",
           "accepted": "Aanvaard",
           "declined": "Geweigerd"
@@ -2888,8 +2895,8 @@
           "cancel": "Annuleren",
           "continue": "Verder naar betaling",
           "back": "Terug",
-          "pay": "Betaling bevestigen",
-          "paying": "Betaling bezig...",
+          "pay": "Doorgaan naar Stripe",
+          "paying": "Doorsturen naar Stripe…",
           "close": "Sluiten",
           "retry": "Betaling opnieuw proberen",
           "viewStatus": "Status van het abonnement bekijken",
@@ -2899,11 +2906,13 @@
         "errors": {
           "PLAN_NOT_FOUND": "Deze formule bestaat niet meer.",
           "PLAN_NOT_SUBSCRIBABLE": "Deze formule kan niet online worden afgesloten of verlengd.",
-          "SUBSCRIPTION_ALREADY_ACTIVE": "Uw kantoor heeft al een actief abonnement.",
+          "SUBSCRIPTION_ALREADY_ACTIVE": "Je hebt al een actief abonnement.",
           "SUBSCRIPTION_CHANGED": "Uw abonnement is intussen gewijzigd: controleer de status voordat u het opnieuw probeert.",
-          "NO_ACTIVE_SUBSCRIPTION": "Uw kantoor heeft geen actief abonnement meer om te verlengen.",
+          "NO_ACTIVE_SUBSCRIPTION": "Geen actief abonnement om te verlengen.",
           "network": "Geen verbinding met de server: controleer de status van uw abonnement voordat u het opnieuw probeert.",
-          "failed": "De bewerking kon niet worden voltooid: controleer de status van uw abonnement voordat u het opnieuw probeert."
+          "failed": "De bewerking kon niet worden voltooid: controleer de status van uw abonnement voordat u het opnieuw probeert.",
+          "CHECKOUT_PENDING": "Er staat een betaling open. Hervat de gekozen formule of wacht tot de sessie verloopt.",
+          "CHECKOUT_UNAVAILABLE": "Stripe is niet beschikbaar. Probeer het later opnieuw."
         },
         "overLimit": {
           "title": "Deze formule staat minder advertenties toe dan u online hebt",
@@ -2911,7 +2920,7 @@
         },
         "freeDescription": "Deze formule is gratis: er is geen betaling nodig. Controleer het overzicht en bevestig."
       },
-      "personalDescription": "Raadpleeg uw Premium-formule (€ 10 / maand), uw publicatiecapaciteit en de inbegrepen diensten.",
+      "personalDescription": "Beheer je zoekertjes en kies de diensten die bij je passen.",
       "services": {
         "label": "Inbegrepen diensten",
         "aiIncluded": "AI-beeldbewerking inbegrepen",
@@ -2919,8 +2928,8 @@
         "virtualTourFree": "360°-virtuele bezoeken gratis voor iedereen"
       },
       "comparison": {
-        "title": "Vergelijking: Zonder abonnement vs. Premium",
-        "description": "Bekijk in één oogopslag de echte verschillen tussen gratis gebruik en de Premium-formule.",
+        "title": "Vergelijk de formules",
+        "description": "Kies op basis van het aantal zoekertjes en je behoefte aan fotobewerking.",
         "currentBadge": "Huidig",
         "upgradeAction": "Overstappen op Premium",
         "virtualTour360": "360°-virtuele bezoeken gratis voor iedereen",
@@ -2928,11 +2937,10 @@
           "title": "Zonder abonnement",
           "price": "Gratis",
           "listings": "Tot {{limit}} actieve advertenties tegelijk",
-          "aiEditing": "AI-beeldbewerking niet inbegrepen"
+          "aiEditing": "Geen AI-fotobewerking"
         },
         "premium": {
           "title": "Premium",
-          "price": "€ 10 / maand",
           "listings": "Onbeperkt aantal actieve advertenties",
           "aiEditing": "AI-beeldbewerking inbegrepen"
         }
@@ -3016,31 +3024,6 @@
         "network": "Geen verbinding met de server. Controleer uw verbinding en probeer opnieuw.",
         "server": "De bewerking is mislukt. Probeer opnieuw."
       }
-    },
-    "demoteManager": {
-      "menuItem": "Beheerdersrol intrekken",
-      "title": "Beheerdersrol intrekken?",
-      "description": "{{name}} wordt een gewone vastgoedmakelaar bij {{agency}}. De persoon blijft in het team en behoudt al zijn advertenties.",
-      "confirm": "Beheerdersrol intrekken",
-      "demoting": "Bezig met bijwerken...",
-      "success": "{{name}} is nu een gewone vastgoedmakelaar.",
-      "errors": {
-        "AGENCE_LAST_MANAGER": "Kan deze rol niet intrekken: het kantoor moet minstens één beheerder behouden.",
-        "CANNOT_REMOVE_SELF": "U kunt uw eigen beheerdersrol niet intrekken.",
-        "AGENT_NOT_MANAGER": "Dit lid heeft de beheerdersrol niet meer.",
-        "AGENT_NOT_IN_AGENCY": "U kunt geen lid van een ander kantoor wijzigen.",
-        "AGENT_NOT_FOUND": "Deze makelaar maakt geen deel meer uit van uw team."
-      }
-    },
-    "memberPreview": {
-      "title": "Voorbeeld — {{name}}",
-      "agency": "Kantoor",
-      "email": "Professioneel e-mailadres",
-      "phone": "Professioneel telefoonnummer",
-      "listings": "Actieve advertenties",
-      "services": "Diensten van het kantoor",
-      "notProvided": "Niet opgegeven",
-      "close": "Sluiten"
     },
     "listings": {
       "title": "Mijn advertenties",
@@ -3429,20 +3412,6 @@
           "actions": "Acties"
         },
         "moreUnavailable": "Binnenkort beschikbaar",
-        "menu": {
-          "view": "Advertentie bekijken",
-          "edit": "Bewerken",
-          "reassign": "Verantwoordelijke makelaar wijzigen",
-          "unpublish": "Advertentie depubliceren",
-          "cancelSale": "Verkoop annuleren"
-        },
-        "unpublishDialog": {
-          "title": "Deze advertentie depubliceren?",
-          "description": "De advertentie ‘{{title}}’ zal niet langer publiek zichtbaar zijn op ImmoSphere. U kunt deze later opnieuw publiceren.",
-          "confirm": "Depubliceren",
-          "submitting": "Bezig met depubliceren...",
-          "success": "De advertentie werd gedepubliceerd."
-        },
         "empty": {
           "title": "Nog geen advertenties",
           "description": "Advertenties van de makelaars van uw kantoor verschijnen hier.",
@@ -4590,8 +4559,7 @@
         "notFound": "Deze aanvraag werd niet gevonden.",
         "alreadyProcessed": "Deze aanvraag werd al door een andere beheerder behandeld.",
         "reasonRequired": "Een reden van weigering is verplicht.",
-        "documentNotFound": "Dit bewijsstuk werd niet gevonden.",
-        "agencyCreationConflict": "Dit kantoor kan niet worden aangemaakt: de aanvrager behoort al tot een kantoor of dit KBO-nummer is al in gebruik."
+        "documentNotFound": "Dit bewijsstuk werd niet gevonden."
       }
     },
     "faq": {
@@ -4750,10 +4718,6 @@
       "notices": {
         "deleted": "De advertentie ‘{{title}}’ is verwijderd."
       }
-    },
-    "profile": {
-      "title": "Mijn profiel",
-      "description": "Beheer uw persoonlijke gegevens."
     }
   },
   "terms": {
@@ -4793,105 +4757,6 @@
     "approximateNotice": "Afstanden voor panden zonder openbare coördinaten worden geschat vanaf het centrum van hun gemeente. Panden zonder beschikbare locatiegegevens kunnen ontbreken.",
     "zone": "Zoekgebied",
     "removeFilter": "Filter {{label}} verwijderen"
-  },
-  "accountDashboard": {
-    "title": "Dashboard",
-    "welcome": "Hallo {{name}}! Hier vind je een overzicht van je vastgoedactiviteiten.",
-    "subtitle": "Hier vind je je favorieten, geplande bezoeken en advertenties.",
-    "stats": {
-      "viewFavorites": "Mijn favorieten bekijken",
-      "loading": "Laden…",
-      "error": "Gegevens niet beschikbaar",
-      "comingSoon": "Binnenkort beschikbaar"
-    },
-    "eyebrow": "Klantenzone",
-    "welcomeDefault": "Welkom",
-    "appointments": {
-      "title": "Mijn volgende afspraken",
-      "emptyTitle": "Geen geplande bezoeken",
-      "viewAll": "Volledige agenda bekijken"
-    },
-    "properties": {
-      "viewAll": "Mijn advertenties beheren",
-      "published": "Gepubliceerde advertenties",
-      "drafts": "Concepten",
-      "withdrawn": "Ingetrokken advertenties",
-      "emptyTitle": "U hebt geen advertenties",
-      "emptyDescription": "Uw vastgoedadvertenties verschijnen hier."
-    },
-    "actions": {
-      "search": "Een pand zoeken"
-    },
-    "publish": {
-      "label": "Eigenaarszone",
-      "title": "Wilt u een pand verkopen of verhuren?",
-      "description": "Publiceer uw vastgoedadvertentie en beheer bezoekaanvragen vanuit uw persoonlijke omgeving.",
-      "action": "Een pand publiceren"
-    },
-    "history": {
-      "title": "Recent bekeken panden",
-      "clear": "Geschiedenis wissen",
-      "emptyTitle": "Geen recent bekeken panden",
-      "emptyDescription": "De panden die u bekijkt, verschijnen hier.",
-      "error": "Sommige recent bekeken panden konden niet worden geladen.",
-      "perMonth": "/maand",
-      "viewedAt": "Bekeken op {{date}}"
-    }
-  },
-  "acquisitionSimulator": {
-    "title": "Simulator registratierechten",
-    "description": "Bereken een schatting van de registratierechten voor uw volgende vastgoedaankoop in België.",
-    "back": "Terug naar dashboard",
-    "dashboard": {
-      "label": "Aankooptool",
-      "title": "Simulator registratierechten",
-      "description": "Schat de registratierechten en regionale belastingvoordelen voor uw volgende aankoop.",
-      "action": "Berekening starten"
-    },
-    "form": {
-      "title": "Uw vastgoedproject",
-      "price": "Aankoopprijs",
-      "region": "Gewest van het pand",
-      "selectRegion": "Selecteer een gewest",
-      "referenceDate": "Fiscale referentiedatum",
-      "eligible": "Ik voldoe aan de voorwaarden van het gunstregime.",
-      "eligibleDescription": "De voorwaarden verschillen per gewest en persoonlijke situatie. Laat uw notaris uw recht op het voordeel bevestigen.",
-      "automatic": "Automatische berekening bij gewijzigde parameters."
-    },
-    "regions": {
-      "wallonia": "Wallonië",
-      "brussels": "Brussels Hoofdstedelijk Gewest",
-      "flanders": "Vlaanderen"
-    },
-    "result": {
-      "title": "Uw schatting",
-      "registrationFees": "Registratierechten",
-      "rate": "Toegepast tarief",
-      "standardRate": "Normaal tarief",
-      "taxableAmount": "Belastbare grondslag",
-      "allowance": "Abattement",
-      "savings": "Belastingbesparing",
-      "subtotal": "Gedeeltelijk aankoopbudget",
-      "sources": "Bronnen en belastingperiode",
-      "source": "Officiële bron",
-      "rulesUntil": "Ondersteunde belastingregels tot"
-    },
-    "loading": "Bezig met berekenen…",
-    "empty": {
-      "title": "Bereid uw simulatie voor",
-      "description": "Voer de aankoopprijs en het gewest van het pand in voor een schatting."
-    },
-    "errors": {
-      "invalidPrice": "Voer een geldige prijs in tussen € 0,01 en € 100.000.000.",
-      "invalidParameters": "De simulatieparameters zijn ongeldig.",
-      "unsupportedDate": "Er zijn geen belastingregels beschikbaar voor deze datum.",
-      "unavailable": "De simulator is tijdelijk niet beschikbaar."
-    },
-    "information": {
-      "title": "Over deze schatting",
-      "description": "Indicatieve schatting voor een bestaande woning waarop registratierechten van toepassing zijn. De prijs wordt beschouwd als de belastbare grondslag vóór abattement. Notariskosten, btw, administratiekosten, kredietkosten en bijkomende verminderingen zijn niet inbegrepen.",
-      "notaryLink": "Bekijk de simulatoren van Notaire.be"
-    }
   },
   "myFavorites": {
     "eyebrow": "Klantenzone",
@@ -4950,11 +4815,7 @@
       "insertLink": "Invoegen",
       "invalidLink": "Voer een geldig http://- of https://-adres in.",
       "helpHint": "Selecteer tekst en kies een stijl. Links en YouTube-video's tonen automatisch een voorbeeld.",
-      "livePreview": "Live voorbeeld",
-      "bold": "Vet",
-      "boldShortcut": "Vet (Ctrl+B)",
-      "italic": "Cursief",
-      "italicShortcut": "Cursief (Ctrl+I)"
+      "livePreview": "Live voorbeeld"
     },
     "preview": {
       "videoTitle": "Ingesloten YouTube-video",

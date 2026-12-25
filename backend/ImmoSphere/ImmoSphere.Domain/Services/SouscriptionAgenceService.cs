@@ -61,7 +61,8 @@ public sealed class SouscriptionAgenceService : ISouscriptionAgenceService
             throw new AbonnementDejaActifException();
         }
 
-        await PayerAsync(agenceId, formule.Id, prix, OperationSouscription, simulation, cancellationToken);
+        await PayerAsync(new CheckoutAbonnement(identityUserId, true, agenceId, formule, null, null),
+            prix, OperationSouscription, simulation, cancellationToken);
 
         var dateFin = RegleAbonnementAgence.AjouterPeriode(aujourdHui, dureeJours);
         var souscription = new NouvelleSouscription(agenceId, identityUserId, formule.Id, aujourdHui, dateFin);
@@ -82,7 +83,8 @@ public sealed class SouscriptionAgenceService : ISouscriptionAgenceService
             throw new FormuleNonSouscriptibleException();
         }
 
-        await PayerAsync(agenceId, souscription.Formule.Id, prix, OperationRenouvellement, simulation, cancellationToken);
+        await PayerAsync(new CheckoutAbonnement(identityUserId, true, agenceId, souscription.Formule, souscription.Id, dateFin),
+            prix, OperationRenouvellement, simulation, cancellationToken);
 
         // Le renouvellement prolonge la période en cours d'un mois (sans perdre les jours restants).
         var nouvelleDateFin = RegleAbonnementAgence.AjouterPeriode(dateFin, dureeJours);
@@ -100,15 +102,16 @@ public sealed class SouscriptionAgenceService : ISouscriptionAgenceService
 
     /// <summary>Demande le paiement et journalise son issue (agence, formule, opération), sans aucune donnée personnelle.</summary>
     private async Task PayerAsync(
-        int agenceId,
-        int formuleId,
+        CheckoutAbonnement checkout,
         decimal prix,
         string operation,
         SimulationPaiement simulation,
         CancellationToken cancellationToken)
     {
+        int agenceId = checkout.CompteId;
+        int formuleId = checkout.Formule.Id;
         string reference = $"{operation}-AGENCE-{agenceId}-FORMULE-{formuleId}-{AujourdHui():yyyyMMdd}";
-        var resultat = await _passerelle.DemanderPaiementAsync(new DemandePaiement(prix, reference, simulation), cancellationToken);
+        var resultat = await _passerelle.DemanderPaiementAsync(new DemandePaiement(prix, reference, simulation) { Checkout = checkout }, cancellationToken);
 
         _logger.LogInformation(
             "Paiement d'abonnement {Operation} : agence {AgenceId}, formule {FormuleId}, résultat {Resultat}",
@@ -117,7 +120,7 @@ public sealed class SouscriptionAgenceService : ISouscriptionAgenceService
             formuleId,
             resultat);
 
-        if (resultat == ResultatPaiement.Refuse)
+        if (resultat != ResultatPaiement.Confirme)
         {
             throw new PaiementRefuseException();
         }

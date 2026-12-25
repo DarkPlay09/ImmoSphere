@@ -18,7 +18,10 @@ import {
   subscribeOffer,
   todayIso,
 } from '../../pages/agency-subscription/agency-subscription-checkout';
-import { AgencySubscriptionCheckoutDialogComponent, CheckoutCloseResult } from './agency-subscription-checkout-dialog.component';
+import {
+  AgencySubscriptionCheckoutDialogComponent,
+  CheckoutCloseResult,
+} from './agency-subscription-checkout-dialog.component';
 
 const PREMIUM: AgencyAvailablePlan = {
   id: 2,
@@ -75,7 +78,9 @@ describe('agency-subscription-checkout (fonctions pures)', () => {
       endDate: '2027-12-05',
       previousEndDate: '2027-11-05',
     });
-    expect(renewOffer({ ...CURRENT, startDate: null }, PREMIUM)?.period.startDate).toBe('2027-11-05');
+    expect(renewOffer({ ...CURRENT, startDate: null }, PREMIUM)?.period.startDate).toBe(
+      '2027-11-05',
+    );
     expect(renewOffer({ ...CURRENT, endDate: null }, PREMIUM)).toBeNull();
     expect(renewOffer(CURRENT, { ...PREMIUM, durationDays: null })).toBeNull();
   });
@@ -86,13 +91,21 @@ describe('agency-subscription-checkout (fonctions pures)', () => {
   });
 
   it('classe les échecs : refus, conflit, erreur de l’espace, réseau et erreur technique', () => {
+    expect(checkoutFailure(httpError(409, 'CHECKOUT_PENDING')).kind).toBe('conflict');
+    expect(checkoutFailure(httpError(503, 'CHECKOUT_UNAVAILABLE')).key).toContain(
+      'CHECKOUT_UNAVAILABLE',
+    );
     expect(checkoutFailure(httpError(402, 'PAYMENT_DECLINED')).kind).toBe('declined');
     expect(checkoutFailure(httpError(409, 'SUBSCRIPTION_ALREADY_ACTIVE'))).toEqual({
       kind: 'conflict',
       key: 'agencyManagement.subscription.checkout.errors.SUBSCRIPTION_ALREADY_ACTIVE',
     });
-    expect(checkoutFailure(httpError(404, 'AGENCE_NOT_FOUND')).key).toBe('agencyManagement.errors.AGENCE_NOT_FOUND');
-    expect(checkoutFailure(httpError(0)).key).toBe('agencyManagement.subscription.checkout.errors.network');
+    expect(checkoutFailure(httpError(404, 'AGENCE_NOT_FOUND')).key).toBe(
+      'agencyManagement.errors.AGENCE_NOT_FOUND',
+    );
+    expect(checkoutFailure(httpError(0)).key).toBe(
+      'agencyManagement.subscription.checkout.errors.network',
+    );
     expect(checkoutFailure(httpError(500))).toEqual({
       kind: 'error',
       key: 'agencyManagement.subscription.checkout.errors.failed',
@@ -148,7 +161,11 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
   });
 
   it('affiche le récapitulatif puis l’encart de paiement simulé sans aucun champ bancaire', async () => {
-    await create({ mode: 'subscribe', plan: { ...PREMIUM, isCurrent: false }, paymentSimulationEnabled: true });
+    await create({
+      mode: 'subscribe',
+      plan: { ...PREMIUM, isCurrent: false },
+      paymentSimulationEnabled: true,
+    });
 
     expect(element().querySelector('.subscription-summary')?.textContent).toContain('Premium');
     expect(element().querySelector('.checkout-dialog__simulation')).toBeNull();
@@ -170,10 +187,16 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
   });
 
   it('avertit sans bloquer quand la formule choisie compte moins d’annonces que celles en ligne (I2)', async () => {
-    await create({ mode: 'subscribe', plan: { ...PREMIUM, listingLimit: 5 }, publishedListingsCount: 7 });
+    await create({
+      mode: 'subscribe',
+      plan: { ...PREMIUM, listingLimit: 5 },
+      publishedListingsCount: 7,
+    });
 
     const warning = element().querySelector('.checkout-dialog__over-limit');
-    expect(warning?.textContent).toContain('agencyManagement.subscription.checkout.overLimit.title');
+    expect(warning?.textContent).toContain(
+      'agencyManagement.subscription.checkout.overLimit.title',
+    );
     expect(component().overLimitParams()).toEqual({ count: 7, limit: 5, plan: PREMIUM.name });
 
     component().goToPayment();
@@ -182,7 +205,11 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
   });
 
   it('refuse l’ouverture d’une formule à 0 € (le gratuit n’est pas une souscription)', async () => {
-    await create({ mode: 'subscribe', plan: { ...PREMIUM, price: 0 }, paymentSimulationEnabled: true });
+    await create({
+      mode: 'subscribe',
+      plan: { ...PREMIUM, price: 0 },
+      paymentSimulationEnabled: true,
+    });
 
     expect(component().step()).toBe('conflict');
     expect(api.subscribe).not.toHaveBeenCalled();
@@ -202,6 +229,25 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
     await create({ mode: 'subscribe', plan: PREMIUM, publishedListingsCount: 50 });
 
     expect(element().querySelector('.checkout-dialog__over-limit')).toBeNull();
+  });
+
+  it('envoie le choix à Stripe en un clic depuis le récapitulatif', async () => {
+    api.subscribe.mockReturnValueOnce(throwError(() => httpError(503)));
+    await create({ mode: 'subscribe', plan: PREMIUM, paymentSimulationEnabled: false });
+    component().continueFromSummary();
+    await render();
+    expect(api.subscribe).toHaveBeenCalledWith(PREMIUM.id, false);
+    expect(component().step()).toBe('error');
+  });
+
+  it('bloque une redirection externe sans activer la formule', async () => {
+    api.subscribe.mockReturnValueOnce(
+      of({ checkoutUrl: 'https://checkout.stripe.com.example.org/' }),
+    );
+    await create({ mode: 'subscribe', plan: PREMIUM });
+    await pay();
+    expect(completed).toEqual([]);
+    expect(component().step()).toBe('error');
   });
 
   it('souscrit, affiche le succès avec les dates et transmet l’abonnement à la page', async () => {
@@ -227,7 +273,9 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
     expect(api.subscribe).toHaveBeenCalledWith(2, true);
     expect(component().step()).toBe('declined');
     expect(completed).toEqual([]);
-    expect(element().textContent).toContain('agencyManagement.subscription.checkout.subscribe.declined.title');
+    expect(element().textContent).toContain(
+      'agencyManagement.subscription.checkout.subscribe.declined.title',
+    );
 
     component().retryPayment();
     await render();
@@ -247,13 +295,17 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
   });
 
   it('conflit 409 : message du code et relecture à la fermeture', async () => {
-    api.subscribe.mockReturnValueOnce(throwError(() => httpError(409, 'SUBSCRIPTION_ALREADY_ACTIVE')));
+    api.subscribe.mockReturnValueOnce(
+      throwError(() => httpError(409, 'SUBSCRIPTION_ALREADY_ACTIVE')),
+    );
     await create({ mode: 'subscribe', plan: PREMIUM });
 
     await pay();
 
     expect(component().step()).toBe('conflict');
-    expect(element().textContent).toContain('agencyManagement.subscription.checkout.errors.SUBSCRIPTION_ALREADY_ACTIVE');
+    expect(element().textContent).toContain(
+      'agencyManagement.subscription.checkout.errors.SUBSCRIPTION_ALREADY_ACTIVE',
+    );
     component().close();
     expect(closed).toEqual(['refresh']);
   });
@@ -279,7 +331,9 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
 
     expect(api.subscribe).toHaveBeenCalledTimes(1);
     expect(closed).toEqual([]);
-    expect(element().textContent).toContain('agencyManagement.subscription.checkout.actions.paying');
+    expect(element().textContent).toContain(
+      'agencyManagement.subscription.checkout.actions.paying',
+    );
   });
 
   it('renouvellement : lit la formule actuelle, montre l’échéance actuelle et prolonge', async () => {
@@ -298,7 +352,9 @@ describe('AgencySubscriptionCheckoutDialogComponent', () => {
   });
 
   it('renouvellement impossible sans formule actuelle souscriptible', async () => {
-    api.getPlans.mockReturnValueOnce(of({ plans: [{ ...PREMIUM, isCurrent: false }], paymentSimulationEnabled: false }));
+    api.getPlans.mockReturnValueOnce(
+      of({ plans: [{ ...PREMIUM, isCurrent: false }], paymentSimulationEnabled: false }),
+    );
 
     await create({ mode: 'renew', currentPlan: CURRENT });
 

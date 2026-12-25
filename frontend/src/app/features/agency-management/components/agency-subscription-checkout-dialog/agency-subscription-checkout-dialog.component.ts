@@ -35,11 +35,15 @@ import {
   subscribeOffer,
   todayIso,
 } from '../../pages/agency-subscription/agency-subscription-checkout';
-import { formatPlanDate, listingQuotaState } from '../../pages/agency-subscription/agency-subscription-view';
+import {
+  formatPlanDate,
+  listingQuotaState,
+} from '../../pages/agency-subscription/agency-subscription-view';
 import { AgencySubscriptionSummaryComponent } from '../agency-subscription-summary/agency-subscription-summary.component';
 
 /** Étapes du parcours : récapitulatif, paiement simulé, puis succès, refus (6a), conflit ou erreur technique (6b). */
-export type CheckoutStep = 'loading' | 'summary' | 'payment' | 'success' | 'declined' | 'conflict' | 'error';
+export type CheckoutStep =
+  'loading' | 'summary' | 'payment' | 'success' | 'declined' | 'conflict' | 'error';
 
 /** À la fermeture : `refresh` demande à la page de relire l'état de l'abonnement (conflit ou erreur). */
 export type CheckoutCloseResult = 'unchanged' | 'refresh';
@@ -54,7 +58,13 @@ let nextCheckoutId = 0;
 @Component({
   selector: 'app-agency-subscription-checkout-dialog',
   standalone: true,
-  imports: [TranslatePipe, AlertComponent, LoadingStateComponent, ModalComponent, AgencySubscriptionSummaryComponent],
+  imports: [
+    TranslatePipe,
+    AlertComponent,
+    LoadingStateComponent,
+    ModalComponent,
+    AgencySubscriptionSummaryComponent,
+  ],
   templateUrl: './agency-subscription-checkout-dialog.component.html',
   styleUrl: './agency-subscription-checkout-dialog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -112,7 +122,9 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
   readonly overLimitParams = computed(() => {
     const plan = this.mode() === 'subscribe' ? this.plan() : null;
     const count = this.publishedListingsCount();
-    return plan && plan.listingLimit !== null && listingQuotaState(count, plan.listingLimit) === 'over'
+    return plan &&
+      plan.listingLimit !== null &&
+      listingQuotaState(count, plan.listingLimit) === 'over'
       ? { count, limit: plan.listingLimit, plan: plan.name }
       : null;
   });
@@ -136,9 +148,13 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
     }
   }
 
-  /** Action principale du récapitulatif : passage à l'étape de paiement simulé. */
+  /** Action principale du récapitulatif : ouverture de Stripe Checkout. */
   continueFromSummary(): void {
     if (this.processing() || this.step() !== 'summary') {
+      return;
+    }
+    if (!this.simulationAvailable()) {
+      this.submit(false);
       return;
     }
     this.goToPayment();
@@ -191,7 +207,24 @@ export class AgencySubscriptionCheckoutDialogComponent implements OnInit {
         : this.api.renew(simulateDecline);
 
     request$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-      next: (updated) => this.onSuccess(updated),
+      next: (updated) => {
+        if ('checkoutUrl' in updated) {
+          const url = URL.parse(updated.checkoutUrl);
+          if (
+            !url ||
+            url.origin !== 'https://checkout.stripe.com' ||
+            url.username ||
+            url.password
+          ) {
+            this.processing.set(false);
+            this.fail('error', `${CHECKOUT_KEYS}.errors.failed`);
+            return;
+          }
+          window.location.assign(url.href);
+          return;
+        }
+        this.onSuccess(updated);
+      },
       error: (error: unknown) => {
         this.processing.set(false);
         const failure = checkoutFailure(error);

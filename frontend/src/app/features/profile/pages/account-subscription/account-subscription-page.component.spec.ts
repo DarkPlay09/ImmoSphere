@@ -1,3 +1,6 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideTranslateService } from '@ngx-translate/core';
 import { of } from 'rxjs';
@@ -43,7 +46,7 @@ describe('AccountSubscriptionPageComponent', () => {
     vi.clearAllMocks();
     await TestBed.configureTestingModule({
       imports: [AccountSubscriptionPageComponent],
-      providers: [provideTranslateService(), { provide: PersonalSubscriptionService, useValue: api }],
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting(), provideTranslateService(), { provide: PersonalSubscriptionService, useValue: api }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AccountSubscriptionPageComponent);
