@@ -1,4 +1,6 @@
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
+import { PublicationSaveValidationComponent } from '../../components/publication-save-validation.component';
+import { PublicationReadinessError } from '../../utils/publication-readiness';
 import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
 import {
   navigateToPublicationStep,
@@ -79,7 +81,7 @@ function normaliserLibelle(libelle: string): string {
 @Component({
   selector: 'app-publish-property-location',
   standalone: true,
-  imports: [ReactiveFormsModule, TranslatePipe],
+  imports: [ReactiveFormsModule, TranslatePipe, PublicationSaveValidationComponent],
   templateUrl: './location.component.html',
   styleUrl: './location.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -452,7 +454,7 @@ export class LocationComponent implements OnInit {
         }),
         switchMap((adresseEnregistree) =>
           this.workspace && !continueAfterSave
-            ? this.workspace.save(id).pipe(map(() => adresseEnregistree))
+            ? this.workspace.save(id, draft.statutPublication).pipe(map(() => adresseEnregistree))
             : of(adresseEnregistree),
         ),
         returnAfterDraftSave(this.router, !continueAfterSave),
@@ -493,7 +495,9 @@ export class LocationComponent implements OnInit {
             void this.router.navigate(['/publier-un-bien', id, 'caracteristiques']);
           }
         },
-        error: () => this.submitError.set('brouillon'),
+        error: (error: unknown) => {
+          if (!(error instanceof PublicationReadinessError)) this.submitError.set('brouillon');
+        },
       });
   }
 

@@ -1,4 +1,6 @@
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
+import { PublicationSaveValidationComponent } from '../../components/publication-save-validation.component';
+import { PublicationReadinessError } from '../../utils/publication-readiness';
 import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
 import {
   navigateToPublicationStep,
@@ -51,7 +53,7 @@ const PROPERTY_PRESENTATIONS: Record<string, ChoicePresentation> = {
 @Component({
   selector: 'app-property-type',
   standalone: true,
-  imports: [RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, PublicationSaveValidationComponent],
   templateUrl: './property-type.component.html',
   styleUrl: './property-type.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -241,7 +243,7 @@ export class PropertyTypeComponent implements OnInit {
       .pipe(
         switchMap((id) =>
           this.workspace && !continueAfterSave
-            ? this.workspace.save(id).pipe(map(() => id))
+            ? this.workspace.save(id, this.publishedListing() ? 'Publiee' : undefined)
             : of(id),
         ),
         returnAfterDraftSave(this.router, !continueAfterSave),
@@ -257,6 +259,7 @@ export class PropertyTypeComponent implements OnInit {
           }
         },
         error: (error: unknown) => {
+          if (error instanceof PublicationReadinessError) return;
           const quota = advertisementQuotaInfo(error);
           if (quota !== null) {
             this.quotaLimit.set(quota.limit);

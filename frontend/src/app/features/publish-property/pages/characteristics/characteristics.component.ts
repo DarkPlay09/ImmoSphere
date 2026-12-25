@@ -1,4 +1,6 @@
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
+import { PublicationSaveValidationComponent } from '../../components/publication-save-validation.component';
+import { PublicationReadinessError } from '../../utils/publication-readiness';
 import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
 import {
   navigateToPublicationStep,
@@ -62,7 +64,7 @@ type CounterKey =
 @Component({
   selector: 'app-publish-property-characteristics',
   standalone: true,
-  imports: [ReactiveFormsModule, TranslatePipe],
+  imports: [ReactiveFormsModule, TranslatePipe, PublicationSaveValidationComponent],
   templateUrl: './characteristics.component.html',
   styleUrl: './characteristics.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -431,7 +433,7 @@ export class CharacteristicsComponent implements OnInit {
             : this.publishApi.uploadPeb(id, selectedFile).pipe(map((response) => response.url)),
         ),
         switchMap((pebPath) => this.workspace && !continueAfterSave
-          ? this.workspace.save(id).pipe(map(() => pebPath))
+          ? this.workspace.save(id, draft.statutPublication).pipe(map(() => pebPath))
           : of(pebPath)),
         returnAfterDraftSave(this.router, !continueAfterSave),
         takeUntilDestroyed(this.destroyRef),
@@ -457,7 +459,9 @@ export class CharacteristicsComponent implements OnInit {
             void this.router.navigate(['/publier-un-bien', id, 'presentation']);
           }
         },
-        error: () => this.submitError.set(true),
+        error: (error: unknown) => {
+          if (!(error instanceof PublicationReadinessError)) this.submitError.set(true);
+        },
       });
   }
 

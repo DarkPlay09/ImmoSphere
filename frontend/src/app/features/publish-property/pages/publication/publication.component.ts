@@ -1,4 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { PublicationSaveValidationComponent } from '../../components/publication-save-validation.component';
+import {
+  missingFieldLabelKey,
+  missingFieldStepKey,
+  PUBLICATION_PHONE_PATTERN,
+  PublicationReadinessError,
+} from '../../utils/publication-readiness';
 import { PropertyDeleteComponent } from '../../../properties/components/property-delete/property-delete.component';
 import { LOCAL_DRAFT_ID, PublicationWorkspaceApi } from '../../data-access/publication-workspace.api';
 import { returnAfterDraftSave } from '../../utils/return-after-draft-save';
@@ -41,7 +48,7 @@ import {
 @Component({
   selector: 'app-publish-property-publication',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, PropertyDeleteComponent],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, PropertyDeleteComponent, PublicationSaveValidationComponent],
   templateUrl: './publication.component.html',
   styleUrl: './publication.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -126,7 +133,7 @@ export class PublicationComponent implements OnInit {
 
   readonly form = this.formBuilder.nonNullable.group({
     prix: this.formBuilder.control<number | null>(null, Validators.min(1)),
-    phoneNumber: ['', [Validators.pattern(/^\+?(?:[\s().-]*\d){7,15}[\s().-]*$/)]],
+    phoneNumber: ['', [Validators.pattern(PUBLICATION_PHONE_PATTERN)]],
   });
 
   ngOnInit(): void {
@@ -230,26 +237,18 @@ export class PublicationComponent implements OnInit {
   }
 
   missingFieldLabelKey(field: string): string {
-    return `publishProperty.publicationStep.readiness.fields.${field}`;
+    return missingFieldLabelKey(field);
   }
 
   missingFieldStepKey(field: string): string {
-    if (field === 'typeBien' || field === 'typeTransaction') {
-      return 'publishProperty.progress.property';
-    }
-    if (field.startsWith('adresse.')) return 'publishProperty.progress.location';
-    if (field === 'surface' || field === 'typeChauffage')
-      return 'publishProperty.progress.features';
-    if (field === 'titre' || field === 'description' || field === 'photos') {
-      return 'publishProperty.progress.presentation';
-    }
-    return 'publishProperty.progress.price';
+    return missingFieldStepKey(field);
   }
 
   private persist(publishAfterSave: boolean): void {
     const draft = this.draft();
     const id = this.draftId;
     const shouldPublish = publishAfterSave && draft?.statutPublication === 'Brouillon';
+    const shouldValidate = shouldPublish || draft?.statutPublication === 'Publiee';
     this.form.markAllAsTouched();
     const phoneNumber = this.form.controls.phoneNumber.value.trim();
     if (
@@ -257,7 +256,7 @@ export class PublicationComponent implements OnInit {
       id === null ||
       this.saving() ||
       this.publishing() ||
-      (!shouldPublish && this.form.invalid)
+      (!shouldValidate && this.form.invalid)
     ) {
       return;
     }
@@ -300,9 +299,9 @@ export class PublicationComponent implements OnInit {
     this.quotaLimit.set(null);
     this.quotaCurrent.set(null);
 
-    if (this.workspace && shouldPublish) {
+    if (this.workspace && shouldValidate) {
       this.workspace.stageFields(id, { prix: request.prix });
-      if (isOwner) {
+      if (isOwner && (shouldPublish || this.form.controls.phoneNumber.dirty)) {
         this.workspace.stagePhone(id, phoneNumber);
       }
     }
@@ -310,13 +309,13 @@ export class PublicationComponent implements OnInit {
     const effectiveEmail = this.contactEmail();
     const effectivePhone = isOwner ? phoneNumber : (draft.annonceurTelephone?.trim() ?? '');
     const invalidFields: string[] = [];
-    if (shouldPublish && (request.prix == null || this.form.controls.prix.invalid))
+    if (shouldValidate && (request.prix == null || this.form.controls.prix.invalid))
       invalidFields.push('prix');
-    if (shouldPublish && !effectiveEmail && !effectivePhone) invalidFields.push('contact.moyen');
-    if (shouldPublish && isOwner && phoneNumber && this.form.controls.phoneNumber.invalid)
+    if (shouldValidate && !effectiveEmail && !effectivePhone) invalidFields.push('contact.moyen');
+    if (shouldValidate && isOwner && phoneNumber && this.form.controls.phoneNumber.invalid)
       invalidFields.push('contact.telephone');
     const preflight: Observable<PropertyDraftCompleteness | null> =
-      shouldPublish && (this.workspace || invalidFields.length > 0)
+      (shouldPublish && this.workspace) || invalidFields.length > 0
         ? this.publishApi.getCompleteness(id)
         : of(null);
 
@@ -339,7 +338,7 @@ export class PublicationComponent implements OnInit {
             if (isOwner && this.form.controls.phoneNumber.dirty) {
               this.workspace.stagePhone(id, phoneNumber);
             }
-            return this.workspace.save(id);
+            return this.workspace.save(id, draft.statutPublication);
           }
           if (!isOwner) {
             return of(null);
@@ -377,6 +376,7 @@ export class PublicationComponent implements OnInit {
           );
         },
         error: (error: HttpErrorResponse) => {
+          if (error instanceof PublicationReadinessError) return;
           const missing = error.error?.champsManquants;
           const quota = advertisementQuotaInfo(error);
           if (quota !== null) {
@@ -385,7 +385,7 @@ export class PublicationComponent implements OnInit {
           } else if (Array.isArray(missing)) {
             this.completeness.set({ estComplet: false, champsManquants: missing });
             this.publicationError.set(true);
-          } else if (publishAfterSave) {
+          } else if (shouldPublish) {
             this.publicationError.set(true);
           } else {
             this.submitError.set(true);

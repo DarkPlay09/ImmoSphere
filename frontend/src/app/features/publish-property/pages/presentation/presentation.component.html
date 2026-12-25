@@ -374,6 +374,8 @@
             {{ mediaErrorKey()! | translate }}
           </p>
         }
+        <app-publication-save-validation />
+
         @if (submitError()) {
           <p class="feedback feedback--error" role="alert">
             <span class="material-symbols-outlined" aria-hidden="true">error</span>
