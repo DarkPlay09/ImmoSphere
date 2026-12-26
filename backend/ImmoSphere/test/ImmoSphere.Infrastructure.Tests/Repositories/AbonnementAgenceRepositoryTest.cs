@@ -61,6 +61,24 @@ public sealed class AbonnementAgenceRepositoryTest
         Assert.AreEqual(new CapacitesAgence(AnnoncesPubliees: 2, Agents: 2), capacites);
     }
 
+    [TestMethod]
+    public async Task CreationQuotaShouldInheritManagerPlanOnlyWhileActiveAndWithinAgency()
+    {
+        await using var context = await CreateSeededContextAsync();
+        var biens = new BienRepository(context, NullLogger<BienRepository>.Instance);
+        // La souscription personnelle de l'agent a expiré, celle du gestionnaire reste active.
+        var date = new DateOnly(2027, 1, 1);
+        var agent = await biens.GetCreationQuotaDataAsync($"user-{AgentId}", date, CancellationToken.None);
+        var autreAgence = await biens.GetCreationQuotaDataAsync($"user-{AgentAutreAgenceId}", date, CancellationToken.None);
+        var apresExpiration = await biens.GetCreationQuotaDataAsync(
+            $"user-{AgentId}", new DateOnly(2027, 11, 5), CancellationToken.None);
+
+        Assert.AreEqual("Premium (démo)", agent?.NomAbonnementActif);
+        Assert.AreEqual("Découverte (démo)", autreAgence?.NomAbonnementActif);
+        Assert.IsNotNull(apresExpiration);
+        Assert.IsNull(apresExpiration.NomAbonnementActif);
+    }
+
     // I2 : le quota de publication lit les mêmes chiffres que la page Abonnement, quel que soit l'agent qui publie.
     [TestMethod]
     public async Task PublicationQuotaShouldUseThePublishedListingsAndThePlanOfTheAgencyForAnyMember()
