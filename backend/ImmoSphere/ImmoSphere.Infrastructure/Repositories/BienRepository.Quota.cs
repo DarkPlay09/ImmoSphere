@@ -30,13 +30,25 @@ public partial class BienRepository
 
         int publishedCount = await published.CountAsync(cancellationToken);
 
-        // La souscription de l'agence est celle d'un de ses membres (comme AbonnementAgenceRepository).
-        string? subscriptionName = await _context.Souscriptions
-            .AsNoTracking()
-            .Where(s => (profile.AgenceId != null
-                    ? s.Utilisateur != null && s.Utilisateur.AgenceId == profile.AgenceId
-                    : s.UtilisateurId == profile.Id)
-                && s.StatutSouscription != null
+        string? subscriptionName = await GetActiveSubscriptionNameAsync(
+            profile.Id, profile.AgenceId, currentDate, cancellationToken);
+
+        return new DonneesQuotaPublicationAnnonce(profile.AgenceId is not null, publishedCount, subscriptionName);
+    }
+
+    private Task<string?> GetActiveSubscriptionNameAsync(
+        int userId,
+        int? agencyId,
+        DateOnly currentDate,
+        CancellationToken cancellationToken)
+    {
+        var subscriptions = _context.Souscriptions.AsNoTracking();
+        subscriptions = agencyId is int id
+            ? subscriptions.Where(s => s.Utilisateur != null && s.Utilisateur.AgenceId == id)
+            : subscriptions.Where(s => s.UtilisateurId == userId);
+
+        return subscriptions
+            .Where(s => s.StatutSouscription != null
                 && s.StatutSouscription.Libelle == RegleAbonnementAgence.StatutActif
                 && (s.DateDebut == null || s.DateDebut <= currentDate)
                 && (s.DateFin == null || s.DateFin >= currentDate)
@@ -45,7 +57,5 @@ public partial class BienRepository
             .ThenByDescending(s => s.Id)
             .Select(s => s.Abonnement!.Nom)
             .FirstOrDefaultAsync(cancellationToken);
-
-        return new DonneesQuotaPublicationAnnonce(profile.AgenceId is not null, publishedCount, subscriptionName);
     }
 }

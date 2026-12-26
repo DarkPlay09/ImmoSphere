@@ -132,17 +132,8 @@ public partial class BienRepository : IBienRepository
         int activeCount = await activeAdvertisements.CountAsync(
             cancellationToken);
 
-        string? subscriptionName = await _context.Souscriptions
-            .AsNoTracking()
-            .Where(s => s.UtilisateurId == profile.Id
-                && s.StatutSouscription != null
-                && s.StatutSouscription.Libelle == "Actif"
-                && (s.DateDebut == null || s.DateDebut <= currentDate)
-                && (s.DateFin == null || s.DateFin >= currentDate)
-                && s.Abonnement != null)
-            .OrderByDescending(s => s.DateFin)
-            .Select(s => s.Abonnement!.Nom)
-            .FirstOrDefaultAsync(cancellationToken);
+        string? subscriptionName = await GetActiveSubscriptionNameAsync(
+            profile.Id, profile.AgenceId, currentDate, cancellationToken);
 
         return new DonneesQuotaCreationAnnonce(
             profile.AgenceId is not null,
